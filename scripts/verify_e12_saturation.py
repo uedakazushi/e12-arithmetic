@@ -5,7 +5,7 @@ Python 3 + SymPy.  This computes complete kernels at stages 0 and 1 via
 monomial algebra presentations, constructs all required divided lifts in S,
 and proves that K20 is acquired at stage 2.  The second image has fraction
 field of transcendence degree 5, so A2 is not the full invariant ring.
-It does not compute the next kernel K2.
+The next kernel K2 is certified separately by verify_e12_saturation_third.py.
 """
 from math import comb
 import sympy as sp
@@ -144,7 +144,7 @@ assert sp.cancel((3*b**2-a*aa[2]).xreplace(inverse)-pk) == 0
 assert sp.cancel(nu.xreplace(inverse)-pn) == 0
 print('PASS: A2 reduces into six coefficients; a,c,h,kappa,nu give independent invariant rational coordinates.')
 print('The written Ga-slice argument gives trdeg(image A2)=5, hence A2 != R (whose special fiber has dimension 11).')
-print('The complete next kernel K2 has not been computed.')
+print('This certificate stops at A2; verify_e12_saturation_third.py certifies K2 and A3.')
 
 if __name__ == '__main__':
     print('All exact saturation certificates passed.')

@@ -6,6 +6,7 @@
 \numberwithin{equation}{section}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
 \newtheorem{corollary}[theorem]{系}
 \theoremstyle{remark}\newtheorem{remark}[theorem]{注意}
 \renewcommand{\proofname}{証明}
@@ -17,7 +18,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の算術ミラー対称性と整Weierstrass不変式}
-\author{}\date{2026年12月11日\quad v0.3}
+\author{}\date{2026年12月11日\quad v0.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -28,11 +29,15 @@ $U\perp E_8(-1)$偏極K3に対する算術的ホモロジカル・ミラー対�
 さらに標数$7$の特殊ファイバーの有限正規化を決定し、導手の明示元、
 普遍的同相性、頂点以外にも残る非正規性を証明する。
 重み三十四の非持上げから、Hasse不変量の添加だけでは正規化にならないことも示す。
-整係数の二つのsliceと有限停止する$7$飽和算法を与え、最初の二段階の核を完全に計算する。
+整係数の二つのsliceと有限停止する$7$飽和算法を与え、最初の三段階の核を完全に計算する。
 非極小係数の余次元が九であることから、この不変式環を
 RDP WeierstrassスタックのHodge切断環と同定する。
-同スタック上で$H^1(\lambda^6)=\Z[1/6]/(7)$を計算し、
-標数$2,3,7$のHasse--Witt係数の非持上げを記述する。
+次数七の有限平坦表示とトレースから、全重みの$H^1$を$7$が消すことを示す。
+その加群は正規化の差に等しく、支持は余次元九のwild locusの像であり、
+その生成点で整環の深さは二となる。
+判別多項式の重根を除いた開集合上では、同変な同時解消と次数$1240$の豊富偏極を明示し、
+既存の整周期写像を適用する。
+標数$2,3,7$のHasse--Witt係数の非持上げも記述する。
 この不変式環と正準的な整保型形式環との比較は未証明であり、
 全整数上の生成元・関係式の決定は本稿の結論に含めない。
 初等的な不変式の計算の先行性は未確認である。
@@ -58,14 +63,18 @@ $\Z[[q]]$上の比較へ拡張するには、整係数の変形理論と生成�
 良い標数のNovikov体上のHMSに既存定理を適用する。
 不変式の有限生成性と重み$20$の構造、標数$7$の正規化と導手、
 有限停止算法には初等的証明を与える。
-正規化の差はHasse不変量が消える部分に支持され、
-非零の平行移動安定化群を持つ点で実際に消えない。
+正規化の差の支持を、標数七の非自明な平行移動安定化群を持つ部分の像として決定する。
+この支持は二次元で余次元九であり、その生成点で特殊ファイバーの深さは一、
+整環の深さは二となる。従って整環は正規だがCohen--Macaulayではない。
 定理\ref{thm:weierstrass-hodge-ring}では、非極小係数を除いた明示的な
 RDP Weierstrassスタックの整Hodge環が$\mathcal R$であり、
 その特殊ファイバーのHodge環が正規化$\widetilde{\mathcal R}_7$であることを証明する。
-命題\ref{prop:hodge-weight-six-cohomology}はHasse切断の非持上げを
-$H^1(\lambda^6)=B/(7)$として具体化する。
-また二段階の飽和を完全に実行し、それでも全環に達していないことを証明する。
+定理\ref{thm:seven-annihilates-hodge-cohomology}は全重みの$H^1$を$7$が消すことを示し、
+その全体を正規化の差として同定する。後者は重み$196,252$の二変数多項式環上有限である。
+三段階の飽和を完全に実行し、四十九元で生成される中間環も全環に達していないことを証明する。
+また判別多項式の重根を除いた開集合上で、同時解消と既知の$E_{10}$ Weylベクトルによる
+次数$1240$の豊富偏極を構成する。これにより、標数七のwildな位数七自己同型を持つ点も含め、
+偏極K3を経由する整周期写像とHodge直線の比較が得られる。
 整周期比較、全整数上の保型環の全表示、整数上の全族HMSは未完成である。
 「計算による確認」はリポジトリの有限な厳密演算を指し、形式証明器は使用していない。
 
@@ -222,8 +231,8 @@ $\bigoplus_{\substack{k\ge0\\e\in\{0,1\}}}H^0(\lambda^k\otimes\varepsilon^e)$を
 式\eqref{eq:char}を同じ係数で$\Z$へ移すことは比較の証明にならない。
 
 以後の$\mathcal R$は明示的なWeierstrass不変式環である。
-複素ファイバーは\eqref{eq:complex}を与えるが、
-第\ref{sec:weierstrass-hodge}節で明示的なRDP WeierstrassスタックのHodge環との一致を証明するが、
+複素ファイバーは\eqref{eq:complex}を与え、
+第\ref{sec:weierstrass-hodge}節で明示的なRDP WeierstrassスタックのHodge環との一致を証明する。
 この環と上記の整Shimura模型の保型形式環の一致は本稿では証明しない。
 
 \section{Weierstrass不変式環と有限生成性}
@@ -297,6 +306,67 @@ $\mathcal R$は正規で$B$上平坦である。
 また$\mathcal R\subset S$は$B$上torsion-freeであり、
 $B$が主イデアル整域なので平坦である。
 \end{proof}
+
+\subsection{一つの根を選ぶ次数七の有限平坦表示}
+\label{subsec:one-root-atlas}
+$\mathscr Q=[\operatorname{Spec}S/\Ga]$とおく。
+順序付きの全根を選ぶ代わりに、一つの根だけを選ぶと、
+より小さい有限平坦表示が得られる。
+\begin{proposition}\label{prop:one-root-atlas}
+次の十一変数多項式環を取る。
+\[
+ E=B[u_0,\ldots,u_4,v_1,\ldots,v_6],\qquad
+ \deg u_i=28-6i,\quad\deg v_j=42-6j.
+\]
+$\operatorname{Spec}E\to\mathscr Q$は表現可能な次数$7$の有限平坦全射である。
+$h(x)=x^7+\sum_{j=1}^6v_jx^j$とおくと、その群oidの矢の環は
+\[
+ E[s]/(h(s))
+\]
+であり、二つの構造射の一方は標準包含、他方は
+\[
+ u_i\longmapsto\sum_{j=i}^4\binom ji u_js^{j-i},\qquad
+ v_i\longmapsto\sum_{j=i}^7\binom ji v_js^{j-i}
+ \quad(v_7=1)
+\]
+で与えられる。従って$\mathcal R$はこの二つの射のequalizerである。
+同じ表示は任意の基底変換後の不変式環にも適用できる。
+これはequalizerの形成が基底変換と可換するという意味ではない。
+さらに$E$は$\mathcal R$上有限である。
+\end{proposition}
+\begin{proof}
+$T=S[r]/(g(r))$は$S$上基底$1,r,\ldots,r^6$を持つ有限自由環である。
+平行移動を$r\mapsto r-s$として持ち上げ、
+\[
+ u_i=[x^i]f(x+r),\qquad v_j=[x^j]g(x+r)
+\]
+とおくと、定数項$g(r)=0$を用いて$T\simeq E[r]$となる。
+逆写像は$f(x)=\sum u_i(x-r)^i$、
+$g(x)=(x-r)^7+\sum_{j=1}^6v_j(x-r)^j$である。
+$\Ga$は$r$だけを平行移動するので
+$[\operatorname{Spec}T/\Ga]=\operatorname{Spec}E$であり、
+有限自由な$\operatorname{Spec}T\to\operatorname{Spec}S$を降下すれば前半を得る。
+既に選んだ根を原点に置いた後、別の根$s$を選ぶ条件は$h(s)=0$である。
+原点を$s$へ移す式が後半の構造射で、根の変更は加法で合成する。
+有限平坦降下の切断のequalizerにより最後の主張を得る。
+有限性については、全根を選んだ多項式環を$D$と書けば、
+$E=D^{\mathfrak S_6}\subset D$である。
+既に$D$はNoether環$\mathcal R$上有限なので、その部分加群$E$も有限である。
+\end{proof}
+
+この表示は、全根の置換を列挙する代わりに、
+$s$の次数を$6$以下へ剰余計算して不変性を検証する手順を与える。
+各座標$z\in\{u_0,\ldots,u_4,v_1,\ldots,v_6\}$について
+\[
+ N_z(T)=\operatorname{Norm}_{E[s]/(h(s))/E}(T-z^{(s)})
+       \in\mathcal R[T]
+\]
+は次数$7$のmonic多項式で、$N_z(z)=0$を満たす。
+ノルムの不変性は根の変更との可換性、または
+\cite[Section 39.23, Tag 03BE]{Stacks}の有限平坦群oidのノルムの議論による。
+従って十一座標の$N_z$の係数が生成する有限型$B$代数上でも$E$は有限であり、
+有限生成性を次数$7$のノルムだけから再証明できる。
+有限生成系や全関係式の決定をそれだけで完了するものではない。
 
 \section{重み20の算術的な生成元}
 $a=a_4,b=a_3,e=a_2,c=b_6,d=b_5$と略す。
@@ -697,6 +767,175 @@ $c^2\in A$なので$A[c]=A+Ac$であり、$ac\in A$から$aA[c]\subset A$であ�
 もし$C=A[c]$なら$aH_{34}\in A$となり、命題\ref{prop:h34-thickness}に反する。
 \end{proof}
 
+\subsection{非正規部分の支持と深さ}
+\label{subsec:exact-wild-support}
+
+$k=\mathbf F_7$、$A=\mathcal R/7\mathcal R$、
+$C=\widetilde{\mathcal R}_7$、$\mathcal M=C/A$とおく。
+命題\ref{prop:one-root-atlas}の一つの根を標識したatlasを
+\[
+ E=B[u_0,\ldots,u_4,v_1,\ldots,v_6],\qquad
+ f(x+r)=\sum_{j=0}^4u_jx^j,\quad
+ g(x+r)=x^7+\sum_{j=1}^6v_jx^j
+\]
+と書く。$E$は$\mathcal R$上有限である。
+実際、全根を標識した環$D$について
+$E=D^{\mathfrak S_6}\subset D$であり、
+$D$はNoether環$\mathcal R$上有限加群だからである。
+
+\begin{theorem}\label{thm:exact-wild-support}
+$\operatorname{Spec}(E/7E)$の閉部分
+\[
+ F=V(u_1,u_2,u_3,u_4,v_2,v_3,v_4,v_5,v_6)
+   =\operatorname{Spec}k[u,\beta]
+\]
+の有限射$\operatorname{Spec}(E/7E)\to\operatorname{Spec}A$による
+被約閉像を$Z$とする。このとき$Z$は既約二次元であり、
+\[
+ \operatorname{Supp}_A(C/A)=Z.
+\]
+$A$は$Z$の外で$k$上滑らかであり、$A$の特異部分は集合として$Z$に等しい。
+$\eta$を$Z$の生成点、$\xi$をこれに対応する$\operatorname{Spec}\mathcal R$の点とすると、
+\[
+ \dim A_\eta=9,\qquad \operatorname{depth}A_\eta=1,
+ \qquad
+ \dim\mathcal R_\xi=10,\qquad
+ \operatorname{depth}\mathcal R_\xi=2.
+\]
+特に$\mathcal R$は正規だがCohen--Macaulayではない。
+\end{theorem}
+\begin{proof}
+まず$\mathbf G_a$の幾何学的安定化群を決定する。
+標数が$7$でなければ$b_6\mapsto b_6+7s$から安定化群は自明である。
+標数$7$で非零の平行移動$s_0$が固定すれば、
+$\langle s_0\rangle$の不変多項式環は
+$k[x^7-s_0^6x]$であるから、次数条件により
+$f=u$、$g=x^7+\beta x+\gamma$となる。
+非自明な連結安定化群があればそのLie代数は$\mathbf G_a$のLie代数なので
+$f'=g'=0$となり、$f=u$、$g=x^7+\gamma$を得る。
+逆に$f=u$、$g=x^7+\beta x+\gamma$の安定化群は
+\[
+ \ker(\mathbf G_a\xrightarrow{s\mapsto s^7+\beta s}\mathbf G_a)
+\]
+である。従って一根atlasにおける非自由部分は正確に$F$である。
+有限射による被約像$Z$は既約で、$F\to Z$は有限全射なので$\dim Z=2$である。
+
+$p\in\operatorname{Spec}A\setminus Z$を取る。
+$\operatorname{Spec}\mathcal R$の主開$D(h)$で、$p$を含み$Z$を避けるものを選ぶ。
+有限平坦atlasから得るアフィン群oid
+\[
+ \operatorname{Spec}E_h\times_{[\operatorname{Spec}S/\mathbf G_a]}
+ \operatorname{Spec}E_h
+ \rightrightarrows\operatorname{Spec}E_h
+\]
+は自明な安定化群を持つ。
+ここで有限な慣性の各幾何ファイバーが自明であることから、
+単位切断による分解とNakayamaの補題を使えば慣性自体が自明と分かる。
+従ってこれは有限平坦な同値関係である。
+不変関数環は$\mathcal R_h$であり、
+有限平坦同値関係の有効性\cite[Proposition 39.23.9, Tag 03BM]{Stacks}
+によりそのfppf商は$\operatorname{Spec}\mathcal R_h$である。
+任意基底変換後も有効な同値関係なので、標数$7$への基底変換から
+\[
+ A_{\bar h}=C_{\bar h}
+\]
+を得る。これで$\operatorname{Supp}\mathcal M\subset Z$が従う。
+さらに$\operatorname{Spec}S_h\to\operatorname{Spec}\mathcal R_h$は
+$\mathbf G_a$ torsorである。
+$S_h$は$B$上滑らかだから、滑らかさの降下により
+$\mathcal R_h$も$B$上滑らかである。
+
+$F$の$\beta\ne0$の点では非零平行移動が固定する。
+命題\ref{prop:wild-stabilizer}により、その像で$[c]\in \mathcal M$は消えない。
+これらの点の像は$Z$で稠密であり、$\mathcal M$は有限$A$加群なので支持は閉である。
+従って$\operatorname{Supp}\mathcal M=Z$を得る。
+$C$は$A$の有限正規化なので、$Z$の各点で$A$は非正規であり、従って非正則である。
+既に示した$Z$の外での滑らかさと合わせると特異部分の主張が従う。
+
+$A$は十一変数の多項式環$E/7E$に有限に埋め込まれる有限型$k$整域である。
+$\dim Z=2$より$\dim A_\eta=9$である。
+正規化射の普遍的同相性から$C_\eta$は九次元の正規局所環であり、深さは少なくとも二である。
+$A_\eta$の極大イデアルの$C_\eta$への拡大の根基は$C_\eta$の極大イデアルなので、
+この深さの評価は$C_\eta$を$A_\eta$加群として扱っても成り立つ。
+一方$\mathcal M_\eta$は非零有限長加群である。
+短完全列
+\[
+ 0\longrightarrow A_\eta\longrightarrow C_\eta\longrightarrow \mathcal M_\eta
+ \longrightarrow0
+\]
+の局所コホモロジーにより$\operatorname{depth}A_\eta=1$を得る。
+$7$は$\mathcal R_\xi$の非零因子なので
+$\operatorname{depth}\mathcal R_\xi=2$であり、次元は十である。
+\end{proof}
+
+この証明は$\operatorname{Spec}\mathcal R$を全域でcoarse spaceと同定する定理を必要としない。
+必要なのは一つの根を標識する有限平坦atlasと、その自由部分での有効商だけである。
+有限平坦群oidの不変式スペクトルの幾何学的ファイバーが軌道であることについては
+\cite[Lemma 39.23.6, Tag 03BL]{Stacks}も参照されたい。
+また$\mathcal R$は$Z$の外で滑らかであり、
+有限型excellent環の正則部分は開であるから、
+全空間$\operatorname{Spec}\mathcal R$の特異部分も集合として$Z$である。
+
+\subsection{正規化差の二変数環上の有限性}
+\label{subsec:defect-finite-two-variables}
+
+\begin{proposition}\label{prop:defect-finite-module}
+$P=\operatorname{Res}_x(f,g)$、$\Delta_g=\operatorname{Disc}_x(g)$とおく。
+これらの重みはそれぞれ$196,252$であり、
+\[
+ T_0=k[\bar P,\overline\Delta_g]\subset A
+\]
+は二変数多項式環である。$\mathcal M=C/A$は$T_0$上有限加群であり、
+\[
+ T_0(-6)\oplus T_0(-34)\longrightarrow \mathcal M,
+ \qquad(F,G)\longmapsto F[c]+G[H_{34}]
+\]
+は単射である。従ってある$N(t)\in\mathbf Z[t]$に対し
+\[
+ \operatorname{Hilb}_{\mathcal M}(t)
+   =\frac{N(t)}{(1-t^{196})(1-t^{252})}
+\]
+と書ける。
+\end{proposition}
+\begin{proof}
+前定理の$F=\operatorname{Spec}k[u,\beta]$上では
+\[
+ \bar P=u^7,\qquad\overline\Delta_g=-\beta^7
+\]
+である。後者は$g'=\beta$と
+$\operatorname{Disc}(g)=(-1)^{21}\operatorname{Res}(g,g')$から従う。
+従って$\bar P,\overline\Delta_g$は代数的独立である。
+$Z$の座標環は$k[u,\beta]$の部分環で$T_0$を含み、
+$k[u,\beta]$は$T_0$上有限である。
+$T_0$はNoether環なので、$\mathcal O(Z)$も$T_0$上有限となる。
+定理\ref{thm:exact-wild-support}より
+$(A/\operatorname{Ann}_A \mathcal M)_{\mathrm{red}}=\mathcal O(Z)$である。
+有限型代数の冪零拡大では、還元が基礎環上有限なら元の代数も有限であるから、
+$A/\operatorname{Ann}_A \mathcal M$、従って$\mathcal M$も$T_0$上有限である。
+
+単射性を示す。
+$c$のBockstein cocycleは$s$である。
+命題\ref{prop:hodge-cohomology-34-38}の明示式
+$\delta(P_{34})-P_{34}=7q_{34}$、
+$P_{34}\bmod7=5H_{34}$を使えば、
+$3P_{34}$は$H_{34}$の持上げである。
+そのBocksteinは$3q_{34}\bmod7$で、$f=u$上で$us$に等しい。
+仮に$F[c]+G[H_{34}]=0$なら、このBocksteinはcoboundaryである。
+$\beta\ne0$のwild点と非零安定化元$s$で評価すると
+\[
+ F(u^7,-\beta^7)+uG(u^7,-\beta^7)=0
+\]
+を得る。これは稠密開集合上の恒等式なので多項式恒等式である。
+$u$の指数を$7$を法として分けると$F=G=0$となる。
+最後に有限次数付き$T_0$加群のHilbert級数の標準公式を使う。
+\end{proof}
+
+この命題は$N(t)$や$\mathcal M$の全生成元・関係式を決定するものではない。
+特に$\mathcal M$の全重みが$2\bmod4$であること、
+四次Veroneseの一致、coarse Projの正規性はなお未証明である。
+ただし$T_0$の二生成元の重みは四の倍数なので、
+$\mathcal M$の有限$T_0$生成系を求めれば、Veroneseの比較はその生成元の重みの検査へ帰着する。
+
 \section{全表示へ至る有限停止算法}
 二つの明示的な整sliceから、共通の分数体内で
 \[
@@ -755,7 +994,7 @@ $\mathcal R$の有限個の$B$代数生成元は、すべてある有限段階$A
 
 この命題は有限停止する全表示の算法を与えるが、
 全段階の実行や最小生成元数・生成次数上界の決定ではない。
-以下では最初の二段階を完全に実行する。
+以下では最初の三段階を完全に実行する。
 最初の飽和には$F_2=7H_{16}-2aJ$から
 $H_{16}=(F_2+2aJ)/7$を加える操作が含まれる。
 
@@ -929,10 +1168,184 @@ $A_2=\mathcal R$ではない。
 \end{proof}
 
 以上は最初の二つの核を完全に計算した結果である。
-次の核$K_2$と全表示は未計算であり、十五元・二十元という数は
+次節で第三の核$K_2$を計算する。十五元・二十元という数は
 各中間環の明示生成系の大きさであって、$\mathcal R$の生成元数ではない。
 \texttt{verify\_e12\_saturation.py}は二つの単項式核を独立の消去計算と比較し、
 全商の整係数性・重み・還元・上の恒等式を厳密に検算する。
+
+\subsection{第三段階の完全な核と二つの新しい係数}
+\label{subsec:third-saturation}
+
+引き続き $k=\mathbf F_7$ とし、$e=a_2,E=b_4$ と略す。
+六係数 $a,b,e,c,d,E$ の平行移動不変式
+\[
+ h=-3bc+2ad,\quad \kappa=3b^2-ae,\quad
+ \tau=ec+3bd-aE,\quad \nu=3d^2+4cE
+\]
+を用いる。重みは順に $16,20,22,24$ である。
+
+\begin{lemma}\label{lem:two-quadratic-invariants}
+六係数の不変式環は
+\[
+ D:=k[a,b,e,c,d,E]^{\mathbf G_a}
+ \cong k[a,h,\kappa,\tau,\nu,c]/
+ (h^2+a^2\nu-3c^2\kappa-3ac\tau)
+\]
+である。これは正規な五次元超曲面である。
+\end{lemma}
+\begin{proof}
+六係数環は平行移動で安定であり、表示した元の不変性と関係式は
+直接展開から従う。$a,c,h,\kappa,\nu$ の代数的独立性より像の次元は五である。
+表示した多項式は $\nu$ に関してprimitiveな一次式なので既約であり、
+従って関係式の核全体を生成する。
+この超曲面の特異点は $a=c=h=0$ であり、余次元二である。
+超曲面は $S_2$ を満たすので正規である。
+
+$a$ を反転すると $b/(4a)$ が平行移動のsliceとなり、
+不変式環は $a,c,h,\kappa,\tau$ で生成される。
+$c$ を反転した場合には $d/(6c)$ をsliceとして同様に
+$a,c,h,\tau,\nu$ が生成する。
+表示した超曲面において $V(a,c)$ の余次元は二である。
+従って正規性による延長から、両局所化で一致する不変式環は大域的にも一致する。
+\end{proof}
+
+$A_2$ の二十元の生成系を、次の六元によって変更する。
+\[
+\begin{aligned}
+ K&=(3U_{20}-5XH+2X^2Z)/4,&
+ T&=U_{22}+V+XW,\\
+ N&=U_{24}-Z^2,&
+ K_c&=-(U_{26}-3X^2W+XV+XT)/2,\\
+ T_c&=(U_{28}^{(1)}-3XZ^2+XN-3ZH)/3,&
+ N_c&=-(U_{30}+ZW)/2.
+\end{aligned}
+\]
+これは $B$ の単元を対角成分に持つ三角形の座標変更である。
+十二元
+\[
+ \boldsymbol u=(X,H,K,T,N),\qquad
+ \boldsymbol v=(Y,V,K_c,T_c,N_c),\qquad Z,W
+\]
+の還元は、それぞれ
+\[
+ (a,h,\kappa,\tau,\nu),\qquad
+ c(a,h,\kappa,\tau,\nu),\qquad c^2,c^3
+\]
+である。残る八元の還元は次の表で与えられる。
+右欄は十二元の多項式であり、その還元が左欄の還元と等しいという意味である。
+\[
+\begin{array}{c|l}
+ U_{28}^{(2)}&3XZ^2-3XN+3ZH-3T_c\\
+ U_{36}^{(1)}&-3Z^3+3ZN\\
+ U_{42}&-3WN\\
+ U_{32}&3X^2Z^2+2XZH-XT_c-2ZK-H^2\\
+ U_{44}&-XZ^2H+XHN+ZH^2+2HT_c\\
+ U_{34}&3XZW-3XN_c+2WH+ZT\\
+ U_{40}&3XZ^3-3XZN-Z^2H+WT\\
+ U_{36}^{(2)}&-3Z^3-ZN
+\end{array}
+\]
+各行の左辺から右辺を引いた八式を $E_1,\ldots,E_8$ と名付ける。
+
+\begin{proposition}\label{prop:kernel-two}
+$K_2=\ker(A_2/7A_2\to S/7S)$ は、八式 $E_i$ と次の三十八式の像で生成される。
+\[
+\begin{gathered}
+ v_iv_j-u_iu_jZ\quad(1\le i\le j\le5),\qquad
+ u_iv_j-u_jv_i\quad(1\le i<j\le5),\\
+ v_iZ-u_iW,\quad v_iW-u_iZ^2\quad(1\le i\le5),
+ \qquad W^2-Z^3,\\
+ F=H^2+X^2N-3KZ-3TY,\\
+ F_c=HV+XNY-3KW-3XTZ.
+\end{gathered}
+\]
+従って第三段階 $A_3$ は明示的な四十九元の生成系を持つ。
+この生成元数は最小とは主張しない。
+\end{proposition}
+\begin{proof}
+八式による消去後、まず関係式 $F$ を課さず、五つの独立変数
+$u_1,\ldots,u_5$ に対して
+\[
+ T_0=k[u_i,u_ic,c^2,c^3:1\le i\le5]
+ \subset D_0=k[u_1,\ldots,u_5,c]
+\]
+を考える。最初の三十六式による商は、ベクトル空間として
+\[
+ k[\boldsymbol u,Z]\ \oplus\ Wk[\boldsymbol u,Z]
+ \ \oplus\ \bigoplus_{i=1}^5v_i k[u_i,\ldots,u_5]
+\]
+で張られる。その像は互いに異なる単項式である。
+従って三十六式は $T_0$ の完全な関係式である。
+
+$D_0/T_0$ は $c$ の類による一次元ベクトル空間であり、
+$D_0=T_0+kc$ である。
+六係数の関係式を $f=h^2+a^2\nu-3c^2\kappa-3ac\tau$ と書くと、
+$f,cf\in T_0$ である。従って
+\[
+ (f)D_0\cap T_0=(f,cf)T_0.
+\]
+これらの十二元の座標での表示が $F,F_c$ である。
+補題\ref{lem:two-quadratic-invariants}により、それ以外の関係はない。
+二十変数の表示環から $S/7S$ への核を $A_2/7A_2$ へ写すと、
+これが $K_2$ 全体を生成する。
+
+四十六式を $7$ で割った商を添加すれば $A_3$ を得る。
+このうち $u_1,u_2,v_1,v_2,Z,W$ だけを使う九個の単項式関係の商は
+既に $A_2$ に属する。八式 $E_i=7(E_i/7)$ から古い八元を消去できるので、
+十二元に残る三十七個の商を加えた四十九元が $A_3$ を生成する。
+\end{proof}
+
+\begin{remark}\label{rem:second-image-normalization}
+上の証明は $\operatorname{im}(A_2/7\to S/7)$ の正規化も与える。
+正規化は $D$ であり、その差は重み六の $kc$ だけである。
+導手は正次数部分のイデアルである。
+これはあくまで中間像についての結論であり、全環 $\mathcal R/7$ の正規化の差とは異なる。
+\end{remark}
+
+\begin{proposition}\label{prop:third-step-incomplete}
+第三段階も全環には達していない。より正確には
+\[
+ \operatorname{Frac}\operatorname{im}(A_3/7\to S/7)
+ =k(a,c,h,\kappa,\nu,\omega,\gamma)
+\]
+で、右辺の七元は代数的に独立である。ただし
+\[
+ \omega=b^3-4abe+8a^2a_1,\qquad
+ \gamma=c^2b_3-3cdE+2d^3.
+\]
+従って $A_2\subsetneq A_3\subsetneq\mathcal R$ である。
+\end{proposition}
+\begin{proof}
+十二元と残る八元の整係数表示をみると、
+$a_0,b_0,b_1,b_2$ を含む項の係数は $49$ で割り切れる。
+従って第三段階で $7$ による除算を一度行った後も、
+還元は八係数 $a_1,a_2,a_3,a_4,b_3,b_4,b_5,b_6$ の多項式環に入る。
+
+上で定めた $E_i$ のうち $U_{36}^{(1)}$ の消去式を $E_{36}$ と書く。
+第三段階の二元
+\[
+ \Omega_{30}=-\frac{XK_c-KY}{7}-YK,
+ \qquad
+ \Gamma_{36}=\frac{E_{36}}7-2ZN-Z^3
+\]
+はそれぞれ $\omega,\gamma$ へ還元することが直接展開から分かる。
+既存の五元と併せて、右辺は第三段階の像の分数体に含まれる。
+八係数の分数体では、既出の $d,e,E$ の逆変換に加えて
+\[
+ a_1=\frac{\omega-b^3+4abe}{8a^2},\qquad
+ b_3=\frac{\gamma+3cdE-2d^3}{c^2}
+\]
+が成り立つ。
+従って八係数の分数体は $k(a,c,h,\kappa,\nu,\omega,\gamma,b)$ であり、
+$b\mapsto b+4as$ を用いるとその不変部分体は表示した七変数体である。
+第二段階の像の超越次数は五、全環の特殊ファイバーの次元は十一なので、
+二つの真の包含が従う。
+\end{proof}
+
+この段階で次の核は $K_3$ である。
+\texttt{verify\_e12\_saturation\_third.py}は、座標変更、八つの消去式、
+三十六の単項式関係の独立な消去計算、四十六の商の整係数性、
+二つの新しい還元式、低い四係数に関する $49$ の可除性を検算する。
 
 \section{全整数上の模型とHasse--Witt係数}
 $2,3$では一般Weierstrass方程式
@@ -1237,7 +1650,61 @@ $\mathscr W$は$B$上平坦なので、各重みで
  \longrightarrow H^1(\mathscr W,\lambda_{\mathscr W}^k)[7]
  \longrightarrow0
 \]
-を得る。以下ではこのコホモロジーを三つの重みで完全に計算する。
+を得る。まず全重みでの指数を決定し、続いて三つの重みを具体的に計算する。
+
+\begin{theorem}\label{thm:seven-annihilates-hodge-cohomology}
+任意の整数$k$と$1\le i\le7$について
+\[
+ 7H^i(\mathscr W,\lambda_{\mathscr W}^{\,k})=0.
+\]
+特に次数付き$\mathcal R$加群として自然な同型
+\[
+ \bigoplus_{k\ge0}H^1(\mathscr W,\lambda_{\mathscr W}^{\,k})
+ \simeq C/A
+\]
+がある。右辺は有限$A$加群であり、左辺に$49$以上の位数の元はない。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:one-root-atlas}の有限平坦表示は重み作用と両立する。
+$U$の逆像を$V\subset\operatorname{Spec}E$とすれば
+\[
+ p:[V/\mathbf G_m]\longrightarrow\mathscr W
+\]
+は表現可能な次数$7$の有限平坦全射である。
+$\operatorname{Spec}T\to\operatorname{Spec}S$が有限平坦、
+$T=E[r]$で、その除去集合が
+$(\operatorname{Spec}E\setminus V)\times\mathbf A^1$であり、
+非極小係数の余次元が$9$なので、
+$\operatorname{Spec}E\setminus V$も余次元$9$である。
+多項式環$E$の局所コホモロジーの消滅から
+$H^i(V,\mathcal O_V)=0$ ($1\le i\le7$)を得る。
+$p^*\lambda_{\mathscr W}^k$は$V$上の自明直線に重み$k$を付けたものであり、
+$\mathbf G_m$の不変部分を取る操作は完全なので
+\[
+ H^i([V/\mathbf G_m],p^*\lambda_{\mathscr W}^{\,k})=0
+ \qquad(1\le i\le7).
+\]
+有限平坦写像の単位とトレースの合成
+\[
+ \lambda_{\mathscr W}^{\,k}
+ \longrightarrow p_*p^*\lambda_{\mathscr W}^{\,k}
+ \xrightarrow{\operatorname{Tr}}\lambda_{\mathscr W}^{\,k}
+\]
+は$7$倍である。有限写像の高次順像が消えることと上の消滅から、
+コホモロジー上でこの合成が零となる。
+先の短完全列で$H^1[7]=H^1$となるので、次数付き同型を得る。
+$C$の$A$上の有限性は定理\ref{thm:special-normalization}による。
+\end{proof}
+
+\begin{remark}
+非極小係数を除く前の$[\operatorname{Spec}S/G]$では、
+被覆$[\operatorname{Spec}E/\mathbf G_m]$の高次コホモロジーが全て消えるので、
+同じトレースの証明は全ての$i>0$に適用できる。
+$\mathscr W$に対する$i\ge8$の主張はここからは従わない。
+また定理\ref{thm:49}の$B/(49)$は非分解元商の計算であり、
+本定理の$H^1$の指数$7$とは異なる現象である。
+\end{remark}
+
 
 \begin{proposition}\label{prop:hodge-weight-six-cohomology}
 $B=\mathbf Z[1/6]$上で
@@ -1428,20 +1895,279 @@ $\Phi^*\mathcal L$上の$\mu_7$作用も自明でなければならない。
 Deligne--Mumford型の整Shimuraスタックへ写す方法の障害である。
 ordinary開集合上の比較や、別の模型を用いた次数環の同型を否定するものではない。
 
+\begin{corollary}\label{cor:global-hodge-dm-385}
+$B=\mathbf Z[1/6]$上の$\mathscr W$全域について、
+Deligne--Mumfordスタック$\mathscr T$、その上の直線束$L$、および射
+\[
+ \Phi:\mathscr W\longrightarrow\mathscr T,\qquad
+ \Phi^*L\simeq\lambda_{\mathscr W}^{\otimes m}
+\]
+が存在すれば、$385\mid m$である。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:no-global-hodge-dm-map}から$7\mid m$である。
+標数$5$では$f=x^3,g=x^7$、標数$11$では$f=x,g=x^7$を取る。
+有限点で$f,g$の消滅次数が同時に$(4,6)$以上となることはないため、
+どちらも命題\ref{prop:coefficient-k3-locus}のK3 locusに属す。
+前者では非零係数$a_3$の重みが十なのでスケール安定化群は$\mu_{10}$を含み、
+後者では$a_1$の重みが二十二なので$\mu_{22}$を含む。
+従ってそれぞれ$\mu_5$、$\mu_{11}$がHodge直線に指標一で作用する。
+これらの連結群スキームはDMスタックの幾何学的慣性へ自明に写るから、
+前命題と同じ議論により$5\mid m$、$11\mid m$である。
+\end{proof}
+
+平行移動による非自明な慣性と$C/A$の支持は標数$7$に現れる一方、
+Hodge直線のDMスタックへの降下にはスケーリングの慣性も関わる。
+この二つの障害を区別する必要がある。
+
 \section{整周期比較に必要な入力}
 Madapusi Pera \cite[Proposition 4.7, Theorem 4.8]{MP}
 は奇標数を含む準偏極K3の整周期写像を構成し、その\'{e}tale性を証明する。
 \cite[Proposition 4.11]{MP}は整de Rham比較とHodge直線の同定を与え、
 \cite[Corollary 4.15]{MP}の開埋込みは十分なprime-to-$p$ levelを入れた
 \emph{偏極}K3の部分に対する主張である。
-これらを本研究の$M$偏極模型へ適用するには、
-格子$M$の追加類を固定する部分、II*ファイバーの成分とchamber、
-解消からRDP模型への降下を合わせる必要がある。
+以下では判別多項式の重根を除いた開集合上で同時解消と豊富偏極を構成し、
+整周期写像への具体的な入力を与える。
+格子$M$の追加類を固定する部分と、10次元整Shimura模型の大域的な同定は別に確認する必要がある。
 命題\ref{prop:no-global-hodge-dm-map}により、生の$\mathscr W$全域から
 Hodge直線を保つDMスタックへの射を要求する方針は取れない。
-ordinary開集合で比較し、必要な余次元一の情報から環を延長する方針を採る。
+節点ファイバーの開集合で比較し、そのordinary部分の垂直一般点から環を延長する方針を採る。
 同論文だけから本研究の全係数環の同一視を引用することはしない。
 
+\subsection{節点ファイバーを持つ開集合上の明示的な豊富偏極}
+有限点の判別多項式を$\delta(t)=4f(t)^3+27g(t)^2$とし、
+$D=\operatorname{disc}_t(\delta)$とおく。その最高次係数は$27$なので、
+$D\ne0$は有限の特異ファイバーが全て$\mathrm I_1$である条件である。
+$D$は平行移動不変で、重み$6\cdot14\cdot13=1092$を持つ。
+$J=J_{12}$とし、
+\[
+ U^\circ=\operatorname{Spec}S[D^{-1}],\qquad
+ \mathscr W^\circ=[U^\circ/(\mathbf G_a\rtimes\mathbf G_m)]
+\]
+とおく。$D\ne0$なら非極小点はないので$U^\circ\subset U$である。
+標数$7$の$f=1,g=t^7+t^6+t$は$J D\ne0$を満たす。
+従って$JD\notin7\mathcal R$であり、この開集合とそのtame部分
+$\mathscr W^\circ_J$は$7$の特殊ファイバーの一般点を含む。
+
+\begin{proposition}\label{prop:simultaneous-boundary-resolution}
+$U^\circ$上の普遍重み付き超曲面は、基底変換を行わずに
+$\mathbf G_a\rtimes\mathbf G_m$同変な同時最小解消を持つ。
+従って$\mathscr W^\circ$上に、零切断と$\mathrm{II}^*$成分を備えた
+滑らかな楕円K3族が存在する。
+\end{proposition}
+\begin{proof}
+まず境界の三つの特異点を係数の族の中で調べる。
+$D_+(yz)$では$m=z/y$、$v=z^2/y^3$とおく。
+$m$の重みは$7$で、$v$は可逆な重み零の座標である。
+\[
+ W=w^7/m,\qquad X=x^7/m^6,\qquad V=wx/m
+\]
+とすれば、このambient chartの座標環は
+\[
+ S[W,X,V,v^{\pm1}]/(WX-V^7)
+\]
+である。超曲面の式を$m^6$で割って$v^3$を掛けると
+\[
+ \Psi_6=v+1+v^3X
+ +v^2\sum_{i=0}^4a_iW^{4-i}V^i
+ +v^3\sum_{j=0}^6b_jW^{6-j}V^j=0
+\]
+を得る。境界切断$W=X=V=0,v=-1$で
+$\partial\Psi_6/\partial v=1$なので、超曲面から
+$\operatorname{Spec}S[W,X,V]/(WX-V^7)$への射は、この切断の近傍で\'etaleである。
+この計算には$7$の逆元を使わない。
+
+同様に$D_+(xy)$では$m=y/x^2$、$v=y^3/x^7$、
+\[
+ W=w^2/m,\quad Z=z^2/m^{21},\quad V=wz/m^{11}
+\]
+を用いる。ambientの式は$WZ=V^2$であり、超曲面の式は
+\[
+ \Psi_1=v+1+v^7Z
+ +\sum_{i=0}^4a_iW^{14-3i}v^{5-i}
+ +\sum_{j=0}^6b_jW^{21-3j}v^{7-j}=0.
+\]
+$D_+(xz)$では$m=z/x^3$、$v=z^2/x^7$、
+\[
+ W=w^3/m,\quad Y=y^3/m^{14},\quad V=wy/m^5
+\]
+を用い、ambientの式は$WY=V^3$、超曲面の式は
+\[
+ \Psi_2=v+1+v^7Y
+ +\sum_{i=0}^4a_iVW^{9-2i}v^{7-i}
+ +\sum_{j=0}^6b_jW^{14-2j}v^{7-j}=0
+\]
+となる。いずれも対応する境界切断で$\partial\Psi_i/\partial v=1$である。
+従って三つの境界特異点は、族として定数な$A_1,A_2,A_6$模型への\'etale射で記述される。
+
+$xy=z^{n+1}$の原点切断を爆発すると、唯一残り得る特異chartは
+$x_1y_1=z^{n-1}$であり、他のchartは滑らかである。
+この公式は整数上成立するので、$A_1,A_2$は一回、$A_6$は
+$A_6\to A_4\to A_2\to A_0$の三回の点爆発で同時に解消される。
+上の\'etale射に沿って引き戻し、互いに交わらない三つの境界切断から順に爆発すれば、
+全体で定義された射影的な同時解消を得る。
+各ファイバーでこれは$A_n$の最小解消である。
+有限部分は$D\ne0$の下で滑らかなので、得られた族は滑らかなK3族である。
+
+爆発中心は、境界の三つの特異切断と、その後に残る唯一の境界特異切断である。
+平行移動とスケーリングはこれらを保存するので、各爆発に$G$作用が持ち上がる。
+中心のスキーム構造は、標数零の対応する特異切断の整閉包としても記述できる。
+これらは係数基底上の平坦な切断であり、$G$と係数基底が$B$上平坦であるため、
+この記述から混標数でも同変性が従う。
+
+$t=x/w^6$はこの解消上で$\mathbf P^1$への射となる。
+$A_6$ chartでは$t=V/W$であり、toric解消のray上で$(\operatorname{ord}w,\operatorname{ord}x)
+=(i/7,(7-i)/7)$なので、$\operatorname{ord}t=1-i$であり、
+符号が変わるrayが細分に含まれている。$A_1,A_2$ chartでは$1/t$が既に正則である。
+指標$(-6,1)$は原始的なので、$i=1$の例外曲線は$t$によって$\mathbf P^1$へ次数一で写り、零切断$O$を与える。
+これは唯一の水平例外曲線である。残る境界成分は$\mathrm{II}^*$ファイバーを構成し、
+$O$と交わる成分を指定したそのグラフに非自明な自己同型はない。
+従って$O,F$および各成分$E_i$は$G$不変な相対Cartier因子であり、
+対応する因子直線束の自然な$G$線型化とともに商スタックへ降下する。
+\end{proof}
+
+この偏極の格子類は既知の$E_{10}$ Weylベクトルである。
+Shimada \cite[\S3.1]{Shimada}は$U\perp E_8(-1)$における
+平方$1240$のベクトルと十個の壁との交点数一を明示している。
+以下では同じ類を楕円曲面の因子として書き、
+追加の水平曲線が存在するファイバーも含めて豊富性を直接証明する。
+次数$1240$自体を新しい格子論的結果とはしない。
+
+\begin{proposition}\label{prop:explicit-ample-1240}
+体上の楕円K3曲面$X$が零切断$O$とファイバー類$F$を持ち、
+唯一の可約ファイバーが$\mathrm{II}^*$型であるとする。
+そのうち$O$と交わらない八成分を$E_1,\ldots,E_8$とする。
+正の$E_8$ Cartan行列$C$の辺を
+\[
+ (1,3),(3,4),(4,5),(5,6),(6,7),(7,8),(2,4)
+\]
+で固定する。以下の二つのベクトルを用いる：
+\[
+ \begin{split}
+ r&=C^{-1}(1,\ldots,1)^t=(46,68,91,135,110,84,57,29)^t,\\
+ m&=(2,3,4,6,5,4,3,2)^t.
+ \end{split}
+\]
+$\rho=\sum r_iE_i$、$H=30O+61F-\rho$とおけば、
+$H$は原始的な豊富因子であり、$H^2=1240$である。
+特にその次数は$7$と素である。
+\end{proposition}
+\begin{proof}
+交点行列は$-C$なので$\rho E_i=-1$、$\rho^2=-620$である。
+零切断と交わる成分を$E_0$とすると
+$F=E_0+\sum m_iE_i$、$\sum m_i=29$である。
+従って
+\[
+ H O=1,\qquad HE_i=1\ (1\le i\le8),\qquad HE_0=30-29=1,
+ \qquad HF=30.
+\]
+特に$H$は原始的である。また
+\[
+ H^2=-2\cdot30^2+2\cdot30\cdot61-620=1240.
+\]
+任意の幾何学的既約曲線$C'$を考える。
+$C'=O,E_i$の場合は上で正値を得た。
+他の垂直曲線は既約なファイバーなので、交点数は$30$である。
+それ以外の水平曲線では$d=FC'>0$であり、異なる既約曲線の交点数の非負性から
+\[
+ \sum m_i(E_iC')\le d,\qquad OC'\ge0.
+\]
+$r_i\le23m_i$を各$i$で直接確認できるので、
+\[
+ HC'=30(OC')+61d-\sum r_i(E_iC')\ge38d>0.
+\]
+従ってNakai--Moishezonの判定法により$H$は豊富である。
+\end{proof}
+
+\begin{corollary}\label{cor:resolved-ample-period-input}
+命題\ref{prop:simultaneous-boundary-resolution}のK3族について、
+命題\ref{prop:explicit-ample-1240}の式は、
+原始的な相対豊富偏極$H$を与え、次数$1240$の偏極K3のモジュライへの射を定める。
+さらに$\mathbf Z_{(7)}$へ基底変換し、必要なorientationと
+十分なprime-to-$7$ levelを備えた有限\'etale被覆上では、
+\cite[Proposition~4.7, Corollary~4.15]{MP}の整周期写像を合成できる。
+そのHodge直線の引戻しは$\lambda_{\mathscr W}|_{\mathscr W^\circ}$である。
+\end{corollary}
+\begin{proof}
+因子の式は族の中で定義され、各幾何学的ファイバーで原始的かつ豊富である。
+従って相対豊富性のファイバーごとの判定を適用できる。
+有理二重点の同時最小解消は$R\pi_*\mathcal O=\mathcal O$を満たすので、
+$R^2\mathcal O$およびその双対は解消前後で一致する。
+整周期写像のde Rham比較\cite[Proposition~4.11]{MP}により、
+この一致が整Hodge直線の一致となる。
+\end{proof}
+
+\begin{corollary}\label{cor:nodal-weierstrass-dm}
+$\mathscr W^\circ=\mathscr W_D$は$B$上滑らかなDeligne--Mumfordスタックである。
+ただし、標数$7$の点$f=1,g=t^7+t$を含むのでtameではない。
+$\mathscr W^\circ_J$はそのtameな開部分であり、標数$7$ではordinary部分に一致する。
+\end{corollary}
+\begin{proof}
+上の構成は$\mathscr W^\circ$から次数$1240$の偏極K3のモジュライへの射を与える。
+任意の幾何学的点で、安定化群スキームから$\operatorname{Aut}(X,H)$への射は単射である。
+実際、$G$の元が解消上で恒等作用をすれば、稠密なアファイン部分でも恒等作用をし、
+$t,y,z$への作用から$s=0$および$\lambda^6=\lambda^{14}=\lambda^{21}=1$を得る。
+$\gcd(6,14,21)=1$なので$\lambda=1$である。この議論は群スキームについて成立する。
+
+$H$が豊富なので$\operatorname{Aut}(X,H)$は有限型の群スキームであり、
+$H^0(X,T_X)=0$\cite[Corollary~1.1]{Martin}から不分岐かつ零次元、従って体上で有限\'etaleである。
+ゆえに$\mathscr W^\circ$の幾何学的安定化群も有限\'etaleであり、
+商スタックはDeligne--Mumfordである。係数空間と$G$の滑らかさから、
+$\mathscr W^\circ$は$B$上滑らかでもある。
+
+$f=1,g=t^7+t$では$D\ne0$であり、平行移動安定化群は
+$s^7+s=0$で与えられる位数$7$の有限\'etale群である。
+幾何学的には$\mathbf Z/7$であり、標数$7$でlinearly reductiveではない。
+従ってこの点でtame性は成立しない。
+$J$を反転した部分については系\ref{cor:ordinary-tame-stack}を用いる。
+\end{proof}
+
+\begin{remark}
+族から次数$1240$のK3モジュライへの射そのものが開埋込みであるとは述べていない。
+\cite[Corollary~4.15]{MP}の開埋込みは、十分なlevelを持つ
+全ての次数$1240$の偏極K3のモジュライから対応する19次元Shimura模型への射である。
+本研究の10次元部分を得るには、次の九つの追加類を固定する必要がある。
+\end{remark}
+
+\begin{proposition}\label{prop:polarization-orthogonal-splitting}
+$M=U\perp E_8(-1)$、$\Lambda_{\mathrm{K3}}=M\perp T$とし、
+$H\in M$を命題\ref{prop:explicit-ample-1240}の元とする。
+$N=H^\perp\cap M$とおけば、$N$は負定値の階数$9$の格子であり、
+\[
+ |\operatorname{disc}N|=1240,
+ \qquad H^\perp\cap\Lambda_{\mathrm{K3}}=N\perp T.
+\]
+特に$7$においてこの直交分解の二つの格子は自己双対であり、
+追加類$N$に直交するHodge直線の局所模型は、階数$12$の$T$内の
+等方直線の滑らかな$10$次元二次曲面である。
+\end{proposition}
+\begin{proof}
+$M$はunimodularで、$H E_1=1$なので$H$のdivisibilityは$1$である。
+従って原始的な直交補空間の判別式は$H^2=1240$となる。
+$H\in M$と$\Lambda_{\mathrm{K3}}=M\perp T$から直交分解は整係数で成立する。
+$1240$は$7$で可逆であり、$T$もunimodularなので双方は$7$で自己双対である。
+標数が$2$でなく、二次形式が非退化なら、等方直線の射影二次曲面は滑らかであり、
+その相対次元は$12-2=10$である。
+\end{proof}
+
+\begin{lemma}\label{lem:ramified-valuation-test}
+$V_1,V_2$を同じ分数体$K$を持つ離散付値環とし、
+いずれも$7$を一様化元に持つとする。
+ある拡大体$L/K$の離散付値環$V'$が$V_1,V_2$をともに局所的に支配すれば、
+$V_1=V_2$である。
+\end{lemma}
+\begin{proof}
+$V'$の正規化された付値を$v'$、$e=v'(7)>0$とする。
+$V_i$の単元は$V'$でも単元なので、$x\in K^\times$に対し
+$v'(x)=e\,v_i(x)$である。従って$v_1=v_2$であり、付値環が一致する。
+\end{proof}
+
+この補題により、垂直DVRの比較では、同時解消のための有限分岐基底変換を
+それ自体で障害と考える必要はない。必要なのは、そこでの整Hodge比較と、
+periodの特殊化が選んだ10次元Shimura模型の特殊ファイバーの一般点に到達すること、
+および標数零での分数体の同一視である。後二者の全域的な照合はなお別の課題である。
+
+\subsection{全環を比較するために残る条件}
 環の比較を余次元一へ還元する次の簡単な基準が有用である。
 \begin{proposition}\label{prop:vertical-criterion}
 $V$を離散付値環、$\pi$を一様化元とする。
@@ -1571,6 +2297,21 @@ Algebra \& Number Theory 16 (2022), 1655--1704;
 arXiv:2004.07227v3.
 \url{https://arxiv.org/abs/2004.07227}.
 確認箇所：Corollary 1.1.
+\bibitem[Stacks]{Stacks}
+The Stacks Project Authors,
+\emph{The Stacks Project}, Section 39.23, Finite flat groupoids, affine case.
+\url{https://stacks.math.columbia.edu/tag/03BE}.
+確認箇所：Lemma 39.23.6 (Tag 03BL), Proposition 39.23.9 (Tag 03BM),
+および同節のノルムの不変性と整性の補題。
+
+\bibitem[Shimada]{Shimada}
+I. Shimada,
+\emph{On an Enriques surface associated with a quartic Hessian surface},
+Canadian J. Math. \textbf{71} (2019), 213--246.
+DOI: 10.4153/CJM-2018-022-7; arXiv:1701.00580v7.
+\url{https://home.hiroshima-u.ac.jp/ichiro-shimada/preprints/EnriquesQH/EnriquesQH.pdf}.
+確認箇所：\S3.1、$L_{10}$のWeylベクトルと平方$1240$。
+
 \end{thebibliography}
 \end{document}
 
