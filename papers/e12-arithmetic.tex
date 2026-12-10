@@ -1,0 +1,427 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,mathrsfs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\Coh}{Coh}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\mathbb G_{\mathrm a}}
+\title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の算術ミラー対称性と整Weierstrass不変式}
+\author{}\date{2026年12月11日\quad v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+$U\perp E_8(-1)$偏極K3に対する算術的ホモロジカル・ミラー対称性と整保型形式環を検討する研究覚書である。
+既存のGreene--Plesser型の算術的HMS定理の適用と、整数上の全族の圏同値との違いを記す。
+一方、$\Z[1/6]$上の自然なWeierstrass係数の平行移動不変式環について、
+有限生成性、$7$を可逆化した後の十一変数多項式表示、および重み$20$の非分解元商が$\Z[1/6]/49$となることを証明する。
+この不変式環と正準的な整保型形式環との比較は未証明であり、
+全整数上の生成元・関係式の決定は本稿の結論に含めない。
+初等的な不変式の計算の先行性は未確認である。
+\end{abstract}
+
+\section{問題と主張の状態}
+$E_8$を正定値格子とし、偏極格子と周期格子を
+\[
+ M=U\perp E_8(-1),\qquad
+ L=M^\perp_{\Lambda_{\mathrm{K3}}}=2U\perp E_8(-1)
+\]
+と書く。$\Lambda_{\mathrm{K3}}=3U\perp2E_8(-1)$である。
+$L=U\perp M$なので格子偏極の意味で自己ミラーである。
+周期領域は次元$10$のIV型領域で、$\Gamma=O^+(L)$を考える。
+
+Lekili--Ueda \cite[\S1.6, \S3.5, Theorem 1.6]{LU}
+はこの族の係数空間を$A_\infty$構造のモジュライとして記述する。
+同論文の一般設定は代数閉標数零体である。
+Lekili--Perutz \cite[Introduction, \S5, \S9]{LP} のTate曲線に対する
+$\Z[[q]]$上の比較へ拡張するには、整係数の変形理論と生成性を別々に扱う必要がある。
+
+本稿では複素保型環を既知結果として使い、整係数の形式的部分圏比較と
+良い標数のNovikov体上のHMSに既存定理を適用する。
+不変式の有限生成性と重み$20$の構造には完全な初等的証明を与える。
+整周期比較、全整数上の保型環の全表示、整数上の全族HMSは未完成である。
+「計算による確認」は添付の有限な厳密演算を指し、形式証明器は使用していない。
+
+\section{既知の複素保型形式環}
+$\mathbf w=(4,10,12,16,18,22,24,28,30,36,42)$とおく。
+Hashimoto--Ueda \cite[Corollary 1.2, \S3, \S6]{HU} によれば
+\begin{align}
+ M_\bullet(\Gamma,\mathbf1;\C)
+   &\simeq \C[t_w\mid w\in\mathbf w], \label{eq:complex}\\
+ M_\bullet(\Gamma,\{\mathbf1,\det\};\C)
+   &\simeq \C[t_w\ (w\in\mathbf w),s_{252}]
+                    /(s_{252}^2-D_{504}). \label{eq:char}
+\end{align}
+$\deg t_w=w$、$\deg s_{252}=252$である。
+標準族は$\mathbf P(6,14,21,1)$内の重み付き次数$42$の超曲面で、
+$w=1$上では$z^2+y^3+f(x)y+g(x)=0$となる。ただし
+\begin{align*}
+ f(x)&=t_4x^4+t_{10}x^3+t_{16}x^2+t_{22}x+t_{28},\\
+ g(x)&=x^7+t_{12}x^5+t_{18}x^4+t_{24}x^3+t_{30}x^2+t_{36}x+t_{42}.
+\end{align*}
+関係式は非零定数倍を除いて
+\[
+ D_{504}=\frac{\Disc_x(4f^3+27g^2)}{\Res_x(f,g)^3}
+\]
+である。分子の重みは$1092$、resultantの重みは$196$なので、
+商の重みは$1092-3\cdot196=504$となる。
+$\Res(f,g)=0$は楕円ファイバーの型の変化を含むため、
+分子だけを反射因子の方程式としてはいけない。
+
+Dieckmann--Krieg--Woitalla \cite[Theorem 4.3, \S5]{DKW}
+は十一生成元をEisenstein級数で取り、重み$252$の形式も構成する。
+これは複素係数環の生成定理である。
+生成元の分母を払う操作だけでは、整Fourier展開を持つ全形式を生成するとは結論できない。
+
+\section{算術的HMSの既存定理への適用}
+\subsection{自己双対な反射的単体}
+次数$42$のFermat模型は
+\[
+ w^{42}+x^7+y^3+z^2=0\quad\text{in }\mathbf P(1,6,14,21)
+\]
+である。指数は$1/42+1/7+1/3+1/2=1$を満たす。
+対応する単体を
+\[
+ \Delta=\operatorname{conv}\{A=(-6,-14,-21),B=(1,0,0),
+                            C=(0,1,0),D=(0,0,1)\}
+\]
+と取れる。極双対の頂点は
+\[
+ (-1,-1,-1),\quad(6,-1,-1),\quad(-1,2,-1),\quad(-1,-1,1)
+\]
+で、
+\[
+ T=\begin{pmatrix}6&-1&-1\\-1&2&-1\\-1&-1&1\end{pmatrix},
+ \qquad\det T=1
+\]
+は$\Delta$をその極双対へ送る。
+Fermat多項式の対角対称群の位数は$42^2$、
+行列式一の部分群とgrading部分群の位数はいずれも$42$で、
+追加のGreene--Plesser商は自明である。
+
+境界のfacet内部にない格子点集合$P$は、四頂点に
+辺$AB,AC,AD$上のそれぞれ$6,2,1$個の内点を加えたものである。
+$|P|=13$で、トーラス商後のパラメータ数は$13-3=10$となる。
+
+\subsection{定理の射程}
+Ganatra--Hanlon--Hicks--Pomerleano--Sheridan
+\cite[Proposition 3.5, Theorem C]{GHHPS} は
+\[
+ R_B=\Z[[\mathbb N^P]],\qquad R_A=\Z[[\operatorname{NE}_A]]
+\]
+に対して、整係数の準同型
+\[
+ \Psi^*:R_B\longrightarrow R_A,\qquad
+ r_p\longmapsto r_p\psi_p,\qquad
+ \psi_p\equiv\pm1\pmod{\mathfrak m_A}
+\]
+と、指定した部分圏のcurved filtered $A_\infty$比較を構成する。
+さらにMPCS細分を定める$\lambda$について、
+$\operatorname{char}k\nmid\lcm(\lambda)$なら、
+適切なNovikov体への特殊化後に
+\[
+ \Perf\mathcal F(X,\omega;\Lambda_{k,\Q})^{\mathrm{bc}}
+       \simeq D^b\Coh(\check{\mathcal X}_b)
+\]
+を得る。ここでは有理な$\lambda$と指数群$\Q$を取った。
+K3の場合には同定理のFukaya圏に関する追加仮定を外せる。
+
+$\check{\mathcal X}_b$は同論文の重み付き射影stack内の超曲面である。
+標数零ではADE解消との比較を通じてK3曲面の圏として解釈できる。
+重みを割る正標数ではstackと解消schemeとの比較を別に指定する必要がある。
+
+生成性は体上への特殊化後に証明される。
+従って全$R_A$上のrelative Fukaya圏と普遍K3族のperfect圏が同値、
+という主張ではない。
+また\cite[Theorem B]{GHHPS}のHodge理論的な平坦座標との同定は、
+cyclic open--closed写像等の追加仮定を含む。
+Theorem Cと同じ無条件性を付与しない。
+
+\subsection{細分の有限証明書}
+四頂点では$\lambda=1$、各辺の格子内点では
+\[
+ \lambda(A+t(V-A))=1-\epsilon_Vt(1-t),\qquad
+ (\epsilon_B,\epsilon_C,\epsilon_D)=(10^{-1},10^{-3},10^{-6})
+\]
+とする。添付の\texttt{scripts/verify\_e12\_triangulation.py}は
+全候補三角形を列挙し、支持函数の厳密不等式、各facetの被覆、
+MPCSに必要な境界錐の滑らかさを検証する。
+最大錐は$22$個、正規化体積の分布は
+\[
+ \#\{\mathrm{vol}=1\}=8,\qquad
+ \#\{\mathrm{vol}=2\}=8,\qquad
+ \#\{\mathrm{vol}=3\}=6.
+\]
+総体積は$42$、最小の厳密支持差は$1/2000000$、
+$\lcm(\lambda)=6$である。
+これは標数$7$でもTheorem Cのstack版が適用できるchamberを与える。
+標数$2,3$が全chamberで不可避であるとは主張しない。
+標数$7$の解消schemeとの導来比較は本稿では行わない。
+
+\section{整保型形式環の定義と比較問題}
+群とlevelを固定した正規な整直交Shimura模型の
+トロイダルコンパクト化$\overline{\mathscr S}$と、
+重み一のHodge直線束$\lambda$を用いて
+\[
+ M_\bullet^{\mathrm{geom}}(\Z)
+       =\bigoplus_{k\ge0}H^0(\overline{\mathscr S},\lambda^{\otimes k})
+\]
+と定義する。GSpin模型から$\Gamma$へ移る際のlevel、有限群降下、
+characterの整直線束を指定する必要がある。
+Howard--Madapusi Pera \cite[\S1.1,\S6,\S8]{HMP}
+は整直交Shimura模型、重み一の直線束、整$q$展開を扱う。
+座標に現れる$2,3,7$をそのまま自己双対格子$L$のShimura模型の悪い還元の素数と解釈してはいけない。
+
+標準整cuspとHodge自明化を固定し、
+必要なcuspでのFourier係数の整性からも具体的に定義できる。
+$L=2U\perp E_8(-1)$のtube座標では
+\[
+ f(\tau,z,\omega)
+ =\sum_{\substack{n,m\ge0,\ \ell\in E_8\\2nm-(\ell,\ell)\ge0}}
+ c_f(n,\ell,m)e^{2\pi i(n\tau+(\ell,z)+m\omega)}
+\]
+の係数に$c_f(n,\ell,m)\in\Z$を課す。
+幾何学的定義との一致には$q$展開原理と自明化の比較を使用する。
+
+characterを含める場合はdeterminant直線束$\varepsilon$を用いて
+$\bigoplus_{k,e=0,1}H^0(\lambda^k\otimes\varepsilon^e)$を考える。
+標数$2$では符号表現による分解を平均化で行えないため、
+式\eqref{eq:char}を同じ係数で$\Z$へ移すことは比較の証明にならない。
+
+以後の$\mathcal R$は明示的なWeierstrass不変式環である。
+複素ファイバーは\eqref{eq:complex}を与えるが、
+この環と上記の整保型形式環の一致は本稿では証明しない。
+
+\section{Weierstrass不変式環と有限生成性}
+$B=\Z[1/6]$とし、
+$f(x)=\sum_{i=0}^4a_ix^i$、$g(x)=x^7+\sum_{j=0}^6b_jx^j$を考える。
+係数環$S=B[a_0,\ldots,a_4,b_0,\ldots,b_6]$に
+\[
+ \deg a_i=28-6i,\qquad\deg b_j=42-6j
+\]
+を入れる。$x\mapsto x+s$による$\Ga$作用の不変式環を
+$\mathcal R=S^{\Ga}$と定める。
+
+\begin{proposition}\label{prop:slice}
+$\mathcal R[1/7]\simeq\Z[1/42][t_w\mid w\in\mathbf w]$である。
+\end{proposition}
+\begin{proof}
+$b_6$は$b_6+7s$へ移るため$s=-b_6/7$により一意に$b_6=0$にできる。
+残る$f$の五係数と$g$の六係数の重みは$\mathbf w$である。
+座標変換とその逆は$\Z[1/42]$上で定義されるので、
+係数空間は$\Ga$と十一変数のsliceとの積である。
+\end{proof}
+
+\begin{theorem}\label{thm:finite}
+$\mathcal R$は$B$上有限表示であり、
+\[
+ \mathcal R\simeq B[d_2,\ldots,d_7,c_0,\ldots,c_4]^{\mathfrak S_7},
+ \qquad \deg d_i=6,\quad\deg c_j=28-6j.
+\]
+$d_1=0$とおくと、置換$\sigma$の作用は
+\begin{align*}
+ d_i&\longmapsto d_{\sigma(i)}-d_{\sigma(1)},\\
+ c_j&\longmapsto\sum_{k=j}^4\binom{k}{j}c_kd_{\sigma(1)}^{\,k-j}
+\end{align*}
+である。
+\end{theorem}
+\begin{proof}
+$g(x)=\prod_{i=1}^7(x-r_i)$とし、
+$S'=B[a_0,\ldots,a_4,r_1,\ldots,r_7]$を取る。
+対称多項式の基本定理により$S=(S')^{\mathfrak S_7}$である。
+$\Ga$作用は$r_i\mapsto r_i-s$、$f(x)\mapsto f(x+s)$と持ち上がり、
+$\mathfrak S_7$と可換する。
+$d_i=r_i-r_1$、$c_j=[x^j]f(x+r_1)$とすれば
+\[
+ S'=B[r_1,d_2,\ldots,d_7,c_0,\ldots,c_4]
+\]
+で、$\Ga$は$r_1$だけを平行移動する。
+不変操作を交換して表示を得る。
+置換の式は原点を$r_1$から$r_{\sigma(1)}$へ移すことで従う。
+
+有限生成性も直接従う。
+十一座標それぞれを$z$とし、軌道多項式
+$\prod_{\sigma\in\mathfrak S_7}(T-\sigma z)$の全係数が生成する
+$B$代数を$C$とする。
+$C$は有限生成のNoether環であり、全座標が$C$上整なので
+十一変数の多項式環は$C$上有限加群である。
+不変部分も$C$部分加群として有限生成である。
+従って$\mathcal R$は$B$上有限生成であり、Noether性から有限表示である。
+\end{proof}
+軌道多項式から有限加群表示を作り、各置換との差の写像の核を計算し、
+積の関係を求めれば有限表示を得る。
+ただし$\mathfrak S_7$の位数は$5040$なので素朴な手順は非常に大きい。
+本稿は全生成元・関係式のリストを計算したものではない。
+
+\section{重み20の算術的な生成元}
+$a=a_4,b=a_3,e=a_2,c=b_6,d=b_5$と略す。
+重みは$(4,10,16,6,12)$で、平行移動は
+\begin{align*}
+ a'&=a,& b'&=b+4as,& e'&=e+3bs+6as^2,\\
+ c'&=c+7s,& d'&=d+6cs+21s^2
+\end{align*}
+となる。次の式を定める。
+\begin{align}
+ J_{10}&=7b-4ac,&J_{12}&=7d-3c^2,\label{eq:low}\\
+ H_{16}&=7e-3bc+2ad,&K_{20}&=3b^2-8ae.\label{eq:k20}
+\end{align}
+直接代入により、すべて$\mathcal R$に属する。
+
+\begin{theorem}\label{thm:49}
+$\mathcal R_+$を正の重みのイデアルとすると
+\[
+ (\mathcal R_+/\mathcal R_+^2)_{20}\simeq B/(49),
+\]
+その生成元は$[K_{20}]$である。
+特に$\mathcal R$は$B$上の正の重みを持つ変数からなる多項式環ではない。
+\end{theorem}
+\begin{proof}
+小さい重みの単項式を列挙し不変性を課すと、
+\begin{align*}
+ \mathcal R_2=\mathcal R_6&=0,&\mathcal R_4&=Ba,&\mathcal R_8&=Ba^2,\\
+ \mathcal R_{10}&=BJ_{10},&
+ \mathcal R_{12}&=Ba^3\oplus BJ_{12},&
+ \mathcal R_{16}&=Ba^4\oplus BaJ_{12}\oplus BH_{16}.
+\end{align*}
+重み$10$の単項式は$b,ac$だけで、
+$\alpha b+\beta ac$の不変性は$4\alpha+7\beta=0$と同値である。
+重み$16$で$a^4$を除く単項式は$e,bc,ad,ac^2$で、
+係数$u,v,w,z$の条件は
+$3u+7v=0$、$4v+6w+14z=0$となる。
+$3$は$B$で可逆なので、解は$H_{16},aJ_{12}$の$B$線形結合である。
+これらは微分条件だが、$B\subset\Q$かつ全係数環がtorsion-freeなので、
+特性零での不変性と合わせて群作用の不変性に同値である。
+
+重み$20$の全単項式は
+$a^5,a^2c^2,a^2d,abc,ae,b^2$である。
+$a^5$以外の係数を$\beta,\gamma,\delta,\epsilon,\zeta$とすると、
+条件は
+\[
+ 14\beta+6\gamma+4\delta=0,\qquad
+ 7\delta+3\epsilon+8\zeta=0.
+\]
+$3$を可逆化して解けば
+\[
+ \mathcal R_{20}
+ =Ba^5\oplus Ba^2J_{12}\oplus BaH_{16}\oplus BK_{20}
+\]
+を得る。
+
+重み$20$を正の重みに分けた非零の積は$4+16,8+12,10+10$から来るため
+\[
+ (\mathcal R_+^2)_{20}
+ =B\langle a^5,a^2J_{12},aH_{16},J_{10}^2\rangle.
+\]
+一方、直接展開によって
+\begin{equation}
+ 49K_{20}=3J_{10}^2-56aH_{16}+16a^2J_{12} \label{eq:49}
+\end{equation}
+となる。$3$は単元なので、上の基底に関して分解可能部分で割った商は
+$B/(49)$である。多項式環の非分解元加群は基礎環上自由なので最後の結論を得る。
+\end{proof}
+
+\begin{remark}
+$\mathcal R$自体は$B$上torsion-freeである。
+位数$49$のtorsionが現れるのは非分解元商であり、環に$7$-torsionがあるとは主張していない。
+\end{remark}
+さらに$J_{20}=7b^2-8abc+a^2c^2+3a^2d$とおくと
+\[
+ 7J_{20}=J_{10}^2+3a^2J_{12},\qquad
+ 7K_{20}=3J_{20}-8aH_{16}+a^2J_{12}
+\]
+である。整係数飽和が一段で済まないことが分かる。
+$7$を可逆化したsliceでは$K_{20}=3t_{10}^2-8t_4t_{16}$は分解可能になる。
+楕円曲線の$c_4^3-c_6^2=1728\Delta$と同様、
+有理数上で分解可能な式が整環では追加生成元を必要とする現象である。
+
+\section{全整数上の候補と未解決の比較}
+$2,3$では一般Weierstrass方程式
+\[
+ z^2+A_1(x)yz+A_3(x)z
+ =y^3+A_2(x)y^2+A_4(x)y+A_6(x)
+\]
+を用いる。次数上限は$(1,2,3,4,7)$、$[x^7]A_6=1$とする。
+係数は$21$個で、$[x^j]A_i$の重みは$7i-6j$である。
+変換群$\mathbf G$を
+\[
+ x\mapsto x+r,\qquad y\mapsto y+\rho(x),\qquad
+ z\mapsto z+\sigma(x)y+\tau(x)
+\]
+で定める。ただし$\deg\rho\le2,\deg\sigma\le1,\deg\tau\le3$で、
+パラメータ数は$1+3+2+4=10$である。
+最高次係数が単元$\ell$なら
+$x'=\ell x,y'=\ell^2y,z'=\ell^3z$によってmonicにでき、根は不要である。
+
+これにより
+$\mathcal R_{\Z}^{W}=\Z[\text{上記21係数}]^{\mathbf G}$
+という全整数上の候補を得る。
+$2,3$を可逆化すれば平方完成と立方の二次項除去により$\mathcal R$に帰着し、
+さらに$7$を可逆化すれば命題\ref{prop:slice}となる。
+ただし標数$2,3$のwild fiber、準楕円K3、同時解消を含む
+正しい偏極K3 stackの同定、およびこの全整数環の有限生成・全表示は未証明である。
+
+次の核心は
+\[
+ \mathcal R_{\Z}^{W}
+ \quad\longleftrightarrow\quad
+ \bigoplus_k H^0(\overline{\mathscr S},\lambda^k)
+ \quad\longleftrightarrow\quad
+ \{\text{整Fourier展開を持つ保型形式}\}
+\]
+の比較である。Hodge束、反射因子上のstack構造、
+垂直因子と境界での延長を確認する必要がある。
+$\Z_{(7)}$上の比較が成立すれば、定理\ref{thm:49}は
+整保型形式環の重み$20$の算術的生成元の定理になる。
+現在はその条件付き帰結として位置付ける。
+
+\begin{thebibliography}{GHHPS}
+\bibitem[LP]{LP}
+Y. Lekili and T. Perutz,
+\emph{Arithmetic mirror symmetry for the 2-torus},
+arXiv:1211.4632v1 (2012).
+\url{https://arxiv.org/abs/1211.4632}.
+確認箇所：Introduction, \S5, \S9.
+\bibitem[LU]{LU}
+Y. Lekili and K. Ueda,
+\emph{Homological mirror symmetry for Milnor fibers via moduli of
+$A_\infty$-structures},
+arXiv:1806.04345v5 (2022).
+\url{https://arxiv.org/abs/1806.04345}.
+確認箇所：\S1.6, \S1.8, Example 2.2, \S3.5, Theorem 1.6.
+\bibitem[HU]{HU}
+K. Hashimoto and K. Ueda,
+\emph{The ring of modular forms for the even unimodular lattice of signature (2,10)},
+arXiv:1406.0332.
+\url{https://arxiv.org/abs/1406.0332}.
+確認箇所：Corollary 1.2, \S3, \S6.
+\bibitem[DKW]{DKW}
+C. Dieckmann, A. Krieg and M. Woitalla,
+\emph{The graded ring of modular forms on the Cayley half-space of degree two},
+arXiv:1707.05029v4 (2017).
+\url{https://arxiv.org/abs/1707.05029}.
+確認箇所：Theorem 3.1, Theorem 4.3, \S5.
+\bibitem[GHHPS]{GHHPS}
+S. Ganatra, A. Hanlon, J. Hicks, D. Pomerleano and N. Sheridan,
+\emph{Integrality of mirror maps and arithmetic homological mirror symmetry
+for Greene--Plesser mirrors},
+arXiv:2312.01949v3 (2024).
+\url{https://arxiv.org/abs/2312.01949}.
+確認箇所：Theorems B,C, Definitions 1.7,1.10, Proposition 3.5, \S1.4.
+\bibitem[HMP]{HMP}
+B. Howard and K. Madapusi Pera,
+\emph{Arithmetic of Borcherds products},
+arXiv:1710.00347v2 (2020).
+\url{https://arxiv.org/abs/1710.00347}.
+確認箇所：\S1.1, \S6, \S8.
+\end{thebibliography}
+\end{document}
+
