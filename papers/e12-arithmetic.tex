@@ -16,7 +16,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の算術ミラー対称性と整Weierstrass不変式}
-\author{}\date{2026年12月11日\quad v0.1}
+\author{}\date{2026年12月11日\quad v0.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -24,6 +24,10 @@ $U\perp E_8(-1)$偏極K3に対する算術的ホモロジカル・ミラー対�
 既存のGreene--Plesser型の算術的HMS定理の適用と、整数上の全族の圏同値との違いを記す。
 一方、$\Z[1/6]$上の自然なWeierstrass係数の平行移動不変式環について、
 有限生成性、$7$を可逆化した後の十一変数多項式表示、および重み$20$の非分解元商が$\Z[1/6]/49$となることを証明する。
+さらに標数$7$の特殊ファイバーの有限正規化を決定し、導手の明示元、
+普遍的同相性、頂点以外にも残る非正規性を証明する。
+整係数の二つのsliceと有限停止する$7$飽和算法を与え、
+標数$2,3,7$のHasse--Witt係数の非持上げを計算する。
 この不変式環と正準的な整保型形式環との比較は未証明であり、
 全整数上の生成元・関係式の決定は本稿の結論に含めない。
 初等的な不変式の計算の先行性は未確認である。
@@ -47,9 +51,19 @@ $\Z[[q]]$上の比較へ拡張するには、整係数の変形理論と生成�
 
 本稿では複素保型環を既知結果として使い、整係数の形式的部分圏比較と
 良い標数のNovikov体上のHMSに既存定理を適用する。
-不変式の有限生成性と重み$20$の構造には完全な初等的証明を与える。
+不変式の有限生成性と重み$20$の構造、標数$7$の正規化と導手、
+有限停止算法には初等的証明を与える。
+正規化の差はHasse不変量が消える部分に支持され、
+非零の平行移動安定化群を持つ点で実際に消えない。
+この算術的な差を、整保型環と特殊ファイバーの切断環との比較へ結び付けることを目指す。
 整周期比較、全整数上の保型環の全表示、整数上の全族HMSは未完成である。
-「計算による確認」は添付の有限な厳密演算を指し、形式証明器は使用していない。
+「計算による確認」はリポジトリの有限な厳密演算を指し、形式証明器は使用していない。
+
+Huang--Lian--Yau--Yu \cite[\S2]{HLYY}はHasse--Witt行列と周期の係数公式を扱う。
+本稿では重み付きProjに直接適用できる局所コホモロジーの証明を記す。
+Cao--Elmi--Movasati \cite[Introduction, Conjectures 1--3]{CEM}も
+Calabi--Yau modular forms、整模型、Hasse不変量の比較を論じるが、
+一般の比較は予想であり、本稿の整直交保型形式環の同定を代替するものではない。
 
 \section{既知の複素保型形式環}
 $\mathbf w=(4,10,12,16,18,22,24,28,30,36,42)$とおく。
@@ -193,7 +207,7 @@ $L=2U\perp E_8(-1)$のtube座標では
 幾何学的定義との一致には$q$展開原理と自明化の比較を使用する。
 
 characterを含める場合はdeterminant直線束$\varepsilon$を用いて
-$\bigoplus_{k,e=0,1}H^0(\lambda^k\otimes\varepsilon^e)$を考える。
+$\bigoplus_{\substack{k\ge0\\e\in\{0,1\}}}H^0(\lambda^k\otimes\varepsilon^e)$を考える。
 標数$2$では符号表現による分解を平均化で行えないため、
 式\eqref{eq:char}を同じ係数で$\Z$へ移すことは比較の証明にならない。
 
@@ -261,6 +275,17 @@ $C$は有限生成のNoether環であり、全座標が$C$上整なので
 積の関係を求めれば有限表示を得る。
 ただし$\mathfrak S_7$の位数は$5040$なので素朴な手順は非常に大きい。
 本稿は全生成元・関係式のリストを計算したものではない。
+
+\begin{proposition}\label{prop:normal-flat}
+$\mathcal R$は正規で$B$上平坦である。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:finite}の十一変数の多項式環は正規である。
+その不変式環の分数体の元が不変式環上整なら、多項式環にも属し、
+不変性から元の不変式環に属す。
+また$\mathcal R\subset S$は$B$上torsion-freeであり、
+$B$が主イデアル整域なので平坦である。
+\end{proof}
 
 \section{重み20の算術的な生成元}
 $a=a_4,b=a_3,e=a_2,c=b_6,d=b_5$と略す。
@@ -343,7 +368,297 @@ $7$を可逆化したsliceでは$K_{20}=3t_{10}^2-8t_4t_{16}$は分解可能に�
 楕円曲線の$c_4^3-c_6^2=1728\Delta$と同様、
 有理数上で分解可能な式が整環では追加生成元を必要とする現象である。
 
-\section{全整数上の候補と未解決の比較}
+\section{素数7の整sliceと特殊ファイバーの正規化}
+本節では$B=\Z[1/6]$、$S=B[a_0,\ldots,a_4,b_0,\ldots,b_6]$、
+$\mathcal R=S^{\Ga}$とし、$a=a_4,b=a_3,c=b_6,d=b_5,E=b_4$と略す。
+\[
+ J=7d-3c^2,\qquad I=49E-35cd+10c^3,\qquad
+ U=-42E+31cd-9c^3
+\]
+とおく。$J,I$は重み$12,18$の不変式である。
+
+\begin{proposition}\label{prop:integral-slices}
+$a$および$J$を可逆化した領域は整係数のsliceを持つ。
+具体的に$v=b/(4a)$とし、
+\[
+ \alpha_i=[x^i]f(x-v),\qquad \beta_j=[x^j]g(x-v)
+\]
+とおけば$\alpha_3=0$で、
+\[
+ \mathcal R[a^{-1}]
+ =B[a,a^{-1},\alpha_2,\alpha_1,\alpha_0,\beta_6,\ldots,\beta_0].
+\]
+一方、$U$は
+\[
+ U(x+s)=U+sJ,\qquad 7U=cJ-6I
+\]
+を満たすため、
+\[
+ \mathcal R[J^{-1}]\simeq (S/(U))[J^{-1}],\qquad
+ S[J^{-1}]\simeq\mathcal R[J^{-1}][U/J].
+\]
+両領域は$B$上滑らかである。従って$\operatorname{Spec}\mathcal R\to\operatorname{Spec}B$
+の非滑らか locusは$V(7,a,J)$に含まれる。
+\end{proposition}
+\begin{proof}
+$q=v$または$q=U/J$とすると、いずれも平行移動によって$s$だけ増える。
+この座標だけを動かす座標変換を$f(x-q),g(x-q)$によって得る。
+逆変換は正規化した多項式へ$x+q$を代入する操作である。
+$a$の場合は明示した十一変数の多項式環になる。
+$J$の場合は$U=0$というsliceを得る。
+
+$U$の式は直接代入で検証できる。
+微分によっても$D(U)=J,D(J)=0$となり、
+$B\subset\Q$かつ$S$がtorsion-freeなので上の群作用の式が従う。
+$\partial U/\partial E=-42$は標数$7$以外では単元である。
+標数$7$では$J=-3c^2$を可逆化しているので$c$は単元であり、
+$\partial U/\partial d=31c$が単元となる。
+従ってこの超曲面も滑らかである。
+$7$を可逆化した領域は既知の十一変数多項式環なので最後の主張を得る。
+\end{proof}
+
+\subsection{正規化とconductor}
+$\overline{\mathcal R}=\mathcal R/7\mathcal R$とし、
+根を使った十一変数の多項式環を
+$D=B[d_2,\ldots,d_7,u_0,\ldots,u_4]$と書く。
+ここで$d_1=0$、$d_i=r_i-r_1$、$u_j=[x^j]f(x+r_1)$である。
+$\mathcal R=D^{\mathfrak S_7}$であった。
+
+\begin{theorem}\label{thm:special-normalization}
+$\overline{\mathcal R}$は整域であり、その整閉包は
+\[
+ \widetilde{\mathcal R}_7
+ =(D/7D)^{\mathfrak S_7}
+ \simeq (S/7S)^{\Ga}
+\]
+である。この整閉包は$\overline{\mathcal R}$上有限で、
+\[
+ h^7\in\overline{\mathcal R}\quad
+ (h\in\widetilde{\mathcal R}_7),\qquad
+ \overline J\,\widetilde{\mathcal R}_7\subset\overline{\mathcal R}
+\]
+が成り立つ。
+従って正規化射は有限双有理な普遍的同相写像であり、
+剰余体拡大の純非分離指数は高々一である。
+正規化の差は$V(\overline a,\overline J)$に支持される。
+\end{theorem}
+\begin{proof}
+$r\in\mathcal R$が$7D$に属すれば、$r/7\in D$は不変であるから
+$r\in7\mathcal R$である。従って
+$\overline{\mathcal R}\hookrightarrow D/7D$であり、これは整域である。
+根と平行移動による不変操作の交換は任意の標数で有効なので、
+$(D/7D)^{\mathfrak S_7}\simeq(S/7S)^{\Ga}$を得る。
+有限群の不変式環なので$\widetilde{\mathcal R}_7$は正規である。
+軌道多項式により$D$は$\mathcal R$上有限で、
+$D/7D$は$\overline{\mathcal R}$上有限である。
+Noether性によりその部分加群$\widetilde{\mathcal R}_7$も有限となる。
+命題\ref{prop:integral-slices}の$a$-sliceは標数$7$でも有効なので、
+\[
+ \overline{\mathcal R}[a^{-1}]
+ =\widetilde{\mathcal R}_7[a^{-1}].
+\]
+従って分数体が一致し、正規性と整性から整閉包であることが従う。
+
+$h\in\widetilde{\mathcal R}_7$を$F\in D$へ持ち上げ、
+位数$7$のSylow部分群$P\subset\mathfrak S_7$を取る。
+$N_P(F)=\prod_{p\in P}pF$は$P$不変なので、
+\[
+ 6\sum_{g\in\mathfrak S_7/P}gN_P(F)\in\mathcal R.
+\]
+標数$7$への還元は$6\cdot720h^7=h^7$である。
+有限整射で各元の七乗が基礎環に入ることから、
+正規化射はradicialかつ全射、従って普遍的同相写像となる。
+
+conductorについては、$e_2(d_1,\ldots,d_7)$の全置換群によるtraceを計算する。
+根$r_i$を原点とした時の$x^5$係数は
+$d+6cr_i+21r_i^2$である。
+$\sum r_i=-c$、$\sum r_i^2=c^2-2d$より、七つの原点の和は
+\[
+ 7d-6c^2+21(c^2-2d)=-5J.
+\]
+各原点は全traceに$6!$回現れるので
+\[
+ \operatorname{Tr}_{\mathfrak S_7}(e_2(d))=-3600J.
+\]
+$h$の持ち上げ$F$について
+$\operatorname{Tr}_{\mathfrak S_7}(Fe_2(d))$を取ると、
+還元は$-3600\overline J h$である。
+$-3600$は標数$7$で単元なので$\overline J h\in\overline{\mathcal R}$を得る。
+$a$-sliceによる同一視と合わせると支持の主張が従う。
+\end{proof}
+
+\subsection{原点以外にも残る不変式の非持上げ}
+$c\in\widetilde{\mathcal R}_7$は
+\[
+ \overline J=4c^2,\qquad \overline I=3c^3,
+ \qquad c=6\overline I/\overline J
+\]
+を満たすが、$\mathcal R_6=0$なので
+$c\notin\overline{\mathcal R}$である。
+従って$\overline{\mathcal R}$はseminormalでない。
+
+\begin{proposition}\label{prop:unbounded-nonlifting}
+$P=\operatorname{Res}_x(f,g)\in\mathcal R$とする。
+$\deg P=196$であり、すべての$N\ge0$について
+\[
+ \overline P^{\,N}c\notin\overline{\mathcal R}.
+\]
+従って$\widetilde{\mathcal R}_7/\overline{\mathcal R}$は
+アフィン錐の頂点だけには支持されず、
+非持上げは重み$196N+6$に無限に現れる。
+\end{proposition}
+\begin{proof}
+$f(x)=u$、すなわち$a_0=u,a_1=\cdots=a_4=0$へ特殊化する。
+この特殊化は$\Ga$同変で、$P$は$u^7$へ移る。
+仮に重み$196N+6$の$F\in\mathcal R$が
+$\overline P^{\,N}c$を持ち上げるなら、
+特殊化した$F$の$u^{7N}$係数はmonic septic単独の整平行移動不変式で、
+重み$6$を持ち、還元が$c$となる。
+しかしその重み$6$の多項式は$Bc$だけであり、
+$c\mapsto c+7s$なので不変式は零である。矛盾を得る。
+従って$[c]$は$\overline P$を可逆化しても消えない。
+\end{proof}
+
+\subsection{平行移動の安定化群による非正規性の検出}
+\label{subsec:wild-stabilizer}
+
+$B=\mathbf Z[1/6]$、$S=B[a_0,\ldots,a_4,b_0,\ldots,b_6]$、
+$\mathcal R=S^{\mathbf G_a}$ とし、
+$A=\mathcal R/7\mathcal R\subset \overline S=S/7S$ と書く。
+この包含は、$7u\in\mathcal R$ ならば
+$7(\delta(u)-u)=0$ と $S[s]$ の $B$-torsion-freeness から
+$u\in\mathcal R$ となることによる。
+$c=b_6\bmod7$ は $\overline S^{\mathbf G_a}$ の元である。
+
+\begin{proposition}\label{prop:wild-stabilizer}
+$k/\mathbf F_7$ を体拡大、$q\in\operatorname{Spec}\overline S(k)$ とする。
+ある $s_0\in k^\times$ による平行移動が $q$ を固定すると仮定する。
+このとき、任意の $h\in A$ に対して
+\[
+ hc\in A\quad\Longrightarrow\quad h(q)=0.
+\]
+従って $q$ の像に対応する素イデアル $\mathfrak p\subset A$ において、
+正規化と $A$ の商の $c$ の類は消えない。
+\end{proposition}
+\begin{proof}
+$h$ と $hc$ を持ち上げる不変式 $H,F\in\mathcal R$ を取る。
+$F-Hb_6\in7S$ なので、$F=Hb_6+7T$ を満たす $T\in S$ が存在する。
+群作用のcoactionを $\delta:S\to S[s]$ と書けば
+$\delta(b_6)=b_6+7s$ である。
+$F,H$ の不変性と $7$-torsion-freeness により
+\[
+ \delta(T)-T=-Hs
+\]
+を得る。標数 $7$ へ還元し、$(q,s_0)$ で評価する。
+$s_0$ は $q$ を固定するため左辺は零であり、
+$h(q)s_0=0$ から $h(q)=0$ となる。
+
+もし $c\in A_{\mathfrak p}$ なら、
+$h\notin\mathfrak p$ かつ $hc\in A$ となる $h\in A$ が存在し、
+上の結論に矛盾する。
+ここで $c$ は $A$ 上整で、$A$ と同じ分数体に属する。
+実際、$J_{12}=7b_5-3b_6^2$ および
+$I_{18}=49b_4-35b_6b_5+10b_6^3$ は整不変式であり、
+\[
+ c^2=2\overline J_{12},\qquad
+ c=6\frac{\overline I_{18}}{\overline J_{12}}
+ \quad\text{in }\operatorname{Frac}(A)
+\]
+である。
+従って $A_{\mathfrak p}$ は正規でない。
+\end{proof}
+
+具体的に $k=\overline{\mathbf F}_7$ 上で
+\[
+ f(x)=1,\qquad g(x)=x^7+x
+\]
+という点 $q$ を取る。
+$s_0^6=-1$ を満たす非零元による平行移動はこの点を固定する。
+整不変式
+\[
+ P=\operatorname{Res}_x(f,g),\qquad
+ D_g=\operatorname{Disc}_x(g)
+\]
+は重み $196,252$ を持ち、この点では
+\[
+ P(q)=1,\qquad D_g(q)=-1
+\]
+である。
+従って $A[1/P]$ と $A[1/D_g]$ はいずれも正規でなく、
+非正規性は次数付きaffine coneの頂点以外にも存在する。
+同じことは穿孔coneの $\mathbf G_m$ 商stackの正規性についても成り立つ。
+
+\begin{remark}
+この結論をcoarse scheme $\operatorname{Proj}A$ の非正規性と同一視してはいけない。
+その標準開集合の環は $A[1/P]_0$ であり、
+重み $6$ の $c$ が $A[1/P]$ に属さないことだけでは
+次数零部分の非正規性は従わない。
+本稿ではこの命題から $\operatorname{Proj}A$ の非正規性を主張しない。
+\end{remark}
+
+
+\section{全表示へ至る有限停止算法}
+二つの明示的な整sliceから、共通の分数体内で
+\[
+ \mathcal R=\mathcal R[1/7]\cap\mathcal R[a^{-1}]
+\]
+を得る。実際、右辺は
+$S[1/7]\cap S[a^{-1}]=S$に入り、
+$7$を可逆化して不変な$S$の元は$S$でも不変である。
+
+より直接的な算法のために
+\[
+ F_i=\sum_{k=i}^4\binom{k}{i}a_k(-c)^{k-i}7^{4-k}
+ \quad(0\le i\le4),
+\]
+\[
+ G_j=\sum_{k=j}^7\binom{k}{j}b_k(-c)^{k-j}7^{7-k}
+ \quad(0\le j\le5),\qquad b_7=1
+\]
+を取る。$1\le j\le5$では$G_j$を$7$で割るとprimitiveな整係数多項式となる。
+正確には$\widehat G_0=G_0$、$\widehat G_j=G_j/7$ $(1\le j\le5)$とし、
+\[
+ A_0=B[F_0,\ldots,F_4,\widehat G_0,\ldots,\widehat G_5]
+\]
+と定める。特に$\widehat G_5=J$、$\widehat G_4=I$である。
+いずれも平行移動不変で、$7$を可逆化すればdepressed septicの独立な係数になるので、
+$A_0$は十一変数の多項式環であり
+\[
+ A_0[1/7]=\mathcal R[1/7],\qquad
+ \mathcal R=A_0[1/7]\cap S
+\]
+である。
+
+\begin{proposition}\label{prop:saturation-algorithm}
+$A_n\subset S$から
+$\ker(A_n/7A_n\to S/7S)$の有限個のイデアル生成元を計算し、
+持ち上げ$h_1,\ldots,h_m\in A_n$を取って
+\[
+ A_{n+1}=A_n[h_1/7,\ldots,h_m/7]\subset S
+\]
+とする反復は、有限回で$\mathcal R$に到達する。
+停止は上の核が零になることで判定できる。
+\end{proposition}
+\begin{proof}
+新たに加える元は$S$に属し、特性零で不変なので整係数でも不変である。
+核が零なら$A_n\cap7S=7A_n$であるから、
+$7^m r\in A_n,r\in S$を順に$7$で割って$r\in A_n$を得る。
+従ってこの時$A_n=A_0[1/7]\cap S=\mathcal R$である。
+
+一般にも$\bigcup_n A_n=A_0[1/7]\cap S$である。
+$7^m r\in A_0$を一段ずつ割る際、核のイデアル生成元の持ち上げを使えば
+商が次の代数に属すからである。
+$\mathcal R$の有限個の$B$代数生成元は、すべてある有限段階$A_N$に入る。
+従って反復は有限回で停止する。
+各段階の核、持ち上げ、関係式は有限な消去計算・加群計算で求まる。
+\end{proof}
+
+この命題は有限停止する全表示の算法を与えるが、
+全段階の実行や最小生成元数・生成次数上界の決定ではない。
+最初の飽和には$F_2=7H_{16}-2aJ$から
+$H_{16}=(F_2+2aJ)/7$を加える操作が含まれる。
+
+\section{全整数上の模型とHasse--Witt係数}
 $2,3$では一般Weierstrass方程式
 \[
  z^2+A_1(x)yz+A_3(x)z
@@ -369,19 +684,147 @@ $2,3$を可逆化すれば平方完成と立方の二次項除去により$\math
 ただし標数$2,3$のwild fiber、準楕円K3、同時解消を含む
 正しい偏極K3 stackの同定、およびこの全整数環の有限生成・全表示は未証明である。
 
-次の核心は
+\subsection{重み付き超曲面のFrobenius係数}
+一般Weierstrass方程式を左辺へ移し、重み付き斉次式を$F$とする。
+$\deg(w,x,y,z)=(1,6,14,21)$、$\deg F=42$である。
+
+\begin{proposition}\label{prop:hasse-coefficient}
+任意の標数$p$の体$k$について
+$Y=\operatorname{Proj} k[w,x,y,z]/(F)$の$H^2(Y,\mathcal O_Y)$は一次元であり、
+自然な\v{C}ech基底に対するFrobenius係数は
 \[
- \mathcal R_{\Z}^{W}
- \quad\longleftrightarrow\quad
- \bigoplus_k H^0(\overline{\mathscr S},\lambda^k)
- \quad\longleftrightarrow\quad
- \{\text{整Fourier展開を持つ保型形式}\}
+ \operatorname{Ha}_p=[(wxyz)^{p-1}]F^{p-1}
 \]
-の比較である。Hodge束、反射因子上のstack構造、
-垂直因子と境界での延長を確認する必要がある。
-$\Z_{(7)}$上の比較が成立すれば、定理\ref{thm:49}は
-整保型形式環の重み$20$の算術的生成元の定理になる。
-現在はその条件付き帰結として位置付ける。
+である。$Y$が正規、有理特異点の解消$X\to Y$が滑らかなK3曲面なら、
+この係数は$H^2(X,\mathcal O_X)$のFrobenius係数でもある。
+\end{proposition}
+\begin{proof}
+$S_0=k[w,x,y,z]$、$\mathfrak m=(w,x,y,z)$とおく。
+$0\to S_0(-42)\xrightarrow{F}S_0\to S_0/(F)\to0$と、
+多項式環の中間局所コホモロジーの消滅から
+\[
+ H^2(Y,\mathcal O_Y)\simeq
+ H^4_{\mathfrak m}(S_0)_{-42}
+ =k\cdot\eta,\qquad \eta=1/(wxyz)
+\]
+を得る。最後の等式は$42=1+6+14+21$による。
+この同型の下でFrobeniusは$\eta\mapsto F^{p-1}\eta^p$である。
+分母のすべての指数が正になる項だけがtop \v{C}ech cohomologyに残り、
+重みの等式から分子の単項式は$(wxyz)^{p-1}$に限られる。
+有理特異点の解消では$R\pi_*\mathcal O_X=\mathcal O_Y$なので、
+$H^2(\mathcal O)$とFrobeniusは解消前後で一致する。
+\end{proof}
+
+以下のordinaryという解釈では、命題\ref{prop:hasse-coefficient}の
+K3解消の仮定を課す。完全体上のK3曲面では、
+$H^2(\mathcal O)$のFrobeniusが非零であることは高さ一、すなわちordinaryと同値である
+\cite[Theorem 5.1, Corollary 5.2]{vdGK}。
+非ordinaryからsupersingularまでを結論することはしない。
+
+\subsection{標数七とordinary locus}
+命題\ref{prop:slice}の短い模型の符号
+$F=z^2+y^3+fy+g$を使い、$c=[x^6]g$とする。
+$F^6$から$(wxyz)^6$を得るには、$z^2$を三回、$y^3$を二回、
+$cx^6w^6$を一回選ぶしかない。従って
+\[
+ \operatorname{Ha}_7=\frac{6!}{3!2!1!}c=4c\quad\pmod7.
+\]
+$F=z^2-y^3-fy-g$の符号では$3c$となる。
+従ってK3 locusでは$c\ne0$がordinary条件であり、
+$\overline J=4c^2$を可逆化した領域である。
+定理\ref{thm:special-normalization}により、この領域では
+$\mathcal R/7$とその正規化が一致する。
+
+$\mathcal R_6=0$なので、Hasse係数$c$は整不変式から同じ重みで持ち上がらない。
+特に$x^6$項を消した十一係数族は、標数$7$ではordinaryなK3を含まない。
+これは複素数上の座標の単なる還元では全算術族を捉えられないことを示す。
+
+\subsection{標数二・三の低重み非持上げ}
+一般Weierstrass方程式の符号
+\[
+ F=z^2+A_1yz+A_3z-y^3-A_2y^2-A_4y-A_6
+\]
+に戻る。$u=[x]A_1(x,1)$、$v=[x^2]A_2(x,1)$とおく。
+重みはそれぞれ$1,2$で、命題\ref{prop:hasse-coefficient}から
+\[
+ \operatorname{Ha}_2=u,\qquad
+ \operatorname{Ha}_3=u^2-2v=u^2+v\pmod3
+\]
+を得る。二つ目は$(A_1yz)^2$と$2z^2(-A_2y^2)$の寄与である。
+
+これらはmodulo $p$の全変換群$\mathbf G$の不変式でもある。
+実際、$y=Y+\rho$、$z=Z+\sigma Y+\tau$によって
+\[
+ A_1'=A_1+2\sigma,\qquad
+ A_2'=A_2+3\rho-A_1\sigma-\sigma^2,
+\]
+従って$B_2=A_1^2+4A_2$は$B_2'=B_2+12\rho$を満たす。
+$x$の平行移動は$A_1,B_2$の最高次係数を変えないので結論する。
+
+一方、$(\mathcal R_{\Z}^{W})_1=(\mathcal R_{\Z}^{W})_2=0$である。
+重み一の多項式は$u$の倍数しかなく、$u\mapsto u+2\sigma_1$から零になる。
+重み二は$\alpha u^2+\beta v$だけで、
+$\rho_2$の平行移動から$3\beta=0$、次に$\sigma_1$から$4\alpha=0$となる。
+従って$\mathcal R_{\Z}^{W}\otimes\mathbb F_p$から
+標数$p$の係数不変式環への写像は、$p=2,3$で重み$p-1$において全射でない。
+
+この計算自体は全係数で成立するが、標数$2,3$の全ファイバーが
+正規で有理特異点のみを持つK3模型になるとは主張しない。
+全整数上の有限生成性や整保型形式環との比較も、この命題だけからは従わない。
+
+\section{整周期比較に必要な入力}
+Madapusi Pera \cite[Proposition 4.7, Theorem 4.8]{MP}
+は奇標数を含む準偏極K3の整周期写像を構成し、その\'{e}tale性を証明する。
+\cite[Proposition 4.11]{MP}は整de Rham比較とHodge直線の同定を与え、
+\cite[Corollary 4.15]{MP}の開埋込みは十分なprime-to-$p$ levelを入れた
+\emph{偏極}K3の部分に対する主張である。
+これらを本研究の$M$偏極模型へ適用するには、
+格子$M$の追加類を固定する部分、II*ファイバーの成分とchamber、
+解消からRDP模型への降下を合わせる必要がある。
+同論文だけから本研究の全係数環の同一視を引用することはしない。
+
+環の比較を余次元一へ還元する次の簡単な基準が有用である。
+\begin{proposition}\label{prop:vertical-criterion}
+$V$を離散付値環、$\pi$を一様化元とする。
+$A,B$を$V$上のNoether正規整域とし、
+$A[1/\pi]=B[1/\pi]$を共通の分数体内で同一視する。
+$\pi A,\pi B$が素イデアルであり、
+この同一視の下で$A_{(\pi)}=B_{(\pi)}$なら$A=B$である。
+\end{proposition}
+\begin{proof}
+正規Noether整域は高さ一の局所環の共通部分である。
+$\pi$を含む高さ一の素イデアルはそれぞれ$(\pi)$のみなので
+\[
+ A=A[1/\pi]\cap A_{(\pi)},\qquad
+ B=B[1/\pi]\cap B_{(\pi)}
+\]
+となる。
+\end{proof}
+
+本研究では$\mathcal R/7$が整域であることは既に確認できる。
+従って、適切な整保型形式環も正規で特殊ファイバーが整域となり、
+整Hodge束を合わせた周期比較が特殊ファイバーの一般点で
+同一の離散付値を与えれば、全環の比較が従う。
+ordinary locusはその一般点を調べるための具体的な入口である。
+以上の適用条件は、本稿では全て確認できているわけではない。
+
+\begin{remark}
+$\mathcal R/7$の非正規性だけでは、
+$\mathcal R$と整保型形式環の不一致は結論できない。
+整環の特殊ファイバーと、特殊ファイバー上のHodge束の切断環は
+一般には一致しないからである。
+実際、$V=\Z_{(7)}$上の平坦な整模型$\mathscr S/V$と直線束$\lambda$について
+\[
+ 0\to H^0(\mathscr S,\lambda^6)/7
+ \to H^0(\mathscr S_{\mathbb F_7},\lambda^6)
+ \to H^1(\mathscr S,\lambda^6)[7]\to0
+\]
+がある。
+Hasse切断が選んだコンパクト化へ延長し、標数零の重み六の切断が零なら、
+そのHasse切断は右辺の非零$7$-torsionを与える。
+コンパクト化への延長とWeierstrass模型との比較は別途証明する必要がある。
+\end{remark}
+
 
 \begin{thebibliography}{GHHPS}
 \bibitem[LP]{LP}
@@ -422,6 +865,31 @@ B. Howard and K. Madapusi Pera,
 arXiv:1710.00347v2 (2020).
 \url{https://arxiv.org/abs/1710.00347}.
 確認箇所：\S1.1, \S6, \S8.
+\bibitem[HLYY]{HLYY}
+A. Huang, B. Lian, S.-T. Yau and C. Yu,
+\emph{Hasse--Witt matrices, unit roots and period integrals},
+arXiv:1801.01189v1 (2018).
+\url{https://arxiv.org/abs/1801.01189}.
+確認箇所：Corollaries 2.3, 2.5, Remark 2.6.
+\bibitem[CEM]{CEM}
+J. Cao, M. Elmi and H. Movasati,
+\emph{Hasse--Witt invariants of Calabi--Yau varieties},
+arXiv:2603.03055v2 (2026).
+\url{https://arxiv.org/abs/2603.03055}.
+確認箇所：Introduction, Conjectures 1--3, \S2.
+\bibitem[vdGK]{vdGK}
+G. van der Geer and T. Katsura,
+\emph{On a stratification of the moduli of K3 surfaces},
+J. Eur. Math. Soc. 2 (2000), 259--290.
+DOI: 10.1007/s100970000021.
+\url{https://ems.press/content/serial-article-files/31479}.
+確認箇所：Theorem 5.1, Corollary 5.2.
+\bibitem[MP]{MP}
+K. Madapusi Pera,
+\emph{The Tate conjecture for K3 surfaces in odd characteristic},
+arXiv:1301.6326v3 (2014).
+\url{https://arxiv.org/abs/1301.6326}.
+確認箇所：Proposition 4.7, Theorem 4.8, Proposition 4.11, Corollary 4.15.
 \end{thebibliography}
 \end{document}
 
