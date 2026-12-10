@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Exact certificates for the first two complete 7-saturation steps.
+
+Python 3 + SymPy.  This computes complete kernels at stages 0 and 1 via
+monomial algebra presentations, constructs all required divided lifts in S,
+and proves that K20 is acquired at stage 2.  The second image has fraction
+field of transcendence degree 5, so A2 is not the full invariant ring.
+It does not compute the next kernel K2.
+"""
+from math import comb
+import sympy as sp
+
+aa = sp.symbols('a0:5')
+bb = sp.symbols('b0:7')
+coeff = aa + bb
+a, b, c, d = aa[4], aa[3], bb[6], bb[5]
+weights = tuple(28-6*i for i in range(5)) + tuple(42-6*j for j in range(7))
+F = [sp.expand(sum(comb(k,i)*aa[k]*(-c)**(k-i)*7**(4-k)
+                   for k in range(i,5))) for i in range(5)]
+G = [sp.expand(sum(comb(k,j)*(bb[k] if k<7 else 1)*(-c)**(k-j)*7**(7-k)
+                   for k in range(j,8))/(1 if j == 0 else 7))
+     for j in range(6)]
+
+def mod7(q, variables=coeff):
+    return sp.Poly(sp.expand(q), *variables, modulus=7).as_expr()
+
+def divide7(q):
+    p = sp.Poly(sp.expand(q), *coeff, domain=sp.ZZ)
+    assert all(int(v) % 7 == 0 for v in p.coeffs())
+    return sp.expand(q/7)
+
+def homogeneous(q, degree):
+    p = sp.Poly(q, *coeff, domain=sp.QQ)
+    assert all(sum(i*j for i,j in zip(m,weights)) == degree for m,v in p.terms())
+
+def check_toric_kernel(variables, images, parameters, proposed):
+    """Compare a proposed ideal with an independently eliminated map ideal."""
+    graph = sp.groebner([v-im for v,im in zip(variables,images)],
+                        *parameters,*variables, order='lex', modulus=7)
+    elim = [p.as_expr() for p in graph.polys
+            if not (p.as_expr().free_symbols & set(parameters))]
+    got = sp.groebner(proposed,*variables,order='lex',modulus=7)
+    expected = sp.groebner(elim,*variables,order='lex',modulus=7)
+    assert all(got.reduce(p)[1] == 0 for p in elim)
+    assert all(expected.reduce(p)[1] == 0 for p in proposed)
+    return len(expected.polys)
+
+X,Y,Z,W,P2,P3,P4,Q4,Q5,Q6,Q7 = sp.symbols('X Y Z W P2 P3 P4 Q4 Q5 Q6 Q7')
+initial = {
+    X:F[4], Y:-2*F[3], Z:2*G[5], W:-2*G[4],
+    P2:-F[2], P3:-2*F[1], P4:F[0], Q4:-G[3],
+    Q5:3*G[2], Q6:4*G[1], Q7:-G[0],
+}
+monomials0 = {X:a,Y:a*c,Z:c**2,W:c**3,
+              P2:a*c**2,P3:a*c**3,P4:a*c**4,
+              Q4:c**4,Q5:c**5,Q6:c**6,Q7:c**7}
+for v,q in initial.items():
+    assert mod7(q-monomials0[v]) == 0
+
+kernel0 = {
+    'L16':P2-X*Z, 'L22':P3-X*W, 'L28':P4-X*Z**2,
+    'L24':Q4-Z**2, 'L30':Q5-Z*W, 'L36':Q6-Z**3,
+    'L42':Q7-Z**2*W,
+    'T20':Y**2-X**2*Z, 'T22':Y*Z-X*W,
+    'T28':Y*W-X*Z**2, 'T36':W**2-Z**3,
+}
+pa,pc,ph = sp.symbols('pa pc ph')
+n0 = check_toric_kernel((X,Y,Z,W),(pa,pa*pc,pc**2,pc**3),(pa,pc),
+                        [kernel0[t] for t in ('T20','T22','T28','T36')])
+lift1 = {k:divide7(v.xreplace(initial)) for k,v in kernel0.items()}
+for k,q in lift1.items():
+    homogeneous(q,int(k[1:]))
+assert sp.expand(lift1['L16'] + 7*aa[2]-3*b*c+2*a*d) == 0
+print('PASS: K0 has 7 elimination relations and 4 toric relations; exact kernel certified.')
+
+H,V = sp.symbols('H V')
+extra_names = ('L28','L24','L30','L36','L42','T20','T22','T28','T36')
+extras = dict(zip(extra_names,sp.symbols(' '.join(extra_names))))
+stage1 = {X:initial[X],Y:initial[Y],Z:initial[Z],W:initial[W],
+          H:-lift1['L16'],V:sp.expand((lift1['L22']+3*initial[X]*initial[W])/2)}
+stage1.update({extras[k]:lift1[k] for k in extra_names})
+assert all(v.q == 1 for v in sp.Poly(stage1[V],*coeff).coeffs())
+h = -3*b*c+2*a*d
+images1 = {
+    X:a,Y:a*c,Z:c**2,W:c**3,H:h,V:c*h,
+    extras['L28']:2*a*c**4-2*c**2*h,
+    extras['L24']:-3*c**4, extras['L30']:2*c**5,
+    extras['L36']:0, extras['L42']:-3*c**7,
+    extras['T20']:3*a**2*c**2-a*h,
+    extras['T22']:3*a*c**3+3*c*h,
+    extras['T28']:3*c**2*h, extras['T36']:-3*c**6,
+}
+for v,q in stage1.items():
+    assert mod7(q-images1[v]) == 0
+print('PASS: the first image is F7[a, h, ac, hc, c^2, c^3].')
+
+linear1 = {
+    'U28a':extras['L28']-2*X*Z**2+2*Z*H,
+    'U24':extras['L24']+3*Z**2,
+    'U30':extras['L30']-2*Z*W,
+    'U36a':extras['L36'],
+    'U42':extras['L42']+3*Z**2*W,
+    'U20':extras['T20']-3*X**2*Z+X*H,
+    'U22':extras['T22']-3*X*W-3*V,
+    'U28b':extras['T28']-3*Z*H,
+    'U36b':extras['T36']+3*Z**3,
+}
+old_toric = [Y**2-X**2*Z,Y*Z-X*W,Y*W-X*Z**2,W**2-Z**3]
+new_toric = {
+    'U32':Y*V-X*H*Z, 'U44':V**2-H**2*Z,
+    'U34':V*Z-H*W, 'U40':V*W-H*Z**2, 'U26':X*V-H*Y,
+}
+n1 = check_toric_kernel((X,H,Y,V,Z,W),
+                        (pa,ph,pa*pc,ph*pc,pc**2,pc**3),
+                        (pa,ph,pc),old_toric+list(new_toric.values()))
+lift2 = {k:divide7(v.xreplace(stage1)) for k,v in {**linear1,**new_toric}.items()}
+for k,q in lift2.items():
+    degree = int(''.join(t for t in k if t.isdigit()))
+    homogeneous(q,degree)
+for v,k in zip(old_toric,('T20','T22','T28','T36')):
+    assert sp.expand(v.xreplace(stage1)/7-lift1[k]) == 0
+print('PASS: K1 is generated by 9 eliminations and 9 toric relations; 4 divided lifts are already in A1.')
+print('PASS: A1 has a 15-generator description; A2 has a 20-generator description (not asserted minimal).')
+
+K = 3*b**2-8*a*aa[2]
+assert sp.expand(3*lift2['U20']-4*K-5*a*stage1[H]+2*a**2*stage1[Z]) == 0
+assert sp.expand(3*lift1['T20']-28*K-32*a*stage1[H]+5*a**2*stage1[Z]) == 0
+print('PASS: 4 K20 = 3 U20 - 5 X H + 2 X^2 Z; K20 is acquired at A2.')
+print('Nonmembership K20 not in A1 uses Q(R)_20 = B/(49) and the stated generator weights.')
+
+# The image after the second step still has only five independent parameters.
+allowed = set((aa[2],b,a,bb[4],d,c))
+base2 = {v:stage1[v] for v in (X,Y,Z,W,H,V)}
+for q in list(base2.values())+list(lift2.values()):
+    assert mod7(q).free_symbols <= allowed
+nu = 3*d**2+4*c*bb[4]
+assert mod7(lift2['U24']-stage1[Z]**2-nu) == 0
+pk,pn,pb = sp.symbols('pk pn pb')
+inverse = {a:pa,c:pc,b:pb,d:(ph+3*pb*pc)/(2*pa),
+           aa[2]:(3*pb**2-pk)/pa,
+           bb[4]:(pn-3*((ph+3*pb*pc)/(2*pa))**2)/(4*pc)}
+assert sp.cancel(h.xreplace(inverse)-ph) == 0
+assert sp.cancel((3*b**2-a*aa[2]).xreplace(inverse)-pk) == 0
+assert sp.cancel(nu.xreplace(inverse)-pn) == 0
+print('PASS: A2 reduces into six coefficients; a,c,h,kappa,nu give independent invariant rational coordinates.')
+print('The written Ga-slice argument gives trdeg(image A2)=5, hence A2 != R (whose special fiber has dimension 11).')
+print('The complete next kernel K2 has not been computed.')
+
+if __name__ == '__main__':
+    print('All exact saturation certificates passed.')

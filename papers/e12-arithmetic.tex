@@ -6,6 +6,7 @@
 \numberwithin{equation}{section}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
 \theoremstyle{remark}\newtheorem{remark}[theorem]{注意}
 \renewcommand{\proofname}{証明}
 \DeclareMathOperator{\Res}{Res}
@@ -16,7 +17,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の算術ミラー対称性と整Weierstrass不変式}
-\author{}\date{2026年12月11日\quad v0.2}
+\author{}\date{2026年12月11日\quad v0.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -26,8 +27,12 @@ $U\perp E_8(-1)$偏極K3に対する算術的ホモロジカル・ミラー対�
 有限生成性、$7$を可逆化した後の十一変数多項式表示、および重み$20$の非分解元商が$\Z[1/6]/49$となることを証明する。
 さらに標数$7$の特殊ファイバーの有限正規化を決定し、導手の明示元、
 普遍的同相性、頂点以外にも残る非正規性を証明する。
-整係数の二つのsliceと有限停止する$7$飽和算法を与え、
-標数$2,3,7$のHasse--Witt係数の非持上げを計算する。
+重み三十四の非持上げから、Hasse不変量の添加だけでは正規化にならないことも示す。
+整係数の二つのsliceと有限停止する$7$飽和算法を与え、最初の二段階の核を完全に計算する。
+非極小係数の余次元が九であることから、この不変式環を
+RDP WeierstrassスタックのHodge切断環と同定する。
+同スタック上で$H^1(\lambda^6)=\Z[1/6]/(7)$を計算し、
+標数$2,3,7$のHasse--Witt係数の非持上げを記述する。
 この不変式環と正準的な整保型形式環との比較は未証明であり、
 全整数上の生成元・関係式の決定は本稿の結論に含めない。
 初等的な不変式の計算の先行性は未確認である。
@@ -55,7 +60,12 @@ $\Z[[q]]$上の比較へ拡張するには、整係数の変形理論と生成�
 有限停止算法には初等的証明を与える。
 正規化の差はHasse不変量が消える部分に支持され、
 非零の平行移動安定化群を持つ点で実際に消えない。
-この算術的な差を、整保型環と特殊ファイバーの切断環との比較へ結び付けることを目指す。
+定理\ref{thm:weierstrass-hodge-ring}では、非極小係数を除いた明示的な
+RDP Weierstrassスタックの整Hodge環が$\mathcal R$であり、
+その特殊ファイバーのHodge環が正規化$\widetilde{\mathcal R}_7$であることを証明する。
+命題\ref{prop:hodge-weight-six-cohomology}はHasse切断の非持上げを
+$H^1(\lambda^6)=B/(7)$として具体化する。
+また二段階の飽和を完全に実行し、それでも全環に達していないことを証明する。
 整周期比較、全整数上の保型環の全表示、整数上の全族HMSは未完成である。
 「計算による確認」はリポジトリの有限な厳密演算を指し、形式証明器は使用していない。
 
@@ -213,7 +223,8 @@ $\bigoplus_{\substack{k\ge0\\e\in\{0,1\}}}H^0(\lambda^k\otimes\varepsilon^e)$を
 
 以後の$\mathcal R$は明示的なWeierstrass不変式環である。
 複素ファイバーは\eqref{eq:complex}を与えるが、
-この環と上記の整保型形式環の一致は本稿では証明しない。
+第\ref{sec:weierstrass-hodge}節で明示的なRDP WeierstrassスタックのHodge環との一致を証明するが、
+この環と上記の整Shimura模型の保型形式環の一致は本稿では証明しない。
 
 \section{Weierstrass不変式環と有限生成性}
 $B=\Z[1/6]$とし、
@@ -597,6 +608,95 @@ $s_0^6=-1$ を満たす非零元による平行移動はこの点を固定する
 \end{remark}
 
 
+\subsection{重み34の非持上げと横断方向の厚み}
+\label{subsec:normalization-thickness}
+
+引き続き $a=a_4,b=a_3,e=a_2,r=a_1,u=a_0$ とし、
+$c=b_6,d=b_5,E=b_4,v=b_3,w=b_2,z=b_1$ と略す。
+整係数の多項式
+\[
+ \widehat H_{34}=[x^6](fg)=uc+rd+eE+bv+aw
+\]
+の標数 $7$ への還元を $H_{34}$ と書く。
+$\widehat H_{34}$ 自体は整不変式とは主張していない。
+
+\begin{proposition}\label{prop:h34-thickness}
+$H_{34}\in\widetilde{\mathcal R}_7$ であり、
+$P=\operatorname{Res}(f,g)$ に対して
+\[
+ \overline P^{\,N}H_{34}\notin\overline{\mathcal R}
+ \qquad (N\ge0).
+\]
+さらに
+\[
+ aH_{34}\notin\overline{\mathcal R},\qquad
+ a^2H_{34}\in\overline{\mathcal R},\qquad
+ cH_{34}\in\overline{\mathcal R}.
+\]
+従って $\widetilde{\mathcal R}_7/\overline{\mathcal R}$ の
+$H_{34}$ の類は、$a$ の作用に関してちょうど二段の零化を持つ。
+\end{proposition}
+\begin{proof}
+$\deg_x(fg)\le11$ で、$7\le k\le11$ に対して
+$\binom{k}{6}$ は $7$ で割り切れる。
+従って $[x^6](f(x+s)g(x+s))$ は標数 $7$ で変化しない。
+
+$f(x)=u$ への同変な特殊化では $P=u^7$、$H_{34}=uc$ となる。
+仮に $\overline P^{\,N}H_{34}$ の整不変式への持上げがあれば、
+特殊化後の $u^{7N+1}$ の係数は、還元が $c$ である重み $6$ の
+monic septic の整平行移動不変式になる。しかしそのような不変式は存在しない。
+
+$aH_{34}$ の非持上げは係数の四つの関係から分かる。
+$F\in\mathcal R_{38}$ に対して $[m]F$ を単項式 $m$ の係数と書く。
+平行移動の微分を $D$ とすると
+\[
+ D(a)=0,\quad D(b)=4a,\quad D(e)=3b,\quad D(r)=2e,
+ \quad D(u)=r,\quad D(c)=7,\quad D(d)=6c.
+\]
+$D(F)=0$ の $e^2,br,au,acr$ の係数から順に
+\begin{align*}
+ 2[er]F+7[ce^2]F&=0,\\
+ [bu]F+3[er]F+7[cbr]F&=0,\\
+ 4[bu]F+7[acu]F&=0,\\
+ 4[cbr]F+6[adr]F+[acu]F+14[ac^2r]F&=0
+\end{align*}
+を得る。消去すると
+\[
+ 7[ac^2r]F+3[adr]F+4[cbr]F-3[ce^2]F=0.
+\]
+ところが $F\bmod7=aH_{34}$ なら左辺の還元は $3$ となり、矛盾する。
+
+残る持上げは次の明示式で与えられる。
+\begin{align*}
+ \Phi_{40}={}&Ece+\frac{21}{2}Er+acw-21az-\frac34bcv
+       +\frac{35}{4}bw+15c^2u-\frac52cdr-35du-7ev,\\
+ \Phi_{42}={}&8a^2eE+\frac{21}{2}ab^2E+36a^3w-27a^2bv
+       -6a^2cu-6a^2dr+\frac{21}{2}abcr-7abde\\
+       &+\frac{21}{2}abu-\frac72ace^2+14aer
+       -\frac{21}{8}b^3d+\frac{21}{4}b^2ce
+       -\frac{63}{4}b^2r-\frac78be^2.
+\end{align*}
+直接微分すると $D(\Phi_{40})=D(\Phi_{42})=0$ である。
+係数環は標数零の整域に埋め込まれるので、これは平行移動不変性を与える。
+係数を標数 $7$ へ還元すると
+\[
+ \overline \Phi_{40}=cH_{34},\qquad
+ \overline \Phi_{42}=a^2H_{34}
+\]
+となる。
+\end{proof}
+
+この結果から、正規化の差にはHasse切断だけでは捉えられない横断方向の厚みがあることが分かる。
+
+\begin{corollary}\label{cor:not-hasse-normalization}
+$A=\mathcal R/7\mathcal R$、$C=\widetilde{\mathcal R}_7$とすると
+$C\ne A[c]$である。従ってHasse不変量を一つ添加するだけでは正規化にならない。
+\end{corollary}
+\begin{proof}
+$c^2\in A$なので$A[c]=A+Ac$であり、$ac\in A$から$aA[c]\subset A$である。
+もし$C=A[c]$なら$aH_{34}\in A$となり、命題\ref{prop:h34-thickness}に反する。
+\end{proof}
+
 \section{全表示へ至る有限停止算法}
 二つの明示的な整sliceから、共通の分数体内で
 \[
@@ -655,8 +755,184 @@ $\mathcal R$の有限個の$B$代数生成元は、すべてある有限段階$A
 
 この命題は有限停止する全表示の算法を与えるが、
 全段階の実行や最小生成元数・生成次数上界の決定ではない。
+以下では最初の二段階を完全に実行する。
 最初の飽和には$F_2=7H_{16}-2aJ$から
 $H_{16}=(F_2+2aJ)/7$を加える操作が含まれる。
+
+\subsection{最初の二段階の完全な核}
+以下の$A_1,A_2$は命題\ref{prop:saturation-algorithm}の算法で定める。
+補助変数を
+\[
+\begin{aligned}
+ X&=F_4,&Y&=-2F_3,&Z&=2\widehat G_5,&W&=-2\widehat G_4,\\
+ P_2&=-F_2,&P_3&=-2F_1,&P_4&=F_0,\\
+ Q_4&=-\widehat G_3,&Q_5&=3\widehat G_2,
+ &Q_6&=4\widehat G_1,&Q_7&=-\widehat G_0
+\end{aligned}
+\]
+と取る。すべて$B$の単元倍なので、これらも$A_0$の多項式座標である。
+$k=\mathbf F_7$とおく。$S/7S$への像は順に
+\[
+ (a,ac,c^2,c^3,ac^2,ac^3,ac^4,c^4,c^5,c^6,c^7)
+\]
+となる。
+
+\begin{proposition}\label{prop:kernel-zero}
+$K_0=\ker(A_0/7A_0\to S/7S)$は、次の十一式の還元で生成される。
+\[
+\begin{array}{ll}
+7L_{16}=P_2-XZ,&7L_{22}=P_3-XW,\\
+7L_{28}=P_4-XZ^2,&7L_{24}=Q_4-Z^2,\\
+7L_{30}=Q_5-ZW,&7L_{36}=Q_6-Z^3,\\
+7L_{42}=Q_7-Z^2W,&\\[2pt]
+7T_{20}=Y^2-X^2Z,&7T_{22}=YZ-XW,\\
+7T_{28}=YW-XZ^2,&7T_{36}=W^2-Z^3.
+\end{array}
+\]
+左辺は右辺を$7$で割って$S$内に定める不変式の記号である。
+従って$A_1$は$X,Y,Z,W$と十一個の$L,T$、計十五元で生成される。
+最小生成系とは主張しない。
+\end{proposition}
+\begin{proof}
+最初の七式で$P,Q$を消去すると、残る核は
+\[
+ k[X,Y,Z,W]\longrightarrow k[a,c],\qquad
+ (X,Y,Z,W)\longmapsto(a,ac,c^2,c^3)
+\]
+の核である。後半の四式による商は、$k$ベクトル空間として
+\[
+ k[X,Z]\oplus Yk[X]\oplus Wk[X,Z]
+\]
+の単項式で張られる。それぞれの像は互いに異なる$a,c$の単項式なので
+線形独立であり、これが核の全体である。
+七個の$P,Q$は$X,Y,Z,W$と$7L$によって表せるので、生成元数の主張も従う。
+\end{proof}
+
+$H=-L_{16}=H_{16}$と
+\[
+ V=\frac{L_{22}+3XW}{2}
+\]
+を取ると、$\overline H=h=-3bc+2ad$、$\overline V=ch$である。
+$a,c,h$は代数的に独立であり、十一個の商の還元を計算すると
+\[
+ \operatorname{im}(A_1/7A_1\to S/7S)
+ =k[a,h,ac,hc,c^2,c^3]
+\]
+を得る。ここで$H$は整不変式、$h$はその還元である。
+
+\begin{proposition}\label{prop:kernel-one}
+$A_1$を$X,Y,Z,W,H,V$と
+\[
+ L_{28},L_{24},L_{30},L_{36},L_{42},T_{20},T_{22},T_{28},T_{36}
+\]
+の十五元で生成する。
+$K_1=\ker(A_1/7A_1\to S/7S)$は、次の九式
+\[
+\begin{array}{ll}
+7U_{28}^{(1)}=L_{28}-2XZ^2+2ZH,&
+7U_{24}=L_{24}+3Z^2,\\
+7U_{30}=L_{30}-2ZW,&7U_{36}^{(1)}=L_{36},\\
+7U_{42}=L_{42}+3Z^2W,&
+7U_{20}=T_{20}-3X^2Z+XH,\\
+7U_{22}=T_{22}-3XW-3V,&
+7U_{28}^{(2)}=T_{28}-3ZH,\\
+7U_{36}^{(2)}=T_{36}+3Z^3&
+\end{array}
+\]
+と、次の九個の二項式の像で生成される。
+\[
+\begin{gathered}
+ Y^2-X^2Z,\quad YZ-XW,\quad YW-XZ^2,\quad W^2-Z^3,\\
+ YV-XHZ,\quad V^2-H^2Z,\quad VZ-HW,\quad
+ VW-HZ^2,\quad XV-HY.
+\end{gathered}
+\]
+最初の四個の二項式を$7$で割った元は既に$A_1$に属する。
+残る五個の商を順に
+$U_{32},U_{44},U_{34},U_{40},U_{26}$と名付ける。
+$A_2$は$X,Y,Z,W,H,V$と以上の十四個の$U$、計二十元で生成される。
+\end{proposition}
+\begin{proof}
+十五変数の多項式環から$A_1/7A_1$を経て$S/7S$へ写す。
+九個の線形式によって補助変数を消去した核は、
+\[
+ k[X,H,Y,V,Z,W]\longrightarrow k[a,h,c]
+\]
+の単項式写像の核である。表示した九個の二項式による商は
+\[
+ k[X,H,Z]\oplus Wk[X,H,Z]\oplus Yk[X,H]\oplus Vk[H]
+\]
+の単項式で張られ、その像は互いに異なる$a,h,c$の単項式である。
+従って表示した式が多項式環から$S/7S$への核を生成する。
+その$A_1/7A_1$への像が$K_1$を生成するので、$A_1$自体の関係式を
+先に決定する必要はない。
+最初の四個の商は$T_{20},T_{22},T_{28},T_{36}$である。
+九個の線形式から古い補助生成元を消去すれば、二十元による生成を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:K20-second-step}
+$K_{20}=3b^2-8aa_2$は$A_2$に属するが、$A_1$には属さない。
+\end{corollary}
+\begin{proof}
+整係数の恒等式
+\[
+ 3T_{20}=28K_{20}+32XH-5X^2Z,
+ \qquad
+ 4K_{20}=3U_{20}-5XH+2X^2Z
+\]
+を直接展開して得る。後者から$K_{20}\in A_2$である。
+$A_1$の上の生成系では、重み$20$の非分解元の候補は$T_{20}$のみである。
+前者によって$Q(\mathcal R)_{20}=B/(49)$への$A_1$の像は
+$7$の倍数に含まれるが、$K_{20}$の類はこの商を生成する。
+従って$K_{20}\notin A_1$である。
+\end{proof}
+
+\begin{proposition}\label{prop:second-step-incomplete}
+$A_2\ne\mathcal R$である。より正確には
+\[
+\begin{aligned}
+ \operatorname{Frac}\operatorname{im}(A_0/7\to S/7)&=k(a,c),\\
+ \operatorname{Frac}\operatorname{im}(A_1/7\to S/7)&=k(a,c,h),\\
+ \operatorname{Frac}\operatorname{im}(A_2/7\to S/7)
+ &=k(a,c,h,\kappa,\nu),
+\end{aligned}
+\]
+ただし
+\[
+ \kappa=3b^2-aa_2,\qquad \nu=3d^2+4cb_4
+\]
+であり、最後の五元は$k$上代数的に独立である。
+\end{proposition}
+\begin{proof}
+二十個の生成元を還元すると、すべて
+$k[a,b,a_2,c,d,b_4]$に入ることが直接展開で分かる。
+この六変数環は平行移動で安定であり、$a,c,h,\kappa,\nu$は不変である。
+その分数体は、逆変換
+\[
+ d=\frac{h+3bc}{2a},\qquad
+ a_2=\frac{3b^2-\kappa}{a},\qquad
+ b_4=\frac{\nu-3d^2}{4c}
+\]
+によって$k(a,c,h,\kappa,\nu,b)$に等しい。
+$b\mapsto b+4as$であるから、不変部分体は
+$k(a,c,h,\kappa,\nu)$である。
+一方、像の分数体には
+\[
+ a=\overline X,\quad c=\overline W/\overline Z,
+ \quad h=\overline H,\quad
+ \kappa=\overline K_{20},\quad
+ \nu=\overline{U_{24}-Z^2}
+\]
+が属するので、主張した等式を得る。
+$\mathcal R/7\mathcal R$の次元は$11$であり、最後の像の超越次数は$5$なので
+$A_2=\mathcal R$ではない。
+\end{proof}
+
+以上は最初の二つの核を完全に計算した結果である。
+次の核$K_2$と全表示は未計算であり、十五元・二十元という数は
+各中間環の明示生成系の大きさであって、$\mathcal R$の生成元数ではない。
+\texttt{verify\_e12\_saturation.py}は二つの単項式核を独立の消去計算と比較し、
+全商の整係数性・重み・還元・上の恒等式を厳密に検算する。
 
 \section{全整数上の模型とHasse--Witt係数}
 $2,3$では一般Weierstrass方程式
@@ -772,6 +1048,386 @@ $\rho_2$の平行移動から$3\beta=0$、次に$\sigma_1$から$4\alpha=0$と�
 正規で有理特異点のみを持つK3模型になるとは主張しない。
 全整数上の有限生成性や整保型形式環との比較も、この命題だけからは従わない。
 
+\section{係数空間のK3 locusとWeierstrass Hodge環}
+\label{sec:weierstrass-hodge}
+$B=\mathbf Z[1/6]$、$S=B[a_0,\ldots,a_4,b_0,\ldots,b_6]$とし、
+$f(t)=\sum_{i=0}^4a_it^i$、$g(t)=t^7+\sum_{j=0}^6b_jt^j$とする。
+短い方程式の符号は
+\[
+ z^2+y^3+f(t)y+g(t)=0
+\]
+で固定する。通常のWeierstrass座標を$u=-y$とすれば
+$z^2=u^3+f(t)u-g(t)$である。
+
+\begin{proposition}\label{prop:coefficient-k3-locus}
+非極小係数の閉集合$Z\subset\operatorname{Spec}S$を、
+\[
+ f(t)=a(t-r)^4,\qquad g(t)=(t-r)^6(t-v)
+ \tag{$*$}
+\]
+で与えられる$\mathbf A_B^3\to\operatorname{Spec}S$の像とし、
+$U=\operatorname{Spec}S\setminus Z$とおく。
+この射は像の上で有限であり、$Z$の各幾何学的ファイバーは次元$3$、
+従って係数空間内の余次元は$9$である。
+
+$U$の各幾何学的点に対して、重み付き超曲面
+\[
+ Y:\ z^2+y^3+
+ \sum_{i=0}^4a_i x^iw^{28-6i}y+
+ x^7+\sum_{j=0}^6b_jx^jw^{42-6j}=0
+ \ \subset\mathbf P(1,6,14,21)
+\]
+は正規で、有理二重点のみを持つ。その最小解消$X$はK3曲面であり、
+$t=x/w^6$は切断付き楕円ファイブレーションへ延びる。
+無限遠のファイバーは$\mathrm{II}^*$型であり、これと零切断から
+$U\perp E_8(-1)$の原始的埋込みを得る。
+\end{proposition}
+\begin{proof}
+標数が$2,3$でなければ、短いWeierstrass方程式が有限点$r$で非極小である条件は
+$\operatorname{ord}_r f\ge4$かつ$\operatorname{ord}_r g\ge6$である
+\cite[\S4.8--4.10]{SS}.
+次数条件からこれは$(*)$と同値である。
+この射の像の座標環を$T\subset B[a,r,v]$とすると、$a=a_4\in T$、
+$v=-b_6-6r$、$g(r)=0$である。
+従って$B[a,r,v]=T[r]$は$T$上整かつ有限である。
+有限全射は基底変換後も全射で、各ファイバーの像は次元$3$となる。
+
+判別式$-16(4f^3+27g^2)$は次数$14$、最高次係数$-432$を持つので、
+一般ファイバーは滑らかな楕円曲線である。
+無限遠で$s=1/t$、$u_\infty=s^4u$、$z_\infty=s^6z$とおけば
+\[
+ z_\infty^2=u_\infty^3+s^8f(s^{-1})u_\infty-s^{12}g(s^{-1}).
+\]
+二つの係数の付値はそれぞれ$4$以上と$5$で、判別式の付値は$10$である。
+従って無限遠でも極小で、ファイバー型は$\mathrm{II}^*$である
+\cite[\S4.5, Table~1]{SS}.
+基本直線束は$\mathcal O_{\mathbf P^1}(2)$であり、
+楕円曲面の標準束公式と
+$R^1p_*\mathcal O_X=\mathcal O_{\mathbf P^1}(-2)$から
+$\omega_X\simeq\mathcal O_X$、$H^1(X,\mathcal O_X)=0$を得る
+\cite[\S6.6, Theorem~6.8]{SS}.
+
+$w\ne0$の部分はこの極小Weierstrass模型の切断を除いた部分なので、
+特異点は有理二重点である。境界$w=0$の局所計算も記しておく。
+全ての$x,y,z$が非零の部分では、重みの最大公約数が$1$であり、
+$2z$と$3y^2$により横断的な局所座標を取れる。
+残る三点の形式局所模型は、それぞれ
+\[
+ k[[w,z]]^{\mu_2},\qquad
+ k[[w,y]]^{\mu_3},\qquad
+ k[[w,x]]^{\mu_7}
+\]
+で、作用の重みは$(1,1)$、$(1,2)$、$(1,6)$である。
+例えば最後の点では$y,z$を可逆化して次数$7$の$m=z/y$を取り、
+$m=1$の被覆上で$z=y$とする。方程式は
+$y^2(1+y)+x^7+\text{$w$で割れる項}$となり、
+$w=x=0,y=-1$での$y$偏微分は$1$である。
+従って$y$を形式的に消去でき、残る$\mu_7$作用は上のものとなる。
+同様に最初の二点では$m=y/x^2$、$m=z/x^3$を用い、
+$x^6(1+x)$の$x=-1$での偏微分$1$を用いる。
+
+標数$7$でも$\mu_7$は対角化可能で、不変環は次数零部分である。
+従って
+\[
+ k[[w,x]]^{\mu_7}
+ =k[[W,X,V]]/(WX-V^7),
+ \qquad W=w^7,\ X=x^7,\ V=wx.
+\]
+これは標数$7$でも$A_6$型の有理二重点である。
+他の二点は$A_1,A_2$型である。この議論には$\mu_7$の\'etale性を使わない。
+ゆえに$Y$は正規で有理二重点のみを持つ。
+重み付き随伴公式は$42=1+6+14+21$から$\omega_Y\simeq\mathcal O_Y$を与え、
+有理二重点の解消はcrepantである。
+また斉次環の\v{C}ech計算により$H^1(Y,\mathcal O_Y)=0$である。
+従ってその解消もK3曲面であり、上で構成した楕円K3曲面と双有理なので一致する。
+最後に、ファイバーと零切断は$U$を、$\mathrm{II}^*$の零切断と交わらない成分は
+$E_8(-1)$を与える。直交和はunimodularなので埋込みは原始的である。
+\end{proof}
+
+\subsection{自然なHodge直線と全切断環}
+$G=\mathbf G_a\rtimes\mathbf G_m$とし、
+平行移動と係数の重み
+$\deg a_i=28-6i$、$\deg b_j=42-6j$で$U$に作用させる。
+ここで$\lambda s\lambda^{-1}=\lambda^6s$である。
+明示的なWeierstrassスタックを
+\[
+ \mathscr W=[U/G]
+\]
+と定める。これは滑らかなK3曲面のモジュライスタックと自動的に同一ではない。
+
+係数の$\lambda$倍の重み作用に対応する曲面の同型は
+\[
+ (t,y,z)\longmapsto(\lambda^6t,\lambda^{14}y,\lambda^{21}z)
+\]
+である。通常の楕円座標のスケールを$u_0$、底のスケールを$\alpha$とすれば、
+monic条件は$\alpha^7=u_0^6$である。この群スキームは
+$(\alpha,u_0)=(\lambda^6,\lambda^7)$により$\mathbf G_m$と同型で、
+逆写像は$\lambda=u_0/\alpha$である。この同型は標数$7$でも成立する。
+
+普遍重み付き超曲面の\emph{coarse scheme}を$\pi:\mathscr Y_U\to U$とする。
+ここで重み付き射影スタックそのもののコホモロジーは用いない。
+方程式は$z$についてmonicな二次式であるため、斉次座標環は
+$S[w,x,y]$上基底$1,z$の自由加群であり、$\pi$は平坦である。
+任意の基底変換後も同じ事実が成立する。
+多項式環の中間局所コホモロジーの消滅と
+$0\to S[w,x,y,z](-42)\xrightarrow{F}S[w,x,y,z]\to S[w,x,y,z]/(F)\to0$
+に対する斉次\v{C}ech計算により、基底変換と可換な同型
+\[
+ \pi_*\mathcal O_{\mathscr Y_U}\simeq\mathcal O_U,\qquad
+ R^1\pi_*\mathcal O_{\mathscr Y_U}=0,\qquad
+ R^2\pi_*\mathcal O_{\mathscr Y_U}\simeq\mathcal O_U
+\]
+を得る。最後の局所的な基底は$1/(wxyz)$で表される。
+そこで$\lambda_{\mathscr W}=(R^2\pi_*\mathcal O_{\mathscr Y_U})^\vee$を
+$G$同変降下によって$\mathscr W$上の直線束と定める。
+各幾何学的ファイバーでは有理特異点の解消とSerre双対により
+$H^0(X,\omega_X)$そのものである。
+
+\begin{theorem}\label{thm:weierstrass-hodge-ring}
+このHodge直線について自然な次数環同型
+\[
+ \bigoplus_{k\ge0}H^0(\mathscr W,\lambda_{\mathscr W}^{\,k})
+ \simeq\mathcal R
+\]
+がある。さらに
+\[
+ \bigoplus_{k\ge0}
+ H^0(\mathscr W_{\mathbf F_7},\lambda_{\mathscr W}^{\,k})
+ \simeq (S/7S)^{\mathbf G_a}
+ =\widetilde{\mathcal R}_7.
+\]
+従って定理\ref{thm:special-normalization}の正規化は、
+この明示的なスタックの特殊ファイバー上でHodge切断を取った環である。
+\end{theorem}
+\begin{proof}
+係数の重み作用に対応する同型によるresidueの引戻しは
+\[
+ \frac{dt\wedge dy}{2z}
+ \longmapsto \lambda^{-1}\frac{dt\wedge dy}{2z}.
+\]
+従ってHodge直線の同変ファイバー作用はcharacter $\lambda$であり、
+その$k$乗の切断は重み$k$の係数関数で表される。
+平行移動によるresidueの引戻しは変わらない。
+正規な$\operatorname{Spec}S$から余次元$9$の集合を除いているので、
+Hartogsの拡張により$\Gamma(U,\mathcal O_U)=S$である。
+商スタック上の切断は$G$同変切断なので、
+その重み$k$部分は$(S^{\mathbf G_a})_k=\mathcal R_k$となる。
+標数$7$でも除いた集合の余次元は$9$であり、同じ証明が適用できる。
+\end{proof}
+
+\begin{corollary}\label{cor:ordinary-tame-stack}
+$J=J_{12}$を可逆化した開部分スタック$\mathscr W_J$は、
+$B$上滑らかなtame Deligne--Mumfordスタックである。
+各幾何学的点の安定化群は$\mu_{12}$の部分群であり、標数$7$では$\mu_6$の部分群である。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:integral-slices}の平行移動座標によるsliceは$\mathbf G_m$で安定である。
+非極小係数を除いたその開部分を$T$とすれば、
+$\mathscr W_J\simeq[T/\mathbf G_m]$で、$T$は$B$上滑らかである。
+$J$は可逆で重み$12$なので、安定化群は$\mu_{12}$に含まれる。
+$12$は$B$で可逆であり、これは有限\'etaleかつlinearly reductiveである。
+標数$7$では$c$が平行移動不変で可逆となり、重みが$6$なので
+安定化群はさらに$\mu_6$に含まれる。
+\end{proof}
+
+$A=\mathcal R/7\mathcal R$、$C=\widetilde{\mathcal R}_7$とおく。
+$\mathscr W$は$B$上平坦なので、各重みで
+\[
+ 0\longrightarrow A_k\longrightarrow C_k
+ \longrightarrow H^1(\mathscr W,\lambda_{\mathscr W}^k)[7]
+ \longrightarrow0
+\]
+を得る。以下ではこのコホモロジーを三つの重みで完全に計算する。
+
+\begin{proposition}\label{prop:hodge-weight-six-cohomology}
+$B=\mathbf Z[1/6]$上で
+\[
+ H^1(\mathscr W,\lambda_{\mathscr W}^{\,6})\simeq B/(7).
+\]
+標数$7$のHodge切断$c=b_6$の接続像は、この群の生成元である。
+\end{proposition}
+\begin{proof}
+$\operatorname{Spec}S$は正則で、除いた集合の余次元が$9$なので、
+局所コホモロジーの消滅から$H^1(U,\mathcal O_U)=0$を得る。
+同じことは$U\times\mathbf G_a^r$にも成り立つ。
+従って$\mathbf G_a$による商の$H^1$は、正規化したbar複体で計算できる。
+$\mathbf G_m$は$B$上でもlinearly reductiveなので、
+$\lambda_{\mathscr W}^{\,6}$のコホモロジーはその重み$6$部分である。
+
+係数の最小の重みは$4$で、$S_6=Bc$である。
+各群変数$s_i$の重みは$6$である。
+正規化した$r$-cochainは各$s_i=0$で消えるため、重み$6$部分では
+\[
+ C^0_6=Bc,\qquad C^1_6=Bs,\qquad C^r_6=0\quad(r\ge2).
+\]
+$c\mapsto c+7s$なので微分は$c\mapsto7s$であり、主張を得る。
+また$0\to\lambda^6\xrightarrow{7}\lambda^6
+\to i_*\lambda_{\mathbf F_7}^6\to0$の接続準同型は、
+持上げ$c$のcoboundaryを$7$で割った$s$を与える。
+\end{proof}
+
+この生成元を$\xi=[s]$と書くと、次数付き$\mathcal R$加群
+$\bigoplus_k H^1(\mathscr W,\lambda_{\mathscr W}^k)$において
+\[
+ 7\xi=a_4\xi=J_{12}\xi=0.
+\]
+実際、$\delta(c)-c=7s$、$\delta(a_3/4)-a_3/4=a_4s$、
+$\delta(U_{18})-U_{18}=J_{12}s$という三つのcoboundaryがこれを与える。
+ここで$U_{18}=-42b_4+31b_6b_5-9b_6^3$である。
+
+
+\begin{proposition}\label{prop:hodge-cohomology-34-38}
+$B=\mathbf Z[1/6]$上で
+\[
+ H^1(\mathscr W,\lambda_{\mathscr W}^{34})\simeq B/(7),\qquad
+ H^1(\mathscr W,\lambda_{\mathscr W}^{38})\simeq B/(7).
+\]
+$a_4$による乗法はこの二つの群の同型である。
+\end{proposition}
+\begin{proof}
+前命題と同じ低次降下により、各重みの$H^1$は正規化bar複体で計算できる。
+この複体は有限自由$B$加群からなる有限複体なので、
+そのコホモロジーは有限$B$加群であり局所化と可換である。
+$7$を可逆化すると$c/7$が大域sliceとなり、
+$H^1$は消える。従って問題の群は$7$-primaryである。
+
+$V=\mathbf Z_{(7)}$とする。重み$w<42$の正規化$1$-cochainは
+群変数$s$について次数$6$以下である。
+$D=\left.\frac{d}{ds}\right|_{s=0}\rho_s$とおけば
+\[
+ D(a_i)=(i+1)a_{i+1},\quad D(a_4)=0,\quad
+ D(b_j)=(j+1)b_{j+1},\quad D(b_6)=7.
+\]
+ここで最初と三番目の式はそれぞれ$i<4,j<6$に対するものである。
+正規化cocycleの式
+$q(s+t)=q(s)+\rho_s q(t)$を$t=0$で微分すると
+$q'(s)=\rho_s q'(0)$を得る。
+逆に$v\in S_{w-6}\otimes V$に対して
+\[
+ q_v(s)=\sum_{j=1}^{\lfloor w/6\rfloor}
+           \frac{D^{j-1}v}{j!}s^j
+\]
+が唯一のcocycleを与える。現れる$j!$は$V$の単元である。
+coboundaryの微分は$D(S_w\otimes V)$なので
+\[
+ H^1(\mathscr W,\lambda_{\mathscr W}^w)\otimes_B V
+ \simeq\operatorname{coker}(D:S_w\otimes V\to S_{w-6}\otimes V)
+ \quad(w<42).
+\]
+このLie代数による記述を$B$そのものに使ってはいけない。
+
+重み$34,38$の単項式基底での$D$の行列はそれぞれ
+$18\times30$、$23\times39$であり、整数上のSmith標準形の非零対角成分は
+\[
+\begin{array}{c|c}
+34&1^{\times13},\ 2^{\times2},\ 6^{\times2},\ 420\\
+38&1^{\times17},\ 2^{\times2},\ 6^{\times3},\ 420
+\end{array}
+\]
+である。従って$7$で局所化した余核はどちらも$V/(7)$であり、群の表示を得る。
+この行列と標準形は\texttt{verify\_e12\_hodge\_34\_38.py}で厳密に再生成する。
+
+生成元にも明示的な証明書がある。
+\[
+ q_{34}(s)=5a_0s+\frac52a_1s^2+\frac53a_2s^3
+                   +\frac54a_3s^4+a_4s^5
+\]
+は$B$上のcocycleで、
+\[
+ P_{34}=5a_0b_6-\frac56a_1b_5+\frac13a_2b_4
+                 -\frac14a_3b_3+\frac13a_4b_2
+\]
+について$\delta(P_{34})-P_{34}=7q_{34}$である。
+重み$34$で$D$の像を標数$7$において殺す線形汎関数は$a_0$の係数を取り、
+重み$38$では
+$-[a_2^2]+3[a_1a_3]+[a_0a_4]$がそのような汎関数である。
+それぞれ$q'_{34}(0)=5a_0$、$(a_4q_{34})'(0)=5a_0a_4$に非零値$5$を取る。
+従って$q_{34}$と$q_{38}=a_4q_{34}$は両群の生成元であり、乗法の主張が従う。
+また$P_{34}\bmod7=5H_{34}$なので、この生成元は重み三十四の非持上げの接続像でもある。
+\end{proof}
+
+\begin{remark}
+上のHodge環は明示的なRDP Weierstrassスタックに対する定義である。
+同時解消を備えた基底上では滑らかなK3族のHodge直線と一致するが、
+このことだけで滑らかなK3の整モジュライ、整Shimura模型、
+または整Fourier環との同一視を結論しない。
+特に、次の無限小安定化群はその区別が必要であることを示す。
+\end{remark}
+
+\subsection{標数七の二つのwildな例}
+\begin{proposition}\label{prop:wild-actual-k3}
+標数$7$で$f=1,\ g=t^7+t$とする。
+対応する$Y$の解消は$\mathrm{II}^*+14\mathrm I_1$型の楕円K3である。
+従って命題\ref{prop:wild-stabilizer}の非正規性は、
+実際にK3解消を持つ係数点で生じる。
+このK3は非ordinaryである。
+\end{proposition}
+\begin{proof}
+$f=1$なので全ての有限点で極小である。
+$h=t^7+t$に対して
+$4+27h^2=4-h^2$、$h'=1$であり、
+この多項式とその微分に共通根はない。
+従って有限ファイバーは$14$個の$\mathrm I_1$である。
+$c=b_6=0$なのでHasse係数は零である。
+位数$7$の平行移動は、既存のwild K3作用の文献にも同じファイバー型の例がある
+\cite[Examples~5.8, 7-(1)]{DKwild}。
+ここでは、その既存例と本例の同型を主張しない。
+\end{proof}
+
+一方$f=1,\ g=t^7+t^6+t$では、
+$4+27g^2$は標数$7$で重根を持たず、$c=1$である。
+従ってordinaryな$\mathrm{II}^*+14\mathrm I_1$型K3の具体例を得る。
+重根があるなら$g=\pm2$かつ$t^5=1$でなければならないが、
+$t^5=1$の下で$g=t^2+2t$となる。
+$t^2+2t\mp2$の根は$\mathbf F_{49}$に属し、
+$\mathbf F_{49}^{\times}$の位数$48$は$5$と素なので$t=1$しかあり得ず、
+$g(1)=3$は$\pm2$でない。
+
+\begin{proposition}\label{prop:infinitesimal-resolution-obstruction}
+標数$7$の$f=1,\ g=t^7$に対応する点は$U$に属し、
+その平行移動安定化群は$\alpha_7$である。
+そのK3解消のファイバー型は$\mathrm{II}^*+2\mathrm I_7$である。
+この$\alpha_7$作用は最小解消上の作用には持ち上がらない。
+\end{proposition}
+\begin{proof}
+$f=1$なので極小である。
+平行移動は$g(t+s)=t^7+s^7$であり、安定化群スキームは$s^7=0$で与えられる。
+有限点の判別式は$4-t^{14}=(4-t^2)^7$であり、二つの根で付値$7$、
+かつ$c_4=-48$は非零なので、二つのファイバーは$\mathrm I_7$型である。
+$Y$上の作用の接ベクトルは$w\ne0$の開集合上の$\partial/\partial t$で非零である。
+もし解消上へ作用が持ち上がれば、滑らかなK3に非零の大域ベクトル場が生じる。
+これはK3のベクトル場の消滅定理に反する
+\cite[Corollary~1.1]{Martin}。
+\end{proof}
+
+\begin{proposition}\label{prop:no-global-hodge-dm-map}
+標数$7$の$f=1,g=t^7$に対応する幾何学的点$q_0$を含む
+$\mathscr W$の開部分スタックを$\mathscr V$とする。
+$\mathscr T$を$B$上のDeligne--Mumfordスタック、
+$\mathcal L$をその上の直線束とする。
+射$\Phi:\mathscr V\to\mathscr T$と同型
+$\Phi^*\mathcal L\simeq\lambda_{\mathscr W}^{\,m}|_{\mathscr V}$
+が存在すれば、$7\mid m$である。
+特に、$m=1$のHodge直線を保つ射は存在しない。
+\end{proposition}
+\begin{proof}
+$q_0$で非零の係数は重み$28$の$a_0=1$だけなので、
+スケールの安定化群は$\mu_{28}$であり、その部分群$\mu_7$を持つ。
+Hodge直線への作用はcharacter一なので、
+$\lambda_{\mathscr W}^{\,m}$への作用は
+$\operatorname{Hom}(\mu_7,\mathbf G_m)=\mathbf Z/7$の$m$である。
+一方、Deligne--Mumfordスタックの幾何学的安定化群は不分岐、
+従って体上で\'etaleである。
+連結な$\mu_7$からそこへの準同型は自明なので、
+$\Phi^*\mathcal L$上の$\mu_7$作用も自明でなければならない。
+従って$m=0$ in $\mathbf Z/7$である。
+この議論は群スキームのcharacterを使い、$\mu_7(k)=\{1\}$とは矛盾しない。
+\end{proof}
+
+これは明示的な$\mathscr W$全域を、そのままHodge直線を保って
+Deligne--Mumford型の整Shimuraスタックへ写す方法の障害である。
+ordinary開集合上の比較や、別の模型を用いた次数環の同型を否定するものではない。
+
 \section{整周期比較に必要な入力}
 Madapusi Pera \cite[Proposition 4.7, Theorem 4.8]{MP}
 は奇標数を含む準偏極K3の整周期写像を構成し、その\'{e}tale性を証明する。
@@ -781,6 +1437,9 @@ Madapusi Pera \cite[Proposition 4.7, Theorem 4.8]{MP}
 これらを本研究の$M$偏極模型へ適用するには、
 格子$M$の追加類を固定する部分、II*ファイバーの成分とchamber、
 解消からRDP模型への降下を合わせる必要がある。
+命題\ref{prop:no-global-hodge-dm-map}により、生の$\mathscr W$全域から
+Hodge直線を保つDMスタックへの射を要求する方針は取れない。
+ordinary開集合で比較し、必要な余次元一の情報から環を延長する方針を採る。
 同論文だけから本研究の全係数環の同一視を引用することはしない。
 
 環の比較を余次元一へ還元する次の簡単な基準が有用である。
@@ -822,7 +1481,9 @@ $\mathcal R$と整保型形式環の不一致は結論できない。
 がある。
 Hasse切断が選んだコンパクト化へ延長し、標数零の重み六の切断が零なら、
 そのHasse切断は右辺の非零$7$-torsionを与える。
-コンパクト化への延長とWeierstrass模型との比較は別途証明する必要がある。
+RDP Weierstrassスタック自体については、定理\ref{thm:weierstrass-hodge-ring}と
+命題\ref{prop:hodge-weight-six-cohomology}がこの比較と非零torsionを既に与える。
+整Shimura模型のコンパクト化への延長と比較は、なお別途証明する必要がある。
 \end{remark}
 
 
@@ -890,6 +1551,26 @@ K. Madapusi Pera,
 arXiv:1301.6326v3 (2014).
 \url{https://arxiv.org/abs/1301.6326}.
 確認箇所：Proposition 4.7, Theorem 4.8, Proposition 4.11, Corollary 4.15.
+\bibitem[SS]{SS}
+M. Sch\"utt and T. Shioda,
+\emph{Elliptic surfaces},
+Advanced Studies in Pure Mathematics 60 (2010), 51--160;
+arXiv:0907.0298v3.
+\url{https://arxiv.org/abs/0907.0298}.
+確認箇所：\S4.5 Table 1, \S4.8--4.10, \S6.6 Theorem 6.8.
+\bibitem[DK]{DKwild}
+I. Dolgachev and J. Keum,
+\emph{Wild $p$-cyclic actions on K3-surfaces},
+arXiv:math/9812094v1 (1998).
+\url{https://arxiv.org/abs/math/9812094}.
+確認箇所：Introduction, Examples 5.8, 7-(1).
+\bibitem[Mar]{Martin}
+G. Martin,
+\emph{Infinitesimal automorphisms of algebraic varieties and vector fields on elliptic surfaces},
+Algebra \& Number Theory 16 (2022), 1655--1704;
+arXiv:2004.07227v3.
+\url{https://arxiv.org/abs/2004.07227}.
+確認箇所：Corollary 1.1.
 \end{thebibliography}
 \end{document}
 
