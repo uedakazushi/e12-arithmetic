@@ -20,7 +20,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の算術ミラー対称性と整Weierstrass不変式}
-\author{}\date{2026年12月11日\quad v0.5}
+\author{}\date{2026年12月11日\quad v0.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -34,11 +34,15 @@ $\Z[1/6]$上では、full $O^+(2U\perp E_8(-1))$の自明characterの
 一方、重み二十の非分解元商は$\Z[1/6]/49$であり、特殊ファイバーは非正規である。
 その有限正規化との差は余次元九のwild locusに支持され、整環はCohen--Macaulayではない。
 wild locusの被約像は重み$196,252$の二次元アフィン空間であり、
-正規化差はその座標環上有限で、階数は少なくとも三である。
+正規化差はその座標環上有限で、一般階数は正確に三である。
+$g$の判別式を可逆化すると三つの明示的な類が自由基底となり、四次Veroneseは正規となる。
 次数七の一根表示から全重みのBockstein cocycleの次数を六以下に抑え、一様なconductor評価を得る。
 $7$飽和算法の最初の三段階の完全な核を計算し、
 二つの整sliceでは第七段階で全環に到達すること、各段階の像の分数体を決定する。
-全生成元・関係式の完成、標数$2,3$とdeterminant characterを含む整環、
+一方、重み$90$の根の差の軌道和は第八段階で初めて現れ、大域的な七段階停止を排除する。
+determinant characterを含む整環には、重み$252$の一元を
+$s_{252}^2=-3\Disc(4f^3+27g^2)/\Res(f,g)^3$という一関係で添加する。
+全生成元・関係式の完成、標数$2,3$を含む整環、
 全整数上の全族HMSは未解決である。
 初等的な不変式計算と整環の結果の網羅的先行性は未確認である。
 \end{abstract}
@@ -84,7 +88,12 @@ $H_{30}^2$と$H_{32}^2=1492$の最大公約数が四であることから、
 定理\ref{thm:integral-ten-dimensional-period}は十次元の整周期開埋込みを与える。
 これらと\cite[Proposition~6.6.1, Corollary~8.2.4の証明]{HMP}を用い、
 系\ref{cor:full-trivial-character-ring}で$\Z[1/6]$上の自明characterの整保型環を同定する。
-標数$2,3$、determinant character、全生成元・関係式、整数上の全族HMSは未完成である。
+定理\ref{thm:integral-determinant-extension}では、determinant直線とその平方自明化を固定し、
+一つの有理K3点のGalois作用から平方関係の係数$-3$を決定して整環を拡張する。
+定理\ref{thm:discriminant-local-defect}は、根の値と同変Koszul分解を用いて
+$\Disc(g)$を可逆化した正規化差を完全に計算する。
+第八段階を要する重み$90$の反例は、明示的な多項式と有限な厳密格子計算による証明である。
+標数$2,3$、全生成元・関係式、整数上の全族HMSは未完成である。
 「計算による確認」はリポジトリの有限な厳密演算を指し、形式証明器は使用していない。
 
 Huang--Lian--Yau--Yu \cite[\S2]{HLYY}はHasse--Witt行列と周期の係数公式を扱う。
@@ -92,6 +101,10 @@ Huang--Lian--Yau--Yu \cite[\S2]{HLYY}はHasse--Witt行列と周期の係数公�
 Cao--Elmi--Movasati \cite[Introduction, Conjectures 1--3]{CEM}も
 Calabi--Yau modular forms、整模型、Hasse不変量の比較を論じるが、
 一般の比較は予想であり、本稿の整直交保型形式環の同定を代替するものではない。
+七次式だけの部分環は、Vistoli \cite[\S14]{VistoliPGL}の研究する
+$A_6$根格子のWeyl不変式環と同じであり、
+Chaput--Romagny \cite[Theorem~3.3.3]{CRadjoint}のadjoint quotientにも一致する。
+中心化と分母消去は既知の方法であり、本稿では具体的な飽和段階と非分解元を計算する。
 
 \section{既知の複素保型形式環}
 $\mathbf w=(4,10,12,16,18,22,24,28,30,36,42)$とおく。
@@ -245,7 +258,8 @@ $\bigoplus_{\substack{k\ge0\\e\in\{0,1\}}}H^0(\lambda^k\otimes\varepsilon^e)$を
 本稿では系\ref{cor:full-trivial-character-ring}において、
 full $O^+(L)$の自明characterと実際のHodge作用を用いた
 上記の幾何学的整保型形式環が$\mathcal R$と一致することを証明する。
-係数環は$B=\Z[1/6]$であり、標数$2,3$とdeterminant characterを含む整表示は残る。
+係数環は$B=\Z[1/6]$である。determinant characterの拡張は
+定理\ref{thm:integral-determinant-extension}で決定し、標数$2,3$は別問題として残す。
 
 \section{Weierstrass不変式環と有限生成性}
 $B=\Z[1/6]$とし、
@@ -307,6 +321,32 @@ $C$は有限生成のNoether環であり、全座標が$C$上整なので
 積の関係を求めれば有限表示を得る。
 ただし$\mathfrak S_7$の位数は$5040$なので素朴な手順は非常に大きい。
 本稿は全生成元・関係式のリストを計算したものではない。
+
+\paragraph{pure-$g$不変式と既存のWeyl不変式問題.}
+$f$の係数を含まない部分環を
+$\mathcal R^g=B[b_0,\ldots,b_6]^{\mathbf G_a}$とし、
+$A_6=\{(m_1,\ldots,m_7)\in\mathbf Z^7:\sum_i m_i=0\}$を根格子とする。
+根$r_1,\ldots,r_7$による基本対称式表示と、
+同時平行移動の不変式環
+$B[r_1-r_7,\ldots,r_6-r_7]$を用いると
+\[
+ \mathcal R^g
+   =\bigl(\operatorname{Sym}_B(A_6\otimes B)\bigr)^{S_7}
+   \simeq\mathcal O(\mathfrak{pgl}_{7,B})^{\mathrm{PGL}_{7,B}}
+\]
+となる。最初の等式は可換な二作用の不変式を取る順序の交換だけを使い、
+平均化や$7$の逆元を必要としない。
+第二の同型は、$A_6$が$\mathrm{PGL}_7$の極大トーラスの指標格子であることと、
+Chaput--Romagny \cite[Theorem~3.3.3]{CRadjoint}の任意base上のChevalley同型による。
+これは不変式形成と標数$7$への基底変換の交換を主張するものではない。
+Vistoli \cite[Theorem~3.2]{VistoliPGL}はこのWeyl不変式環から
+$\mathrm{CH}^*(B\mathrm{PGL}_{7,\mathbf C})\otimes B$への
+正準なsplit injectionを構成している。
+同論文\S14、Lemma~14.1は、中心化$r_i\mapsto r_i-\sum_jr_j/p$と分母消去による
+整不変式の構成を既に記述し、Theorem~14.2は$p=3$の全生成元・関係式を与える。
+従ってpure-$g$部分の中心化・分母消去自体を新しい一般原理とはしない。
+本研究の重みは同論文のChow次数の六倍であり、
+標数$7$の具体的な飽和段階と重み$90$の元については別途先行性を確認する。
 
 \begin{proposition}\label{prop:normal-flat}
 $\mathcal R$は正規で$B$上平坦である。
@@ -1014,12 +1054,10 @@ $\bar a_4c=0$、$\bar a_4^2H_{34}=0$により、正確に
 
 この命題は$N(t)$や$\mathcal M$の全生成元・関係式を決定するものではない。
 特に$\mathcal M$の全重みが$2\bmod4$であること、
-四次Veroneseの一致、coarse Projの正規性はなお未証明である。
+全域での四次Veroneseの一致とcoarse Projの正規性はなお未証明である。
 ただし$T_0$の二生成元の重みは四の倍数なので、
 $\mathcal M$の有限$T_0$生成系を求めれば、Veroneseの比較はその生成元の重みの検査へ帰着する。
 
-% 2026-12-11 / v0.5 proposed insertion; mathematical proof, not a formal proof.
-% Suggested placement: after Proposition prop:defect-finite-module.
 \subsection{一根表示による一様な分母の評価}
 \label{subsec:bounded-cocycle-conductor}
 
@@ -1186,7 +1224,353 @@ $F\to\operatorname{Spec}A$の被約閉像の座標環はこの像そのものな
 従って正規化差の二変数加群としての階数は、
 wild locusの生成点の剰余体$k(u^7,\beta^7)$上での有限長計算へ帰着する。
 命題\ref{prop:defect-finite-module}はこの階数が少なくとも三であることを与える。
-本節の結果は、階数の上界、Hilbert分子、四次Veroneseの一致を決定しない。
+次の小節では$\Disc(g)$を可逆化して上界と自由基底を決定する。
+全Hilbert分子と全域の四次Veroneseの一致は、そこで除かれる部分の計算を要する。
+
+\subsection{判別式を可逆化した正規化差の完全表示}
+\label{subsec:discriminant-local-defect}
+
+ここでは$g$の判別式を可逆化する。根の値を座標に使うことで、
+混合標数の作用を接表現へ置き換えることなく、正規化差を完全に計算できる。
+\begin{theorem}\label{thm:discriminant-local-defect}
+$T_0=k[\bar P,\overline\Delta_g]$、$\mathcal M=C/A$とする。
+次の準同型は同型である。
+\begin{gather*}
+ \bigl(T_0(-6)\oplus T_0(-34)\oplus T_0(-38)\bigr)
+      [\overline\Delta_g^{-1}]
+ \xrightarrow{\ \sim\ }
+ \mathcal M[\overline\Delta_g^{-1}],\\
+ \qquad(F_0,F_1,F_2)\longmapsto
+ F_0[c]+F_1[H_{34}]+F_2[\bar a_4H_{34}].
+\end{gather*}
+特に$\mathcal M$の$T_0$上の一般階数は正確に三である。
+さらに$\mathcal M[\overline\Delta_g^{-1}]$の全重みは$2\bmod4$であり、
+\[
+ A[\overline\Delta_g^{-1}]^{(4)}
+   =C[\overline\Delta_g^{-1}]^{(4)}.
+\]
+従ってこの局所化の四次Veroneseは正規であり、
+$\operatorname{Proj}A$は$D_+(\overline\Delta_g)$上で正規である。
+\end{theorem}
+\begin{proof}
+$\mathcal M$は$7$で消えるので、整係数環を$V=\mathbf Z_{(7)}$へ局所化してよい。
+$g$の根を$X_0,\ldots,X_6$と順序付け、平行移動で$X_0=0$とする。
+判別式を可逆化したこの全根環を$D$と書く。
+全根を順序付ける被覆は$\mathfrak S_7$ torsorだから、
+整係数と標数七のそれぞれで降下を使うと
+\[
+ \mathcal R[\Delta_g^{-1}]=D^{\mathfrak S_7},\qquad
+ C[\overline\Delta_g^{-1}]=(D/7D)^{\mathfrak S_7}
+\]
+を得る。$0\to D\xrightarrow{7}D\to D/7D\to0$の長完全列と
+$|\mathfrak S_7|=7\cdot720$、$720\in V^\times$から
+\[
+ \mathcal M[\overline\Delta_g^{-1}]
+   \simeq H^1(\mathfrak S_7,D)[7]
+   =H^1(\mathfrak S_7,D)
+\]
+が従う。
+
+\medskip\noindent
+\textbf{巡回群に対する整表示。}
+$G=\langle\sigma\rangle\simeq C_7$を添字の巡回置換とする。
+添字を$7$を法として読み、
+\[
+ e_i=X_{i+1}-X_i,\qquad y_i=f(X_i),\qquad
+ E_0=\sum_{i=0}^6e_i,
+\]
+と置く。まず二つの置換表現の多項式環
+\[
+ \mathcal P=V[e_0,\ldots,e_6,y_0,\ldots,y_6],
+ \qquad \sigma(e_i)=e_{i+1},\quad\sigma(y_i)=y_{i+1}
+\]
+を取り、
+\[
+ \widetilde\Delta
+ =-\prod_{i=0}^{6}\prod_{j=1}^{6}
+       (e_i+e_{i+1}+\cdots+e_{i+j-1})
+\]
+と定める。これは$G$不変であり、$E_0=0$の下では$\Delta_g$に等しい。
+以下では
+\[
+ \mathcal P^\circ=\mathcal P[\widetilde\Delta^{-1}],\qquad
+ D_1=\mathcal P^\circ/(E_0)
+\]
+を用いる。$D_1$で$X_i=e_0+\cdots+e_{i-1}$とおき、
+$g(x)=\prod_{i=0}^6(x-X_i)$とする。
+全ての根の差が可逆なので、Lagrange補間により$y_i$は次数$6$以下の多項式の値となる。
+その次数が$4$以下となる条件は、正則列
+\[
+ L_0=\sum_{i=0}^{6}\frac{y_i}{g'(X_i)},\qquad
+ L_1=\sum_{i=0}^{6}\frac{X_i y_i}{g'(X_i)}
+\]
+の消滅である。実際、補間多項式の$x^6,x^5$係数は
+$L_0,b_6L_0+L_1$である。従って$D=D_1/(L_0,L_1)$である。
+また
+\[
+ \sigma X_i=X_{i+1}-e_0,\qquad
+ \sigma L_0=L_0,\qquad\sigma L_1=L_1-e_0L_0.
+\]
+ここまでの表示は全て$V$上の厳密な等式である。
+
+\medskip\noindent
+\textbf{Tateコホモロジーと二つの方程式。}
+$N_e=\prod e_i$、$N_y=\prod y_i$と置く。
+$\mathcal P$の単項式は、長さ$7$の自由軌道、または
+$N_e^aN_y^b$の形の固定単項式に分かれる。
+自由軌道のTateコホモロジーは零で、固定単項式の係数$V$のコホモロジーは
+偶数次に$k$、奇数次に零である。
+従って周期元$\eta$ ($\deg_{\mathrm{coh}}\eta=2$)を用いて
+\[
+ \widehat H^*(G,\mathcal P)=k[N_e,N_y][\eta,\eta^{-1}].
+\]
+不変多項式の作用をこの環で計算するには、$e_i=v,y_i=u$と置けばよい。
+自由単項式軌道はこの代入後$7$倍となるので消え、
+固定単項式は$N_e\mapsto v^7,N_y\mapsto u^7$となるからである。
+特に$\widetilde\Delta$は$N_e^6$として作用する。
+以後
+\[
+ K_0=k[N_e,N_e^{-1},N_y]
+\]
+と書く。$E_0=\operatorname{Tr}_G(e_0)$は全Tateコホモロジーを殺すので、
+$0\to\mathcal P^\circ\xrightarrow{E_0}\mathcal P^\circ\to D_1\to0$から
+\[
+ \widehat H^*(G,D_1)
+   =K_0[\eta,\eta^{-1}]\otimes_k\Lambda(\chi),
+ \qquad \deg_{\mathrm{coh}}\chi=1
+\]
+を得る。ここで$\chi$は$e_0\in\ker(1+\sigma+\cdots+\sigma^6)$の類である。
+接続写像は$\chi$を$\eta$へ送るので、$\chi$は奇数次の生成元である。
+$\chi^2=0$はgraded commutativityと$2\in V^\times$から従う。
+従って$\chi$による乗法は偶数次から奇数次へ同型、奇数次から偶数次へ零である。
+
+方程式の自由加群を$W=D_1\ell_0\oplus D_1\ell_1$と書き、
+$\sigma\ell_0=\ell_0$、$\sigma\ell_1=\ell_1-e_0\ell_0$と作用させる。
+完全列
+\[
+ 0\longrightarrow D_1\ell_0\longrightarrow W
+   \longrightarrow D_1\bar\ell_1\longrightarrow0
+\]
+の拡張類は$-\chi$である。
+その長完全列により、$\widehat H^q(G,W)$は全ての$q$で$K_0$上自由階数一となる。
+偶数次では左の$D_1\ell_0$からの写像が同型であり、
+奇数次では右の$D_1\bar\ell_1$への写像が同型である。
+
+正則列$L_0,L_1$の同変Koszul分解は
+\[
+ 0\longrightarrow D_1(\ell_0\wedge\ell_1)
+   \longrightarrow W\longrightarrow D_1\longrightarrow D\longrightarrow0.
+\]
+左から右へ複体の次数を$-2,-1,0$と取る。
+この有限幅の複体にTate複体を適用したspectral sequenceを用いる。
+$y_i$の総次数を$f$次数と呼び、$e_i$の$f$次数を零とする。
+$N_y$の$f$次数は$7$である。
+$\ell_0,\ell_1$に$f$次数一を付ければ、三列のTateコホモロジーはそれぞれ
+\[
+ 2,\quad1,\quad0\pmod7
+\]
+の$f$次数にしか現れない。
+全微分は$f$次数を保つので、全てのspectral sequenceの微分は零である。
+さらに三つの$f$次数剰余類が異なるため、得られるfiltrationはその剰余類で分裂する。
+従って$H^1(G,D)$は$K_0$上自由階数三である。
+
+重みも追跡する。$\deg e_i=6$、$\deg y_i=28$なので
+\[
+ \deg\chi=6,\quad\deg\eta=0,\quad
+ \deg\ell_0=-8,\quad\deg\ell_1=-2.
+\]
+$H^1$へ寄与する三項は
+$\widehat H^1(G,D_1)$、$\widehat H^2(G,W)$、
+$\widehat H^3(G,D_1(\ell_0\wedge\ell_1))$であり、
+その自由生成元の重みと$f$次数は
+\[
+ (6,0),\qquad(-8,1),\qquad(-4,2)
+\]
+となる。
+
+\medskip\noindent
+\textbf{既知の三元と対称群への降下。}
+$c=-\sum X_i$について$\sigma c-c=7e_0$なので、$[c]$は第一の生成元$\chi$である。
+既知の$[H_{34}],[\bar a_4H_{34}]$はそれぞれ重み$34,38$、$f$次数$1,2$を持つ。
+その巡回群コホモロジーでの非零性は、
+$e_i=v$、$g=x^7-v^6x$への既出の制限で確認されている。
+それぞれ対応する自由生成元の倍数であるが、$f$次数から$N_y$を含まず、
+重み差がともに$42=\deg N_e$なので、係数は$k^\times N_e$である。
+$N_e$は可逆だから、$[c],[H_{34}],[\bar a_4H_{34}]$が$K_0$基底となる。
+
+$\widetilde\Delta-N_e^6$は既に
+$\widehat H^0(G,\mathcal P^\circ)$で零であり、従って$\mathcal P^\circ$内のtransferである。
+その$D$への像もtransferであるから、projection formulaにより正次数コホモロジーを殺す。
+従ってこの加群上では
+\[
+ \overline\Delta_g=N_e^6,\qquad\bar P=N_y
+\]
+である。第二式はresultantの根による表示から環そのものですでに成り立つ。
+
+正規化群$N_{\mathfrak S_7}(G)/G\simeq\mathbf F_7^\times$を考える。
+$r\in\mathbf F_7^\times$に対応する置換$i\mapsto ri$は
+$N_e$を、$r$個の連続する$e_i$の和の積へ送る。
+この積には$\mathcal P$内で$G$不変な多項式の持上げ$F_r$がある。
+$e_i=v$と置くと$F_r$は$(rv)^7=rN_e$となるので、
+$F_r-rN_e$も$\mathcal P^\circ$内のtransferである。
+正規化群の作用を$\mathcal P$へ持ち上げる必要はない。
+このtransferの消滅により、この変換は$H^1(G,D)$上で
+$N_e\mapsto rN_e$として作用する。
+$N_y$は固定され、三つの基底は元々$\mathfrak S_7$のコホモロジーから来るため固定される。
+従って
+\[
+ H^1(G,D)^{\mathbf F_7^\times}
+  =k[N_e^6,N_e^{-6},N_y]\,[c]
+   \oplus k[N_e^6,N_e^{-6},N_y]\,[H_{34}]
+   \oplus k[N_e^6,N_e^{-6},N_y]\,[\bar a_4H_{34}].
+\]
+最後にrestrictionとcorestrictionを使う。
+$[\mathfrak S_7:G]=720$は$V$の単元なのでrestrictionは単射である。
+異なる位数七部分群の共通部分は自明であるから、Mackeyの公式の正規化群外の項は
+正次数コホモロジーで零となる。
+正規化群不変な類に対する残りの和は$6$倍であり、$6$は可逆である。
+従って
+\[
+ H^1(\mathfrak S_7,D)=H^1(G,D)^{\mathbf F_7^\times}.
+\]
+これで最初の同型と一般階数を得る。
+基礎環の二生成元および$\overline\Delta_g^{-1}$の重みは四の倍数で、
+三つの基底の重みは$2\bmod4$なので、四次Veroneseの一致も従う。
+$C[\overline\Delta_g^{-1}]$は正規であり、そのVeroneseも正規である。
+$\operatorname{Proj}A=\operatorname{Proj}A^{(4)}$と
+$D_+(\overline\Delta_g)$の次数零座標環を用いれば、最後の主張を得る。
+\end{proof}
+
+\subsection{大域的な自由部分と判別式torsionの分離}
+\label{subsec:global-defect-splitting}
+\begin{theorem}\label{thm:global-defect-splitting}
+有限個の偶数$d_i\ge0$と正整数$n_i$が存在して、次数付き$T_0$加群として
+\[
+ \mathcal M\simeq
+ T_0(-6)\oplus T_0(-34)\oplus T_0(-38)
+ \oplus\bigoplus_i
+       \bigl(T_0/(\overline\Delta_g^{\,n_i})\bigr)(-d_i).
+\]
+最初の三つの直和因子は、それぞれ
+$[c],[H_{34}],[\bar a_4H_{34}]$が生成する既知の部分加群そのものである。
+特に$\bar P$は$\mathcal M$上の非零因子である。
+従ってHilbert級数の分子は
+\[
+ \operatorname{Hilb}_{\mathcal M}(t)
+ =\frac{t^6+t^{34}+t^{38}
+       +\sum_i(t^{d_i}-t^{d_i+252n_i})}
+       {(1-t^{196})(1-t^{252})}
+\]
+の形に限られる。
+この定理はtorsion因子の個数や$(d_i,n_i)$を決定しない。
+\end{theorem}
+\begin{proof}
+再び$V=\mathbf Z_{(7)}$で考える。
+判別式を可逆化する前の全根環を
+\[
+ \mathcal D=V[d_1,\ldots,d_6,u_0,\ldots,u_4],\qquad d_0=0
+\]
+と書く。$\mathfrak S_7$は根の基点を変更して作用し、
+$u_0$を$u_0$と$u_0$を含まない多項式との和へ送り、
+$d_i,u_j$ ($j\ge1$)を$u_0$を含まない多項式へ送る。
+対称多項式の基本定理と$\mathbf G_a,\mathfrak S_7$の可換性から、
+整係数と標数七のそれぞれで
+\[
+ \mathcal R\otimes_BV=\mathcal D^{\mathfrak S_7},\qquad
+ C=(\mathcal D/7\mathcal D)^{\mathfrak S_7}
+\]
+を得る。この等式に、重根を含む被覆がtorsorであるという主張は必要ない。
+$|\mathfrak S_7|=7\cdot720$とBockstein完全列により
+\[
+ \mathcal M=H^1(\mathfrak S_7,\mathcal D)
+\]
+である。
+
+resultantは
+\[
+ P=\prod_{i=0}^6\left(\sum_{j=0}^4u_jd_i^j\right)
+\]
+であり、$u_0$について次数七のmonic不変多項式である。
+$\mathcal V\subset\mathcal D$を$u_0$の次数が六以下の多項式からなる$V$部分加群とする。
+上の作用公式から$\mathcal V$は$\mathfrak S_7$で安定し、monic除法により
+\[
+ \mathcal D=V[P]\otimes_V\mathcal V
+\]
+が群加群として成り立つ。
+$\Delta_g$は根の変数だけを含むので、$\mathcal V$とこの分解を保つ。
+従って
+\[
+ \mathcal M=k[\bar P]\otimes_k N_0,
+ \qquad N_0=H^1(\mathfrak S_7,\mathcal V)
+\]
+が$T_0$加群として成り立つ。
+特に$\bar P$は非零因子である。
+$\mathcal M$の有限性と$N_0\simeq\mathcal M/\bar P\mathcal M$から、
+$N_0$は有限次数付き$k[\overline\Delta_g]$加群である。
+また$\mathcal V$の全重みは非負の偶数なので、$N_0$もそうである。
+
+三つの既知のBocksteinは$\mathcal V$内のcocycleで表せる。
+実際、$c$は$u_0$を含まず、$3P_{34}$と$u_4(3P_{34})$は$u_0$について一次以下である。
+従って三つの類は$N_0$に属する。
+前定理を$\bar P=0$で基底変換すると、
+$N_0[\overline\Delta_g^{-1}]$はこれらを基底とする自由階数三の
+$k[\overline\Delta_g,\overline\Delta_g^{-1}]$加群である。
+
+$T\subset N_0$をtorsion部分とする。
+次数付き主イデアル環$k[\overline\Delta_g]$上の構造定理により、
+$N_0/T$は自由で、その斉次基底の重みはそれぞれ
+$6,34,38\pmod{252}$である。
+既知の三つの類の像は、それぞれ重み$6,34,38$の非零元である。
+全重みが非負であり$252>38$なので、対応する基底の重みは正確に$6,34,38$であり、
+三つの像は非零定数倍の基底となる。
+従って既知の三元の生成する部分加群は$N_0/T$へ同型に写り、
+\[
+ N_0=k[\overline\Delta_g][c]
+ \oplus k[\overline\Delta_g][H_{34}]
+ \oplus k[\overline\Delta_g][\bar a_4H_{34}]
+ \oplus T
+\]
+と分裂する。
+有限次数付きtorsion加群$T$は
+$\bigoplus_i(k[\overline\Delta_g]/(\overline\Delta_g^{n_i}))(-d_i)$
+の形である。$k[\bar P]$をtensorして結論を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:torsion-block-parity-and-proj}
+前定理の$(d_i,n_i)$を用いると、次が成り立つ。
+\begin{enumerate}
+ \item $A^{(4)}=C^{(4)}$であるための必要十分条件は、全ての$d_i$が$2\bmod4$であることである。
+ \item $\operatorname{Proj}A$の非正規部分が存在するとすれば、
+ 被約wild曲線$\operatorname{Proj}Z$上の一点
+ $[\bar P:\overline\Delta_g]=[1:0]$に限られる。
+ その点での正規化の差の$k$次元は
+ \[
+ \sum_i\#\{j:0\le j<n_i,\ d_i+252j\equiv0\pmod{196}\}
+ \]
+ である。従ってcoarse Projが正規であるための必要十分条件は、この和が零であることである。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$\bar P,\overline\Delta_g$の重みは四の倍数で、自由部分の基底の重みは全て$2\bmod4$である。
+各torsion因子の重みは$d_i\bmod4$に属するため、第一の主張を得る。
+
+正規化の差は$Z$に支持され、前定理により$D_+(\overline\Delta_g)$ではcoarse Projは正規である。
+残る開$D_+(\bar P)$の正規化の差は
+$(\mathcal M[\bar P^{-1}])_0$である。
+自由三因子からは次数零の元が現れない。
+実際、$196,252$の最大公約数$28$は$6,34,38$のいずれも割らない。
+一つのtorsion因子の$\bar P$局所化は
+\[
+ \bar P^a\overline\Delta_g^{\,j}e_i,
+ \qquad a\in\mathbf Z,\quad0\le j<n_i,\quad\deg e_i=d_i
+\]
+を$k$基底に持ち、次数零の条件は$196a+252j+d_i=0$である。
+各$j$に対して$a$は一意なので、表示した次元式を得る。
+全因子は$\overline\Delta_g=0$に支持され、これは$D_+(\bar P)$のwild曲線上の一点である。
+正規化$C$のProjは正規で、有限双有理な正規化射の構造層の差を計算しているので、
+この次元の消滅が正規性と同値である。
+\end{proof}
+
 
 \section{全表示へ至る有限停止算法}
 二つの明示的な整sliceから、共通の分数体内で
@@ -1776,9 +2160,181 @@ $\Psi_i,\Theta_j$ はその座標の $4a$ の冪倍であるため、
 実際、連続する二段階が一致すれば $7$ 飽和なので全環に達するが、
 補題\ref{lem:saturation-valuation-filtration}がそれを排除する。
 従って第五段階から第六段階へは、像の分数体を変えずに環が真に増える。
-以上は完全な $K_3$、全生成元・関係式、あるいは $A_7=\mathcal R$ の決定ではない。
+以上は完全な $K_3$や全生成元・関係式の決定ではない。
+大域的な等式 $A_7=\mathcal R$ は、次の重み$90$の反例によって否定される。
 \texttt{verify\_e12\_saturation\_slices.py}は初期係数の可除性、
 二つのsliceの全恒等式、不変性・斉次性、新しい係数の非零性を厳密に検算する。
+
+\subsection{七段階の大域的停止を妨げる重み九十の不変式}
+\label{subsec:eighth-stage-obstruction}
+
+二つのsliceでの七段階の到達は、大域的な停止を意味しない。
+本節では七次式だけから作る一つの明示的な不変式によって
+$A_7\ne\mathcal R$を示す。
+証明中の有限格子計算は、Python標準ライブラリだけを用いる
+\texttt{scripts/verify\_e12\_eighth\_stage.py}で有理数の厳密演算として再現できる。
+全次数の核や$A_8=\mathcal R$を有限範囲から推測するものではない。
+
+$S_g=B[b_0,\ldots,b_6]$、$\mathcal R^g=S_g^{\mathbf G_a}$とおく。
+平行移動次数を
+\[
+ \deg_t b_j=7-j
+\]
+で定める。これは本稿の重みの六分の一である。
+また、$f$の係数を全て零にする写像は$\mathbf G_a$同変であり、
+$\mathcal R\to\mathcal R^g$は次数付き代数のretractionである。
+$A_n^g=A_n\cap S_g$と書く。
+
+\begin{lemma}\label{lem:pure-septic-saturation-window}
+$A_n^g$は、初期環
+\[
+ A_0^g=B[\widehat G_0,\widehat G_1,\ldots,\widehat G_5]
+\]
+に対して$S_g$内で行う同じ$7$飽和算法の第$n$段階である。
+任意の$D\ge0$について、$0\le d\le D$の斉次部分を、
+各段階でその範囲内だけの有限格子演算と積で正確に計算できる。
+\end{lemma}
+\begin{proof}
+$f$次数を$\deg_f a_i=1$、$\deg_f b_j=0$で定める。
+初期環と全ての飽和段階はこの非負次数で斉次である。
+$7h\in A_n$ならその$f$次数零の成分も$7$で割れるので、
+$f$次数零を取る操作は算法と可換である。
+正の$f$次数の元の積が次数零へ寄与することはない。
+
+同様に、$\deg_t$は非負で、$A_n^g$の次数零部分は$B$である。
+次数$d\le D$の核は$(A_n^g)_d$から計算でき、
+その商を加えた代数の次数$d$部分は、次数$d$の商と
+既に得たより低い次数の元の積によって得られる。
+従って$d=1,\ldots,D$の順に積による閉包を取ればよい。
+高次数の元や、未計算の核の高次数部分はこの計算に寄与しない。
+\end{proof}
+
+七次式$g$の形式的な根を$r_1,\ldots,r_7$とし、
+\begin{equation}\label{eq:H90-root-sum}
+ H_{90}=\sum_{i,j,k=1}^{7}(r_i-r_j)^3(r_i-r_k)^{12}
+\end{equation}
+と定める。対称多項式の基本定理により$H_{90}\in\mathbf Z[b_0,\ldots,b_6]$であり、
+根の同時平行移動で不変なので$H_{90}\in\mathcal R^g_{90}$である。
+根を添加しない定義として、Newton和$p_m=\sum_i r_i^m$、$p_0=7$を用いれば
+\begin{equation}\label{eq:H90-newton-sum}
+ H_{90}=\sum_{a=0}^{3}\sum_{b=0}^{12}
+ (-1)^{a+b}\binom3a\binom{12}b\,
+ p_{15-a-b}p_ap_b
+\end{equation}
+となる。各$p_m$は通常のNewton漸化式による整係数多項式であり、
+この式は重根を持つ七次式についてもそのまま定義される。
+
+\begin{theorem}\label{thm:eighth-stage-required}
+$H_{90}$は$A_8$に属するが$A_7$には属さない。
+より正確には、純七次式部分について
+\[
+ (A_7^g)_{6d}=\mathcal R^g_{6d}\quad(0\le d\le14),
+ \qquad
+ (A_8^g)_{90}=\mathcal R^g_{90},
+\]
+および
+\[
+ \mathcal R^g_{90}/(A_7^g)_{90}\simeq B/(7)
+\]
+が成り立ち、最後の商は$H_{90}$の類で生成される。
+従って全環に達するには少なくとも八段階が必要である。
+\end{theorem}
+\begin{proof}
+$B_{(7)}=\mathbf Z_{(7)}$上で補題の算法を$d\le15$に適用する。
+以下に、その計算の完全性と検証項目を記す。
+
+有限自由$B_{(7)}$加群$L\subset(S_g)_{6d}\otimes B_{(7)}$の基底を
+多項式の係数列として表す。
+$L/7L\to S_g/7S_g$の核の$\mathbf F_7$基底を求め、その係数を整数へ持ち上げて
+対応する$L$の元を$7$で割れば
+\[
+ L^+=\{h\in (S_g)_{6d}\otimes B_{(7)}:7h\in L\}
+\]
+が得られる。
+これらを次数順に積で閉じると、補題により次の段階の斉次部分そのものである。
+格子の基底整理では、同じpivot位置の係数について$7$進付値が小さい列を残し、
+他の列から$B_{(7)}$係数倍を引く。
+この列操作と交換は格子を変えず、所属判定も同じ消去によって行える。
+
+初期環は有理数上で次数$2,3,4,5,6,7$の多項式環なので、
+次数$15$の階数は
+\[
+ [t^{15}]\prod_{j=2}^{7}(1-t^j)^{-1}=26
+\]
+である。全段階でこの階数を確認した上で、係数列を$7$で還元した写像の核は次の次元を持つ。
+\[
+\begin{array}{c|rrrrrrrrr}
+ n&0&1&2&3&4&5&6&7&8\\ \hline
+ \dim_{\mathbf F_7}\ker\bigl((A_n^g)_{90}/7\to S_g/7\bigr)
+ &25&25&22&18&12&6&4&1&0.
+\end{array}
+\]
+第七段階では$d\le14$の全ての核が零であり、
+第八段階では$d\le15$の全ての核が零である。
+各次数の$7$飽和と$A_0^g[1/7]=\mathcal R^g[1/7]$から、
+この範囲で得られた格子は不変式環の全斉次部分に等しい。
+
+非所属には一つの係数だけで十分である。
+検証コードは、第七段階の次数$15$の格子基底の全てについて
+\[
+ [b_4b_3^3]q\equiv0\pmod7
+\]
+を確認する。一方、\eqref{eq:H90-newton-sum}のNewton展開は
+\[
+ [b_4b_3^3]H_{90}=25203\equiv3\pmod7
+\]
+を与える。従って$H_{90}\notin A_7^g\otimes B_{(7)}$である。
+第七段階での核の次元は一で、それより低い全次数は既に飽和しているので、
+第八段階の次数$15$での拡大の商は$B_{(7)}/(7)$である。
+$H_{90}$はその非零類を与える。
+
+最後に$B$へ戻す。これらの斉次部分は有限$B$加群であり、
+商は$7$を可逆化すると零になる。
+従って$B_{(7)}$での計算は、表示した$B$上の商と等式を決定する。
+補題により$H_{90}\notin A_7$でもある。
+\end{proof}
+
+\begin{proposition}\label{prop:pure-septic-indecomposables-90}
+純七次式不変式環の非分解元商について
+\[
+ Q(\mathcal R^g)_{90}
+ :=\frac{\mathcal R^g_{90}}
+ {\sum_{0<d<15}\mathcal R^g_{6d}\mathcal R^g_{6(15-d)}}
+ \simeq B/(49)\oplus B/(7)\oplus B/(7)
+\]
+である。$H_{90}$の類の位数は正確に$49$である。
+この加群はretractionによって$Q(\mathcal R)_{90}$の直和因子となる。
+特に重み$90$には、標数$7$の非分解元商で少なくとも三つの独立な生成方向が必要である。
+\end{proposition}
+\begin{proof}
+前定理で計算した次数$d\le14$の全格子の積から、分母の格子$L$を作る。
+$\mathcal R^g[1/7]$の生成元は次数$7$以下なので、$L$の階数も$26$である。
+今度は代数の閉包を取らず、格子だけを$7$で逐次飽和すると、
+還元写像の核の次元は順に
+\[
+ 3,\quad1,\quad0
+\]
+となり、最後の格子は$\mathcal R^g_{90}\otimes B_{(7)}$に等しい。
+従って商の初等因子は$49,7,7$である。
+同じ所属判定で
+\[
+ H_{90}\notin L\otimes B_{(7)},\qquad
+ 7H_{90}\notin L\otimes B_{(7)},\qquad
+ 49H_{90}\in L\otimes B_{(7)}
+\]
+を確認する。商は$7$primaryなので、これで$B$上の主張も従う。
+次数付き代数の包含とretractionは正の次数の積を保つため、
+非分解元商にも包含とretractionを誘導する。
+\end{proof}
+
+この結果は、七段階での局所表示が与える交叉
+\[
+ \mathcal R=A_7[a_4^{-1}]\cap A_7[J_{12}^{-1}]
+\]
+の大域的な欠損を具体化する。
+$H_{90}$は両局所化に属するが$A_7$には属さない。
+重み$90$の結果は有限次数の完全な計算であり、
+$K_3$全体、$A_8=\mathcal R$、全生成元・関係式はなお未決定である。
 
 \section{全整数上の模型とHasse--Witt係数}
 $2,3$では一般Weierstrass方程式
@@ -2976,9 +3532,9 @@ $3$におけるlevelだけを十分小さくできる。
 \]
 有限GSpin被覆を用いるときは、その中心の降下条件も$\Delta_K$に含める。
 これは、$\mathscr S_\Gamma$の正規なトロイダルコンパクト化上のHodge切断と同じ定義である。
-異なるcompatibleなlevelについては、共通の正常levelへ移り、
-正常な有限Galois被覆での不変切断を比較する。
-正常なtargetの構造層は有限Galois関数体内の整閉包の不変部分であり、
+異なるcompatibleなlevelについては、共通の正規levelへ移り、
+正規な有限Galois被覆での不変切断を比較する。
+正規なtargetの構造層は有限Galois関数体内の整閉包の不変部分であり、
 Hodge束は引戻しと両立するので、この比較は同じ切断を与える。
 同じことは、各余次元一の付値が有限被覆で正の分岐指数倍されることからも分かる。
 トロイダル境界まで含めたlevel変更が有限平坦であるとは仮定しない。
@@ -3104,6 +3660,279 @@ RDP Weierstrassスタック自体については、定理\ref{thm:weierstrass-ho
 \end{remark}
 
 
+
+\subsection{determinant characterと重み252の整生成元}
+
+$S_{\mathbf Z}=\mathbf Z[a_0,\ldots,a_4,b_0,\ldots,b_6]$とし、
+$f(t)=\sum_{i=0}^4a_it^i$、$g(t)=t^7+\sum_{j=0}^6b_jt^j$とおく。
+以下のdiscriminantは通常の多項式判別式であり、
+$\Disc(A\prod_i(t-r_i))=A^{2n-2}\prod_{i<j}(r_i-r_j)^2$という符号規約を使う。
+\[
+ \delta=4f^3+27g^2,\qquad
+ Q_{196}=\Res_t(f,g),\qquad
+ \Delta_{504}=\frac{\Disc_t(\delta)}{Q_{196}^{\,3}}.
+\]
+複素係数では定数倍を区別しなかったこの商を、本節ではこの式そのもので固定する。
+
+\begin{lemma}\label{lem:primitive-discriminant-504}
+$\Delta_{504}$は$S_{\mathbf Z}$に属する重み$504$の
+$\mathbf G_a$不変多項式である。
+任意の素数$p\ge5$に対して$\Delta_{504}\notin pS_{\mathbf Z}$である。
+さらに任意のmonicな七次多項式$g$について
+\begin{equation}\label{eq:disc-504-at-f-zero}
+ \Delta_{504}(0,g)
+       =-2^{28}3^{57}\Disc(g)^2
+\end{equation}
+が成立する。
+\end{lemma}
+\begin{proof}
+\cite[Lemma~6.1, \S6]{HU}は$Q_{196}^3$による可除性と商の反射因子を与える。
+これは$\mathbf Q$上の多項式恒等式なので、$b_6$を含む族にも平行移動で適用できる。
+$Q_{196}$は整数係数の原始多項式である。
+実際、$f=a_0$へ特殊化すると$Q_{196}=a_0^7$となる。
+Gaussの補題により、整数係数多項式$\Disc(\delta)$を
+原始多項式$Q_{196}^3$で割った商は整数係数である。
+平行移動不変性と重みは定義から従う。
+
+$f=1,g=t^7$へ特殊化すると
+\[
+ \Delta_{504}(1,t^7)
+       =-14^{14}27^{13}4^{13}
+       =-2^{40}3^{39}7^{14}.
+\]
+従って$p\ge5$, $p\ne7$での原始性が従う。
+$p=7$では$f=1,g=t^7+t$とする。
+$\delta'=54g$なので、$\Res(\delta,g)=4^7$である。
+ただし導関数の次数が形式的な$13$から$7$へ下がるため、
+通常の判別式をresultantで計算する際には先頭係数の$27^6$を補う。
+従って
+\[
+ \Delta_{504}(1,t^7+t)
+     =-27^5\,54^{14}4^7
+     =-2^{28}3^{57}=2\quad\text{in }\mathbf F_7.
+\]
+従って$7$でも原始的である。
+
+最後に$f=a$を定数パラメータとし、
+$r^2=-4a^3/27$を満たす補助的な拡大で
+$\delta=27(g-r)(g+r)$と分解する。
+判別式の積公式と$\Res(g-r,g+r)=(2r)^7$から
+\[
+ \Disc(\delta)
+   =27^{26}\Disc(g-r)\Disc(g+r)(2r)^{14}.
+\]
+$\Res(a,g)^3=a^{21}$で割り、$a=0$とすると
+$27^{26}2^{14}(-4/27)^7=-2^{28}3^{57}$を得る。
+これは\eqref{eq:disc-504-at-f-zero}である。
+\end{proof}
+
+\paragraph{整determinant直線.}
+前節のfull-$O^+(T)$整スタックを使う。
+$SO^+(T)$の模型からのorientation被覆に対する符号表現で定まる直線束を
+$\varepsilon$と書き、その標準的な同型
+$\varepsilon^{\otimes2}\simeq\mathcal O$も固定する。
+この直線は十分なlevel上で有限deck群のdeterminant表現から構成され、
+反射に$-1$、determinant一の元に$1$を作用させる。
+表現は$B=\mathbf Z[1/6]$上で定義されるので、標数$7$を含めて整直線束になる。
+有限群の位数が$7$で割れる場合にもこの構成は成立し、平均化は用いない。
+各正規なトロイダルlevel模型にも同じ線形化で延長する。
+\[
+ M_k^{\det}(B)
+   :=H^0(\overline{\mathscr S}_\Gamma,
+                 \omega^k\otimes\varepsilon)
+\]
+と定義する。ここでもlevelとfanに関する定義の独立性は前節と同じである。
+
+この$\varepsilon$が単に複素数上の同じcharacterを持つだけでなく、
+算術的なdeterminant直線そのものであることも確認する。
+special orthogonalのcanonical模型は、標準二次局所系のorientationを保持する。
+\cite[\S4.1, Propositions~4.2, 4.6]{MP}のorientationの定義、
+$\mathbf Q$上の比較と標識された$M$の直交分解により、
+$M$標識付きK3族への$\varepsilon$の引戻しは
+\[
+ \det\bigl(M_{\mathbf Q_\ell}^{\perp}
+      \subset R^2\pi_{\mathrm{\acute et}*}\mathbf Q_\ell(1)\bigr)
+\]
+の符号局所系に対応する。
+$M$の標識は定数であり、$N$のorientationも固定しているので、
+この比較に追加の定数二次characterは入らない。
+
+\begin{lemma}\label{lem:rational-determinant-generator}
+$M_{252}^{\det}(\mathbf Q)$は一次元である。
+その任意の非零元$\tau$について
+\[
+ \tau^2=c\Delta_{504}\qquad(c\in\mathbf Q^\times)
+\]
+が成立し、全ての$k$について
+$M_k^{\det}(\mathbf Q)=\mathcal R_{\mathbf Q,k-252}\tau$である。
+さらに$c\in-3\mathbf Q^{\times2}$である。
+\end{lemma}
+\begin{proof}
+$\varepsilon$とその平方自明化は$\mathbf Q$上で定義されている。
+正規なproperトロイダル模型上の切断について$\mathbf Q\to\mathbf C$の
+平坦基底変換を適用し、\cite[Corollary~1.2, \S5]{HU}を使うと、
+一次元性と自由加群の主張が$\mathbf Q$へ降下する。
+特に複素形式を恣意的に定数倍して$\mathbf Q$上へ移すことはしていない。
+また、$\tau^2$と$\Delta_{504}$はともに$\mathbf Q$上の切断であり、
+複素数上で比例するので、その比例定数は$\mathbf Q^\times$に属する。
+
+定数の平方類を一つの有理K3曲面で判定する。
+\[
+ X_0:\quad z^2+y^3+t^7+1=0
+\]
+を前節と同じ重み付きcompactificationと境界toric最小解消で射影化する。
+標数零ではアフィン部分は滑らかであり、有限ファイバーは全て型IIである。
+従って得られる曲面は滑らかなK3曲面で、境界の$M$標識は$\mathbf Q$上定義される。
+前節の$H_n$の豊富性の証明は、有限ファイバーが既約であるこの場合にも適用できる。
+従って$X_0$は$\mathbf Q$上の$T$-周期点を定める。
+必要なら、$X_0$を含む滑らかな係数近傍に既存の有限Shimura射を引き戻すことで、
+$D\ne0$上の周期写像をこの点まで延長する。
+
+$\zeta$を原始$42$乗根とすると
+\[
+ (t,y,z)\longmapsto(\zeta^6t,\zeta^{14}y,\zeta^{21}z)
+\]
+は$X_0$の自己同型であり、$M$に自明に作用し、residue Hodge直線には
+原始$42$乗根で作用する。
+$T$の階数は$12=\varphi(42)$なので、この自己同型の$T$上の特性多項式は
+$\Phi_{42}$である。
+従ってその$\mu_3$部分群は$T$に固定ベクトルを持たない。
+
+$\ell=5$とし、$E=\mathbf Q_5(\zeta_3)$とおく。
+ここでGalois表現として
+\[
+ V:=M_{\mathbf Q_5}^{\perp}
+       \subset H^2_{\mathrm{\acute et}}
+                   (X_{0,\overline{\mathbf Q}},\mathbf Q_5(1))
+\]
+を取る。これは$E$上階数$6$であり、定数Galois表現とみなすのではない。
+cup productのadjointは$\zeta_3\mapsto\zeta_3^{-1}$なので、
+$V$の二次形式は非退化Hermitian形式のtraceとして書ける。
+任意のGalois元は$\mu_3$作用を保存するか反転するので、
+$V$上で$E$線形または$E$共役線形に作用する。
+線形の場合、その$\mathbf Q_5$行列式は
+$\operatorname{Norm}_{E/\mathbf Q_5}(\det_E)=1$である。
+共役線形の場合も、Hermitian Gram行列の行列式が$\mathbf Q_5$に属するため、
+線形部分の行列式のnormは$1$である。
+共役作用そのものの$\mathbf Q_5$行列式は$(-1)^6=1$である。
+従って全てのGalois元について$\det(V)=1$となる。
+ここでは$H^2_{\mathrm{\acute et}}(X_0,\mathbf Q_5(1))$を用い、
+cup productがGalois不変となるTate twistを含めている。
+
+以上から、$X_0$上のdeterminant orientation torsorは$\mathbf Q$上でsplitし、
+$\varepsilon|_{X_0}$には平方が$1$の有理生成元がある。
+Hodge束にはresidue生成元を使う。
+一方、\eqref{eq:disc-504-at-f-zero}により
+\[
+ \Delta_{504}(0,t^7+1)
+       =-2^{28}3^{57}7^{14}
+       \in-3\mathbf Q^{\times2}.
+\]
+これは非零なので、$\tau$のこの点での値も非零である。
+選んだ二つの有理生成元に関して$\tau$の値は有理数であり、その平方は
+$c\Delta_{504}(0,t^7+1)$である。
+よって$c\in-3\mathbf Q^{\times2}$が従う。
+\end{proof}
+
+\begin{theorem}\label{thm:integral-determinant-extension}
+符号を除いて一意な$\mathbf Q$上の重み$252$のdeterminant形式$s_{252}$が存在して
+\[
+ s_{252}^2=-3\Delta_{504}
+\]
+を満たす。この形式は$B=\mathbf Z[1/6]$上整であり、
+\[
+ M_k^{\det}(B)=\mathcal R_{k-252}s_{252}
+\]
+が全ての$k$について成立する。
+従って、実際のHodge束とdeterminant直線を用いる整保型形式の二重次数環は
+\[
+ \bigoplus_{k\ge0}\bigl(M_k^{\mathbf1}(B)\oplus M_k^{\det}(B)\bigr)
+   \simeq
+ \mathcal R[s_{252}]/(s_{252}^2+3\Delta_{504})
+\]
+である。$s_{252}$の重みは$252$、characterは$\det$である。
+\end{theorem}
+\begin{proof}
+前補題の平方類から、指定された平方関係を満たす有理形式が符号を除いて一意に存在する。
+任意の$p\ge5$を固定し、前節と同じ正規なトロイダルlevel模型を用いる。
+水平な余次元一の点では、$s_{252}$は標数零の保型形式なので極を持たない。
+垂直一般点では、$\Delta_{504}$の原始性と既存の整周期・Hodge比較により
+$\operatorname{ord}(\Delta_{504})=0$である。
+さらに$-3$は$p$で単元であり、$\varepsilon^2\simeq\mathcal O$は整係数の同型なので
+\[
+ 2\operatorname{ord}(s_{252})
+       =\operatorname{ord}(-3\Delta_{504})=0.
+\]
+従って$s_{252}$は全ての垂直一般点でも極を持たず、むしろそこで単元である。
+正規性から全体へ正則に延長する。
+この延長は一意なので、標数零でのdeterminant同変性も全体へ延長する。
+
+任意の有理determinant形式は$f s_{252}$、
+$f\in\mathcal R_{\mathbf Q,k-252}$と一意に書ける。
+その水平での正則性は既に分かっており、垂直付値は$s_{252}$が単元なので
+$f$の付値と一致する。
+前節の重みごとの整環比較により、全ての$p\ge5$で正則である条件は
+$f\in\mathcal R_{k-252}$と同値である。
+これが自由加群の表示と唯一の平方関係を与える。
+\end{proof}
+
+\begin{remark}
+$\Delta_{504}$の符号と$-3$の係数は、discriminantの規約と
+$\varepsilon^2\simeq\mathcal O$を固定した上での算術的主張である。
+複素数上で平方根を取り直すだけではこの係数は決まらない。
+本定理は$2,3$での最小整数contentを決めた主張ではなく、
+$B=\mathbf Z[1/6]$でのprimitiveな整正規化である。
+特に標数$7$の$f=1,g=t^7+t$では$-3\Delta_{504}=1$となる。
+\end{remark}
+
+\begin{corollary}\label{cor:determinant-cover-wild-image}
+$k=\mathbf F_7$とし、被約wild像を
+$Z=\operatorname{Spec}T_0$、
+$T_0=k[\bar P,\overline\Delta_g]$と書く。
+このとき
+\[
+ \Delta_{504}|_Z=2\overline\Delta_g^{\,2},\qquad
+ -3\Delta_{504}|_Z=\overline\Delta_g^{\,2}.
+\]
+従って整determinant環の二次被覆を$Z$へ制限すると
+\[
+ T_0[s_{252}]/(s_{252}^2-\overline\Delta_g^{\,2})
+\]
+となる。$Z[\overline\Delta_g^{-1}]$上では
+$s_{252}=\overline\Delta_g$と$s_{252}=-\overline\Delta_g$の二つに分裂する。
+全体は被約で、その正規化は$T_0\times T_0$である。
+二成分は$\overline\Delta_g=0$で交わり、同因子上のファイバーは
+$s_{252}^2=0$という非被約二重被覆となる。
+\end{corollary}
+\begin{proof}
+一根atlas上のwild平面$f=u$, $g=t^7+\beta t$に制限する。
+$u\ne0$では$Q_{196}=u^7$、$\delta'=54\beta g$であり、
+導関数の次数落ちを含む判別式公式から
+\[
+ \Delta_{504}
+ =\frac{-27^5(54\beta)^{14}(4u^3)^7}{u^{21}}
+ =-2^{28}3^{57}\beta^{14}=2\beta^{14}.
+\]
+両辺は$k[u,\beta]$の元なので、この恒等式は$u=0$にも成立する。
+また$\Delta_g=\Disc(t^7+\beta t)=-\beta^7$である。
+$T_0\hookrightarrow k[u,\beta]$が単射であることから最初の恒等式を得る。
+最後の環について、$s_{252}$を
+$(\overline\Delta_g,-\overline\Delta_g)$へ送る写像は
+$T_0\times T_0$への単射であり、その像は差が
+$2\overline\Delta_g$で割れる組全体である。
+両成分の分数体での整閉包がそれぞれ$T_0$なので、正規化とファイバーの主張も従う。
+\end{proof}
+
+\begin{remark}[先行するdeterminantとdiscriminantの比較]
+Saito \cite[Theorem~3.5]{SaitoDisc}は、通常の射影空間内の
+偶数次元滑らかな超曲面について、middle cohomologyのdeterminant characterを
+符号付きdivided discriminantの平方根で記述する。
+本節の問題はその算術的原理と同じ方向にあるが、
+重み付き射影空間の超曲面と境界解消を扱うため、同定理をそのまま適用していない。
+本節ではHUの反射因子と整周期比較を使い、残る定数平方類を
+明示的な$\mu_{42}$対称K3曲面で決定した。
+\end{remark}
+
 \begin{thebibliography}{GHHPS}
 \bibitem[Achter]{Achter}
 Jeffrey D. Achter,
@@ -3136,9 +3965,9 @@ arXiv:1806.04345v5 (2022).
 \bibitem[HU]{HU}
 K. Hashimoto and K. Ueda,
 \emph{The ring of modular forms for the even unimodular lattice of signature (2,10)},
-arXiv:1406.0332.
+arXiv:1406.0332v2 (2020).
 \url{https://arxiv.org/abs/1406.0332}.
-確認箇所：Corollary 1.2, \S3, \S6.
+確認箇所：Corollary 1.2, \S3, \S5, Lemma~6.1, \S6.
 \bibitem[DKW]{DKW}
 C. Dieckmann, A. Krieg and M. Woitalla,
 \emph{The graded ring of modular forms on the Cayley half-space of degree two},
@@ -3182,7 +4011,7 @@ K. Madapusi Pera,
 \emph{The Tate conjecture for K3 surfaces in odd characteristic},
 arXiv:1301.6326v3 (2014).
 \url{https://arxiv.org/abs/1301.6326}.
-確認箇所：Proposition 4.7, Theorem 4.8, Proposition 4.11, Corollary 4.15.
+確認箇所：\S4.1, Propositions~4.2, 4.6--4.7, Theorem~4.8, Proposition~4.11, Corollary~4.15.
 \bibitem[SS]{SS}
 M. Sch\"utt and T. Shioda,
 \emph{Elliptic surfaces},
@@ -3217,6 +4046,28 @@ Canadian J. Math. \textbf{71} (2019), 213--246.
 DOI: 10.4153/CJM-2018-022-7; arXiv:1701.00580v7.
 \url{https://home.hiroshima-u.ac.jp/ichiro-shimada/preprints/EnriquesQH/EnriquesQH.pdf}.
 確認箇所：\S3.1、$L_{10}$のWeylベクトルと平方$1240$。
+
+\bibitem[Sai12]{SaitoDisc}
+Takeshi Saito,
+\emph{The discriminant and the determinant of a hypersurface of even dimension},
+Math. Res. Lett. \textbf{19} (2012), no.~4, 855--871.
+\url{https://arxiv.org/abs/1110.1717v2}.
+Theorem~3.5.
+
+
+\bibitem[CR10]{CRadjoint}
+Pierre-Emmanuel Chaput and Matthieu Romagny,
+\emph{On the adjoint quotient of Chevalley groups over arbitrary base schemes},
+J. Inst. Math. Jussieu \textbf{9} (2010), no.~4, 673--704.
+\url{https://arxiv.org/abs/0805.2140}.
+Theorem~3.3.3.
+
+\bibitem[Vis]{VistoliPGL}
+Angelo Vistoli,
+\emph{On the cohomology and the Chow ring of the classifying space of
+$\mathrm{PGL}_p$},
+\url{https://arxiv.org/abs/math/0505052v2}.
+Theorems~3.2--3.3 and \S14, especially Lemma~14.1 and Theorem~14.2.
 
 \end{thebibliography}
 \end{document}
