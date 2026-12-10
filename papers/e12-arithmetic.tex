@@ -1,6 +1,8 @@
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,mathrsfs}
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127}
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6>rsfs5<6-8>rsfs7<8->rsfs10}{}
 \usepackage[margin=25mm]{geometry}
 \usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \numberwithin{equation}{section}
@@ -18,29 +20,27 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の算術ミラー対称性と整Weierstrass不変式}
-\author{}\date{2026年12月11日\quad v0.4}
+\author{}\date{2026年12月11日\quad v0.5}
 \begin{document}
 \maketitle
 \begin{abstract}
-$U\perp E_8(-1)$偏極K3に対する算術的ホモロジカル・ミラー対称性と整保型形式環を検討する研究覚書である。
+$U\perp E_8(-1)$偏極K3の算術的ホモロジカル・ミラー対称性と整保型形式環を検討する研究草稿である。
 既存のGreene--Plesser型の算術的HMS定理の適用と、整数上の全族の圏同値との違いを記す。
-一方、$\Z[1/6]$上の自然なWeierstrass係数の平行移動不変式環について、
-有限生成性、$7$を可逆化した後の十一変数多項式表示、および重み$20$の非分解元商が$\Z[1/6]/49$となることを証明する。
-さらに標数$7$の特殊ファイバーの有限正規化を決定し、導手の明示元、
-普遍的同相性、頂点以外にも残る非正規性を証明する。
-重み三十四の非持上げから、Hasse不変量の添加だけでは正規化にならないことも示す。
-整係数の二つのsliceと有限停止する$7$飽和算法を与え、最初の三段階の核を完全に計算する。
-非極小係数の余次元が九であることから、この不変式環を
-RDP WeierstrassスタックのHodge切断環と同定する。
-次数七の有限平坦表示とトレースから、全重みの$H^1$を$7$が消すことを示す。
-その加群は正規化の差に等しく、支持は余次元九のwild locusの像であり、
-その生成点で整環の深さは二となる。
-判別多項式の重根を除いた開集合上では、同変な同時解消と次数$1240$の豊富偏極を明示し、
-既存の整周期写像を適用する。
-標数$2,3,7$のHasse--Witt係数の非持上げも記述する。
-この不変式環と正準的な整保型形式環との比較は未証明であり、
-全整数上の生成元・関係式の決定は本稿の結論に含めない。
-初等的な不変式の計算の先行性は未確認である。
+$\Z[1/6]$上では、full $O^+(2U\perp E_8(-1))$の自明characterの
+幾何学的整保型形式環を、Weierstrass係数の平行移動不変式環$\mathcal R$と同定する。
+証明は、節点ファイバーの開集合上の同変同時解消、
+格子標識付きK3モジュライへの開埋込み、既存の整周期定理、および垂直付値の比較による。
+この環は有限生成・正規・平坦であり、$7$を可逆化すれば十一変数多項式環となる。
+一方、重み二十の非分解元商は$\Z[1/6]/49$であり、特殊ファイバーは非正規である。
+その有限正規化との差は余次元九のwild locusに支持され、整環はCohen--Macaulayではない。
+wild locusの被約像は重み$196,252$の二次元アフィン空間であり、
+正規化差はその座標環上有限で、階数は少なくとも三である。
+次数七の一根表示から全重みのBockstein cocycleの次数を六以下に抑え、一様なconductor評価を得る。
+$7$飽和算法の最初の三段階の完全な核を計算し、
+二つの整sliceでは第七段階で全環に到達すること、各段階の像の分数体を決定する。
+全生成元・関係式の完成、標数$2,3$とdeterminant characterを含む整環、
+全整数上の全族HMSは未解決である。
+初等的な不変式計算と整環の結果の網羅的先行性は未確認である。
 \end{abstract}
 
 \section{問題と主張の状態}
@@ -71,11 +71,20 @@ RDP Weierstrassスタックの整Hodge環が$\mathcal R$であり、
 その特殊ファイバーのHodge環が正規化$\widetilde{\mathcal R}_7$であることを証明する。
 定理\ref{thm:seven-annihilates-hodge-cohomology}は全重みの$H^1$を$7$が消すことを示し、
 その全体を正規化の差として同定する。後者は重み$196,252$の二変数多項式環上有限である。
-三段階の飽和を完全に実行し、四十九元で生成される中間環も全環に達していないことを証明する。
-また判別多項式の重根を除いた開集合上で、同時解消と既知の$E_{10}$ Weylベクトルによる
-次数$1240$の豊富偏極を構成する。これにより、標数七のwildな位数七自己同型を持つ点も含め、
-偏極K3を経由する整周期写像とHodge直線の比較が得られる。
-整周期比較、全整数上の保型環の全表示、整数上の全族HMSは未完成である。
+三段階の飽和の核を完全に計算し、さらに第七段階までの像の分数体を決定する。
+二つのsliceでの第七段階の到達から、全環を二つの明示的な局所環の交叉として記述する。
+正規化差には$T_0(-6)\oplus T_0(-34)\oplus T_0(-38)$が単射に入り、
+一様なconductor評価とwild locusの被約像の座標環も求める。
+判別多項式の重根を除いた開集合上では、同時解消と
+$H_n=nO+(2n+1)F-\rho$という原始豊富類の族を構成する。
+$H_{30}^2=1240$の類は既知の$E_{10}$ Weylベクトルに由来する。
+$H_{30}^2$と$H_{32}^2=1492$の最大公約数が四であることから、
+全ての$p\ge5$で次数が$p$と素な偏極を選べる。
+定理\ref{thm:weierstrass-marked-open}は格子標識付きK3への開埋込みを、
+定理\ref{thm:integral-ten-dimensional-period}は十次元の整周期開埋込みを与える。
+これらと\cite[Proposition~6.6.1, Corollary~8.2.4の証明]{HMP}を用い、
+系\ref{cor:full-trivial-character-ring}で$\Z[1/6]$上の自明characterの整保型環を同定する。
+標数$2,3$、determinant character、全生成元・関係式、整数上の全族HMSは未完成である。
 「計算による確認」はリポジトリの有限な厳密演算を指し、形式証明器は使用していない。
 
 Huang--Lian--Yau--Yu \cite[\S2]{HLYY}はHasse--Witt行列と周期の係数公式を扱う。
@@ -233,7 +242,10 @@ $\bigoplus_{\substack{k\ge0\\e\in\{0,1\}}}H^0(\lambda^k\otimes\varepsilon^e)$を
 以後の$\mathcal R$は明示的なWeierstrass不変式環である。
 複素ファイバーは\eqref{eq:complex}を与え、
 第\ref{sec:weierstrass-hodge}節で明示的なRDP WeierstrassスタックのHodge環との一致を証明する。
-この環と上記の整Shimura模型の保型形式環の一致は本稿では証明しない。
+本稿では系\ref{cor:full-trivial-character-ring}において、
+full $O^+(L)$の自明characterと実際のHodge作用を用いた
+上記の幾何学的整保型形式環が$\mathcal R$と一致することを証明する。
+係数環は$B=\Z[1/6]$であり、標数$2,3$とdeterminant characterを含む整表示は残る。
 
 \section{Weierstrass不変式環と有限生成性}
 $B=\Z[1/6]$とし、
@@ -887,10 +899,10 @@ $P=\operatorname{Res}_x(f,g)$、$\Delta_g=\operatorname{Disc}_x(g)$とおく。
 \]
 は二変数多項式環である。$\mathcal M=C/A$は$T_0$上有限加群であり、
 \[
- T_0(-6)\oplus T_0(-34)\longrightarrow \mathcal M,
- \qquad(F,G)\longmapsto F[c]+G[H_{34}]
+ T_0(-6)\oplus T_0(-34)\oplus T_0(-38)\longrightarrow \mathcal M,
+ \qquad(F_0,F_1,F_2)\longmapsto F_0[c]+F_1[H_{34}]+F_2[\bar a_4H_{34}]
 \]
-は単射である。従ってある$N(t)\in\mathbf Z[t]$に対し
+は単射である。従って$T_0$上の階数は少なくとも三であり、ある$N(t)\in\mathbf Z[t]$に対し
 \[
  \operatorname{Hilb}_{\mathcal M}(t)
    =\frac{N(t)}{(1-t^{196})(1-t^{252})}
@@ -914,27 +926,267 @@ $(A/\operatorname{Ann}_A \mathcal M)_{\mathrm{red}}=\mathcal O(Z)$である。
 $A/\operatorname{Ann}_A \mathcal M$、従って$\mathcal M$も$T_0$上有限である。
 
 単射性を示す。
-$c$のBockstein cocycleは$s$である。
-命題\ref{prop:hodge-cohomology-34-38}の明示式
-$\delta(P_{34})-P_{34}=7q_{34}$、
-$P_{34}\bmod7=5H_{34}$を使えば、
-$3P_{34}$は$H_{34}$の持上げである。
-そのBocksteinは$3q_{34}\bmod7$で、$f=u$上で$us$に等しい。
-仮に$F[c]+G[H_{34}]=0$なら、このBocksteinはcoboundaryである。
-$\beta\ne0$のwild点と非零安定化元$s$で評価すると
+$L=k[v,v^{-1}]$とし、標数$7$で
 \[
- F(u^7,-\beta^7)+uG(u^7,-\beta^7)=0
+ g(x)=x^7-v^6x
 \]
-を得る。これは稠密開集合上の恒等式なので多項式恒等式である。
-$u$の指数を$7$を法として分けると$F=G=0$となる。
+へ制限する。$x\mapsto x+v$は$g$を保ち、位数$7$の巡回群を定める。
+$z_i=v^ia_i$ ($0\le i\le4$)と書けば、この群の生成元$\sigma$は
+\[
+ \sigma(z_i)=\sum_{j=i}^4\binom ji z_j
+\]
+として$L[z_0,\ldots,z_4]$に作用する。
+$h\in C$の整持上げ$H$から得るcocycle
+$(\rho_s(H)-H)/7$を標数$7$へ落とし、この制限で$s=v$と置く操作は、
+well-definedな準同型
+\[
+ C/A\longrightarrow
+ H^1(\langle\sigma\rangle,L[z_0,\ldots,z_4])
+\]
+を与える。持上げの変更はcoboundaryを加えるだけであり、
+$A$の元は整不変式で持ち上がるので零へ写る。
+
+$q_0=1$、
+\[
+ q_1=\sum_{i=0}^4\frac{z_i}{i+1},\qquad q_2=z_4q_1
+\]
+とおく。これらの分数は$k$で解釈する。
+$c$のcocycleは$s$であり、$H_{34}$の持上げ$3P_{34}$のcocycleは
+$3q_{34}\bmod7=\sum_{i=0}^4a_is^{i+1}/(i+1)$であるから、
+上の写像は三つの類をそれぞれ
+\[
+ v[q_0],\qquad v[q_1],\qquad v^{-3}[q_2]
+\]
+へ送る。各$q_i$が巡回群の$1$-cocycleであることは、この構成から従う。
+
+$k[z_0,\ldots,z_4]$の総次数$0,1,2$部分に、それぞれ線形汎関数
+\[
+ \ell_0=\operatorname{id}_k,\qquad
+ \ell_1=[z_0],\qquad
+ \ell_2=-[z_2^2]+3[z_1z_3]+[z_0z_4]
+\]
+を取る。角括弧は指定した単項式の係数を取ることを意味する。
+直接の二項展開により
+\[
+ \ell_i((\sigma-1)F)=0,\qquad \ell_i(q_i)=1
+ \quad(i=0,1,2)
+\]
+となる。従って$q_0,q_1,q_2$はいずれもcoboundaryでない。
+これらは総次数が異なるため、コホモロジーでも$k$上一次独立である。
+
+さらに、この非零性は$P$の乗法で消えない。
+実際、制限後の$P$は
+\[
+ P=\prod_{j\in\mathbf F_7}\left(\sum_{i=0}^4z_i j^i\right)
+   =\prod_{j=0}^{6}\sigma^j(z_0)
+\]
+であり、$z_0$について次数$7$のmonic多項式である。
+$V\subset k[z_0,\ldots,z_4]$を$z_0$の次数が$6$以下の多項式からなる
+$k$部分空間とすれば、$\sigma(z_0)-z_0$が$z_1,\ldots,z_4$だけに依存するため
+$V$は$\sigma$で安定である。
+monic除法により、$\langle\sigma\rangle$加群として
+\[
+ k[z_0,\ldots,z_4]=k[P]\otimes_k V
+\]
+を得る。巡回群の複体
+$\sigma-1,\ 1+\sigma+\cdots+\sigma^6$
+を用いれば
+\[
+ H^1(\langle\sigma\rangle,L[z_0,\ldots,z_4])
+ =L[P]\otimes_k H^1(\langle\sigma\rangle,V)
+\]
+となる。$q_i\in V$であり、$V$の総次数付き構造により、
+上の三つの類は右辺で$L[P]$上一次独立である。
+一方、$\overline\Delta_g=v^{42}$なので
+$T_0\to L[P]$、$\bar P\mapsto P$、$\overline\Delta_g\mapsto v^{42}$は単射である。
+従って元の三つの類は$T_0$上一次独立であり、主張が従う。
 最後に有限次数付き$T_0$加群のHilbert級数の標準公式を使う。
 \end{proof}
+
+$z$を重み四の変数とし、$z$が$\bar a_4$として作用するものとする。
+$c,H_{34}$が生成する$T_0[z]$部分加群は、上の単射と
+$\bar a_4c=0$、$\bar a_4^2H_{34}=0$により、正確に
+\[
+ T_0[z](-6)/(z)\ \oplus\ T_0[z](-34)/(z^2)
+\]
+である。従って$\bar a_4H_{34}$の層も$Z$の一般点で消えず、
+横断方向の二段の厚みは一般点まで残る。
 
 この命題は$N(t)$や$\mathcal M$の全生成元・関係式を決定するものではない。
 特に$\mathcal M$の全重みが$2\bmod4$であること、
 四次Veroneseの一致、coarse Projの正規性はなお未証明である。
 ただし$T_0$の二生成元の重みは四の倍数なので、
 $\mathcal M$の有限$T_0$生成系を求めれば、Veroneseの比較はその生成元の重みの検査へ帰着する。
+
+% 2026-12-11 / v0.5 proposed insertion; mathematical proof, not a formal proof.
+% Suggested placement: after Proposition prop:defect-finite-module.
+\subsection{一根表示による一様な分母の評価}
+\label{subsec:bounded-cocycle-conductor}
+
+一根表示は、重みを制限せずにBockstein cocycleの群変数の次数を制限する。
+以下では$\rho_s$を平行移動のcoactionと書く。
+\begin{lemma}\label{lem:bounded-bockstein-cocycle}
+任意の$h\in C$に対し、$h$の持上げ$H\in S$で
+\[
+ \rho_s(H)-H=7q(s),\qquad
+ q(s)=\sum_{i=1}^{6}B_i s^i\in S[s]
+\]
+を満たすものが存在する。$h$が斉次なら$H,q$も同じ重みで選べる。
+従って$C/A$の全ての類は、群変数について次数$6$以下の整cocycleで表される。
+\end{lemma}
+\begin{proof}
+命題\ref{prop:one-root-atlas}の
+$T=S[r]/(g(r))=E[r]$を用いる。
+$h$を$T/7T$の元と見れば、その$\mathbf G_a$不変性から$E/7E$に属する。
+これを$F\in E$へ持ち上げ、$T$の$S$上の基底$1,r,\ldots,r^6$で展開する。
+$h$は$S/7S$の元でもあるので、ある$H,B_i\in S$により
+\[
+ F=H+7\sum_{i=1}^6B_i r^i
+\]
+と書ける。$F$の不変性と$r\mapsto r-s$から
+\[
+ \rho_s(H)+7\sum_{i=1}^6\rho_s(B_i)(r-s)^i
+ =H+7\sum_{i=1}^6B_i r^i
+\]
+を得る。両辺の$r$についての次数は$6$以下であるから、
+これは$T[s]$内だけでなく$S[r,s]$内の恒等式である。
+ここで$r=s$と置けば所望の式を得る。
+斉次性は全ての環と基底の重み付き構造から従う。
+\end{proof}
+
+平行移動が一次になる元から作るイデアルを
+\[
+ \mathfrak p=\{I\in\mathcal R:\text{ある }y\in S\text{ に対して }
+                    \rho_s(y)-y=Is\}
+\]
+と定める。和と不変式の乗法で閉じているので、これは$\mathcal R$のイデアルである。
+$\overline{\mathfrak p}\subset A$をその像とする。
+\begin{theorem}\label{thm:uniform-plinth-conductor}
+正規化のconductorについて
+\[
+ \overline{\mathfrak p}^{\,6}
+   \subset \operatorname{Ann}_A(C/A)
+   =\{a\in A:aC\subset A\}
+\]
+が成り立つ。さらに
+\[
+ \sqrt{\overline{\mathfrak p}}=I_A(Z).
+\]
+特に$K_{20}=3a_3^2-8a_4a_2$とおけば
+\[
+ \bar a_4^{\,6}C\subset A,\qquad
+ \overline K_{20}^{\,6}C\subset A.
+\]
+既知の$\bar J_{12}C\subset A$と合わせれば
+$(\bar a_4^{\,6},\overline K_{20}^{\,6},\bar J_{12})$
+は明示的なconductor部分イデアルである。
+\end{theorem}
+\begin{proof}
+$I\in\mathfrak p$と$\rho_s(y)-y=Is$を満たす$y$を取り、
+補題の$H,q(s)$を用いる。$S[I^{-1}]$で$u=y/I$とおくと
+$\rho_s(u)=u+s$である。
+cocycle恒等式
+\[
+ q(s+t)=q(s)+\rho_s(q(t))
+\]
+に$t=-u-s$を代入することにより
+\[
+ q(-u)=q(s)+\rho_s\bigl(q(-u)\bigr)
+\]
+を得る。右辺の最後の項では、$q$の係数と$u$の両方に$\rho_s$を作用させている。
+従って$Q=-q(-u)$は$\rho_s(Q)-Q=q(s)$を満たす。
+$q$の次数は$6$以下なので
+\[
+ Q_I:=I^6Q=-\sum_{i=1}^6 B_i(-y)^iI^{6-i}\in S.
+\]
+従って
+\[
+ I^6H-7Q_I\in\mathcal R,
+ \qquad (I^6H-7Q_I)\bmod7=\bar I^{\,6}h.
+\]
+これで任意の$I\in\mathfrak p$について$\bar I^{\,6}(C/A)=0$を得る。
+$6!$は$k$で可逆なので、六次の偏極公式から
+$\overline{\mathfrak p}^{\,6}(C/A)=0$が従う。
+
+根基を決定する。$F$の$\beta\ne0$上では、非零の平行移動$s$が点を固定する。
+$\rho_s(y)-y=Is$をこの安定化元で評価すれば$I$の制限は零となる。
+稠密性により$\overline{\mathfrak p}\subset I_A(Z)$である。
+逆に$p\in\operatorname{Spec}A\setminus Z$を取る。
+定理\ref{thm:exact-wild-support}の証明と同じ主開$D(h)$上で
+$\operatorname{Spec}S_h\to\operatorname{Spec}\mathcal R_h$は
+$\mathbf G_a$ torsorである。
+アフィン上の$\mathbf G_a$ torsorは自明なので、$S_h$に
+$\rho_s(y)-y=s$となる元$y$が存在する。
+分母を払えば、ある$N\ge0$について$h^Ny\in S$であり、
+$\rho_s(h^Ny)-h^Ny=h^Ns$となる。
+従って$h^N\in\mathfrak p$であり、$\overline{\mathfrak p}$は$p$で単位イデアルである。
+これで根基の主張を得る。
+
+最後の具体例には
+\[
+ \rho_s(a_3/4)-a_3/4=a_4s,
+ \qquad
+ \rho_s(a_3a_2-6a_4a_1)-(a_3a_2-6a_4a_1)=K_{20}s
+\]
+を用いる。第二式は直接展開でき、また$D(a_3a_2-6a_4a_1)=K_{20}$、
+$D(K_{20})=0$と標数零での指数公式からも従う。
+係数環$S$のtorsion-freenessにより、この恒等式は$B$上で成り立つ。
+\end{proof}
+
+この結果は$\mathfrak p$の全生成元やconductorそのものの決定ではない。
+しかし、重みごとの分母評価を必要とせず、同じ指数$6$を全ての正規化切断へ適用できる。
+
+\subsection{wild locusの被約像の座標環}
+\label{subsec:reduced-wild-image-frobenius}
+\begin{proposition}\label{prop:reduced-wild-image-frobenius}
+$f=u$、$g=x^7+\beta x$への制限写像について
+\[
+ \operatorname{im}\bigl(A\longrightarrow k[u,\beta]\bigr)
+ =\operatorname{im}\bigl(C\longrightarrow k[u,\beta]\bigr)
+ =k[u^7,\beta^7].
+\]
+従って$Z\simeq\operatorname{Spec}T_0\simeq\mathbf A^2_k$であり、
+$F\to Z$は、座標$\overline\Delta_g=-\beta^7$の符号を除けば、
+次数$49$のFrobenius射である。
+\end{proposition}
+\begin{proof}
+$h\in C$の制限を$h_0(u,\beta)$と書く。
+$\beta$を可逆化し、$v^6=-\beta$を満たす単元$v$を添加する。
+これは$k[\beta,\beta^{-1}]$の有限\'etale忠実平坦拡大である。
+双対数$\epsilon^2=0$を用い、まず
+\[
+ f=u+\epsilon x,\qquad g=x^7+\beta x
+\]
+を$v$だけ平行移動する。
+$g$は変わらず、$f$の定数項だけが$u+\epsilon v$へ変わる。
+$h$の不変性を$\epsilon$の一次で比較すると
+$v\partial_u h_0=0$、従って$\partial_u h_0=0$を得る。
+
+次に
+\[
+ f=u,\qquad g=x^7+\beta x+\epsilon x^2,
+ \qquad s=v-\epsilon v^2/\beta
+\]
+を取る。標数$7$と$\epsilon^2=0$より$g(s)=0$であり、
+\[
+ g(x+s)=x^7+(\beta+2\epsilon v)x+\epsilon x^2.
+\]
+従って不変性の一次項は$2v\partial_\beta h_0=0$であり、
+$\partial_\beta h_0=0$を得る。
+忠実平坦降下と$k[u,\beta]$の整域性により、これらの等式は
+$\beta$を可逆化する前から成り立つ。
+$k=\mathbf F_7$では二つの偏微分の共通核は$k[u^7,\beta^7]$なので、
+$C$の像はこの部分環に含まれる。
+逆包含は$\bar P\mapsto u^7$、$\overline\Delta_g\mapsto-\beta^7$と
+$T_0\subset A\subset C$から従う。
+$F\to\operatorname{Spec}A$の被約閉像の座標環はこの像そのものなので、
+最後の主張も従う。
+\end{proof}
+
+従って正規化差の二変数加群としての階数は、
+wild locusの生成点の剰余体$k(u^7,\beta^7)$上での有限長計算へ帰着する。
+命題\ref{prop:defect-finite-module}はこの階数が少なくとも三であることを与える。
+本節の結果は、階数の上界、Hilbert分子、四次Veroneseの一致を決定しない。
 
 \section{全表示へ至る有限停止算法}
 二つの明示的な整sliceから、共通の分数体内で
@@ -1346,6 +1598,187 @@ $b\mapsto b+4as$ を用いるとその不変部分体は表示した七変数体
 \texttt{verify\_e12\_saturation\_third.py}は、座標変更、八つの消去式、
 三十六の単項式関係の独立な消去計算、四十六の商の整係数性、
 二つの新しい還元式、低い四係数に関する $49$ の可除性を検算する。
+
+\subsection{係数の可除性と七段階の必要性}
+\label{subsec:seven-stage-filtration}
+
+次の議論は $K_3$ 全体を計算せずに、その後の各段階の像の分数体と、
+二つのsliceに到達する正確な段階を決める。
+各係数に整数
+\[
+ e(a_i)=4-i\quad(0\le i\le4),\qquad
+ e(b_0)=7,\qquad e(b_j)=6-j\quad(1\le j\le6)
+\]
+を割り当てる。係数 $z$ と $m\ge0$ に対して
+\[
+ \mathscr F_z^{m}=B[\text{$z$以外の係数}]+7^m zS\subset S
+\]
+とおく。これは $B$ 部分代数である。
+
+\begin{lemma}\label{lem:saturation-valuation-filtration}
+任意の $n\ge0$ と係数 $z$ について
+\[
+ A_n\subset\mathscr F_z^{\max(e(z)-n,0)}
+\]
+である。従って $A_n$ の標数七での像は、$e(z)\le n$ を満たす係数だけに依存する。
+\end{lemma}
+\begin{proof}
+初期生成元 $F_i,\widehat G_j$ の表示より、$z$ を含む項の係数は
+$7^{e(z)}$ で割り切れるので $n=0$ で成り立つ。
+一般に $q\in S$ かつ $7q\in\mathscr F_z^m$ なら、
+$z$ の正次数の各係数を比較して $q\in\mathscr F_z^{\max(m-1,0)}$ となる。
+命題\ref{prop:saturation-algorithm}で定義した次段階は
+\[
+ A_{n+1}=A_n[\{q\in S:7q\in A_n\}]
+\]
+に等しい。右辺を生成する全ての元に上の議論を適用し、
+$\mathscr F_z^m$ が積で閉じていることを用いれば帰納法が従う。
+特定の生成系を選んだ場合だけの主張ではない。
+\end{proof}
+
+特に $n\le6$ では、$A_n$ の還元に $b_0$ は現れない。
+一方、平行移動不変式
+\[
+ \Theta_{70}=\sum_{j=0}^7 b_j(-b)^j(4a)^{7-j},\qquad b_7=1,
+\]
+の還元の $b_0$ の係数は $(4a)^7\ne0$ である。
+従って $\Theta_{70}\notin A_n$ ($n\le6$) であり、
+全環に到達するには少なくとも七回の飽和が必要である。
+
+\subsection{二つのsliceでの七段階の到達}
+\label{subsec:seven-stage-slices}
+
+$J=\widehat G_5$、$I=\widehat G_4$、
+$U_{18}=-42b_4+31b_6b_5-9b_6^3$ とおく。
+二組
+\[
+ (\ell,w)=(4a,b),\qquad (\ell,w)=(J,U_{18})
+\]
+について、$\ell$ は不変、$w\mapsto w+\ell s$ であり、
+\[
+ Q=\ell c-7w=
+ \begin{cases}
+ -F_3,&(\ell,w)=(4a,b),\\
+ 6I,&(\ell,w)=(J,U_{18})
+ \end{cases}
+\]
+は $A_0$ に属する。
+中心を $-w/\ell$ に移した係数の分母を払って
+\[
+ \Psi_i^{(\ell,w)}
+ =\sum_{k=i}^4\binom ki a_k(-w)^{k-i}\ell^{4-k}
+ \quad(0\le i\le4),
+\]
+\[
+ \Theta_j^{(\ell,w)}
+ =\sum_{k=j}^7\binom kj b_k(-w)^{k-j}\ell^{7-k}
+ \quad(0\le j\le7)
+\]
+とおく。これらは $S$ 内の整不変式である。
+
+\begin{proposition}\label{prop:recentring-stage-seven}
+上の二組のいずれについても、次の恒等式が成り立つ。
+\begin{align*}
+ 7^{4-i}\Psi_i^{(\ell,w)}
+ &=\sum_{k=i}^4\binom ki F_k\ell^{4-k}Q^{k-i},\\
+ 7^{6-j}\Theta_j^{(\ell,w)}
+ &=\sum_{k=j}^5\binom kj\widehat G_k\ell^{7-k}Q^{k-j}
+   +\frac{\binom7j}{7}Q^{7-j}\qquad(1\le j\le5),\\
+ 7^7\Theta_0^{(\ell,w)}
+ &=\ell^7G_0+7\sum_{k=1}^5\widehat G_k\ell^{7-k}Q^k+Q^7,\\
+ \Theta_6^{(\ell,w)}&=Q,\qquad \Theta_7^{(\ell,w)}=1.
+\end{align*}
+従って
+\[
+ A_7[a^{-1}]=\mathcal R[a^{-1}],\qquad
+ A_7[J^{-1}]=\mathcal R[J^{-1}].
+\]
+いずれの等式も $A_7$ を $A_n$ ($n\le6$) で置き換えると成立しない。
+\end{proposition}
+\begin{proof}
+$-w/\ell=-c/7+Q/(7\ell)$ として Taylor 展開を二段階に分ければ、
+表示した恒等式を得る。
+第二式の $\binom7j/7$ は整数である。
+右辺は全て $A_0$ に属する。
+$7^m r\in A_0$ かつ $r\in S$ なら、定義から順に $7$ で割って
+$r\in A_m$ となるので、全ての $\Psi_i,\Theta_j$ は $A_7$ に属する。
+
+$w/\ell$ は $S[\ell^{-1}]$ 上のsliceであり、
+不変式環は $\ell^{-1}$ と、中心を $-w/\ell$ に移した全係数で生成される。
+それらは $\Psi_i/\ell^{4-i}$、$\Theta_j/\ell^{7-j}$ なので、局所化の等式を得る。
+一方、$\Theta_0^{(\ell,w)}$ は $b_0$ に関して一次で、その係数は $\ell^7$ である。
+$a,J$ は $b_0$ に依存せず、還元が非零なので、
+補題\ref{lem:saturation-valuation-filtration}はこれらの局所化後も
+$n\le6$ での等式を排除する。
+\end{proof}
+
+\begin{corollary}\label{cor:two-slice-intersection-seven}
+共通の分数体の中で
+\[
+ \mathcal R=A_7[a^{-1}]\cap A_7[J^{-1}].
+\]
+これは $A_7=\mathcal R$ という主張ではない。
+\end{corollary}
+\begin{proof}
+$\mathcal R$ は正規である。
+$7$ を反転すると $a,J$ は十一変数多項式環の独立な座標であり、
+両方を含む高さ一の素イデアルはない。
+$7$ を含む高さ一の素イデアルは、$\mathcal R/7\mathcal R$ が整域であることから
+$(7)$ だけであるが、$a,J$ の還元はいずれも非零である。
+従って高さ一の全ての点は $D(a)\cup D(J)$ に入り、
+正規環における高さ一の局所環の共通部分の表示を適用できる。
+前命題の二つの等式で置き換えれば主張を得る。
+\end{proof}
+
+\subsection{各段階の像の分数体}
+\label{subsec:all-stage-fraction-fields}
+
+この小節では $(\ell,w)=(4a,b)$ の $\Psi_i,\Theta_j$ を用いる。
+$\Psi_3=0$、$\Psi_4=a$ である。
+\begin{theorem}\label{thm:saturation-fraction-tower}
+$I_n=\operatorname{im}(A_n/7A_n\to S/7S)$ とすると、
+$n=0,\ldots,7$ に対する $\operatorname{Frac}I_n$ は、次の表の元を
+その行まで累積して生成した体に等しい。
+表の元は全て標数七への還元を意味する。
+\[
+\begin{array}{c|c|c}
+ n&\text{その段階で加える体の座標}&
+ \operatorname{trdeg}_k\operatorname{Frac}I_n\\\hline
+ 0&a,\Theta_6&2\\
+ 1&\Theta_5&3\\
+ 2&\Psi_2,\Theta_4&5\\
+ 3&\Psi_1,\Theta_3&7\\
+ 4&\Psi_0,\Theta_2&9\\
+ 5&\Theta_1&10\\
+ 6&\text{なし}&10\\
+ 7&\Theta_0&11
+\end{array}
+\]
+特に第四段階で $a_0,b_2$、第五段階で $b_1$、第七段階で $b_0$ の
+新しい方向が現れる。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:saturation-valuation-filtration}による上界は、
+各段階で許される係数の個数 $2,4,6,8,10,11,11,12$ から得られる。
+$n\ge1$ では $b/(4a)$ がsliceなので、不変部分体の超越次数は
+その個数より一小さい。
+
+命題\ref{prop:recentring-stage-seven}の恒等式により、表の全ての元は
+表示した段階に属する。
+係数を $-b/(4a)$ に移す操作は、$a$ を反転した後、
+$b$ と中心化した残りの係数を独立な座標とする変換である。
+これらの座標から $b$ を除いたものが不変部分体を生成する。
+$\Psi_i,\Theta_j$ はその座標の $4a$ の冪倍であるため、
+表の各行までの元は代数的に独立であり、上界に達する。
+\end{proof}
+
+全ての $0\le n\le6$ について $A_n\subsetneq A_{n+1}$ である。
+実際、連続する二段階が一致すれば $7$ 飽和なので全環に達するが、
+補題\ref{lem:saturation-valuation-filtration}がそれを排除する。
+従って第五段階から第六段階へは、像の分数体を変えずに環が真に増える。
+以上は完全な $K_3$、全生成元・関係式、あるいは $A_7=\mathcal R$ の決定ではない。
+\texttt{verify\_e12\_saturation\_slices.py}は初期係数の可除性、
+二つのsliceの全恒等式、不変性・斉次性、新しい係数の非零性を厳密に検算する。
 
 \section{全整数上の模型とHasse--Witt係数}
 $2,3$では一般Weierstrass方程式
@@ -1920,7 +2353,7 @@ Deligne--Mumfordスタック$\mathscr T$、その上の直線束$L$、および�
 Hodge直線のDMスタックへの降下にはスケーリングの慣性も関わる。
 この二つの障害を区別する必要がある。
 
-\section{整周期比較に必要な入力}
+\section{十次元の整周期写像と整保型形式環}
 Madapusi Pera \cite[Proposition 4.7, Theorem 4.8]{MP}
 は奇標数を含む準偏極K3の整周期写像を構成し、その\'{e}tale性を証明する。
 \cite[Proposition 4.11]{MP}は整de Rham比較とHodge直線の同定を与え、
@@ -1928,11 +2361,13 @@ Madapusi Pera \cite[Proposition 4.7, Theorem 4.8]{MP}
 \emph{偏極}K3の部分に対する主張である。
 以下では判別多項式の重根を除いた開集合上で同時解消と豊富偏極を構成し、
 整周期写像への具体的な入力を与える。
-格子$M$の追加類を固定する部分と、10次元整Shimura模型の大域的な同定は別に確認する必要がある。
+さらに格子標識を保持したモジュライへの開埋込みを示し、
+十次元の整Shimura模型への周期写像と全重みの整切断を比較する。
 命題\ref{prop:no-global-hodge-dm-map}により、生の$\mathscr W$全域から
 Hodge直線を保つDMスタックへの射を要求する方針は取れない。
-節点ファイバーの開集合で比較し、そのordinary部分の垂直一般点から環を延長する方針を採る。
-同論文だけから本研究の全係数環の同一視を引用することはしない。
+節点ファイバーの開集合で比較し、垂直一般点でのHodge比較から環の同定を導く。
+MPの周期定理に、格子標識の復元、有限なShimura射、
+正規なトロイダルコンパクト化での付値判定を組み合わせる。
 
 \subsection{節点ファイバーを持つ開集合上の明示的な豊富偏極}
 有限点の判別多項式を$\delta(t)=4f(t)^3+27g(t)^2$とし、
@@ -2079,6 +2514,29 @@ $r_i\le23m_i$を各$i$で直接確認できるので、
 従ってNakai--Moishezonの判定法により$H$は豊富である。
 \end{proof}
 
+\begin{proposition}\label{prop:ample-family-all-odd}
+命題\ref{prop:explicit-ample-1240}の仮定の下で、各整数$n\ge30$に対し
+\[
+ H_n=nO+(2n+1)F-\rho
+\]
+は原始豊富因子であり、$H_n^2=2n(n+1)-620$である。
+これらは命題\ref{prop:simultaneous-boundary-resolution}の族上で
+相対豊富な因子として定義される。
+特に$H_{30}^2=1240$、$H_{32}^2=1492$で、両次数の最大公約数は$4$である。
+従って任意の奇素数$p$について、$p$と素な次数の偏極をこの二つから選べる。
+\end{proposition}
+\begin{proof}
+$H_nO=1$、$H_nE_i=1$、$H_nE_0=n-29>0$、$H_nF=n$である。
+それ以外の水平曲線$C'$に対して、前の証明と同様に
+\[
+ H_nC'\ge(2n+1-23)(FC')=(2n-22)(FC')>0
+\]
+を得る。平方は$-2n^2+2n(2n+1)-620$であり、$n\ge30$で正である。
+Nakai--Moishezonの判定法と$H_nO=1$から豊富性と原始性が従う。
+相対因子とその$G$線型化は同じ構成で定義され、ファイバーごとの豊富性から
+相対豊富性を得る。最後の主張は$\gcd(1240,1492)=4$による。
+\end{proof}
+
 \begin{corollary}\label{cor:resolved-ample-period-input}
 命題\ref{prop:simultaneous-boundary-resolution}のK3族について、
 命題\ref{prop:explicit-ample-1240}の式は、
@@ -2150,6 +2608,289 @@ $1240$は$7$で可逆であり、$T$もunimodularなので双方は$7$で自己�
 その相対次元は$12-2=10$である。
 \end{proof}
 
+
+\subsection{格子標識を保持した係数空間のモジュライ解釈}
+
+$M=U\perp E_8(-1)$を、前節の$F,O,E_1,\ldots,E_8$により標識する。
+$H\in M$を前節の豊富類の一つとし、$\mathscr P_{M,H}$を
+次のデータのスタックとする：滑らかな射影的K3族$X\to T$、
+格子の等長埋込み
+$\iota:M\hookrightarrow\operatorname{Pic}_{X/T}(T)$、
+および$\iota(H)$が相対豊富であるという条件である。
+標識は$M$の自己同型によって割らない。
+$M$がunimodularなので、この等長埋込みは各幾何学的ファイバーで原始的である。
+
+\begin{lemma}\label{lem:marked-moduli-smooth}
+$\mathscr P_{M,H}$は$\mathbf Z[1/2]$上局所有限表示の
+分離的Deligne--Mumfordスタックであり、相対次元$10$で滑らかである。
+この主張には$H^2$が基底上可逆であるという仮定は要らない。
+\end{lemma}
+\begin{proof}
+固定次数の豊富偏極K3のスタック上で相対Picard空間を用い、
+$M$の基底の像、交点行列、および$H$の像を指定すれば代数性が得られる。
+K3曲面では$H^1(X,\mathcal O_X)=0$なので、相対Picard空間は不分岐であり、
+有限個の線束類を追加する忘却射も不分岐である。
+従ってDeligne--Mumford性が従う。
+二つの標識付き対象の同型空間は、豊富偏極付き同型空間内で
+有限個のPicard類を保存する閉部分空間なので、分離性も従う。
+
+滑らかさの議論は\cite[Proposition~3.8]{Achter}と同じであるが、
+ここで必要な非退化性を明記する。
+代数閉体$k$上の対象$(X,\iota)$をとり、$p=\operatorname{char}k>2$とする。
+K3曲面の変形環は$W(k)[[t_1,\ldots,t_{20}]]$であり、
+一つの線束を持ち上げる条件は一つの方程式で与えられる。
+$M$の十個の基底に対応するde Rham Chern類は
+$\operatorname{Fil}^1H^2_{\mathrm{dR}}(X/k)$に属する。
+その交点行列は$M$のGram行列で、行列式は$\pm1$である。
+従ってそれらが生成する十次元空間$M_{\mathrm{dR}}$は非退化である。
+$\operatorname{Fil}^2$は$\operatorname{Fil}^1$に直交するから
+$M_{\mathrm{dR}}\cap\operatorname{Fil}^2=0$であり、
+十個のChern類の$\operatorname{Gr}^1$への像も一次独立である。
+線束の障害写像はこれらのChern類との積であるので、
+十個の方程式の一次部分は独立である。
+よって標識付き変形環は非標準的に
+$W(k)[[u_1,\ldots,u_{10}]]$となる。
+標数零も通常の局所Torelliによって同じ結論を得る。
+豊富性は開条件なので変形計算を変えない。
+\end{proof}
+
+\begin{theorem}\label{thm:weierstrass-marked-open}
+同時解消と境界曲線の標識が定める射
+\[
+ \vartheta:\mathscr W_D\longrightarrow\mathscr P_{M,H}
+\]
+は$B=\mathbf Z[1/6]$上の開埋込みである。
+特に任意の幾何学的点で、係数の変形を$\mathbf G_a\rtimes\mathbf G_m$で割った
+形式的変形と、$M$の十個の線束類を保持するK3変形とは同一である。
+\end{theorem}
+\begin{proof}
+まず$\vartheta$が充満忠実であることを、非被約な基底も含めて示す。
+各幾何学的ファイバーで$F$は楕円束のファイバー類であり、
+\[
+ h^0(\mathcal O_X(F))=2,\qquad
+ h^1(\mathcal O_X(F))=h^2(\mathcal O_X(F))=0.
+\]
+従ってコホモロジーと基底変換により、標識された$F$から
+階数二の束$\pi_*\mathcal O_X(F)$と楕円束の底が復元される。
+また、$O,E_1,\ldots,E_8$および
+$E_0=F-\sum m_iE_i$は、各ファイバーで既約な$(-2)$曲線である。
+これらの類$C$について
+\[
+ h^0(\mathcal O_X(C))=1,\qquad
+ h^1(\mathcal O_X(C))=h^2(\mathcal O_X(C))=0.
+\]
+よって各類の有効因子は族でも一意に復元される。
+従って$M$標識を保存する同型は、楕円束、その零切断$O$、
+および重複度付きの$\mathrm{II}^*$ファイバー
+$E_0+\sum m_iE_i$の位置$\infty$を保存する。
+
+零切断を持つ楕円束のWeierstrass模型は、零切断に沿う極の次数で濾過した
+関数環から関手的に復元される。
+本族についてそれは、アフィン底上の短いWeierstrass方程式
+\[
+ z^2=y^3+f(t)y+g(t),\qquad
+ \deg f\le4,\quad \deg g=7,\quad g\text{ はmonic}
+\]
+である。符号の違いはこの同型分類に影響しない。
+従って底上局所的に、標識付き同型は
+\[
+ t\longmapsto\alpha t+\beta,
+ \qquad y\longmapsto u^2y,\qquad z\longmapsto u^3z
+ \quad(\alpha,u\in\mathcal O_T^\times)
+\]
+で与えられる。実際、極の次数二と三から一般の同型は
+$y\mapsto a y+r$、$z\mapsto b z+s y+q$という形を持つ。
+短いWeierstrass形の交差項と二次項を比較し、$2,3$が可逆であることを使うと
+$s=q=r=0$となる。主項の比較は$b^2=a^3$であり、
+$u=b/a$により$a=u^2,b=u^3$を得る。
+この計算は任意の環上で成立する。
+さらにこの同型はアフィン底だけでなく射影直線上の楕円束全体の同型である。
+基本直線束は$\mathcal O_{\mathbf P^1}(2)$であり、$u$はその自己同型であるから、
+$u\in\Gamma(T,\mathcal O_T^\times)$となる。
+非被約な基底で現れる$1+\epsilon t$のようなアフィン直線上だけの単元は許されない。
+
+$g$のmonic条件は$\alpha^7=u^6$を与える。
+従って$\lambda=u/\alpha$とおけば
+\[
+ \alpha=\lambda^6,\qquad u=\lambda^7.
+\]
+これは群スキームの同型であり、$7$乗根の抽出を用いない。
+従って残る同型はちょうど係数空間上の
+$\mathbf G_a\rtimes\mathbf G_m$作用である。
+この復元と同型分類は平坦降下と両立するから、$\vartheta$はスタックの単射射である。
+
+$\mathscr W_D$と$\mathscr P_{M,H}$はいずれも$B$上滑らかで相対次元$10$である。
+局所有限表示の単射射は不分岐なので、各幾何学的点で接写像は単射となる。
+両接空間の次元は$10$で等しいから同型であり、滑らかな$B$スタック間の
+\'etale判定によって$\vartheta$は\'etaleである。
+\'etaleな単射射は開埋込みである。
+\end{proof}
+
+\subsection{十次元の整周期写像}
+
+ここでは$T=M^\perp=2U\perp E_8(-1)$と書く。
+奇素数$p\ge5$を固定し、命題\ref{prop:ample-family-all-odd}から
+$H=H_n$を$p\nmid H^2=2d$となるように選ぶ。
+そのとき
+\[
+ N=H^\perp\cap M,\qquad L_d=H^\perp\cap\Lambda_{\mathrm{K3}}=N\perp T
+\]
+は$\mathbf Z_p$上の自己双対格子の直交分解である。
+以下のShimura模型では、文献の符号規約に応じて二次形式全体の符号を変える。
+
+\paragraph{orientationとlevelの指定.}
+$T$のdeterminantのorientationを加える。
+$N$のorientationは固定しておき、これにより$L_d$のorientationを誘導する。
+特に階数$12$の$T$について、$g\mapsto\det(g)g$により
+$O(T)$から$SO(T)$へ移すことはしない。
+その写像の行列式は偶数階数では依然として$\det(g)$だからである。
+
+まず$G_d=\operatorname{GSpin}(L_d\otimes\mathbf Q)$と
+$G_T=\operatorname{GSpin}(T\otimes\mathbf Q)$に、
+compatibleな十分小さいlevel $\widetilde K_d,\widetilde K$を選ぶ。
+その$p$成分は対応する自己双対格子のhyperspecial subgroupとする。
+$K_d,K$はこれらのspecial orthogonal群への像とし、
+$K\subset K_d\cap SO(T)(\mathbf A_f)$を要求する。
+$SO(T)\hookrightarrow SO(L_d)$は$N$上恒等で作用する埋込みである。
+必要な場合はprime-to-$p$部分をさらに小さくしてneatにする。
+$K_p=SO(T)(\mathbf Z_p)$である。
+$\mathscr W_{D,K}^{\mathrm{or}}$は、このorientationと$K^p$ levelを備えた
+$\mathscr W_D\otimes\mathbf Z_{(p)}$の有限\'etale被覆である。
+格子の標識を忘れる射はrepresentableであり、neat levelを持つ
+偏極K3のモジュライはschemeなので、この被覆は分離的な代数空間として扱える。
+levelは、固定した整分解$\Lambda_{\mathrm{K3}}=M\perp T$を使って
+full K3 cohomologyへ延長するものとする。
+この指定により、$\mathbf ZH\perp N\subset M$のprime-to-$p$な
+判別群のgluingも保持される。
+
+\begin{theorem}\label{thm:integral-ten-dimensional-period}
+上記のcompatibleなorientationとlevelについて、標数零の周期写像は
+一意な開埋込み
+\[
+ \operatorname{per}_{T,K}:\mathscr W_{D,K}^{\mathrm{or}}
+       \lhook\joinrel\longrightarrow\mathscr S_K(T)
+       \quad\text{over }\mathbf Z_{(p)}
+\]
+へ延長する。ここで$\mathscr S_K(T)$は自己双対格子$T$の
+滑らかな整special orthogonal Shimura模型である。
+その重み一のHodge束を$\omega_T$とすれば
+\[
+ \operatorname{per}_{T,K}^*\omega_T
+       \simeq\lambda_{\mathscr W}|_{\mathscr W_{D,K}^{\mathrm{or}}}
+\]
+という整係数の同型がある。
+$p=7$では$H_{30}^2=1240$を用いることができる。
+\end{theorem}
+\begin{proof}
+標数零では、$M$の標識された代数的Chern類と
+\cite[Proposition~4.6]{MP}のKuga--Satake比較から、
+$T$のorientation付き周期写像が$\mathbf Q$上で定まる。
+具体的には、$N$の九つの類をKuga--Satake族のspecial endomorphismとして保持し、
+その直交補空間と上記のlevelを取る。
+special endomorphismは標識の一部として保持するので、
+Picard数が増大する点で異なる$N$埋込みを同一視しない。
+この構成の標数零の格子偏極版は\cite[Lemma~6.2]{Achter}でも扱われる。
+ただし本証明では同文献の一般のShimura埋込みが閉埋込みになるという主張は使わない。
+
+\cite[Proposition~6.6.1]{HMP}により、格子の埋込み$T\hookrightarrow L_d$は有限射
+\[
+ j:\mathscr S_K(T)\longrightarrow\mathscr S_{K_d}(L_d)
+\]
+を誘導し、$j^*\omega_{L_d}\simeq\omega_T$である。
+文献ではGSpin模型について述べられるので、降下を説明する。
+compatibleなGSpin模型とspecial orthogonal模型の間の射
+$q_T,q_d$は、\cite[\S3.7]{MP}により有限\'etale被覆である。
+GSpin模型間の有限射$\widetilde j$について、$q_d\widetilde j$は
+$q_T$のdeck作用に不変である。実際、標数零で不変であり、
+sourceが平坦、targetが分離的なので全体でも不変である。
+従って有限\'etale降下により$j$が存在する。
+$j q_T=q_d\widetilde j$は有限であり、$q_T$は有限全射であるから、
+$j$は普遍閉かつ準有限となる。$j$は分離的有限型なので、properかつ準有限、
+従って有限である。
+Hodge直線はGSpinの中心が自明に作用する標準二次表現から来るため、
+\cite[Proposition~6.6.1]{HMP}の同型もこの降下と両立する。
+一方、本族の豊富偏極$H$と\cite[Corollary~4.15]{MP}から
+\[
+ g:\mathscr W_{D,K}^{\mathrm{or}}\longrightarrow\mathscr S_{K_d}(L_d)
+\]
+があり、標数零では$g=j\circ\operatorname{per}_{T,K,\mathbf Q}$である。
+
+有限射$j$を$g$で引き戻し、標数零のsectionの閉包を取る。
+各連結成分について、これは正規な
+$\mathscr W_{D,K}^{\mathrm{or}}$上の有限双有理空間なので同型である。
+従って$\operatorname{per}_{T,K,\mathbf Q}$は一意に全体へ延長する。
+ここで滑らかな整模型のextension propertyを有限levelへ無条件に適用する必要はない。
+また、$j$が閉埋込みであるとも仮定していない。
+
+この延長が\'etaleであることを示す。
+定理\ref{thm:weierstrass-marked-open}と、格子の標識を忘れる射の不分岐性により、
+$\mathscr W_{D,K}^{\mathrm{or}}$から次数$2d$の偏極K3のモジュライへの接写像は単射である。
+\cite[Theorem~4.8]{MP}の整周期写像は\'etaleだから、$dg$も単射である。
+従って$dg=dj\circ d\operatorname{per}_{T,K}$から
+$d\operatorname{per}_{T,K}$が単射である。
+そのsourceとtargetはともに滑らかで相対次元$10$なので、
+$\operatorname{per}_{T,K}$は\'etaleである。
+
+標数零での開埋込み性には複素大域Torelliだけを用いる。
+二つの周期が同じなら、$T$上の整Hodge等長写像は、
+$\Lambda_{\mathrm{K3}}=M\perp T$を使って$M$上恒等の整Hodge等長写像へ延長する。
+これは豊富類$H$を保存するので、複素大域Torelliから一意な標識付き同型が得られる。
+局所Torelliと合わせて標数零の周期写像は開埋込みである。
+全体の射は分離的かつ\'etaleであり、targetは正規なので、
+Zariskiの主定理によって全体も開埋込みとなる。
+これは\cite[Corollary~4.15の証明]{MP}と同じ最後の代数幾何学的議論であり、
+標数$p$の大域Torelliを追加仮定していない。
+
+Hodge束の同型は、\cite[Proposition~4.11]{MP}の整de Rham比較、
+同時解消前後での$R^2\mathcal O$の一致、および$j^*\omega_{L_d}\simeq\omega_T$から従う。
+\end{proof}
+
+\begin{remark}\label{rem:marked-special-cycle}
+上の十次元模型は、次数$2d$の十九次元模型の中の、
+$N$の埋込みとcompatibleなlevelを保持したspecial cycleの成分として解釈できる。
+このとき「成分」は標数零の$T$-Shimuraデータで選ぶ。
+印を忘れた九つのspecial divisorの交叉全体を$\mathscr S_K(T)$と同一視してはいけない。
+前者には異なる$N$埋込みとその交点が含まれ得る。
+
+$p\nmid\operatorname{disc}N$なので、指定された$N$のde Rham像は
+非退化な直和因子であり、その直交補は$T$の局所模型になる。
+special endomorphismの持ち上げ条件はHodge直線との直交条件である。
+従って標識を保持したspecial cycleの各形式近傍は
+階数$12$の非退化空間内の等方直線の変形であり、
+形式的に$W(k)[[u_1,\ldots,u_{10}]]$である。
+この記述は\cite[\S6.5]{HMP}の障害切断の記述、または
+Madapusi Peraのspecial endomorphismの変形計算によって得られる。
+前定理の開埋込みの証明自体は、このspecial cycleを忘却像の閉部分スキームとして
+大域的に同定することを必要としない。
+\end{remark}
+
+\begin{corollary}\label{cor:vertical-generic-period}
+$p=7$とする。整周期写像の像が交わる幾何学的な特殊ファイバーの成分について、
+その一般点は$\mathscr W_{D,K}^{\mathrm{or}}$から到達する。
+特に$DJ\ne0$のordinary点の上にあるlevel被覆の成分を選べば、
+その一般点での周期比較は同一の整Hodge直線を持つ。
+\end{corollary}
+\begin{proof}
+$D$および$J$は$7$で恒等的には消えず、
+$f=1$, $g=t^7+t^6+t$は標数$7$で$DJ\ne0$の点を与える。
+有限\'etaleなorientationとlevel被覆は幾何学的点の上で空でない。
+開埋込みの像が特殊ファイバーの成分と交われば、その成分の一般点を含む。
+Hodge束の主張は前定理による。
+\end{proof}
+
+\begin{remark}\label{rem:geometric-connected-fiber}
+十分なlevelと必要な不分岐係数拡大の後、選んだ連結な
+トロイダルコンパクト化成分の特殊ファイバーは幾何学的に整である。
+ここでは自己双対性から幾何学的正規性があり、
+コンパクト化の連結性定理を組み合わせる。
+この組合せは\cite[Corollary~8.2.4の証明]{HMP}に明記されている。
+従って前系の「到達する成分」は、選んだ幾何学的連結成分では唯一の垂直成分である。
+これで、levelを固定した十次元模型に関する垂直一般点の比較は閉じる。
+full $O^+(T)$への降下およびcharacterを含む次数環の同定は、
+次に別途指定しなければならない。
+\end{remark}
+
+\subsection{余次元一での比較の基準}
 \begin{lemma}\label{lem:ramified-valuation-test}
 $V_1,V_2$を同じ分数体$K$を持つ離散付値環とし、
 いずれも$7$を一様化元に持つとする。
@@ -2165,9 +2906,10 @@ $v'(x)=e\,v_i(x)$である。従って$v_1=v_2$であり、付値環が一致す
 この補題により、垂直DVRの比較では、同時解消のための有限分岐基底変換を
 それ自体で障害と考える必要はない。必要なのは、そこでの整Hodge比較と、
 periodの特殊化が選んだ10次元Shimura模型の特殊ファイバーの一般点に到達すること、
-および標数零での分数体の同一視である。後二者の全域的な照合はなお別の課題である。
+および標数零での分数体の同一視である。
+定理\ref{thm:integral-ten-dimensional-period}は、この比較に必要な開埋込みを与える。
 
-\subsection{全環を比較するために残る条件}
+\paragraph{正規環の比較.}
 環の比較を余次元一へ還元する次の簡単な基準が有用である。
 \begin{proposition}\label{prop:vertical-criterion}
 $V$を離散付値環、$\pi$を一様化元とする。
@@ -2186,12 +2928,160 @@ $\pi$を含む高さ一の素イデアルはそれぞれ$(\pi)$のみなので
 となる。
 \end{proof}
 
-本研究では$\mathcal R/7$が整域であることは既に確認できる。
-従って、適切な整保型形式環も正規で特殊ファイバーが整域となり、
-整Hodge束を合わせた周期比較が特殊ファイバーの一般点で
-同一の離散付値を与えれば、全環の比較が従う。
-ordinary locusはその一般点を調べるための具体的な入口である。
-以上の適用条件は、本稿では全て確認できているわけではない。
+
+\subsection{垂直付値による全重みの比較}
+
+以下では$\Gamma=O^+(T)$の自明characterを固定する。
+群と整構造を先に指定する。
+$T=2U\perp E_8(-1)$はunimodularであり、二つの双曲平面を含むので、
+\cite[Theorem~1.1, Corollary~1.2, Proposition~1.6]{GHS}のKneser条件を満たす。
+従って
+\[
+ \Gamma_0=SO^+(T)
+\]
+は$(-2)$反射の二つずつの積で生成される。
+二つの根$a,b$のClifford積$ab$は整Clifford環の単元であり、
+反射の積をSpin群へ持ち上げる。従ってfull Clifford levelの
+GSpin模型の連結成分上の算術群は$\Gamma_0$に写る。
+逆にその像は明らかに$\Gamma_0$に含まれるので、像はちょうど$\Gamma_0$である。
+また$T$は整双曲平面を含むので、full Clifford levelの複素Shimura空間は
+連結である\cite[Lemma~9.1.3]{HMP}。
+GSpinの中心は標準二次表現とそのHodge直線に自明に作用するから、
+これらの切断はspecial orthogonal模型へ降下する。
+
+一つの$(-2)$反射$r$を固定すれば
+\[
+ \Gamma=\Gamma_0\rtimes\langle r\rangle,
+ \qquad r^2=1.
+\]
+$r$は整格子と全てのhyperspecial subgroupを保存する。
+そのconjugationによるShimuraデータの自己同型は、整canonical模型の一意性から
+$B=\mathbf Z[1/6]$上へ延長する。
+$\mathscr S_\Gamma$はこの$\Gamma_0$模型を$\langle r\rangle$で割ったスタックとする。
+Hodge束には、標準二次表現のtautological直線に対する実際の作用を用いる。
+階数$12$の$T$について$g\mapsto\det(g)g$でorientationを消去しない。
+その操作では行列式が$1$にならず、直線束のcharacterも変わるからである。
+
+定義をscheme上の切断で書くため、正規でneatな十分小さいlevelをとり、
+その正規なトロイダルコンパクト化$X_K$とHodge束$\omega_K$を用いる。
+局所的にはlevelの$p$成分をhyperspecialにする。
+大域的に$B$上で一つを固定する場合も、prime-to-$6$部分をfullに保ち、
+$3$におけるlevelだけを十分小さくできる。
+反射を含む有限deck群に安定な共通細分を取り、必要ならlevelをさらに小さくする。
+この有限群を$\Delta_K$とすれば
+\[
+ M_k^{\mathrm{geom}}(B)
+   :=H^0(X_K,\omega_K^{\otimes k})^{\Delta_K},\qquad
+ M_\bullet^{\mathrm{geom}}(B):=\bigoplus_{k\ge0}M_k^{\mathrm{geom}}(B).
+\]
+有限GSpin被覆を用いるときは、その中心の降下条件も$\Delta_K$に含める。
+これは、$\mathscr S_\Gamma$の正規なトロイダルコンパクト化上のHodge切断と同じ定義である。
+異なるcompatibleなlevelについては、共通の正常levelへ移り、
+正常な有限Galois被覆での不変切断を比較する。
+正常なtargetの構造層は有限Galois関数体内の整閉包の不変部分であり、
+Hodge束は引戻しと両立するので、この比較は同じ切断を与える。
+同じことは、各余次元一の付値が有限被覆で正の分岐指数倍されることからも分かる。
+トロイダル境界まで含めたlevel変更が有限平坦であるとは仮定しない。
+fanの共通細分については、正規なproper双有理射$\pi$が
+$\pi_*\mathcal O=\mathcal O$を満たすことと、Hodge束の引戻し性から同じ切断を得る。
+従って定義はこれらの補助的選択に依存しない。
+以下の補題は環全体のNoether性を追加で用いない。
+
+\begin{lemma}\label{lem:weightwise-integral-comparison}
+標数零の周期引戻しによる同型
+\[
+ M_k^{\mathrm{geom}}(\mathbf Q)\simeq\mathcal R_{\mathbf Q,k}
+\]
+を用いる。この同型に関して、任意の$p\ge5$と$k\ge0$について
+\[
+ M_k^{\mathrm{geom}}(\mathbf Z_{(p)})
+       =\mathcal R_{\mathbf Z_{(p)},k}
+\]
+が成立する。
+\end{lemma}
+\begin{proof}
+まず、標数零の同型は複素HU比較を任意の有理定数倍で正規化したものではなく、
+整de Rham比較に由来するHodge束の周期引戻しである。
+複素HU定理と$\mathbf Q$上の周期写像により、この引戻しは実際に$\mathbf Q$上で同型となる。
+したがって以下では、有理保型形式$s$と、それに対応する
+有理係数の斉次不変多項式$f\in\mathcal R_{\mathbf Q,k}$を同一視する。
+
+$p$でhyperspecialな十分小さい正規levelと、不分岐な係数拡大を選び、
+トロイダルコンパクト化の幾何学的連結成分を$X$とする。
+$X$は正規であり、その特殊ファイバーは幾何学的に整である
+\cite[Corollary~8.2.4の証明]{HMP}。
+直線束の有理切断が正規な空間の全体へ延長することと、
+全ての余次元一の点で極を持たないことは同値である。
+$s$は$X_{\mathbf Q}$の全体で正則なので、水平な余次元一の点では既に極を持たない。
+従って残る条件は唯一の垂直一般点での付値が非負であることだけである。
+
+定理\ref{thm:integral-ten-dimensional-period}をこのlevelへ適用する。
+標数零では、この被覆は$\Gamma$の周期開部分のlevel逆像そのものである。
+full Clifford levelのtargetは幾何学的に連結なので、
+十分小さいlevelの全ての幾何学的連結成分はこの稠密開部分と交わる。
+対応する$\mathscr W_D$の有限\'etale被覆の各連結成分は、
+連結な$\mathscr W_D$へ全射である。
+従って、その標数零の周期像に対応するtarget成分の特殊ファイバーにも到達する。
+周期写像は開埋込みなので、到達先はその成分の垂直一般点を含む。
+ここではコンパクト化の内部が特殊ファイバーで稠密であることも用いる。
+
+係数空間のatlas上ではHodge束に非消失のresidue生成元があり、
+$s$の引戻しは$f$とこの生成元の$k$乗との積である。
+$D$は$p$で恒等的には消えない。
+従って係数空間の垂直一般点の局所環は$S_{(p)}$であり、
+ここでの$f$の付値は、その有理係数の$p$進付値の最小値である。
+このatlasをlevel被覆へ持ち上げた共通の離散付値環を用いれば、
+整Hodge束の同型により、この付値の符号は$s$の垂直付値の符号と一致する。
+有限拡大の分岐指数があっても正の定数倍しか変わらない。
+
+従って$s$が$X$へ延長するための必要十分条件は
+$f\in S\otimes\mathbf Z_{(p)}$である。
+$f$は有理係数では$\mathbf G_a$不変なので、係数環のtorsion-freenessから
+\[
+ \mathcal R_{\mathbf Q}\cap(S\otimes\mathbf Z_{(p)})
+       =(S\otimes\mathbf Z_{(p)})^{\mathbf G_a}
+       =\mathcal R\otimes\mathbf Z_{(p)}.
+\]
+これが求める条件である。
+全てのlevel成分に同じ議論を適用する。
+
+最後に有限群作用について降下する。
+正則な延長は稠密な標数零ファイバー上の値で一意に決まる。
+したがって標数零で不変な切断の正則延長も不変である。
+これは実際の等化子としての不変部分を使う議論であり、
+群の位数で割る平均化を必要としない。
+\end{proof}
+
+\begin{remark}
+上の議論で$D\notin pS$は全ての$p\ge5$について直接確認できる。
+$p\ne7$では$f=1,g=t^7$とすると
+$4f^3+27g^2=4+27t^{14}$はsquare-freeである。
+$p=7$では$f=1,g=t^7+t$を使う。
+後者の判別式多項式の導関数は$54(t^7+t)$なので、
+定数項の$4$により元の多項式と共通根を持たない。
+\end{remark}
+
+\begin{corollary}\label{cor:full-trivial-character-ring}
+上記のfull-$O^+(T)$模型とHodge linearizationを用いれば、
+周期引戻しは次数環の同型
+\[
+ \bigoplus_{k\ge0}M_k^{\mathrm{geom}}(\mathbf Z[1/6])
+       \ \simeq\ \mathcal R
+\]
+を与える。
+\end{corollary}
+\begin{proof}
+各重みについて$\mathbf Q$内の格子を全ての$p\ge5$で比較し、交叉を取る。
+Hodge束のtensor積に由来する引戻しなので、比較は積を保存する。
+\end{proof}
+
+\begin{remark}
+この系は自明characterの環についての主張である。
+determinant characterの切断を同時に含める場合には、
+追加の二捩れ直線束の係数空間上での同定と垂直付値を別途指定する必要がある。
+また、この環の同型は特殊ファイバー上での大域切断の基底変換を主張しない。
+$\mathcal R/7\ne(S/7)^{\mathbf G_a}$という既存の障害はそのまま残る。
+\end{remark}
 
 \begin{remark}
 $\mathcal R/7$の非正規性だけでは、
@@ -2209,11 +3099,27 @@ Hasse切断が選んだコンパクト化へ延長し、標数零の重み六の
 そのHasse切断は右辺の非零$7$-torsionを与える。
 RDP Weierstrassスタック自体については、定理\ref{thm:weierstrass-hodge-ring}と
 命題\ref{prop:hodge-weight-six-cohomology}がこの比較と非零torsionを既に与える。
-整Shimura模型のコンパクト化への延長と比較は、なお別途証明する必要がある。
+整Shimura模型の特殊ファイバー上のHasse切断の延長と高次コホモロジーの比較は、
+系\ref{cor:full-trivial-character-ring}の整切断環の同定とは別に証明する必要がある。
 \end{remark}
 
 
 \begin{thebibliography}{GHHPS}
+\bibitem[Achter]{Achter}
+Jeffrey D. Achter,
+\emph{Arithmetic occult period maps},
+Algebraic Geometry \textbf{7} (2020), no.~5, 581--606,
+\href{https://arxiv.org/abs/1904.04288}{arXiv:1904.04288}.
+DOI: 10.14231/AG-2020-021. 確認箇所：Proposition~3.8, Lemma~6.2, \S6.3.
+
+\bibitem[GHS]{GHS}
+V. Gritsenko, K. Hulek, and G. K. Sankaran,
+\emph{Abelianisation of orthogonal groups and the fundamental group of modular varieties},
+Journal of Algebra \textbf{322} (2009), no.~2, 463--478,
+\href{https://arxiv.org/abs/0810.1614}{arXiv:0810.1614}.
+DOI: 10.1016/j.jalgebra.2009.01.037. 確認箇所：Theorem~1.1, Corollary~1.2, Proposition~1.6.
+
+
 \bibitem[LP]{LP}
 Y. Lekili and T. Perutz,
 \emph{Arithmetic mirror symmetry for the 2-torus},
@@ -2251,7 +3157,7 @@ B. Howard and K. Madapusi Pera,
 \emph{Arithmetic of Borcherds products},
 arXiv:1710.00347v2 (2020).
 \url{https://arxiv.org/abs/1710.00347}.
-確認箇所：\S1.1, \S6, \S8.
+確認箇所：\S1.1, Proposition~6.6.1, Corollary~8.2.4の証明, Remark~8.2.5, Lemma~9.1.3.
 \bibitem[HLYY]{HLYY}
 A. Huang, B. Lian, S.-T. Yau and C. Yu,
 \emph{Hasse--Witt matrices, unit roots and period integrals},

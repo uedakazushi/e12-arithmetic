@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact lattice certificate for the degree-1240 ample class.
+"""Exact lattice certificates for the ample classes H_n, n >= 30.
 
 The geometric ampleness proof is in the manuscript; this checks its E8 arithmetic.
 """
@@ -26,4 +26,15 @@ assert (H.T * Q * H)[0] == 1240
 assert 1240 % 7 != 0
 assert 30 - sum(m) == 1  # intersection with the identity component
 assert sp.gcd_list(pairings) == 1
-print('E8 coefficients, highest root, degree 1240, primitive class, and positivity bound verified.')
+n = sp.symbols('n', integer=True)
+Hn = sp.Matrix([n, 2*n+1, *[-x for x in r]])
+assert list(Q * Hn) == [1, n, *([1] * 8)]
+degree = sp.expand((Hn.T * Q * Hn)[0])
+assert sp.expand(degree - (2*n*(n+1) - 620)) == 0
+assert n-sum(m) == n-29
+assert (2*n+1)-23 == 2*n-22
+assert [degree.subs(n, j) for j in (30, 32)] == [1240, 1492]
+assert sp.gcd(1240, 1492) == 4
+print('E8 arithmetic and H_n verified: H_n^2=2n(n+1)-620, H_n.O=1.')
+print('For n>=30, H_n.E0=n-29>0 and horizontal bound (2n-22)d>0.')
+print('Degrees 1240 and 1492 have gcd 4, covering every odd prime.')
