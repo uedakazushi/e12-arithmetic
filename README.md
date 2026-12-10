@@ -1,33 +1,33 @@
 # E12 K3の算術ミラー対称性と整保型形式環
 
-2026-12-11 / v0.6
+2026-12-11 / v0.7
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
 ## 現在の内容
 
-[主原稿](papers/e12-arithmetic.tex) は日本語の公開研究草稿。B=Z[1/6]上で、full Γ=O⁺(2U⊥E8(-1))の幾何学的整保型形式環を、自明characterではR=S^Ga、両characterではR[s252]/(s252²+3Δ504)と同定した。Δ504はDisc(4f³+27g²)/Res(f,g)³そのものであり、係数−3は有理K3点のGalois作用で決まる。さらに正規化差の一般階数3と判別式上の局所自由基底を証明し、A7≠Rとなる重み90の明示的反例を得た。論証と有限格子算法を独立点検し、三つの追加コードを厳密実行した。形式証明器と網羅的新規性調査は未実施。
+[主原稿](papers/e12-arithmetic.tex) は日本語の公開研究草稿。B=Z[1/6]上で、full Γ=O⁺(2U⊥E8(-1))の幾何学的整保型形式環は、自明characterでR=S^Ga、両characterでR[s252]/(s252²+3Δ504)となる。今回、pure-g部分の全次数を生成する明示族、全混合環の143生成元という下界、低f次数の正規化差の全重みでの決定まで進んだ。最小生成系と全混合環の全関係式、全整数族HMSは未完成。
 
 | 結果 | 状態・所在 |
 | --- | --- |
-| 両characterの整保型環 R[s252]/(s252²+3Δ504) | determinant直線・平方自明化・原始性を指定した証明、§4,11。標数2,3は未完 |
-| 格子標識付きK3への開埋込みと十次元整周期 | D≠0、全p≥5。MP/HMP等の既知結果と新しい復元・付値の論証、§11 |
-| Rの有限生成・正規・平坦、Q(R)_20=B/(49) | 証明と厳密検算、§5–6。Rは非Cohen–Macaulay、§7 |
-| C/Aの被約支持Z=Spec F7[P196,Disc(g)252] | 二次元・余次元9。wild平面→Zは次数49のFrobenius、§7 |
-| C/Aの一般階数3、Δg≠0上の自由基底と大域分解 | 自由三方向と有限個のT0/(Δg^n)(−d)に分解。残余ブロックは未決定、§7 |
-| K0,K1,K2の完全な飽和核とA3の49生成元 | K2は46式。49は最小生成元数ではない、§8 |
-| 二つのsliceで第七段階に到達するが、大域的A7≠R | H90=Σ(ri−rj)³(ri−rk)¹²はA8\A7。pure-gの重み90までを完全計算、§8 |
-| Q(R^g)_90=B/(49)⊕(B/7)² | H90の位数49。全Q(R)_90の直和因子、厳密格子計算による証明、§8 |
-| Δg≠0上の四次Veroneseとcoarse Projの正規性 | 全域で残るcoarse Projの候補はwild像の一点[P:Δg]=[1:0]、§7 |
-| WのHodge環R、特殊ファイバー環C、全H¹=C/A | 7H^i(W,λ^k)=0（1≤i≤7、全k）、§10 |
-| 全域W→DMでλ^mが引戻しなら385がmを割る | 標数5,7,11の安定化群から証明。開部分での環比較と両立、§10 |
-| 算術HMSと標数2,3,7のHasse係数 | 既知定理の適用範囲と留保を明記、§1–3,9 |
+| 両characterの整環 R[s252]/(s252²+3Δ504) | Δ504=Disc(4f³+27g²)/Res(f,g)³、実際のdeterminant直線・平方自明化・全p≥5の原始性を指定した証明、§4,11 |
+| 格子標識付きK3への開埋込みと十次元整周期 | D≠0、全p≥5。MP/HMP等と標識の復元・Hodge束・付値の論証、§11 |
+| Rは有限生成・正規・平坦・非Cohen–Macaulay | R[1/7]は十一変数多項式環。Q(R)_20=B/(49)、Q(R^g)_36=B⊕B/(343)、§5–8 |
+| 正規化差M=C/(R/7)の一般階数3と大域分解 | T0=F7[P196,Δg252]上の自由三方向と有限個のT0/(Δg^n)(−d)。残余の全リストは未決定、§7 |
+| Mの低f次数を全重みで決定 | m0,1,2はk[Δg]上自由階数1、m3,4,5は零。残余はm≥6、coarse Projへの寄与はm≥7のみ、§7 |
+| pure-gの全有限生成系 | 根を中心化した117654個の明示候補Fβ、最大重み756。transfer商とRydhの既知定理で証明。消去入力は指定済み、関係基底は未計算、§8 |
+| pure-gの停止段数は10以上126以下 | H90∈A8\A7、H108∈A9\A8、H144∈A10\A9。上界は全生成族の分母評価。全混合環の上界ではない、§8 |
+| Rの生成元数≥143、両character環では≥144 | 全Rの重み≤84、pure-gの重み≤144の完全な非分解元商とwild像から証明。最小性は未決定、§8 |
+| 重み196,252の非分解方向が必要 | wild像への全射からP196とΔg252が独立。自明characterにも高重み生成元が必要、§8 |
+| 多重対称式から混合環への写像は非全射 | a4が像に入らない。判別式反転後にも障害が残る、§8 |
+| 一根被覆・conductor・高次コホモロジー | 全H¹=M、7H^i=0（1≤i≤7）、一様conductorと全Wの385指標障害を保持、§7,10 |
+| 算術HMSと標数2,3 | 既知定理の適用範囲と仮定を明記、全整数族の全圏比較は未完、§1–3,9 |
 
-全生成元・関係式、A8以後の停止段数、残余加群の指数・重み、標数2,3、全整数族HMS、全域のcoarse Proj正規性は未完成。pure-g部分は既存のA6根格子のWeyl不変式環・PGL7のadjoint quotientに等しく、VistoliのBPGL7のChow環へsplit injectionを持つ。中心化・分母消去と平方1240のE10 Weylベクトルを新規とはしない。詳細は [研究ノート](01_research_notes.md)。
+pure-gは既存のA6根格子のWeyl不変式・PGL7 adjoint quotient・BPU7のtorsion-freeコホモロジーに対応する。中心化、分母消去、多重対称式の生成定理を新規とはしない。具体的な整環比較・計算の網羅的新規性確認は未完。詳細は [研究ノート](01_research_notes.md)。
 
 ## 再現
 
-Python 3とSymPy 1.14.0を用いる。v0.6では下の末尾の三つのコードを追加し、全て厳密演算で実行成功。既存の検証結果も保持する。
+Python 3とSymPy 1.14.0を用いる。新しい格子算法の共通実装は `scripts/e12_lattice.py`。pure-gと混合環は同じ厳密な算術実装を使う。旧H90の検証は拡張された saturation_windows に統合した。
 
 ```bash
 python scripts/verify_e12_invariants.py
@@ -46,18 +46,25 @@ python scripts/verify_e12_saturation_slices.py
 python scripts/verify_e12_module_structure.py
 python scripts/verify_e12_determinant.py
 python scripts/verify_e12_discriminant_module.py
-python scripts/verify_e12_eighth_stage.py
+python scripts/verify_e12_pure_g_family.py
+python scripts/verify_e12_saturation_windows.py --limit 24
+python scripts/verify_e12_mixed_window.py 84
+python scripts/verify_e12_low_f_defect.py
 ```
 
-determinantコードは判別式の符号・原始性・有理特殊化・wild像の式を検算する。discriminant moduleコードは根の差、補間式の作用、transfer係数、Koszulの次数を検算する。eighth stageコードは標準ライブラリだけで全てのpure-g次数≤15を積で閉じながら計算し、A7の非所属と非分解元商を約2秒で検証する。証明ではこの有限範囲が算法の正確な制限であることを示している。幾何・Galois作用・全次数のコホモロジーの論証を有限計算で代用してはいない。
+新しい有限窓は、pure-gの根次数24（重み144）までの全格子・Smith型、混合環の重み84までの全格子・二重次数別Smith型、f次数3,4,5の正規化差の全必要範囲を厳密演算で実行した。pure-gの大窓は約16分、混合窓は約7分、低f次数は数分を要した。拡張コードの最終追加assertは同じ算法の計算済み窓でも全確認し、共通実装への整理後に小窓を再実行した。共有格子実装の混合窓84も最初から再実行し、全段階と全Smith型が一致した。
 
-標準ライブラリだけによる有限体のcoaction線形代数は重み140まで実行済み。
+短い再現には `--limit 18`、mixed_window の引数 `60`、low_f_defect の `--max-f 4` が使える。ただし、その短縮実行だけでは省略された上位窓の検証にはならない。f次数6の全消滅は未確認で、大規模な直接計算は資源不足で完了していない。本文は理論的な重み上界とΔg殺滅だけを主張する。
+
+pure_g_family コードは全117654個の添字と重み上界・中心化分母を検査し、各Fβの厳密式を必要時に生成できる。全候補の展開・最小化・関係基底の消去計算は行っていない。生成系の完全性はtransfer商とRydhの定理による証明であり、有限数の数値例から推定していない。
+
+既存の独立した有限体coaction観察は次で再現できる。
 
 ```bash
 python scripts/explore_e12_modular_dimensions.py 140
 ```
 
-この範囲でdim(C/A)_w=1となるのはw=6,34,38だけだった。全Hilbert級数やcoarse Projの正規性を意味しない。実装の適用範囲は重み294未満。
+この範囲ではdim(C/A)_w=1となるのはw=6,34,38のみ。全Hilbert級数を意味しない。実装は重み294未満に限定される。新しい固定f次数の検証では、理論的な上界40m−36によって全重みの消滅判定へ帰着した。
 
 LuaLaTeX・LuaTeX-ja・mathrsfs・latexmkを用意し、ルートで次を実行する。
 
@@ -65,4 +72,4 @@ LuaLaTeX・LuaTeX-ja・mathrsfs・latexmkを用意し、ルートで次を実行
 latexmk
 ```
 
-PDFとSyncTeXは build/ に出力する。v0.6はLuaLaTeXで56頁に組版し、相互参照・文献参照、全56頁の概観と新設節の主要頁の拡大表示を確認済み。未定義参照・文字欠落・Overfull/Underfull・font警告はない。VS Code LaTeX Workshopの設定とレシピ相当の組版を用い、VS Code UIは未操作。PDF・中間物・キャッシュはGit追跡しない。この実行環境の隔離したTeX format・font map設定は収録せず、通常のTeX Liveで再生成する。
+PDFとSyncTeXは build/ に出力する。v0.7は日本語70頁で、latexmkとLuaLaTeXによる組版が成功した。未解決参照・未解決引用・組版警告・はみ出しはない。全頁の縮小表示と、新しい分裂の証明・生成族・Smith表・生成元下界の頁の拡大表示を確認した。論証と文献の適用、厳密計算、組版・参照・表示確認は別々に行っている。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。通常のTeX Liveと同梱のLaTeX Workshop設定で再生成できる。
