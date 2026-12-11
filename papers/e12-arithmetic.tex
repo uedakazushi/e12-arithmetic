@@ -20,7 +20,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の算術ミラー対称性と整Weierstrass不変式}
-\author{}\date{2026年12月11日\quad v0.10}
+\author{}\date{2026年12月11日\quad v0.11}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -35,7 +35,9 @@ $\Z[1/6]$上では、full $O^+(2U\perp E_8(-1))$の自明characterの
 その有限正規化との差は余次元九のwild locusに支持され、整環はCohen--Macaulayではない。
 wild locusの被約像は重み$196,252$の二次元アフィン空間であり、
 正規化差はその座標環上有限で、一般階数は正確に三である。
-$g$の判別式を可逆化すると三つの明示的な類が自由基底となり、四次Veroneseは正規となる。
+Hermite相互律と四次外冪のnorm分解により、全次数で三つの明示的な類が自由基底となる。
+正規化を二元添加で記述し、導手の商環を階数三・六の有限代数として決定する。
+$d$次Veroneseが正規である条件は$4\mid d$または$7\mid d$であり、coarse Projは正規である。
 次数七の一根表示から全重みのBockstein cocycleの次数を六以下に抑え、一様なconductor評価を得る。
 $7$飽和算法の最初の三段階の完全な核を計算し、
 二つの整sliceでは第七段階で全環に到達すること、各段階の像の分数体を決定する。
@@ -47,7 +49,7 @@ $7$飽和算法の最初の三段階の完全な核を計算し、
 二係数平面と低次数transferの新しい方向を合わせ、
 整環の代数生成元が少なくとも百五十六個必要であることを示す。
 二係数平面への像は七元十五関係で表示され、斉次生成系には重み三百三十以上が必要となる。
-正規化差を$f$次数四十八以下の全重みで決定し、残余因子を$f$次数四十九以上へ限定する。
+正規化差とtransfer商の全Hilbert級数、全次数のtransfer評価とその核を決定する。
 transfer商の$f$次数六以下で判別式を零とした環は、
 $\alpha_7$不変式への評価により十五元と三本の正$f$次数関係で表示する。
 判別式の作用と、判別式を可逆化した全代数も決定する。
@@ -89,8 +91,10 @@ RDP Weierstrassスタックの整Hodge環が$\mathcal R$であり、
 その全体を正規化の差として同定する。後者は重み$196,252$の二変数多項式環上有限である。
 三段階の飽和の核を完全に計算し、さらに第七段階までの像の分数体を決定する。
 二つのsliceでの第七段階の到達から、全環を二つの明示的な局所環の交叉として記述する。
-正規化差には$T_0(-6)\oplus T_0(-34)\oplus T_0(-38)$が単射に入り、
-一様なconductor評価とwild locusの被約像の座標環も求める。
+定理\ref{thm:global-hermite-defect}では正規化差を
+$T_0(-6)\oplus T_0(-34)\oplus T_0(-38)$と全次数で同定する。
+定理\ref{thm:global-conductor-algebras}は正規化の二元添加と導手の二つの有限商環を、
+定理\ref{thm:global-veronese-normality}は全Veroneseとcoarse Projの正規性を決定する。
 判別多項式の重根を除いた開集合上では、同時解消と
 $H_n=nO+(2n+1)F-\rho$という原始豊富類の族を構成する。
 $H_{30}^2=1240$の類は既知の$E_{10}$ Weylベクトルに由来する。
@@ -116,9 +120,9 @@ Rydhの多重対称式の定理による生成系も、独立な方法として�
 系\ref{cor:pure-g-high-indecomposables}では重み三百三十までの六つの非分解方向を検出する。
 定理\ref{thm:transfer-six-presentation}と系\ref{cor:full-transfer-six-with-discriminant}は
 低い$f$次数のtransfer商を乗法と関係式まで決定する。
-定理\ref{thm:low-f-defect}では低い$f$次数の正規化差を全重みで決め、
-定理\ref{thm:defect-below-forty-nine}では、七次核と整偏極を用いて
-正規化差の残余全体を$f$次数四十九以上へ限定する。
+定理\ref{thm:global-hermite-defect}は四次外冪により全正規化差を決め、
+定理\ref{thm:global-transfer-evaluation}は全次数のtransfer評価、その核と判別式作用を決定する。
+Cartan核と整偏極による有限範囲の独立な証明も記す。
 定理\ref{thm:mixed-one-step-saturation}は全混合環を有限なtrace源の一回の七飽和と同定する。
 その源の正規化との差は$(7,\Delta_g)$上に支持され、
 系\ref{cor:mixed-two-local-generators}は判別式を可逆化した多重対称式像へ
@@ -143,9 +147,10 @@ $BPU_7$の整数コホモロジーをtorsionで割った環およびprimitive Ch
 Rydh \cite[Theorem~7.19]{RydhMulti}の生成定理を用いる前に、
 対象への多重対称式環の全射をtransferで証明する。
 その全射は混合環には成立せず、命題\ref{prop:mixed-multisymmetric-failure}で障害を示す。
-定理\ref{thm:defect-below-forty-nine}では七次Cartan核と整偏極から、
-$f$次数四十八以下の正規化差を全保型重みにわたって決定する。
-残余因子が現れ得るのは$f$次数四十九以上である。
+全次数の計算には、Raicu--Sam \cite[Theorem~2.1, Proposition~2.4]{RS21}の
+標数に依存しないHermite相互律を用いる。必要な整同型を対称多項式とVandermondeで記述し、
+外冪次数が四で固定されることを利用して全ての対称冪を扱う。
+Hermite相互律そのものと、本稿の根の基点変更作用・norm・保型重みへの適用を区別する。
 低い$f$次数の構造証明はHeidersdorf--Wenzl \cite{HW22}の整tilting加群の還元と
 Doty--Henke \cite{DH05}の$SL_2$ character公式を使う。
 七次・八次のCartan核にはHague--McNinch \cite{HM13}のgood-filtration部分群の定理を用いる。
@@ -1123,11 +1128,9 @@ $\bar a_4c=0$、$\bar a_4^2H_{34}=0$により、正確に
 である。従って$\bar a_4H_{34}$の層も$Z$の一般点で消えず、
 横断方向の二段の厚みは一般点まで残る。
 
-この命題は$N(t)$や$\mathcal M$の全生成元・関係式を決定するものではない。
-特に$\mathcal M$の全重みが$2\bmod4$であること、
-全域での四次Veroneseの一致とcoarse Projの正規性はなお未証明である。
-ただし$T_0$の二生成元の重みは四の倍数なので、
-$\mathcal M$の有限$T_0$生成系を求めれば、Veroneseの比較はその生成元の重みの検査へ帰着する。
+この段階で得た三方向の独立性は、後の全次数計算で実際の自由基底を同定するために用いる。
+定理\ref{thm:global-hermite-defect}により三方向が全てを尽くし、
+Veroneseとcoarse Projについては定理\ref{thm:global-veronese-normality}の結論を得る。
 
 \subsection{一根表示による一様な分母の評価}
 \label{subsec:bounded-cocycle-conductor}
@@ -1296,7 +1299,7 @@ $F\to\operatorname{Spec}A$の被約閉像の座標環はこの像そのものな
 wild locusの生成点の剰余体$k(u^7,\beta^7)$上での有限長計算へ帰着する。
 命題\ref{prop:defect-finite-module}はこの階数が少なくとも三であることを与える。
 次の小節では$\Disc(g)$を可逆化して上界と自由基底を決定する。
-全Hilbert分子と全域の四次Veroneseの一致は、そこで除かれる部分の計算を要する。
+判別式を可逆化しない計算は、後の定理\ref{thm:global-hermite-defect}で与える。
 
 \subsection{判別式を可逆化した正規化差の完全表示}
 \label{subsec:discriminant-local-defect}
@@ -1533,7 +1536,7 @@ $[c],[H_{34}],[\bar a_4H_{34}]$が生成する既知の部分加群そのもの�
        {(1-t^{196})(1-t^{252})}
 \]
 の形に限られる。
-この定理はtorsion因子の個数や$(d_i,n_i)$を決定しない。
+この予備的な分解に現れ得るtorsion因子は、定理\ref{thm:global-hermite-defect}により全て零となる。
 \end{theorem}
 \begin{proof}
 再び$V=\mathbf Z_{(7)}$で考える。
@@ -1607,40 +1610,9 @@ $\bigoplus_i(k[\overline\Delta_g]/(\overline\Delta_g^{n_i}))(-d_i)$
 の形である。$k[\bar P]$をtensorして結論を得る。
 \end{proof}
 
-\begin{corollary}\label{cor:torsion-block-parity-and-proj}
-前定理の$(d_i,n_i)$を用いると、次が成り立つ。
-\begin{enumerate}
- \item $A^{(4)}=C^{(4)}$であるための必要十分条件は、全ての$d_i$が$2\bmod4$であることである。
- \item $\operatorname{Proj}A$の非正規部分が存在するとすれば、
- 被約wild曲線$\operatorname{Proj}Z$上の一点
- $[\bar P:\overline\Delta_g]=[1:0]$に限られる。
- その点での正規化の差の$k$次元は
- \[
- \sum_i\#\{j:0\le j<n_i,\ d_i+252j\equiv0\pmod{196}\}
- \]
- である。従ってcoarse Projが正規であるための必要十分条件は、この和が零であることである。
-\end{enumerate}
-\end{corollary}
-\begin{proof}
-$\bar P,\overline\Delta_g$の重みは四の倍数で、自由部分の基底の重みは全て$2\bmod4$である。
-各torsion因子の重みは$d_i\bmod4$に属するため、第一の主張を得る。
-
-正規化の差は$Z$に支持され、前定理により$D_+(\overline\Delta_g)$ではcoarse Projは正規である。
-残る開$D_+(\bar P)$の正規化の差は
-$(\mathcal M[\bar P^{-1}])_0$である。
-自由三因子からは次数零の元が現れない。
-実際、$196,252$の最大公約数$28$は$6,34,38$のいずれも割らない。
-一つのtorsion因子の$\bar P$局所化は
-\[
- \bar P^a\overline\Delta_g^{\,j}e_i,
- \qquad a\in\mathbf Z,\quad0\le j<n_i,\quad\deg e_i=d_i
-\]
-を$k$基底に持ち、次数零の条件は$196a+252j+d_i=0$である。
-各$j$に対して$a$は一意なので、表示した次元式を得る。
-全因子は$\overline\Delta_g=0$に支持され、これは$D_+(\bar P)$のwild曲線上の一点である。
-正規化$C$のProjは正規で、有限双有理な正規化射の構造層の差を計算しているので、
-この次元の消滅が正規性と同値である。
-\end{proof}
+この分解は、正規化差の全次数計算を判別式torsionの消滅へ帰着する。
+全Veroneseの判定とcoarse Projへの帰結は、
+定理\ref{thm:global-veronese-normality}で一括して述べる。
 
 
 \subsection{\texorpdfstring{低い $f$ 次数}{低いf次数}における残余加群の消滅}
@@ -2157,7 +2129,7 @@ $m\ge7$ではこの議論をそのまま使えず、ここから全残余加群�
 従って各残余因子の生成元には $f$ 次数を付けられる。
 $P$ の monic 除法が与えるのは $a_0$ の次数が六以下という制限であり、
 全 $f$ 次数が六以下という制限ではない。
-後述のCartan核で七次・八次を別の方法で計算するが、全残余加群の消滅は未決定である。
+後述のHermite相互律で全残余の消滅を証明する。Cartan核による七次・八次の整分解も別に与える。
 \end{remark}
 
 \subsection{根の合流による低い次数のtransfer代数の完全表示}
@@ -2553,7 +2525,439 @@ $1716\equiv1\pmod7$と表示した係数の還元から、
 \end{proof}
 
 
-\subsection{七次・八次対称冪のCartan核と正規化差}
+\subsection{四次外冪と全次数の正規化差}
+\label{subsec:hermite-global-defect}
+$V=\mathbf Z_{(7)}$、$L=V^2$、$Q=V[d_1,\ldots,d_6]$とする。
+以下の議論では外冪の次数を四に固定することが重要である。
+対称冪の次数$m$に制限は付けない。
+
+\begin{lemma}[整Hermite相互法則の四次の場合]
+\label{lem:quartic-integral-hermite}
+全ての$m\ge0$に対して、$GL_{2,V}$加群の同型
+\[
+ \operatorname{Sym}^m(D^4L)\otimes\det(L)^6
+   \simeq\bigwedge^4\operatorname{Sym}^{m+3}L
+\]
+がある。ここで$D^4$はdivided powerを表す。
+$4!\in V^\times$だから、$D^4L$を$\operatorname{Sym}^4L$に置き換えてよい。
+この同型は任意の基底変換と可換し、根の基点変更による半線形作用にも適用できる。
+\end{lemma}
+\begin{proof}
+これは標数に依存しないHermite相互法則
+\cite[Theorem~2.1, (2.1a); Proposition~2.4]{RS21}の特殊例である。
+ここでは必要な整性と次数の規約を直接確認する。
+
+$L$の基底を$X,Y$とし、$h_j\in D^4L$を、
+四つのtensor因子のうち$j$個が$Y$である相異なるtensorの和とする。
+四変数$z_1,\ldots,z_4$の基本対称式を$e_j$、$e_0=1$と書く。
+$h_j\mapsto e_j$により、$\operatorname{Sym}^m(D^4L)$は、
+各変数について次数$m$以下の対称多項式の空間へ写る。
+$\prod_{j=1}^4e_j^{b_j}$、$\sum b_j\le m$の辞書式最高単項式の指数は
+\[
+ (b_1+b_2+b_3+b_4,\ b_2+b_3+b_4,\ b_3+b_4,\ b_4)
+\]
+で、その係数は一である。これは最大部分$m$以下・長さ四以下の分割を
+一度ずつ与えるので、対称単項式基底に関する変換は整単三角である。
+従ってこの写像は整同型である。
+
+Vandermonde
+\[
+ \mathscr V(z)=\prod_{i<j}(z_j-z_i)
+\]
+を掛けると、各変数について次数$m+3$以下の交代多項式の空間と同型になる。
+後者の基底$\det(z_j^{i_a})_{0\le a\le3,\,1\le j\le4}$、
+$0\le i_0<\cdots<i_3\le m+3$は
+$\bigwedge^4\operatorname{Sym}^{m+3}L$の標準基底に対応する。
+同変性は、四組の斉次座標$(X_j,Y_j)$で同じ積写像を考え、
+$\prod_{i<j}(X_iY_j-X_jY_i)$を掛ければ分かる。
+六個の括弧の積は$\det^6$で変換するので、表示した捻りが正しい。
+
+積写像$D^4L\to\operatorname{Sym}^4L$は
+$h_j\mapsto\binom4jX^{4-j}Y^j$であり、この二項係数は全て$V$の単元である。
+既存の係数規約$a_i\mapsto\binom4i z^{4-i}$では、
+$a_i$は$h_{4-i}$に対応する。
+従ってHermite写像は、係数単項式に$a_i\mapsto e_{4-i}$を代入し、
+$\mathscr V$を掛けたものとしても記述できる。
+全ての構成は整係数の写像からなるので、基底変換と可換する。
+\end{proof}
+
+\begin{lemma}[外冪のnorm分解]
+\label{lem:hermite-norm-reduction}
+$E_n=Q\langle1,z,\ldots,z^n\rangle$、
+$N_z=\prod_{i=0}^6(z+d_i)$とする。
+$n=7\ell+s$、$0\le s\le6$なら、半線形群加群として
+\[
+ E_n=\bigoplus_{j=0}^{\ell-1}N_z^jE_6\oplus N_z^\ell E_s.
+\]
+$\bigwedge_Q^4 E_n$をこの直和で展開すると、
+$E_6$を含む全ての項の奇数Tateコホモロジーは零である。
+これらの項では根差零への評価はTate次数零と
+標数七の$\alpha_7$不変部分との同型を与え、$\Delta$は零として作用する。
+\end{lemma}
+\begin{proof}
+最初の分解は、不変なmonic多項式$N_z$による除法である。
+外冪を展開した一つの項は、normの不変な冪を除けば
+\[
+ \bigotimes_{j=0}^{\ell-1}\bigwedge^{b_j}E_6
+       \otimes_Q\bigwedge^cE_s,
+ \qquad\sum b_j+c=4
+\]
+の形になる。ある$b_j>0$なら$1\le b_j\le4$であり、
+$b_j!$が$V$で可逆なので、対応する外冪は$E_6^{\otimes b_j}$の
+整同変直和因子である。他の因子についても同じ反対称化を行えば、
+この項は$E_6\otimes_V L'$の直和因子となる。
+ここで$L'$は有限自由な有理$SL_2$加群である。
+補題\ref{lem:steinberg-tate-vanishing}の証明の重みの旗と
+補題\ref{lem:steinberg-transfer-evaluation}を適用する。
+後者の自然性により、反対称化の直和因子でも評価は同型である。
+
+根差零では$N_z$は$z^7$になり、これは$\alpha_7$不変である。
+従ってnormを含む分解は評価先の直和分解とも可換する。
+評価先で$\Delta$は零であり、評価が単射なので元のTate次数零でも零になる。
+$s=6$の残りの項$\bigwedge^4E_6$にも同じ議論が適用できる。
+\end{proof}
+
+\begin{theorem}[全次数の正規化差]
+\label{thm:global-hermite-defect}
+全ての$q\ge0$、$0\le r\le6$について
+\[
+ \mathcal M^{[7q+r]}=\bar P^q\mathcal M^{[r]}
+ =\begin{cases}
+ k[\Delta]\bar P^q[c],&r=0,\\
+ k[\Delta]\bar P^q[H_{34}],&r=1,\\
+ k[\Delta]\bar P^q[\bar a_4H_{34}],&r=2,\\
+ 0,&3\le r\le6.
+ \end{cases}
+\]
+特に判別式torsionは全て消え、二重次数を保つ同型
+\[
+ \mathcal M=T_0[c]\oplus T_0[H_{34}]
+                \oplus T_0[\bar a_4H_{34}]
+\]
+を得る。従って
+\[
+ \operatorname{Hilb}_{\mathcal M}(x,t)
+ =\frac{t^6+xt^{34}+x^2t^{38}}
+ {(1-x^7t^{196})(1-t^{252})}.
+\]
+\end{theorem}
+\begin{proof}
+補題\ref{lem:quartic-integral-hermite}を全根環に適用して、
+$f$次数$m$の係数加群を$\det^{-6}\bigwedge_Q^4E_{m+3}$に置き換える。
+$m+3=7\ell+s$と書き、前補題を使う。
+奇数Tateに寄与し得るのは
+$\bigwedge^4(N_z^\ell E_s)$だけである。
+$s<3$ならこれは零、$s=6$なら前補題により奇数Tateが零である。
+$s=3,4,5$なら、Hermite同型を再び使うことで、
+それぞれ$f$次数$0,1,2$の係数加群に戻る。
+この三つの場合は$m=7q+r$、$0\le r\le2$、$\ell=q$、$s=r+3$である。
+
+次数のずれも確認する。$z$と根差の根次数を一、保型重みを六とする。
+Hermite同型はVandermondeの次数六だけ根次数を増やす。
+これは大きい$m$と小さい$r$で共通であり、比較すると相殺する。
+四つの外冪因子のnormは根次数$4\cdot7q=28q$を与え、
+$f$次数の基礎重みの差は$4(m-r)=28q$なので、全重みのずれは
+\[
+                        6\cdot28q+28q=196q
+\]
+である。
+従って前二補題は、$r\le2$では$\mathcal M^{[m]}$を
+$\mathcal M^{[r]}$の重み$196q$移動と同型にし、$r\ge3$では零とする。
+
+定理\ref{thm:low-f-defect}より、残る三つの小次数は
+$k[\Delta]$上自由階数一である。
+定理\ref{thm:global-defect-splitting}の$\bar P$の非零因子性から、
+$\bar P^q[c],\bar P^q[H_{34}],\bar P^q[\bar a_4H_{34}]$は非零である。
+それぞれ上で得た自由加群の最小重みにあるので、その生成元の非零定数倍となる。
+従ってこれらの実際の類が自由基底を与える。
+Hermite同型と$\bar P$の積との適合は仮定していない。
+\end{proof}
+
+\subsection{全transfer商の評価、自由商、判別式作用}
+\label{subsec:global-transfer-evaluation}
+$\mathcal T=\widehat H^0(\mathfrak S_7,\mathcal D)$、
+$\mathcal K=\ker\partial\subset k[a_0,\ldots,a_4]$とし、
+$\alpha=\bar a_4$、$\iota=\overline I_{32}$と略記する。
+
+\begin{theorem}\label{thm:global-transfer-evaluation}
+根差零への評価は全ての$f$次数で全射であり、
+\[
+ \operatorname{ev}:\mathcal T\twoheadrightarrow\mathcal K,
+ \qquad
+ \ker\operatorname{ev}=\Delta\mathcal T
+       =\Delta T_0\{1,\alpha,\iota\}.
+\]
+$\tau=\mathcal T[\Delta^\infty]$と置くと
+\[
+ \tau=\operatorname{Ann}_{\mathcal T}(\Delta),\qquad
+ \mathcal T/\tau\simeq
+ T_0[\alpha,\iota]/(\alpha^2,\alpha\iota,\iota^2).
+\]
+最初の式の$T_0\{1,\alpha,\iota\}$は、表示した実際の類が生成する自由部分加群である。
+この部分加群自体が部分代数であるとは主張していない。
+\end{theorem}
+\begin{proof}
+前節の外冪分解をTate次数零にも適用する。
+$E_6$を含む項では評価は同型で、その項全体は$\Delta$で消える。
+唯一の残りの項は、$m=7q+r$、$r=0,1,2$において
+低次数$\mathcal T^{[r]}$を重み$196q$だけ移動したものである。
+定理\ref{thm:low-transfer-alpha-seven}を用いると、
+各$m$で評価が全射となり、さらに
+\[
+ \mathcal T^{[m]}\simeq
+ \begin{cases}
+ k[\Delta]h_m\oplus B_m,&r=0,1,2,\\
+ B_m,&r=3,4,5,6
+ \end{cases}
+\]
+と書ける。ここで$B_m$は有限次元で$\Delta B_m=0$、
+$h_m$の重みは順に$196q,196q+4,196q+32$である。
+評価の核は$r\le2$では$\Delta k[\Delta]h_m$、他は零である。
+
+この分解における自由生成元を実際の不変式で同定する。
+transferの像は正次数コホモロジーを殺すので、$\mathcal T$は$\mathcal M$に作用する。
+前定理より$\mathcal M$には$\Delta$-torsionがない。
+従って$\mathcal T$の$\Delta$-torsion元は$\mathcal M$を殺す。
+一方、既知の関係
+\[
+ \alpha[H_{34}]=[\bar a_4H_{34}],\qquad
+ \iota[c]=2[\bar a_4H_{34}]
+\]
+と$\bar P$の非零因子性により、
+$\bar P^q,\bar P^q\alpha,\bar P^q\iota$は$\Delta$-torsionではない。
+それぞれ$h_m$と同じ重みなので、$u\in k^\times$と$b\in B_m$を用いて
+$uh_m+b$と書ける。$\Delta b=0$だから、表示した評価の核が従う。
+
+同じ分解から全torsionは$\Delta$で消え、商は
+$T_0$上の基底$1,\alpha,\iota$を持つ。
+$\alpha^2$は$f$次数二・重み八であり、その自由方向の最小重み三十二に達しない。
+$\alpha\iota,\iota^2$の$f$次数は三、四である。
+従ってこれら三つの積はtorsion商で零となり、表示した代数同型を得る。
+\end{proof}
+
+\begin{corollary}[全transfer商のfiber product表示]
+\label{cor:global-transfer-fiber-product}
+\[
+ L_0=\frac{k[\nu,\alpha,\iota]}{(\alpha^2,\alpha\iota,\iota^2)},
+ \qquad \nu=\operatorname{ev}(\bar P)=a_0^7
+\]
+とする。前定理の商から誘導される全射
+\[
+ \pi:\mathcal K=\mathcal T/\Delta\mathcal T
+ \longrightarrow\mathcal T/(\tau+\Delta\mathcal T)=L_0
+\]
+について、二重次数付き代数として
+\[
+ \mathcal T\simeq\mathcal K\times_{L_0}L_0[\Delta]
+       \simeq\mathcal K[\delta]/(\delta\ker\pi),
+       \qquad\delta\longmapsto\Delta
+\]
+が成り立つ。
+従って評価は代数として分裂する。
+全ての重みが$252$未満である斉次生成系を$\mathcal K$に取れば、
+各生成元のtransfer持上げは一意であり、これらの持上げと$\Delta$が$\mathcal T$を生成する。
+\end{corollary}
+\begin{proof}
+$\tau\cap\Delta\mathcal T=0$である。
+実際、$\Delta\mathcal T=\Delta T_0\{1,\alpha,\iota\}$は$\Delta$-torsion-freeである。
+従って評価と自由商への写像を組にした写像は単射である。
+fiber productの元$(x,y)$を取り、$x$の持上げ$t\in\mathcal T$を選ぶ。
+$y$と$t$の自由商での像との差は$\Delta L_0[\Delta]$に属する。
+$\Delta\mathcal T\to\Delta L_0[\Delta]$は同型なので、その差を加えて$(x,y)$を持ち上げられる。
+これで最初の同型を得る。
+
+$L_0[\Delta]\to L_0$には定数多項式による切断がある。
+従って$x\mapsto(x,\pi(x))$は評価の代数切断を与える。
+この切断と$\delta\mapsto(0,\Delta)$による写像
+$\mathcal K[\delta]\to\mathcal K\times_{L_0}L_0[\Delta]$は全射で、
+その核は係数を比較すれば$\delta\ker\pi$である。
+最後の主張は評価の核の最小重みが$252$であることから従う。
+\end{proof}
+
+\begin{corollary}[全次数のHilbert級数]
+\label{cor:alpha-seven-global-hilbert}
+$u$を$f$次数、$z$を根次数の変数とし、
+\[
+ C_m(z)=[u^m]\prod_{i=0}^4(1-uz^i)^{-1},\qquad
+ S(z)=1+z+\cdots+z^6
+\]
+と置く。$m=7q+r$、$0\le r\le6$に対して
+\[
+ \operatorname{Hilb}_{\mathcal K_m}(z)=
+ \begin{cases}
+ \displaystyle\frac{C_m(z)-z^{28q}C_r(z)}{S(z)}
+       +z^{28q}K_r(z),&r=0,1,2,\\[6pt]
+ \displaystyle\frac{C_m(z)}{S(z)},&r=3,4,5,6,
+ \end{cases}
+\]
+ここで$K_0=K_1=1$、$K_2=1+z^2+z^4$である。
+従って
+\[
+ H_{\mathcal K}(u,z)=\frac1{S(z)}\left[
+ \frac1{\prod_{i=0}^4(1-uz^i)}
+ +\frac{z+\cdots+z^6+u(z^5+z^6)+u^2(z^5+\cdots+z^{10})}
+ {1-u^7z^{28}}\right],
+\]
+特に$f$次数だけの級数は
+\[
+ H_{\mathcal K}(u,1)=\frac17\left[
+ (1-u)^{-5}+\frac{6+2u+6u^2}{1-u^7}\right].
+\]
+保型重みに戻す置換は$u=xt^4$、$z=t^6$であり、
+\[
+ H_{\mathcal T}(x,t)=H_{\mathcal K}(xt^4,t^6)
+ +\frac{t^{252}(1+xt^4+x^2t^{32})}
+ {(1-x^7t^{196})(1-t^{252})}.
+\]
+\end{corollary}
+\begin{proof}
+根差零で$E_6$は$\alpha_7$の正則表現である。
+外冪分解のうちこれを含む項は、$k[\partial]/(\partial^7)$上のprojective加群、
+従って次数付きfree加群である。$\partial$の根次数は$-1$なので、
+一つのfreeな長さ七のJordan鎖のcharacterは、
+その核のcharacterに$S(z)$を掛けたものとなる。
+非projectiveな寄与を持ち得る唯一の項は、
+$r=0,1,2$における$z^{28q}F_r$である。
+この項を全characterから引き、残りを$S(z)$で割り、
+低次数の核$z^{28q}K_r$を戻せば最初の式を得る。
+全$m$について和を取ると表示した有理式になる。
+最後の式は前定理の評価の核のHilbert級数を加えたものである。
+\end{proof}
+
+\subsection{大域的な導手と正規化の二元添加}
+\label{subsec:global-conductor}
+
+以下では$A=\mathcal R/7$、$C$をその有限正規化、
+$T_0=k[P,\Delta]$、$c=b_6$、$H=H_{34}$とする。
+定理\ref{thm:global-hermite-defect}により
+$\mathcal M=C/A=T_0[c]\oplus T_0[H]\oplus T_0[a_4H]$である。
+導手を
+\[
+ \mathfrak f=\{x\in A:xC\subset A\}
+             =\operatorname{Ann}_A\mathcal M
+\]
+と書く。これは$A$と$C$に共通のイデアルである。
+
+\begin{theorem}\label{thm:global-conductor-algebras}
+正規化は
+\[
+                         C=A+Ac+AH=A[c,H]
+\]
+で与えられる。また$T_0$代数として
+\[
+ \mathscr B:=A/\mathfrak f
+   \simeq T_0[\alpha,\iota]/(\alpha^2,\alpha\iota,\iota^2),
+ \qquad \alpha\mapsto a_4,\quad\iota\mapsto I_{32},
+\]
+\[
+ \mathscr D:=C/\mathfrak f
+  \simeq
+  \frac{T_0[\alpha,\iota,\gamma,\eta]}
+  {(\alpha^2,\alpha\iota,\alpha\gamma,\iota^2,\iota\eta,
+     \gamma^2,\gamma\eta,\eta^2,\iota\gamma-2\alpha\eta)},
+ \qquad \gamma\mapsto c,\quad\eta\mapsto H
+\]
+となる。後者は
+$1,\alpha,\iota,\gamma,\eta,\alpha\eta$を基底とする
+$T_0$上自由階数六の代数であり、
+各幾何学的ファイバーはHilbert関数$(1,4,1)$の局所Artin Gorenstein環である。
+さらに
+\[
+ \mathcal M\simeq\operatorname{Hom}_{T_0}(\mathscr B,T_0)(-38),
+ \qquad
+                         A=C\mathop{\times}_{\mathscr D}\mathscr B
+\]
+が成り立つ。双対加群の同型では$f$次数も二だけずらす。
+\end{theorem}
+\begin{proof}
+$\mathcal M$の表示の第三元は$a_4[H]$なので、$A$加群としては
+$[c],[H]$で生成される。従って$C=A+Ac+AH$となり、代数生成式も従う。
+
+相対transferの像は$\mathcal M$を殺す。
+定理\ref{thm:global-transfer-evaluation}により、
+transfer商の$\Delta$-torsionを除いた代数は
+$T_0[\alpha,\iota]/(\alpha^2,\alpha\iota,\iota^2)$である。
+$\mathcal M$は$\Delta$でtorsionを持たないので、その作用はこの商を経由する。
+既存の積の計算により
+\[
+ \alpha[c]=0,\qquad \alpha[H]=[a_4H],\qquad
+ \iota[c]=2[a_4H],\qquad \iota[H]=0.
+\]
+他の積は$f$次数と重みから零である。
+この三次元の表現は$T_0$上忠実であり、その双対表示は
+\[
+ 1^\vee\longmapsto[a_4H],\qquad
+ \alpha^\vee\longmapsto[H],\qquad
+ \iota^\vee\longmapsto\tfrac12[c]
+\]
+である。従って作用の核は正確に$\mathfrak f$であり、
+$\mathscr B$の表示と双対同型を得る。
+
+$c^2,cH,H^2,I_{32}H$の二重次数は、それぞれ
+$(0,12),(1,40),(2,68),(3,66)$である。
+これらの次数には$\mathcal M$の成分がないので、四元は$A$に属する。
+同じ次数の$\mathscr B$の成分も零なので、実際には$\mathfrak f$に属する。
+$a_4c$と$I_{32}c-2a_4H$についても、まず上の作用から$A$に属し、
+二重次数$(1,10),(2,38)$から$\mathfrak f$に属する。
+残る三関係は$\mathscr B$の表示から従う。
+
+この九関係の商は表示した六単項式で生成される。
+一方、短完全列
+\[
+                0\longrightarrow\mathscr B\longrightarrow\mathscr D
+                   \longrightarrow\mathcal M\longrightarrow0
+\]
+において、最初の三元は$\mathscr B$の基底、最後の三元の像は
+$\mathcal M$の基底である。従って六元は独立であり、他の関係はない。
+各ファイバーの極大イデアルの平方は$\alpha\eta$で生成され、三乗は零である。
+$\alpha,\iota,\gamma,\eta$に関するsocleへの積の行列式は$4\in k^\times$なので、
+socleは一次元でありGorenstein性が従う。
+最後のファイバー積の等式は、$C\to C/\mathfrak f$における
+$A/\mathfrak f$の逆像が正確に$A$であることによる。
+\end{proof}
+
+\subsection{全Veroneseの正規性とcoarse Proj}
+\label{subsec:global-veronese}
+
+\begin{theorem}\label{thm:global-veronese-normality}
+正整数$d$に対し、$d$次Veronese環
+$A^{(d)}=\bigoplus_{n\ge0}A_{dn}$が正規であるための必要十分条件は
+\[
+                            4\mid d\quad\text{または}\quad7\mid d
+\]
+である。特に$A^{(4)}=C^{(4)}$であり、
+\[
+                   \operatorname{Proj}A\simeq\operatorname{Proj}C
+\]
+は正規である。従ってgraded coneの非正規性はcoarse Projには残らない。
+\end{theorem}
+\begin{proof}
+$C^{(d)}$は$A^{(d)}$上有限で、正規である。
+導手の非零斉次元を$d$乗すれば次数が$d$の倍数になるので、
+$A^{(d)}\subset C^{(d)}$は同じ分数体を持つ。
+従って$C^{(d)}$は$A^{(d)}$の正規化であり、正規性は
+$\mathcal M^{(d)}=0$と同値である。
+
+定理\ref{thm:global-hermite-defect}により、$\mathcal M$の非零次数は正確に
+\[
+       s+196q+252r,\qquad s\in\{6,34,38\},\quad q,r\ge0
+\]
+である。この中に$d$の倍数があることは
+$\gcd(d,196,252)=\gcd(d,28)$が$6,34,38$の少なくとも一つを割ることと同値である。
+逆向きには合同式の整数解を取り、$q,r$へ$d$の十分大きい倍数を加えれば非負にできる。
+$28$の約数のうちこの可除性を満たすのは$1,2$だけなので、
+$\mathcal M^{(d)}\ne0$は$4\nmid d$かつ$7\nmid d$と同値である。
+最後に四次Veroneseの一致と、Veroneseを取ってもProjが変わらないことを用いる。
+\end{proof}
+
+\begin{remark}
+導手の有限代数の九関係、六基底、完全なsocle pairing、および
+Veronese判定の二十八個の剰余類は
+\texttt{verify\_e12\_conductor.py}で厳密に再検算する。
+全次数の正規化と導手の同定は、Hermite相互律による構造証明に依存する。
+\end{remark}
+
+\subsection{七次・八次Cartan核の整分解と独立な証明}
 \label{subsec:f-seven-defect}
 七次対称冪全体はtiltingではないが、最高重みへの積写像の核はtiltingとなる。
 この核を分離すれば、$f$次数七にも残余ブロックがないことを証明できる。
@@ -2845,7 +3249,7 @@ $v_0^7v_1^2$と$v_0^8v_2$がある。
 核の自己双対性をこの形式から証明する方法の障害である。
 \end{remark}
 
-\subsection{七個ずつの偏極による四十八次までの正規化差}
+\subsection{順序付き偏極による有限範囲の独立な分裂}
 \label{subsec:polarized-defect-forty-eight}
 
 七次のCartan核が持つSteinberg因子は、任意の有限自由な係数とのtensor積でも
@@ -2956,7 +3360,8 @@ $\mathsf T_{26}$の係数が$-1$となる。
 前定理はこの核を用いず、七次核と整偏極だけを使う。
 
 $m=49$では偏極係数$49!/(7!)^7$の七進付値が一となるので、
-上の整分裂は使えない。これは四十九次の残余が非零であるという主張ではない。
+上の整分裂は使えない。この係数による方法の限界であり、
+全次数の正規化差は定理\ref{thm:global-hermite-defect}で既に決定されている。
 $0\le m<49$の全偏極係数、境界$m=49$の付値、低対称冪のcharacter、
 norm基底と重み、および九次核の符号付きcharacter恒等式は
 \texttt{verify\_e12\_polarized\_defect.py}で厳密に検算できる。
@@ -4545,7 +4950,8 @@ $\mathcal R^g[1/7]$の生成元は次数$7$以下なので、$L$の階数も$26$
 の大域的な欠損を具体化する。
 $H_{90}$は両局所化に属するが$A_7$には属さない。
 重み$90$の結果は有限次数の完全な計算であり、
-$K_3$全体、$A_8=\mathcal R$、全生成元・関係式はなお未決定である。
+$K_3$全体と全定義関係の実計算は残る。後述の$H_{108},H_{144}$は
+第九・十段階を要求し、$A_8=\mathcal R$を否定する。
 
 \subsection{第九・第十段階を必要とする不変式と非分解元の整格子}
 \label{subsec:ninth-stage-and-smith}
@@ -5439,12 +5845,16 @@ $P,\Delta_g,a_4,I_{32}$を含む部分代数とする。
 \]
 また$7\mathcal R\subset A_{\mathrm{tr}}$なので、補正加群
 $\mathcal R/A_{\mathrm{tr}}$の支持は$V(7,\Delta_g)$に含まれる。
-この系だけでは$\Delta_g$の一様な殺滅指数を与えない。
+さらに定理\ref{thm:global-transfer-evaluation}により
+$\Delta_g\mathcal R\subset A_{\mathrm{tr}}$であり、補正加群は$7$と$\Delta_g$の両方で消える。
 \end{corollary}
 \begin{proof}
 前定理のtransfer商の基底の持上げを全て含むので、同じ証明を適用できる。
 $7r=\operatorname{tr}(r)$より$7\mathcal R\subset A_{\mathrm{tr}}$であり、
 支持の主張も従う。
+全transfer商は$T_0\{1,a_4,I_{32}\}$と$\Delta$で消える部分の和である。
+前者の持上げもtransferの全像も$A_{\mathrm{tr}}$に含まれるので、
+任意の$r\in\mathcal R$について$\Delta_g r\in A_{\mathrm{tr}}$となる。
 \end{proof}
 
 \section{全整数上の模型とHasse--Witt係数}
@@ -7207,6 +7617,13 @@ arXiv:2207.06286v2 (2024).
 \url{https://arxiv.org/abs/2207.06286}.
 確認箇所：\S2.1、\S4.3、\S7, Theorem~7.1。
 同定理の結論である完全忠実性と、全域の導来同値を区別する。
+\bibitem{RS21}
+Claudiu Raicu and Steven V. Sam,
+\emph{Hermite reciprocity and Schwarzenberger bundles},
+arXiv:2106.04495v1 (2021).
+\url{https://arxiv.org/abs/2106.04495}.
+確認箇所：Theorem~2.1, (2.1a), Proposition~2.4および\S1末尾の基底変換に関する規約。
+
 \bibitem{HM13}
 C.~Hague and G.~McNinch,
 \emph{Some good-filtration subgroups of simple algebraic groups},
