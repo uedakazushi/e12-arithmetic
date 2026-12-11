@@ -7,6 +7,7 @@ This script is not a finite-range substitute for that proof. It checks:
 
 * the explicit elementary-symmetric/Vandermonde map, including its integral
   unitriangular matrix, both SL2 Lie operators, and the determinant shift;
+* its compatibility with resultant multiplication and the invariant norms;
 * the predicted graded alpha_7 kernel dimensions against independent exact
   differentiation matrices over F_7;
 * the resulting character formula and degree shifts across f-degree 49.
@@ -135,6 +136,40 @@ def check_hermite(maximum=6):
           f"operators, and det^6 for m=0..{maximum} ({count} columns).")
 
 
+def check_resultant_compatibility():
+    # Universal identity in Z[z1,...,z4,t], with actual a_i -> e_{4-i}.
+    left = {}
+    for i in range(5):
+        for e, coefficient in ELEMENTARY[4 - i].items():
+            left[e + (i,)] = coefficient
+    right = {(0,) * 5: 1}
+    for j in range(4):
+        z = tuple(int(i == j) for i in range(5))
+        t = (0, 0, 0, 0, 1)
+        right = multiply(right, {z: 1, t: 1})
+    assert left == right
+    # An independent full degree-seven integer specialization of P and Phi.
+    roots = (0, 1, -2, 3, -4, 5, -6)
+    resultant = {(0,) * 5: 1}
+    norm = {(0,): 1}
+    for d in roots:
+        f_at_d = {tuple(int(j == i) for j in range(5)): d ** i
+                  for i in range(5) if d ** i}
+        resultant = multiply(resultant, f_at_d)
+        norm = multiply(norm, {(1,): 1, (0,): d})
+    image = {}
+    for e, coefficient in resultant.items():
+        add_scaled(image, hermite_image(tuple(reversed(e))), coefficient)
+    expected = VANDERMONDE
+    for j in range(4):
+        one_norm = {tuple(e[0] if i == j else 0 for i in range(4)): c
+                    for e, c in norm.items()}
+        expected = multiply(expected, one_norm)
+    assert image == expected
+    print("PASS: universal f(t) factorization and full integer degree-seven "
+          "check Phi_7(P)=Vandermonde*product_j N(z_j).")
+
+
 def rank_mod_seven(columns):
     pivots = {}
     for column in columns:
@@ -239,6 +274,7 @@ def check_characters(maximum=100, kernel_maximum=12):
 
 def main():
     check_hermite()
+    check_resultant_compatibility()
     check_characters()
     print("All finite checks passed; the all-degree Tate statements depend "
           "on the manuscript's structural proof.")
