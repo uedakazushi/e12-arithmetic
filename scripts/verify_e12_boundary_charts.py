@@ -30,3 +30,50 @@ x1,y1,t=sp.symbols('x1 y1 t')
 for n in [1,2,4,6]:
  assert sp.expand(((x*y-z**(n+1)).subs({x:t*x1,y:t*y1,z:t})/t**2)-(x1*y1-t**(n-1)))==0
 print('Toric relations and A6 -> A4 -> A2 -> A0 blow-up chart identities verified.')
+
+# The general Weierstrass equation over Z, including characteristics 2 and 3.
+# These identities are polynomial identities over Z.  Smoothness of the
+# resolved K3 family and the integral period comparison require the proofs.
+a1 = sp.symbols('a10:12')
+a2 = sp.symbols('a20:23')
+a3 = sp.symbols('a30:34')
+a4 = sp.symbols('a40:45')
+a6 = sp.symbols('a60:67')
+F_general = (z**2 - y**3 - x**7
+    + sum(a1[j]*x**j*w**(7-6*j)*y*z for j in range(2))
+    - sum(a2[j]*x**j*w**(14-6*j)*y**2 for j in range(3))
+    + sum(a3[j]*x**j*w**(21-6*j)*z for j in range(4))
+    - sum(a4[j]*x**j*w**(28-6*j)*y for j in range(5))
+    - sum(a6[j]*x**j*w**(42-6*j) for j in range(7)))
+
+general6 = (v - 1 - v**3*X
+    + v*sum(a1[j]*W**(1-j)*V**j for j in range(2))
+    - v*sum(a2[j]*W**(2-j)*V**j for j in range(3))
+    + v**2*sum(a3[j]*W**(3-j)*V**j for j in range(4))
+    - v**2*sum(a4[j]*W**(4-j)*V**j for j in range(5))
+    - v**3*sum(a6[j]*W**(6-j)*V**j for j in range(7)))
+general1 = (-v - 1 + v**7*Z
+    + V*sum(a1[j]*W**(3-3*j)*v**(5-j) for j in range(2))
+    - sum(a2[j]*W**(7-3*j)*v**(3-j) for j in range(3))
+    + V*sum(a3[j]*W**(10-3*j)*v**(7-j) for j in range(4))
+    - sum(a4[j]*W**(14-3*j)*v**(5-j) for j in range(5))
+    - sum(a6[j]*W**(21-3*j)*v**(7-j) for j in range(7)))
+general2 = (v - 1 - v**7*Y
+    + V*sum(a1[j]*W**(2-2*j)*v**(4-j) for j in range(2))
+    - V**2*sum(a2[j]*W**(4-2*j)*v**(7-j) for j in range(3))
+    + sum(a3[j]*W**(7-2*j)*v**(4-j) for j in range(4))
+    - V*sum(a4[j]*W**(9-2*j)*v**(7-j) for j in range(5))
+    - sum(a6[j]*W**(14-2*j)*v**(7-j) for j in range(7)))
+
+for data, psi, v0, derivative in zip(
+        checks, [general6, general1, general2], [1, -1, 1], [1, -1, 1]):
+    name, _, toric, sub, scale, origin = data
+    assert sp.expand(psi.subs(toric, simultaneous=True)
+                     - scale*F_general.subs(sub, simultaneous=True)) == 0
+    ev = {q: 0 for q in origin}; ev[v] = v0
+    assert psi.subs(ev) == 0
+    assert sp.diff(psi, v).subs(ev) == derivative
+    assert sp.Poly(psi, W, X, Y, Z, V, v).is_multivariate
+    print(name, 'general Weierstrass chart and unit derivative verified over Z')
+
+print('All chart checks passed; no prime has been inverted in the general identities.')

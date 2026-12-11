@@ -20,17 +20,24 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の整Hodge環と標数七の不変式}
-\author{}\date{2026年12月12日\quad v0.17}
+\author{}\date{2026年12月12日\quad v0.18}
 \begin{document}
 \maketitle
 \begin{abstract}
 $U\perp E_8(-1)$偏極K3に付随する整Hodge環と、
 標数七における不変部分の基底変換の障害を研究する。
-$B=\Z[1/6]$上で、full $O^+(2U\perp E_8(-1))$の自明characterの
-幾何学的整保型形式環を、Weierstrass係数の平行移動不変式環$\mathcal R$と同定する。
-証明は、格子標識付きK3への開埋込み、既存の整周期定理、および垂直付値の比較による。
-両characterの環は、実際のdeterminant直線と平方自明化を固定すると
-$\mathcal R[s_{252}]/(s_{252}^2+3\Delta_{504})$となる。
+全整数上で、full $O^+(2U\perp E_8(-1))$の自明characterの
+幾何学的整保型形式環を、一般Weierstrassの二十一係数に対する
+十次元座標変換群の不変式環$\mathcal R_{\Z}^{W}$と同定する。
+証明は整数上のK3族、標数二も含む整周期定理、および全垂直一般点の付値比較による。
+この環は有限生成・正規・平坦で、十一個の明示的不変式の$42$飽和として記述できる。
+各重みの整数格子を有限計算でき、全有限表示を求める飽和算法も停止する。
+重み二十の非分解元の群は$\Z/(2^{12}3^5 7^2)$である。
+二つのcharacterの直和環は、実際のdeterminant直線と平方自明化に関して
+$\mathcal R_{\Z}^{W}[\tau_{252}]/(\tau_{252}^2-F_{504})$となる。
+ここで$\tau_{252}=s_{252}/(4\cdot3^{20})$、$F_{504}=-\Delta_{504}/(16\cdot3^{39})$
+は全素数で原始的である。
+$B=\Z[1/6]$へ移ると短いWeierstrassの平行移動不変式環$\mathcal R$を回収する。
 
 $\mathcal R$は有限生成・正規・平坦で、七を可逆化すれば十一変数多項式環である。
 一方、$A=\mathcal R/7\mathcal R$は非正規であり、その正規化$C$は
@@ -60,7 +67,8 @@ $H^*(BPU(7);B)$、$H^*(BPU(7);\mathbf F_7)$の
 本稿は証明と再現可能な計算資産を備えた研究草稿である。
 全混合環の最小表示、純七次式とその正規化の全関係係数・最小関係本数、
 Fourier格子の規約を含む比較、Shimura特殊ファイバーの全Hodge切断との比較、
-標数二・三の全境界を含む整比較および全整数族のHMSは未完成であり、網羅的な先行性確認も残る。
+標数二・三の全K3 locusと全境界のモジュライ解釈、全整数族のHMSは未完成であり、
+網羅的な先行性確認も残る。
 \end{abstract}
 
 \section{問題と主張の状態}
@@ -83,12 +91,25 @@ $\Z[[q]]$上の比較へ拡張するには、整係数の変形理論と生成�
 複素係数の保型形式環が整数上でどう変わるか、
 特に不変式を取ってから標数七へ還元する操作と、
 還元後に不変式を取る操作の差を明示することが本稿の主題である。
-幾何学的整環の比較は定理\ref{thm:integral-ten-dimensional-period}と
-系\ref{cor:full-trivial-character-ring}に、determinantの拡張は
-定理\ref{thm:integral-determinant-extension}にまとめる。
-豊富類$H_n=nO+(2n+1)F-\rho$のうち、
-$H_{30}^2=1240$と$H_{32}^2=1492$を使い分けて全ての$p\ge5$を扱う。
+全整数上の幾何学的整環比較は定理\ref{thm:all-integer-trivial-hodge-ring}に、
+有限生成と停止算法は定理\ref{thm:all-integer-finite-generation}と
+命題\ref{prop:all-integer-terminating-saturation}にまとめる。
+十一元による厳密な飽和表示は命題\ref{prop:all-integer-seed-saturation}、
+低重みの整数基底は定理\ref{thm:integral-z-lowweight}である。
+determinant形式の全整数での原始正規化は
+定理\ref{thm:all-integer-determinant-generator}で決定する。
+豊富類$H_n=nO+(2n+1)F-\rho$のうち、奇素数では
+$H_{30}^2=1240$と$H_{32}^2=1492$を使い分け、二では
+$(H_{31}+F)^2=1426=2\cdot713$を用いる。
 平方1240の類は既知の$E_{10}$ Weylベクトルに由来する。
+標数二の周期理論には\cite[Proposition~A.12]{KimMP2}と
+必須の訂正\cite{MP2Erratum}を併用し、偏極モジュライのsmooth locusを明示する。
+\cite[Proposition~6.6.1]{HMP}の有限射と垂直付値比較により、
+全境界の分類を先に完成させずに整切断環を決定できる。
+有限生成には\cite[Theorem~5.2.11(2)]{MPCompact}の最小コンパクト化と、
+二でも有効なClifford計算$\lambda^{2048}\simeq\omega_{\mathrm{KS}}^2$を使う。
+これらの一般理論は既知であり、本稿ではこの係数族への適用、
+整数飽和、低重み格子およびdeterminantの原始正規化を具体化する。
 
 \paragraph{Hodge切断の基底変換の障害.}
 $\mathscr W$を後述のRDP Weierstrassスタック、$\lambda$を自然なHodge直線とする。
@@ -130,7 +151,8 @@ $BPGL_7$のChow環と$BPU(7)$のコホモロジーの
 四次式の$\alpha_7$不変式環と全transfer商の最小表示、
 全混合環の留数生成族、飽和停止上界、関係加群の算術的torsionを本文に保持する。
 全混合環の最小生成族と全関係係数、純七次式の全関係係数と最小本数、
-全cuspsの規約を含むFourier格子、標数二・三、全整数族HMSは未完成である。
+全cuspsの規約を含むFourier格子、小標数の全K3 locus・全正規化差、
+全整数での最小生成系・全関係係数、全整数族HMSは未完成である。
 算術HMSの既存定理への適用は動機と射程を説明するものであり、
 普遍的な整族上の全圏同値を主張するものではない。
 根次数百十は関係イデアルの最適な生成次数上界であり、
@@ -398,11 +420,15 @@ $\bigoplus_{\substack{k\ge0\\e\in\{0,1\}}}H^0(\lambda^k\otimes\varepsilon^e)$を
 以後の$\mathcal R$は明示的なWeierstrass不変式環である。
 複素ファイバーは\eqref{eq:complex}を与え、
 第\ref{sec:weierstrass-hodge}節で明示的なRDP WeierstrassスタックのHodge環との一致を証明する。
-本稿では系\ref{cor:full-trivial-character-ring}において、
-full $O^+(L)$の自明characterと実際のHodge作用を用いた
-上記の幾何学的整保型形式環が$\mathcal R$と一致することを証明する。
-係数環は$B=\Z[1/6]$である。determinant characterの拡張は
-定理\ref{thm:integral-determinant-extension}で決定し、標数$2,3$は別問題として残す。
+全整数での定義は、各$p$で$p$部分をhyperspecialとしたneat levelを用い、
+有限deck群の等化子で降下した$\Z_{(p)}$格子の、共通の有理空間内の交叉としても与える。
+全素数で同時にhyperspecialな一つのneat levelは仮定しない。
+定理\ref{thm:all-integer-trivial-hodge-ring}は、この環を
+一般Weierstrass不変式環$\mathcal R_{\Z}^{W}$と同定する。
+$B=\Z[1/6]$上では系\ref{cor:full-trivial-character-ring}の$\mathcal R$を回収する。
+二つのcharacterを保持した全整数環は
+定理\ref{thm:all-integer-determinant-generator}で記述する。
+二では、これをSO-oriented模型上の全切断環と自動的に同一視しない。
 
 \section{Weierstrass不変式環と有限生成性}
 $B=\Z[1/6]$とし、
@@ -9819,11 +9845,352 @@ $x'=\ell x,y'=\ell^2y,z'=\ell^3z$によってmonicにでき、根は不要であ
 
 これにより
 $\mathcal R_{\Z}^{W}=\Z[\text{上記21係数}]^{\mathbf G}$
-という全整数上の候補を得る。
+という全整数上の環を得る。
 $2,3$を可逆化すれば平方完成と立方の二次項除去により$\mathcal R$に帰着し、
 さらに$7$を可逆化すれば命題\ref{prop:slice}となる。
-ただし標数$2,3$のwild fiber、準楕円K3、同時解消を含む
-正しい偏極K3 stackの同定、およびこの全整数環の有限生成・全表示は未証明である。
+本節では整数飽和と低重み格子を先に純代数的に記述する。
+幾何学的整保型環との比較と有限生成は、それぞれ
+定理\ref{thm:all-integer-trivial-hodge-ring}、
+定理\ref{thm:all-integer-finite-generation}で証明する。
+標数二・三の全K3 locus・準楕円部分・全正規化差の分類は独立した課題である。
+
+\subsection{全整数不変式環の飽和表示と各重みの計算}
+\label{subsec:all-integer-algebra-description}
+
+一般Weierstrass方程式の二十一係数の環を
+\[
+ S_{\Z}^{W}=\Z[a_{i,j}],\qquad
+ a_{i,j}=[x^j]A_i,\qquad \deg a_{i,j}=7i-6j
+\]
+と書く。ただし$i=1,2,3,4$では$0\le j\le i$、
+$i=6$では$0\le j\le6$であり、$[x^7]A_6=1$は変数に含めない。
+上記の十次元座標変換群$\mathbf G$に対して
+\[
+ \mathcal R_{\Z}^{W}=(S_{\Z}^{W})^{\mathbf G}
+\]
+とする。以下の交叉はすべて$S_{\Q}^{W}=S_{\Z}^{W}\otimes\Q$の中で取る。
+
+古典的不変式を
+\[
+ \begin{split}
+ b_2&=A_1^2+4A_2,\qquad b_4=A_1A_3+2A_4,
+       \qquad b_6=A_3^2+4A_6,\\
+ c_4&=b_2^2-24b_4,\qquad
+ c_6=-b_2^3+36b_2b_4-216b_6
+ \end{split}
+\]
+とし、$D=[x^6]c_6$および$N=6048=2^5 3^3 7$と置く。
+ここで$\deg_x c_4\le4$、$c_6=-864x^7+Dx^6+\cdots$である。
+
+\begin{proposition}\label{prop:all-integer-seed-saturation}
+次の十一元は整数係数の斉次$\mathbf G$不変式であり、代数的に独立である。
+\[
+ \begin{split}
+ \mathsf P_i&=N^{4-i}[x^i]c_4(x+D/N)
+       \qquad(0\le i\le4),\\
+ \mathsf Q_j&=N^{7-j}[x^j]c_6(x+D/N)
+       \qquad(0\le j\le5).
+ \end{split}
+\]
+その重みは$\deg\mathsf P_i=28-6i$、$\deg\mathsf Q_j=42-6j$である。
+十一変数多項式環
+\[
+ A_0=\Z[\mathsf P_0,\ldots,\mathsf P_4,
+             \mathsf Q_0,\ldots,\mathsf Q_5]\subset S_{\Z}^{W}
+\]
+に対して
+\begin{equation}\label{eq:all-integer-saturation-42}
+ \boxed{\begin{aligned}
+ \mathcal R_{\Z}^{W}&=S_{\Z}^{W}\cap A_0[1/42]\\
+ &=\{h\in S_{\Z}^{W}:\exists n\ge0,\ 42^n h\in A_0\}.
+ \end{aligned}}
+\end{equation}
+また、定理\ref{thm:finite}の$\Z[1/6]$上の有限生成族を用いれば、
+計算可能な有限型部分環$A'_0\subset\mathcal R_{\Z}^{W}$を取って
+\begin{equation}\label{eq:all-integer-saturation-6}
+ \mathcal R_{\Z}^{W}
+   =S_{\Z}^{W}\cap A'_0[1/6]
+   =\{h\in S_{\Z}^{W}:6^n h\in A'_0\text{ となる }n\ge0\text{ が存在する}\}
+\end{equation}
+とも記述できる。
+\end{proposition}
+\begin{proof}
+$c_4=\sum_{k=0}^4 C_kx^k$、$c_6=\sum_{k=0}^7 D_kx^k$と書くと、
+$D_7=-864$、$D_6=D$であり、
+\[
+ \mathsf P_i=\sum_{k=i}^4\binom{k}{i}N^{4-k}C_kD^{k-i},\qquad
+ \mathsf Q_j=\sum_{k=j}^7\binom{k}{j}N^{7-k}D_kD^{k-j}.
+\]
+従って分母は現れない。
+$y,z$のWeierstrass変換は$c_4,c_6$を保存し、
+$x\mapsto x+r$では$D\mapsto D-Nr$となるので、上の中心化は不変である。
+重みの主張もこの展開から従う。
+
+$\Z[1/42]$上で平方完成と$y^2$項の除去を行うと、
+短い方程式の係数$f,g$に対して$c_4=-48f$、$c_6=-864g$である。
+さらに$x^6$項を平行移動で消せるので、十一元$\mathsf P_i,\mathsf Q_j$は
+中心化された十一係数の単元倍であり、
+\[
+ \mathcal R_{\Z}^{W}[1/42]
+   =\Z[1/42][\mathsf P_i,\mathsf Q_j]
+\]
+は多項式環である。これで代数的独立性も分かる。
+
+群のcoactionを$\delta:S_{\Z}^{W}\to S_{\Z}^{W}\otimes\Z[\mathbf G]$とする。
+その標的は整数上torsion-freeなので、有理化して不変な整数係数多項式は
+既に整数上不変である。従って
+\begin{equation}\label{eq:all-integer-rational-intersection}
+ \mathcal R_{\Z}^{W}
+      =S_{\Z}^{W}\cap\mathcal R_{\Q}^{W}.
+\end{equation}
+同じequalizerの記述から不変式は整数の平坦局所化と交換する。
+上の$42$を反転した等式と合わせれば
+\eqref{eq:all-integer-saturation-42}を得る。
+最後に$\mathcal R_{\Z}^{W}[1/6]=\mathcal R$の有限生成族を
+$f=-c_4/48$、$g=-c_6/864$で引き戻し、各元に十分な$6$の冪を掛ける。
+こうして得る整数不変式の生成環を$A'_0$とすれば
+$A'_0[1/6]=\mathcal R$であり、同じ議論が適用できる。
+\end{proof}
+
+\begin{proposition}\label{prop:all-integer-weightwise-lattice}
+各$\mathcal R_{\Z,d}^{W}$は有限自由整数加群であり、
+\[
+ \sum_{d\ge0}\operatorname{rank}_{\Z}\mathcal R_{\Z,d}^{W}\,t^d
+ =\prod_{w\in\{4,10,12,16,18,22,24,28,30,36,42\}}(1-t^w)^{-1}.
+\]
+任意に指定した重み$d$について、その整数基底と乗法を有限な整数線型代数で計算できる。
+また$\mathcal R_{\Z}^{W}$は正規で、$\Z$上平坦である。
+\end{proposition}
+\begin{proof}
+全係数の重みは正である。群パラメータにも
+\[
+ \deg r=6,\qquad \deg\rho_j=14-6j,\qquad
+ \deg\sigma_j=7-6j,\qquad \deg\tau_j=21-6j
+\]
+という正の重みを与えると、coactionは重みを保つ。
+従って重み$d$部分の有限な整数行列
+\[
+ (\delta-\mathrm{id})_d:
+ S_{\Z,d}^{W}\longrightarrow(S_{\Z}^{W}\otimes\Z[\mathbf G])_d
+\]
+の整数核が$\mathcal R_{\Z,d}^{W}$であり、SmithまたはHermite標準形で求められる。
+
+別法として、$\mathsf P_i,\mathsf Q_j$の重み$d$の全単項式を
+$S_{\Z,d}^{W}$の単項式基底に展開した列行列を$C_d$とすれば、
+\[
+ \mathcal R_{\Z,d}^{W}
+       =(\Q\operatorname{im}C_d)\cap S_{\Z,d}^{W}
+\]
+である。従って列格子の整数飽和を取ればよい。
+代数的独立性により列は有理独立であり、
+\eqref{eq:all-integer-saturation-42}により
+非零Smith因子の素因数は$2,3,7$に限られる。
+求めた基底同士の積を積の重みの基底で表示すれば、乗法も得られる。
+階数母関数は有理化した十一変数多項式環から従う。
+
+整数上のtorsion-freenessは平坦性を与える。
+正規性について、$\operatorname{Frac}(\mathcal R_{\Z}^{W})$の元が
+$\mathcal R_{\Z}^{W}$上整ならば、正規環$S_{\Z}^{W}$および
+$\mathcal R_{\Q}^{W}$の両方に属す。
+\eqref{eq:all-integer-rational-intersection}により元の環に属す。
+\end{proof}
+
+\begin{remark}
+上の整数格子の記述は、特殊ファイバーで不変式を取る操作との交換を主張しない。
+例えば奇数重みの整数部分は零であるが、標数二には重み一のHasse不変式がある。
+また、指定された各重みの計算が有限であることと、全環の生成重みの
+明示的な上界が既知であることは別である。
+\end{remark}
+
+\begin{lemma}[Noether性によらない垂直DVR]
+\label{lem:all-integer-gauss-dvr}
+$K=\operatorname{Frac}(\mathcal R_{\Q}^{W})$とし、
+$S_p=S_{\Z}^{W}\otimes\Z_{(p)}$と置く。
+係数の最小$p$進付値を測る$(S_p)_{(p)}$のGauss付値を$K$に制限し、
+その付値環を$V_p$とすると、$V_p$は一様化元$p$のDVRであり、
+\[
+ \mathcal R_{\Z}^{W}\otimes\Z_{(p)}
+     =\mathcal R_{\Q}^{W}\cap V_p,
+ \qquad
+ V_p=(\mathcal R_{\Z}^{W}\otimes\Z_{(p)})_{(p)}.
+\]
+この記述は$\mathcal R_{\Z}^{W}$のNoether性を仮定しない。
+\end{lemma}
+\begin{proof}
+付値の値群は$\Z$の部分群であり、$v_p(p)=1$なので$\Z$である。
+有理係数多項式のGauss付値が非負であることは、全係数が$p$整であることと同値である。
+\eqref{eq:all-integer-rational-intersection}の局所化から第一の等式を得る。
+また$p$飽和性により
+\[
+ (\mathcal R_{\Z}^{W}\otimes\Z_{(p)})/p
+       \hookrightarrow S_p/pS_p
+\]
+なので$(p)$は素イデアルである。
+
+$h=a/b\in K$、$a,b\in\mathcal R_{\Q}^{W}$について$v_p(h)\ge0$とする。
+$a,b$に共通に$p^{-v_p(b)}$を掛けると、$v_p(b)=0$、$v_p(a)\ge0$となる。
+第一の等式により両者は$\mathcal R_{\Z}^{W}\otimes\Z_{(p)}$に属し、
+$b\notin(p)$である。従って$h$は第二の等式の右辺に属す。
+逆包含は明らかである。
+\end{proof}
+
+
+\subsection{重み二十以下の整格子と非分解元}
+\label{subsec:integral-z-lowweight}
+以下の記号は一般Weierstrass係数に関するものである。
+短い係数で定義した$K_{20}$と区別して、新しい整元には$\mathsf K$を用いる。
+\[
+ U=[x^4]c_4,\quad V=[x^3]c_4,\quad W=[x^2]c_4,
+ \qquad D=[x^6]c_6,\quad E=[x^5]c_6,\quad T=[x^4]c_6.
+\]
+$I_{10}=UD+1512V$とし、次の有理式を定義する。
+\begin{align*}
+ \mathsf K_{12}&=\frac{D^2+2016E-U^3}{1728},\\
+ \mathsf K_{16}&=\frac{6048W+3DV-2UE}{1728},\\
+ \mathsf K_{18}&=\frac{6048^2T+30240DE+10D^3-10U^2I_{10}}{3456},\\
+ \mathsf K_{20}&=\frac{3V^2-8UW}{64}.
+\end{align*}
+
+\begin{theorem}\label{thm:integral-z-lowweight}
+これら六元$U,I_{10},\mathsf K_{12},\mathsf K_{16},\mathsf K_{18},\mathsf K_{20}$は
+一般係数の原始な整数係数不変多項式である。
+$0\le k\le20$における$\mathcal R_{\mathbf Z,k}^{W}$の整数基底は次の通りであり、
+表にない重みでは零である。
+\[
+\begin{array}{c|l}
+ k&\text{整数基底}\\\hline
+ 0&1\\
+ 4&U\\
+ 8&U^2\\
+ 10&I_{10}\\
+ 12&U^3,\mathsf K_{12}\\
+ 14&UI_{10}\\
+ 16&U^4,U\mathsf K_{12},\mathsf K_{16}\\
+ 18&U^2I_{10},\mathsf K_{18}\\
+ 20&U^5,U^2\mathsf K_{12},U\mathsf K_{16},\mathsf K_{20}
+\end{array}
+\]
+特に、$Q(R)=R_+/(R_+)^2$を非分解元の加法群とすると
+\[
+ Q(\mathcal R_{\mathbf Z}^{W})_{20}
+      \simeq\mathbf Z/(48\,771\,072)
+      =\mathbf Z/(2^{12}3^5 7^2).
+\]
+\end{theorem}
+\begin{proof}
+整数係数性を、分母のない恒等式で確認する。
+係数を
+\[
+\begin{gathered}
+ A_1=ux+u_0,\quad A_2=vx^2+v_1x+v_0,\quad
+ A_3=hx^3+h_2x^2+h_1x+\cdots,\\
+ A_4=qx^4+q_3x^3+q_2x^2+\cdots,\quad
+ A_6=x^7+sx^6+s_5x^5+s_4x^4+\cdots
+\end{gathered}
+\]
+と書き、
+\[
+\begin{gathered}
+ B=u^2+4v,\quad B_1=2uu_0+4v_1=2b,\quad B_0=u_0^2+4v_0,\\
+ C=uh+2q,\quad C_1=uh_2+u_0h+2q_3,\quad
+ C_2=uh_1+u_0h_2+2q_2,\\
+ H=h^2+4s,\quad H_1=2hh_2+4s_5,\quad
+ H_2=h_2^2+2hh_1+4s_4
+\end{gathered}
+\]
+とおく。さらに次の整数係数多項式を用いる。
+\[
+\begin{split}
+ Z_0&=u^2s+4vs-uhq+vh^2-q^2,\\
+ Z_1&=h^2v_1+2hh_2v-hqu_0-hq_3u-h_2qu-2qq_3\\
+     &\quad+2suu_0+4sv_1+s_5u^2+4s_5v.
+\end{split}
+\]
+これらは$4Z_0=BH-C^2$、$4Z_1=BH_1+B_1H-2CC_1$を満たす。
+$\delta$を五係数$(u,v,h,q,s)$の通常の楕円判別式とすると、
+$U^3-D^2=1728\delta$であり、直接展開から次を得る。
+\begin{align*}
+ \mathsf K_{12}&=7(E/6)-\delta,\\
+ \mathsf K_{16}&=7(2b^2+BB_0-12C_2)+BZ_1-8bZ_0+9HC_1-6CH_1,\\
+ \mathsf K_{18}&=10584T+35J_{18}-5D\delta,\\
+ J_{18}&=b(B^5-48B^3C+360BC^2+324B^2H-3888CH)\\
+ &\quad+6C_1(-B^4+30B^2C+288C^2-324BH)-54DH_1,\\
+ \mathsf K_{20}&=B^2J-9BbC_1+27C_1^2+3UC_2+12Cb^2+6BCB_0,\\
+ J&=uu_0v_1+v_1^2-u^2v_0-vu_0^2-4vv_0.
+\end{align*}
+ここで$E/6=-B^2b+6BC_1+12bC-36H_1$も整数係数である。
+従って全ての式の整数係数性が分かる。
+$y,z$変換では$c_4,c_6$は不変である。
+$x\mapsto x+r$による変換は
+\[
+\begin{gathered}
+ U\mapsto U,\quad V\mapsto V+4Ur,\quad W\mapsto W+3Vr+6Ur^2,\\
+ D\mapsto D-6048r,\quad E\mapsto E+6Dr-18144r^2,\\
+ T\mapsto T+5Er+15Dr^2-30240r^3
+\end{gathered}
+\]
+なので、代入すると六式は全て不変である。
+
+有理化した環の十一生成重みから、各重みの次元は表の基底数に一致する。
+残る整数格子の飽和性は次の小さい係数証明書で確認できる。
+表の各基底の最後の列を除き、次の単項式の係数を取る。
+\[
+\begin{array}{c|c|c}
+ k&\text{単項式}&\text{最後の列を除いた係数行列}\\\hline
+ 12&u^{12}&(1)\\
+ 16&u^{16},u^{10}s&I_2\\
+ 18&u^{18}&(-1)\\
+ 20&u^{20},u^{14}s,u^8s_5&
+ \left(\begin{smallmatrix}1&0&0\\0&1&0\\0&-1008&1\end{smallmatrix}\right)
+\end{array}
+\]
+最後の列のこれらの係数は全て零である。
+さらに$[u^6s]\mathsf K_{12}=1$、$[u^4s_5]\mathsf K_{16}=1$、
+$[u^6v_0]\mathsf K_{20}=-1$であり、
+\[
+ [u^{12}s]\mathsf K_{18}=-5,\qquad
+ [u^4v_0]\mathsf K_{18}=-127008,\qquad\gcd(5,127008)=1.
+\]
+従って最後の列も原始的である。
+整数係数となる有理線型結合について、まず行列式$\pm1$の小行列から
+最後以外の係数が整数と分かり、最後の列の原始性から残る係数も整数と分かる。
+一次元の重みでは$[u^4]U=1$、$[u^{10}]I_{10}=-1$とGaussの補題を用いる。
+これで全ての整格子を決定した。
+
+重み二十の積部分を生成する元は
+$U^5,U^2\mathsf K_{12},U\mathsf K_{16},I_{10}^2$で尽きる。
+次の恒等式が成立する。
+\begin{equation}\label{eq:integral-z-weight20-relation}
+ I_{10}^2=U^5+1728U^2\mathsf K_{12}
+       +1741824U\mathsf K_{16}+48\,771\,072\mathsf K_{20}.
+\end{equation}
+従って上記の整基底に関する積部分のSmith因子は
+$(1,1,1,48\,771\,072)$であり、非分解元の主張を得る。
+ここまでの全ての多項式恒等式・係数証明書は
+\texttt{scripts/verify\_e12\_integral\_z.py}でも厳密に検算できる。
+\end{proof}
+
+\begin{proposition}\label{prop:naive-classical-coefficients-index-six}
+$\mathcal B_{\mathrm{cl}}$を$c_4,c_6,\Delta_W$の全$x$係数が生成する
+整数部分代数とする。この代数は$\mathbf G$で保たれるが、
+\[
+ (\mathcal B_{\mathrm{cl}}^{\mathbf G})_{12}
+    =\mathbf Z U^3\oplus\mathbf Z(6\mathsf K_{12})
+\]
+であり、全不変式の重み十二格子に対する商は$\mathbf Z/6$である。
+\end{proposition}
+\begin{proof}
+$[x^{14}]\Delta_W=-432$、$[x^{13}]\Delta_W=D$、
+$[x^{12}]\Delta_W=E+\delta$である。
+重みから
+$\mathcal B_{\mathrm{cl},12}=\mathbf Z\{U^3,E,\delta\}$となる。
+平行移動による変化は
+$E\mapsto E+6(Dr-3024r^2)$、
+$\delta\mapsto\delta+7(Dr-3024r^2)$なので、
+$aU^3+bE+c\delta$が不変である条件は$6b+7c=0$である。
+$7E-6\delta=6\mathsf K_{12}$より結論を得る。
+古典量の係数を単に並べることと、その整数飽和を取ることは異なる。
+\end{proof}
 
 \subsection{重み付き超曲面のFrobenius係数}
 一般Weierstrass方程式を左辺へ移し、重み付き斉次式を$F$とする。
@@ -10170,27 +10537,23 @@ $D_W-xD_W'=1$（標数二）、$D_W-xD_W'=-1$（標数三）だから判別式�
 判別式の平方因子なし条件は座標変換とスケールで保たれる。
 従って$\mathscr V_p$の係数商は、系\ref{cor:small-ordinary-coefficient-stacks}の
 $\mathbb A^{10}$の非空な主開集合に制限して得られる。
-この命題は幾何学的各点のK3構成であり、全基底での同時解消、
-全K3 locus、偏極K3スタックとの同値を証明したものではない。
-例の初出性は主張しない。
+この命題は幾何学的各点のK3構成である。
+同じ開集合に対応する全整数上の同時解消は
+補題\ref{lem:uniform-small-prime-open}で与える。
+全K3 locusと偏極K3スタックとの同値は主張せず、例の初出性も主張しない。
 
-\subsection{小標数で残る整周期比較}
+\subsection{小標数の整周期理論の適用範囲}
 \label{subsec:small-period-scope}
 標数三は\cite{MP,HMP}の奇標数の整周期理論に含まれる。
-本稿の周期格子$L$は自己双対であり、既出の豊富偏極の平方
-$H_{30}^2=1240,H_{32}^2=1492$も三で可逆である。
-従って新たに必要なのは、一般Weierstrass係数模型からの解消・標識・族の構成と、
-垂直付値およびHodge切断の比較である。
-
-本格子のSO/GSpin Shimura多様体には、標数二にもhyperspecial levelの整canonical modelが存在する
-\cite[Theorem~1]{KimMP2}。K3の周期写像には
-\cite[Appendix, Proposition~A.12]{KimMP2}とその訂正\cite{MP2Erratum}を併用する。
-射程は向き付き原始準偏極K3モジュライのsmooth locus上の\'etale周期写像であり、
-本係数空間の全境界への比較を自動的に与えるものではない。
-また二では符号characterの還元と向きの二重被覆を区別し、
+標数二には\cite[Appendix, Proposition~A.12]{KimMP2}と
+その訂正\cite{MP2Erratum}を併用する。
+射程は向き付き原始準偏極K3モジュライのsmooth locus上の\'etale周期写像である。
+\S\ref{subsec:all-integer-vertical-comparison}では、一様な判別式開集合上で
+同時解消・標識・接写像を構成し、この仮定を確認する。
+整Hodge環の比較には全ての垂直一般点の検出が十分であり、
+全ての非ordinary点に周期写像を構成したという主張ではない。
+また二では向きの定数二重被覆とsign直線の還元を区別し、
 $1/2$による固有部分への分解を使わない。
-これらの一般理論の存在と、$\mathcal R_{\Z}^{W}$の有限生成・全表示、
-整保型環との同定、標数二・三の全正規化差の決定は別問題である。
 
 \section{係数空間のK3 locusとWeierstrass Hodge環}
 \label{sec:weierstrass-hodge}
@@ -11403,6 +11766,442 @@ RDP Weierstrassスタック自体については、定理\ref{thm:weierstrass-ho
 
 
 
+\subsection{全整数上の垂直一般点とHodge環}
+\label{subsec:all-integer-vertical-comparison}
+この小節では一般Weierstrass係数環を
+\[
+ A=S_{\Z}^{W}=\mathbf Z[a_{i,j}:i=1,2,3,4,6,\ 0\le j\le i\ (i\ne6),\ 0\le j\le6\ (i=6)]
+\]
+と書き、$A_6(x)=x^7+\sum_{j=0}^6a_{6,j}x^j$とする。
+他の$A_i$は$A_i(x)=\sum_ja_{i,j}x^j$である。
+通常の楕円判別式を$\Delta_W(x)$とし、
+\[
+ \mathscr D=\operatorname{Disc}_{14}(\Delta_W),\qquad
+ U=\operatorname{Spec}A[\mathscr D^{-1}],\qquad
+ \mathscr W^{\mathrm{gen}}=[U/(\mathbf G\rtimes\mathbf G_m)]
+\]
+とおく。ここで$\operatorname{Disc}_{14}$は最高次係数の消滅も許す
+十四次の普遍判別式多項式であり、resultantそのものではない。
+
+\begin{lemma}\label{lem:uniform-small-prime-open}
+$\mathscr D\notin pA$は全ての素数$p$について成立する。
+$\mathscr D\ne0$上では、有限点の特異ファイバーは$p\ge5$で十四個の
+$\mathrm I_1$、$p=2,3$で十三個の$\mathrm I_1$である。
+後者では$\operatorname{Ha}_p\ne0$である。
+一般係数の重み付き超曲面は、$U$上で$\mathbf G\rtimes\mathbf G_m$同変な
+射影的同時最小解消を持ち、$O,F,E_1,\ldots,E_8$を標識した
+滑らかな楕円K3族となる。
+\end{lemma}
+\begin{proof}
+$[x^{14}]\Delta_W=-432$である。
+普遍判別式の恒等式
+\[
+ \operatorname{Disc}_{14}(a_{14}x^{14}+\cdots+a_0)|_{a_{14}=0}
+   =a_{13}^2\operatorname{Disc}_{13}(a_{13}x^{13}+\cdots+a_0)
+\]
+と、既に計算した十三次係数
+\[
+ [x^{13}]\Delta_W=\operatorname{Ha}_2^6\quad(p=2),\qquad
+ [x^{13}]\Delta_W=-\operatorname{Ha}_3^3\quad(p=3)
+\]
+から、小標数での開条件は既出のordinary・square-free条件と一致する。
+既出の二つのordinary例は$\mathscr D\bmod p\ne0$を与える。
+$p\ge5$では短い式への変換が可能であり、既存のsquare-free例を使う。
+
+境界の解消も整数上で行えることを明記する。
+一般の斉次式の符号を
+\[
+ F=z^2+A_1yz+A_3z-y^3-A_2y^2-A_4y-A_6
+\]
+とする。既出の三つのtoric chartと同じ座標を使うと、その超曲面方程式は
+次のようになる：
+\[
+\begin{split}
+ \Psi_6={}&v-1-v^3X
+ +v\sum_{j=0}^1a_{1,j}W^{1-j}V^j
+ -v\sum_{j=0}^2a_{2,j}W^{2-j}V^j\\
+ &+v^2\sum_{j=0}^3a_{3,j}W^{3-j}V^j
+ -v^2\sum_{j=0}^4a_{4,j}W^{4-j}V^j
+ -v^3\sum_{j=0}^6a_{6,j}W^{6-j}V^j,\\
+ \Psi_1={}&v^7Z-v-1
+ +\sum_{j=0}^1a_{1,j}VW^{3-3j}v^{5-j}
+ -\sum_{j=0}^2a_{2,j}W^{7-3j}v^{3-j}\\
+ &+\sum_{j=0}^3a_{3,j}VW^{10-3j}v^{7-j}
+ -\sum_{j=0}^4a_{4,j}W^{14-3j}v^{5-j}
+ -\sum_{j=0}^6a_{6,j}W^{21-3j}v^{7-j},\\
+ \Psi_2={}&v-v^7Y-1
+ +\sum_{j=0}^1a_{1,j}VW^{2-2j}v^{4-j}
+ -\sum_{j=0}^2a_{2,j}V^2W^{4-2j}v^{7-j}\\
+ &+\sum_{j=0}^3a_{3,j}W^{7-2j}v^{4-j}
+ -\sum_{j=0}^4a_{4,j}VW^{9-2j}v^{7-j}
+ -\sum_{j=0}^6a_{6,j}W^{14-2j}v^{7-j}.
+\end{split}
+\]
+ambientの式は順に$WX=V^7$、$WZ=V^2$、$WY=V^3$である。
+全ての指数が非負で、係数を含む項は境界原点で消える。
+従って境界切断$v=1,-1,1$で$\partial\Psi/\partial v=1,-1,1$となり、
+定数な$A_6,A_1,A_2$模型への\'etale射が得られる。
+既出の点爆発は全て整数上で定義されるので、同じ同時解消が適用できる。
+有限部分は判別式の単純零点のみを持ち、全空間として滑らかである。
+境界の標識と$t=x/w^6$のtoric計算は変わらず、$O,F,E_i$が相対Cartier因子となる。
+各中心は境界の指定された切断であり、一般Weierstrass座標変換もこれを保存する。
+従って解消と標識は同変である。
+各ファイバーは既出の楕円曲面の判定でK3となる。
+Hodge直線の係数atlas上の生成元は相対residueであり、
+$A_n$のcrepant解消により整係数で保存される。
+\end{proof}
+
+\paragraph{偏極と小標数の接写像.}
+$p=2$では
+\[
+ H'=H_{31}+F=31O+64F-\rho,\qquad (H')^2=1426=2\cdot713
+\]
+を使う。$H_{31}$は豊富、$F$はnef、$H'E_i=1$なので、$H'$は原始豊富である。
+他の奇素数では既存の$H_{30},H_{32}$から平方が$p$で可逆なものを選ぶ。
+この選択を$H$、その平方を$2d$と書く。
+$p=2$の$L_d=H^\perp\subset\Lambda_{\mathrm{K3}}$は階数二十一、
+判別群位数の二進付値一なのでalmost self-dualである
+\cite[Definition~6.1.1, \S6.3]{HMP}。
+周期格子$T=M^\perp$は全ての$p$で自己双対である。
+
+K3変形の標準結果は二でも成立する。
+DeligneのProposition~1.1、Corollary~1.2、Proposition~1.5および
+\S2.3--2.4\cite{DeligneK3Lift}により、任意の$p>0$で
+$\operatorname{Def}_X=W(k)[[t_1,\ldots,t_{20}]]$であり、
+線束を保つ条件の一次部分はそのHodge Chern類との積である。
+$M$の十個の類のGram行列は行列式$\pm1$を持つので、
+そのde Rham像は非退化な十次元空間で、$\operatorname{Fil}^2$と交わらない。
+従って$M$標識の変形空間は全ての$p$で相対次元十の滑らかな空間となる。
+また$HE_1=1$より$c_1^{\mathrm{dR}}(H)\notin\operatorname{Fil}^2$である。
+ゆえに本族は原始偏極K3モジュライのsmooth locusに入り、
+$p=2$では\cite[Proposition~A.12]{KimMP2}とその修正\cite{MP2Erratum}を適用できる。
+
+\begin{lemma}\label{lem:general-weierstrass-tangent-injection}
+$\mathscr W^{\mathrm{gen}}$から$H$偏極K3モジュライへの接写像は
+各幾何学的点で単射である。
+\end{lemma}
+\begin{proof}
+$H^1(\mathcal O_X)=0$によりPicard類の持上げは一意なので、
+$M$標識を忘れる射は不分岐である。
+標識された$F$から楕円束、$O,E_i$から指定された有効因子と無限遠ファイバーを
+一次変形上でも復元できる。これは既出の$h^1(\mathcal O(F))=h^1(\mathcal O(O))
+=h^1(\mathcal O(E_i))=0$とコホモロジーの基底変換による。
+従って、K3族として自明な一次係数変形を比較する同型は、
+射影直線上の零切断付きWeierstrass模型の同型である。
+基本直線束$\mathcal O_{\mathbf P^1}(2)$により、一般の一次変換は
+\[
+ x\mapsto x+\epsilon(\alpha x+\beta),\quad
+ y\mapsto(1+2\epsilon\eta)y+\epsilon r(x),\quad
+ z\mapsto(1+3\epsilon\eta)z+\epsilon(s(x)y+q(x))
+\]
+で、最初は$\deg r\le4,\deg s\le2,\deg q\le6$である。
+ここで$\alpha,\beta,\eta$は基底上の定数である。
+アフィン底上だけに存在する非定数の冪零単元は、
+射影直線上の基本直線束の自己同型ではない。
+
+基底変換と定数スケーリングの項は既に許された次数を保つ。
+残る変化のうち高次項を検出する式は
+\[
+ \delta A_1=2s,\quad
+ \delta A_2=3r-A_1s,\quad
+ \delta A_3=A_1r+2q,\quad
+ \delta A_4=2A_2r-A_3s-A_1q.
+\]
+$p\ne2,3$では順に$\deg s\le1,\deg r\le2,\deg q\le3$を得る。
+$p=2$では$\mathscr D\ne0$から$A_1$の一次係数$u$が非零である。
+$\deg\delta A_2\le2$は$r_4=0,r_3=us_2$を与え、
+$\deg\delta A_3\le3$は$ur_3=0$を与える。
+従って$r_3=s_2=0$である。
+このとき$\deg(A_3s)\le4$なので、$\deg\delta A_4\le4$から
+$q_6=q_5=q_4=0$を得る。
+$p=3$では二が可逆なので、許された変換で$A_1=A_3=0$にできる。
+$A_2$の二次係数は$\operatorname{Ha}_3$で非零である。
+$\delta A_1,\delta A_3$から$\deg s\le1,\deg q\le3$を得て、
+$\delta A_4=2A_2r$から$\deg r\le2$を得る。
+
+この次数制限の後では$A_6$の最高次係数に$r,s,q$は寄与しない。
+monic条件は$7\alpha=6\eta$であり、任意の標数で
+$\ell=\eta-\alpha$とおけば$\alpha=6\ell,\eta=7\ell$である。
+従って全ての自明な一次変形は、ちょうど指定した
+$\mathbf G\rtimes\mathbf G_m$のLie作用によって生じる。
+これが商スタック上の接写像の単射性である。
+ここでは任意の非被約基底に対する充満忠実性を主張する必要はない。
+\end{proof}
+
+\paragraph{十次元周期写像と全成分.}
+$p$を固定し、compatibleなorientationと十分小さいprime-to-$p$ levelを加えた
+$\mathscr W^{\mathrm{gen}}$の有限\'etale被覆を取る。
+係数atlasは相対次元二十一、変換群は滑らかで次元十一なので、
+商sourceは滑らかで相対次元十である。
+K3の$H^0(T_X)=0$と上の座標変換の忠実性により微小安定化群は零であり、
+十分小さいlevelのsourceは正規な滑らかな空間として扱える。
+$p=2$でもorientationは定数$\mathbf Z/2$による\'etale被覆として扱い、
+$\mu_2$によって代用しない。
+
+$H\in M$なので、整格子として$L_d=N\perp T$である。
+$N$が二で自己双対であるとは主張しない。
+両格子は$p$でmaximalであり、compatibleなlevelを選べる。
+\cite[Proposition~6.6.1]{HMP}の有限射とHodge直線の引戻し同型を用いて
+\[
+ j:\mathscr S_K(T)\longrightarrow\mathscr S_{K_d}(L_d),\qquad
+ j^*\omega_{L_d}\simeq\omega_T
+\]
+を得る。必要なGSpinからSOへの降下は、hyperspecial canonical模型の
+\cite[Appendix~A.5]{KimMP2}のcompatibleな有限\'etale被覆と標準二次表現の中心自明性による。
+$p=2$ではほぼ自己双対な$L_{713}$を選んでいるため、この範囲にある。
+
+MPまたは修正済みKMの周期写像との合成を$g$とする。
+標数零で定まる$T$-周期写像のグラフを、$j$を$g$で引き戻した有限空間の中で閉じる。
+各source成分上で有限双有理となり、正規性からsource自身と同型である。
+従って$T$-周期写像は全体へ延長する。
+補題\ref{lem:general-weierstrass-tangent-injection}とMP/KMの\'etale性から$dg$は単射であり、
+$dg=dj\circ d\operatorname{per}_T$なので$d\operatorname{per}_T$も単射である。
+sourceと$\mathscr S_K(T)$はともに滑らかで相対次元十であるから、
+$\operatorname{per}_T$は\'etaleである。
+そのHodge直線の引戻しは、整de Rham比較とresidue直線の一致により
+係数族のHodge直線である。
+
+十分な不分岐係数拡大の後、正規なneat levelトロイダルコンパクト化の
+各幾何学的連結成分は唯一の既約な特殊ファイバー成分を持つ
+\cite[Corollary~8.2.4の証明, Remark~8.2.5]{HMP}。
+これは二も含む。自己双対な$T$のopen Shimura模型が滑らかであることから
+特殊ファイバーは幾何学的に正規で、同文献の連結性と合わせる。
+
+全成分との交わりを確認するため、最大levelから始める。
+$T=2U\perp E_8(-1)$はunimodularでKneser条件を満たすので、
+\cite[Theorem~1.1, Corollary~1.2, Proposition~1.6の証明]{GHS}により
+$SO^+(T)$は二つの$(-2)$反射の積で生成される。
+それぞれは整Clifford単元へ持ち上がるので、full Clifford levelの算術群の像は
+ちょうど$SO^+(T)$である。
+また整双曲平面$U$の存在により、\cite[Lemma~9.1.3]{HMP}は
+full Clifford levelの複素Shimura空間が連結であることを与える。
+従ってそのHodge束を保つSO商は$\mathcal D^+/SO^+(T)$であり、
+一つの反射による商がHUのfull-$O^+(T)$商である。
+小さなlevelの各幾何学的連結成分は、この連結な最大levelへ有限全射する。
+従って標数零ではHU比較の周期openのlevel逆像が全てのtarget連結成分と交わる。
+一方、$\mathscr W^{\mathrm{gen}}$は連結で、
+orientationとlevelの有限\'etale被覆の各連結成分はこれに全射である。
+従って各target成分の特殊ファイバーにもsourceの点が到達する。
+周期射が\'etaleなのでその像は開であり、各特殊ファイバーの一般点を含む。
+全成分を検出するこの議論を、一つのordinary点への到達だけで代用しない。
+
+\begin{theorem}\label{thm:all-integer-trivial-hodge-ring}
+full $O^+(T)$の実際のHodge作用を持つ幾何的整模型について、
+標数零の周期引戻しは次数環の同型
+\[
+ M_\bullet^{\mathrm{geom}}(\mathbf Z)
+     \simeq\mathcal R_{\mathbf Z}^{W}=A^{\mathbf G}
+\]
+を与える。左辺は自明characterの環である。
+\end{theorem}
+\begin{proof}
+各$p$で$p$部分をhyperspecialとしたneat levelを用い、
+正規なトロイダルコンパクト化上のHodge切断を有限deck群の等化子で降下する。
+全整数上で一つのneat levelが全ての$p$にhyperspecialであるとは仮定しない。
+局所模型とHodge束は共通の標数零模型を通じて貼り合わさり、
+各重みの整格子はその$\mathbf Z_{(p)}$格子の交叉としても記述される。
+
+$s\in M_k^{\mathrm{geom}}(\mathbf Q)$を、その周期引戻し
+$f\in(A\otimes\mathbf Q)^{\mathbf G}_k$と同一視する。
+標数零のトロイダル模型で$s$は正則だから、水平な余次元一の点には極を持たない。
+正規性により、整延長の残る条件は全垂直一般点での非負付値である。
+前段の周期比較は全てのその一般点を検出し、Hodge束の整同型を保つ。
+係数atlasの垂直DVRは$A_{(p)}$であり、$\mathscr D\notin pA$なので
+開集合への制限はこのDVRを変えない。
+residue frameに関する$f$の付値は係数の$p$進付値の最小値である。
+共通のDVR拡大では付値は正の分岐指数倍しか変わらないので、
+\[
+ s\text{ が }\mathbf Z_{(p)}\text{ 上延長する}
+ \quad\Longleftrightarrow\quad f\in A\otimes\mathbf Z_{(p)}.
+\]
+$f$の有理係数での不変性と係数coactionのtorsion-freenessから
+\[
+ (A\otimes\mathbf Q)^{\mathbf G}\cap
+ (A\otimes\mathbf Z_{(p)})
+ =(A\otimes\mathbf Z_{(p)})^{\mathbf G}
+ =\mathcal R_{\mathbf Z}^{W}\otimes\mathbf Z_{(p)}.
+\]
+よって全ての$p$と$k$で格子が一致し、全$p$の交叉を取れば主張を得る。
+積との両立はHodge束のtensor積との両立から従う。
+
+最後の降下では群の位数による平均化を使わない。
+標数零で不変な切断の正則延長は一意なので、延長後も不変である。
+$p=2$の反射によるfull $O^+$への降下でも同じ議論を使う。
+正しいSO模型は二次形式とDickson invariantにより取り、
+naiveな$\ker(\det)$をその特殊ファイバーに用いない。
+\end{proof}
+
+\begin{remark}
+この比較は全ての非ordinary点や係数境界で周期写像を構成したという主張ではない。
+標数零の水平正則性が既知なので、各$p$の垂直一般点だけを検出すれば十分である。
+また有限な最小生成系・定義関係の列挙、Fourier係数の規約、
+特殊ファイバー上の全Hodge切断への基底変換は、
+この自明characterの環同定とは分ける。
+二・三でのdeterminant形式の原始正規化は定理\ref{thm:all-integer-determinant-generator}で扱う。
+証明は$A^{\mathbf G}$のNoether性を先に仮定せず、各重みの有限自由な整数格子を比較する。
+\end{remark}
+
+
+\subsection{整Hodge束による有限生成と飽和算法の停止}
+\label{subsec:all-integer-finite-generation}
+
+有限生成の証明では、前節の純代数的記述に加え、
+定理\ref{thm:all-integer-trivial-hodge-ring}の整周期比較を用いる。
+まず正の冪の豊富性に必要な整Clifford計算を記す。
+
+\begin{lemma}\label{lem:integral-clifford-hodge-power}
+$T=2U\perp E_8(-1)$について、各$p$で$p$部分をhyperspecial、
+prime-to-$p$部分を十分小さいneat levelとしたGSpin模型を取る。
+その整トロイダルコンパクト化$X$上で、直交Hodge直線$\lambda$と
+Kuga--Satakeのdeterminant Hodge直線$\omega_{\mathrm{KS}}$には同型
+\begin{equation}\label{eq:integral-clifford-hodge-power}
+ \lambda^{\otimes2048}\simeq\omega_{\mathrm{KS}}^{\otimes2}
+\end{equation}
+がある。特にこの同型は$p=2$でも成立する。
+\end{lemma}
+\begin{proof}
+$T$は階数十二、Witt指数二であり、全素数で自己双対である。
+\cite[Lemma~6.1.3]{HMP}により、full Clifford表現$H=C(T)$上の
+交代形式を$p$で完全に選べる。
+\cite[Proposition~8.1.2, 式~(8.1.4)--(8.1.5)]{HMP}は
+整filtered bundle $\mathcal H=H_{\mathrm{dR}}$と
+\[
+ F=F^0\mathcal H=\lambda\mathcal H,\qquad
+ \operatorname{rank}\mathcal H=4096,\qquad\operatorname{rank}F=2048
+\]
+を与える。ここで$\lambda\mathcal H$はClifford左乗法の像である。
+
+中心のspinor similitude character $\nu$を捨ててはならない。
+同命題の証明は、その自動保型直線を
+$\operatorname{Lie}(\mathbf G_m)$と同定し、
+\cite[Proposition~3.5.1, Remark~3.5.2]{HMP}の整数上の自明化を用いている。
+従って$\mathcal H$は$\mathcal O_X$に値を取る完全交代形式を持ち、
+$F$はLagrangianである。
+特に$\det\mathcal H\simeq\mathcal O_X$である。
+
+$\lambda$の局所生成元$e$に対し、自己双対性から$[e,f]=1$となる
+$f\in T_{\mathrm{dR}}$を局所的に選べる。
+Clifford関係$e^2=0$、$ef+fe=1$から
+左乗法$e:\mathcal H\to\mathcal H$の核と像はともに$e\mathcal H$である。
+実際、$eh=0$なら$h=e(fh)$である。
+この計算は二で割らずに成立し、貼り合わせると
+\[
+ \lambda\otimes(\mathcal H/F)\simeq F,
+ \qquad
+ 0\longrightarrow F\longrightarrow\mathcal H
+   \longrightarrow\lambda^{-1}\otimes F\longrightarrow0
+\]
+を得る。行列式を取れば$(\det F)^2\simeq\lambda^{2048}$となる。
+さらに$(\mathcal H/F)^\vee\simeq F$なので、
+\cite[Definition~5.1.1]{MPCompact}の規約による直線は
+\[
+ \omega_{\mathrm{KS}}=\det(\mathcal H/F)^{-1}\simeq\det F
+\]
+である。これで\eqref{eq:integral-clifford-hodge-power}を得る。
+\end{proof}
+
+\begin{theorem}\label{thm:all-integer-finite-generation}
+$\mathcal R_{\Z}^{W}$は$\Z$上の有限生成・有限表示・正規・平坦な次数環である。
+\end{theorem}
+\begin{proof}
+各$p$で前補題の$X$と最小コンパクト化へのproper射
+$\pi:X\to X^{\min}$を取る。
+\cite[Theorem~5.2.11(2)]{MPCompact}により$X^{\min}$は
+$\Z_{(p)}$上射影で、$\omega_{\mathrm{KS}}$はその豊富直線束の引戻しである。
+前補題から、ある豊富直線束$L$に対して
+$\lambda^{2048}\simeq\pi^*L$となる。
+$0\le r<2048$について$\mathcal F_r=\pi_*\lambda^r$はcoherentであり、
+射影公式は
+\[
+ \bigoplus_{n\ge0}H^0(X,\lambda^{2048n+r})
+   \simeq
+ \bigoplus_{n\ge0}H^0(X^{\min},\mathcal F_r\otimes L^n)
+\]
+を与える。Serreの有限生成定理により、右辺は$L$の切断環上有限生成である。
+従って$\bigoplus_{k\ge0}H^0(X,\lambda^k)$は$\Z_{(p)}$上有限生成となる。
+
+full $O^+(T)$への降下には実際のHodge線型化による有限deck群不変式を取る。
+有限群が有限型代数に作用するとき、軌道多項式とArtin--Tateの補題により
+その不変式環も有限型であり、群の位数の可逆性は不要である。
+従って定理\ref{thm:all-integer-trivial-hodge-ring}から
+$\mathcal R_{\Z}^{W}\otimes\Z_{(p)}$は有限生成である。
+この降下のために\eqref{eq:integral-clifford-hodge-power}の補助同型を
+全deck群について同変に選ぶ必要はない。
+
+全整数上の結論には$p=2,3$の場合と、
+定理\ref{thm:finite}の$\mathcal R_{\Z}^{W}[1/6]$の有限生成を用いれば十分である。
+この三つの局所化の有限生成元を、それぞれ許された整数分母を払って
+$\mathcal R_{\Z}^{W}$の元にする。その有限な合併が生成する$\Z$部分代数を$A'$とする。
+すると$A'_{(2)}=\mathcal R_{\Z}^{W}\otimes\Z_{(2)}$、
+$A'_{(3)}=\mathcal R_{\Z}^{W}\otimes\Z_{(3)}$、
+$A'[1/6]=\mathcal R_{\Z}^{W}[1/6]$である。
+従って整数加群$\mathcal R_{\Z}^{W}/A'$の全素点での局所化は零であり、
+$A'=\mathcal R_{\Z}^{W}$となる。
+この議論は全素数に共通する一つのneat levelを要求しない。
+
+有限表示は$\Z$のNoether性から従い、正規性と平坦性は
+命題\ref{prop:all-integer-weightwise-lattice}で証明した。
+\end{proof}
+
+\begin{proposition}[停止する有限表示算法]
+\label{prop:all-integer-terminating-saturation}
+命題\ref{prop:all-integer-seed-saturation}の十一元から
+$\mathcal R_{\Z}^{W}$の有限な斉次生成系と有限な斉次定義関係を求める、
+停止が保証された整数係数の算法がある。
+同様に、$A'_0$から始めて素数$2,3$だけを飽和してもよい。
+\end{proposition}
+\begin{proof}
+$m=42$として$A_0$から始める場合、または$m=6$として$A'_0$から始める場合を
+同時に扱い、開始環をこの証明では$A_0$と書く。
+\[
+ I_n=A_n\cap mS_{\Z}^{W},\qquad
+ A_{n+1}=A_n[u/m\mid u\in I_n]
+\]
+と定める。$A_n$は有限型整数環なのでNoetherであり、$I_n$の有限個の
+イデアル生成元だけを用いて$A_{n+1}$を生成できる。
+各生成元は整数係数多項式として$m$で割り切れる。
+
+この一段は有効に計算できる。実際、
+$A_n=\Z[h_1,\ldots,h_s]\subset S_{\Z}^{W}$が与えられたとき、
+\[
+ (m,T_1-h_1,\ldots,T_s-h_s)
+       \subset\Z[T_1,\ldots,T_s,a_{i,j}]
+\]
+を係数変数$a_{i,j}$について消去すれば、
+$\Z[T_1,\ldots,T_s]\to S_{\Z}^{W}/mS_{\Z}^{W}$の核が得られる。
+その有限生成元を$T_i=h_i$で評価した像が$I_n$を生成する。
+したがって整数係数のGr\"obner基底計算で各段階を実行でき、
+斉次生成元だけを選べる。
+
+有理不変性から全ての$A_n$は$\mathcal R_{\Z}^{W}$に含まれる。
+一方、$m^k h\in A_0$ならば、帰納的に$m^{k-n}h\in A_n$となるので
+$h\in A_k$である。従って
+\[
+ \bigcup_{n\ge0}A_n=\mathcal R_{\Z}^{W}.
+\]
+$A_{n+1}=A_n$を満たす段階では、$A_n$が既に$m$飽和なので
+$A_n=\mathcal R_{\Z}^{W}$である。
+逆に定理\ref{thm:all-integer-finite-generation}の有限生成元は全て
+ある一つの$A_n$に属すから、この等式は有限段階で必ず起こる。
+新たに加える有限個の元が$A_n$に属すかどうかも整数係数多項式の消去で判定できる。
+
+停止後の生成元を$h_1,\ldots,h_s$とすれば、定義関係のイデアルは
+\[
+ (T_1-h_1,\ldots,T_s-h_s)
+       \cap\Z[T_1,\ldots,T_s]
+\]
+であり、再び消去により有限生成系を得る。
+\end{proof}
+
+\begin{remark}
+この算法の停止保証は整周期比較と整Hodge束の豊富性に依存する。
+十一元による飽和表示だけから有限生成を結論したものではない。
+また、一回の飽和で十分とは限らず、上の証明は停止段数・生成重み・関係重みの
+明示的上界を与えない。全整数上の最小生成元や全関係係数を実際に列挙した、
+という主張でもない。
+\end{remark}
+
+
 \subsection{determinant characterと重み252の整生成元}
 
 $S_{\mathbf Z}=\mathbf Z[a_0,\ldots,a_4,b_0,\ldots,b_6]$とし、
@@ -11622,8 +12421,9 @@ $f\in\mathcal R_{k-252}$と同値である。
 $\Delta_{504}$の符号と$-3$の係数は、discriminantの規約と
 $\varepsilon^2\simeq\mathcal O$を固定した上での算術的主張である。
 複素数上で平方根を取り直すだけではこの係数は決まらない。
-本定理は$2,3$での最小整数contentを決めた主張ではなく、
-$B=\mathbf Z[1/6]$でのprimitiveな整正規化である。
+本定理は$B=\mathbf Z[1/6]$でのprimitiveな整正規化である。
+一般Weierstrass係数での二・三の最小contentは、
+定理\ref{thm:all-integer-determinant-generator}で決定する。
 特に標数$7$の$f=1,g=t^7+t$では$-3\Delta_{504}=1$となる。
 \end{remark}
 
@@ -11691,6 +12491,195 @@ Saito \cite[Theorem~3.5]{SaitoDisc}は、通常の射影空間内の
 明示的な$\mu_{42}$対称K3曲面で決定した。
 \end{remark}
 
+\subsection{全整数上のdeterminant形式の原始正規化}
+\label{subsec:all-integer-determinant}
+一般Weierstrass係数環$A=S_{\Z}^{W}$とその座標変換群$\mathbf G$について
+$\mathcal R_{\mathbf Z}^{W}=A^{\mathbf G}$と書く。
+通常のWeierstrass量を
+\[
+ b_2=A_1^2+4A_2,\quad b_4=A_1A_3+2A_4,\quad b_6=A_3^2+4A_6,
+\]
+\[
+ c_4=b_2^2-24b_4,\qquad
+ c_6=-b_2^3+36b_2b_4-216b_6,
+ \qquad c_4^3-c_6^2=1728\Delta_W
+\]
+とする。標数零で平方・立方完成した係数は
+\[
+ f=-c_4/48,\qquad g=-c_6/864
+\]
+であり、$g$はmonicな七次多項式である。
+以下では、従来の通常の判別式による正規化
+\[
+ \Delta_{504}=\frac{\Disc_{14}(4f^3+27g^2)}{\Res_{4,7}(f,g)^3},
+ \qquad s_{252}^2=-3\Delta_{504}
+\]
+を固定する。ここで$s_{252}$は既出の実際のdeterminant直線の有理切断であり、
+任意の複素定数倍で取り替えない。
+
+\begin{lemma}\label{lem:gauss-resultant-two-three}
+係数環のGauss離散付値環$A_{(p)}$で、$v_p(p)=1$と正規化する。
+$\mathscr D=\Disc_{14}(\Delta_W)$、$\mathscr R=\Res_{4,7}(c_4,c_6)$とおくと
+\[
+ v_2(\mathscr R)=12,\qquad v_3(\mathscr R)=6,
+ \qquad v_2(\mathscr D)=v_3(\mathscr D)=0.
+\]
+さらに有理関数として
+\[
+ s_{252}^2
+   =2^{40}3^{58}\frac{\mathscr D}{\mathscr R^3}
+\]
+が成立する。
+\end{lemma}
+\begin{proof}
+$4f^3+27g^2=-\Delta_W/16$であり、次数十四の判別式は係数の定数倍に
+二十六乗で反応する。また
+\[
+ \Res(f,g)=-\frac{\Res(c_4,c_6)}{2^{48}3^{19}}.
+\]
+従って
+\[
+ \Delta_{504}=-2^{40}3^{57}\frac{\mathscr D}{\mathscr R^3},
+\]
+これから指定された平方関係を得る。
+$\mathscr D$の二・三における付値零は一様開集合の非空性で既に証明した。
+
+$p=2$を考える。$u=[x]A_1$はGauss離散付値環の単元である。
+$x$の整な平行移動により$A_1=ux$としてよい。
+$\overline{A_3(0)}\ne0$もGauss剰余体では成立する。
+$x=2t/u$と置き、右辺の$A_i$をこの点で評価する。
+$P=t^2+A_2$とおけば
+\[
+ \frac{c_4(2t/u)}{16}=P^2-3(tA_3+A_4).
+\]
+これは四次の整数係数多項式で、先頭係数は単元であり、剰余は
+\[
+ t^4+\overline{A_3(0)}t+
+       \overline{A_2(0)^2+A_4(0)}.
+\]
+導関数は非零定数$\overline{A_3(0)}$なので、四つの根は有限な不分岐拡大で整である。
+これらは$c_4$の四根を全て与える。その各根で
+\[
+ \frac{c_6}{8}
+    =-8P^3+36P(tA_3+A_4)-27A_3^2-108A_6
+    \equiv-27A_3(0)^2\pmod2
+\]
+は単元である。元の$x$に関する$c_4$の先頭係数も二で単元なので、
+resultantの根による積表示から$v_2(\mathscr R)=4\cdot3=12$を得る。
+
+$p=3$では二が可逆なので平方完成し、$A_1=A_3=0$としてよい。
+完成後の係数を$a_2,a_4,a_6$と書くと
+\[
+ c_4=16(a_2^2-3a_4),\qquad
+ c_6=-64a_2^3+288a_2a_4-864a_6.
+\]
+Gauss剰余体では$a_2$の二次係数、$\Disc(a_2)$および$\Res(a_2,a_4)$が全て非零である。
+$c_4$の四根$\xi$は整で、剰余は$a_2$の根なので$a_4(\xi)$は単元である。
+従って$a_2(\xi)^2=3a_4(\xi)$から$v_3(a_2(\xi))=1/2$を得る。
+この根上では
+\[
+ c_6(\xi)=96a_2(\xi)a_4(\xi)-864a_6(\xi).
+\]
+右辺第一項の付値は$3/2$、第二項の付値は$3$以上なので、
+$v_3(c_6(\xi))=3/2$である。
+$c_4$の先頭係数は三で単元であり、積表示から
+$v_3(\mathscr R)=4\cdot(3/2)=6$を得る。
+根を取る際には付値を$\overline{\operatorname{Frac}(A_{(p)})}$へ延長し、
+元の体上の正規化$v_p(p)=1$を保っている。
+\end{proof}
+
+\begin{remark}\label{rem:resultant-valuation-witnesses}
+根の付値による証明と独立に、次の小さな整数係数例でも確認できる。
+\[
+ \begin{array}{c|ccccc|cc}
+ p&A_1&A_2&A_3&A_4&A_6&v_p(\mathscr R)&v_p(\mathscr D)\\\hline
+ 2&x&0&1&0&x^7&12&0\\
+ 3&0&x^2&0&1&x^7&6&0
+ \end{array}
+\]
+$\Delta_W$の剰余は$x^{13}+x^3+1$と$-x^{13}+x^4-1$であり、いずれもsquare-freeである。
+この有限個の例を、Gauss付値の下界を含む前補題の証明の代用にはしない。
+二例の整数resultant・判別式とスケーリング恒等式は
+\texttt{scripts/verify\_e12\_integral\_z.py}で再生成・検算できる。
+\end{remark}
+
+\begin{theorem}\label{thm:all-integer-determinant-generator}
+実際のHodge直線とdeterminant直線$\varepsilon$、およびその標準平方自明化
+$\varepsilon^{\otimes2}\simeq\mathcal O$を用いる。
+\[
+ \tau_{252}:=\frac{s_{252}}{4\cdot3^{20}},\qquad
+ F_{504}:=-\frac{\Delta_{504}}{16\cdot3^{39}}
+\]
+とおくと、$F_{504}\in\mathcal R_{\mathbf Z}^{W}$は全ての素数で原始的であり、
+$\tau_{252}$は全整数上の原始なdeterminant形式で
+\[
+ \tau_{252}^2=F_{504},\qquad
+ M_k^{\det}(\mathbf Z)
+       =\mathcal R_{\mathbf Z,k-252}^{W}\,\tau_{252}
+\]
+を満たす。従って二つのcharacterを保持した二重次数環は
+\[
+ \bigoplus_{k\ge0}
+   \bigl(M_k^{\mathbf1}(\mathbf Z)\oplus M_k^{\det}(\mathbf Z)\bigr)
+ \simeq
+ \mathcal R_{\mathbf Z}^{W}[\tau_{252}]/(\tau_{252}^2-F_{504}).
+\]
+ここで$\tau_{252}$の重みは$252$、characterは$\det$である。
+\end{theorem}
+\begin{proof}
+まず$F_{504}$は$A\otimes\mathbf Q$の斉次$\mathbf G$不変多項式である。
+補題\ref{lem:gauss-resultant-two-three}により
+\[
+ F_{504}=2^{36}3^{18}\frac{\mathscr D}{\mathscr R^3},\qquad
+ v_2(F_{504})=v_3(F_{504})=0.
+\]
+$p\ge5$では平方・立方完成が整係数ででき、既出の
+$\Delta_{504}$の原始性と$2,3$の可逆性から$v_p(F_{504})=0$である。
+例えば短い係数族$A_1=A_2=A_3=0$への特殊化は、この原始性を
+一般係数環でも検出する。
+有理係数多項式が全てのGauss付値で非負であることは整数係数であることと同値なので、
+$F_{504}\in A$である。不変性は係数coactionのtorsion-freenessから整数上へ降下し、
+$F_{504}\in A^{\mathbf G}$を得る。
+
+次に、各$p$でhyperspecialな十分小さいlevelを取り、
+$\varepsilon$を自明化するorientation被覆も取る。
+これは二でも定数$\mathbf Z/2$による被覆であり、$\mu_2$への置換をしない。
+$\varepsilon^2\simeq\mathcal O$は二を反転せずに定義されるので、
+各垂直一般点の離散付値環で
+\[
+ 2\operatorname{ord}(\tau_{252})=\operatorname{ord}(F_{504})=0.
+\]
+最後の等号は、全成分を検出する整周期比較と前段のGauss付値計算による。
+従って$\tau_{252}$は全ての垂直一般点で単元である。
+水平な余次元一の点には、$\tau_{252}$が有理保型形式であることから極がない。
+正規性により全体へ正則に延長する。
+その延長の一意性はdeterminant同変性を保存するので、平均化なしで降下できる。
+この議論は$\operatorname{ord}_2(s_{252})=2$、
+$\operatorname{ord}_3(s_{252})=20$も同時に与える。
+
+任意の$u\in M_k^{\det}(\mathbf Q)$は、標数零の既存のHU比較から
+一意に$u=f\tau_{252}$、$f\in\mathcal R_{\mathbf Q,k-252}^{W}$と書ける。
+全ての垂直一般点で$\tau_{252}$の付値が零なので、
+$u$の整性は$f$の整性と同値である。
+水平正則性は既に標数零の記述に含まれている。
+自明characterの全整数比較を使えば、これは
+$f\in\mathcal R_{\mathbf Z,k-252}^{W}$と同値であり、自由階数一の主張を得る。
+平方関係と積との両立により、最後の二重次数環の同型が従う。
+特に$M_{252}^{\det}(\mathbf Z)=\mathbf Z\tau_{252}$なので、
+指定された平方関係を持つ原始生成元は符号を除いて一意である。
+\end{proof}
+
+\begin{remark}\label{rem:two-character-versus-oriented-ring-at-two}
+上の環は二つのcharacterの切断空間を\emph{直和として}保持する環である。
+二を反転しない場合、この直和をSO-oriented模型上の全切断環と
+自動的に同一視してはいけない。
+定数$\mathbf Z/2$の作用は二で半単純とは限らず、
+$+1$固有部分と$-1$固有部分の和が全体になることは別問題だからである。
+例えば一般の整二重被覆では、二つの固有部分の直和の指数が二で非自明となり得る。
+本定理のdeterminant加群と平方関係には$1/2$による射影を用いず、
+各characterの等化子を直接使っているので、この問題は影響しない。
+\end{remark}
+
 \begin{thebibliography}{GHHPS}
 \bibitem[Achter]{Achter}
 Jeffrey D. Achter,
@@ -11739,6 +12728,21 @@ for Greene--Plesser mirrors},
 arXiv:2312.01949v3 (2024).
 \url{https://arxiv.org/abs/2312.01949}.
 確認箇所：Theorems B,C, Definitions 1.7,1.10, Proposition 3.5, \S1.4.
+\bibitem[Del81]{DeligneK3Lift}
+P. Deligne (r\'edig\'e par L. Illusie),
+\emph{Rel\`evement des surfaces K3 en caract\'eristique nulle},
+in Surfaces alg\'ebriques (Orsay 1976--78),
+Lecture Notes in Math. 868, Springer, 1981, pp.~58--79.
+\url{https://publications.ias.edu/sites/default/files/Number36.pdf}.
+使用箇所：Proposition~1.1、Corollary~1.2、Proposition~1.5、\S2.3--2.4。
+
+\bibitem[MP19]{MPCompact}
+K. Madapusi Pera,
+\emph{Toroidal compactifications of integral models of Shimura varieties of Hodge type},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) 52 (2019), no.~2, 393--514.
+\url{https://arxiv.org/abs/1211.1731}.
+一次本文v6のDefinition~5.1.1、Proposition~5.1.3、Theorem~5.2.11(2)を使用。
+
 \bibitem[HMP]{HMP}
 B. Howard and K. Madapusi Pera,
 \emph{Arithmetic of Borcherds products},

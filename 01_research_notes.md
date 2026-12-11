@@ -1,13 +1,13 @@
 # 現行研究ノート
 
-2026-12-12 / v0.17
+2026-12-12 / v0.18
 
 
 ## 研究上の価値と次に証明する命題
 
 ### 公表の中心と計算の役割
 
-幾何側の中心は、整Hodge環RとW7のHodge環Cの間の基底変換差を、三方向の非持上げ、導手の有限代数、周期コホモロジー、正確な深さで説明することにある。C/Aを×7の標準完全三角の言葉で書き直すだけでは新しい成果にならない。乗法とfunctorialな比較、特にShimura特殊ファイバーの全Hodge環への比較が次の実質的な課題である。coarse Projが正規であることと、次数環・Hodge切断に障害が残ることを対にして説明する。
+幾何側の中心は、全整数のR_Z^Wによる整Hodge環の記述と、B=Z[1/6]上のR・W7のHodge環Cの間の基底変換差を、三方向の非持上げ、導手の有限代数、周期コホモロジー、正確な深さで説明することにある。C/Aを×7の標準完全三角の言葉で書き直すだけでは新しい成果にならない。乗法とfunctorialな比較、特にShimura特殊ファイバーの全Hodge環への比較が次の実質的な課題である。coarse Projが正規であることと、次数環・Hodge切断に障害が残ることを対にして説明する。
 
 代数側はA6根格子のWeyl不変式、PGL7随伴商の基底変換、BPGL7/BPU7への具体化を独立した公表単位にできる。105/65という最小代数生成数と最高根次数55/110は対象そのものの構造を表し、170/166やBetti表は選んだパラメータ環上の構造を表す。後者を一般素数の機構として説明できれば価値が広がる。巨大な全関係係数を求めることを、これらの定理の公表条件にしない。
 
@@ -40,7 +40,7 @@ I_Fは定数7を含まず、I_trは含む。Fanの「mod7 reduction」は多項�
 
 ### 幾何的主定理の監査とFourier比較
 
-整周期比較の監査対象は、非被約基底でのM標識復元、三境界チャートの同時解消、原始豊富偏極H30/H32、neat level全成分、GSpin/SO/full O⁺への降下、Hodge characterとdeterminantの−3である。MP [arXiv:1301.6326v3](https://arxiv.org/html/1301.6326v3), Proposition4.11・Theorem4.8・Corollary4.15、HMP [arXiv:1710.00347v2](https://arxiv.org/html/1710.00347v2), Proposition6.6.1・Corollary8.2.4の証明・Lemma9.1.3は現稿の論証経路と整合する。これらの命題本文の照合を、全依存証明の独立検証の完了とはしない。
+全Zの新しい比較では、一般Weierstrass三境界チャート、p2/p3の接写像、H′²=1426、修正済みKMのsmooth locus、neat level全成分、GSpin/SO/full O⁺への降下とHodge作用を独立に点検した。小標数について任意の非被約基底でのmonomorphismは要求しない。determinantの−3という平方類と、全Zでの原始なτ252の尺度を区別する。MP [arXiv:1301.6326v3](https://arxiv.org/html/1301.6326v3), Proposition4.11・Theorem4.8・Corollary4.15、HMP [arXiv:1710.00347v2](https://arxiv.org/html/1710.00347v2), Proposition6.6.1・Corollary8.2.4の証明・Lemma9.1.3は現稿の論証経路と整合する。これらの命題本文の照合を、全依存証明の独立検証の完了とはしない。
 
 Fourier比較は「全cuspsで多数の係数を計算する」という課題ではない。標数零ですでに正則な有理保型形式sについて、各成分の垂直一般点ηと、原始frameを持つその成分のq-chartで
 
@@ -61,7 +61,7 @@ p=7、自明characterの最初の試験では
 
 を固定する。必要な入力は、unipotent translation latticeとFourier指数格子、HMPのΓ_Φ^∨(1)との同定、Tate twistと2πiの規約、原始Hodge frameと古典的tube frameの整な一致である。任意の複素スカラー倍を許して整格子が一致したとしない。
 
-neat coverは複数成分・複数a添字を持ち得るため、一つのaだけで全比較を終えたとしない。各成分のliftを調べるか、normal levelのdeck群とGalois reciprocity（HMP Proposition4.6.3）で全liftへの整性を証明して降下する。平均化は用いない。小さな重みの初期係数は規約の補助検算であり、全重み・全係数の付値等式の代用ではない。成功後にp≥5、次いでdeterminant characterへ拡張する。
+neat coverは複数成分・複数a添字を持ち得るため、一つのaだけで全比較を終えたとしない。各成分のliftを調べるか、normal levelのdeck群とGalois reciprocity（HMP Proposition4.6.3）で全liftへの整性を証明して降下する。平均化は用いない。小さな重みの初期係数は規約の補助検算であり、全重み・全係数の付値等式の代用ではない。成功後に全p、次いで全Zの原始determinant形式τ252へ拡張する。
 
 CとShimura特殊ファイバー上の全切断環との比較は、このFourier格子問題とも別である。全WからDMへのHodge保存射を前提にできず、適切な開部分からの切断の延長または別の模型・対応が必要である。
 
@@ -457,7 +457,7 @@ R[\Delta_g^{-1}]=A_{\mathrm{ms}}[\Delta_g^{-1}][a_4,I_{32}],
 
 R=S^Gaは、主稿§10のRDP WeierstrassスタックW=[U/(Ga⋊Gm)]のHodge切断環と同定できた。Uは非極小係数f=a(x-r)^4,g=(x-r)^6(x-v)の閉像を除いた開集合で、補集合の余次元は全幾何学的ファイバーで9。λ=(R²π_*O)∨を用い、πの普遍超曲面は重み付き射影のcoarse schemeとして扱う。
 
-標数7で直接Hodge切断を取った環はC=(S/7)^Ga。A=R/7とは異なり、CはAの有限正規化である。これはHodge切断の基底変換の失敗として無条件に解釈できる。主稿§11では、Γ=O⁺(2U⊥E8(-1))の自明character、実際のHodge作用、正規トロイダル模型で定義する整保型環とRを同定した。周期引戻しの整Hodge比較を使い、有理定数倍で整構造を選ばない。det-characterも主稿§11でR[s252]/(s252²+3Δ504)として決定した。標数2,3、全cuspsのFourier規約、特殊ファイバー上の切断・高次コホモロジーの比較は別項目として残る。
+標数7で直接Hodge切断を取った環はC=(S/7)^Ga。A=R/7とは異なり、CはAの有限正規化である。これはHodge切断の基底変換の失敗として無条件に解釈できる。主稿§11では、Γ=O⁺(2U⊥E8(-1))の自明character、実際のHodge作用、正規トロイダル模型で定義する整保型環とRを同定した。周期引戻しの整Hodge比較を使い、有理定数倍で整構造を選ばない。det-characterも主稿§11でR[s252]/(s252²+3Δ504)として決定した。全Zでは一般Weierstrass不変式R_Z^Wとの同定と有限生成、τ252=s252/(4·3²⁰)による両character直和の記述まで証明した。全cuspsのFourier規約、特殊ファイバー上の切断・高次コホモロジー、p2のSO全切断と固有部分直和の比較は別項目として残る。
 
 ## Hasse非持上げとコホモロジー
 
@@ -573,7 +573,7 @@ p≥5でp∤H²となるHを選び、N=H⊥∩M、L_d=N⊥Tを用いる。orient
 
 determinant直線εはSO→Oのorientation被覆の符号表現と、その正準平方自明化で定義する。MPの有理周期比較はその引戻しを実際のM⊥H²_et(1)のdeterminantと同定する。f=0,g=x7+1の有理K3はMを固定するμ42作用を持ち、rank T=φ(42)=12なのでTの特性多項式はΦ42。μ3に対して階数6のHermitian空間となり、Galois作用の行列式は線形・共役線形のいずれも1。従ってorientation torsorがsplitする。この点でΔ504は−3の平方類を持つため、有理det形式の平方をs252²=−3Δ504と固定できる。
 
-全p≥5での原始性と既存の垂直付値比較からs252は整で垂直単元となり、det部分はR·s252。両character環はR[s252]/(s252²+3Δ504)となる。標数2,3のcontentやFourier自明化を決定した主張ではない。wild像上では−3Δ504=Δg²。従ってその二次拡大は被約な二成分を持ち、正規化はT0×T0、Δg≠0上では分裂、Δg=0上のファイバーが非被約になる。
+全p≥5での原始性と既存の垂直付値比較からs252は整で垂直単元となり、det部分はR·s252。両character環はR[s252]/(s252²+3Δ504)となる。一般Weierstrass係数の全Zでは、τ252=s252/(4·3²⁰)、F504=−Δ504/(16·3³⁹)が全pでprimitiveとなり、det部分はR_Z^W·τ252である。Gauss付値はv2 Res(c4,c6)=12、v3 Res(c4,c6)=6。主稿 `thm:all-integer-determinant-generator` に証明を置く。これはcharacter別の直和環であり、p2のSO-oriented全切断環との同定やFourier自明化は別である。wild像上では−3Δ504=Δg²。従ってその二次拡大は被約な二成分を持ち、正規化はT0×T0、Δg≠0上では分裂、Δg=0上のファイバーが非被約になる。
 
 ## 文献と先行性
 
@@ -639,23 +639,37 @@ p2ではétale局所的にA1=ux、A2=b、A3=h、A4=d、A6 monic7次へ移る。�
 
 一次資料はTate, *Algorithm for determining the type of a singular fiber in an elliptic pencil*, LNM476 (1975), pp33–52, §7 pp47–49 Steps8–10、[原紙p48](https://www.wstein.org/Tables/antwerp/tate/48.jpg)。標準束公式はBombieri–Mumford, *Enriques’ Classification of Surfaces in Char. p, II*, (1977), §1 Theorem2・Proposition3 p27、[著者PDF](https://www.dam.brown.edu/people/mumford/alg_geom/papers/1976d--EnrClass-II-NC.pdf)。後者の「wild multiple fiber」とSwan conductorによるwild additive reductionを混同しない。height1とF:H²(O)≠0の同値はvdGK Theorem5.1・Cor5.2で、§1の仮定p>0と§5本文を確認し、p2にも適用できる。
 
-### 整周期側の既知入力と残る比較
+### 全Zの周期比較に使う入力と仮定
 
-p3はMPの奇標数理論に含まれる。L=2U⊥E8(-1)は自己双対、H30²=1240とH32²=1492はいずれも3で可逆なので、現行のambient偏極の選択を使える。最初の新しい課題は上のK3開集合の族としての解消・M標識・Hodge比較、次に垂直一般点と境界での延長である。短い模型のDisc(4f³+27g²)をそのまま3で使わない。
+一様開集合はD=Disc14(D_W)≠0である。十四次普遍判別式を使い、最高係数が二・三で消える際にはDisc14|a14=0=a13²Disc13となる。単なる十四次resultantを可逆化して小標数の開集合を空にしない。このDは全pで非零であり、一般係数の三境界チャートは定数A6/A1/A2模型へ整数上étaleとなる。係数を含む追加項は境界原点で消え、v微分は1,−1,1。固定切断の爆発はG同変で、M標識とresidue Hodge frameを持つ滑らかなK3族が得られる。
 
-p2にも整周期理論がある。Kim–Madapusi Pera, *2-adic integral canonical models*, Forum Math. Sigma4 (2016), e28, [DOI10.1017/fms.2016.23](https://doi.org/10.1017/fms.2016.23)、Theorem1とAppendix A.5・A.12、およびMadapusi Pera, *Erratum to appendix…*, Forum Math. Sigma8 (2020), e14, [DOI10.1017/fms.2020.2](https://doi.org/10.1017/fms.2020.2)、Lemma1.11と修正A.12を使う。K3側は向き付き原始準偏極モジュライのsmooth locus上のétale周期写像。旧A.12のspecial endomorphismのde Rham原始性に関する誤りは訂正で修復され、Tate予想自体を未解決としない。
+p3はMPの奇標数理論に含まれる。p2ではH′=H31+F=31O+64F−ρ、H′²=1426=2·713、H′E_i=1を使う。L713はalmost self-dualでmaximal、H′のde Rham Chern類はFil²に入らないので偏極モジュライのsmooth locusに入る。MのGram行列がunimodularであるためM標識の変形は全標数でsmooth dim10である。
 
-小さい補助入力として、現行の交点計算が適用できる標識楕円K3ではH'=H31+F=31O+64F−ρが原始豊富で、H'²=1364+2·31=1426=2·713となる。Fはnef、H'E_i=1なので豊富性・原始性が従う。対応するrank21のL713はHMP Definition6.1.1のalmost self-dual条件を満たす。元のH30もH30E_i=1からde Rham Chern類はFil²に入らない。この補助計算は2-adicの族・大域比較が完成したことを意味しない。
+一次入力はDeligne（Illusie記）*Relèvement des surfaces K3 en caractéristique nulle*, LNM868 (1981),58–79, Prop1.1/Cor1.2/Prop1.5/§2.3–2.4 [一次PDF](https://publications.ias.edu/sites/default/files/Number36.pdf)、Kim–Madapusi Pera *2-adic integral canonical models*, Forum Math.Sigma4 (2016),e28 [DOI](https://doi.org/10.1017/fms.2016.23) Appendix A.5/A.12、および必須の2020訂正 [DOI](https://doi.org/10.1017/fms.2020.2) Lemma1.11と修正A.12である。旧A.12のde Rham原始性の誤りは訂正文で修復されている。
 
-偶rankのSOは二次形式q(v)=(v,v)/2そのものとDickson invariantで扱う。Conrad, *Reductive group schemes*, Appendix C, CorC.3.2, [著者PDF](https://math.stanford.edu/~conrad/papers/luminysga3.pdf) では、標数2でker(det)=O全体となる。向きの定数Z/2被覆はsign直線がmod2で自明になることによって消えない。±固有部分への1/2射影は使えず、full O⁺と両character環は別監査が必要である。
+接写像は一般の一次Weierstrass変換の次数を直接制限する。p2はA1の一次係数u、p3は平方完成後のA2の二次係数Ha3が単元なので、r≤2,s≤1,q≤3となる。monic条件7α=6ηは全標数でα=6ℓ,η=7ℓと解ける。HMP6.6.1の有限射を引き戻したグラフ閉包と正規性により因子分解を延長し、両側smooth dim10と接写像の単射からétale性を得る。p2のN=H′⊥∩Mが自己双対とは主張しない。
 
-最新の関連入力としてMadapusi, *Connected components of special cycles on Shimura varieties*, [arXiv2505.02084](https://arxiv.org/abs/2505.02084), Manuscripta Math.177 (2026), article56, [DOI10.1007/s00229-026-01736-0](https://doi.org/10.1007/s00229-026-01736-0), TheoremAは全p,dの原始偏極K3特殊ファイバーの幾何既約性を与える。§5.7のp2周期写像は修正済みKMのsmooth locusを使い、全非smooth locusへの延長をそこからは結論しない。
+全level成分の検出はGHS Thm1.1/Cor1.2/Prop1.6の反射対生成とHMP9.1.3のfull-level連結性、有限étale source被覆の全射性、HMP8.2.4証明/8.2.5の特殊fiber既約性を用いる。各成分の垂直一般点に到達するので、水平正則性が既知の有理形式は係数Gauss付値だけで整性を判定できる。主稿 `thm:all-integer-trivial-hodge-ring` に全証明を置く。全非ordinary境界の分類はこのH⁰比較の前提ではない。
+
+偶rankのSOは二次形式q(v)=(v,v)/2とDickson invariantで扱う。Conrad *Reductive group schemes*, Appendix C CorC.3.2 [著者PDF](https://math.stanford.edu/~conrad/papers/luminysga3.pdf) を参照。向きの定数Z/2被覆は、sign直線がmod2で自明になることによって消えない。±固有部分への1/2射影を使わず、各characterを等化子として降下する。両character直和がSO-oriented全切断を尽くすかは別問題。
+
+Madapusi *Connected components of special cycles on Shimura varieties*, [arXiv2505.02084](https://arxiv.org/abs/2505.02084), Manuscripta Math.177 (2026),article56, [DOI](https://doi.org/10.1007/s00229-026-01736-0), ThmAは全p,dの原始偏極K3特殊fiberの幾何既約性を与える。この入力は今回の全Z切断環比較には必要ないが、全K3 locusを調べる後続課題の資料として保持する。
+
+### 整不変式の完全な飽和記述と有限生成
+
+主稿 `prop:all-integer-seed-saturation` はN=6048、D=[x⁶]c6による十一seed P_i=N^(4−i)[x^i]c4(x+D/N)、Q_j=N^(7−j)[x^j]c6(x+D/N)を与え、R_Z^W=S_Z^W∩Z[1/42][P_i,Q_j]を証明する。各重みはseed単項式の展開列格子の整数飽和で計算できる。coactionのtorsion-freenessとGauss DVRの補題は有限生成を仮定しない。
+
+有限生成は主稿 `lem:integral-clifford-hodge-power`、`thm:all-integer-finite-generation`。HMP6.1.3/8.1.2によりfull Clifford H=C(T)はperfect交代形式を持ち、similitude直線はLie(Gm)として自明化される。F=λH、rankF=2048、ef+fe=1からλ⊗(H/F)=Fを得て、λ²⁰⁴⁸≅(detF)²=ω_KS²となる。二で割らない。Madapusi Pera *Toroidal compactifications…*, Ann.Sci.ENS52 (2019),393–514, [arXiv1211.1731v6](https://arxiv.org/abs/1211.1731), Def5.1.1/Thm5.2.11(2)により正冪がminimal上のample束の引戻しとなり、各剰余次数のcoherent pushforwardから有限生成する。有限deck群不変式は平均化を使わず有限生成。
+
+有限生成からA_(n+1)=A_n[(A_n∩42S)/42]は停止し、整数消去による全有限表示算法が得られる。既存B生成族を分母払いして6飽和から始める別法もある。停止段数・生成重みの明示上界や全最小表示は未計算。正に次数付けられたunipotent群というだけでGrosshans有限生成を適用する議論は使わない。
+
+主稿 `thm:integral-z-lowweight` は重み20以下の完全整数格子を与える。Q20=Z/(2¹²3⁵7²)、K20=(3V²−8UW)/64。古典c4,c6,D_W係数の不変式は重み12でZU³⊕Z(6K12)に過ぎず、全格子に指数6で入る。分母なし恒等式とunimodularな係数小行列を本文に置き、コードのみへの依存を避けた。`scripts/verify_e12_integral_z.py` はこれらの式・飽和証明書・Smith形とdeterminantの二例を厳密に検算する。
 
 ### 保持する未解決点
 
 上のopenは楕円であり準楕円ではない。短い式の単純なmod2還元は楕円判別式が恒等的に零となり、mod3還元は楕円であり得てもHa3=0でordinaryを含まない。準楕円とさらに悪い退化は別に判定する。Lang, *Quasi-elliptic surfaces in characteristic three*, Ann. Sci. ENS12 (1979), pp473–500, Propositions1.1–1.2 p475、[一次PDF](https://www.numdam.org/article/ASENS_1979_4_12_4_473_0.pdf) を参照する。
 
-全K3 locus、族の同時解消、M偏極stackとの同定、整保型環との比較、全整数不変式の有限生成と全正規化差は未完。p2の奇重み障害はordinary上でも残り、p7と同じbirationalな正規化の図式を最初から仮定しない。新しい式は既存 `verify_e12_hasse.py` に統合し、全座標変換でのc4/c6/Δ恒等式、C4/I10、一般判別式の最高次係数、二例の平方因子なし・Tateへの付値入力・Hasse=1を厳密検算した。sliceの降下とK3の幾何は本文の証明による。
+一様Disc14開集合の同時解消・M標識、全Zの整保型環比較・有限生成は証明した。全K3 locus、非ordinary/準楕円部分を含むM偏極stackとの同定、全特殊ファイバー切断と正規化差は未完。p2の奇重み障害はordinary上でも残り、p7と同じbirationalな正規化の図式を最初から仮定しない。既存の小標数の式は `verify_e12_hasse.py` にあり、全座標変換でのc4/c6/Δ恒等式、C4/I10、一般判別式の最高次係数、二例の平方因子なし・Tateへの付値入力・Hasse=1を厳密検算した。sliceの降下とK3の幾何は本文の証明による。
 
 ## HMSとの比較
 
