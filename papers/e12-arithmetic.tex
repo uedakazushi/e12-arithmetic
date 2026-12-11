@@ -20,7 +20,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の算術ミラー対称性と整Weierstrass不変式}
-\author{}\date{2026年12月11日\quad v0.11}
+\author{}\date{2026年12月11日\quad v0.12}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -44,9 +44,12 @@ $7$飽和算法の最初の三段階の完全な核を計算し、
 重み$90,108,144$の根の差の軌道和はそれぞれ第八、九、十段階で初めて現れる。
 純七次式部分の最小代数生成元数を正確に百五と決定し、
 斉次生成族の最大重みの最適値三百三十を達成する。飽和の停止段数は十以上四十四以下である。
-全混合環には三万九百四個の候補からなるtrace源を構成する。
-四次式の$\alpha_7$不変式環の最小三十生成元と全transfer商を用い、
-この源への二十二元の添加で全環を得る。全生成重みは644以下で、飽和列は第88段階までに停止する。
+四次式の$\alpha_7$不変式環を最小三十生成元と四百三十七関係で完全に表示し、
+五変数パラメータ環上の最小自由分解の階数$30,7,1$と深さ三を決定する。
+全transfer商にも三十一生成元・四百六十七関係を与え、深さは二となる。
+全混合環のtrace源への追加二十二元を、整数係数の一つの留数公式で明示する。
+一根環の留数の像を正規化導手の逆像と同定し、
+三万八百六十八候補の留数生成族から、全生成重み608以下・飽和停止83以下を得る。
 判別式を可逆化すると多重対称式の像へ二元を加えるだけでよく、全域の補正は$(7,\Delta_g)$上に支持される。
 全混合環の重み八十四以下と純七次式部分の重み百四十四以下の非分解元商を完全に計算し、
 純七次式と四次式の全不変式の非分解方向を合わせ、
@@ -58,7 +61,10 @@ $\alpha_7$不変式への評価により十五元と三本の正$f$次数関係�
 判別式の作用と、判別式を可逆化した全代数も決定する。
 determinant characterを含む整環には、重み$252$の一元を
 $s_{252}^2=-3\Disc(4f^3+27g^2)/\Res(f,g)^3$という一関係で添加する。
-追加の二十二元の全係数、全混合環の最小生成族・全関係式、標数$2,3$を含む整環、
+純七次式の関係加群を根次数二十四以下で整Smith型まで計算し、
+最小関係数の下界二百七十を得る。
+増大点の余接複体の七primary torsionを使い、全混合環の関係数にも下界三百八十二を与える。
+全混合環の最小生成族、純七次式と全混合環の全定義関係、標数$2,3$を含む整環、
 全整数上の全族HMSは未解決である。
 初等的な不変式計算と整環の結果の網羅的先行性は未確認である。
 \end{abstract}
@@ -132,9 +138,17 @@ Cartan核と整偏極による有限範囲の独立な証明も記す。
 系\ref{cor:mixed-two-local-generators}は判別式を可逆化した多重対称式像へ
 $a_4,I_{32}$を加えれば全環になることを示す。
 定理\ref{thm:alpha-seven-thirty-generators}は全$\alpha_7$不変式環の最小三十生成元を決定し、
-定理\ref{thm:mixed-effective-degree-bound}は二十二元の添加から
-全混合環の生成重み644と飽和停止段階88の上界を与える。
-標数$2,3$、実用的な全生成元・関係式の計算、整数上の全族HMSは未完成である。
+定理\ref{thm:alpha-seven-full-presentation}は全定義関係と最小自由分解を与える。
+系\ref{cor:full-transfer-explicit-presentation}は全transfer商の表示と深さを決定する。
+定理\ref{thm:twenty-two-explicit-residue-lifts}の留数公式は、
+trace源へ添加する二十二元を整数係数で完全に指定する。
+定理\ref{thm:residue-conductor-ideal}は留数像そのものを導手の逆像と同定し、
+定理\ref{thm:residue-effective-source}は全混合環の生成重み608と飽和停止83の上界を与える。
+命題\ref{prop:pure-g-relation-smith-window}は根次数二十四以下の関係加群の整Smith型を、
+系\ref{cor:pure-g-cotangent-window}は増大点の余接複体の第一ホモロジーを計算する。
+このtorsionから、純七次式と全混合環の必要な関係数はそれぞれ
+二百七十以上、三百八十二以上となる。
+標数$2,3$、純七次式・全混合環の全関係式と最小表示、整数上の全族HMSは未完成である。
 「計算による確認」はリポジトリの有限な厳密演算を指し、形式証明器は使用していない。
 
 Huang--Lian--Yau--Yu \cite[\S2]{HLYY}はHasse--Witt行列と周期の係数公式を扱う。
@@ -175,7 +189,23 @@ Hermite相互律そのものと、本稿の根の基点変更作用・norm・保
 Doty--Henke \cite{DH05}の$SL_2$ character公式を使う。
 七次・八次のCartan核にはHague--McNinch \cite{HM13}のgood-filtration部分群の定理を用いる。
 既知の表現論を本稿の半線形な根の基点変更作用へ適用する部分と、有限character計算を区別する。
+monic代数の留数双対とtrace公式はOgus \cite{OgusTrace}および
+\cite[Section~49.12]{Stacks}の既知の一般原理である。
+本稿ではその像と正規化導手を同定し、全混合環の具体的な生成・分母評価へ適用する。
+余接複体の一般的な二項表示も\cite[Section~10.134]{Stacks}に従い、
+関係加群の具体的なSmith型と増大点におけるtorsionを計算する。
 本稿固有の一根不変式・trace表示と全混合環の構造について、網羅的な先行性確認は残る。
+
+四次式側の$\mathcal K$は、長さ五の単一Jordan blockに対応する線形$\alpha_7$商である。
+その幾何学的factorial性はTonini--Yasuda \cite[Lemma~4.2]{TYalpha}に、
+terminal性と非Cohen--Macaulay性はPosva--Yasuda
+\cite[Theorem~4.3.3, Remark~4.3.4]{PYalpha}の一般結果に含まれる。
+後者の規約では$d_1=4$、$D_{\mathbf d}=4\cdot5/2=10>7$であり、
+固定直線の余次元は四である。
+Posva \cite[Lemma~2.5.4]{PosvaFoliations}から固定直線の一般点における深さ二も従う。
+これらの特異点の定性的性質を本稿の新規性とせず、
+三十生成元での全関係、具体的な最小加群自由分解、および斉次原点の深さ三の計算と区別する。
+この具体表示の網羅的な先行性確認も未完了である。
 
 \section{既知の複素保型形式環}
 $\mathbf w=(4,10,12,16,18,22,24,28,30,36,42)$とおく。
@@ -2971,7 +3001,7 @@ $\mathcal U$ の単項式は、$k[A,B^2,C^2,D^6,E^7]$ の単項式を
 \texttt{verify\_e12\_alpha7\_algebra.py}は全核、全積の階数、十三個の微分公式、
 三十四個の錐の閉包と包除計算、式\eqref{eq:alpha-seven-rational-hilbert}との
 有理関数としての完全な一致を再生成する。
-この証明は全 $\mathcal K$ の定義関係を求めたことを意味しない。
+この生成性の証明書に加え、次節で全 $\mathcal K$ の定義関係を有限な積表から構成する。
 \end{proof}
 
 \begin{proposition}\label{prop:alpha-seven-full-hilbert-ideal}
@@ -3001,6 +3031,378 @@ $m\ge12$ では商のその次数が零なので、全ての斉次多項式が�
 従って根差零のファイバー上で正次数不変式を更に加えても、この長さは小さくならない。
 これは全混合環の加群生成数や、混合不変式を使った別の源の最小性を主張しない。
 
+
+\subsection{四次式不変式環の全関係と最小自由分解}
+\label{subsec:alpha-seven-complete-relations}
+
+この節では $\mathcal K$ 自身の全定義関係を与える。
+全混合整環 $\mathcal R$ の定義関係とは区別する。
+定理\ref{thm:alpha-seven-thirty-generators}の三十生成元を、同定理の表の順に
+$g_1,\ldots,g_{30}$ と固定する。同じ $f$ 次数では保型重みの昇順とする。
+従って $g_1=A$, $g_2=K_{20}$, $g_3=I_{32}$,
+$g_{15}=x_{132}$, $g_{20}=E^7$ である。
+ここではこれらの係数の規格化を変更せず、五つの元
+\[
+ q_1=A,\qquad q_2=5K_{20},\qquad q_3=I_{32},\qquad
+ q_4=2x_{132},\qquad q_5=E^7
+\]
+を用いる。その先頭項は順に $A,B^2,C^2,D^6,E^7$、先頭係数は全て一である。
+特に代数的に独立であり、
+\[
+ \mathscr P=k[q_1,q_2,q_3,q_4,q_5]\subset\mathcal K
+\]
+は五変数多項式環となる。二重次数 $(f\text{ 次数},\text{根次数})$ は
+\[
+ (1,0),\quad(2,2),\quad(2,4),\quad(6,18),\quad(7,28)
+\]
+である。
+
+以下の有限な式の族を再現可能な形で定義する。
+前節の三十四個の先頭単項式を $L_0=1,L_1,\ldots,L_{33}$ とする。
+各 $L_i$ の二重次数を $(m,d)$ としたとき、
+三十元 $g_j$ の二重次数 $(m,d)$ の全単項式を指数の辞書式順に並べ、
+$(E,D,C,B,A)$ の単項式順で正確な列消去を行う。
+先頭項 $L_i$ の行を先頭係数一にしたものを $b_i$ とする。
+消去の際に同じ係数操作を形式変数 $X_1,\ldots,X_{30}$ の単項式にも行い、
+\[
+       b_i=\beta_i(g_1,\ldots,g_{30})
+\]
+を満たす明示多項式 $\beta_i$ を得る。$b_0=1$ である。
+この操作は最大 $f$ 次数十三の有限計算である。
+
+先頭項が $q_1^{e_1}\cdots q_5^{e_5}b_i$ の先頭項で割り切れるとき、
+その倍数を引く操作を $i$ の固定順で行い、正規形を
+\[
+       N(h)=\sum_{i=0}^{33}p_i(q_1,\ldots,q_5)b_i
+\]
+と記す。前節の全先頭単項式代数の同定により、$h\in\mathcal K$ なら
+剰余は必ず零となる。全ての操作は二重次数を保つ。
+この定義では $N(h)$ は選んだ加群生成系における式であり、
+三十四元が自由基底であることを仮定していない。
+
+\begin{theorem}\label{thm:alpha-seven-full-presentation}
+$\mathcal K$ の三十最小生成元の全定義イデアルは、
+\texttt{verify\_e12\_alpha7\_relations.py} が生成する四百三十七本の
+二重斉次多項式で生成される。全関係の $f$ 次数は二十六以下、
+根次数は七十二以下、保型重みは五百三十六以下である。
+これは関係の最小生成族や、三十変数における Gr\"obner 基底という主張ではない。
+
+同時に $\mathscr P$ 上の $\mathcal K$ の最小自由分解は
+\[
+ 0\longrightarrow\mathscr P(-13,-29)
+ \xrightarrow{d_2}
+ \bigoplus_{(m,d)\in\mathcal S}\mathscr P(-m,-d)
+ \xrightarrow{d_1}
+ \bigoplus_{(m,d)\in\mathcal B}\mathscr P(-m,-d)
+ \longrightarrow\mathcal K\longrightarrow0
+\]
+である。ここで
+\[
+ \mathcal S=\{(7,11),(9,21),(10,25),(11,27),(11,29),(12,31),(13,35)\}
+\]
+であり、$\mathcal B$ の三十個の二重次数は次表で与える。
+\[
+\begin{array}{c|l@{\qquad}c|l}
+ m&d&m&d\\\hline
+ 0&0&3&3,6\\
+ 4&7,10&5&9,11,12,14\\
+ 6&13,15,16&7&17,19,20,21\\
+ 8&21,22,23,24&9&25,26,27\\
+ 10&27,29,30&11&31,33\\
+ 12&35&13&36
+\end{array}
+\]
+$\mathcal S$ を表示順に並べた基底では
+\[
+     d_2(1)=
+      (5q_4,\ 2q_3^2,\ 5q_1q_3,\ 5q_2,\ q_1^2,\ 0,\ 0)^{\mathsf t}.
+\]
+特に自由加群の階数は $30,7,1$、$\dim\mathcal K=5$、
+斉次原点で $\operatorname{depth}\mathcal K=3$ である。
+\end{theorem}
+
+\begin{proof}
+まず三十四個の $b_i$ は $\mathscr P$ 加群として $\mathcal K$ を生成する。
+実際、任意の不変式の先頭単項式は、前節の三十四個の錐のいずれかに入る。
+対応する $q$ の単項式と $b_i$ の積を引けば先頭項が厳密に下がる。
+固定した $f$ 次数の単項式は有限個なので、この操作は停止する。
+
+三十四個の錐のうち同じ剰余類に属する異なる二つを取る。
+先頭単項式の最小公倍数に合わせた $q$ の単項式倍の差から、
+その正規形を引けば $\mathscr P^{34}$ の関係を得る。
+そのような組は正確に十一組である。
+これらは加群関係全体を生成する。実際、任意の関係において
+最大の先頭項を持つ項は少なくとも二つ存在する。
+両者は同じ剰余類に属し、その共通先頭項は対応する最小公倍数の
+$q$ 単項式倍である。十一関係の倍数を引いてこの相殺を実現できる。
+固定次数で先頭項を順に下げれば零に達する。
+従って、有限窓の一致ではなく全次数の加群関係が得られる。
+
+十一関係の係数行列には四つの可逆な定数係数がある。
+これを消去すると、先頭項
+\[
+                 BCD^7,\quad BD^9,\quad BCD^9,\quad BD^{11}
+\]
+を持つ四つの加群生成元を除ける。
+残る三十元の二重次数が $\mathcal B$ であり、七つの加群関係の二重次数が
+$\mathcal S$ である。残った第一微分の全成分は $\mathscr P_+$ に属する。
+七関係間では、表示した $d_2(1)$ が零関係になることを係数ごとに確認する。
+$\mathscr P$ は整域で、このベクトルは非零だから $d_2$ は単射である。
+
+完全性は全 Hilbert 級数で確認できる。
+\[
+ \sum_{(m,d)\in\mathcal B}t^m
+ -\sum_{(m,d)\in\mathcal S}t^m+t^{13}
+ =h(t).
+\]
+右辺は式\eqref{eq:alpha-seven-rational-hilbert}の分子に等しい。
+既に $d_1$ の像は関係全体と分かっているので、$\ker d_1$ の Hilbert 級数は
+$\mathscr P(-13,-29)$ の Hilbert 級数に等しい。
+単射 $d_2$ は同じ Hilbert 級数を持つ部分加群を与えるため、その像は核全体である。
+両微分の全成分が正次数なので、この分解は最小である。
+射影次元は二、五次元多項式環上の深さは三となる。
+有限斉次拡大 $\mathscr P\subset\mathcal K$ のパラメータ・イデアルの根基は
+$\mathcal K_+$ なので、これは環 $\mathcal K$ の深さでもある。
+
+次に全代数関係を構成する。
+残る三十加群生成元のうち単位を除く二十九元に変数 $Z_i$ を付ける。
+全ての $i\leq j$ について
+\[
+                  Z_iZ_j-N(b_ib_j)
+\]
+を取り、上の七加群関係を加える。
+積の関係は $29\cdot30/2=435$ 本である。
+五つのパラメータと二十九個の $Z_i$、合計三十四変数に対し、
+これら四百四十二本が全定義関係を与える。
+積の関係により任意の多項式を $Z_i$ に関する一次式に還元でき、
+その間の関係は既に七加群関係で尽くされているからである。
+
+最後に、$q_j$ を上の $g_j$ の定数倍、$Z_i$ を $\beta_i(g)$ に置き換える。
+各 $g_j$ の加群正規形を $N_j(q,Z)$ とすると、
+この置換を $\sigma$ と書いて
+\[
+ \sigma\bigl(Z_iZ_j-N(b_ib_j)\bigr),\qquad
+ \sigma(\text{七加群関係}),\qquad
+ X_j-\sigma(N_j)
+\]
+が三十変数での全関係を生成する。
+これらを課した商と三十四変数の商は、表示した代入と正規形により互いに逆な写像を持つ。
+零式と定数倍の重複を除くと四百三十七本、全体の単項式数は三千七百二十九となる。
+最大の加群生成次数は $(m,d)=(13,36)$、重み二百六十八だから、
+積の関係の次数上界は $(26,72)$、重み五百三十六である。
+加群関係と復元関係もこの範囲に入る。
+
+検算プログラムは、三十四個の $\beta_i$、全五百六十一積と十一重なり、
+四つの消去、七加群関係、二次 syzygy、縮小後の四百三十五積、
+三十生成元への復元写像を全て正確に計算する。
+さらに独立な指数タプルの多項式演算で、三十四個の基底式と
+最終四百三十七関係を全て元の五変数に再代入して確認する。
+\texttt{--output} オプションにより、全式と全復元写像を疎な JSON として再生成できる。
+形式証明器による検証ではない。
+\end{proof}
+
+\paragraph{既知の線形$\alpha_p$商との比較.}
+$\bar k=\overline{\mathbf F}_7$上で
+$(x_0,x_1,x_2,x_3,x_4)=(24A,6B,2C,D,E)$と置けば、
+$\partial x_i=x_{i-1}$ ($i\geq1$)、$\partial x_0=0$となる。
+従って$\operatorname{Spec}(\mathcal K\otimes_k\bar k)$は長さ五の線形$\alpha_7$商である。
+Tonini--Yasuda \cite[Lemma~4.2]{TYalpha}によりfactorialであり、
+Posva--Yasuda \cite[Theorem~4.3.3]{PYalpha}の数値は
+$D_{\mathbf d}=10>p=7$なのでterminalである。
+固定直線$A=B=C=D=0$の一般点で係数環を局所化すると次元四の正則局所環となり、
+$\partial$の値が生成するイデアルはその極大イデアルである。
+$\partial^7=0$なので、Posva \cite[Lemma~2.5.4]{PosvaFoliations}が適用できる。
+商は正規で、極大点以外では正則な$1$-foliationの商として正則だから、
+同補題の$S_3$の不成立は極大点における深さが正確に二であることを意味する。
+これらは既知結果の適用であり、前定理の具体的分解の新規性を主張する根拠とはしない。
+
+\begin{corollary}\label{cor:full-transfer-explicit-presentation}
+全 transfer 代数 $T$ は最小三十一生成元と四百六十七本の明示関係で表示できる。
+具体的には、前定理の三十変数に $\delta$ を加え、四百三十七関係と
+\[
+ \delta X_j\quad(j\notin\{1,3,20\}),\qquad
+ \delta X_1^2,\quad\delta X_1X_3,\quad\delta X_3^2
+\]
+を課す。$\delta$ の二重次数は $(0,42)$、保型重みは二百五十二である。
+また $\dim T=5$、斉次原点で $\operatorname{depth}T=2$ である。
+\end{corollary}
+\begin{proof}
+既知の表示 $T=\mathcal K[\delta]/(\delta\ker\pi)$ を用いる。
+$\pi$ は $A,I_{32},E^7$ をそれぞれ $\alpha,\iota,\nu$ に送り、
+残り二十七生成元を零に送る。
+前定理の全関係をこの代入で還元すると
+$(\alpha^2,\alpha\iota,\iota^2)$ を法として全て零になる。
+従って
+\[
+ \ker\pi=(g_j\mid j\notin\{1,3,20\})+(A^2,AI_{32},I_{32}^2).
+\]
+これが追加の三十関係を与える。
+$\delta=0$ への retraction により $\mathcal K$ の三十個の非分解方向は残り、
+$\delta$ はさらに独立な一方向を与えるので、三十一という生成元数も最小である。
+最後に、$L_0=k[\nu,\alpha,\iota]/(\alpha^2,\alpha\iota,\iota^2)$ と置く。
+fiber product の完全列
+\[
+ 0\longrightarrow T\longrightarrow\mathcal K\oplus L_0[\delta]
+   \longrightarrow L_0\longrightarrow0
+\]
+において、斉次原点での中項の深さは $\min(3,2)=2$、
+右項の深さは一である。深さ補題により $\operatorname{depth}T=2$ を得る。
+両成分の次元は五と二なので、$\dim T=5$ である。
+\end{proof}
+
+\subsection{留数による二十二個の整持上げ}
+\label{subsec:explicit-residue-lifts}
+
+七次式のmonic性を用いると、全transfer評価の生成元に対する
+持上げを整数係数の一つの公式で与えられる。
+以下の$[t^{-1}]$は$t=\infty$でのLaurent展開の係数を表す。
+解析的な$\Res_{t=\infty}$とは符号が逆である。
+
+\begin{lemma}\label{lem:integral-residue-lift}
+$f_i(t)=f^{(i)}(t)/i!$とし、$h\in\mathbf Z[a_0,\ldots,a_4]$に対して
+\[
+ \mathsf L_g(h)
+  =[t^{-1}]\frac{h(f_0(t),\ldots,f_4(t))}{g(t)}
+  =[t^6]\bigl(h(f_0(t),\ldots,f_4(t))\bmod g(t)\bigr)
+\]
+と置く。この式は$\mathbf Z[a_i,b_j]$の平行移動不変式であり、
+$g=t^7$への特殊化を標数七で還元すると
+\[
+ \operatorname{ev}(\mathsf L_g(h))
+      =\frac{\partial^6h}{6!}=-\partial^6h
+\]
+となる。
+$h$の$f$次数と根次数が$(m,d)$ならば、
+$\mathsf L_g(h)$の二重次数は$(m,d-6)$である。
+\end{lemma}
+\begin{proof}
+$g$はmonicなので、その剰余を取る演算は整数係数で定義される。
+商の多項式部分は$t^{-1}$の項を持たず、次数六以下の剰余を
+$g$で割ったLaurent展開の$t^{-1}$係数は剰余の$t^6$係数である。
+従って二つの表示が一致し、整性が従う。
+
+同時平行移動では分子と分母がともに$t\mapsto t+s$で変換される。
+$t^{-1}$の係数、同値に有理微分形式の無限遠点での留数はこの変換で不変である。
+直接の係数証明として
+\[
+ \eta_0=1,\qquad
+ \eta_n=-\sum_{i=1}^{\min(7,n)}b_{7-i}\eta_{n-i},\qquad
+ H_r=[t^r]h(f_0(t),\ldots,f_4(t))
+\]
+と置けば
+\[
+ \mathsf L_g(h)=\sum_{r\ge6}H_r\eta_{r-6},\qquad
+ \partial_fH_r=(r+1)H_{r+1},\qquad
+ \partial_g\eta_n=-(n+6)\eta_{n-1}\quad(n\ge1)
+\]
+である。最後の式は$\partial_g(1/g(t))=\partial_t(1/g(t))$から従う。
+二つの微分の和は隣接項ごとに相殺する。
+標数零での微分消滅と整係数性から、全平行移動の多項式恒等式が従う。
+
+$g=t^7$では$\eta_0=1$、$\eta_n=0$ $(n>0)$なので、像は$H_6$である。
+$H_6=\partial^6h/6!$であり、$6!\equiv-1\pmod7$である。
+次数の主張は$H_r$の根次数が$d-r$、$\eta_{r-6}$の根次数が$r-6$であることによる。
+\end{proof}
+
+$E=a_0,D=a_1$とする。次の表の各行に対し
+\[
+ Y_w=s\,\mathsf L_g(E^jD^k)
+     =s[t^{-1}]\frac{f(t)^jf'(t)^k}{g(t)}
+\]
+と定める。
+\[
+\begin{array}{r|rrr@{\qquad}r|rrr}
+ w&j&k&s&w&j&k&s\\\hline
+ 30&0&3&-1&154&6&1&1\\
+ 58&1&3&2&158&3&5&3\\
+ 74&0&5&-1&164&4&4&-1\\
+ 86&2&3&-1&170&5&3&2\\
+ 92&3&2&-3&176&6&2&1\\
+ 102&1&5&-1&186&4&5&-3\\
+ 114&3&3&-1&192&5&4&-1\\
+ 120&4&2&-3&198&6&3&1\\
+ 130&2&5&1&214&5&5&1\\
+ 142&4&3&-1&220&6&4&1\\
+ 148&5&2&-3&242&6&5&1
+\end{array}
+\]
+
+\begin{theorem}\label{thm:twenty-two-explicit-residue-lifts}
+表の二十二式は整数係数の平行移動不変式であり、
+$f$次数、根次数、保型重みはそれぞれ
+\[
+                  j+k,\qquad4j+3k-6,\qquad28j+22k-36=w
+\]
+である。全根合流への評価は、定理\ref{thm:alpha-seven-thirty-generators}
+の三十生成元から既存の八方向
+\[
+               a_4,K_{20},I_{32},J_{48},V_{76},x_{104},x_{132},a_0^7
+\]
+を除いた二十二元と、係数の正規化も含めて一致する。
+従って定理\ref{thm:mixed-effective-degree-bound}の持上げは、これらの$Y_w$で具体的に取れる。
+\end{theorem}
+\begin{proof}
+前補題により整性、不変性と二重次数は従う。
+標数七の評価は$-s\partial^6(E^jD^k)$であり、
+既存の生成元の多項式に直接代入して表の二十二個の等式を得る。
+例えば、最初の八つは
+$\Omega_{30},u,x_{74},x_{86},x_{92},x_{102},x_{114},x_{120}$に等しく、
+$Y_{154}$は$D^7$へ写る。
+残る十三個については既存の$\partial^6(E^jD^k)$の正規化そのものである。
+
+全ての重みが$252$未満なので、全transfer評価の核
+$\Delta T_0\{1,a_4,I_{32}\}$による曖昧さはなく、
+評価の一致は対応するtransfer類の一致を与える。
+これは既存の整代表$\Omega_{30},U_{58}$などとの整多項式としての一致を主張するものではない。
+それらの既存代表を同じtransfer類の$Y_w$に代えて使っても生成定理は変わらない。
+
+\texttt{verify\_e12\_mixed\_lifts\_explicit.py}は、
+$\eta_0,\ldots,\eta_{33}$と各$H_r$の全整数係数に対する微分漸化式、
+二十二個の評価の完全一致を検査する。
+同じコードの\texttt{lift\_terms}は、任意の$Y_w$の全係数を有限和から順に生成する。
+未指定の格子計算や持上げの選択は残っていない。
+展開した全係数を一括保存する必要はない。
+\end{proof}
+
+\begin{proposition}\label{lem:alpha-seven-transfer-image}\label{prop:alpha-seven-residue-ideal}
+系\ref{cor:global-transfer-fiber-product}の商写像
+\[
+ \pi:K\longrightarrow
+ L_0=k[\nu,\alpha,\iota]/(\alpha^2,\alpha\iota,\iota^2)
+\]
+に対して
+\[
+                         \ker\pi=\operatorname{im}\partial^6
+\]
+である。
+\end{proposition}
+\begin{proof}
+$\partial$が$K$上で零であることから$\operatorname{im}\partial^6$は$K$のイデアルである。
+$\ker\pi$は三十生成元のうち$a_4,I_{32},E^7$を除く二十七元と
+$a_4^2,a_4I_{32},I_{32}^2$で生成される。
+二十七元のうち二十二個は前定理で像に入る。
+残る五元は、順に
+\[
+ 3\mathsf L_g(E^2),\quad-2\mathsf L_g(E^3),\quad
+ \mathsf L_g(E^4),\quad-\mathsf L_g(E^5),\quad-3\mathsf L_g(E^6)
+\]
+の評価として$K_{20},J_{48},v,x_{104},x_{132}$に一致する。
+また
+\[
+ \operatorname{ev}\bigl(4\mathsf L_g(D^2)\bigr)=a_4^2,\qquad
+ \operatorname{ev}\bigl(-\mathsf L_g(ED^2)\bigr)=a_4I_{32},\qquad
+ \operatorname{ev}\bigl(2\mathsf L_g(E^2D^2)\bigr)=I_{32}^2.
+\]
+従って$\ker\pi\subset\operatorname{im}\partial^6$である。
+
+逆に$L_0$の基底$\nu^q,\alpha\nu^q,\iota\nu^q$の二重次数は
+\[
+              (7q,28q),\quad(7q+1,28q),\quad(7q+2,28q+4)
+\]
+である。$\partial^6$の前像があれば、同じ$f$次数における根次数をさらに六増やす必要がある。
+これは各場合で最大根次数$4m$を超える。
+従って$\pi(\operatorname{im}\partial^6)=0$であり、逆包含も得られる。
+\end{proof}
 
 \subsection{大域的な導手と正規化の二元添加}
 \label{subsec:global-conductor}
@@ -3092,6 +3494,145 @@ $\alpha,\iota,\gamma,\eta$に関するsocleへの積の行列式は$4\in k^\time
 socleは一次元でありGorenstein性が従う。
 最後のファイバー積の等式は、$C\to C/\mathfrak f$における
 $A/\mathfrak f$の逆像が正確に$A$であることによる。
+\end{proof}
+
+\subsection{一根環の留数イデアルと導手}
+\label{subsec:residue-conductor-ideal}
+
+monicな一変数有限代数の双対加群を留数汎関数で記述し、
+traceを定義多項式の微分との積で表すことは既知である
+\cite[Theorem, pp.~1--2]{OgusTrace},
+\cite[Section 49.12, Example 49.12.5]{Stacks}。
+以下ではこの一般原理を本研究の全transfer表示へ適用し、
+留数の像を標数七の正規化導手と同定する。
+
+$S=B[a_0,\ldots,a_4,b_0,\ldots,b_6]$、
+$Q=S[t]/(g(t))$と置く。$\Ga$は係数の同時平行移動に加えて
+$t\mapsto t-s$で$Q$に作用する。
+一根環は
+\[
+ E=Q^{\Ga}=B[c_1,\ldots,c_6,u_0,\ldots,u_4]
+\]
+である。具体的に、$S[t]$における代表を
+\[
+ c_j(t)=[x^{7-j}]g(x+t)\quad(1\le j\le6),\qquad
+ u_\ell(t)=[x^\ell]f(x+t)\quad(0\le\ell\le4)
+\]
+で与える。$Q$では$g(t)=0$なので、$c_j(t)$は$g(x+t)/x$の六係数であり、
+特に$c_6(t)=g'(t)$である。
+
+$Q$の元の次数六以下の代表から$t^6$係数を取る写像を
+$\lambda_Q:Q\to S$とする。これは$\Ga$同変であり、
+その制限
+\[
+ \lambda:E\longrightarrow\mathcal R,
+ \qquad
+ \lambda(q)=[t^{-1}]
+ \frac{q(c_1(t),\ldots,c_6(t),u_0(t),\ldots,u_4(t))}{g(t)}
+\]
+は$\mathcal R$線形である。
+相対traceの像と留数の像を、それぞれ
+\[
+                 I=\operatorname{tr}(E),\qquad J=\lambda(E)
+\]
+と書く。いずれも$\mathcal R$のイデアルである。
+
+\begin{lemma}\label{lem:one-root-residue-trace}
+$\lambda_Q$が定める$S$双線形形式
+$(q_1,q_2)\mapsto\lambda_Q(q_1q_2)$は完全であり、
+\[
+ \operatorname{Tr}_{Q/S}(q)=\lambda_Q(g'(t)q)
+\]
+が成立する。従って
+\[
+ \operatorname{tr}(q)=\lambda(c_6q),\qquad
+ \lambda(c_6)=7,\qquad I\subset J,\qquad\Delta_gJ\subset I.
+\]
+\end{lemma}
+\begin{proof}
+$1,t,\ldots,t^6$を基底とすると、
+$\lambda_Q(t^i t^j)$は$i+j<6$で零、$i+j=6$で一である。
+従って列を逆順に並べたGram行列は対角成分一の三角行列であり、
+元の行列の行列式は$(-1)^{21}=-1$である。
+これで完全性を得る。
+
+判別式を反転し、七根を分裂させると、Lagrange補間から
+\[
+              \lambda_Q(q)=\sum_{g(r)=0}\frac{q(r)}{g'(r)}
+\]
+となり、trace公式が従う。
+両辺は普遍係数環$S$上の多項式恒等式なので、
+判別式を反転する前にも成立する。
+$\Ga$同変性は留数の平行移動不変性から従い、
+相対traceへの制限は$\operatorname{tr}(q)=\lambda(c_6q)$となる。
+特に$\lambda(c_6)=\operatorname{tr}(1)=7$である。
+
+一根を零とする表示で$g(x)=x\bar g(x)$と書くと、
+$\bar g(0)=c_6$であり、通常の判別式の積公式から
+\[
+                   \Delta_g=c_6^2\operatorname{Disc}(\bar g)
+\]
+を得る。従って任意の$q\in E$に対し
+\[
+ \Delta_g\lambda(q)
+ =\lambda(c_6^2\operatorname{Disc}(\bar g)q)
+ =\operatorname{tr}(c_6\operatorname{Disc}(\bar g)q)
+ \in I.
+\]
+ここで係数の符号は判別式の積公式と整合しており、
+平方$c_6^2$の前に追加の符号は現れない。
+\end{proof}
+
+\begin{theorem}\label{thm:residue-conductor-ideal}
+$T=\mathcal R/I$、$\tau=\operatorname{Ann}_T(\Delta)$と置く。
+留数イデアルは
+\[
+ J/I=\tau,
+ \qquad
+ \mathcal R/J\simeq T/\tau
+ \simeq k[P,\Delta][\alpha,\iota]/(\alpha^2,\alpha\iota,\iota^2)
+\]
+を満たす。$A=\mathcal R/7\mathcal R$の正規化$C$の導手を$\mathfrak f$とすると、
+\[
+                         \boxed{\mathfrak f=J/7\mathcal R}
+\]
+である。
+純七次式部分については$J_g=\lambda(E_g)$、$I_g=\operatorname{tr}(E_g)$と置けば
+\[
+                              J_g=I_g
+\]
+となる。
+\end{theorem}
+\begin{proof}
+$\operatorname{tr}(1)=7$なので$I$と$J$はともに$7\mathcal R$を含む。
+従って両商は七で消え、$V=\mathbf Z_{(7)}$上の全transfer表示は
+$B$全体でも同じ表示を与える。
+前補題から$J/I\subset\operatorname{Ann}_T\Delta=\tau$である。
+
+系\ref{cor:global-transfer-fiber-product}によれば、全根合流への評価は
+\[
+              \operatorname{ev}|_\tau:\tau\xrightarrow{\sim}\ker\pi
+\]
+を与える。命題\ref{prop:alpha-seven-residue-ideal}により
+$\ker\pi=\operatorname{im}\partial^6$である。
+他方、補題\ref{lem:integral-residue-lift}から、任意の四次係数多項式$h$に対し
+\[
+                     \operatorname{ev}(\lambda(h))=-\partial^6h
+\]
+となる。従って$\operatorname{ev}(J/I)$は$\ker\pi$を含む。
+$\operatorname{ev}|_\tau$の単射性と前段の包含から$J/I=\tau$が従い、
+全transferの自由商の表示により$\mathcal R/J$の式を得る。
+
+定理\ref{thm:global-conductor-algebras}の証明では、
+$M=C/A$への自然な作用は$T/\tau$を経由し、この商の作用は忠実であることを確認した。
+従って$\mathcal R\to\operatorname{End}_{k[P,\Delta]}(M)$の核は正確に$J$であり、
+$A$への還元後の核は$J/7\mathcal R$である。
+導手の定義$\mathfrak f=\operatorname{Ann}_A(M)$により主張を得る。
+
+純七次式部分では、定理\ref{thm:pure-g-transfer-quotient}により
+$\mathcal R^g/I_g=k[\Delta]$であり、$\Delta$によるtorsionを持たない。
+前補題の$\Delta J_g\subset I_g$と$I_g\subset J_g$から
+$J_g/I_g=0$、従って$J_g=I_g$である。
 \end{proof}
 
 \subsection{全Veroneseの正規性とcoarse Proj}
@@ -4743,7 +5284,218 @@ $G_2\in A_0^g$である。
 \end{proof}
 
 全定義関係は六つの根差変数への代入のgraph idealの消去に帰着する。
-上で最小生成族は決定したが、全定義関係の計算は残る。
+最小生成族は決定している。次節で関係加群の根次数二十四以下を完全に求めるが、
+全次数の定義関係の計算は残る。
+
+\subsection{最小生成元に関する関係加群の整構造}
+\label{subsec:pure-g-relation-smith}
+定理\ref{thm:pure-g-minimal-generators}の百五個の整生成元を
+$h_\lambda$と書き、その根次数を$d_\lambda$とする。
+ここでは$T(c_4),T(c_6)$を、それぞれ同定理の
+$\Theta_4,\Theta_6$に置き換えた生成族を使う。
+根次数は保型重みの六分の一である。
+\[
+ \mathcal P^g=B[Y_\lambda:\lambda\in\Lambda],\qquad
+ \deg Y_\lambda=d_\lambda,\qquad |\Lambda|=105,
+\]
+\[
+ \mathcal J^g=\ker(\mathcal P^g\longrightarrow\mathcal R^g),\qquad
+ Y_\lambda\longmapsto h_\lambda,\qquad
+ Q_{\mathrm{rel}}=\mathcal J^g/\mathcal P^g_+\mathcal J^g
+\]
+と置く。$Q_{\mathrm{rel}}$は生成元の非分解商
+$Q(\mathcal R^g)$とは異なる、\emph{関係式の非分解商}である。
+
+\begin{proposition}\label{prop:pure-g-relation-smith-window}
+$d\le5$では$(Q_{\mathrm{rel}})_d=0$である。
+$6\le d\le24$では
+\[
+ (Q_{\mathrm{rel}})_d\simeq
+ B^{f_d}\oplus(B/(7))^{u_d}
+ \oplus(B/(49))^{v_d}\oplus(B/(343))^{z_d}
+\]
+となり、四つの整数と標数七での最小関係数
+$b_d=f_d+u_d+v_d+z_d$は次の通りである。
+\[
+\begin{array}{c|rrrr|r}
+ d&f_d&u_d&v_d&z_d&b_d\\\hline
+ 6&1&0&0&0&1\\
+ 7&1&0&0&0&1\\
+ 8&1&0&0&0&1\\
+ 9&2&0&0&0&2\\
+ 10&2&1&0&0&3\\
+ 11&2&0&0&1&3\\
+ 12&2&2&0&1&5\\
+ 13&2&2&1&1&6\\
+ 14&2&4&1&1&8\\
+ 15&3&2&2&1&8\\
+ 16&2&5&3&1&11\\
+ 17&3&4&5&0&12\\
+ 18&2&8&5&0&15\\
+ 19&3&7&6&0&16\\
+ 20&2&11&6&0&19\\
+ 21&3&11&6&0&20\\
+ 22&2&16&7&0&25\\
+ 23&3&16&6&0&25\\
+ 24&2&20&8&0&30
+\end{array}
+\]
+従って根次数二十四以下の最小斉次関係数は二百十一であり、
+この範囲の$Q_{\mathrm{rel}}$の自由階数は四十、
+七、四十九、三百四十三で消える初等因子の個数は
+それぞれ百九、五十六、六である。
+\end{proposition}
+\begin{proof}
+まず$7$を反転する。
+\eqref{eq:pure-g-minimal-recovery}の五つの回復恒等式により
+\[
+ G_2,\quad T(c_3),\quad\Theta_4,\quad T(c_5),
+ \quad\Theta_6,\quad T(c_2c_5)
+\]
+は$B[1/7]$上で$G_2,\ldots,G_7$と三角な可逆座標変換で結ばれる。
+従って$\mathcal R^g[1/7]$は、この六元を座標とする多項式環である。
+残る九十九変数から、その像を六変数の多項式で表したものを引けば、
+$\mathcal J^g[1/7]$は九十九変数が生成する座標イデアルに移る。
+特に$Q_{\mathrm{rel}}[1/7]$は自由であり、全自由階数は九十九である。
+各次数の自由階数は
+\[
+ f_d=\#\{\lambda:d_\lambda=d\}-\mathbf1_{\{2,3,4,5,6,7\}}(d)
+\]
+である。また$Q_{\mathrm{rel}}$のtorsionは$7$primaryに限られる。
+
+次に$V=\mathbf Z_{(7)}$上で計算する。
+根次数$d$の全形式的単項式を並べ、その像を中心化座標
+$G_2,\ldots,G_7$の有理係数多項式としてNewton公式で展開する。
+同じ像を一根環の標数七の多項式としても正確に展開し、
+一次独立なものを順に選ぶ。選ばれた個数は全ての$d\le24$で
+\[
+ [t^d]\prod_{j=2}^7(1-t^j)^{-1}
+\]
+と一致する。従って選択した単項式の像は
+$(\mathcal R^g_d)_V$の$V$基底を与える。
+残る各単項式の像をこの基底で有理係数の完全な線形計算によって表すと、
+得られる係数の分母は全て七と素である。
+これにより$(\mathcal J^g_d)_V$の全基底が得られる。
+基底の各関係は、一つの非選択単項式の係数が一であり、
+その他の項が全て選択単項式という形をしている。
+
+$d$を小さい順に処理し、全ての$\lambda$について
+$Y_\lambda(\mathcal J^g_{d-d_\lambda})_V$を加える。
+上記の基底を使えば、その座標は非選択単項式の係数を読むだけで得られる。
+この全乗法行列のSmith型を求める。
+計算は法$7^6$で行い、七と素なpivotを消去した後、
+残る行列を七で割ることを繰り返す。
+既に分かっている有理階数
+\[
+ \dim_{\mathbf Q}(\mathcal J^g_d\otimes\mathbf Q)-f_d
+\]
+に各次数で完全に到達し、全ての正のSmith指数は三以下である。
+従って有限精度から未見の大きい指数を推測する操作はなく、
+表示したSmith型が正確に得られる。
+$d\le12$では分母を七と素な整数で払った通常の整数行列についても
+Smith標準形を求め、同じ結果を独立に確認する。
+
+例えば$d=24$では、形式的単項式数は$804$、像の階数は$115$、
+関係核の階数は$689$である。
+低次数関係の積の階数は、標数七では$659$、標数零では$687$となる。
+その正のSmith指数は一が二十個、二が八個であり、自由部分は二次元である。
+これで表の最終行が得られる。
+他の行も同じ全次数窓の算法で得る。
+$7$以外のtorsionが存在しないことから、$V$上の結果は$B$上の表示を決める。
+各次数のSmith生成元を関係式へ持ち上げ、低い次数から帰納すれば、
+この窓における$B$上の最小斉次関係数も表の$b_d$となる。
+
+この計算は\texttt{verify\_e12\_pure\_g\_relations.py}で再現する。
+回復恒等式、全代入行列、全関係核、全ての低次数関係の積、
+有理階数への到達を検査し、表示したSmith表と一致することを確認する。
+\end{proof}
+
+このスクリプトは選択した関係式の正確な係数を
+\texttt{--relations-json}で出力できる。
+出力される二百十一個の代表は$V$上で根次数二十四以下の関係核を生成する。
+同じ代表の集合が$B$上で生成することまでは主張しない。
+上の$B$加群のSmith表示と、この局所的な代表式の生成性を区別する。
+また、次数二十五以上の全関係核は本計算の範囲に含めない。
+
+\begin{corollary}\label{cor:pure-g-relations-lower-bound}
+百五生成元に関する$\mathcal R^g$の定義関係には、少なくとも
+二百七十個の関係式が必要である。
+\end{corollary}
+\begin{proof}
+$Q_{\mathrm{rel}}$の全自由階数は$105-6=99$である。
+前命題の次数窓だけで、torsionの非分解方向が
+$109+56+6=171$個ある。従って
+\[
+ \dim_{\mathbf F_7}\bigl(Q_{\mathrm{rel}}\otimes\mathbf F_7\bigr)
+ \ge99+171=270.
+\]
+任意の関係イデアルの生成族は、極大イデアル$(7,Y_\lambda)$での
+この商を張らなければならない。斉次性を仮定しない生成族にも同じ下界が成り立つ。
+\end{proof}
+
+\begin{corollary}\label{cor:pure-g-cotangent-window}
+増大写像$\varepsilon:\mathcal R^g\to B$を、正次数元を零に送る写像とする。
+ホモロジー次数の規約で
+\[
+ D_1=H_1\!\left(
+ L_{\mathcal R^g/B}\otimes_{\mathcal R^g}^{\mathbf L}B\right)
+\]
+と置く。この頂点における余接複体の第一ホモロジーは
+$Q_{\mathrm{rel}}$の$7$primary torsion部分に等しい。
+その根次数二十四以下の部分は、前命題の次数別の配置で
+\[
+ \bigoplus_{d\le24}(D_1)_d
+ \simeq(B/(7))^{109}\oplus(B/(49))^{56}\oplus(B/(343))^6
+\]
+となる。
+\end{corollary}
+\begin{proof}
+多項式表示に関する余接複体の標準表示
+\cite[Section~10.134, Tag~00S0]{Stacks}、推移三角と
+増大写像による導来基底変換から
+\[
+ 0\longrightarrow D_1\longrightarrow Q_{\mathrm{rel}}
+ \longrightarrow\bigoplus_{\lambda\in\Lambda}B\,dY_\lambda
+ \longrightarrow Q(\mathcal R^g)\longrightarrow0
+\]
+を得る。中央の写像は関係式の一次項の係数を取る写像である。
+$7$を反転すると$\mathcal R^g$は多項式環となるので$D_1[1/7]=0$である。
+他方、微分の自由加群はtorsion-freeなので、
+$Q_{\mathrm{rel}}$のtorsionは全てこの写像の核に属する。
+従って核はちょうどその$7$primary torsionである。
+\end{proof}
+
+
+\begin{corollary}\label{cor:mixed-relations-lower-bound}
+全混合環$\mathcal R$の$N$個の$B$代数生成元に関する
+定義関係には、少なくとも$N+160$個の関係式が必要である。
+特に$N\ge222$なので、全混合環には少なくとも三百八十二個の
+定義関係が必要である。斉次生成元・斉次関係に限定しない。
+\end{corollary}
+\begin{proof}
+既存の代数retraction
+$\mathcal R^g\longrightarrow\mathcal R\longrightarrow\mathcal R^g$
+は増大写像と可換である。
+余接複体の関手性により、増大写像における導来ファイバーについても
+この合成が恒等射となる。従って
+$D_1(\mathcal R^g/B;B)$は$D_1(\mathcal R/B;B)$の直和因子であり、
+後者は少なくとも百七十一個の七primary torsion方向を持つ。
+
+任意の生成元から定数項を引き、
+$\mathcal P=B[Z_1,\ldots,Z_N]\twoheadrightarrow\mathcal R$
+を増大写像と可換な表示に取る。
+その核を$\mathcal J$とする。
+$\mathcal R[1/7]$は十一変数多項式環なので、
+$\mathcal J/\mathcal P_+\mathcal J$の自由階数は$N-11$である。
+前系と同じ完全列により、そのtorsion部分は
+$D_1(\mathcal R/B;B)$に等しい。
+よって
+\[
+ \dim_k\left((\mathcal J/\mathcal P_+\mathcal J)\otimes k\right)
+ \ge (N-11)+171=N+160.
+\]
+関係イデアルの任意の生成族はこの商を張るため、主張が従う。
+\end{proof}
 
 \subsection{二係数平面の像と高い重みの非分解元}
 一根係数環$E_g=B[c_1,\ldots,c_6]$において、標数七の二係数平面
@@ -5989,7 +6741,7 @@ $\overline F\in I_7$ を $\sum_i\overline q_i h_i$ と書く。
 主張しない。全混合環に到達するための有限な源を指定し、必要な追加を一回の標数七の核へ
 まとめたものである。既存の $A_n$ で多段階の飽和が必要であることとは両立する。
 
-\subsection{全混合環の実効的な次数上界}
+\subsection{trace源と二十二元の添加による次数上界}
 \label{subsec:mixed-effective-bound}
 全transfer商の評価と四次式の三十生成元を用い、
 trace源へ二十二元を加えて全環を生成する。
@@ -6059,8 +6811,9 @@ $B=\mathbf Z[1/6]$ 上の整不変式の持上げ $Y_1,\ldots,Y_{22}$ を取る�
 \[
                               A_{88}=\mathcal R
 \]
-を満たす。持上げの存在と二重次数は確定しているが、
-二十二個の持上げの全係数や、この生成族の全定義関係を計算したという主張ではない。
+を満たす。持上げには定理\ref{thm:twenty-two-explicit-residue-lifts}の整数係数の留数式を使える。
+この生成族の全定義関係は未計算である。
+後の定理\ref{thm:residue-effective-source}では留数源を直接用い、上界を608と83へ改善する。
 \end{theorem}
 \begin{proof}
 まず $V=\mathbf Z_{(7)}$ 上で考える。
@@ -6131,6 +6884,215 @@ $I_7$は通常次数$D=2\cdot6272^{2^{N+10}}$以下の多項式で生成され�
 なお、源が$A_{88}$に含まれることと$7\mathcal R\subset A_{\mathrm{tr}}$だけでも、
 $A_{89}=\mathcal R$は直ちに従う。二十二元の明示的な次数制御が最後の一段を除く。
 \end{remark}
+
+\subsection{留数源による生成重み六百八と停止上界八十三}
+\label{subsec:residue-effective-source}
+
+命題\ref{prop:mixed-trace-staircase}の記号を用い、
+\[
+ \mathcal H'=\mathcal B_g\mathcal B_f,\qquad
+ \#\mathcal B_g=315,\quad\#\mathcal B_f=98,\quad\#\mathcal H'=30870
+\]
+とする。$h\in\mathcal H'$の$f$次数を$m(h)$、根次数を$d(h)$と書く。
+$d(h)<6$の三十四個では$\lambda(h)=0$であり、
+$m(h)=0,d(h)=6$の三個では$\lambda(h)$は定数となる。
+これらを除いた添字集合を
+\[
+ \mathcal H'_+=\{h\in\mathcal H':d(h)\ge6,\quad
+                                  m(h)>0\text{ または }d(h)>6\}
+\]
+と置く。その個数は$30870-34-3=30833$である。
+残る$\lambda(h)$がすべて非零であることや、互いに異なることは要求しない。
+以下は添字付きの有限生成候補であり、最小生成系ではない。
+
+\begin{lemma}\label{lem:residue-centered-denominator}
+一根単項式$h=c^e\prod_{\ell=0}^4u_\ell^{\rho_\ell}$について
+\[
+ s(h)=\sum_{j=1}^6(j-1)e_j+\sum_{\ell=0}^4(4-\ell)\rho_\ell
+\]
+と置く。このとき
+\[
+                  7^{\max(s(h)-6,0)}\lambda(h)\in A_0.
+\]
+特に$h\in\mathcal H'_+$では$\lambda(h)\in A_{83}$である。
+\end{lemma}
+\begin{proof}
+$\widetilde a_i,\widetilde b_i$を$t\mapsto t-b_6/7$による中心化係数とし、
+\[
+ F_i=7^{4-i}\widetilde a_i,\quad
+ G_j=7^{j-1}\widetilde b_{7-j}\ (2\le j\le6),\quad
+ G_7=7^7\widetilde b_0
+\]
+とする。$\zeta=7t+b_6$を使うと
+\[
+ \widehat g(\zeta)
+ =\zeta^7+7G_2\zeta^5+7G_3\zeta^4+7G_4\zeta^3
+               +7G_5\zeta^2+7G_6\zeta+G_7,
+ \qquad g(t)=7^{-7}\widehat g(\zeta)
+\]
+となる。さらに
+\[
+ \begin{aligned}
+ C_j(Z)&=\frac1{7}\binom7j Z^j
+        +\sum_{k=2}^j\binom{7-k}{j-k}G_kZ^{j-k},\\
+ U_\ell(Z)&=\sum_{i=\ell}^4\binom i\ell F_iZ^{i-\ell}
+ \end{aligned}
+\]
+は$A_0[Z]$の多項式であり、
+$c_j(t)=7^{1-j}C_j(\zeta)$、$u_\ell(t)=7^{-(4-\ell)}U_\ell(\zeta)$である。
+\[
+ Q_h(Z)=\prod_{j=1}^6C_j(Z)^{e_j}
+                     \prod_{\ell=0}^4U_\ell(Z)^{\rho_\ell}\in A_0[Z]
+\]
+と置く。微分形式の留数を用いて変数を取り換えると、
+$dt=d\zeta/7$に注意して
+\[
+ \lambda(h)
+     =7^{6-s(h)}[\zeta^{-1}]\frac{Q_h(\zeta)}{\widehat g(\zeta)}.
+\]
+$\widehat g$はmonicなので、最後の係数は
+$Q_h$を$\widehat g$で割った剰余の$\zeta^6$係数として$A_0$に属する。
+これで主張を得る。
+
+$\mathcal B_g$では$\sum(j-1)e_j\le50$、
+$\mathcal B_f$では$\sum(4-\ell)\rho_\ell\le39$なので、$s(h)\le89$である。
+従って各留数は七の分母指数八十三以下で$A_0$に入る。
+留数自体は整不変式であるから、七による商を一段ずつ取る飽和算法により
+$\lambda(h)\in A_{83}$となる。
+\end{proof}
+
+\begin{theorem}\label{thm:residue-effective-source}
+二十四個のパラメータが生成する$\mathcal P'_B$、
+十一個の初期中心化不変式の族$\mathcal F_0$に対して
+\[
+ \boxed{\mathcal R=
+ B[\mathscr P_g,a_4,K_{20},I_{32},J_{48},V_{76},X_{104},X_{132},P,
+                    \mathcal F_0,\lambda(h)\ (h\in\mathcal H'_+)]}
+\]
+である。従って$30833+24+11=30868$個の添字付き代数生成候補があり、
+全ての保型重みは$608$以下である。
+さらに
+\[
+                         \boxed{A_{83}=\mathcal R}
+\]
+が成立する。
+留数イデアルと導手には
+\[
+ J=(7,\lambda(h):h\in\mathcal H'_+)\subset\mathcal R,
+ \qquad
+ \mathfrak f=(\overline{\lambda(h)}:h\in\mathcal H'_+)\subset A
+\]
+という有限生成表示がある。
+\end{theorem}
+\begin{proof}
+まず$V=\mathbf Z_{(7)}$へ局所化する。
+定理\ref{thm:residue-conductor-ideal}の商
+\[
+ \mathcal R/J=k[P,\Delta][\alpha,\iota]/(\alpha^2,\alpha\iota,\iota^2)
+\]
+は$\mathcal P'_B$に含まれる$P,\Delta_g,a_4,I_{32}$の像で生成される。
+従って加法的に$\mathcal R_V=\mathcal P'_V+J_V$である。
+命題\ref{prop:mixed-trace-staircase}から
+$E_V=\sum_{h\in\mathcal H'}\mathcal P'_Vh$であり、$\lambda$は
+$\mathcal P'_V$線形なので
+\[
+                J_V=\sum_{h\in\mathcal H'}\mathcal P'_V\lambda(h).
+\]
+$c_j(t)$と$u_\ell(t)$の$t$次数はそれぞれ$j$、$4-\ell$以下だから、
+$d(h)<6$では留数が零である。
+純七次式の$d(h)=6$の場合は重み零の整数であり、七の倍数である。
+実際、最高次項を取ると$c_j(t)$の最高次係数は$\binom7j$で、
+$1\le j\le6$では七で割れる。
+特に$\lambda(c_6)=7$であり、これらの定数は$7\mathcal P'_V$へ吸収できる。
+従って$\mathcal H'_+$の留数とパラメータが$\mathcal R_V$を生成する。
+
+右辺の$B$部分代数を$R'$とする。
+初期中心化元を加えてあるので
+\[
+             R'[1/7]=A_0[1/7]=\mathcal R[1/7]
+\]
+であり、また前段より$R'\otimes_BV=\mathcal R\otimes_BV$である。
+$\mathcal R/R'$の各元は最初の等式により七のある冪で消え、
+二番目の等式により七と素な整数で消える。
+これらの整数の最大公約数は一なので、その元は零である。
+従って$R'=\mathcal R$が$B$全体で成立する。
+ここで$7\mathcal R\subset R'$を大域降下の前提として使う必要はない。
+
+同様に$J'=(7,\lambda(h):h\in\mathcal H'_+)\subset\mathcal R$と置けば、
+上の加群生成から$J'_V=J_V$である。
+両イデアルは七を含むので、七を反転するとともに$\mathcal R[1/7]$となる。
+従って同じ二つの局所化により$J'=J$を得る。
+定理\ref{thm:residue-conductor-ideal}の$\mathfrak f=J/7\mathcal R$から
+導手の表示も従う。
+
+留数は$f$次数を変えず、根次数を六下げる。
+従来の$\mathcal H'$の最大保型重みは$644$なので、
+留数の重みは$644-6\cdot6=608$以下である。
+パラメータと初期中心化元もこの範囲に入る。
+補題\ref{lem:residue-centered-denominator}により全留数候補は$A_{83}$に入る。
+二十四個のパラメータの根次数は高々四十二なので、中心化評価$7^dq\in A_0$により
+これらは$A_{42}$に入る。十一個の初期中心化元は$A_0$に属する。
+従って全生成族が$A_{83}$に入り、$A_{83}=\mathcal R$を得る。
+\end{proof}
+
+
+
+\begin{corollary}\label{cor:pure-g-residue-effective}
+純七次式部分は重み$330$以下の留数と既存のパラメータで生成され、
+\[
+                              A_{44}^g=\mathcal R^g
+\]
+である。この上界の証明は、百五生成元への最小化とは独立である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:residue-conductor-ideal}より$J_g=I_g$であり、
+$\mathcal R^g/J_g=k[\Delta]$である。
+一根環$E_g\otimes_BV$の三百十五生成単項式を用い、
+上の証明から$f$係数を除いたものを適用する。
+その最大根次数は六十一なので、留数の最大根次数は五十五、
+保型重みは三百三十以下となる。
+$s(h)\le50$なので留数の七の分母指数は四十四以下である。
+pure-$g$パラメータの根次数は四十二以下であり、
+初期中心化元を加えた大域降下も同様に成立する。
+従って全生成元が$A_{44}^g$に入り、結論を得る。
+\end{proof}
+
+\begin{proposition}\label{prop:residue-source-denominator-sharp}
+表示した留数源に対する直接の$A_0$分母評価として、八十三は達成される。
+具体的に
+\[
+ h_*=c_5^5c_6^6u_1^5u_0^6\in\mathcal H'_+
+\]
+について
+\[
+          7^{83}\lambda(h_*)\in A_0,\qquad
+          7^{82}\lambda(h_*)\notin A_0
+\]
+である。純七次式では$h_g=c_5^5c_6^6$について、同じ意味で四十四が達成される。
+これは飽和算法の最小停止段数が八十三または四十四であることを意味しない。
+\end{proposition}
+\begin{proof}
+$G_5=G_7=F_4=1$、他の$G_i,F_i=0$へ特殊化すると
+\[
+ \widehat g=Z^7+7Z^2+1,\qquad
+ C_5=3Z^5+1,\quad C_6=Z^6+2Z,\quad U_1=4Z^3,\quad U_0=Z^4.
+\]
+$s(h_*)=5\cdot4+6\cdot5+5\cdot3+6\cdot4=89$なので、
+$7^{83}\lambda(h_*)$は
+\[
+             (3Z^5+1)^5(Z^6+2Z)^6(4Z^3)^5(Z^4)^6
+\]
+を$\widehat g$で割った剰余の$Z^6$係数である。
+標数七で$\widehat g=Z^7+1$として剰余を取ると、この係数は$2$になる。
+従って$7^{83}\lambda(h_*)$は$7A_0$に入らず、第二の主張を得る。
+ここでは$F_i,G_j$が$A_0$の代数的に独立な多項式生成元であることを用いる。
+
+純七次式の場合は最後の二因子を除く。
+$s(h_g)=50$であり、同じ剰余の$Z^6$係数は$6\ne0$となる。
+従って$7^{43}\lambda(h_g)\notin A_0^g$である。
+係数剰余、三百十五と九十八の全添字からの個数・次数上界、
+中心化の係数式は\texttt{verify\_e12\_residue\_source.py}で厳密に検証する。
+\end{proof}
 
 \subsection{判別式を可逆化したtransfer商と二つの追加生成元}
 \label{subsec:local-transfer-generation}
@@ -7995,10 +8957,45 @@ arXiv:2004.07227v3.
 確認箇所：Corollary 1.1.
 \bibitem[Stacks]{Stacks}
 The Stacks Project Authors,
-\emph{The Stacks Project}, Section 39.23, Finite flat groupoids, affine case.
+\emph{The Stacks Project}.
+Section~39.23, Finite flat groupoids, affine case;
+Section~49.12, A formula for the different;
+Section~10.134, The naive cotangent complex.
 \url{https://stacks.math.columbia.edu/tag/03BE}.
 確認箇所：Lemma 39.23.6 (Tag 03BL), Proposition 39.23.9 (Tag 03BM),
 および同節のノルムの不変性と整性の補題。
+Example~49.12.5 (Tag~0BWB): monic代数のdifferent。
+\url{https://stacks.math.columbia.edu/tag/0BWB}.
+Section~10.134 (Tag~00S0): 多項式表示の余接複体。
+\url{https://stacks.math.columbia.edu/tag/00S0}.
+
+\bibitem[Ogus07]{OgusTrace}
+Arthur Ogus,
+\emph{Differentials and the Trace}, 2 November 2007, 2 pp.
+Theorem, pp.~1--2: monic有限代数の双対生成元とtrace公式。
+\url{https://math.berkeley.edu/~ogus/Math_254-07/trace.pdf}.
+
+\bibitem[TY]{TYalpha}
+Fabio Tonini and Takehiko Yasuda,
+\emph{Notes on the motivic McKay correspondence for the group scheme $\alpha_p$},
+arXiv:1803.09558v1 (2018).
+\url{https://arxiv.org/abs/1803.09558v1}.
+確認箇所：Lemma~4.2（線形$\alpha_p$商のfactorial性）、\S5.1（長さ三の例）。
+
+\bibitem[PY26]{PYalpha}
+Quentin Posva and Takehiko Yasuda, with an appendix by Linus R\"osler,
+\emph{On linear $\alpha_p$-quotients},
+arXiv:2603.07152v2 (2026年3月18日).
+\url{https://arxiv.org/abs/2603.07152v2}.
+確認箇所：\S2.1の基礎体の規約、Theorem~4.3.3、Remark~4.3.4。
+
+\bibitem[Pos26]{PosvaFoliations}
+Quentin Posva,
+\emph{On the singularities of quotients by $1$-foliations},
+arXiv:2311.16694v5 (2026年8月25日).
+\url{https://arxiv.org/abs/2311.16694v5}.
+確認箇所：Lemma~2.5.4（加法的微分の固定点が孤立するときの$S_3$障害）、
+Lemmas~2.5.8--2.5.10（局所化・正規性・正則性）。
 
 \bibitem[Shimada]{Shimada}
 I. Shimada,
