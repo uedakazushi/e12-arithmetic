@@ -1,0 +1,317 @@
+#!/usr/bin/env python3
+"""Finite weighted Betti, arithmetic, and specialization checks (v0.15).
+
+The manuscript supplies the structural inputs: the lower local cohomology
+of A_g/Delta and C_g/Delta, Buchsbaumness and the resulting Koszul formula,
+and the transfer lemma annihilating integral parameter homology by seven.
+This script checks the finite polynomial identities and exact degree tables
+following from those theorems.  It does not prove those structural inputs,
+recompute a module Groebner basis, or expand an integral Smith matrix.
+
+The default compares the A_g table with the existing, independently
+computed minimal-generator table, derives the C_g table by Euler's
+identity, and checks all integral parameter-homology profiles by UCT.
+--matrix independently streams the complete residue matrix at X=0 and
+checks exact field ranks, including the added unit.  Its integral Smith
+interpretation uses the manuscript's transfer/saturation proof.
+--resolution compares a saved coefficient certificate with the theoretical
+Betti tables, coefficient hashes, homogeneity, and minimal entries.  It
+does not repeat substitution into the original polynomial residue matrix;
+that is the task of verify_e12_pure_g_module_syzygies.py.
+
+Dependencies are the existing generator helper (python-flint and SymPy).
+The optional matrix input is a reproducible build output, not source data.
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import gzip
+import hashlib
+from itertools import combinations, product
+import json
+from pathlib import Path
+from time import monotonic
+
+from verify_e12_pure_g_module_generators import (
+    EXPECTED_DEGREES, expected_numerator, integral_parameter_quotient)
+from e12_pure_g_residue_matrix import (
+    EXPECTED_MATRIX_SHA256, PARAMETER_DEGREES)
+
+
+S_DEGREES = PARAMETER_DEGREES[:-1]
+LOWER_LOCAL_COHOMOLOGY = {1: (1,), 2: (1, 7), 3: (7, 8), 4: (8, 14)}
+
+
+def clean(p):
+    return {int(d): int(a) for d, a in sorted(p.items()) if a}
+
+
+def combine(*terms):
+    answer = Counter()
+    for scalar, polynomial in terms:
+        for d, a in polynomial.items():
+            answer[d] += scalar*a
+    return clean(answer)
+
+
+def multiply(p, q):
+    answer = Counter()
+    for d, a in p.items():
+        for e, b in q.items():
+            answer[d+e] += a*b
+    return clean(answer)
+
+
+def weighted_betti(lower, numerator):
+    koszul = [Counter(sum(e) for e in combinations(S_DEGREES, j))
+              for j in range(6)]
+    positive = {}
+    for i in range(1, 5):
+        value = Counter()
+        for q, shifts in lower.items():
+            if i+q <= 5:
+                for shift in shifts:
+                    for degree, count in koszul[i+q].items():
+                        value[degree+shift] += count
+        if value:
+            positive[i] = clean(value)
+    b0 = combine((1, numerator), *(
+        (1 if i % 2 else -1, value) for i, value in positive.items()))
+    assert all(a > 0 for a in b0.values())
+    betti = [b0]+[positive[i] for i in range(1, max(positive)+1)]
+    assert combine(*(((-1)**i, b) for i, b in enumerate(betti))) == numerator
+    return betti
+
+
+def homological_data():
+    free = clean(expected_numerator())
+    delta_quotient_numerator = {1: 1}
+    for degree in S_DEGREES:
+        delta_quotient_numerator = multiply(
+            delta_quotient_numerator, {0: 1, degree: -1})
+    c_numerator = combine((1, free), (1, delta_quotient_numerator))
+    a_betti = weighted_betti(LOWER_LOCAL_COHOMOLOGY, free)
+    c_betti = weighted_betti(
+        {q: values for q, values in LOWER_LOCAL_COHOMOLOGY.items() if q > 1},
+        c_numerator)
+    assert a_betti[0] == EXPECTED_DEGREES
+    assert [sum(b.values()) for b in a_betti] == [170, 42, 22, 7, 1]
+    assert [sum(b.values()) for b in c_betti] == [166, 32, 12, 2]
+    # An independent expression for the change of the degree-zero table.
+    assert c_betti[0] == combine(
+        (1, a_betti[0]), (1, {1: 1}),
+        (-1, Counter(1+d for d in S_DEGREES)))
+
+    arithmetic = integral_parameter_quotient(a_betti[0])
+    h0 = combine((1, a_betti[0]), (-1, free))
+    assert h0 == arithmetic['torsion_factor_counts_by_degree']
+    homology = [h0]
+    for b in a_betti[1:]:
+        h = combine((1, b), (-1, homology[-1]))
+        assert all(n > 0 for n in h.values())
+        homology.append(h)
+    assert homology[-1] == {}
+    homology.pop()
+    assert [sum(h.values()) for h in homology] == [26, 16, 6, 1]
+    assert homology[1] == clean(Counter((
+        13, 19, 21, 23, 31, 37, 39, 41, 45, 47, 49, 49, 55, 57, 59, 62)))
+    assert homology[2] == {d: 1 for d in (25, 43, 49, 51, 53, 61)}
+    assert homology[3] == {55: 1}
+
+    reg_p = len(PARAMETER_DEGREES)-sum(PARAMETER_DEGREES)
+    assert reg_p == -90
+    for betti in (a_betti, c_betti):
+        assert max(max(b)-i+reg_p for i, b in enumerate(betti)) == -21
+        assert betti[0][69] == 1 and max(betti[1]) == 68
+    assert [max(b) for b in a_betti] == [69, 68, 62, 61, 55]
+    assert [max(b) for b in c_betti] == [69, 68, 62, 61]
+    return {
+        'format': 'e12-pure-g-homological-data-v1',
+        'parameter_degrees': list(PARAMETER_DEGREES),
+        'lower_local_cohomology_degrees_of_A_mod_Delta': LOWER_LOCAL_COHOMOLOGY,
+        'A_betti_degree_profiles': a_betti,
+        'A_betti_numbers': [sum(b.values()) for b in a_betti],
+        'C_betti_degree_profiles': c_betti,
+        'C_betti_numbers': [sum(b.values()) for b in c_betti],
+        'A_Hilbert_numerator': free,
+        'C_Hilbert_numerator': c_numerator,
+        'integral_parameter_quotient': arithmetic,
+        'integral_parameter_homology_torsion_degree_profiles': homology,
+        'integral_parameter_homology_torsion_dimensions': [sum(h.values()) for h in homology],
+        'integral_parameter_homology_exponent': 1,
+        'integral_parameter_homology_vanishes_from_homological_degree': 4,
+        'regularity_A_and_C': -21,
+        'split_free_summand_degree': 69,
+        'structural_inputs_proved_by_this_script': False,
+        'integral_matrix_entries_computed': False,
+    }
+
+
+def specialized_data(path, data):
+    """Independent streamed field ranks, plus transfer-derived Smith data."""
+    from flint import nmod_mat
+
+    powers = (2, 2, 2, 3, 6, 7)
+    degree = lambda e: sum((i+1)*a for i, a in enumerate(e))
+    box = sorted(product(*(range(p) for p in powers)), key=lambda e: (degree(e), e))
+    index = {e: i for i, e in enumerate(box)}
+    n = len(box)
+    matrix, augmented = nmod_mat(n, n, 7), nmod_mat(n, n+1, 7)
+    digest, seen = hashlib.sha256(), set()
+    opener = gzip.open if str(path).endswith('.gz') else open
+    with opener(path, 'rb') as inp:
+        header = json.loads(next(inp))
+        assert header['format'] == 'e12-pure-g-residue-matrix-v1'
+        assert header['complete'] and header['input_degree_limit'] == 75
+        assert header['rows'] == header['columns'] == n == 1008
+        assert header['characteristic'] == 7
+        assert header['parameter_degrees'] == list(PARAMETER_DEGREES)
+        assert header['box_powers'] == list(powers)
+        for line in inp:
+            digest.update(line)
+            record = json.loads(line)
+            e = tuple(record['input'])
+            assert e in index and e not in seen
+            seen.add(e)
+            j = index[e]
+            for row, parameter, coefficient in record['terms']:
+                if parameter == 0:
+                    assert degree(box[row]) == degree(e)-6
+                    matrix[row, j] = coefficient
+                    augmented[row, j] = coefficient
+    assert len(seen) == n and digest.hexdigest() == EXPECTED_MATRIX_SHA256
+    assert matrix.rank() == 112
+    assert all(matrix[0, j] == 0 for j in range(n))
+    augmented[0, n] = 1
+    assert augmented.rank() == 113
+
+    ranks = {}
+    for d in range(70):
+        rows = [i for i, e in enumerate(box) if degree(e) == d]
+        columns = [j for j, e in enumerate(box) if degree(e) == d+6]
+        block = nmod_mat([[int(matrix[i, j]) for j in columns] for i in rows], 7)
+        rank = block.rank()
+        if rank:
+            ranks[d] = rank
+    assert sum(ranks.values()) == 112
+    free = data['A_Hilbert_numerator']
+    residue_torsion = combine((1, free), (-1, ranks))
+    inclusion_torsion = combine((1, residue_torsion), (-1, {0: 1}))
+    assert all(n > 0 for n in residue_torsion.values())
+    assert all(n > 0 for n in inclusion_torsion.values())
+    assert sum(residue_torsion.values()) == 32
+    assert sum(inclusion_torsion.values()) == 31
+    assert 170-113 == 26+31
+    return {
+        'residue_matrix_sha256': digest.hexdigest(),
+        'residue_rank_mod_seven': 112,
+        'inclusion_rank_mod_seven': 113,
+        'residue_rank_profiles_mod_seven': ranks,
+        'residue_cokernel_seven_factor_degrees': residue_torsion,
+        'inclusion_cokernel_seven_factor_degrees': inclusion_torsion,
+        'inclusion_kernel_dimension_mod_seven': 57,
+        'integral_residue_Smith_counts': {'unit': 112, 'seven': 32, 'zero': 864},
+        'Smith_exponents_source': 'manuscript transfer and saturation lemma',
+        'integral_Smith_matrix_expanded': False,
+    }
+
+
+def compare_resolution(path, data):
+    """Check coefficient encoding/degree tables, not polynomial exactness."""
+    saved = json.loads(path.read_text())
+    assert saved['residue_matrix_sha256'] == EXPECTED_MATRIX_SHA256
+    assert saved['characteristic'] == 7
+    assert saved['parameter_degrees'] == list(PARAMETER_DEGREES)
+    betti = data['A_betti_degree_profiles']
+    shifts = [d for d, _ in saved['source_generators']]
+    assert len(shifts) == saved['source_generator_count'] == 170
+    assert clean(Counter(shifts)) == betti[0]
+    for d, label in saved['source_generators']:
+        if label == 'unit':
+            assert d == 0
+        else:
+            assert len(label) == 6
+            assert all(0 <= a < p for a, p in zip(label, (2, 2, 2, 3, 6, 7)))
+            assert sum((i+1)*a for i, a in enumerate(label))-6 == d
+
+    def check_records(records, expected_digest, previous, expected):
+        raw = (json.dumps(records, sort_keys=True, separators=(',', ':'))+'\n').encode()
+        assert hashlib.sha256(raw).hexdigest() == expected_digest
+        assert clean(Counter(r['degree'] for r in records)) == expected
+        for record in records:
+            seen = set()
+            assert record['terms'] == sorted(record['terms'])
+            for position, code, coefficient in record['terms']:
+                assert 0 <= position < len(previous)
+                assert 0 < coefficient < 7 and code > 0
+                assert (position, code) not in seen
+                seen.add((position, code))
+                exponents, remainder = [], code
+                for _ in range(6):
+                    exponents.append(remainder % 64)
+                    remainder //= 64
+                assert remainder == 0
+                assert previous[position]+sum(w*a for w, a in
+                       zip(PARAMETER_DEGREES, exponents)) == record['degree']
+        return [r['degree'] for r in records]
+
+    assert saved['complete_minimal_kernel']
+    assert {int(d): n for d, n in saved['kernel_minimal_generator_degrees'].items()} == betti[1]
+    shifts = check_records(saved['relation_coefficients'],
+                           saved['relation_coefficients_sha256'], shifts, betti[1])
+    stages = saved.get('higher_resolution_stages', [])
+    checked = [1]
+    for stage in stages:
+        i = stage['homological_degree']
+        assert i == checked[-1]+1
+        expected = betti[i] if i < len(betti) else {}
+        assert i <= len(betti)
+        assert stage['source_rank'] == len(shifts)
+        assert {int(d): n for d, n in stage['minimal_generator_degrees'].items()} == expected
+        shifts = check_records(stage['relation_coefficients'],
+                               stage['relation_coefficients_sha256'], shifts, expected)
+        assert stage['minimal_generator_count'] == len(shifts)
+        checked.append(i)
+    complete = saved.get('complete_minimal_resolution', False)
+    if complete:
+        assert checked == [1, 2, 3, 4, 5] and shifts == []
+        assert saved['minimal_resolution_betti_numbers'] == data['A_betti_numbers']
+    return {
+        'checked_homological_degrees': checked,
+        'complete_resolution_present': complete,
+        'weighted_Betti_tables_match': True,
+        'coefficient_hashes_homogeneity_and_minimal_entries_checked': True,
+        'polynomial_substitutions_recomputed': False,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--matrix', type=Path)
+    parser.add_argument('--resolution', type=Path)
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    start = monotonic()
+    result = homological_data()
+    print('PASS: weighted A/C Betti tables, Euler identities, and UCT profiles.')
+    print('A_BETTI', result['A_betti_numbers'], 'C_BETTI', result['C_betti_numbers'])
+    print('INTEGRAL_PARAMETER_HOMOLOGY_TORSION', result['integral_parameter_homology_torsion_dimensions'])
+    print('REGULARITY_A_AND_C', result['regularity_A_and_C'])
+    if args.matrix:
+        result['matrix_specialization'] = specialized_data(args.matrix, result)
+        print('PASS: streamed specialization ranks112/113 and derived Smith profiles32/31.')
+    if args.resolution:
+        result['resolution_comparison'] = compare_resolution(args.resolution, result)
+        print('PASS: saved coefficient certificate agrees with the weighted tables.')
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(result, indent=2, sort_keys=True)+'\n')
+        print('RESULT', args.output)
+    print('Structural theorems are manuscript inputs; no integral Smith matrix is expanded.')
+    print('TOTAL_SECONDS', round(monotonic()-start, 3))
+
+
+if __name__ == '__main__':
+    main()

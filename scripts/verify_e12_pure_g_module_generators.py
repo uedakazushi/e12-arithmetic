@@ -172,8 +172,9 @@ def integral_parameter_quotient(distribution):
     """DVR elementary-factor counts from the rational and mod-seven fibers.
 
     The manuscript proves the rational HSOP quotient has this Hilbert
-    numerator.  Only the number and degrees of nonzero torsion cyclic
-    factors are determined here, not their 7-adic exponents.
+    numerator.  The number and degrees of nonzero torsion cyclic factors are checked
+    here.  Exponent one follows from the manuscript transfer lemma through
+    the P_V-free one-root algebra; no integral matrix is expanded here.
     """
     free = expected_numerator()
     difference = {d: distribution.get(d, 0)-free[d] for d in range(70)}
@@ -187,7 +188,9 @@ def integral_parameter_quotient(distribution):
     assert sum(free.values()) == 144 and sum(torsion.values()) == 26
     return {'free_rank': 144, 'torsion_cyclic_factor_count': 26,
             'torsion_factor_counts_by_degree': torsion,
-            'torsion_exponents_computed': False}
+            'torsion_exponent': 1,
+            'torsion_exponent_proof': 'relative transfer through the P_V-free one-root algebra',
+            'integral_Smith_matrix_expanded': False}
 
 
 def minimal_generators(columns, limit):
@@ -246,7 +249,7 @@ def minimal_generators(columns, limit):
     if limit == 69:
         result['integral_parameter_quotient'] = integral_parameter_quotient(distribution)
         print('PASS: integral parameter quotient has free rank 144 and '
-              '26 nonzero 7-primary cyclic factors; exponents not computed.',
+              '26 copies of V/7 (exponent by the manuscript transfer lemma).' ,
               flush=True)
     print('MINIMAL_P_GENERATORS', len(selected), flush=True)
     print('MINIMAL_P_GENERATOR_DEGREES', json.dumps(distribution), flush=True)

@@ -20,7 +20,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の算術ミラー対称性と整Weierstrass不変式}
-\author{}\date{2026年12月11日\quad v0.14}
+\author{}\date{2026年12月12日\quad v0.15}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -47,6 +47,10 @@ $7$飽和算法の最初の三段階の完全な核を計算し、
 その標数七での正規化は最小六十五生成元を持ち、最高生成重み三百三十は正規化後にも残る。
 六パラメータ環上では、純七次式の特殊ファイバーの最小加群生成数は百七十、
 最高必要根次数は六十九であり、同じ族が七局所の整環も最小生成する。
+最小自由分解のBetti数は特殊ファイバーで$(170,42,22,7,1)$、
+正規化で$(166,32,12,2)$となり、全次数分布を決定する。
+判別式切断のBuchsbaum構造を用い、両環のregularityが正確に$-21$であることを示す。
+七局所の整パラメータ商は自由階数百四十四と、七で消える二十六方向を持つ。
 四次式の$\alpha_7$不変式環を最小三十生成元・最小三百二十八関係で完全に表示し、
 最小関係の最大重み四百八十四を決定する。
 五変数パラメータ環上の最小自由分解の階数は$30,7,1$、深さは三である。
@@ -259,6 +263,17 @@ Posva \cite[Lemma~2.5.4]{PosvaFoliations}から固定直線の一般点におけ
 これらの特異点の定性的性質を本稿の新規性とせず、
 三十生成元での最小三百二十八関係、具体的な最小加群自由分解、および斉次原点の深さ三の計算と区別する。
 この具体表示の網羅的な先行性確認も未完了である。
+
+純七次式の加群構造については、
+定理\ref{thm:pure-g-minimal-module-resolution}で最小自由分解の全次数付きBetti数を決定する。
+その構造証明は、既に得た群コホモロジーと最小加群生成数に、
+Trungのstandard parameterの判定\cite[Theorem~2.1, Corollary~3.3]{Trung86}、
+正則完備局所環上のBuchsbaum加群の分類
+\cite[Theorem~(1.1)]{GotoNishida88}を適用するものである。
+これらの一般定理を本研究の新規性には数えない。
+具体的なBetti多項式、最小関係の最高根次数六十八、regularity $-21$、
+整パラメータ商とKoszul homologyの七torsionを本稿の計算として明示する。
+本結果の網羅的な先行性確認は未完了であり、代数の全定義関係の決定とも区別する。
 
 \section{既知の複素保型形式環}
 $\mathbf w=(4,10,12,16,18,22,24,28,30,36,42)$とおく。
@@ -7013,6 +7028,322 @@ $\mathcal R^g_V$は$P_V$上有限であり、これらが生成する部分加�
 $P_V$生成族は存在しない。
 \end{proof}
 
+\subsection{判別式切断のBuchsbaum構造と最小自由分解}
+
+以下では根次数を用い、$k=\mathbf F_7$、$\Delta=\Delta_g$、
+\[
+ P=k[H_1,\ldots,H_5,\Delta],\qquad
+ S=k[H_1,\ldots,H_5],\qquad
+ (w_1,\ldots,w_5)=(2,4,6,12,30)
+\]
+と書く。$P$の六変数の次数和は$96$、$S$の五変数の次数和は$54$である。
+$N=k[\Delta]$を$P/(H_1,\ldots,H_5)$と見なし、
+\[
+ D_s=H^1_{(\Delta)}(N)(-s),\qquad
+ (D_s)_d\ne0\ \Longleftrightarrow\ d=s-42n\quad(n\ge1)
+\]
+と置く。局所コホモロジーの台は、$P$加群では$P_+$、
+$S$加群では$\mathfrak n=S_+$とする。
+
+\begin{proposition}\label{prop:pure-g-deficiency-modules}
+$A=A_g$の最高次を除く非零な局所コホモロジーは、$P$加群として
+\[
+ \begin{array}{c|c}
+ i&H^i_{P_+}(A)\\\hline
+ 2&D_1\\
+ 3&D_1\oplus D_7\\
+ 4&D_7\oplus D_8\\
+ 5&D_8\oplus D_{14}
+ \end{array}
+\]
+である。正規化$C=C_g$では$H^i_{P_+}(C)=0$ $(i<3)$であり、
+$3\le i\le5$の表示は$A$と同じである。
+従って
+\[
+ \begin{array}{c|c|c}
+ j&\operatorname{Ext}^j_P(A,P)&\operatorname{Ext}^j_P(C,P)\\\hline
+ 1&N(62)\oplus N(68)&N(62)\oplus N(68)\\
+ 2&N(61)\oplus N(62)&N(61)\oplus N(62)\\
+ 3&N(55)\oplus N(61)&N(55)\oplus N(61)\\
+ 4&N(55)&0
+ \end{array}
+\]
+となり、それより高い$\operatorname{Ext}$は零である。
+特に$A$の最小$P$自由分解の最終項は$P(-55)$である。
+\end{proposition}
+\begin{proof}
+$\mathcal R=\mathcal R^g_V$とする。
+系\ref{cor:pure-g-local-cohomology}の局所コホモロジーは$7$で消えるから、
+$0\to\mathcal R\xrightarrow{7}\mathcal R\to A\to0$より
+$H^2(A)=D_1$および
+\[
+ 0\longrightarrow D_a\longrightarrow H^i(A)
+   \longrightarrow D_b\longrightarrow0,
+ \quad
+ (i,a,b)=(3,1,7),(4,7,8),(5,8,14)
+\]
+を得る。これは最初は短完全列であって、分裂を前提にしない。
+
+$H_1,\ldots,H_5$はtransferなので両端の$D_a,D_b$を殺す。
+従って$H_j$の中項への作用は次数$w_j$の写像$D_b\to D_a$を経由する。
+この写像が非零ならば、次数の台から
+\[
+ w_j\equiv a-b\pmod {42}
+\]
+が必要である。しかし$a-b$の剰余は$36,41,36$であり、
+$2,4,6,12,30$のいずれとも一致しない。
+ここで作用の向きは商$D_b$から部分加群$D_a$へである。
+例えば次数六の作用について、$D_1\to D_7$が次数上可能であることは
+短完全列$0\to D_1\to H^3(A)\to D_7\to0$の分裂を妨げない。
+こうして五つの$H_j$は中項も殺す。
+各$D_a$は次数付き$N$加群として移動したgraded injective hullであるため、
+短完全列は$N$線型に分裂する。その分裂は$P$線型でもある。
+
+$0\to A\to C\to N(-1)\to0$と$\operatorname{depth}C=3$を用いると、
+$3\le i\le5$で$H^i(A)\simeq H^i(C)$を得る。
+次数付き$k$双対を$(-)^\vee$とすると
+$D_s^\vee=N(s-42)$であり、$\omega_P=P(-96)$である。
+次数付き局所双対性から
+\[
+ \operatorname{Ext}^{6-i}_P(A,P)
+   \simeq H^i_{P_+}(A)^\vee(96)
+\]
+を得て、表が従う。
+最後に最小分解$F_\bullet$を双対化すると、
+$\operatorname{Ext}^4_P(A,P)=\operatorname{coker}(F_3^*\to F_4^*)$である。
+最小性よりその正次数イデアルを法とする商は$F_4^*/P_+F_4^*$に等しい。
+$N(55)$は次数$-55$の一元で最小生成されるので$F_4=P(-55)$となる。
+\end{proof}
+
+\begin{lemma}\label{lem:pure-g-discriminant-buchsbaum}
+$W=A/\Delta A$、$W_C=C/\Delta C$と置く。
+$W$の最高次を除く局所コホモロジーは
+\[
+ \begin{array}{c|c|c}
+ q&H^q_{\mathfrak n}(W)&H^q_{\mathfrak n}(W_C)\\\hline
+ 0&0&0\\
+ 1&k(-1)&0\\
+ 2&k(-1)\oplus k(-7)&k(-1)\oplus k(-7)\\
+ 3&k(-7)\oplus k(-8)&k(-7)\oplus k(-8)\\
+ 4&k(-8)\oplus k(-14)&k(-8)\oplus k(-14)
+ \end{array}
+\]
+である。$W_{\mathfrak n}$は五次元Buchsbaum $S_{\mathfrak n}$加群である。
+\end{lemma}
+\begin{proof}
+$A,C$は整域なので$\Delta$は非零因子である。
+$D_s$上の$\Delta$倍写像は全射であり、
+$D_s(-42)\xrightarrow{\Delta}D_s$の核は$k(-s)$である。
+$0\to A(-42)\xrightarrow{\Delta}A\to W\to0$と
+前命題から表を得る。$C$でも同様である。
+特に$W$はgeneralized Cohen--Macaulay加群であり、その不変量は\cite[Lemma~1.5]{Trung86}
+\[
+ I(W_{\mathfrak n})
+ =\sum_{q=0}^4\binom4q\ell(H^q_{\mathfrak n}(W))
+ =4+12+8+2=26
+\]
+となる。
+
+$\operatorname{rank}_S W=144$である。実際、$K=\operatorname{Frac}(S)$とすると、
+$A\otimes_S K$はPID $K[\Delta]$上有限torsion-free、従って階数$144$の自由加群である。
+$\Delta$を法とすれば$\dim_K(W\otimes_S K)=144$を得る。
+$S_{\mathfrak n}$は正則局所環だから、重複度の加法公式より
+$e_{\mathfrak n}(W_{\mathfrak n})=144$である。
+既知の最小源から$\ell(W/\mathfrak nW)=170$なので
+\[
+ \ell(W/\mathfrak nW)-e_{\mathfrak n}(W_{\mathfrak n})=26=I(W_{\mathfrak n}).
+\]
+Trung~\cite[Theorem~2.1]{Trung86}により$H_1,\ldots,H_5$はstandard s.o.p.であり、
+同\cite[Corollary~3.3]{Trung86}によりその生成イデアル$\mathfrak n$は
+$W_{\mathfrak n}$-standardである。これはBuchsbaum性そのものである
+\cite[\S3, p.~13]{Trung86}。
+単に$\mathfrak nH^q_{\mathfrak n}(W)=0$というquasi-Buchsbaum条件から
+Buchsbaum性を推論したのではなく、上の数値等式を用いたことに注意する。
+\end{proof}
+
+\begin{theorem}\label{thm:pure-g-minimal-module-resolution}
+$A_g,C_g$の$P$上の最小自由分解のBetti数は、それぞれ
+\[
+ \bigl(\beta_0(A_g),\ldots,\beta_4(A_g)\bigr)=(170,42,22,7,1),
+ \qquad
+ \bigl(\beta_0(C_g),\ldots,\beta_3(C_g)\bigr)=(166,32,12,2)
+\]
+である。$e_j(t)$を$t^2,t^4,t^6,t^{12},t^{30}$の第$j$基本対称式とし、
+$j<0$または$j>5$では$e_j=0$と置くと、正のhomological degreeにおける
+次数付きBetti多項式は
+\begin{align*}
+ \beta_i^A(t)
+ &=t\,e_{i+1}(t)+(t+t^7)e_{i+2}(t)
+      +(t^7+t^8)e_{i+3}(t)+(t^8+t^{14})e_{i+4}(t),\\
+ \beta_i^C(t)
+ &=(t+t^7)e_{i+2}(t)
+      +(t^7+t^8)e_{i+3}(t)+(t^8+t^{14})e_{i+4}(t)
+ \qquad(i\ge1)
+\end{align*}
+で与えられる。第零多項式は既知の170元の次数分布および
+\[
+ \beta_0^C(t)=\beta_0^A(t)+t-t\,e_1(t)
+\]
+で決まる。
+分解の各項に現れる最大次数は$A_g$で$(69,68,62,61,55)$、
+$C_g$で$(69,68,62,61)$である。
+特に最初の$P$加群関係は正確に42本であり、必要な最高次数は正確に68である。
+\end{theorem}
+\begin{proof}
+まず非次数付きBetti数を決定する。
+五変数正則完備局所環$\bar k[[H_1,\ldots,H_5]]$へ平坦に基底変換する。
+前補題の局所コホモロジーの長さ、最小生成数および階数は変わらず、
+同じ数値等式で基底変換後もBuchsbaum性が成り立つ。
+Goto--Nishida~\cite[Theorem~(1.1), p.~501]{GotoNishida88}によれば、
+この環のindecomposable maximal Buchsbaum加群は剰余体のsyzygy加群である。
+同定理の体の仮定は代数閉、標数$\ne2$であり、今の基底変換はこれを満たす。
+この分類部分は同論文においてGotoの構造定理に帰されている。
+
+$\Omega^j k$を五変数のKoszul分解における第$j$syzygyとする。
+$1\le j\le4$では、最高次を除く局所コホモロジーは第$j$次の$k$のみであり、
+階数は$\binom4{j-1}$、Betti数は$\beta_i(\Omega^j k)=\binom5{i+j}$である。
+$H^0(W)=0$なので零次元直和因子はない。
+またgeneralized Cohen--Macaulay性により、正の次元が五未満の直和因子もない。
+従って、以下は完備化・基底変換後の\emph{非次数付き}加群としての表示である：
+\[
+ W\simeq S^{115}\oplus\Omega^1k
+          \oplus(\Omega^2k)^2\oplus(\Omega^3k)^2\oplus(\Omega^4k)^2.
+\]
+自由部分の階数は$144-(1+2\cdot4+2\cdot6+2\cdot4)=115$である。
+この表示から$W$のBetti数$(170,42,22,7,1)$を得る。
+
+正規化については、$\Delta$が$N(-1)$上も非零因子なので
+\[
+ 0\longrightarrow W\longrightarrow W_C\longrightarrow k(-1)\longrightarrow0
+\]
+が完全である。
+上の非次数付き分解のうち、$\operatorname{Ext}^1_S(k,-)$に寄与するのは
+$\Omega^1k$だけである。他の直和因子の深さは二以上であり、
+$\operatorname{Ext}^1_S(k,\Omega^1k)=k$である。
+後者の非零拡張は$0\to\Omega^1k\to S\to k\to0$で表される。
+$\operatorname{depth}W_C=2$だから拡張は非零であり、従って
+\[
+ W_C\simeq S^{116}\oplus(\Omega^2k)^2
+                      \oplus(\Omega^3k)^2\oplus(\Omega^4k)^2
+\]
+を得る。これにより$(166,32,12,2)$が従う。
+ここまでの表示から、元の次数付き$S$加群、まして$P$加群が同じ形に分裂することは
+主張しない。
+
+次に次数分布を決定する。$M=W$または$W_C$とし、
+Koszul複体$K_\bullet(H_1,\ldots,H_5;S)$と
+$\mathfrak n$に関する\v{C}ech複体の二重複体を考える。
+Koszulホモロジーは$\mathfrak n$で消えるので、Koszul側を先に取るspectral sequenceは
+\v{C}ech次数零に集中し、全次数$-i$のabutmentは
+$\operatorname{Tor}^S_i(M,k)$である。
+他方のspectral sequenceは
+\[
+ E_2^{-p,q}=H_p(K_\bullet;H^q_{\mathfrak n}(M))
+\]
+を持つ。$q<5$の局所コホモロジーは$\mathfrak n$で消えるので
+\[
+ E_2^{-p,q}=H^q_{\mathfrak n}(M)\otimes_k(K_p\otimes_S k)
+ \quad(q<5).
+\]
+$i\ge1$の全次数$-i$では$p=i+q\le5$、従って$q<5$である。
+最高次局所コホモロジーはこの対角線に現れない。
+よって$\operatorname{Tor}^S_i(M,k)$は、次数付きベクトル空間として
+\[
+ \bigoplus_{q=0}^{5-i}
+ H^q_{\mathfrak n}(M)\otimes_k(K_{i+q}\otimes_S k)
+\]
+の部分商をassociated gradedに持つ。
+前半で求めた非次数付きBetti数は、この直和の次元と等しい。
+従ってこの対角線では全次元を保存し、どの次数にも相殺は生じない。
+前補題の局所コホモロジーの次数を代入すれば、表示したBetti多項式を得る。
+これは次数付きの直和分解定理を追加仮定しない議論である。
+
+$\Delta$が$A,C$上非零因子であることから、最小$P$自由分解を$\Delta$で割った複体は
+$W,W_C$の最小$S$自由分解となる。従って同じ次数付きBetti数が$P$上でも成り立つ。
+最後に$C/A=N(-1)$のHilbert級数と正のBetti多項式を比較すると
+$\beta_0^C=\beta_0^A+t-te_1$を得る。
+最大次数はこれらの多項式から直接読み取れる。
+\end{proof}
+
+\begin{corollary}\label{cor:pure-g-exact-regularity}
+根次数による局所コホモロジーregularityは
+\[
+ \operatorname{reg}(A_g)=\operatorname{reg}(C_g)=-21
+\]
+である。また$A_g,C_g$はいずれも$P$加群として$P(-69)$を直和因子に持つ。
+\end{corollary}
+\begin{proof}
+$\operatorname{reg}P=6-96=-90$である。
+前定理の最小分解と局所コホモロジーの長完全列から
+\[
+ \operatorname{reg}A_g
+ \le\max\{69-90,68-90-1,62-90-2,61-90-3,55-90-4\}
+ =-21
+\]
+を得る。$C_g$についても同じ上界である。
+第零自由加群には次数69の生成元が一つあり、最初の関係の次数はすべて68以下である。
+従って第一微分のその座標は零であり、$P(-69)$が直和因子として残る。
+そのregularityは$69-90=-21$なので、逆向きの不等式を得る。
+\end{proof}
+
+
+\begin{corollary}\label{cor:pure-g-resolution-tail}
+$A_g$の最小$P$自由分解の末尾は、次数付き基底を適切に選べば
+\[
+ P(-55)\xrightarrow{d_4}
+ P(-25)\oplus P(-43)\oplus P(-49)\oplus P(-51)
+ \oplus P(-53)\oplus P(-55)\oplus P(-61)
+\]
+において
+\[
+ d_4=\begin{pmatrix}H_5&H_4&H_3&H_2&H_1&0&0\end{pmatrix}^{\mathsf T}
+\]
+と書ける。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:pure-g-deficiency-modules}から
+$\operatorname{coker}(d_4^*)=P/(H_1,\ldots,H_5)(55)$であり、
+従って$\operatorname{im}(d_4^*)=(H_1,\ldots,H_5)P(55)$である。
+最後の二つの座標における$d_4$の成分は、
+それぞれ次数零の最小性と負の次数から零となる。
+残りの五成分は$(H_1,\ldots,H_5)$の最小斉次生成系である。
+このイデアルの最小次数付き自由被覆の一意性により、
+最初の五つの自由直和因子の基底を取り替えれば、
+その成分は順に$H_5,H_4,H_3,H_2,H_1$となる。
+\end{proof}
+
+\begin{remark}\label{rem:pure-g-resolution-parity}
+$P$のパラメータ次数は全て偶数なので、根次数の偶奇による分解
+\[
+ A_g=A_g^{\mathrm{ev}}\oplus A_g^{\mathrm{odd}},\qquad
+ C_g=C_g^{\mathrm{ev}}\oplus C_g^{\mathrm{odd}}
+\]
+は実際の$P$加群の直和分解である。
+$C_g/A_g=k[\Delta_g](-1)$は奇次数に集中するから
+$A_g^{\mathrm{ev}}=C_g^{\mathrm{ev}}$であり、最小Betti数は
+\[
+ \begin{array}{c|c|c|c}
+ \text{加群}&\text{Betti数}&P\text{上の階数}&\text{深さ}\\\hline
+ A_g^{\mathrm{ev}}=C_g^{\mathrm{ev}}&(78,7,1)&72&4\\
+ A_g^{\mathrm{odd}}&(92,35,21,7,1)&72&2\\
+ C_g^{\mathrm{odd}}&(88,25,11,2)&72&3
+ \end{array}
+\]
+となる。具体的には共通の偶数部分の正のBetti多項式は
+\[
+ \beta_1^{\mathrm{ev}}(t)=t^8e_4(t)+(t^8+t^{14})e_5(t),
+ \qquad \beta_2^{\mathrm{ev}}(t)=t^{62}
+\]
+である。
+これらは前定理の多項式を次数の偶奇で分けた結果であり、
+第零項は170元の既知の次数分布と$\beta_0^C=\beta_0^A+t-te_1$から従う。
+階数はBetti数の交代和、深さはAuslander--Buchsbaum公式で得られる。
+従って今後の係数作用の計算は、偶数次数の不変式が各部分を保ち、
+奇数次数の不変式が両部分を交換するという二つのブロックに分けられる。
+この観察は、判別式切断から元の$P$加群の全面的なKoszul直和分解を
+推論するものではない。
+\end{remark}
+
 \begin{corollary}\label{cor:pure-g-minimal-P-kernel-source}
 上の最小族の次数を$d_1,\ldots,d_{170}$とし
 \[
@@ -7021,20 +7352,74 @@ $P_V$生成族は存在しない。
  \longrightarrow A_g\longrightarrow0
 \]
 と置く。このとき$\operatorname{rank}_P\mathcal K_P=26$であり、
-$\mathcal K_P$は根次数九十一以下で生成される。
+$\mathcal K_P$の最小生成数は四十二、最高最小生成根次数は正確に六十八である。
 \end{corollary}
 \begin{proof}
-階数は$170-144=26$である。
-生成次数の上界は、定理\ref{thm:pure-g-relation-degree-bound}で用いた評価
-\[
-                \max\deg\operatorname{Tor}_1^P(k,A_g)\le91
-\]
-を、今回得た最小$P$加群表示に適用すればよい。
+階数は$170-144=26$である。残りは
+定理\ref{thm:pure-g-minimal-module-resolution}の第一Betti多項式から従う。
 \end{proof}
 
-\begin{corollary}\label{cor:pure-g-parameter-quotient-torsion}
+\begin{remark}\label{rem:pure-g-explicit-resolution-certificate}
+最小自由分解の微分係数は
+\texttt{scripts/verify\_e12\_pure\_g\_module\_syzygies.py}
+の\texttt{--resolution}で再生成できる。
+単位と全千八留数の処理において、最小源への変換係数を保持し、
+像の全pairを事前上界九十一まで処理する。
+全ての零剰余と冗長な源の関係を最小化すると四十二本を得る。
+四十二本の先頭項錐のHilbert分子は、
+最小源の分子から$A_g$の既知分子を引いたものと全次数で一致する。
+従って核側は全Gr\"obner基底である。
+他方、像側の二百三十九ベクトルの先頭項分子は全Hilbert分子と一致せず、
+これを全像Gr\"obner基底とは呼ばない。
+
+同じ変換追跡を高次へ繰り返すと、次の最小源は順に二十二、七、一、零となる。
+各段階で全変換係数の元の列への代入、全関係の零への代入、
+隣接する微分の合成が零であることを多項式環上で検査する。
+高次では像・核とも先頭項錐の全Hilbert分子が一致する。
+各微分の成分は$P_+$に属するので分解は最小である。
+生成元・係数・全次数表をJSONへ出力し、大きな再生成出力自体は通常の追跡資産としない。
+この計算的証明書は、前定理のBuchsbaum構造による証明と一致する。
+形式証明器による検証ではない。
+\end{remark}
+
+\begin{lemma}\label{lem:transfer-parameter-torsion}
+$V$を一様化元$\pi$を持つ離散付値環、$S$を$V$代数とする。
+$S$加群$M,F$の間に$S$線形写像
+\[
+ M\xrightarrow{\iota}F\xrightarrow{\tau}M,
+ \qquad \tau\iota=\pi\operatorname{id}_M
+\]
+があると仮定する。$\mathfrak a\subset S$が
+$F/\mathfrak aF$を$V$上torsion-freeにするイデアルならば、
+\[
+ \pi\operatorname{Tors}_V(M/\mathfrak aM)=0.
+\]
+さらに$F$が$S$上平坦ならば、任意の$S$加群$N$と$i>0$について
+\[
+             \pi\operatorname{Tor}_i^S(M,N)=0
+\]
+である。
+\end{lemma}
+\begin{proof}
+$Q=M/\mathfrak aM$、$E=F/\mathfrak aF$とし、誘導写像を
+$j:Q\to E$、$t:E\to Q$と書く。$tj=\pi\operatorname{id}_Q$である。
+$E$は$V$上torsion-freeなので$\operatorname{Tors}_VQ\subset\ker j$、
+一方$tj=\pi$より$\ker j$は$\pi$で消える。
+従って$\operatorname{Tors}_VQ=\ker j$であり、最初の結論を得る。
+後半では$\operatorname{Tor}_i^S(-,N)$を二つの写像へ適用する。
+その合成は$\pi$倍であり、平坦性から零加群
+$\operatorname{Tor}_i^S(F,N)$を経由する。
+\end{proof}
+
+\subsubsection{整パラメータ商と留数行列のSmith型}
+
+\begin{corollary}\label{cor:pure-g-parameter-quotient-torsion}\label{cor:pure-g-parameter-torsion-exponents}
 有限$V$加群$\mathcal R^g_V/(H_1,\ldots,H_6)$は、
-自由階数百四十四と、ちょうど二十六個の非零な$7$primary巡回因子を持つ。
+次数を忘れれば
+\[
+ \mathcal R^g_V/(H_1,\ldots,H_6)\simeq V^{144}\oplus(\mathbb F_7)^{26}
+\]
+となる。自由部分の分裂は標準的なものを主張しない。
 そのtorsion因子の根次数は、
 \[
 \begin{gathered}
@@ -7042,7 +7427,7 @@ $\mathcal K_P$は根次数九十一以下で生成される。
  45,47,50,51,53,55,56,58,60,68
 \end{gathered}
 \]
-が各一個、十九と四十三が各二個である。各巡回因子の七進指数は未計算である。
+が各一個、十九と四十三が各二個である。全ての非零torsion巡回因子の七進指数は一である。
 \end{corollary}
 \begin{proof}
 標数零では$\mathcal R^g_{\mathbf Q}$は多項式環であり、
@@ -7052,8 +7437,138 @@ $\mathcal K_P$は根次数九十一以下で生成される。
 各次数で離散付値環$V$上の有限加群の構造定理を用いれば、
 この二つの次元の差が非零な$7$primary巡回因子の個数となる。
 差を各次数で取ると表示した表を得て、総数は$170-144=26$である。
+一根固定環への包含と七根に関する相対transferは$P_V$線形で、合成は七倍である。
+補題\ref{lem:pure-g-trace-parameters}により、一根環は$P_V$上自由であり、
+パラメータ商も$V$上自由である。補題\ref{lem:transfer-parameter-torsion}を適用すれば、
+パラメータ商の全torsionが七で消える。従って二十六個の指数は全て一である。
 この加群商のtorsionと、前系の核の階数二十六は異なる不変量である。
 \end{proof}
+
+\begin{proposition}\label{prop:pure-g-parameter-embedding-smith}
+$Q=\mathcal R^g_V/(H_1,\ldots,H_6)$、
+$F=(E_g\otimes_B V)/(H_1,\ldots,H_6)(E_g\otimes_B V)\simeq V^{1008}$と置き、
+包含から誘導される写像を$j:Q\to F$とする。
+このとき
+\[
+ \ker j\simeq(\mathbb F_7)^{26},\qquad
+ \operatorname{coker}j\simeq V^{864}\oplus(\mathbb F_7)^{31}
+\]
+であり、これらは次数を忘れた$V$加群の同型である。
+七を法とした$j$の階数は百十三、核の次元は五十七である。
+
+また、留数の誘導写像
+\[
+ L_0:F\longrightarrow F,\qquad \deg L_0=-6
+\]
+の$V$上のSmith型は、単元が百十二個、七が三十二個、零が八百六十四個である。
+\end{proposition}
+\begin{proof}
+相対transferの誘導写像$t:F\to Q$に対し$tj=7$であるから、
+前補題の証明は$\ker j=\operatorname{Tors}_VQ$も与える。
+これは前系で求めた二十六次元の$\mathbb F_7$空間である。
+
+$j(Q)$の$F$内での飽和を$L$とする。
+$x\in L$ならば、ある非零$a\in V$と$q\in Q$に対し$ax=j(q)$となる。
+従って
+\[
+ a\bigl(jt(x)-7x\bigr)=jtj(q)-7j(q)=0.
+\]
+$F$は$V$上torsion-freeなので$jt(x)=7x$、従って$7x\in j(Q)$である。
+これで$\operatorname{Tors}_V(\operatorname{coker}j)$も七で消える。
+$j\otimes_V\mathbb Q$は$t/7$による左逆を持つので、
+$\operatorname{rank}_Vj(Q)=144$、余核の自由階数は$1008-144=864$となる。
+
+標数七では$A_g=P+\lambda(E_g/7E_g)$である。
+パラメータを零にした留数行列の階数は百十二であり、
+その像は正次数の導手の像なので次数零の単位を含まない。
+従って$j\otimes_V\mathbb F_7$の階数は$112+1=113$である。
+余核の七を法とする次元$1008-113=895$と自由階数$864$の差は三十一である。
+また$\dim_{\mathbb F_7}(Q/7Q)=170$だから、核の次元は
+$170-113=57=26+31$となる。
+
+最後に$L_0$の像は$\mathbb Q$上で$j(Q\otimes\mathbb Q)$に一致する。
+実際、留数は不変式線形で$\lambda(c_6)=7$を満たすので、
+七を反転すると全ての不変式が留数の像になる。
+$x$が$\operatorname{im}L_0$の飽和に属すれば、前段落と同じ理由で
+$jt(x)=7x$である。一方、trace--residue恒等式は$F$上でも
+\[
+                  jt=L_0\circ m_{c_6}
+\]
+を与えるので$7x\in\operatorname{im}L_0$となる。
+従って$\operatorname{coker}L_0$のtorsionは七で消える。
+$\mathbb Q$上の階数は百四十四、七を法とした階数は百十二なので、
+非単元の非零Smith因子は$144-112=32$個であり、全て七である。
+\end{proof}
+
+\begin{proposition}\label{prop:pure-g-integral-parameter-homology}
+整パラメータKoszul homologyを
+\[
+ \mathsf H_i=H_i\bigl(K_\bullet(H_1,\ldots,H_6;\mathcal R^g_V)\bigr)
+     =\operatorname{Tor}^{P_V}_i(\mathcal R^g_V,V)
+\]
+と書く。全ての$i>0$について$7\mathsf H_i=0$である。
+さらに$\mathsf H_i=0$ $(i\ge4)$、$\mathsf H_3\ne0$である。
+
+$b_i(t)$を$\operatorname{Tor}_i^P(A_g,k)$の次数別次元、
+$h_i(t)$を$i>0$では$\mathsf H_i$の次数別次元、$i=0$では
+$\operatorname{Tors}_V\mathsf H_0$の次数別次元とする。
+このとき$h_0(1)=26$であり
+\[
+\begin{aligned}
+ b_0(t)&=F(t)+h_0(t),\\
+ b_1(t)&=h_0(t)+h_1(t),&
+ b_2(t)&=h_1(t)+h_2(t),\\
+ b_3(t)&=h_2(t)+h_3(t),&
+ b_4(t)&=h_3(t).
+\end{aligned}
+\]
+定理\ref{thm:pure-g-minimal-module-resolution}を代入すると
+\[
+ (\dim_k\mathsf H_1,\dim_k\mathsf H_2,\dim_k\mathsf H_3)=(16,6,1)
+\]
+であり、次数分布は
+\begin{align*}
+ h_3(t)&=t^{55},\\
+ h_2(t)&=t^{25}+t^{43}+t^{49}+t^{51}+t^{53}+t^{61},\\
+ h_1(t)&=t^{13}+t^{19}+t^{21}+t^{23}+t^{31}+t^{37}+t^{39}+t^{41}\\
+       &\quad+t^{45}+t^{47}+2t^{49}+t^{55}+t^{57}+t^{59}+t^{62}
+\end{align*}
+となる。これにより整パラメータKoszul homologyは全次数で決まる。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:transfer-parameter-torsion}を$N=V=P_V/(H_1,\ldots,H_6)$へ
+適用すると$i>0$で$7\mathsf H_i=0$を得る。
+有限生成性と$\mathcal R^g_V\otimes\mathbb Q$のパラメータ列の正則性により、
+$i>0$の$\mathsf H_i$は有限次元の$k=\mathbb F_7$空間である。
+
+Koszul複体の各項は$V$上torsion-freeなので、七を法とする普遍係数列は
+\[
+ 0\longrightarrow \mathsf H_i\otimes_V k
+ \longrightarrow\operatorname{Tor}_i^P(A_g,k)
+ \longrightarrow\operatorname{Tor}_1^V(\mathsf H_{i-1},k)
+ \longrightarrow0
+ \qquad(i\ge1)
+\]
+となる。これは根次数を保つ。
+$\mathsf H_0$の自由部分は右端の$\operatorname{Tor}_1$へ寄与せず、
+その他の全項は七で消えるから、表示した次数別の等式を得る。
+系\ref{cor:pure-g-local-cohomology}の深さ二と
+六変数多項式環$P$上のAuslander--Buchsbaum公式から
+$\operatorname{pd}_P A_g=4$である。
+従って$i\ge5$の普遍係数列より$\mathsf H_i=\mathsf H_{i-1}=0$となり、
+$\mathsf H_i=0$ $(i\ge4)$を得る。
+$b_4\ne0$かつ$b_4=h_3$なので$\mathsf H_3\ne0$である。
+\end{proof}
+
+\begin{remark}
+二十六個は整パラメータ商自身のtorsion、三十一個は包含$j$の余核のtorsion、
+三十二個は特殊化した留数行列$L_0$の非単元Smith因子の個数である。
+これらを、$P$加群表示核の階数二十六、または
+百五変数代数表示の関係の非分解商に現れる$7,49,343$-torsionと混同しない。
+今回の指数一の結論は相対transferと一根環の$P_V$自由性から従い、
+整数係数の千八行列を展開してSmith標準形を直接計算した結果ではない。
+\end{remark}
+
 
 全百七十元の添字と全次数分布は
 \texttt{scripts/verify\_e12\_pure\_g\_module\_generators.py}
@@ -10911,6 +11426,18 @@ SIAM J. Comput. \textbf{19} (1990), no.~4, 750--773.
 DOI: \href{https://doi.org/10.1137/0219053}{10.1137/0219053}.
 確認箇所: Corollary~8.3, p.~773（任意の体・任意の単項式順序での通常次数上界）.
 
+
+\bibitem{Trung86}
+Ng\^o Vi\^et Trung,
+\emph{Toward a theory of generalized Cohen--Macaulay modules},
+Nagoya Math. J. 102 (1986), 1--49.
+\url{https://doi.org/10.1017/S0027763000000416}.
+
+\bibitem{GotoNishida88}
+Shiro Goto and Kohji Nishida,
+\emph{Rings with only finitely many isomorphism classes of indecomposable maximal Buchsbaum modules},
+J. Math. Soc. Japan 40 (1988), 501--518.
+\url{https://doi.org/10.2969/jmsj/04030501}.
 
 \end{thebibliography}
 \end{document}
