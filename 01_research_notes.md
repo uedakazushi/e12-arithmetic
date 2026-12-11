@@ -92,7 +92,7 @@ P=k[H1,…,H6]上でA_g=R^g/7の最小生成数は170、最高根次数69・そ�
 
 \[
 \begin{aligned}
-\beta_i^A(t)&=t e_{i+1}+(t+t^7)e_{i+2}+(t^7+t^8)e_{i+3}+(t^8+t^{14})e_{i+4},\
+\beta_i^A(t)&=t e_{i+1}+(t+t^7)e_{i+2}+(t^7+t^8)e_{i+3}+(t^8+t^{14})e_{i+4},\\
 \beta_i^C(t)&=(t+t^7)e_{i+2}+(t^7+t^8)e_{i+3}+(t^8+t^{14})e_{i+4}.
 \end{aligned}
 \]
@@ -106,6 +106,10 @@ P=k[H1,…,H6]上でA_g=R^g/7の最小生成数は170、最高根次数69・そ�
 下位局所コホモロジーのP線形分裂には注意が要る。D_s=H¹_(Δ)(k[Δ])(-s)とすると短完全列の端は(D1,D7),(D7,D8),(D8,D14)。H_jの作用は商から部分加群へ向かうので必要剰余は36,41,36 mod42であり、パラメータ次数2,4,6,12,30には一致しない。D1→D7の次数6写像を反対向きの拡張に使ってはいけない。詳細は `prop:pure-g-deficiency-modules`。
 
 一次資料はNgô Việt Trung, *Toward a theory of generalized Cohen–Macaulay modules*, Nagoya Math. J.102 (1986),1–49, [DOI](https://doi.org/10.1017/S0027763000000416), Lemma1.5・Theorem2.1・Corollary3.3・§3、およびGoto–Nishida, *Rings with only finitely many isomorphism classes of indecomposable maximal Buchsbaum modules*, J. Math. Soc. Japan40 (1988),501–518, [DOI](https://doi.org/10.2969/jmsj/04030501), Theorem(1.1)。後者の体の仮定は代数閉・標数≠2であり、そのため先に平坦基底変換する。一般分類を本研究の新規性に数えず、今回の具体的Betti多項式の網羅的な先行性確認は未完とする。
+
+V-flatnessと次数付きNakayamaにより、R^g_Vの最小P_V自由分解も同じBetti数・同じ全次数分布を持つ（主稿 `cor:pure-g-integral-minimal-module-resolution`）。これは整微分係数の全計算とは区別する。最小性は(7,H)に関してであり、7の倍数の次数零成分を許す。正規化完全列のTor接続写像は全て単射となり、正のTorからt e_(i+1)に対応するKoszul部分が除かれる（`cor:pure-g-normalization-tor`）。
+
+相対transferは任意のNに対して正のExt_(P_V)(R^g_V,N)も7で殺す。最終余核のmod7基底変換によりExt⁴_(P_V)(R^g_V,P_V)=P_V/(7,H1,…,H5)(55)であり、整分解の最後の微分は(H5,H4,H3,H2,H1,7,0)ᵀと正規化できる（`cor:pure-g-integral-resolution-tail`）。最後の自由項はP_V(-55)、その直前の次数は25,43,49,51,53,55,61。標数7では第六成分が消えるため、算術的な7が最後の微分に直接現れる。これは適切な基底での標準形であり、固定した全源に対する整微分行列を全展開したものではない。
 
 ### 整パラメータ商の全Smith指数とKoszul homology
 
@@ -536,4 +540,4 @@ Elmer arXiv:1503.07797v3 Theorem1.4に記載されたAlmkvist–Fossumの対称�
 
 全Hermite・導手・30/105生成元の既存四検算と再現資産も保持する。純g105元の根次数61までの完全実行は前版で約526秒、315 Hilbertイデアルの軽量モードも別実行でPASSしている。これと今回の根次数24以下の関係イデアル計算は異なる検証である。
 
-R・R^g・C_gの全定義関係の係数と最小関係本数、全Rの最小生成系とeの値、最小飽和停止段数、高次数54torsion方向の指数、網羅的新規性調査は未完了。K/Tの最小328/358関係、pure-g正規化65元・導手64元、最適関係次数110、全混合環の十二周期・Cを含む全層の深さ・非CM locus・最高次を除く頂点局所コホモロジーは確定した。22留数持上げ、全正規化差、導手商、全Veroneseとcoarse Projの正規性も保持する。形式証明器とVS Code UIは未使用。留数行列の全係数とgeneric rank144は確定したが、そのP核は未計算である。組版・GitHub反映の状態はREADMEを参照する。
+R・R^g・C_gの全定義関係の係数と最小関係本数、全Rの最小生成系とeの値、最小飽和停止段数、高次数54torsion方向の指数、網羅的新規性調査は未完了。K/Tの最小328/358関係、pure-g正規化65元・導手64元、最適関係次数110、全混合環の十二周期・Cを含む全層の深さ・非CM locus・最高次を除く頂点局所コホモロジーは確定した。22留数持上げ、全正規化差、導手商、全Veroneseとcoarse Projの正規性も保持する。形式証明器とVS Code UIは未使用。留数行列の全係数とgeneric rank144、P核の最小42元、全自由分解のBetti数(170,42,22,7,1)と全微分係数を確定した。C_gのBetti数(166,32,12,2)、両環のreg=−21、整パラメータ商の26因子の指数一も証明した。十係数作用・代数関係の全係数は残る。組版・GitHub反映の状態はREADMEを参照する。

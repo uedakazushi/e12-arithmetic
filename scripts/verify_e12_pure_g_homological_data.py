@@ -16,8 +16,12 @@ checks exact field ranks, including the added unit.  Its integral Smith
 interpretation uses the manuscript's transfer/saturation proof.
 --resolution compares a saved coefficient certificate with the theoretical
 Betti tables, coefficient hashes, homogeneity, and minimal entries.  It
-does not repeat substitution into the original polynomial residue matrix;
-that is the task of verify_e12_pure_g_module_syzygies.py.
+does not by itself repeat substitution into the original residue matrix.
+--verify-compositions requires both inputs and independently checks all
+polynomial differential compositions, higher image-GB transformations,
+and full leading-cone Hilbert numerators.  It uses scalar polynomials in
+six parameter variables with free-module positions stored separately,
+and never imports the producer's composition or Groebner routines.
 
 Dependencies are the existing generator helper (python-flint and SymPy).
 The optional matrix input is a reproducible build output, not source data.
@@ -27,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from functools import lru_cache
 import gzip
 import hashlib
 from itertools import combinations, product
@@ -287,12 +292,206 @@ def compare_resolution(path, data):
     }
 
 
+def verify_compositions(matrix_path, resolution_path, data):
+    """Independent exact polynomial audit, with known source generation.
+
+    Mathematical inputs are the established generation by the170 source
+    columns and H_A=1/product_{d=2}^7(1-t^d).  The leading-cone checks then
+    certify exactness of the displayed differential matrices inductively.
+    """
+    from collections import defaultdict
+    from flint import nmod_mpoly_ctx
+
+    start = monotonic()
+    scalar = nmod_mpoly_ctx.get(tuple('X'+str(i) for i in range(1, 7)), 7, 'lex')
+    zero = scalar.constant(0)
+
+    @lru_cache(None)
+    def exponent(code):
+        answer = []
+        for _ in range(6):
+            answer.append(code % 64)
+            code //= 64
+        assert code == 0
+        return tuple(answer)
+
+    def degree(e):
+        return sum(w*a for w, a in zip(PARAMETER_DEGREES, e))
+
+    def native_vector(record, shifts, minimal=False):
+        pieces = defaultdict(dict)
+        for position, code, coefficient in record['terms']:
+            assert 0 <= position < len(shifts) and 0 < coefficient < 7
+            if minimal:
+                assert code > 0
+            e = exponent(code)
+            assert shifts[position]+degree(e) == record['degree']
+            assert e not in pieces[position]
+            pieces[position][e] = coefficient
+        return {i: scalar.from_dict(terms) for i, terms in pieces.items()}
+
+    def apply(columns, vector):
+        # Positions are dictionary keys.  Only scalar P-polynomials are
+        # multiplied; no position variable can enter a product.
+        answer, products = {}, 0
+        for i, coefficient in vector.items():
+            assert i < len(columns)
+            for row, value in columns[i].items():
+                total = answer.get(row, zero)+coefficient*value
+                if total:
+                    answer[row] = total
+                else:
+                    answer.pop(row, None)
+                products += 1
+        return answer, products
+
+    def zero_composition(left, right, name):
+        products = 0
+        for j, column in enumerate(right):
+            value, count = apply(left, column)
+            assert not value, (name, j)
+            products += count
+        print('PASS:', name, 'zero columns', len(right), flush=True)
+        return {'columns': len(right), 'scalar_polynomial_products': products}
+
+    def transformations(columns, lifts, images, name):
+        assert len(lifts) == len(images)
+        products = 0
+        for j, (lift, image) in enumerate(zip(lifts, images)):
+            value, count = apply(columns, lift)
+            assert value == image, (name, j)
+            products += count
+        return {'transformations': len(lifts), 'scalar_polynomial_products': products}
+
+    def leading_hilbert(records, shifts):
+        # Direct subset inclusion-exclusion, independent of the producer's
+        # incremental LCM-union implementation.  This certificate needs
+        # at most four minimal leading monomials in a fixed position.
+        groups = defaultdict(set)
+        for record in records:
+            position, power = max((i, exponent(code)) for i, code, _ in record['terms'])
+            groups[position].add(power)
+        numerator, max_group = Counter(), 0
+        for position, monomials in groups.items():
+            minimal = [a for a in monomials if not any(
+                a != b and all(x <= y for x, y in zip(b, a)) for b in monomials)]
+            max_group = max(max_group, len(minimal))
+            assert len(minimal) <= 12
+            for length in range(1, len(minimal)+1):
+                for subset in combinations(minimal, length):
+                    lcm = tuple(max(e[i] for e in subset) for i in range(6))
+                    numerator[shifts[position]+degree(lcm)] += (-1)**(length+1)
+        return clean(numerator), max_group
+
+    raw = resolution_path.read_bytes()
+    saved = json.loads(raw)
+    assert saved['complete_minimal_resolution']
+    assert saved['residue_matrix_sha256'] == EXPECTED_MATRIX_SHA256
+    assert [s['homological_degree'] for s in saved['higher_resolution_stages']] == [2, 3, 4, 5]
+    shifts0 = [int(d) for d, _ in saved['source_generators']]
+    assert len(shifts0) == 170 and saved['source_generators'][0] == [0, 'unit']
+    selected = {tuple(label): i for i, (_, label) in
+                enumerate(saved['source_generators']) if label != 'unit'}
+    assert len(selected) == 169
+    root_degree = lambda e: sum((i+1)*a for i, a in enumerate(e))
+    box = sorted(product(*(range(n) for n in (2, 2, 2, 3, 6, 7))),
+                 key=lambda e: (root_degree(e), e))
+    box_shifts = [root_degree(e) for e in box]
+    original_columns = [None]*170
+    original_columns[0] = {0: scalar.constant(1)}
+    digest, seen = hashlib.sha256(), set()
+    opener = gzip.open if str(matrix_path).endswith('.gz') else open
+    with opener(matrix_path, 'rb') as inp:
+        header = json.loads(next(inp))
+        assert header['complete'] and header['columns'] == 1008
+        for line in inp:
+            digest.update(line)
+            record = json.loads(line)
+            e = tuple(record['input'])
+            assert e not in seen
+            seen.add(e)
+            if e in selected:
+                i = selected[e]
+                record['degree'] = shifts0[i]
+                original_columns[i] = native_vector(record, box_shifts)
+    assert len(seen) == 1008 and digest.hexdigest() == EXPECTED_MATRIX_SHA256
+    assert all(vector for vector in original_columns)
+
+    records = saved['relation_coefficients']
+    differential = [native_vector(r, shifts0, True) for r in records]
+    checks = {'d0_d1': zero_composition(original_columns, differential, 'd0*d1')}
+    expected_image = combine((1, Counter(shifts0)), (-1, data['A_Hilbert_numerator']))
+    first_gb = saved['kernel_groebner_vectors']
+    first_numerator, size = leading_hilbert(first_gb, shifts0)
+    assert first_numerator == expected_image
+    assert first_numerator == {int(d): n for d, n in saved['kernel_hilbert_numerator'].items()}
+    same_first_basis = first_gb == saved['higher_resolution_stages'][0]['image_groebner_vectors']
+    if not same_first_basis:
+        checks['first_kernelGB'] = zero_composition(original_columns,
+            [native_vector(r, shifts0, True) for r in first_gb], 'first_kernelGB')
+    # If the bases agree, the following stage2 image-lift check certifies
+    # every first-kernel GB vector as a combination of the42 relations.
+    cones = [{'name': 'first_kernel', 'vectors': len(first_gb),
+              'max_minimal_leads_in_position': size, 'full_numerator_match': True}]
+    ambient_shifts = shifts0
+    current_shifts = [int(r['degree']) for r in records]
+    lift_checks = []
+    for stage in saved['higher_resolution_stages']:
+        i = stage['homological_degree']
+        image_records = stage['image_groebner_vectors']
+        image_vectors = [native_vector(r, ambient_shifts) for r in image_records]
+        image_lifts = [native_vector(r, current_shifts) for r in stage['image_groebner_lifts']]
+        lift_checks.append(transformations(differential, image_lifts, image_vectors,
+                                          'stage'+str(i)+'_image_lifts'))
+        image_numerator, size = leading_hilbert(image_records, ambient_shifts)
+        assert image_numerator == expected_image
+        assert image_numerator == {int(d): n for d, n in stage['image_hilbert_numerator'].items()}
+        cones.append({'name': 'stage'+str(i)+'_image', 'vectors': len(image_records),
+                      'max_minimal_leads_in_position': size, 'full_numerator_match': True})
+        expected_kernel = combine((1, Counter(current_shifts)), (-1, expected_image))
+        kernel_records = stage['kernel_groebner_vectors']
+        kernel_numerator, size = leading_hilbert(kernel_records, current_shifts)
+        assert kernel_numerator == expected_kernel
+        assert kernel_numerator == {int(d): n for d, n in stage['kernel_hilbert_numerator'].items()}
+        cones.append({'name': 'stage'+str(i)+'_kernel', 'vectors': len(kernel_records),
+                      'max_minimal_leads_in_position': size, 'full_numerator_match': True})
+        next_records = stage['relation_coefficients']
+        next_differential = [native_vector(r, current_shifts, True) for r in next_records]
+        name = 'd'+str(i-1)+'_d'+str(i)
+        checks[name] = zero_composition(differential, next_differential, name)
+        checks['stage'+str(i)+'_kernelGB'] = zero_composition(differential,
+            [native_vector(r, current_shifts, True) for r in kernel_records],
+            'stage'+str(i)+'_kernelGB')
+        ambient_shifts, current_shifts = current_shifts, [int(r['degree']) for r in next_records]
+        differential, expected_image = next_differential, expected_kernel
+    assert not differential and not expected_image
+    print('PASS: all polynomial compositions, image-GB lifts, and full kernel numerators.', flush=True)
+    return {
+        'certificate_sha256': hashlib.sha256(raw).hexdigest(),
+        'residue_matrix_sha256': digest.hexdigest(),
+        'module_positions_stored_separately_from_scalar_polynomials': True,
+        'producer_verification_routines_imported': False,
+        'differential_compositions': checks,
+        'higher_image_GB_transformations': lift_checks,
+        'actual_leading_cone_Hilbert_checks': cones,
+        'first_kernel_GB_equals_verified_stage2_image_GB': same_first_basis,
+        'terminal_kernel_zero': True,
+        'mathematical_inputs': ['the established170-source generates A_g',
+                                'H_A=1/product_{d=2}^7(1-t^d)'],
+        'seconds': round(monotonic()-start, 3),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--matrix', type=Path)
     parser.add_argument('--resolution', type=Path)
+    parser.add_argument('--verify-compositions', action='store_true',
+                        help='independently verify full polynomial coefficient certificate')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
+    if args.verify_compositions and not (args.matrix and args.resolution):
+        parser.error('--verify-compositions requires both --matrix and --resolution')
     start = monotonic()
     result = homological_data()
     print('PASS: weighted A/C Betti tables, Euler identities, and UCT profiles.')
@@ -305,6 +504,9 @@ def main():
     if args.resolution:
         result['resolution_comparison'] = compare_resolution(args.resolution, result)
         print('PASS: saved coefficient certificate agrees with the weighted tables.')
+    if args.verify_compositions:
+        result['independent_polynomial_certificate'] = verify_compositions(
+            args.matrix, args.resolution, result)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, indent=2, sort_keys=True)+'\n')

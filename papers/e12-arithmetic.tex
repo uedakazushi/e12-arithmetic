@@ -50,6 +50,8 @@ $7$飽和算法の最初の三段階の完全な核を計算し、
 最小自由分解のBetti数は特殊ファイバーで$(170,42,22,7,1)$、
 正規化で$(166,32,12,2)$となり、全次数分布を決定する。
 判別式切断のBuchsbaum構造を用い、両環のregularityが正確に$-21$であることを示す。
+七局所の整環も同じ次数付きBetti表を持ち、整分解の最後の微分を
+$(H_5,H_4,H_3,H_2,H_1,7,0)^{\mathsf T}$という標準形で決定する。
 七局所の整パラメータ商は自由階数百四十四と、七で消える二十六方向を持つ。
 四次式の$\alpha_7$不変式環を最小三十生成元・最小三百二十八関係で完全に表示し、
 最小関係の最大重み四百八十四を決定する。
@@ -182,7 +184,9 @@ trace源へ添加する二十二元を整数係数で完全に指定する。
 命題\ref{prop:pure-g-residue-matrix}は千八箱上の留数行列の全係数を構成し、
 定理\ref{thm:pure-g-minimal-P-generators}はその像と単位から
 六パラメータ上の最小百七十生成元を選ぶ。
-残る加群核の階数は二十六で、その生成次数は九十一以下である。
+定理\ref{thm:pure-g-minimal-module-resolution}は、
+その核が階数二十六・最小四十二生成元・最高必要根次数六十八であることと、
+全最小自由分解のBetti数を決定する。
 命題\ref{prop:pure-g-relation-smith-window}は根次数二十四以下の関係加群の整Smith型を、
 系\ref{cor:pure-g-cotangent-window}は増大点の余接複体の第一ホモロジーを計算する。
 命題\ref{prop:pure-g-high-relations-obstruction}の五十九変数Artin商は、
@@ -6789,7 +6793,10 @@ $c_1^2,c_2^2,c_3^2,c_4^3,c_5^6,c_6^7$であり、互いに素である。
 十個の追加不変式の作用を加え、三百十五留数へ生成族を変更した核は
 次数九十三以下、最後の百五元の作用関係は次数百十以下だけを処理すればよい。
 留数行列の全係数は命題\ref{prop:pure-g-residue-matrix}で構成する。
-その$P$加群核、追加する十係数と代数生成元の作用関係の全計算は残っている。
+最小百七十元へ縮めた源の$P$加群核は
+定理\ref{thm:pure-g-minimal-module-resolution}と
+注意\ref{rem:pure-g-explicit-resolution-certificate}で全計算する。
+追加する十係数と代数生成元の作用関係の全計算は残っている。
 
 百一個のtrace生成元は全て$\lambda(c_6h)$として表され、
 その入力$c_6h$は既に三百十五のstaircaseに属する。
@@ -7287,6 +7294,140 @@ $\operatorname{reg}P=6-96=-90$である。
 \end{proof}
 
 
+\begin{corollary}\label{cor:pure-g-integral-minimal-module-resolution}
+$V=\mathbf Z_{(7)}$、$P_V=V[H_1,\ldots,H_6]$とする。
+$\mathcal R^g_V$は、斉次極大イデアル$(7,H_1,\ldots,H_6)$に関して最小な
+次数付き$P_V$自由分解
+\[
+ 0\longrightarrow F_4\longrightarrow F_3\longrightarrow F_2
+ \longrightarrow F_1\longrightarrow F_0\longrightarrow\mathcal R^g_V
+ \longrightarrow0
+\]
+を持ち、七を法とすると$A_g$の最小$P$自由分解になる。
+従ってそのBetti数は$(170,42,22,7,1)$であり、次数付き自由項も
+定理\ref{thm:pure-g-minimal-module-resolution}と同じ次数分布を持つ。
+この主張は整係数の微分行列を全計算したという主張を含まない。
+\end{corollary}
+\begin{proof}
+$\mathcal R^g_V$は一根固定環の部分加群なので$V$上torsion-free、従って平坦である。
+$M_0=\mathcal R^g_V$と置き、
+$M_0/(7,P_{V,+})M_0=A_g/P_+A_g$の斉次基底を持ち上げて自由被覆
+$F_0\twoheadrightarrow M_0$を作る。
+これは大域的にも全射である。実際、その余核を次数ごとに見ると有限生成$V$加群であり、
+最低次数からの帰納法と$V$上のNakayama補題が余核を消す。
+この議論は、次数零部分が局所環$V$である場合のgraded Nakayama補題である。
+
+$M_{i+1}=\ker(F_i\twoheadrightarrow M_i)$とし、同じ方法で
+$F_{i+1}\twoheadrightarrow M_{i+1}$を選ぶ。
+各$M_i$は有限次数付き加群であり、$i>0$では自由加群の部分加群なので$V$上平坦である。
+従って全ての段階で
+\[
+ 0\longrightarrow M_{i+1}/7M_{i+1}\longrightarrow F_i/7F_i
+ \longrightarrow M_i/7M_i\longrightarrow0
+\]
+が完全となる。選んだ生成元の最小性により、七を法とした自由被覆は
+各段階で最小$P$自由被覆である。
+したがって$F_i/7F_i$の次数分布は$A_g$の最小自由分解の第$i$項と一致する。
+
+$\operatorname{pd}_P A_g=4$だから$M_5/7M_5=0$であり、
+次数ごとのNakayama補題から$M_5=0$となる。
+これで表示した有限自由分解を構成できた。
+この構成は、大域的な射影加群が自由であるという別の定理を必要としない。
+なお最小性が要求する微分の成分は$(7,H_1,\ldots,H_6)$に属するので、
+整係数の微分には七で割り切れる次数零の成分が存在し得る。
+\end{proof}
+
+\begin{corollary}\label{cor:pure-g-integral-resolution-tail}
+任意の$P_V$加群$N$と$i>0$に対して
+\[
+ 7\operatorname{Ext}_{P_V}^i(\mathcal R^g_V,N)=0
+\]
+であり、特に
+\[
+ \operatorname{Ext}_{P_V}^4(\mathcal R^g_V,P_V)
+ \simeq P_V/(7,H_1,\ldots,H_5)(55)
+\]
+となる。従って前系の最小整自由分解の末尾は、次数付き基底を適切に選べば
+\[
+ \begin{gathered}
+ P_V(-55)\xrightarrow{d_4}
+ P_V(-25)\oplus P_V(-43)\oplus P_V(-49)\oplus P_V(-51)
+ \oplus P_V(-53)\oplus P_V(-55)\oplus P_V(-61),\\
+ d_4=\begin{pmatrix}H_5&H_4&H_3&H_2&H_1&7&0\end{pmatrix}^{\mathsf T}
+ \end{gathered}
+\]
+と書ける。これは最後の微分の基底変更による標準形である。
+\end{corollary}
+\begin{proof}
+包含$\iota:\mathcal R^g_V\to E_g\otimes_BV$と相対transfer$\tau$は
+$\tau\iota=7\operatorname{id}$を満たす。
+反変関手$\operatorname{Ext}_{P_V}^i(-,N)$を適用すると、
+その合成は七倍であり、自由加群$E_g\otimes_BV$の正のExt、従って零加群を経由する。
+これで最初の主張を得る。
+
+$F_\bullet$を前系の整自由分解とし、
+$E=\operatorname{Ext}_{P_V}^4(\mathcal R^g_V,P_V)$と置く。
+$F_4$が最終項なので、$E$は$F_3^*\to F_4^*$の余核である。
+余核の基底変換と有限自由加群の双対の基底変換から
+\[
+ E/7E\simeq\operatorname{Ext}_P^4(A_g,P)\simeq k[\Delta](55).
+\]
+前段落の$7E=0$により、これが$E$自身の表示となる。
+$F_4^*=P_V(55)$は階数一だから、その商$E$の零化イデアルを取ると
+\[
+ \operatorname{im}(d_4^*)=(7,H_1,\ldots,H_5)P_V(55)
+\]
+を得る。
+$d_4$の最後の座標は負の次数により零である。
+残る六座標は$(7,H_1,\ldots,H_5)$の最小斉次自由被覆を与える。
+この被覆の一意性により、次数付き基底を取り替えれば
+その成分を$H_5,H_4,H_3,H_2,H_1,7$にできる。
+特に次数零の第六成分は七の単元倍であり、基底の定数倍で七に正規化できる。
+\end{proof}
+
+\begin{corollary}\label{cor:pure-g-normalization-tor}
+$N=P/(H_1,\ldots,H_5)=k[\Delta]$とする。
+$0\to A_g\to C_g\to N(-1)\to0$のTor長完全列における接続写像
+\[
+ \delta_i:\operatorname{Tor}_i^P(N(-1),k)
+ \longrightarrow\operatorname{Tor}_{i-1}^P(A_g,k)
+ \qquad(1\le i\le5)
+\]
+は全て単射である。従って$i\ge1$で、次数付き$k$ベクトル空間の完全列
+\[
+ 0\longrightarrow\operatorname{Tor}_{i+1}^P(N(-1),k)
+ \xrightarrow{\delta_{i+1}}\operatorname{Tor}_i^P(A_g,k)
+ \longrightarrow\operatorname{Tor}_i^P(C_g,k)\longrightarrow0
+\]
+を得る。第零項では
+\[
+ 0\longrightarrow\bigoplus_{j=1}^{5}k(-1-w_j)
+ \longrightarrow A_g/P_+A_g
+ \longrightarrow C_g/P_+C_g
+ \longrightarrow k(-1)\longrightarrow0
+\]
+である。特に$\delta_5$は$k(-55)$から$\operatorname{Tor}_4^P(A_g,k)=k(-55)$への同型である。
+\end{corollary}
+\begin{proof}
+五つの$H_j$のKoszul分解から
+\[
+ \operatorname{Hilb}\bigl(\operatorname{Tor}_i^P(N(-1),k),t\bigr)
+ =t e_i(t)
+\]
+である。$r_i(t)=\operatorname{Hilb}(\operatorname{im}\delta_i,t)$、$r_0=0$と置く。
+Tor長完全列を各根次数で取ると
+\[
+ \beta_i^C(t)=\beta_i^A(t)-r_{i+1}(t)+t e_i(t)-r_i(t)
+ \qquad(i\ge0)
+\]
+を得る。まず$\beta_0^C=\beta_0^A+t-te_1$より$r_1=te_1$であり、
+$\delta_1$は単射である。
+$\beta_i^C=\beta_i^A-te_{i+1}$ $(i\ge1)$を順に代入すると
+$r_i=te_i$ $(1\le i\le5)$が従う。
+これは各$\delta_i$の像が始域と同じ次数別次元を持つということであり、
+全ての単射性が証明された。残りは長完全列から従う。
+\end{proof}
+
 \begin{corollary}\label{cor:pure-g-resolution-tail}
 $A_g$の最小$P$自由分解の末尾は、次数付き基底を適切に選べば
 \[
@@ -7574,9 +7715,19 @@ $b_4\ne0$かつ$b_4=h_3$なので$\mathsf H_3\ne0$である。
 \texttt{scripts/verify\_e12\_pure\_g\_module\_generators.py}
 で再生成する。入力行列のSHA256を確認し、全入力の所属判定、
 次数六十九以下の全pair、および上記のHilbert級数比較を再計算する。
-次の有限計算は、千九列の冗長な源をこの百七十列へ縮め、
-$\mathcal K_P$の係数を次数九十一まで求めることである。
-本項ではその核の全係数は計算していない。
+この百七十列に対する核の全係数と高次微分は
+注意\ref{rem:pure-g-explicit-resolution-certificate}の算法で決定した。
+独立な検証は
+\texttt{scripts/verify\_e12\_pure\_g\_homological\_data.py}
+の\texttt{--verify-compositions}で行う。
+自由加群の位置を辞書の添字として保持し、六変数のスカラー多項式だけを掛ける実装により、
+元の留数への全代入、全微分の合成、七十二本の変換恒等式を確認する。
+さらに実際の先頭項から、部分集合の包含排除によって九つの全Hilbert分子を再計算する。
+既知の百七十源による生成と$H_{A_g}$を入力とし、
+先頭項錐と像と核の包含、およびHilbert級数の一致から各段の完全性を得る。
+これは生成側の還元・合成・Hilbert計算関数を再利用しない検証である。
+次の有限計算は、この最小加群表示を用いた十係数作用と三百十五源への変更
+（次数九十三以下）、および代数作用関係（次数百十以下）である。
 
 \subsection{純七次式の正規化の最小六十五生成元}
 \label{subsec:pure-g-normalization-generators}
