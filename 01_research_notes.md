@@ -1,7 +1,124 @@
 # 現行研究ノート
 
-2026-12-12 / v0.15
+2026-12-12 / v0.16
 
+
+## 研究上の価値と次に証明する命題
+
+### 公表の中心と計算の役割
+
+幾何側の中心は、整Hodge環RとW7のHodge環Cの間の基底変換差を、三方向の非持上げ、導手の有限代数、周期コホモロジー、正確な深さで説明することにある。C/Aを×7の標準完全三角の言葉で書き直すだけでは新しい成果にならない。乗法とfunctorialな比較、特にShimura特殊ファイバーの全Hodge環への比較が次の実質的な課題である。coarse Projが正規であることと、次数環・Hodge切断に障害が残ることを対にして説明する。
+
+代数側はA6根格子のWeyl不変式、PGL7随伴商の基底変換、BPGL7/BPU7への具体化を独立した公表単位にできる。105/65という最小代数生成数と最高根次数55/110は対象そのものの構造を表し、170/166やBetti表は選んだパラメータ環上の構造を表す。後者を一般素数の機構として説明できれば価値が広がる。巨大な全関係係数を求めることを、これらの定理の公表条件にしない。
+
+既存の係数計算は、完全性を保証する構造証明と明示的な代表の両方を備えた資産である。削除せず、具体的な作用・積・比較定理が要求する範囲で利用する。全混合環の最小表示という未解決問題は保持するが、未計算の係数があるという理由だけで最優先にはしない。
+
+### BPGL7/BPU7への具体的な系
+
+一次資料はVistoli [arXiv:math/0505052v2](https://arxiv.org/abs/math/0505052v2), Proposition3.1・Theorems3.2–3.4、Crowley–Gu [arXiv:2103.03523v4](https://arxiv.org/html/2103.03523v4), Theorem1.3、およびFeifei Fan, *A formula for the mod p cohomology of BPU(p)*, [arXiv:2503.23399v3](https://arxiv.org/html/2503.23399v3), 2025-11-17, Theorem1.3・§1のI_p,L_pの定義である。
+
+本稿の一根係数c=7r_i−Σr_hは、Fanの通常の第一Chern類aとmod7でa=−cの関係にある。従ってL7=A_g[a]=A_g[c]=C_g。R^gの最小族をΔ,q1,…,q104、C_gの族をc,Δ,u1,…,u63と書くと、restriction kernelとtrace理想は
+
+\[
+ I_F=(q_1,\ldots,q_{104},7\Delta),\qquad
+ I_{\rm tr}=(7,q_1,\ldots,q_{104}),\qquad
+ (I_F+7R^g)/7R^g=\mathfrak f_g.
+\]
+
+I_Fは定数7を含まず、I_trは含む。Fanの「mod7 reduction」は多項式環内での像であり、I_F/7I_Fという抽象加群ではない。導手はC_gのイデアルでもあり、C_gへ延長しても増えない。
+
+主稿 `subsec:pgl-bpu-applications` に全証明を置く。得られる最小数はCH_Bが106、H_Bが107、H_kが68、最高必要生成次数はChow55／cohom110、自然な最小族での最高必要関係次数はChow110／cohom220。追加変数を零にするretractionと非分解商が最小性・最高次数を保証する。全関係係数の展開は使わない。mod7の相対表示は
+
+\[
+ H^*(BPU(7);k)=
+ \frac{C_g[r]\otimes\Lambda(s,t)}
+ {(u_jr,u_js,u_jt,cs,ct,cr-st)},\qquad
+ (\deg r,\deg s,\deg t)=(16,3,15).
+\]
+
+追加関係は最高cohom次数126で、C_gの必要次数220がretractionで残る。表示の追加192本を最小関係数とは呼ばない。68は通常のgraded代数の最小数であり、Fanの構成ではs=β(a)、t=P¹(s)、r=β(t)なのでunstable最小数は別問題である。次の計算候補は自然なChern多項式、非分解元へのBockstein・Steenrod作用。新しいperiod-index boundや自然な生成族の正準性はまだ得ていない。
+
+### 幾何的主定理の監査とFourier比較
+
+整周期比較の監査対象は、非被約基底でのM標識復元、三境界チャートの同時解消、原始豊富偏極H30/H32、neat level全成分、GSpin/SO/full O⁺への降下、Hodge characterとdeterminantの−3である。MP [arXiv:1301.6326v3](https://arxiv.org/html/1301.6326v3), Proposition4.11・Theorem4.8・Corollary4.15、HMP [arXiv:1710.00347v2](https://arxiv.org/html/1710.00347v2), Proposition6.6.1・Corollary8.2.4の証明・Lemma9.1.3は現稿の論証経路と整合する。これらの命題本文の照合を、全依存証明の独立検証の完了とはしない。
+
+Fourier比較は「全cuspsで多数の係数を計算する」という課題ではない。標数零ですでに正則な有理保型形式sについて、各成分の垂直一般点ηと、原始frameを持つその成分のq-chartで
+
+\[
+ v_\eta(s)=\min_\alpha v_p(a_\alpha),\qquad s=\sum_\alpha a_\alpha q^\alpha
+\]
+
+を証明することを目標とする。HMP Proposition8.2.1は原始isotropic vectorによるHodge frameの整延長、Proposition8.2.3はq-chartの局所的faithful flatnessを与える。Corollary8.2.4の証明では、指定したcusp stratumが全連結成分を検出する。
+
+証明案は次の通り。pのべきでsを、垂直一般点で単元となる整切断へ正規化する。その還元がq-chartで零なら、faithful flatnessと完備化の単射性から境界の局所環でも零となり、特殊ファイバーの整性から一般点でも零となる矛盾を得る。従って少なくとも一つの係数がp単元である。全成分と実際のframeを指定して初めて、この案は本研究の比較補題となる。
+
+p=7、自明characterの最初の試験では
+
+\[
+ L=U(e,f)\perp L_0,\quad L_0=U\perp E_8(-1),\quad(e,f)=1,
+ \qquad v(z)=f+z-\tfrac{(z,z)}2e
+\]
+
+を固定する。必要な入力は、unipotent translation latticeとFourier指数格子、HMPのΓ_Φ^∨(1)との同定、Tate twistと2πiの規約、原始Hodge frameと古典的tube frameの整な一致である。任意の複素スカラー倍を許して整格子が一致したとしない。
+
+neat coverは複数成分・複数a添字を持ち得るため、一つのaだけで全比較を終えたとしない。各成分のliftを調べるか、normal levelのdeck群とGalois reciprocity（HMP Proposition4.6.3）で全liftへの整性を証明して降下する。平均化は用いない。小さな重みの初期係数は規約の補助検算であり、全重み・全係数の付値等式の代用ではない。成功後にp≥5、次いでdeterminant characterへ拡張する。
+
+CとShimura特殊ファイバー上の全切断環との比較は、このFourier格子問題とも別である。全WからDMへのHodge保存射を前提にできず、適切な開部分からの切断の延長または別の模型・対応が必要である。
+
+### 一般素数の作業定理候補
+
+以下は**一般pでは証明未完成**の候補である。p7の本文の結果、Trungの既知定理、一般化の見通しを区別する。
+
+pを奇素数、V=Z_(p)、k=F_p、D=Sym_V(A_(p−1))、R=D^S_p、A=R/pR、C=(D/pD)^S_p、δを根次数p(p−1)の通常の判別式とする。まず、transfer理想Iについて
+
+\[
+ R/I=k[\delta],\qquad H^q(S_p,D)=k[\delta](-s_q),\quad
+ s_{2j}=p(j\bmod(p-1)),\quad s_{2j-1}=1+p((j-1)\bmod(p-1))
+\]
+
+という2(p−1)周期を目指す。剰余は最小非負剰余。巡回Sylow・単項式軌道・異なるSylow群の交叉・normalizerのcharacterに基づく証明はp7から一般化できる見込みがあるが、全文とcup作用の整合を再監査する。通常の判別式と巡回norm Nの対応にはδ=(−1)^((p+1)/2)N^(p−1)という単元が入り得る。p7の符号をそのまま移さない。
+
+期待する正規化模型はC/A=k[δ](-1)、C=A[c]、導手f=I/pR、A/f=k[δ]、C/f=k[δ,c]/(c²)。Vistoli Proposition3.1のrestriction像やKemperの既知コホモロジーと重複を精査する。
+
+p≥5、d=p−2、W=A/δAでは、下位局所コホモロジーが
+
+\[
+ H^0(W)=0,\quad H^1(W)=k(-1),\quad
+ H^q(W)=k(-s_{q-1})\oplus k(-s_q)\quad(2\le q\le d-1)
+\]
+
+となることと、正次数イデアルによる消滅を先に示す。transferが正次数群コホモロジーを殺すことをCのČech transgressionへ移し、A⊂Cの一次元余核を使う。これが成立すれば、次数の単調性とTrung Theorem3.10からBuchsbaum性が従う。quasi-Buchsbaumだけで結論しない。
+
+Hi∈Iから選ぶhsop(H1,…,Hd,δ)、P=k[H1,…,Hd,δ]、w_i=deg Hi、r=rank_P A=p(p−1)∏w_i/p!に対する作業公式は
+
+\[
+ \begin{aligned}
+ \beta_0(A)&=r+2^d-d-1,&\quad
+ \beta_i(A)&=\binom d{i+1}+2\sum_{j=i+2}^d\binom dj,\\
+ \beta_0(C)&=r+2^d-2d,&
+ \beta_i(C)&=2\sum_{j=i+2}^d\binom dj\qquad(i\ge1).
+ \end{aligned}
+\]
+
+範囲外の二項係数は零。次数付き公式はℓ1(t)=t、ℓq(t)=t^s_(q−1)+t^s_qとe_j=e_j(t^w1,…,t^wd)を用い、β_i(A)=Σ_(q=1)^(d−1)ℓq e_(i+q)、Cではq=2からの和となる。β0はHilbert級数から回収する。
+
+最高生成次数L=Σw_i+1+p(p−3)/2、第一関係最高次数L−1、reg A=reg C=−p(p−1)/2、P(-L)の直和因子が期待される。一根固定環がP_V上自由であることを示せば、R→E→R=p idから整の正Tor/Extがpで消え、整パラメータKoszul homologyの次元はh_i=Σ_(j=i+2)^d binom(d,j)（h0は商のtorsion）、最終整微分は基底変更で(Hi,p,0)ᵀとなる見込みである。代数関係商の高いp冪torsionを、このp消滅と混同しない。
+
+一般hsopの抽象的存在と、最小次数・純冪先頭項・最小自由箱の構成は別問題にする。p11では高いtrace冪に混合項が現れ、p7の三角的な純冪合同の機械的な一般化はできない。
+
+最初の有限検証はp5で行う。候補はTr(c2),Tr(c4),Tr(c4³),δ、次数(2,4,12,20)。三角性が成立すれば一根自由箱は80、r=16、予測Betti数A=(20,5,1)、C=(18,2)、最高生成/関係次数24/23、reg=−10、整Koszulのtorsion次元4,1である。**候補HSOPとこれらの値は今回未検算。** Vistoliのp5代数生成数9とは、異なる種類の生成数である。
+
+p3は境界例で、Vistoliの完全表示からA,Cは二次元CM、パラメータ次数(2,6)上で共に階数2自由、reg A=−3、reg C=−5となる。p≥5の共通regularity式を適用しない。一般pの根格子不変式を、そのままe12のK3族とは同一視しない。
+
+先行性確認はKemperの *Friends of permutation modules*、Hughes–Kemperのprime-order Sylow群の対称冪・コホモロジー、およびVistoli §§7,14を重点にする。Kemper Proposition3.7・Example3.8のCの深さ3、Trungの判定、Gotoの分類そのものは既知。一般化に反例が出た場合は成り立つ範囲と障害を定理化し、既知定理に含まれる場合はp7の具体的生成系・整torsion・位相応用へ焦点を戻す。最適hsopの未決定だけで構造定理の公表を待たせない。
+
+### wild曲線とK3のcrystallineな層
+
+Bin Wang–Zhiwei Zheng, *Finite Symplectic Automorphism Groups of K3 Surfaces in Characteristic Seven*, [arXiv:2610.25251v1](https://arxiv.org/abs/2610.25251), 2026-10-18, Theorem1.1・Proposition3.1を一次PDFで確認した。同定理はwild有限symplectic作用がある場合を、finite height6またはsupersingular σ≤3に制限する。全群分類の全証明を再検証したという意味ではない。
+
+f=u、g=t7+βtのβ≠0部分にはresidueを保つétale C7のtranslationがある。滑らかな最小解消への作用を確認すれば上の結果が使え、finite heightならM⊂NSとρ≤22−2hからρ=10となる。β=0,u≠0のII*+2I7ではtrivial lattice U⊥E8(-1)⊥A6(-1)²がrank22・disc−49なので、supersingular K3の判別式公式との照合からσ1を得る短い補題が期待できる。本文で完成した主張にはまだしていない。RDP模型のα7作用は滑らかな解消には持ち上がらない。
+
+研究目標は群の分類表の再取得ではなく、重み(28,36)の曲線上でheight6層・supersingular層の方程式を与え、Artin invariant、接触次数、conductorと慣性のC7→α7退化を比較すること。Hasse4b6はこの平面上恒等的に零なので、higher Hasseまたはformal Brauer群の計算が必要になる。
 
 ## 有限表示と生成元の現在の構造
 
@@ -71,7 +188,7 @@ J_g=λ(E_g)=I_gとtransfer商k[Δg]により、1と1008箱の留数がR^g_VをP_
 
 最適性は次の一変数商で分かる。根次数55の唯一の生成元T(c5⁵c6⁵)に対応する変数zだけを残し、他の104変数を零にする。六パラメータは全て55未満なのでこの商は非零Artin環であり、最小性から一次関係はない。全関係次数上界110により、像のイデアルは(z²)である。従って次数110の非分解関係が必要となる。その次数の有理自由関係は零なので、整関係商では7-primary torsionを与える。これは根次数48以上の下界の範囲に含まれるため、54へ別に加算しない。
 
-六パラメータP上の1008箱に関する留数行列Λは標数7で全計算した。H_j(c)−X_jの六つの先頭項が互いに素な純冪なので、P係数で1008箱へ正確に除法できる。行列は1008×1008、非零多項式成分183582、係数単項式3009364、零列20、最大列項数28881である。全六パラメータの不変性、全Tr=Λm_c6、全Λ²=0を検査した。X=0でのrankは112、X=(1,2,3,4,5,6)でのrankは144であり、理論上界と合わせてgeneric rankは144。112は最小P生成数ではない。最小170源のP核は最小42元・最高次数68まで決定した。次の計算は、十係数作用と315源への変更を93まで、代数作用関係を110まで求めることである。
+六パラメータP上の1008箱に関する留数行列Λは標数7で全計算した。H_j(c)−X_jの六つの先頭項が互いに素な純冪なので、P係数で1008箱へ正確に除法できる。行列は1008×1008、非零多項式成分183582、係数単項式3009364、零列20、最大列項数28881である。全六パラメータの不変性、全Tr=Λm_c6、全Λ²=0を検査した。X=0でのrankは112、X=(1,2,3,4,5,6)でのrankは144であり、理論上界と合わせてgeneric rankは144。112は最小P生成数ではない。最小170源のP核は最小42元・最高次数68まで決定した。全表示が具体的な応用に必要になった場合には、十係数作用と315源への変更を93まで、代数作用関係を110まで求める。
 
 101 trace生成元は全てλ(c6·入力)で、対応する入力は315 staircase内にある。V上ではG2=−H1/5、Θ4=148H2+(6/5)H1²−21λ(c1c3c6)、Θ6=λ(c1c5c6)−25H3、Δg=H6となるので、最初の写像には大きな消去は不要である。行列は `scripts/e12_pure_g_residue_matrix.py --output build/pure-g-residue-matrix.jsonl.gz` で再生成する。係数はF7[X1,…,X6]であり、V上の行列を計算した結果とは区別する。
 
@@ -99,13 +216,13 @@ P=k[H1,…,H6]上でA_g=R^g/7の最小生成数は170、最高根次数69・そ�
 
 第零項は170元の既知次数表とβ0(C)=β0(A)+t−t e1で与えられる。最後はP(-55)。次数69の源の座標には第一関係が入らないのでP(-69)が両環の直和因子となり、reg P=−90と合わせreg=−21が正確に従う。
 
-構造証明の要点は、Δ=H6を非零因子として切ったW=A_g/ΔA_gのBuchsbaum性である。S=k[H1,…,H5]、n=S_+とすると、H^q_n(W)の長さはq=0,…,4で(0,1,2,2,2)。局所コホモロジーの各次数は本文 `lem:pure-g-discriminant-buchsbaum` の表を参照する。μ(W)−rank(W)=170−144=26=Σ binom(4,q) length H^q(W) が成立するため、Trungの標準パラメータ判定からnがW-standardとなる。下位局所コホモロジーをnが殺すだけのquasi-Buchsbaum条件から推論してはいけない。
+構造証明の要点は、Δ=H6を非零因子として切ったW=A_g/ΔA_gのBuchsbaum性である。S=k[H1,…,H5]、n=S_+とすると、H^q_n(W)の長さはq=0,…,4で(0,1,2,2,2)。局所コホモロジーの各次数は本文 `lem:pure-g-discriminant-buchsbaum` の表を参照する。次数集合は∅,{1},{1,7},{7,8},{8,14}で、max N_q≤min N_(q+1)+1を満たす。Trung Theorem3.10はweighted gradingを許すため、nの消滅作用とこの条件から、170の計算を入力にせずBuchsbaum性が従う。I(W)=26とrank144からμ=170を理論的に回収する。既存の明示170元を使う数値等式μ−rank=I(W)とTheorem2.1・Corollary3.3による判定も独立な確認になる。quasi-Buchsbaum条件だけで推論しない。
 
 完備化・代数閉包後にGotoの構造定理を適用すると、非次数付きではW≅S^115⊕Ω¹k⊕(Ω²k)²⊕(Ω³k)²⊕(Ω⁴k)²となる。正規化では0→W→W_C→k(-1)→0の唯一の非分裂方向がΩ¹kをSに置き換え、自由部分は116となる。この表示を元の次数付きP加群の直和分解とは主張しない。全次数付きBetti多項式はKoszul–Čech二重複体の負の全次数における次元一致から得る。
 
 下位局所コホモロジーのP線形分裂には注意が要る。D_s=H¹_(Δ)(k[Δ])(-s)とすると短完全列の端は(D1,D7),(D7,D8),(D8,D14)。H_jの作用は商から部分加群へ向かうので必要剰余は36,41,36 mod42であり、パラメータ次数2,4,6,12,30には一致しない。D1→D7の次数6写像を反対向きの拡張に使ってはいけない。詳細は `prop:pure-g-deficiency-modules`。
 
-一次資料はNgô Việt Trung, *Toward a theory of generalized Cohen–Macaulay modules*, Nagoya Math. J.102 (1986),1–49, [DOI](https://doi.org/10.1017/S0027763000000416), Lemma1.5・Theorem2.1・Corollary3.3・§3、およびGoto–Nishida, *Rings with only finitely many isomorphism classes of indecomposable maximal Buchsbaum modules*, J. Math. Soc. Japan40 (1988),501–518, [DOI](https://doi.org/10.2969/jmsj/04030501), Theorem(1.1)。後者の体の仮定は代数閉・標数≠2であり、そのため先に平坦基底変換する。一般分類を本研究の新規性に数えず、今回の具体的Betti多項式の網羅的な先行性確認は未完とする。
+一次資料はNgô Việt Trung, *Toward a theory of generalized Cohen–Macaulay modules*, Nagoya Math. J.102 (1986),1–49, [DOI](https://doi.org/10.1017/S0027763000000416), Lemma1.5・Theorems2.1,3.10・Corollary3.3・§3、およびGoto–Nishida, *Rings with only finitely many isomorphism classes of indecomposable maximal Buchsbaum modules*, J. Math. Soc. Japan40 (1988),501–518, [DOI](https://doi.org/10.2969/jmsj/04030501), Theorem(1.1)。後者の体の仮定は代数閉・標数≠2であり、そのため先に平坦基底変換する。一般分類を本研究の新規性に数えず、今回の具体的Betti多項式の網羅的な先行性確認は未完とする。
 
 V-flatnessと次数付きNakayamaにより、R^g_Vの最小P_V自由分解も同じBetti数・同じ全次数分布を持つ（主稿 `cor:pure-g-integral-minimal-module-resolution`）。これは整微分係数の全計算とは区別する。最小性は(7,H)に関してであり、7の倍数の次数零成分を許す。正規化完全列のTor接続写像は全て単射となり、正のTorからt e_(i+1)に対応するKoszul部分が除かれる（`cor:pure-g-normalization-tor`）。
 
@@ -516,7 +633,7 @@ Fan–Zha–Zhang–Zhong, [Cohomology of BPU_n and rings of invariants of Weyl 
 
 Δg≠0上の自由基底は、接表現を用いず根と値の正確なKoszul表示から得た。接表現V5⊕V6へ混合標数の有限群作用を線形化する比較は依然として未確立であり、β=0でこの方法を根拠なく使わない。
 
-正規化差とcoarse Projの問題はHermite法で解決した。次は明示済みの22留数持上げ、K/Tの全表示、留数イデアルの積とsyzygyを用い、全Rの生成族・関係式を縮小する。純冪HSOP法の限界は一係数軸で確定しているため、traceの線形性・乗法・特殊化の像を併用する。
+正規化差とcoarse Projの問題はHermite法で解決した。全Rの表示が幾何・位相の具体的な用途に必要になったときは、明示済みの22留数持上げ、K/Tの全表示、留数イデアルの積とsyzygyを用いて生成族・関係式を縮小する。純冪HSOP法の限界は一係数軸で確定しているため、traceの線形性・乗法・特殊化の像を併用する。
 
 Elmer arXiv:1503.07797v3 Theorem1.4に記載されたAlmkvist–Fossumの対称冪の周期性はArtin–Schreier制限の独立な理解に使える。全次数の整比較には本稿のHermite法を用い、この周期性だけから混合標数での比較を推定しない。
 

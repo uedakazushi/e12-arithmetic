@@ -19,74 +19,44 @@
 \DeclareMathOperator{\lcm}{lcm}
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
-\title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の算術ミラー対称性と整Weierstrass不変式}
-\author{}\date{2026年12月12日\quad v0.15}
+\title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の整Hodge環と標数七の不変式}
+\author{}\date{2026年12月12日\quad v0.16}
 \begin{document}
 \maketitle
 \begin{abstract}
-$U\perp E_8(-1)$偏極K3の算術的ホモロジカル・ミラー対称性と整保型形式環を検討する研究草稿である。
-既存のGreene--Plesser型の算術的HMS定理の適用と、整数上の全族の圏同値との違いを記す。
-$\Z[1/6]$上では、full $O^+(2U\perp E_8(-1))$の自明characterの
+$U\perp E_8(-1)$偏極K3に付随する整Hodge環と、
+標数七における不変部分の基底変換の障害を研究する。
+$B=\Z[1/6]$上で、full $O^+(2U\perp E_8(-1))$の自明characterの
 幾何学的整保型形式環を、Weierstrass係数の平行移動不変式環$\mathcal R$と同定する。
-証明は、節点ファイバーの開集合上の同変同時解消、
-格子標識付きK3モジュライへの開埋込み、既存の整周期定理、および垂直付値の比較による。
-この環は有限生成・正規・平坦であり、$7$を可逆化すれば十一変数多項式環となる。
-一方、重み二十の非分解元商は$\Z[1/6]/49$であり、特殊ファイバーは非正規である。
-その有限正規化との差は余次元九のwild locusに支持され、整環はCohen--Macaulayではない。
-wild locusの被約像は重み$196,252$の二次元アフィン空間であり、
-正規化差はその座標環上有限で、一般階数は正確に三である。
-Hermite相互律と四次外冪のnorm分解により、全次数で三つの明示的な類が自由基底となる。
-正規化を二元添加で記述し、導手の商環を階数三・六の有限代数として決定する。
-$d$次Veroneseが正規である条件は$4\mid d$または$7\mid d$であり、coarse Projは正規である。
-次数七の一根表示から全重みのBockstein cocycleの次数を六以下に抑え、一様なconductor評価を得る。
-$7$飽和算法の最初の三段階の完全な核を計算し、
-二つの整sliceでは第七段階で全環に到達すること、各段階の像の分数体を決定する。
-重み$90,108,144$の根の差の軌道和はそれぞれ第八、九、十段階で初めて現れる。
-純七次式部分の最小代数生成元数を正確に百五と決定し、
-斉次生成族の最大重みの最適値三百三十を達成する。飽和の停止段数は十以上四十四以下である。
-その標数七での正規化は最小六十五生成元を持ち、最高生成重み三百三十は正規化後にも残る。
-六パラメータ環上では、純七次式の特殊ファイバーの最小加群生成数は百七十、
-最高必要根次数は六十九であり、同じ族が七局所の整環も最小生成する。
-最小自由分解のBetti数は特殊ファイバーで$(170,42,22,7,1)$、
-正規化で$(166,32,12,2)$となり、全次数分布を決定する。
-判別式切断のBuchsbaum構造を用い、両環のregularityが正確に$-21$であることを示す。
-七局所の整環も同じ次数付きBetti表を持ち、整分解の最後の微分を
-$(H_5,H_4,H_3,H_2,H_1,7,0)^{\mathsf T}$という標準形で決定する。
-七局所の整パラメータ商は自由階数百四十四と、七で消える二十六方向を持つ。
-四次式の$\alpha_7$不変式環を最小三十生成元・最小三百二十八関係で完全に表示し、
-最小関係の最大重み四百八十四を決定する。
-五変数パラメータ環上の最小自由分解の階数は$30,7,1$、深さは三である。
-全transfer商は最小三十一生成元・最小三百五十八関係を持ち、
-最小関係の最大重みは四百九十四、深さは二となる。
-全混合環のtrace源への追加二十二元を、整数係数の一つの留数公式で明示する。
-一根環の留数の像を正規化導手の逆像と同定し、
-三万八百六十八候補の留数生成族から、全生成重み608以下・飽和停止83以下を得る。
-判別式を可逆化すると多重対称式の像へ二元を加えるだけでよく、全域の補正は$(7,\Delta_g)$上に支持される。
-全混合環の重み八十四以下と純七次式部分の重み百四十四以下の非分解元商を完全に計算し、
-純七次式と四次式の全不変式の非分解方向を合わせ、
-整環の代数生成元が少なくとも二百二十二個必要であることを示す。
-二係数平面への像は七元十五関係で表示され、斉次生成系には重み三百三十以上が必要となる。
-正規化差とtransfer商の全Hilbert級数、全次数のtransfer評価とその核を決定する。
-transfer商の$f$次数六以下で判別式を零とした環は、
-$\alpha_7$不変式への評価により十五元と三本の正$f$次数関係で表示する。
-判別式の作用と、判別式を可逆化した全代数も決定する。
-determinant characterを含む整環には、重み$252$の一元を
-$s_{252}^2=-3\Disc(4f^3+27g^2)/\Res(f,g)^3$という一関係で添加する。
-純七次式の関係加群を根次数二十四以下で整Smith型まで計算し、
-高次数のArtin商と合わせて最小関係数の下界三百二十四を得る。
-全定義関係の最高必要根次数は正確に百十、保型重みは六百六十であり、
-正規化の六十五元表示でも同じ値が最適となる。
-純七次式と全混合環の全正次数群コホモロジーを十二周期の加群として明示する。
-混合環のwild locus上では、$h$をその点の局所次元として、
-整環、特殊ファイバー、正規化の深さはそれぞれ$h+2,h+1,h+2$となる。
-次元との差は前二者で八、正規化で七となり、非Cohen--Macaulay部分は正確にwild locusである。
-特殊ファイバーの埋込み次元を$e$とすると、導手とその整逆像の最小生成数は
-正確に$e-1,e$であり、純七次式ではそれぞれ百四、百五となる。
-正規化上では純七次式の導手の最小生成数は六十四である。
-増大点の余接複体の七primary torsionを使い、全混合環の関係数にも下界四百三十六を与える。
-全混合環の最小生成族、純七次式と全混合環の全定義関係の係数と最小個数、標数$2,3$を含む整環、
-全整数上の全族HMSは未解決である。
-初等的な不変式計算と整環の結果の網羅的先行性は未確認である。
+証明は、格子標識付きK3への開埋込み、既存の整周期定理、および垂直付値の比較による。
+両characterの環は、実際のdeterminant直線と平方自明化を固定すると
+$\mathcal R[s_{252}]/(s_{252}^2+3\Delta_{504})$となる。
+
+$\mathcal R$は有限生成・正規・平坦で、七を可逆化すれば十一変数多項式環である。
+一方、$A=\mathcal R/7\mathcal R$は非正規であり、その正規化$C$は
+RDP Weierstrassスタックの特殊ファイバー上のHodge切断環に一致する。
+$T_0=\mathbf F_7[P_{196},\Delta_{g,252}]$上で
+$C/A=T_0(-6)\oplus T_0(-34)\oplus T_0(-38)$を全次数で証明し、
+この差を整Hodge束の第一コホモロジーと同定する。
+正規化は二元の添加で得られ、導手の二つの商は$T_0$上自由階数三と六の有限代数となる。
+全正次数群コホモロジー、wild locus上の深さ、非Cohen--Macaulay部分を決定する。
+正規化後にも非Cohen--Macaulay性が残る一方、
+$\operatorname{Proj}A=\operatorname{Proj}C$は正規である。
+
+純七次式部分は$A_6$根格子のWeyl不変式環である。
+その最小代数生成数を百五、標数七の正規化では六十五と決定し、
+最高生成根次数五十五と、自然な最小生成族に対する最高必要関係次数百十の最適性を示す。
+六パラメータ環上の最小自由分解のBetti数は、
+特殊ファイバーで$(170,42,22,7,1)$、正規化で$(166,32,12,2)$となる。
+VistoliとFanの既知公式への適用により、
+$\mathrm{CH}^*(B\mathrm{PGL}_{7,\mathbf C})\otimes B$、
+$H^*(BPU(7);B)$、$H^*(BPU(7);\mathbf F_7)$の
+最小代数生成数はそれぞれ百六、百七、六十八となる。
+
+本稿は証明と再現可能な計算資産を備えた研究草稿である。
+全混合環の最小表示、純七次式とその正規化の全関係係数・最小関係本数、
+Fourier格子の規約を含む比較、Shimura特殊ファイバーの全Hodge切断との比較、
+標数二・三および全整数族のHMSは未完成であり、網羅的な先行性確認も残る。
 \end{abstract}
 
 \section{問題と主張の状態}
@@ -105,100 +75,64 @@ Lekili--Ueda \cite[\S1.6, \S3.5, Theorem 1.6]{LU}
 Lekili--Perutz \cite[Introduction, \S5, \S9]{LP} のTate曲線に対する
 $\Z[[q]]$上の比較へ拡張するには、整係数の変形理論と生成性を別々に扱う必要がある。
 
-本稿では複素保型環を既知結果として使い、整係数の形式的部分圏比較と
-良い標数のNovikov体上のHMSに既存定理を適用する。
-不変式の有限生成性と重み$20$の構造、標数$7$の正規化と導手、
-有限停止算法には初等的証明を与える。
-正規化の差の支持を、標数七の非自明な平行移動安定化群を持つ部分の像として決定する。
-この支持は二次元で余次元九である。
-定理\ref{thm:mixed-wild-depth-strata}は、その全ての点で整環、特殊ファイバー、正規化の
-深さを決定する。斉次原点ではそれぞれ四、三、四、生成点では二、一、二である。
-全wild locusでCohen--Macaulay欠損は整環と特殊ファイバーが八、正規化が七となり、
-その外では三つの環は全てCohen--Macaulayである。
-定理\ref{thm:weierstrass-hodge-ring}では、非極小係数を除いた明示的な
-RDP Weierstrassスタックの整Hodge環が$\mathcal R$であり、
-その特殊ファイバーのHodge環が正規化$\widetilde{\mathcal R}_7$であることを証明する。
-定理\ref{thm:seven-annihilates-hodge-cohomology}は全重みの$H^1$を$7$が消すことを示し、
-その全体を正規化の差として同定する。後者は重み$196,252$の二変数多項式環上有限である。
-三段階の飽和の核を完全に計算し、さらに第七段階までの像の分数体を決定する。
-二つのsliceでの第七段階の到達から、全環を二つの明示的な局所環の交叉として記述する。
-定理\ref{thm:global-hermite-defect}では正規化差を
-$T_0(-6)\oplus T_0(-34)\oplus T_0(-38)$と全次数で同定する。
-定理\ref{thm:global-conductor-algebras}は正規化の二元添加と導手の二つの有限商環を、
-定理\ref{thm:global-veronese-normality}は全Veroneseとcoarse Projの正規性を決定する。
-判別多項式の重根を除いた開集合上では、同時解消と
-$H_n=nO+(2n+1)F-\rho$という原始豊富類の族を構成する。
-$H_{30}^2=1240$の類は既知の$E_{10}$ Weylベクトルに由来する。
-$H_{30}^2$と$H_{32}^2=1492$の最大公約数が四であることから、
-全ての$p\ge5$で次数が$p$と素な偏極を選べる。
-定理\ref{thm:weierstrass-marked-open}は格子標識付きK3への開埋込みを、
-定理\ref{thm:integral-ten-dimensional-period}は十次元の整周期開埋込みを与える。
-これらと\cite[Proposition~6.6.1, Corollary~8.2.4の証明]{HMP}を用い、
-系\ref{cor:full-trivial-character-ring}で$\Z[1/6]$上の自明characterの整保型環を同定する。
-定理\ref{thm:integral-determinant-extension}では、determinant直線とその平方自明化を固定し、
-一つの有理K3点のGalois作用から平方関係の係数$-3$を決定して整環を拡張する。
-定理\ref{thm:discriminant-local-defect}は、根の値と同変Koszul分解を用いて
-$\Disc(g)$を可逆化した正規化差を完全に計算する。
-重み$90,108,144$の反例は明示的な多項式と完全な有限格子計算により、少なくとも十段階を要求する。
-純七次式ではtransfer商を$k[\Delta_g]$と計算する。
-定理\ref{thm:pure-g-reduced-trace-family}は不変式イデアルの三百十五個の標準単項式から、
-三百十三個の全生成候補を与える。定理\ref{thm:pure-g-minimal-generators}は、
-これらの有限な全乗法計算と整係数での復元式から最小百五生成元を決定する。
-定理\ref{thm:pure-g-normalization-minimal-generators}は、その標数七の正規化を
-$c_1$、判別式、六十三個のtraceによる最小六十五元で生成し、
-系\ref{cor:pure-g-normalized-conductor-generators}は正規化上の導手を最小六十四元で生成する。
-中心化した根のNewton和による分母評価から、
-系\ref{cor:pure-g-minimal-stopping-upper-bound}は第四十四段階での停止を示す。
-Rydhの多重対称式の定理による生成系も、独立な方法として記す。
-全混合環の非分解元商の有限窓、純七次式の全非分解元商と四次式の三十生成元から、
-系\ref{cor:generator-lower-bound}の生成元数の下界を得る。
-定理\ref{thm:pure-g-plane-image}では二係数平面への像そのものを七元十五関係で表示し、
-系\ref{cor:pure-g-high-indecomposables}では重み三百三十までの六つの非分解方向を検出する。
-定理\ref{thm:transfer-six-presentation}と系\ref{cor:full-transfer-six-with-discriminant}は
-低い$f$次数のtransfer商を乗法と関係式まで決定する。
-定理\ref{thm:global-hermite-defect}は四次外冪により全正規化差を決め、
-定理\ref{thm:global-transfer-evaluation}は全次数のtransfer評価、その核と判別式作用を決定する。
-Cartan核と整偏極による有限範囲の独立な証明も記す。
-定理\ref{thm:mixed-one-step-saturation}は全混合環を有限なtrace源の一回の七飽和と同定する。
-その源の正規化との差は$(7,\Delta_g)$上に支持され、
-系\ref{cor:mixed-two-local-generators}は判別式を可逆化した多重対称式像へ
-$a_4,I_{32}$を加えれば全環になることを示す。
-定理\ref{thm:alpha-seven-thirty-generators}は全$\alpha_7$不変式環の最小三十生成元を決定し、
-定理\ref{thm:alpha-seven-full-presentation}は全定義関係と最小自由分解を与える。
-系\ref{cor:full-transfer-explicit-presentation}は全transfer商の表示と深さを決定する。
-定理\ref{thm:alpha-seven-minimal-relations}と系\ref{cor:transfer-minimal-relations}は
-全関係のKoszul計算から最小関係数三百二十八、三百五十八を決定する。
-この計算の完全性は、既に証明した全関係族によって検証すべき二重次数が尽くされることによる。
-定理\ref{thm:twenty-two-explicit-residue-lifts}の留数公式は、
-trace源へ添加する二十二元を整数係数で完全に指定する。
-定理\ref{thm:residue-conductor-ideal}は留数像そのものを導手の逆像と同定し、
-定理\ref{thm:residue-effective-source}は全混合環の生成重み608と飽和停止83の上界を与える。
-定理\ref{thm:minimal-conductor-number}は導手とその整逆像の最小イデアル生成数を決定する。
-純七次式では、定理\ref{thm:pure-g-all-group-cohomology}が全正次数の群コホモロジーを、
-系\ref{cor:pure-g-local-cohomology}が最高次未満の局所コホモロジーを明示する。
-定理\ref{thm:pure-g-relation-degree-bound}は既知のregularityの評価と有限加群源を組み合わせ、
-全定義関係の根次数を百十以下に抑える。
-系\ref{cor:pure-g-relation-degree-sharp}は唯一の根次数五十五の生成元だけを残す商が
-双対数環であることから、この上界の最適性を証明する。
-系\ref{cor:pure-g-normalization-relation-degree-sharp}は正規化にも同じ最適値を与える。
-命題\ref{prop:pure-g-residue-matrix}は千八箱上の留数行列の全係数を構成し、
-定理\ref{thm:pure-g-minimal-P-generators}はその像と単位から
-六パラメータ上の最小百七十生成元を選ぶ。
-定理\ref{thm:pure-g-minimal-module-resolution}は、
-その核が階数二十六・最小四十二生成元・最高必要根次数六十八であることと、
-全最小自由分解のBetti数を決定する。
-命題\ref{prop:pure-g-relation-smith-window}は根次数二十四以下の関係加群の整Smith型を、
-系\ref{cor:pure-g-cotangent-window}は増大点の余接複体の第一ホモロジーを計算する。
-命題\ref{prop:pure-g-high-relations-obstruction}の五十九変数Artin商は、
-次数四十八以上にさらに五十四個以上のtorsion方向を要求する。
-これらを合わせ、純七次式と全混合環の必要な関係数はそれぞれ
-三百二十四以上、四百三十六以上となる。
-定理\ref{thm:mixed-all-group-cohomology}では、全混合環の全正次数群コホモロジーを
-正規化差$M$、導手商$\mathscr B$、transfer商$T$の十二周期列として決定する。
-系\ref{cor:mixed-lower-local-cohomology}は最高次を除く局所コホモロジーを明示する。
-標数$2,3$、純七次式の全関係式の係数と最小個数、全混合環の最小表示、整数上の全族HMSは未完成である。
-根次数百十は関係イデアルの最適な生成次数上界であり、Gr\"obner基底の次数上界ではない。
-「計算による確認」はリポジトリの有限な厳密演算を指し、形式証明器は使用していない。
+\paragraph{中心となる問い.}
+複素係数の保型形式環が整数上でどう変わるか、
+特に不変式を取ってから標数七へ還元する操作と、
+還元後に不変式を取る操作の差を明示することが本稿の主題である。
+幾何学的整環の比較は定理\ref{thm:integral-ten-dimensional-period}と
+系\ref{cor:full-trivial-character-ring}に、determinantの拡張は
+定理\ref{thm:integral-determinant-extension}にまとめる。
+豊富類$H_n=nO+(2n+1)F-\rho$のうち、
+$H_{30}^2=1240$と$H_{32}^2=1492$を使い分けて全ての$p\ge5$を扱う。
+平方1240の類は既知の$E_{10}$ Weylベクトルに由来する。
+
+\paragraph{Hodge切断の基底変換の障害.}
+$\mathscr W$を後述のRDP Weierstrassスタック、$\lambda$を自然なHodge直線とする。
+定理\ref{thm:weierstrass-hodge-ring}と
+定理\ref{thm:seven-annihilates-hodge-cohomology}により
+\[
+ \bigoplus_{k\ge0}H^0(\mathscr W,\lambda^k)=\mathcal R,\qquad
+ \bigoplus_{k\ge0}H^0(\mathscr W_{\mathbf F_7},\lambda^k)=C,
+ \qquad
+ \bigoplus_{k\ge0}H^1(\mathscr W,\lambda^k)=C/A,
+ \quad A=\mathcal R/7\mathcal R.
+\]
+定理\ref{thm:global-hermite-defect}は、次数付き$T_0$加群として
+\[
+ C/A\simeq T_0(-6)\oplus T_0(-34)\oplus T_0(-38),\qquad
+ T_0=\mathbf F_7[P_{196},\Delta_{g,252}]
+\]
+を与える。三つの基底は$[c],[H_{34}],[a_4H_{34}]$であり、
+Hasse不変量$c$だけでは正規化を得られない。
+導手の有限商、全正次数群コホモロジー、wild locus上の深さと
+Veroneseの正規性を合わせ、不変部分と基底変換が交換しない様子を
+切断・乗法・コホモロジーの各面から記述する。
+coarse Projが正規であることは、次数環の非正規性と両立する。
+このHodge切断の記述の対象は$\mathscr W$であり、
+Shimura特殊ファイバー上の全切断環との比較は独立した未解決課題である。
+
+\paragraph{根格子不変式と位相への応用.}
+純七次式環の最小百五生成元、正規化の最小六十五生成元、
+根次数五十五の必要性と全関係の最高必要次数百十を決定する。
+判別式切断のBuchsbaum構造と最小自由分解は、これらの環の
+非Cohen--Macaulay性を詳しく説明し、係数付きの有限証明書も与える。
+さらに\S\ref{subsec:pgl-bpu-applications}では、
+Vistoliの整数公式およびFanのmod-$p$公式を適用し、
+$BPGL_7$のChow環と$BPU(7)$のコホモロジーの
+最小生成数・最高必要次数を具体的に決定する。
+これらの応用には、百五変数の全関係係数の展開は必要ない。
+
+\paragraph{補助結果と未解決部分.}
+四次式の$\alpha_7$不変式環と全transfer商の最小表示、
+全混合環の留数生成族、飽和停止上界、関係加群の算術的torsionを本文に保持する。
+全混合環の最小生成族と全関係係数、純七次式の全関係係数と最小本数、
+全cuspsの規約を含むFourier格子、標数二・三、全整数族HMSは未完成である。
+算術HMSの既存定理への適用は動機と射程を説明するものであり、
+普遍的な整族上の全圏同値を主張するものではない。
+根次数百十は関係イデアルの最適な生成次数上界であり、
+Gr\"obner基底の次数上界ではない。
+計算の完全性を保証する構造証明と、有限な厳密演算、
+今回の独立点検、形式証明器による検証を区別する。形式証明器は使用していない。
 
 Huang--Lian--Yau--Yu \cite[\S2]{HLYY}はHasse--Witt行列と周期の係数公式を扱う。
 本稿では重み付きProjに直接適用できる局所コホモロジーの証明を記す。
@@ -218,6 +152,12 @@ $n=7$では、本稿の根次数六・保型重み三十六の非分解元商
 $B\oplus B/(343)$は同結果からも従う。
 従ってこの低次数現象自体を新しい成果とはしない。
 本稿の明示代表と同論文の生成元の係数正規化の完全な照合は行っていない。
+
+Fan \cite[Theorem~1.3]{FanModP}は、$K_p\bmod p$へ通常の第一Chern類を加えた
+環$L_p$を用いて、$H^*(BPU(p);\mathbf F_p)$の一般公式を与える。
+本稿では$L_7$を正規化$C_g$と同定し、restriction kernelのmod七での像を
+導手と同定して、同公式を具体化する。
+一般公式自体は既知であり、最小六十八元等は本稿の全次数計算との組合せによる系である。
 
 これらの既知結果に対し、定理\ref{thm:pure-g-minimal-generators}は
 $n=7$、係数環$B=\mathbf Z[1/6]$に対して、全次数の最小百五生成元と
@@ -270,11 +210,12 @@ Posva \cite[Lemma~2.5.4]{PosvaFoliations}から固定直線の一般点におけ
 
 純七次式の加群構造については、
 定理\ref{thm:pure-g-minimal-module-resolution}で最小自由分解の全次数付きBetti数を決定する。
-その構造証明は、既に得た群コホモロジーと最小加群生成数に、
-Trungのstandard parameterの判定\cite[Theorem~2.1, Corollary~3.3]{Trung86}、
+その構造証明は、既に得た群コホモロジーに、
+Trungの次数付きstandard idealの判定\cite[Theorem~3.10]{Trung86}、
 正則完備局所環上のBuchsbaum加群の分類
 \cite[Theorem~(1.1)]{GotoNishida88}を適用するものである。
 これらの一般定理を本研究の新規性には数えない。
+最小加群生成数百七十は、局所コホモロジーからも計算と独立に導かれる。
 具体的なBetti多項式、最小関係の最高根次数六十八、regularity $-21$、
 整パラメータ商とKoszul homologyの七torsionを本稿の計算として明示する。
 本結果の網羅的な先行性確認は未完了であり、代数の全定義関係の決定とも区別する。
@@ -7151,21 +7092,37 @@ $0\to A(-42)\xrightarrow{\Delta}A\to W\to0$と
 \]
 となる。
 
-$\operatorname{rank}_S W=144$である。実際、$K=\operatorname{Frac}(S)$とすると、
-$A\otimes_S K$はPID $K[\Delta]$上有限torsion-free、従って階数$144$の自由加群である。
-$\Delta$を法とすれば$\dim_K(W\otimes_S K)=144$を得る。
-$S_{\mathfrak n}$は正則局所環だから、重複度の加法公式より
-$e_{\mathfrak n}(W_{\mathfrak n})=144$である。
-既知の最小源から$\ell(W/\mathfrak nW)=170$なので
+ここで$\ell(W/\mathfrak nW)=170$を先に使わず、Buchsbaum性を証明する。
+Trung~\cite[Theorem~3.10, p.~22]{Trung86}の設定は、
+次数零部分が局所環であるNoether非負次数付き環であり、standard gradingを仮定しない。
+従って次数$(2,4,6,12,30)$の$S$に適用できる。
+$W/\mathfrak nW$は有限次元であり、前表から$\mathfrak nH^q_{\mathfrak n}(W)=0$ ($q<5$)である。
+下位局所コホモロジーの非零次数の集合は
 \[
- \ell(W/\mathfrak nW)-e_{\mathfrak n}(W_{\mathfrak n})=26=I(W_{\mathfrak n}).
+ N_0=\varnothing,\quad N_1=\{1\},\quad N_2=\{1,7\},\quad
+ N_3=\{7,8\},\quad N_4=\{8,14\}.
 \]
-Trung~\cite[Theorem~2.1]{Trung86}により$H_1,\ldots,H_5$はstandard s.o.p.であり、
-同\cite[Corollary~3.3]{Trung86}によりその生成イデアル$\mathfrak n$は
-$W_{\mathfrak n}$-standardである。これはBuchsbaum性そのものである
-\cite[\S3, p.~13]{Trung86}。
-単に$\mathfrak nH^q_{\mathfrak n}(W)=0$というquasi-Buchsbaum条件から
-Buchsbaum性を推論したのではなく、上の数値等式を用いたことに注意する。
+これらは$\max N_q\le\min N_{q+1}+1$ $(1\le q\le3)$を満たす。
+第零項は零なので対応する条件は空である。
+同定理より$\mathfrak n$は$W$-standardであり、$W_{\mathfrak n}$はBuchsbaum加群となる。
+quasi-Buchsbaum性だけから結論したのではなく、逐次次数条件も用いた。
+
+階数は$\operatorname{rank}_S W=144$である。
+実際、$A$のHilbert級数は$V$上の次数別平坦性から
+$\prod_{j=2}^7(1-t^j)^{-1}$であり、
+$\operatorname{rank}_P A=(2\cdot4\cdot6\cdot12\cdot30\cdot42)/7!=144$となる。
+$K=\operatorname{Frac}(S)$とすると$A\otimes_S K$はPID $K[\Delta]$上有限torsion-free、
+従って階数144の自由加群である。$\Delta$を法として$\operatorname{rank}_S W=144$を得る。
+$S_{\mathfrak n}$は正則局所環なので、重複度の加法公式から$e_{\mathfrak n}(W)=144$である。
+$\mathfrak n$はパラメータイデアルでもあるから、Buchsbaum性と$I(W)=26$より
+\[
+ \mu_P(A)=\dim_k(W/\mathfrak nW)=144+26=170
+\]
+を得る。この理論的な個数は、定理\ref{thm:pure-g-minimal-P-generators}の
+明示的な百七十元の計算と独立に一致する。
+逆にその具体計算を入力にすれば、
+$\ell(W/\mathfrak nW)-e_{\mathfrak n}(W)=26=I(W)$と
+Trung~\cite[Theorem~2.1, Corollary~3.3]{Trung86}からもBuchsbaum性を判定できる。
 \end{proof}
 
 \begin{theorem}\label{thm:pure-g-minimal-module-resolution}
@@ -7726,8 +7683,9 @@ $b_4\ne0$かつ$b_4=h_3$なので$\mathsf H_3\ne0$である。
 既知の百七十源による生成と$H_{A_g}$を入力とし、
 先頭項錐と像と核の包含、およびHilbert級数の一致から各段の完全性を得る。
 これは生成側の還元・合成・Hilbert計算関数を再利用しない検証である。
-次の有限計算は、この最小加群表示を用いた十係数作用と三百十五源への変更
-（次数九十三以下）、および代数作用関係（次数百十以下）である。
+全代数表示が具体的な応用に必要になったときは、この最小加群表示から
+十係数作用と三百十五源への変更（次数九十三以下）、
+および代数作用関係（次数百十以下）を計算できる。
 
 \subsection{純七次式の正規化の最小六十五生成元}
 \label{subsec:pure-g-normalization-generators}
@@ -7935,6 +7893,144 @@ $z^2$の定数倍に限られる。
 $\mu_{C_g}(\mathfrak f_g)=64$は異なる係数環上の不変量である。
 本節は正規化の最小生成族と関係次数の最適上界を決定したものであり、
 全定義関係の係数や最小関係数はまだ与えていない。
+\end{remark}
+
+\subsection{PGL7のChow環とBPU(7)のコホモロジー}
+\label{subsec:pgl-bpu-applications}
+
+この節では$B=\mathbf Z[1/6]$、$k=\mathbf F_7$、
+$R=\mathcal R^g$、$A=R/7R$、$C=C_g$、$\Delta=\Delta_g$と置く。
+根次数$d$はChow次数$d$、通常のコホモロジー次数$2d$に対応する。
+定理\ref{thm:pure-g-minimal-generators}の百五元を
+$\Delta,q_1,\ldots,q_{104}$と書く。
+$q_i$は$G_2,\Theta_4,\Theta_6$と百一個の正次数traceである。
+また$C$の最小族を$c,\Delta,u_1,\ldots,u_{63}$と書く。
+
+\begin{lemma}\label{lem:fan-ring-and-conductor}
+Fan \cite[Theorem~1.3]{FanModP}の環$L_7$は$C$に一致する。
+Fanの通常の第一Chern類を$a$とすると、本稿の一根係数とは$a=-c$で対応する。
+さらに
+\[
+ \Theta:R\longrightarrow B[\eta]/(7\eta),\qquad r_i\longmapsto i\eta
+ \quad(0\le i\le6),\qquad I_F=\ker\Theta
+\]
+と置けば、相対trace理想$I_{\mathrm{tr}}$に対し
+\[
+ I_F=(q_1,\ldots,q_{104},7\Delta),\qquad
+ I_{\mathrm{tr}}=(7,q_1,\ldots,q_{104})=I_F+7R.
+\]
+Fanの公式で使う$I_F$のmod七での像は
+\[
+ \overline I_F=(I_F+7R)/7R=\mathfrak f_g\subset A,
+ \qquad C\overline I_F=\mathfrak f_g=(c^2,u_1,\ldots,u_{63})_C
+\]
+である。ここで$\overline I_F$は抽象加群$I_F/7I_F$ではなく、$A$内での像を表す。
+\end{lemma}
+\begin{proof}
+Crowley--Gu \cite[Theorem~1.3]{CrowleyGu}の同定により、
+Fanの$K_7$を$B$へ拡大した環は$R$である。
+$R$は根差多項式環の七飽和部分環なので、そのmod七での像は$A$である。
+$c_{i,1}=7r_i-\sum_h r_h$から$a=-c$であり、
+\eqref{eq:pure-g-monogenic-normalization}より
+$L_7=A[a]=A[c]=C$となる。
+
+Vistoli \cite[Proposition~3.1]{VistoliPGL}によると、
+$\Theta$の像の正次数部分は$\Theta(\Delta)$で生成され、
+$\Theta(\Delta)=\kappa\eta^{42}$ ($\kappa\in k^\times$)である。
+根次数二・四・六の三元の像は従って零である。
+百一個のtraceについては、$0,\eta,\ldots,6\eta$を根とすると、
+各基点から見た非零根差の多重集合はmod七で等しい。
+七つのtrace項の和はmod七で零となり、正次数なので$B[\eta]/(7\eta)$でも零である。
+よって全ての$q_i$は$I_F$に属する。
+任意の$x=F(q_1,\ldots,q_{104},\Delta)\in I_F$について、
+$F(0,\ldots,0,\Delta)$は定数項が零、その他の係数は全て七の倍数である。
+従ってこれは$7\Delta$の倍数であり、$I_F$の表示を得る。
+
+$q_i\in I_{\mathrm{tr}}$と
+定理\ref{thm:pure-g-transfer-quotient}の$R/I_{\mathrm{tr}}=k[\Delta]$から、
+$I_{\mathrm{tr}}=(7,q_1,\ldots,q_{104})$となる。
+純七次式の場合のtrace理想と導手の同定、および
+系\ref{cor:pure-g-normalized-conductor-generators}から残りの式を得る。
+導手は$A$と$C$の共通のイデアルなので、$C$へ延長しても増えない。
+$I_F$は定数七を含まず、$I_{\mathrm{tr}}$は含むことに注意する。
+\end{proof}
+
+\begin{corollary}\label{cor:pgl-bpu-minimal-generators}
+通常の次数付き代数として、次の最小代数生成数を得る。
+\[
+ \begin{array}{c|c|c|c}
+ \text{環}&\text{係数}&\text{最小生成数}&\text{最高必要生成次数}\\\hline
+ \mathrm{CH}^*(B\mathrm{PGL}_{7,\mathbf C})\otimes B&B&106&55\ \text{(Chow)}\\
+ H^*(BPU(7);B)&B&107&110\ \text{(cohom)}\\
+ H^*(BPU(7);k)&k&68&110\ \text{(cohom)}
+ \end{array}
+\]
+自然な相対表示は
+\begin{align}
+ \mathrm{CH}^*(B\mathrm{PGL}_{7,\mathbf C})\otimes B
+ &\simeq R[\rho]/(7\rho,q_i\rho),\label{eq:pgl-seven-chow-relative}\\
+ H^*(BPU(7);B)
+ &\simeq\frac{R[r]\otimes_B\Lambda_B(s)}
+ {(7r,7s,q_ir,q_is)},\label{eq:bpu-seven-integral-relative}\\
+ H^*(BPU(7);k)
+ &\simeq\frac{C[r]\otimes_k\Lambda_k(s,t)}
+ {(u_jr,u_js,u_jt,cs,ct,cr-st)}\label{eq:bpu-seven-modular-relative}
+\end{align}
+である。$1\le i\le104$、$1\le j\le63$とし、
+$\rho$のChow次数は八、$r,s,t$のコホモロジー次数はそれぞれ十六・三・十五とする。
+$R,C$の次数はそれぞれの式でChow次数または二倍のコホモロジー次数として読む。
+\end{corollary}
+\begin{proof}
+Vistoli \cite[Theorems~3.2--3.4]{VistoliPGL}と前補題より最初の二式を得る。
+$7\Delta$の交差関係は$7\rho,7r,7s$から従うため省いた。
+Fan \cite[Theorem~1.3]{FanModP}の公式は
+\[
+ \frac{C[r]\otimes\Lambda(s,t)}
+ {(\mathfrak f_gr,\mathfrak f_gs,\mathfrak f_gt,cs,ct,cr-st)}
+\]
+となる。$c^2s,c^2t$は$cs,ct$に従い、
+$c^2r=c(cr-st)+cst$も零になるから、三番目の表示を得る。
+
+$Q(D)=D_+/D_+^2$と書く。交差関係は全て正次数同士の積なので、
+前二式の非分解商はそれぞれ
+$Q(R)\oplus k\{\rho\}$、$Q(R)\oplus k\{r,s\}$となる。
+$\dim_k(Q(R)\otimes_B k)=105$と、百五元による$B$上の生成性から
+最小数106、107を得る。
+三番目の非分解商は$Q(C)\oplus k\{r,s,t\}$なので、その次元は$65+3=68$である。
+追加変数を零にする$R$または$C$へのretractionがあり、
+最高根次数五十五の非分解元は残る。
+追加元の次数はこれより小さいので、最高必要生成次数についての結論を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:pgl-bpu-optimal-relation-degree}
+前系の自然な最小生成族による自由次数付き可換代数からの表示に対し、
+全関係を生成するために必要な最大次数は、Chow環ではChow次数110、
+二つのコホモロジー環ではコホモロジー次数220である。
+これは全関係係数・最小関係本数の計算を主張するものではない。
+\end{corollary}
+\begin{proof}
+$R,C$の関係は根次数110以下で生成される。
+\eqref{eq:pgl-seven-chow-relative}の追加関係はChow次数63以下、
+\eqref{eq:bpu-seven-integral-relative}と\eqref{eq:bpu-seven-modular-relative}では
+コホモロジー次数126以下である。従って表示した上界が従う。
+奇数変数の交換規則は自由次数付き可換代数の定義に含める。
+
+追加変数を零にする自由代数の射を$\pi$、元の$R$または$C$の表示核を$J$、
+拡大した表示核を$J'$とする。$\pi(J')=J$であり、形式変数の正次数イデアルも
+対応するので、非分解関係商$J/\mathfrak nJ$は
+$J'/\mathfrak n'J'$の直和因子となる。
+系\ref{cor:pure-g-relation-degree-sharp}と
+系\ref{cor:pure-g-normalization-relation-degree-sharp}の
+根次数110の非零な非分解関係が従って残る。これで最適性を得る。
+\end{proof}
+
+\begin{remark}
+VistoliおよびFanの一般公式は既知結果であり、上の数値と相対表示は
+本稿の最小105/65元および導手との組合せによる具体的な系である。
+相対表示に現れる関係の本数を最小関係本数とはしない。
+また、整数係数については$B=\mathbf Z[1/6]$の主張であり、全整数上の同じ最小数は未証明である。
+mod七での六十八という値は、Steenrod作用を許したunstable代数の最小生成数とは異なる。
+実際、Fanの構成では$a=-c$から$s=\beta(a)$、$t=P^1(s)$、$r=\beta(t)$を取れる。
 \end{remark}
 
 \subsection{二係数平面の像と高い重みの非分解元}
@@ -11481,7 +11577,7 @@ Angelo Vistoli,
 \emph{On the cohomology and the Chow ring of the classifying space of
 $\mathrm{PGL}_p$},
 \url{https://arxiv.org/abs/math/0505052v2}.
-Theorems~3.2--3.3 and \S14, especially Lemma~14.1 and Theorem~14.2.
+Proposition~3.1, Theorems~3.2--3.4 and \S14, especially Lemma~14.1 and Theorem~14.2.
 
 \bibitem[Ryd07]{RydhMulti}
 David Rydh,
@@ -11509,6 +11605,13 @@ Feifei Fan, Jiaxi Zha, Zhilei Zhang and Linan Zhong,
 arXiv:2407.16297v5 (2025年6月27日).
 \url{https://arxiv.org/abs/2407.16297v5}.
 確認箇所：Introduction, Theorem~1.2, \S4の$e_i$の定義, Corollary~4.7.
+
+\bibitem[Fan25]{FanModP}
+Feifei Fan,
+\emph{A formula for the mod $p$ cohomology of $BPU(p)$},
+arXiv:2503.23399v3 (2025年11月17日).
+\url{https://arxiv.org/html/2503.23399v3}.
+確認箇所：Theorems~1.1, 1.3、\S1の$I_p,L_p$の定義、\S3の証明。
 
 \bibitem{LiedtkeMcKay}
 C.~Liedtke,
