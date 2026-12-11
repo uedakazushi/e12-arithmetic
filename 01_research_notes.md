@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-11 / v0.8
+2026-12-11 / v0.9
 
 
 ## 有限表示と生成元の現在の構造
@@ -22,6 +22,31 @@ H=(\operatorname{tr}c_2,\operatorname{tr}c_4,
 箱から1,c1を除いた1006個のtraceと、Δg、六つの初期中心化生成元を合わせた1013候補で全R^gを生成する。tr(1)=7、tr(c1)=0であり、最初の五つのHは箱traceに含まれる。最大保型重み450で、中心化分母の評価からA75^g=R^g。七を反転した側には初期中心化元を使い、Z_(7)上の結果をB全体へ降下する。最小性は主張しない。六根変数を消去するgraph idealが全関係式の有限入力を与えるが、消去後の生成リストは未計算。
 
 Rydhの既知定理による独立な生成族Fβも保持する。添字はβ∈{0,…,6}^6\\{0}またはβ=7e_j、k=gcdβ、α=β/kとしてFβ=e_k(c_0^α,…,c_6^α)。verify_e12_pure_g_family.pyは添字・分母と必要な候補の厳密式を生成する。実用的な生成族の縮小と停止上界には上の1013候補を用いる。
+
+### 二係数平面の全像と純冪パラメータ法の限界
+
+標数七でc1=…=c4=0、c5=a、c6=bと置く二係数平面はg(t)=t⁷+at²+btに対応する。保型重みはdeg a=30、deg b=36。D=3a⁶b²−b⁷と置くとΔgの像はDであり、
+
+\[
+\sigma(R^g)=k[D]+a^6k[a,D]
+ =k[a^6,a^7,a^8,a^9,a^{10},a^{11},D].
+\]
+
+根riでの中心化係数はaとzi=b+2ariだけになり、∏(Z−zi)=Z⁷+4a⁶Z²+D。そのNewton和はs5=a⁶、s0,…,s4,s6,s7=0、sm=−4a⁶s_(m−5)−Ds_(m−7)を満たす。全traceの像はちょうどa⁶k[a,D]であり、既存のtransfer商k[Δg]を使って全像が決まる。主稿 pure-g-plane-image に全次数の証明がある。
+
+Xi↦a^(6+i)（0≤i≤5）、Z↦Dとすれば、全関係は1≤i≤j≤5に対する十五本
+
+\[
+X_iX_j=
+\begin{cases}
+X_0X_{i+j},&i+j\le5,\\
+X_0^2X_{i+j-6},&i+j\ge6
+\end{cases}
+\]
+
+である。k[X0,Z]上の標準形1,X1,…,X5のa指数が六を法として相異なるため、関係の完全性も分かる。この像の正規化はk[a,D]、導手はa⁶k[a,D]、差は⊕_(i=1)^5 k[D]a^i。これは特殊化の像の表示・正規化であり、R^g自身の全関係式やR^g/7の正規化差とは区別する。
+
+さらに一係数軸c_j=a、他のc_i=0への全像は、j=1,…,5ではk+a^(q_j)k[a]、q=(2,2,2,3,6)、j=6ではk[a⁷]となる。軸上で中心化した単項式はa^u r^vに比例し、非零traceにはv≥jかつv≤(6−j)uが必要であることから最小指数が決まる。従って先頭項を各c_jの純冪にする六パラメータ法では指数(2,2,2,3,6,7)、箱数1008、最大根次数75が成分ごとの下界を達成する。c5の先頭冪を2,…,5へ下げる改良は不可能である。一方、1013個の代数生成候補の最小性や、別の座標・先頭イデアル・traceの線形関係による縮小は否定しない。詳細は主稿 pure-g-axis-images / pure-g-parameter-optimality。
 
 ### 全混合環の有限なtrace源と一回飽和
 
@@ -57,7 +82,9 @@ D=2\cdot9112^{\,2^{N+10}}
 
 ### 有限窓による下界
 
-全Rの重み84以下ではA7で全格子に到達し、非分解元商は自由11方向と7-primary torsion105方向を持つ。pure-gは重み144以下で46方向。この二つの窓の重複21方向を除き、wild像のP196・Δg252を加えると下界143、determinant生成元も含めれば144となる。最小生成系をこの数と断定しない。各二重次数のSmith表はverify_e12_mixed_window.pyの証明書、pure-gの表はverify_e12_saturation_windows.pyに保持する。v0.8ではこの既存の大窓を再実行していない。
+全Rの重み84以下ではA7で全格子に到達し、非分解元商は自由11方向と7-primary torsion105方向を持つ。pure-gは重み144以下で46方向。この二つの窓の重複21方向を除くと141方向となる。上の二係数平面をさらにb=0へ制限した像はk+a⁶k[a]であり、その非分解元商はa⁶,…,a¹¹を基底に持つ。従ってΞ_i=tr(c5^i c6⁵)（0≤i≤5）は重み180,210,240,270,300,330で非零な非分解元を与える。
+
+これら六方向は既存の窓ともwild像のP196・Δg252とも重ならない。さらに下記transferの(f,w)=(5,86),(5,92),(5,104),(6,102),(6,114),(6,120),(6,132)は全混合窓の外かつpure-gのf次数零とも異なる七方向を与える。従って全Rの代数生成元数は156以上、両character環では157以上、pure-gでは53以上となる。f=0のretractionによりpure-gの非分解元は全Rでも保たれる。個数の下界は非斉次生成系にも適用でき、斉次生成系には重み330以上の元が必須である。最小生成系をこれらの下界と断定しない。各二重次数の既存Smith表はverify_e12_mixed_window.pyとverify_e12_saturation_windows.pyに保持し、新しい六方向と十五関係はverify_e12_pure_g_plane.pyで検算する。下界の証明は主稿 pure-g-high-indecomposables / generator-lower-bound。
 
 H108=Σ(ri−rj)^6(ri−rk)^12とH144=Σ(ri−rj)^12(ri−rk)^12は、それぞれA9\\A8、A10\\A9に属する。非所属は係数[b3²b2²]、[b3b2⁴]だけで検出できる。pure-gの停止段数は10≤n≤75。H90,H108,H144の非分解元商での位数はいずれも49。重み36のTheta36は位数343であり、主稿 explicit-343-indecomposable に手計算の証明がある。
 
@@ -67,13 +94,36 @@ H108=Σ(ri−rj)^6(ri−rk)^12とH144=Σ(ri−rj)^12(ri−rk)^12は、それぞ�
 
 f次数3,4,5,6では、整SL2 tilting加群を使い全重みでM^[m]=0を証明する。完備DVRへの忠実平坦基底変換後、m≤6ではm!が単元なのでSym^m(Sym⁴)はtiltingである。各分解の最高ウェイトは6以上で、対応するT(n)はSteinberg加群T(6)を含むtensor積の直和因子になる。T(6)は既知のE6に対応し、残るSL2格子のunipotent旗により奇数Tateコホモロジーが消滅する。半線形作用を保った旗の議論、整分裂と標数7還元の区別、忠実平坦降下は主稿に置く。character恒等式を計算したことだけから整分裂を推定しない。
 
-特にSym⁶(Sym⁴)はT(24)⊕T(20)⊕T(18)⊕T(16)⊕T(14)⊕2T(12)⊕2T(8)⊕T(6)となる。低f次数の全消滅により、正規化差の残余Δg-primaryブロックはf次数7以上に限られる。m≥7では対称化の分母に7が入るため、この方法の直接の延長はできない。a0のmonic剰余条件と全f次数の上限は異なる。
+特にSym⁶(Sym⁴)はT(24)⊕T(20)⊕T(18)⊕T(16)⊕T(14)⊕2T(12)⊕2T(8)⊕T(6)となる。m≥7では対称化の分母に7が入るため、対称冪全体をtensor冪の直和因子とする議論は使えない。実際、Sym⁷(Sym⁴)全体はtiltingではない。
+
+f次数7,8には、Cartanの積写像μ_m:Sym^m(Sym⁴L)→Sym^(4m)Lの核K_mだけを分離する。Hague–McNinchのgood-filtration部分群の定理によりSym^m(Sym⁴L)はgood filtrationを持ち、最高重みのHom全射とExt判定からK_mもgood filtrationを持つ。m=7では七個の全置換和による不変形式のradicalが五次元のFrobenius部分L(28)となる。これを割った自己双対加群の単純商L(26)は組成重複度一なので分裂し、核は自己双対となる。m=8では各重みblockのradicalが高々一次元であり、radicalのないblockでの超平面pairingはΣq_α⁻¹=(−1)^j binom(32,j)/8!の七進単元性から非退化となる。
+
+この自己双対性とgood filtrationから、K7,K8は還元後も整持上げもtiltingである。階数は301,462、全直和因子の最高重みは六以上。従って核のH¹は消え、全根環の該当f次数のH¹はE28,E32のH¹へ単射となる。Nz=∏(z+d_i)によるmonic除法はE28=⊕_(j=0)^3 Nz^j E6⊕Nz⁴E0、E32=⊕_(j=0)^3 Nz^j E6⊕Nz⁴E4を与える。μ_m(P)=Nz⁴なので、既知のP[c]、P[H34]がそれぞれ自由生成元に写る。よって全重みで
+
+\[
+M^{[7]}=k[\Delta_g]\,P[c],\qquad
+M^{[8]}=k[\Delta_g]\,P[H_{34}]
+\]
+
+であり、生成重みは202,230。正規化差の残余Δg-primaryブロックはf次数9以上に限られる。証明は主稿 f-seven-defect / f-eight-defect、character・形式のブロック・逆Gram和の検算はverify_e12_f7.pyにある。
+
+九次ではv_i=x^(4−i)y^iとしてv0⁷v1²−v0⁸v2が非零で、積写像の核とこの不変形式のradicalの両方に入る。両単項式の像はx³⁴y²である。これは同じ形式による自己双対性証明の障害であり、M^[9]に新残余があるという反例ではない。a0のmonic剰余条件と全f次数の上限も区別する。
 
 transfer商TではT^[0]=k[Δg]、T^[1]=k[Δg]a4、T^[2]=k[Δg]I32⊕k a4²⊕k K20。最後の二方向はΔgで消える。m3,4,5,6の全transferは、それぞれk次元5,10,18,30、最大重み48,76,104,132であり、いずれもΔgで消える。全Hilbert多項式は主稿とverify_e12_tilting.pyに置く。H1の消滅はtransfer商の消滅を意味しない。
 
-m3の代表はa4³,a4K20,Ω30,a4I32,J48で、重みは12,24,30,36,48。m4の重み58,76の二方向は低f次数の積の重み集合{16,28,34,40,52,64}に入らず、新しい混合方向が必要となる。これら二方向の明示代表と乗法は未計算であり、源の縮小に使う次の具体的な課題である。
+m3の代表はa4³,a4K20,Ω30,a4I32,J48で、重みは12,24,30,36,48。m4の重み58,76の二方向は低f次数の積の重み集合{16,28,34,40,52,64}に入らず、新しい混合方向が必要となる。これらを含む低f次数transferの代表と乗法の有限表示を、trace源とそのmod7関係の縮小に使う。
 
-直接coactionの方法はm6の最大必要重み204で71702列を扱うため、全成分を保持する実装では資源不足になる。既存の有限窓の実装とm3–5の厳密検算は保持するが、m6の全消滅はこの大行列の計算済みという主張ではなく、上記の構造証明による。m≥7を扱う際も同じ大行列の単純な拡大を避ける。
+直接coactionの方法はm6の最大必要重み204で71702列を扱うため、全成分を保持する実装では資源不足になる。既存の有限窓の実装とm3–5の厳密検算は保持するが、m6の全消滅はこの大行列を計算済みという主張ではなく、上記の構造証明による。m7,8の結論もCartan核の構造に依存し、有限の重み窓の観察ではない。m≥9を扱う際も同じ大行列の単純な拡大を避ける。
+
+### 根の合流によるtransferの低次数完全表示
+
+全根差を零にする評価は、m3–6でT^[m]≅ker ∂|k[a0,…,a4]_m、∂=Σ(i+1)a_(i+1)∂/∂a_iを与える。右辺はα7不変部分である。E6⊗Lではρ(−z)による基底変更でS7作用を置換環と自明Lへ変え、Nzでのmonic剰余を取る。根差零ではNz=z⁷となり、同じ基底変更がα7正則表現の不変部分をL/7Lと同定する。この自然な評価同型をtilting直和因子へ降ろす。m0,1,2の評価核はΔ倍の既知三方向である（主稿 steinberg-transfer-evaluation / low-transfer-alpha-seven）。
+
+f次数六以下へ切り捨て、Δを零とした環Kには、各f次数1,…,6で1,2,2,2,4,4個、合計15個の最小代数生成元がある。順にa4、K20,I32、Ω30,J48、U58,V76、x74,x86,x92,x104、x102,x114,x120,x132である。f次数六以下の関係は重み60,78,96の三本のみ：a³J−a²IK−K³−Ω²、a x74−JΩ+K U、a x92+I³−2J²−3K V。f次数七以上の単項式を零とする切捨て関係も含めて、これは完全表示である。全Tへの外挿はしない。
+
+Δの作用を戻すとT_≤6=K[δ]/(δ a)（δ↦Δ）で、aはa4²,K20,a4I32,I32²,Ω30,J48,U58,V76と全xで生成するイデアルである。加群としてk[Δ]上の三つの自由方向1,a4,I32と、Δで消える65次元部分を持つ。全関係の証明は主稿 transfer-six-presentation / full-transfer-six-with-discriminant、有限体での全核・積の階数はverify_e12_transfer_low_degree.pyに置く。
+
+U58,V76は共変式のtransvectantと七による一回の商から、それぞれ30項、39項の整数係数不変式として構成した。f係数だけの同二重次数の整不変式は存在せず、混合係数が不可欠である。xの8元は標数七の評価先で6〜12項の多項式として明示し、整不変式への持上げの存在は評価同型から証明する。8元の全整係数展開は未実行である。
 
 ### 判別式上のtransfer代数と追加生成元
 
@@ -238,7 +288,9 @@ Saito, Math. Res. Lett.19(2012), no.4,855–871、arXiv1110.1717v2 Theorem3.5は
 
 Rydh, A minimal set of generators for the ring of multisymmetric functions, Ann. Inst. Fourier57(6)(2007),1741–1769, arXiv0710.0470 Theorem7.19を有限生成族に適用した。Vaccarino, 同誌55(3)(2005),717–731, arXivmath/0405490v2 Theorem2の普遍関係式と、root-centered代入固有のkernelは区別する。Crowley–Gu, arXiv2103.03523v4(2025), Theorem1.3/Remark4.3.3はpure-gをBPU7のtorsion-freeコホモロジーおよびprimitive Chern類の環と同定する。これらは既知結果であり、今回の有限窓計算の新規性は網羅的には未確認。
 
-Heidersdorf–Wenzl, Generalized negligible morphisms and their tensor ideals, Selecta Math.28 (2022), article31、[arXiv1912.09457v3](https://arxiv.org/abs/1912.09457)、[DOI10.1007/s00029-021-00749-9](https://doi.org/10.1007/s00029-021-00749-9)の§5.4–5.5、Lemmas5.2–5.3、Corollaries5.5,7.2を整tilting加群の存在・還元・tensor閉性に使う。Doty–Henke, Decomposition of tensor products of modular irreducibles for SL2, Quart. J. Math.56(2) (2005),189–207、[arXivmath/0205186](https://arxiv.org/abs/math/0205186)、[DOI10.1093/qmath/hah027](https://doi.org/10.1093/qmath/hah027)のLemmas1.1,1.4を小さいcharacterの決定に使う。一次資料の適用範囲を点検し、characterの等式と整格子の直和分裂を区別した。
+Hague–McNinch, Some good-filtration subgroups of simple algebraic groups, J. Pure Appl. Algebra217(12) (2013),2400–2413、[arXiv1205.1719v2](https://arxiv.org/abs/1205.1719v2)、[DOI10.1016/j.jpaa.2013.04.005](https://doi.org/10.1016/j.jpaa.2013.04.005)のTheorem3.2.6、§4.1.1、Theorem4.1.2を確認した。標数七のSym⁴(k²)はrestricted simpleであり、SL5への最適SL2像はgood-filtration部分群なので、七次以上を含むSym^m(Sym⁴)のgood filtrationが得られる。この結論を対称冪全体のtilting性と混同しない。外冪がtensor冪の直和因子となるr≤5<7を用い、Theorem3.2.6からも同じ適用を確認できる。
+
+Heidersdorf–Wenzl, Generalized negligible morphisms and their tensor ideals, Selecta Math.28 (2022), article31、[arXiv1912.09457v3](https://arxiv.org/abs/1912.09457)、[DOI10.1007/s00029-021-00749-9](https://doi.org/10.1007/s00029-021-00749-9)の§5.2のExt判定、§5.4–5.5、Lemmas5.2–5.3、Corollaries5.5,7.2を整tilting加群の存在・還元・tensor閉性に使う。特にLemma5.2は有限自由な完備DVR上の格子についてgood/Weyl filtrationとその還元の同値を与える。Doty–Henke, Decomposition of tensor products of modular irreducibles for SL2, Quart. J. Math.56(2) (2005),189–207、[arXivmath/0205186](https://arxiv.org/abs/math/0205186)、[DOI10.1093/qmath/hah027](https://doi.org/10.1093/qmath/hah027)のLemmas1.1,1.4をcharacterの決定に使う。一次資料の適用範囲を点検し、characterの等式と整格子の直和分裂を区別した。
 
 Dubé, The structure of polynomial ideals and Gröbner bases, SIAM J. Comput.19(4) (1990),750–773、[DOI10.1137/0219053](https://doi.org/10.1137/0219053)、Corollary8.3, p.773の任意の体・任意の単項式順序の通常次数上界を、標数7のグラフイデアルに適用する。本研究の巨大な上界はこの既知の一般定理と源の具体的次数から得るもので、消去算法の実行結果や新しい一般的次数評価ではない。
 
@@ -254,14 +306,22 @@ GHHPS Proposition3.5/Theorem CとTheorem Bの射程を分ける。toric13係数�
 
 Δg≠0上の自由基底は、接表現を用いず根と値の正確なKoszul表示から得た。接表現V5⊕V6へ混合標数の有限群作用を線形化する比較は依然として未確立であり、β=0でこの方法を根拠なく使わない。
 
-次の計算は、Pのmonic remainderに縮約したS7コホモロジーのf次数7以上のΔg-primary部分である。既知自由三元と、tiltingにより解決したf次数3–6を除き、残余の有限個の(d_i,n_i)を求める。これらが空かどうかは未決定。全混合環の生成次数上界が得られたことだけでは、この残余加群の効率的な計算範囲やΔgの零化指数は決まらない。Elmer arXiv1503.07797v3 Theorem1.4に記載されたAlmkvist–Fossumの対称冪の周期性はArtin–Schreier制限の独立な理解に使えるが、混合標数での必要な比較を仮定しない。
+次の計算は、Pのmonic remainderに縮約したS7コホモロジーのf次数9以上のΔg-primary部分である。既知自由三元とそのP倍、tiltingで解決したf次数3–6、Cartan核で解決したf次数7,8を除き、残余の有限個の(d_i,n_i)を求める。これらが空かどうかは未決定。九次の形式のradicalが核に入る具体例を起点に、Frobenius部分とCartan核のさらなる商・filtrationを分離する。低f次数transferの有限表示は、別にA_trの冗長なtraceと必要なmod7関係を減らす入力として使う。純冪HSOPだけを小さくする方法は一係数軸の最適性によって限界が確定しているため、traceの線形性・乗法・特殊化の像を併用する。
+
+全混合環の生成次数上界が得られたことだけでは、残余加群の効率的な計算範囲やΔgの零化指数は決まらない。Elmer arXiv1503.07797v3 Theorem1.4に記載されたAlmkvist–Fossumの対称冪の周期性はArtin–Schreier制限の独立な理解に使えるが、混合標数での必要な比較を仮定しない。
 
 小さい追加探索では、既存のcoaction計算をf総次数で分割して重み142,144の欠損が零であることも観察した。これは重み140までの既存結果を理論へ外挿する根拠ではない。必要なら既存スクリプトで再生成できるため、重複する探索実装は収録しない。
 
 ## 検証と未実施事項
 
-v0.8ではverify_e12_trace_parameters.py、verify_e12_mixed_source.py、verify_e12_tilting.pyを実行し、pure-gの五つのtrace多項式の完全な先頭項・判別式の符号・箱の個数と次数、混合源の三種類の次数評価・不変式の恒等式・三角合同、tilting characterとtransfer Hilbert多項式・m3の代表式を厳密に検算した。全次数の生成と消滅は本文の構造証明に依存し、有限のcharacter検算だけから主張していない。証明と一次文献の適用は独立に点検した。
+今回実行したverify_e12_pure_g_plane.pyは、二係数平面の中心化係数・全特性多項式・判別式、独立な二通りのNewton和（指数48まで）、六つのtrace像、十五関係の全105個のS-pair、軸上の最小指数、純gの六方向を加えた下界149/150/53を厳密検算した。transferの七方向を加えた最終下界156/157は別の検算と本文の商写像による。全次数の像と関係の完全性は、本文のtransfer商と標準形による証明に依存する。
 
-完了済みの大きい有限窓は、pure-gの根次数24までと全混合環の重み84までの飽和・全Smith型、f次数3,4,5の理論上必要な全重みでのcoactionである。共通格子実装への整理後にも混合窓84の全段階・Smith型は一致した。これらの証明資産と、determinant・discriminant_module等の検証コード、有限体coactionの全重み140以下の観察を保持する。v0.8で旧有限窓を再実行したとはしていない。計算範囲と完全性の根拠は本文、再現コマンドはREADMEにある。
+verify_e12_f7.pyも実行し、K7,K8のcharacter分解、Frobenius monomialのradical、最大23×23・32×32の全重みblockにおける核の形式の非退化性、全33 blockの有理数上の逆Gram和、norm基底・重み202/230、九次の方法上の障害を確認した。Cartan核のgood filtration・整持上げ・全H¹の決定は本文の構造証明に依存し、有限のcharacter検算だけから主張していない。Hague–McNinchとHeidersdorf–Wenzlの該当定理・仮定を一次資料で確認した。
+
+今回のverify_e12_transfer_low_degree.pyはU58,V76の整数係数性・微分消滅・根差零での非消滅、f≤6の全微分核・積・15生成元と3関係、旧窓外の七方向を厳密に検算した。有限範囲を全て覆う理由と評価同型は本文の構造証明による。
+
+既存のverify_e12_trace_parameters.py、verify_e12_mixed_source.py、verify_e12_tilting.pyによる、pure-gの五つのtraceの完全な先頭項・判別式の符号・箱の個数と次数、混合源の三種類の次数評価・不変式の恒等式・三角合同、低次数tilting character・transfer Hilbert多項式・m3の代表式の検証も保持する。今回の新検算の実行と、既存検算を再実行したかどうかは区別する。
+
+完了済みの大きい有限窓は、pure-gの根次数24までと全混合環の重み84までの飽和・全Smith型、f次数3,4,5の理論上必要な全重みでのcoactionである。共通格子実装への整理後にも混合窓84の全段階・Smith型は一致した。これらの証明資産と、determinant・discriminant_module等の検証コード、有限体coactionの全重み140以下の観察を保持し、今回の下界では既存のSmith表を使った。旧有限窓の再計算は今回の新検算に含まれない。計算範囲と完全性の根拠は本文、再現コマンドはREADMEにある。
 
 197589候補の全展開、標数7の全核I7、巨大なDubé上界までの行列、消去後の全関係式と最小化は未実施。全混合環の具体的な停止上界自体は理論的に証明済みだが、最小停止段数、最小生成系、正規化差の残余ブロックの完全決定、網羅的新規性調査は未完了。形式証明器とVS Code UIは未使用。組版の検証状態はREADMEの現行版欄を参照する。

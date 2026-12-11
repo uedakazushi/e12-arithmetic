@@ -20,7 +20,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の算術ミラー対称性と整Weierstrass不変式}
-\author{}\date{2026年12月11日\quad v0.8}
+\author{}\date{2026年12月11日\quad v0.9}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -44,9 +44,13 @@ $7$飽和算法の最初の三段階の完全な核を計算し、
 全混合環には有限なtrace源を構成し、その一回の七飽和で全環を得る。
 判別式を可逆化すると多重対称式の像へ二元を加えるだけでよく、全域の補正は$(7,\Delta_g)$上に支持される。
 全混合環の重み八十四以下と純七次式部分の重み百四十四以下の非分解元商を完全に計算し、
-整環の代数生成元が少なくとも百四十三個必要であることを示す。
-正規化差の$f$次数三から六までの全重み消滅を整tilting加群から証明し、残余因子を$f$次数七以上へ限定する。
-transfer商の$f$次数三から六までの全Hilbert多項式と、判別式を可逆化した全代数も決定する。
+二係数平面と低次数transferの新しい方向を合わせ、
+整環の代数生成元が少なくとも百五十六個必要であることを示す。
+二係数平面への像は七元十五関係で表示され、斉次生成系には重み三百三十以上が必要となる。
+正規化差の$f$次数三から六までの全重み消滅と七次・八次の表示を整tilting加群から証明し、残余因子を$f$次数九以上へ限定する。
+transfer商の$f$次数六以下で判別式を零とした環は、
+$\alpha_7$不変式への評価により十五元と三本の正$f$次数関係で表示する。
+判別式の作用と、判別式を可逆化した全代数も決定する。
 determinant characterを含む整環には、重み$252$の一元を
 $s_{252}^2=-3\Disc(4f^3+27g^2)/\Res(f,g)^3$という一関係で添加する。
 全混合環の生成重み・飽和停止段数には実効的だが巨大な上界を与える。
@@ -105,9 +109,14 @@ $\Disc(g)$を可逆化した正規化差を完全に計算する。
 定理\ref{thm:pure-g-reduced-trace-family}は一根環の千八個の箱基底から、
 千十三個の全生成候補と第七十五段階での停止を与える。
 Rydhの多重対称式の定理による生成系も、独立な方法として記す。
-全混合環の非分解元商の有限窓とwild像への全射から、系\ref{cor:143-generators}の下界を得る。
+全混合環の非分解元商の有限窓、wild像への全射、二係数平面への像と低次数transferから、
+系\ref{cor:generator-lower-bound}の生成元数の下界を得る。
+定理\ref{thm:pure-g-plane-image}では二係数平面への像そのものを七元十五関係で表示し、
+系\ref{cor:pure-g-high-indecomposables}では重み三百三十までの六つの非分解方向を検出する。
+定理\ref{thm:transfer-six-presentation}と系\ref{cor:full-transfer-six-with-discriminant}は
+低い$f$次数のtransfer商を乗法と関係式まで決定する。
 定理\ref{thm:low-f-defect}では低い$f$次数の正規化差を全重みで決め、
-系\ref{cor:f-six-defect}では正規化差の残余全体を$f$次数七以上へ限定する。
+系\ref{cor:f-nine-defect}では正規化差の残余全体を$f$次数九以上へ限定する。
 定理\ref{thm:mixed-one-step-saturation}は全混合環を有限なtrace源の一回の七飽和と同定する。
 その源の正規化との差は$(7,\Delta_g)$上に支持され、
 系\ref{cor:mixed-two-local-generators}は判別式を可逆化した多重対称式像へ
@@ -134,6 +143,7 @@ Rydh \cite[Theorem~7.19]{RydhMulti}の生成定理を用いる前に、
 その全射は混合環には成立せず、命題\ref{prop:mixed-multisymmetric-failure}で障害を示す。
 低い$f$次数の構造証明はHeidersdorf--Wenzl \cite{HW22}の整tilting加群の還元と
 Doty--Henke \cite{DH05}の$SL_2$ character公式を使う。
+七次・八次のCartan核にはHague--McNinch \cite{HM13}のgood-filtration部分群の定理を用いる。
 既知の表現論を本稿の半線形な根の基点変更作用へ適用する部分と、有限character計算を区別する。
 本稿固有の一根不変式・trace表示と全混合環の構造について、網羅的な先行性確認は残る。
 
@@ -1978,16 +1988,6 @@ divided-power 恒等式によりこの二演算子で全不変性を判定でき
 \end{remark}
 
 
-\begin{corollary}\label{cor:f-six-defect}
-大域分解に現れる正規化差の残余因子は、全て$f$次数七以上である。
-従ってcoarse Projの非正規性を生み得る残余も、この範囲に限られる。
-\end{corollary}
-\begin{proof}
-定理\ref{thm:low-f-defect}により、$f$次数零から二までは既知の自由三方向であり、
-三から六までは零である。$P$の$f$次数は七なので、
-これらの次数では$P$によるmonic除法の剰余を取っても新しい方向は生じない。
-\end{proof}
-
 \begin{corollary}\label{cor:low-f-transfer-quotient}
 $\mathfrak S_6\subset\mathfrak S_7$ を一根の安定化群とし、
 \[
@@ -2149,11 +2149,644 @@ $m\ge7$ではこの議論をそのまま使えず、ここから全残余加群�
 
 \begin{remark}
 大域的な残余加群の構造定理は二重次数でも取れる。
-従って各残余因子の生成元には $f$ 次数を付けられ、上の定理からその $f$ 次数は七以上となる。
+従って各残余因子の生成元には $f$ 次数を付けられる。
 $P$ の monic 除法が与えるのは $a_0$ の次数が六以下という制限であり、
 全 $f$ 次数が六以下という制限ではない。
-本節の議論から $f$ 次数七以上の消滅や全残余加群の消滅を推論してはいけない。
+後述のCartan核で七次・八次を別の方法で計算するが、全残余加群の消滅は未決定である。
 \end{remark}
+
+\subsection{根の合流による低い次数のtransfer代数の完全表示}
+\label{subsec:transfer-low-degree-presentation}
+
+ここでは$f$次数六以下のtransfer商を、生成元・乗法・関係式まで決定する。
+$f$次数七以上を切り捨てた環を
+\[
+ \mathcal T_{\le6}=\mathcal T\big/\bigoplus_{m\ge7}\mathcal T^{[m]}
+\]
+と書く。これは全整不変式環$\mathcal R$の表示でも、全$f$次数の$\mathcal T$の表示でもない。
+以下の関係式は、この切断の範囲での主張である。
+
+\paragraph{評価写像と$\alpha_7$不変式.}
+$k=\mathbf F_7$、$V=\mathbf Z_{(7)}$とし、
+\[
+ \partial=\sum_{i=0}^{3}(i+1)a_{i+1}\frac{\partial}{\partial a_i},
+ \qquad
+ \mathcal K_m=\ker\bigl(\partial:k[a_0,\ldots,a_4]_m
+                         \longrightarrow k[a_0,\ldots,a_4]_m\bigr)
+\]
+と置く。下添字$m$は$f$次数であり、$\partial$は保型重みを六だけ下げる。
+$\mathcal K_m$は平行移動群の第一Frobenius核$\alpha_7$の不変部分に等しい。
+$\mathcal K_{\le6}=\bigoplus_{m=0}^{6}\mathcal K_m$には、$f$次数七以上の積を零にする代数構造を入れる。
+全根差$d_i$を零にする特殊化はtransferを七の倍数に送るので、
+\[
+ \operatorname{ev}:\mathcal T\longrightarrow k[a_0,\ldots,a_4]
+\]
+が定まる。$g(t)=t^7$の平行移動安定化群は$(t+s)^7=t^7+s^7$より$\alpha_7$なので、
+この評価の像は$\partial$の核に入る。
+
+\begin{lemma}\label{lem:steinberg-transfer-evaluation}
+$L$を有限自由$V$加群上の平行移動群の有理表現とし、
+$E_6\otimes_VL$に全根の基点変更による対角的な作用を入れる。
+根差零への評価は自然な同型
+\[
+ \widehat H^0(\mathfrak S_7,E_6\otimes_VL)
+   \xrightarrow{\ \sim\ }
+ \bigl((k[z]/(z^7))\otimes_k(L/7L)\bigr)^{\alpha_7}
+\]
+を与える。右辺では$\alpha_7$が$z$を平行移動し、$L/7L$にも同時に作用する。
+\end{lemma}
+\begin{proof}
+$Q=V[d_1,\ldots,d_6]$、$d_0=0$、$x_i=z+d_i$と書く。
+$g(z)=z+d_{g(0)}$、$g(d_i)=d_{g(i)}-d_{g(0)}$だから、
+$Q[z]=V[x_0,\ldots,x_6]$は置換環である。
+$L$の平行移動表現を$\rho$とすると、
+\[
+                    v\longmapsto\rho(-z)v
+\]
+は、$L$に自明な作用を入れた側から対角作用の側への同変な基底変更である。
+実際、$\rho(-z-d_{g(0)})\rho(d_{g(0)})=\rho(-z)$である。
+
+$N_z=\prod_{i=0}^6x_i$とする。置換単項式のうち安定化群の位数が七で割れるのは
+七変数の指数が全て等しい場合だけなので、
+\[
+ \widehat H^0(\mathfrak S_7,Q[z]\otimes L)=k[N_z]\otimes_k(L/7L),
+ \qquad
+ \widehat H^{\mathrm{odd}}(\mathfrak S_7,Q[z]\otimes L)=0.
+\]
+$N_z$によるmonic除法は群作用と可換し、
+$(Q[z]/(N_z))\otimes L\simeq E_6\otimes L$となる。
+上式の$N_z$による商を取れば、左辺は$L/7L$と同型になる。
+その元$v$の代表は、$\rho(-z)v$を$N_z$で割った剰余である。
+
+$d_i=0$では$N_z=z^7$となり、この代表は
+$\rho(-z)v\bmod z^7$へ写る。
+$k[z]/(z^7)$は$\alpha_7$の正則表現であり、同じ基底変更により
+\[
+ v\longmapsto\rho(-z)v\bmod z^7
+\]
+は$L/7L$から右辺の不変部分への同型である。
+従って評価写像そのものが同型であり、全ての$L$の同変射に関して自然である。
+\end{proof}
+
+\begin{theorem}\label{thm:low-transfer-alpha-seven}
+$m=3,4,5,6$について、評価は保型次数を保つ同型
+\[
+                   \operatorname{ev}:\mathcal T^{[m]}\simeq \mathcal K_m
+\]
+を与える。$m=0,1,2$でも全射で、その核はそれぞれ
+\[
+ \Delta k[\Delta],\qquad
+ \Delta k[\Delta]\bar a_4,\qquad
+ \Delta k[\Delta]\overline I_{32}
+\]
+である。従って$\mathcal T_{\le6}/\Delta\mathcal T_{\le6}\simeq \mathcal K_{\le6}$である。
+\end{theorem}
+\begin{proof}
+前補題を完備離散付値環$\mathcal O=W(\overline k)$へ基底変換する。
+命題\ref{prop:quartic-small-tilting}の各直和因子は、$E_6$に対応する
+Steinberg加群と有限自由$SL_2$格子とのtensor積の直和因子である。
+前補題の同型は自然なので、これらの直和因子にも同型を誘導する。
+元の$\operatorname{Sym}^m(\operatorname{Sym}^4)$に戻すと右辺は$\alpha_7$不変部分$\mathcal K_m$である。
+群コホモロジーと有限行列の核はこの平坦基底変換と可換するので、忠実平坦性により$k$へ降下する。
+この議論は、characterが一致することだけを根拠に評価の単射性を推定するものではない。
+
+$m=0,1,2$では系\ref{cor:low-f-transfer-quotient}の表示を使う。
+それぞれ$1$、$a_4$、$a_4^2,K_{20},I_{32}$の像が$\mathcal K_m$の基底となり、
+$\Delta$は根差零で消える。表示された核が従う。
+\end{proof}
+
+\paragraph{重み五十八と七十六の整代表.}
+$\Omega=\Omega_{30}$とし、整数係数の多項式
+\[
+ H_j=[x^{16-j}]f(x)^4,\qquad
+ C_j=\frac{1}{j!}\mathscr L^j(a_4\Omega),\qquad
+ \mathscr L=\sum_{i=1}^{4}(5-i)a_{i-1}\frac{\partial}{\partial a_i}
+\]
+を用いる。$C_j$は次の整数係数代入における$s^j$の係数でもあるので、
+階乗による商の整性はこの式から従う。
+\[
+ a_i\longmapsto\sum_{h=0}^{i}\binom{4-h}{i-h}a_hs^{i-h}.
+\]
+$G_0=1$、$G_i=b_{7-i}$ ($1\le i\le7$)と置き、
+\begin{align*}
+ A_{16}&=\frac14\sum_{i=0}^{7}p_iG_iH_{7-i},\qquad
+ A_{10}=\frac13\sum_{i=0}^{4}q_iG_iC_{4-i},\\
+ U_{58}&=\frac{A_{10}-A_{16}}7,\qquad
+ V_{76}=\frac1{42}\sum_{i=0}^{7}r_iG_iC_{7-i}
+\end{align*}
+と定める。係数列は
+\begin{align*}
+ (p_0,\ldots,p_7)&=(21,-30,55,-132,429,-2002,15015,-240240),\\
+ (q_0,\ldots,q_4)&=(15,-15,20,-36,90),\\
+ (r_0,\ldots,r_7)&=(21,-12,10,-12,21,-56,252,-2520)
+\end{align*}
+である。
+
+\begin{proposition}\label{prop:explicit-transfer-u-v}
+$U_{58},V_{76}$は整数係数の平行移動不変式であり、$f$次数はともに四、
+保型重みは添字の通りである。そのtransfer類はそれぞれ非零であり、
+\[
+ a_4^4,\ a_4^2K_{20},\ a_4\Omega_{30},\
+ a_4^2I_{32},\ K_{20}^2,\ a_4J_{48},\ K_{20}I_{32},\
+ U_{58},\ I_{32}^2,\ V_{76}
+\]
+の類が$\mathcal T^{[4]}$の基底をなす。
+この二つの重みを$f$の係数だけの整平行移動不変式で実現することはできない。
+\end{proposition}
+\begin{proof}
+$C_0=a_4\Omega\equiv2H_3\pmod7$に上の整数係数代入を施すと
+\[
+             C_j\equiv2\binom{j+3}{3}H_{j+3}\pmod7
+\]
+となる。特に$C_4,C_5,C_6$は七で割れ、$A_{10}\equiv A_{16}\pmod7$である。
+従って表示した七による商は$B$上で整である。
+実際に式を展開すると$U_{58}$は三十項、$V_{76}$は三十九項の整数係数多項式になる。
+
+次数$n$の共変式の係数$F_j$は$\partial F_j=(n-j+1)F_{j-1}$を満たす。
+また全係数空間の平行移動微分では$\partial G_i=(8-i)G_{i-1}$となる。
+従って$\sum t_iG_iF_{r-i}$は
+\[
+       (n-r+i+1)t_i+(7-i)t_{i+1}=0\qquad(0\le i<r)
+\]
+ならば微分で消える。三つの係数列は、それぞれ$(n,r)=(16,7),(10,4),(10,7)$に対する
+この漸化式を満たす。標数零での微分消滅と整数係数性から、全平行移動に不変である。
+
+$(A,B,C,D,E)=(a_4,a_3,a_2,a_1,a_0)$と書くと、根差零での像は
+\begin{align*}
+ u={}&-2A^2DE+ABCE-3ABD^2-AC^2D-2B^3E+3B^2CD-3BC^3,\\
+ v={}&-2ACE^2-B^2E^2-2AD^2E+3BCDE-3C^3E-3BD^3-C^2D^2
+\end{align*}
+となる。いずれも$k[A,B,C,D,E]$で非零だから、transfer類も非零である。
+残る八元の特殊化は同じ重みで重なる二組も含めて独立であり、
+前定理と既知の次元十から基底が得られる。
+
+一方、標数零でのcharacter分解は
+\[
+ \operatorname{ch}\operatorname{Sym}^4(\operatorname{Sym}^4)
+ =\chi_{16}+\chi_{12}+\chi_{10}+2\chi_8+2\chi_4+\chi_0
+\]
+であるから、$f$だけの不変式の根次数は$0,2,3,4,4,6,6,8$に限られる。
+必要な根次数七、十は含まれない。
+独立な有限検算として、これら二つの次数の微分行列はそれぞれ$7\times7$で行列式$-20160$を持つ。
+\end{proof}
+
+\paragraph{五・六次の必要な追加元と全ての低次数関係.}
+以下の$x_w$は$k[A,B,C,D,E]$の多項式として定める。
+添字は保型重みであり、$x_{74},x_{86},x_{92},x_{104}$の$f$次数は五、
+残る四つは六である。
+
+\begin{align*}
+ x_{74}={}&A^{2} D^{3}+2A B C D^{2}-3A C^{3} D+3B^{3} D^{2}\\
+ &{}-2B^{2} C^{2} D-2B C^{4}.
+\end{align*}
+\begin{align*}
+ x_{86}={}&A^{2} D E^{2}+3A B C E^{2}+3A B D^{2} E+A C^{2} D E\\
+ &{}-2A C D^{3}+B^{3} E^{2}-3B^{2} C D E+3B^{2} D^{3}\\
+ &{}+3B C^{3} E+B C^{2} D^{2}.
+\end{align*}
+\begin{align*}
+ x_{92}={}&A^{2} E^{3}+A B D E^{2}+2A C^{2} E^{2}+2A D^{4}\\
+ &{}-2B^{2} D^{2} E-B C^{2} D E+3B C D^{3}-C^{4} E\\
+ &{}+2C^{3} D^{2}.
+\end{align*}
+\begin{align*}
+ x_{104}={}&A C E^{3}-2A D^{2} E^{2}-3B^{2} E^{3}+3B C D E^{2}\\
+ &{}+B D^{3} E-3C^{3} E^{2}-2C^{2} D^{2} E+2C D^{4}.
+\end{align*}
+\begin{align*}
+ x_{102}={}&A^{2} D^{3} E+2A B C D^{2} E-2A B D^{4}-3A C^{3} D E\\
+ &{}-A C^{2} D^{3}+3B^{3} D^{2} E-2B^{2} C^{2} D E-B^{2} C D^{3}\\
+ &{}-2B C^{4} E-3B C^{3} D^{2}.
+\end{align*}
+\begin{align*}
+ x_{114}={}&A^{2} D E^{3}+3A B C E^{3}+A B D^{2} E^{2}-2A C^{2} D E^{2}\\
+ &{}+A C D^{3} E-A D^{5}+B^{3} E^{3}-B^{2} C D E^{2}\\
+ &{}+2B^{2} D^{3} E+B C^{3} E^{2}+3B C^{2} D^{2} E-3B C D^{4}.
+\end{align*}
+\begin{align*}
+ x_{120}={}&A^{2} E^{4}-A B D E^{3}-2A C^{2} E^{3}+A D^{4} E\\
+ &{}+3B^{2} D^{2} E^{2}-2B C^{2} D E^{2}-2B C D^{3} E-2B D^{5}\\
+ &{}-2C^{4} E^{2}+C^{3} D^{2} E-C^{2} D^{4}.
+\end{align*}
+\begin{align*}
+ x_{132}={}&A C E^{4}+2A D^{2} E^{3}-3B^{2} E^{4}-3B C D E^{3}\\
+ &{}+2B D^{3} E^{2}+3C^{3} E^{3}+3C^{2} D^{2} E^{2}+C D^{4} E\\
+ &{}-3D^{6}.
+\end{align*}
+
+\begin{theorem}\label{thm:transfer-six-presentation}
+$\mathcal K_{\le6}$は次の十五元で生成され、これは代数生成元の最小個数である。
+\[
+\begin{array}{c|l}
+ f\text{次数}&\text{生成元と保型重み}\\\hline
+ 1&\alpha=a_4\ (4)\\
+ 2&\kappa=K_{20}\ (20),\quad\iota=I_{32}\ (32)\\
+ 3&\omega=\Omega_{30}\ (30),\quad\jmath=J_{48}\ (48)\\
+ 4&u\ (58),\quad v\ (76)\\
+ 5&x_{74},x_{86},x_{92},x_{104}\\
+ 6&x_{102},x_{114},x_{120},x_{132}
+\end{array}
+\]
+全ての係数は$k$へ還元して解釈する。
+これらを変数とする多項式環を$P_{15}$とし、$f$次数七以上の全単項式が生成する
+単項式イデアルを$J_{\ge7}$と書く。
+$f$次数六以下の関係イデアルには、次の三式だけが必要である。
+\begin{align*}
+ r_{60}&=\alpha^3\jmath-\alpha^2\iota\kappa-\kappa^3-\omega^2,\\
+ r_{78}&=\alpha x_{74}-\jmath\omega+\kappa u,\\
+ r_{96}&=\alpha x_{92}+\iota^3-2\jmath^2-3\kappa v.
+\end{align*}
+正確には
+\[
+ \mathcal K_{\le6}\simeq P_{15}/(J_{\ge7},r_{60},r_{78},r_{96}).
+\]
+全ての$x_w$は、$\mathcal R\otimes_BV$の斉次整不変式を代表とするtransfer類を持つ。
+ここで明示的な整式を展開したのは$U_{58},V_{76}$であり、
+$x_w$について表示したのは評価先の標数七の多項式である。
+\end{theorem}
+\begin{proof}
+表示した十五多項式は$\partial$の核に入り、三つの関係式は直接代入で零になる。
+完全性と最小性は、各$f$次数・根次数の全単項式に対する次の小行列で確認できる。
+指数$e=(e_0,\ldots,e_4)$に対し
+\[
+ \partial(a^e)=\sum_{i=0}^{3}(i+1)e_i
+        a^{e-\varepsilon_i+\varepsilon_{i+1}}
+\]
+を列とし、$\sum e_i=m$、$\sum(4-i)e_i=d$ごとに標数七で核を取る。
+各単項式は指数列の辞書順に並べ、$d=0,1,\ldots,4m$を全て扱う。
+この範囲の外には$f$次数$m$の係数単項式がないので、重みの打切りによる外挿はない。
+全単項式数、微分核、十五元の単項式の評価写像について、計算結果は次の通りである。
+\[
+\begin{array}{c|rrrrrrr}
+ m&0&1&2&3&4&5&6\\\hline
+ k[a_0,\ldots,a_4]_m\text{の単項式数}&1&5&15&35&70&126&210\\
+ \dim K_m&1&1&3&5&10&18&30\\
+ (P_{15})_m\text{の単項式数}&1&1&3&5&10&18&33\\
+ \operatorname{rank}((P_{15})_m\to K_m)&1&1&3&5&10&18&30\\
+ \text{関係空間の次元}&0&0&0&0&0&0&3
+\end{array}
+\]
+次数六の三つの関係はそれぞれ重み$60,78,96$にあり、その各成分の次元は一である。
+この比較は保型重みごとにも行い、命題\ref{prop:transfer-degrees-three-six}の全Hilbert多項式と一致する。
+低い$f$次数の積の商の次元は、$m=1,\ldots,6$で
+\[
+                              1,2,2,2,4,4
+\]
+であり、各方向の重みは表に示した通りである。
+
+$P_{15}$の次数零から五までの次元は同じで、次数六では三だけ多い。
+三式は全て$f$次数六であり、相異なる重み六十、七十八、九十六を持つ。
+従って次数六以下では新しい関係も、その正次数の倍数もなく、表示の完全性が従う。
+これらの全行列、核、積の階数と三式は
+\texttt{verify\_e12\_transfer\_low\_degree.py}が厳密な有限体演算で再生成する。
+
+定理\ref{thm:low-transfer-alpha-seven}により各$x_w$には対応するtransfer類が一意に存在する。
+$\mathcal R\otimes_BV\to\mathcal T$の定義上、この類は斉次整不変式の代表を持つ。
+七と素な分母を払って、その定数を標数七で補正すれば$\mathcal R$の代表も取れる。
+この存在の証明は、$x_w$の全整係数展開を実行したという主張ではない。
+\end{proof}
+
+\begin{corollary}\label{cor:full-transfer-six-with-discriminant}
+$\mathcal K_{\le6}$のイデアル
+\[
+ \mathfrak a=(\alpha^2,\kappa,\alpha\iota,\iota^2,
+                \omega,\jmath,u,v,x_{74},x_{86},x_{92},x_{104},
+                x_{102},x_{114},x_{120},x_{132})
+\]
+を用いると、$\deg_f\delta=0$、$\deg\delta=252$として
+\[
+ \mathcal T_{\le6}\simeq \mathcal K_{\le6}[\delta]/(\delta\mathfrak a),
+ \qquad\delta\longmapsto\Delta.
+\]
+特に加群として$k[\Delta]$上の自由三方向$1,\alpha,\iota$と、
+$\Delta$で消える六十五次元部分を持つ。
+\end{corollary}
+\begin{proof}
+$\mathcal K_{\le6}$の次元は六十八で、$\mathcal K_{\le6}/\mathfrak a$は
+$1,\alpha,\iota$を基底とする平方零代数である。
+既知の$f$次数零から二までのtransfer表示により、この三方向だけが$\Delta$塔を持つ。
+$f$次数三から六までは$\Delta$で消える。
+各$\mathcal K_m$の全重みは$252$未満なので、その評価の逆像には$\Delta$倍の曖昧さがない。
+積もこの範囲の評価同型で決まり、表示したイデアルは
+$\Delta\alpha^2=\Delta\kappa=\Delta\alpha\iota=\Delta\iota^2=0$と
+残る生成元の$\Delta$殺滅をちょうど記述する。
+従って上の代数写像は乗法と可換し、各$f$次数で同型となる。
+\end{proof}
+
+\paragraph{全整環の生成元下界への帰結.}
+次の七つの二重次数は、既存の混合窓の外にある。
+\[
+ (m,w)=(5,86),(5,92),(5,104),
+       (6,102),(6,114),(6,120),(6,132).
+\]
+これらの$x_w$は全$\mathcal T$でも非分解である。
+実際、より高い$f$次数を持つ元からはこの次数を作れず、
+$f$次数零の非定数元は$\Delta$の倍数で重みが少なくとも$252$だからである。
+
+
+\subsection{七次・八次対称冪のCartan核と正規化差}
+\label{subsec:f-seven-defect}
+七次対称冪全体はtiltingではないが、最高重みへの積写像の核はtiltingとなる。
+この核を分離すれば、$f$次数七にも残余ブロックがないことを証明できる。
+
+\begin{lemma}\label{lem:quartic-seventh-cartan-kernel}
+$\mathcal O=W(\overline{\mathbf F}_7)$、$L=\mathcal O^2$、
+$W=\operatorname{Sym}^4L$とする。通常の多項式の積が定める全射を
+\[
+ \mu:\operatorname{Sym}^7 W\longrightarrow\operatorname{Sym}^{28}L
+\]
+と書き、$K=\ker\mu$と置く。$K$は$\mathcal O$上有限自由なtilting加群であり、
+$\operatorname{SL}_{2,\mathcal O}$加群として
+\begin{align*}
+ K\simeq{}&\mathsf T_{24}\oplus\mathsf T_{22}
+ \oplus\mathsf T_{20}^{\oplus2}\oplus\mathsf T_{16}^{\oplus2}
+ \oplus\mathsf T_{14}^{\oplus2}\\
+ &\oplus\mathsf T_{12}\oplus\mathsf T_8^{\oplus3}\oplus\mathsf T_6.
+\end{align*}
+特に全ての直和因子の最高重みは六以上である。
+$GL_2$次数を保持する場合は、各$\mathsf T_n$へ
+$\det^{(28-n)/2}$の捻りを付ける。
+\end{lemma}
+\begin{proof}
+まず$k=\overline{\mathbf F}_7$上で考える。$F=\operatorname{Sym}^7W_k$、
+$\nabla(n)=\operatorname{Sym}^n(k^2)$、$\Delta(n)=\nabla(n)^\vee$と書く。
+係数の添字を$0,\ldots,4$とし、$v_i=x^{4-i}y^i$を$W_k$の基底に取る。
+全ての$0\le j\le28$は七個の$0,\ldots,4$の和なので、
+$\mu$は$\mathcal O$上でも全射である。従って$K$は有限自由であり、
+その還元は$\bar K=\ker(F\to\nabla(28))$となる。
+
+\medskip\noindent
+\textbf{核のgood filtration。}
+$W_k$は標数七のrestricted simple加群である。
+Hague--McNinchの最適$SL_2$部分群の定理
+\cite[\S4.1.1, Theorem~4.1.2]{HM13}を$SL(W_k)=SL_5$へ適用すると、
+$F$はgood filtrationを持つ。
+同じ結論は、$\bigwedge^rW_k$が$r\le5<7$によりtensor冪の直和因子であり、
+全てgood filtrationを持つことから、同論文のTheorem~3.2.6でも得られる。
+
+標準加群と余標準加群のHom・Ext消滅を用いる。
+$\operatorname{Hom}(\Delta(n),\nabla(28))$は$n=28$のとき一次元であり、
+それ以外では零である。
+最高重みベクトル$v_0^7$は$\Delta(28)\to F$を定め、
+$\mu(v_0^7)=x^{28}\ne0$だから、
+\[
+ \operatorname{Hom}(\Delta(n),F)
+ \longrightarrow\operatorname{Hom}(\Delta(n),\nabla(28))
+\]
+は全ての$n$について全射である。
+$F$のgood filtrationによる$\operatorname{Ext}^1(\Delta(n),F)=0$と
+長完全列から$\operatorname{Ext}^1(\Delta(n),\bar K)=0$を得る。
+good filtrationのExt判定により、$\bar K$はgood filtrationを持つ。
+
+\medskip\noindent
+\textbf{Frobenius部分と核の自己双対性。}
+$W_k$上の非退化な$SL_2$不変対称形式を
+\[
+ (v_i,v_j)=\frac{(-1)^i}{\binom4i}\,\delta_{i+j,4}
+\]
+とする。$F$上では積の各因子を七個の全置換にわたり対応させて和を取り、
+対称形式$\beta$を定める。
+指数$\alpha=(\alpha_0,\ldots,\alpha_4)$の単項式に対し、
+$\beta(v^\alpha,v^\gamma)$が非零となり得るのは
+$\gamma_i=\alpha_{4-i}$の場合だけであり、その値は
+\[
+ \prod_{i=0}^4\alpha_i!
+ \left(\frac{(-1)^i}{\binom4i}\right)^{\alpha_i}
+\]
+である。$\sum\alpha_i=7$だから、この値が標数七で零となるのは
+一つの$\alpha_i$が七である場合に限る。従って
+\[
+ U=\operatorname{rad}\beta
+   =\langle v_0^7,\ldots,v_4^7\rangle
+   \simeq W_k^{(1)}=L(28).
+\]
+特に$F/U$は非退化な不変形式を持つ。
+
+$\mu$は$U$を
+\[
+ U'=\langle x^{28},x^{21}y^7,x^{14}y^{14},x^7y^{21},y^{28}\rangle
+   \subset\nabla(28)
+\]
+へ同型に送る。
+商$\nabla(28)/U'$は単純加群
+$L(26)=L(5)\otimes L(3)^{(1)}$である。
+これは通常の$SL_2$のFrobenius完全列から従うが、ここでは直接にも確認できる。
+商の基底は$x^{28-j}y^j$、$j\not\equiv0\pmod7$であり、
+一次の上下unipotent作用は各六元の区間を連結し、七次のdivided作用は四つの区間を連結する。
+全ての重み空間が一次元なので、非零な部分加群は全体となる。
+この商のcharacterは
+$\chi_5(x)\chi_3(x^7)$である。
+
+よって完全列
+\[
+ 0\longrightarrow\bar K\longrightarrow F/U
+   \xrightarrow{q}L(26)\longrightarrow0
+\]
+を得る。$F/U$の最高重みは26で、その重み空間は一次元であるため、
+$L(26)$の組成重複度は一である。
+不変形式を用いて$q$を双対にすると、$L(26)\hookrightarrow F/U$を得る。
+この単射と$q$の合成が零なら$L(26)$が核と商に一回ずつ現れて矛盾する。
+従って合成は非零であり、この完全列は分裂する。
+さらにこの単射は$q$の随伴なので、その像は非退化で、
+直交補空間$\bar K$も非退化な不変形式を持つ。
+従って$\bar K\simeq\bar K^\vee$である。
+good filtrationと自己双対性から$\bar K$はtiltingである。
+
+\medskip\noindent
+\textbf{整持上げとcharacter。}
+Heidersdorf--Wenzl \cite[Lemma~5.2]{HW22}の
+GF1.1--GF1.3およびGF1.4--GF1.6の同値により、
+有限自由な$\mathcal O$加群$K$自身がtiltingである。
+そのcharacterは
+\[
+ [u^7]\prod_{i=0}^4(1-u x^{4-2i})^{-1}-\chi_{28}(x)
+\]
+である。Doty--Henkeのcharacter公式\cite[Lemmas~1.1, 1.4]{DH05}で
+最高重みから順に分解すると、表示した直和を得る。
+次元は$\binom{11}{4}-29=301$である。
+tiltingの整直和分解の一意性\cite[Lemma~5.3]{HW22}から結論を得る。
+\end{proof}
+
+\begin{theorem}\label{thm:f-seven-defect}
+全ての保型重みにわたり、$f$次数七の正規化差は
+\[
+ \mathcal M^{[7]}=k[\overline\Delta_g]\cdot\bar P[c]
+   \simeq k[\overline\Delta_g](-202)
+\]
+である。従って大域分解の残余ブロックの$f$次数は八以上である。
+\end{theorem}
+\begin{proof}
+$V=\mathbf Z_{(7)}$、$Q=V[d_1,\ldots,d_6]$とし、
+補題\ref{lem:root-polynomial-tate}の$E_r=Q\langle1,z,\ldots,z^r\rangle$を用いる。
+係数加群を$a_i\mapsto\binom4i z^{4-i}$で同一視すると、
+前補題の$\mu$は全根の基点変更と可換な全射
+\[
+ \mathcal D^{[7]}\longrightarrow E_{28}
+\]
+を与える。両側の重みには共通に28を加える。
+核は$Q\otimes_V K_V$である。
+忠実平坦拡大$V\to\mathcal O$の後、前補題と
+補題\ref{lem:steinberg-tate-vanishing}から核の$H^1$は零となる。
+群コホモロジーはこの平坦基底変換と可換するので、$V$上でも零である。
+従って
+\[
+ H^1(\mathfrak S_7,\mathcal D^{[7]})
+ \hookrightarrow H^1(\mathfrak S_7,E_{28})
+\]
+は単射である。
+
+$N_z=\prod_{i=0}^6(z+d_i)$は$\mathfrak S_7$不変な七次monic多項式だから、
+monic除法は同変直和分解
+\[
+ E_{28}=E_6\oplus N_zE_6\oplus N_z^2E_6
+            \oplus N_z^3E_6\oplus N_z^4E_0
+\]
+を与える。既知の$H^1(E_6)=0$と
+$H^1(\mathfrak S_7,Q)=k[\overline\Delta_g][c]$により
+\[
+ H^1(\mathfrak S_7,E_{28})
+   =N_z^4 k[\overline\Delta_g][c].
+\]
+一方、resultantの根による表示と二項定理から
+\[
+ \mu(P)=\prod_{j=0}^6
+   \left(\sum_{i=0}^4\binom4i z^{4-i}d_j^i\right)
+   =\prod_{j=0}^6(z+d_j)^4=N_z^4.
+\]
+従って既知の類$\bar P[c]$は右辺の自由生成元に写る。
+単射は全射でもあり、求める同型を得る。
+重みは$28+4\cdot42+6=202$である。
+大域分解と$f$次数三から六の消滅を合わせれば、残余の次数に関する結論も従う。
+\end{proof}
+
+\begin{remark}
+七次対称冪全体をtiltingとみなしてはいけない。
+その最高二重み28、26の重複度はともに一であるが、
+$\mathsf T_{28}$の重み26の重複度は二であり、
+全体のcharacterはtilting characterの非負和に書けない。
+上の証明は核$K$だけのtilting性を使い、商$\operatorname{Sym}^{28}L$の
+非tilting部分をmonic normで正確に計算する。
+八次では、次のように同じ形式のGram行列を調べる。
+\end{remark}
+
+
+\begin{lemma}\label{lem:quartic-eighth-cartan-kernel}
+補題\ref{lem:quartic-seventh-cartan-kernel}と同じ$\mathcal O,L,W$を用い、
+\[
+ K_8=\ker\bigl(\operatorname{Sym}^8W
+                   \longrightarrow\operatorname{Sym}^{32}L\bigr)
+\]
+と置く。$K_8$も整tilting加群であり、
+\begin{align*}
+ K_8\simeq{}&\mathsf T_{28}\oplus\mathsf T_{24}^{\oplus2}
+ \oplus\mathsf T_{22}\oplus\mathsf T_{20}^{\oplus3}
+ \oplus\mathsf T_{18}\oplus\mathsf T_{16}^{\oplus2}\\
+ &\oplus\mathsf T_{14}^{\oplus2}\oplus\mathsf T_{12}^{\oplus2}
+ \oplus\mathsf T_8^{\oplus3}\oplus\mathsf T_6.
+\end{align*}
+$GL_2$次数を保つ場合、$\mathsf T_n$へ$\det^{(32-n)/2}$を付ける。
+\end{lemma}
+\begin{proof}
+前補題のgood filtrationの証明は、七次を八次へ置き換えてもそのまま成り立つ。
+核が自己双対であることを、同じ不変形式$\beta$の制限から示す。
+以下では還元$k=\overline{\mathbf F}_7$を用いるが、
+形式と係数の計算はまず$\mathcal O$上で行う。
+
+$\alpha_0+\cdots+\alpha_4=8$の単項式$v^\alpha$を
+$j=\sum i\alpha_i$により分ける。
+積写像は$j$番目のblockの全単項式を$x^{32-j}y^j$へ送るので、
+核は各block内の係数和が零となる超平面である。
+対になる$32-j$番目のblockを添字の逆順で並べると、形式のGram行列は
+\[
+ q_\alpha=\prod_i\alpha_i!
+          \left(\frac{(-1)^i}{\binom4i}\right)^{\alpha_i}
+\]
+を対角成分に持つ。
+
+還元した形式のradicalは$\langle v_i^7v_h:0\le i,h\le4\rangle$である。
+対応する$j=7i+h$は全て相異なる。
+従って各blockのradicalは零または一次元である。
+一次元の場合、その生成単項式は積写像で非零に写るので、
+核の超平面はradicalによる商へ同型に写る。
+反対重みのblockでも同様なので、商の非退化pairingを引き戻して形式の制限は非退化となる。
+
+radicalが零の場合は$j\equiv5,6\pmod7$である。
+全$q_\alpha$は七進単元であり、
+係数和零の超平面とその反対重みの超平面とのpairingが非退化であるための条件は
+$\sum_\alpha q_\alpha^{-1}\ne0\pmod7$である。
+実際、超平面の直交補空間の座標は$q_\alpha^{-1}$であり、
+このベクトルが超平面に入らない条件がその和の非消滅となる。
+二項定理から、$\mathcal O$の分数体内で
+\[
+ \sum_{\substack{|\alpha|=8\\\sum i\alpha_i=j}}q_\alpha^{-1}
+   =(-1)^j\frac{\binom{32}{j}}{8!}.
+\]
+$32=4\cdot7+4$だから、$j\equiv5,6\pmod7$の場合には
+$v_7\binom{32}{j}=1=v_7(8!)$である。
+従ってこの和は七進単元であり、求める非退化性を得る。
+この付値の等式はLegendreの階乗公式だけからも直ちに従う。
+
+以上により$\bar K_8$は自己双対であり、good filtrationと合わせてtiltingとなる。
+\cite[Lemma~5.2]{HW22}を適用して整tilting性を得る。
+character
+\[
+ [u^8]\prod_{i=0}^4(1-u x^{4-2i})^{-1}-\chi_{32}(x)
+\]
+を分解すれば表示した直和が得られ、階数は
+$\binom{12}{4}-33=462$である。
+\end{proof}
+
+\begin{theorem}\label{thm:f-eight-defect}
+全ての保型重みにわたり
+\[
+ \mathcal M^{[8]}=k[\overline\Delta_g]\cdot\bar P[H_{34}]
+    \simeq k[\overline\Delta_g](-230).
+\]
+従って大域分解の残余ブロックの$f$次数は九以上である。
+\end{theorem}
+\begin{proof}
+前補題の全てのtilting因子の最高重みは六以上だから、
+定理\ref{thm:f-seven-defect}と同じ議論により
+\[
+ H^1(\mathfrak S_7,\mathcal D^{[8]})
+     \hookrightarrow H^1(\mathfrak S_7,E_{32})
+\]
+を得る。ただし保型重みは全体として32だけずらす。
+monic normによる同変分解は
+\[
+ E_{32}=E_6\oplus N_zE_6\oplus N_z^2E_6
+          \oplus N_z^3E_6\oplus N_z^4E_4
+\]
+である。最初の四つの因子の$H^1$は消え、
+最後の因子は既知の$f$次数一の自由方向を$N_z^4$倍したものである。
+積写像は$P$を$N_z^4$へ送り、
+$f$次数一の係数加群を$E_4$へ同型に送るので、
+$\bar P[H_{34}]$がこの自由生成元に写る。
+従って単射は同型となり、重みは$196+34=230$である。
+\end{proof}
+
+\begin{remark}
+この形式の非退化性は九次には延長しない。
+九次ではradicalに$v_i^7v_hv_l$が現れ、同じ重みblockに複数の単項式が入り得る。
+例えば$x$の減少次数$j=2$のblockには
+$v_0^7v_1^2$と$v_0^8v_2$がある。
+ここで$v_i=x^{4-i}y^i$だから、両方の積写像による像は$x^{34}y^2$であり、
+その差は積写像の核と形式のradicalの両方に入る。
+これは九次の残余が非零であるという反例ではなく、
+核の自己双対性をこの形式から証明する方法の障害である。
+\end{remark}
+
+\begin{corollary}\label{cor:f-nine-defect}
+大域分解に現れる正規化差の残余因子は、全て$f$次数九以上である。
+従ってcoarse Projの非正規性を生み得る残余も、この範囲に限られる。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:low-f-defect}と系\ref{thm:f-six-vanishing}により、
+$f$次数零から二までは既知の自由三方向であり、三から六までは零である。
+定理\ref{thm:f-seven-defect}と定理\ref{thm:f-eight-defect}により、
+七次と八次も既知自由方向の$P$倍に尽きる。
+従って大域分解の残余$\Delta_g$-primary因子は、これらの次数に現れない。
+\end{proof}
 
 \section{全表示へ至る有限停止算法}
 二つの明示的な整sliceから、共通の分数体内で
@@ -2982,6 +3615,183 @@ $V$上ではこれらだけで全環を生成する。
 最小関係式は計算していない。Rydh生成族は独立な全生成系を与える既知定理の適用として保持するが、
 実計算の候補族と停止上界には本定理の小さい族を用いる。
 
+\subsection{二係数平面の像と高い重みの非分解元}
+一根係数環$E_g=B[c_1,\ldots,c_6]$において、標数七の二係数平面
+\[
+ \sigma:E_g\longrightarrow k[a,b],\qquad
+ c_1=\cdots=c_4=0,\quad c_5=a,\quad c_6=b,
+ \qquad k=\mathbf F_7
+\]
+を考える。これは$g(t)=t^7+at^2+bt$への制限であり、
+$\deg a=30$、$\deg b=36$を保型重みとする。
+以下では$\sigma(\mathcal R^g)$という特殊化の像を計算する。
+これは$\mathcal R^g$自身の関係式表示ではない。
+
+\begin{theorem}\label{thm:pure-g-plane-image}
+$D=3a^6b^2-b^7$と置くと、$\sigma(\Delta_g)=D$であり、
+\[
+ \sigma(\mathcal R^g)
+   =k[D]+a^6k[a,D]
+   =k[a^6,a^7,a^8,a^9,a^{10},a^{11},D].
+\]
+特に、$\deg X_i=180+30i$、$\deg Z=252$とすれば、この像は
+\[
+ \frac{k[X_0,X_1,\ldots,X_5,Z]}{\mathcal J},\qquad
+ X_i\longmapsto a^{6+i},\quad Z\longmapsto D
+\]
+と表示される。ここで$\mathcal J$は、$1\le i\le j\le5$に対する十五本の式
+\[
+ \begin{cases}
+ X_iX_j-X_0X_{i+j},&i+j\le5,\\
+ X_iX_j-X_0^2X_{i+j-6},&i+j\ge6
+ \end{cases}
+\]
+で生成される。
+\end{theorem}
+\begin{proof}
+$r_0,\ldots,r_6$を$t^7+at^2+bt$の根とすると、各根で中心化した係数は
+\[
+ c_{i,1}=\cdots=c_{i,4}=0,\qquad
+ c_{i,5}=a,\qquad c_{i,6}=b+2ar_i
+\]
+となる。$z_i=b+2ar_i$と置く。まず$a$を反転して計算し、分母を払えば、
+多項式恒等式
+\[
+ \begin{aligned}
+ \prod_{i=0}^6(Z-z_i)
+  &=(Z-b)^7+(2a)^5a(Z-b)^2+(2a)^6b(Z-b)\\
+  &=Z^7+4a^6Z^2+(3a^6b^2-b^7)
+ \end{aligned}
+\]
+を得る。左辺の定数項は$-\prod_i g'(r_i)=\sigma(\Delta_g)$なので、
+判別式の式が従う。
+
+$s_m=\sum_i z_i^m$とすると、Newton恒等式から
+\[
+ s_0=s_1=\cdots=s_4=s_6=s_7=0,\qquad s_5=a^6,
+ \qquad
+ s_m=-4a^6s_{m-5}-Ds_{m-7}\quad(m\ge8).
+\]
+従って、全ての$m\ge0$で$s_m\in a^6k[a^6,D]$である。
+一根係数の任意の単項式のtraceは、この平面上では$a^u s_v$または零になる。
+よって相対transferの像は$a^6k[a,D]$に含まれる。
+逆に
+\[
+ \sigma\bigl(\operatorname{tr}(c_5^u c_6^5)\bigr)=a^{u+6}
+ \qquad(u\ge0)
+\]
+であり、$\Delta_g$を掛けてよいので、transferの像は正確に$a^6k[a,D]$である。
+定理\ref{thm:pure-g-transfer-quotient}の
+$\mathcal R^g/\operatorname{tr}(E_g)=k[\Delta_g]$を適用すると、全像の等式を得る。
+
+$D$は$b$について最高次項$-b^7$を持つから、$a,D$は$k$上代数的に独立である。
+表示した十五本の関係式を使えば、$X_1,\ldots,X_5$のうち二因子以上を含む単項式を
+逐次減らせる。従って商は$k[X_0,Z]$加群として
+$1,X_1,\ldots,X_5$で生成される。
+それらの像の$a$指数は、$X_0$の冪を掛けても六を法として互いに異なり、
+$a,D$の代数的独立性により線形独立である。
+これが全関係式であることも従う。
+\end{proof}
+
+\begin{corollary}\label{cor:pure-g-plane-normalization}
+前定理の像$C_{\mathrm{pl}}=k[D]+a^6k[a,D]$の正規化は$k[a,D]$であり、
+導手と正規化差はそれぞれ
+\[
+ (C_{\mathrm{pl}}:k[a,D])=a^6k[a,D],\qquad
+ k[a,D]/C_{\mathrm{pl}}
+   =\bigoplus_{i=1}^5 k[D]\,a^i
+\]
+である。これは二係数平面への像の正規化であり、元の$\mathcal R^g/7$の正規化差とは区別する。
+\end{corollary}
+\begin{proof}
+$a=a^7/a^6$なので両環の分数体は等しい。
+$a$は$a^6\in C_{\mathrm{pl}}$により整であり、$k[a,D]$は正規なので正規化となる。
+表示した$k[D]$加群の商から、$a$次数六以上の部分が導手に含まれる。
+逆に導手の元の$a$定数項が$f(D)\ne0$なら、$a$を掛けた元の$a$一次項が$f(D)a$となり、
+$C_{\mathrm{pl}}$に入らない。これで導手の等式も従う。
+\end{proof}
+
+\begin{corollary}\label{cor:pure-g-high-indecomposables}
+六つの明示的不変式
+\[
+ \Xi_i=\operatorname{tr}(c_5^i c_6^5),\qquad 0\le i\le5
+\]
+は、それぞれ重み$180,210,240,270,300,330$の
+$Q(\mathcal R^g)\otimes_Bk$に非零類を与える。
+同じことが全混合環の$Q(\mathcal R)\otimes_Bk$でも成り立つ。
+特に$\mathcal R$の斉次生成系には重み$330$以上の元が必要である。
+\end{corollary}
+\begin{proof}
+$b=0$とした一変数の像は$k+a^6k[a]$である。
+その正次数イデアルの平方は$a^{12}k[a]$であり、非分解元商は
+$a^6,a^7,\ldots,a^{11}$を基底に持つ。
+前定理の式から$\Xi_i$は対応する基底元へ写るので、非分解元商の類は非零である。
+$f=0$は$\mathcal R\to\mathcal R^g$のretractionを与えるため、全混合環でも結論が保たれる。
+\end{proof}
+
+\subsection{一係数軸による箱パラメータの最適性}
+\begin{proposition}\label{prop:pure-g-axis-images}
+$1\le j\le6$について、$c_j=a$、$c_i=0$ ($i\ne j$)とする
+一係数軸への特殊化を$\sigma_j:E_g\to k[a]$と書く。
+$1\le j\le5$では
+\[
+ \sigma_j(\mathcal R^g)=k+a^{q_j}k[a],\qquad
+ q_j=1+\left\lceil\frac{j}{6-j}\right\rceil,
+ \qquad(q_1,\ldots,q_5)=(2,2,2,3,6),
+\]
+また$\sigma_6(\mathcal R^g)=k[a^7]$である。
+\end{proposition}
+\begin{proof}
+この軸上の多項式は$t^{7-j}(t^j+a)$であり、各根$r$での中心化係数は
+\[
+ c_{r,k}=0\quad(k<j),\qquad
+ c_{r,k}=\binom{7-j}{7-k}ar^{k-j}\quad(j\le k\le6)
+\]
+となる。$1\le j\le5$とする。根の冪和は、指数零なら$7=0$であり、
+正の指数$v$なら
+\[
+ \sum_r r^v=\begin{cases}
+ j(-a)^{v/j},&j\mid v,\\
+ 0,&j\nmid v.
+ \end{cases}
+\]
+一根係数単項式を中心化すると、零でなければ単元倍の$a^u r^v$となり、
+$0\le v\le(6-j)u$を満たす。
+traceが非零なら$v\ge j$なので
+$u\ge\lceil j/(6-j)\rceil$であり、その像の$a$指数$u+v/j$は$q_j$以上である。
+逆に、$u=\lceil j/(6-j)\rceil$として$j$を
+$1,\ldots,6-j$に属する$u$個の整数の和に書けば、$v=j$となる単項式を選べる。
+その二項係数と$j$は全て標数七で単元なので、traceは$a^{q_j}$の非零定数倍になる。
+これに$c_j$の任意の冪を掛けた単項式をtraceすれば、$a^{q_j+m}$も全て像に入る。
+$j\le5$では零根が重根なので判別式の像は零である。
+transfer商の定理から、主張する全像を得る。
+
+$j=6$では中心化係数は$c_{r,6}=a$だけなので、全traceは零である。
+一方、$\sigma_6(\Delta_g)=-a^7$であるから、この場合の像は$k[a^7]$となる。
+\end{proof}
+
+\begin{corollary}\label{cor:pure-g-parameter-optimality}
+$\mathcal R^g$の六つの斉次不変式の標数七での先頭単項式を、それぞれ
+$c_1^{m_1},\ldots,c_6^{m_6}$とする六パラメータ法では、
+\[
+ (m_1,\ldots,m_6)\ge(2,2,2,3,6,7)
+\]
+が成分ごとに成り立つ。
+従ってこの形式の箱基底の個数は$1008$以上、最大根次数は$75$以上である。
+特に$\operatorname{tr}(c_6^5)$を、根次数$10,15,20,25$の不変式で置き換えて
+$c_5^2,c_5^3,c_5^4,c_5^5$を先頭冪にすることはできない。
+これは先頭項が各一根係数の純冪である方法に関する最適性であり、
+$1013$元の生成族の最小性や、別の座標・先頭イデアル・trace関係による改善を否定しない。
+\end{corollary}
+\begin{proof}
+先頭項$c_j^{m_j}$の係数は非零なので、対応する一係数軸へ制限すると
+非零な定数倍の$a^{m_j}$を得る。
+前命題から$j\le5$で$m_j\ge q_j$、$j=6$で$7\mid m_6$となる。
+箱基底の個数と最大根次数はそれぞれ$\prod_jm_j$と$\sum_jj(m_j-1)$なので、
+補題\ref{lem:pure-g-trace-parameters}の値がこの方法の下界を達成する。
+\end{proof}
+
+
 \subsection{多重対称式による別の生成系と関係式の消去}
 $U=B[x_{i,j}:0\le i\le6,\ 1\le j\le6]$とし、$G$は添字$i$を置換する。
 代入$x_{i,j}\mapsto c_{i,j}$は$G$同変であり、環準同型
@@ -3558,20 +4368,26 @@ $T_0$の二つの多項式生成元は正の重みの積の和に入らない。
 また非分解元商はこの剰余体への基底変換と可換する。
 \end{proof}
 
-\begin{corollary}\label{cor:143-generators}
-$\mathcal R$を$B$代数として生成するには、少なくとも$143$個の元が必要である。
-determinant characterを含む環$\mathcal R[s_{252}]/(s_{252}^2+3\Delta_{504})$
-には少なくとも$144$個が必要である。
+\begin{corollary}\label{cor:generator-lower-bound}
+$\mathcal R$を$B$代数として生成するには少なくとも$156$個の元が必要である。
+両characterの環$\mathcal R[s_{252}]/(s_{252}^2+3\Delta_{504})$には
+少なくとも$157$個が必要である。純七次式部分$\mathcal R^g$にも少なくとも$53$個が必要である。
 \end{corollary}
 \begin{proof}
-重み$84$以下の全環から$116$方向、純七次式部分の重み$144$以下から$46$方向を得る。
-重複する純七次式の重み$84$以下は$21$方向なので、合計は$141$方向である。
-ここに窓外の$P,\Delta_g$の二方向を加えると$143$となる。
-任意の代数生成系から定数項を引けば、その像が非分解元商を生成するので、
-この下界は非斉次生成系にも適用できる。
-両characterの環では、重み$252$のdeterminant部分に$s_{252}$の独立な方向が加わる。
-追加関係の重みは$504$なので、ここで数えた重み$252$以下の方向は失われない。
+正の保型重みによる非分解元商について、商写像は二重次数を保つ全射
+\[
+ Q(\mathcal R)\otimes_Bk\longrightarrow Q(\mathcal T)
+\]
+を誘導する。従って上の七方向は$Q(\mathcal R)\otimes_Bk$にも必要である。
+全混合窓$w\le84$とpure-$g$窓$w\le144$の既存の$141$方向、
+$P,\Delta_g$の二方向、系\ref{cor:pure-g-high-indecomposables}の
+$f$次数零・重み$180,210,240,270,300,330$の六方向とは二重次数が異なる。
+よって$141+2+6+7=156$となる。純七次式では$46+1+6=53$である。
+この範囲の最高重みは$330$であり、両character環の追加関係の重み$504$より小さい。
+従って$s_{252}$の非分解方向がさらに加わり、$157$となる。
+非斉次生成系についても、生成元から定数項を引いた像が非分解元商を生成するので同じ下界が成立する。
 \end{proof}
+
 
 以上は最小生成系の全体を決定するものではなく、必要な生成元の個数と重みの下界である。
 一方、純七次式部分の有限生成族は定理\ref{thm:pure-g-explicit-finite-family}で全次数を覆う。
@@ -5805,6 +6621,14 @@ arXiv:2207.06286v2 (2024).
 \url{https://arxiv.org/abs/2207.06286}.
 確認箇所：\S2.1、\S4.3、\S7, Theorem~7.1。
 同定理の結論である完全忠実性と、全域の導来同値を区別する。
+\bibitem{HM13}
+C.~Hague and G.~McNinch,
+\emph{Some good-filtration subgroups of simple algebraic groups},
+J. Pure Appl. Algebra \textbf{217} (2013), no.~12, 2400--2413.
+DOI: \href{https://doi.org/10.1016/j.jpaa.2013.04.005}{10.1016/j.jpaa.2013.04.005}.
+\url{https://arxiv.org/abs/1205.1719v2}.
+確認箇所：Theorem~3.2.6, \S4.1.1, Theorem~4.1.2.
+
 \bibitem{HW22}
 T.~Heidersdorf and H.~Wenzl,
 \emph{Generalized negligible morphisms and their tensor ideals},
