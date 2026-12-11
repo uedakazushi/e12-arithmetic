@@ -20,7 +20,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の整Hodge環と標数七の不変式}
-\author{}\date{2026年12月12日\quad v0.18}
+\author{}\date{2026年12月12日\quad v0.19}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -37,6 +37,13 @@ $U\perp E_8(-1)$偏極K3に付随する整Hodge環と、
 $\mathcal R_{\Z}^{W}[\tau_{252}]/(\tau_{252}^2-F_{504})$となる。
 ここで$\tau_{252}=s_{252}/(4\cdot3^{20})$、$F_{504}=-\Delta_{504}/(16\cdot3^{39})$
 は全素数で原始的である。
+原始cuspの指数格子とBetti--de Rham正規化を固定すると、
+この二つのcharacterの整格子は、通常のFourier係数が整数となる格子と一致する。
+自明characterでは全ての素数でFourier係数の最小付値と係数不変式のGauss付値が一致し、
+$\tau_{252}$は先頭係数一に規格化した既知のBorcherds積に符号を除いて一致する。
+SOの全整数切断環は上の二character環の有限正規化であり、両者の商は二で消える。
+その全要素を法四の一つの合同式で記述し、各重みでは二段階の
+$\mathbf F_2$線型計算に帰着する。重み二百五十二未満では二つの環は一致する。
 $B=\Z[1/6]$へ移ると短いWeierstrassの平行移動不変式環$\mathcal R$を回収する。
 
 $\mathcal R$は有限生成・正規・平坦で、七を可逆化すれば十一変数多項式環である。
@@ -66,7 +73,8 @@ $H^*(BPU(7);B)$、$H^*(BPU(7);\mathbf F_7)$の
 
 本稿は証明と再現可能な計算資産を備えた研究草稿である。
 全混合環の最小表示、純七次式とその正規化の全関係係数・最小関係本数、
-Fourier格子の規約を含む比較、Shimura特殊ファイバーの全Hodge切断との比較、
+SOの重み二百五十二での整数格子欠損の有無、
+Shimura特殊ファイバーの全Hodge切断との比較、
 標数二・三の全K3 locusと全境界のモジュライ解釈、全整数族のHMSは未完成であり、
 網羅的な先行性確認も残る。
 \end{abstract}
@@ -98,6 +106,20 @@ $\Z[[q]]$上の比較へ拡張するには、整係数の変形理論と生成�
 低重みの整数基底は定理\ref{thm:integral-z-lowweight}である。
 determinant形式の全整数での原始正規化は
 定理\ref{thm:all-integer-determinant-generator}で決定する。
+原始cuspの指数格子と$(2\pi i)\mathbf v(z)$という整frameは
+\S\ref{subsec:primitive-cusp-normalization}で固定し、
+命題\ref{prop:fourier-componentwise-valuation}で全素数の付値等式を得る。
+系\ref{cor:all-integer-fourier-lattice}と
+系\ref{cor:two-character-fourier-normalization}は、幾何的整数格子と
+古典的Fourier整数格子を両characterについて同定する。
+既知の整$q$展開原理は\cite[\S4.6, \S8.2]{HMP}を用い、
+本稿では原始cusp、全level成分、符号と尺度をこの係数族に合わせる。
+規格化Borcherds積との一致は系\ref{cor:tau252-normalized-borcherds}である。
+さらに定理\ref{thm:so-character-normalization-mod-four}は、SOの全整数環を
+二character環の正規化として記述し、法四の合同式を与える。
+命題\ref{prop:so-two-linear-congruence-tests}は各重みの欠損を
+二段階の有限な$\mathbf F_2$線型計算へ帰着する。
+この構造記述と、最初に可能な重み二百五十二の欠損が非零かどうかの実計算は区別する。
 豊富類$H_n=nO+(2n+1)F-\rho$のうち、奇素数では
 $H_{30}^2=1240$と$H_{32}^2=1492$を使い分け、二では
 $(H_{31}+F)^2=1426=2\cdot713$を用いる。
@@ -151,7 +173,7 @@ $BPGL_7$のChow環と$BPU(7)$のコホモロジーの
 四次式の$\alpha_7$不変式環と全transfer商の最小表示、
 全混合環の留数生成族、飽和停止上界、関係加群の算術的torsionを本文に保持する。
 全混合環の最小生成族と全関係係数、純七次式の全関係係数と最小本数、
-全cuspsの規約を含むFourier格子、小標数の全K3 locus・全正規化差、
+小標数の全K3 locus・全正規化差、
 全整数での最小生成系・全関係係数、全整数族HMSは未完成である。
 算術HMSの既存定理への適用は動機と射程を説明するものであり、
 普遍的な整族上の全圏同値を主張するものではない。
@@ -410,7 +432,9 @@ $L=2U\perp E_8(-1)$のtube座標では
  c_f(n,\ell,m)e^{2\pi i(n\tau+(\ell,z)+m\omega)}
 \]
 の係数に$c_f(n,\ell,m)\in\Z$を課す。
-幾何学的定義との一致には$q$展開原理と自明化の比較を使用する。
+この$f$は原始代数的frameでの係数であり、Bettiのtube vectorでの係数の
+$(2\pi i)^{-k}$倍である。幾何学的定義との一致は
+系\ref{cor:two-character-fourier-normalization}で全素数について証明する。
 
 characterを含める場合はdeterminant直線束$\varepsilon$を用いて
 $\bigoplus_{\substack{k\ge0\\e\in\{0,1\}}}H^0(\lambda^k\otimes\varepsilon^e)$を考える。
@@ -10912,6 +10936,8 @@ $-[a_2^2]+3[a_1a_3]+[a_0a_4]$がそのような汎関数である。
 同時解消を備えた基底上では滑らかなK3族のHodge直線と一致するが、
 このことだけで滑らかなK3の整モジュライ、整Shimura模型、
 または整Fourier環との同一視を結論しない。
+整環そのものの比較は定理\ref{thm:all-integer-trivial-hodge-ring}と
+系\ref{cor:two-character-fourier-normalization}で別に証明する。
 特に、次の無限小安定化群はその区別が必要であることを示す。
 \end{remark}
 
@@ -12034,7 +12060,7 @@ naiveな$\ker(\det)$をその特殊ファイバーに用いない。
 \begin{remark}
 この比較は全ての非ordinary点や係数境界で周期写像を構成したという主張ではない。
 標数零の水平正則性が既知なので、各$p$の垂直一般点だけを検出すれば十分である。
-また有限な最小生成系・定義関係の列挙、Fourier係数の規約、
+また有限な最小生成系・定義関係の列挙、
 特殊ファイバー上の全Hodge切断への基底変換は、
 この自明characterの環同定とは分ける。
 二・三でのdeterminant形式の原始正規化は定理\ref{thm:all-integer-determinant-generator}で扱う。
@@ -12680,6 +12706,849 @@ $+1$固有部分と$-1$固有部分の和が全体になることは別問題だ
 各characterの等化子を直接使っているので、この問題は影響しない。
 \end{remark}
 
+\subsection{原始line cuspの指数格子とHodge正規化}
+\label{subsec:primitive-cusp-normalization}
+本節では、幾何的な有理切断から通常の指数関数によるFourier級数への写像を固定する。
+Betti座標と代数的Hodge frameとの間の$2\pi i$を明示し、
+整数構造を任意の複素定数倍で選び直すことはしない。
+
+\paragraph{格子とtube座標.}
+\[
+ T=U(e,f)\perp L_0,\qquad
+ L_0=U(u,v)\perp E_8(-1),\qquad
+ (e,f)=(u,v)=1,
+\]
+\[
+ e^2=f^2=u^2=v^2=0,\qquad Q_T(x)=\frac{(x,x)}2
+\]
+と固定する。$Q_T$は整数値二次形式である。
+$L_{0,\mathbf R}$の正錐のうち$u+v$を含む成分を$\mathcal C^+$とし、
+$z\in L_{0,\mathbf R}+i\mathcal C^+$について
+\begin{equation}\label{eq:primitive-tube-vector}
+ \mathbf v(z)=f+z-Q_T(z)e
+\end{equation}
+と置く。このとき
+\[
+ (\mathbf v(z),\mathbf v(z))=0,\quad
+ (e,\mathbf v(z))=1,\quad
+ (\mathbf v(z),\overline{\mathbf v(z)})=2(\Im z,\Im z)>0.
+\]
+従って$z\mapsto[\mathbf v(z)]$が選んだtype-IV領域のtube表示を与える。
+
+\begin{lemma}\label{lem:integral-eichler-cusp-lattice}
+$a\in L_0$に対して
+\[
+ n_a(x)=x+(x,e)a-(x,a)e-Q_T(a)(x,e)e
+\]
+と置くと、$n_a\in SO^+(T)$であり
+\[
+ n_a\mathbf v(z)=\mathbf v(z+a),\qquad n_a n_b=n_{a+b}.
+\]
+さらに、$a\in L_{0,\mathbf Q}$に対して$n_a(T)=T$となることと
+$a\in L_0$であることは同値である。
+従って最大levelのunipotent平行移動格子はちょうど$L_0$であり、
+Fourier指数格子は$L_0^\vee=L_0$である。
+この記述に二を反転する必要はない。
+\end{lemma}
+\begin{proof}
+直交分解に関して
+\[
+ n_a(e)=e,\qquad n_a(b)=b-(b,a)e\quad(b\in L_0),\qquad
+ n_a(f)=f+a-Q_T(a)e.
+\]
+二次形式を保つこと、積の式および行列式一はこの三式から直接従う。
+$a$を実数倍して零へ連続的に動かせるので、選んだ領域の連結成分も保つ。
+$Q_T(z+a)=Q_T(z)+(z,a)+Q_T(a)$からtube座標の式を得る。
+逆に$n_a(f)$の$L_0$成分は$a$なので、格子を保つなら$a\in L_0$である。
+偶格子であることが$Q_T(a)\in\mathbf Z$を保証する。
+
+GSpin levelに移っても指数が二倍されないことを確認する。
+Clifford関係を$xy+yx=(x,y)$とすると
+\[
+ g_a=1-ea\in C^+(T),\qquad (ea)^2=0,\qquad
+ g_a^{-1}=1+ea=g_a^*
+\]
+である。共役$x\mapsto g_axg_a^{-1}$は$n_a$を与えるので、
+$g_a$は整Spin群の元である。
+従って全ての$a\in L_0$が最大整Clifford levelにも持ち上がる。
+HMPの符号を用いる$V=T(-1)$では$\ell=-e$に取り替え、
+同じ計算を$1-\ell a\in C^+(V)$に適用する。
+$L_0$がunimodularであることから双対格子の主張も従う。
+\end{proof}
+
+\paragraph{通常の三組の指数.}
+$E_8$の正定値形式を$\langle\ ,\ \rangle$とし、
+\[
+ z=\tau u+\zeta+\omega v,\qquad
+ \xi=m u-r+n v\quad(r\in E_8)
+\]
+と書くと
+\[
+ (\xi,z)=n\tau+\langle r,\zeta\rangle+m\omega,\qquad
+ Q_T(\xi)=nm-\frac{\langle r,r\rangle}{2}.
+\]
+従って本稿のFourier単項式は
+\begin{equation}\label{eq:standard-integral-fourier-monomial}
+ q^\xi=\exp\bigl(2\pi i(\xi,z)\bigr)
+ =\exp\bigl(2\pi i(n\tau+\langle r,\zeta\rangle+m\omega)\bigr).
+\end{equation}
+正則な保型形式の指数は$\xi\in L_0\cap\overline{\mathcal C^+}$、すなわち
+$n,m\ge0$かつ$2nm-\langle r,r\rangle\ge0$を満たす。
+幾何的切断については、正錐を覆うトロイダル錐への正則延長と
+正錐の自己双対性から、この支持条件が得られる。
+$E_8$の座標を直交基底で書けば半整数が現れることがあるが、
+指数格子はその座標格子ではなく整数格子$E_8=E_8^\vee$である。
+
+\paragraph{HMPの符号とTate twist.}
+\cite{HMP}はsignature $(10,2)$の格子を用いるので
+\[
+ V=T(-1),\qquad [x,y]_V=-(x,y)_T,\qquad
+ \ell_{ \mathrm{HMP}}=-e,\qquad \ell_{ \mathrm{HMP}}^*=f
+\]
+とする。すると$[\ell_{ \mathrm{HMP}},\ell_{ \mathrm{HMP}}^*]_V=1$であり、
+同文献のtube vectorは
+\[
+ \ell_{ \mathrm{HMP}}^*+z-Q_V(z)\ell_{ \mathrm{HMP}}
+       =\mathbf v(z)
+\]
+と完全に一致する。同文献の(4.4.2)のunipotent変換も$n_a$に一致する。
+また(5.4.4)のcharacter対応を$\alpha_{\mathrm{HMP}}$と書けば、
+本稿の指数$\xi$に対応するcharacterは
+\[
+ \alpha(\xi)=\alpha_{\mathrm{HMP}}(-\xi)
+       \in\Gamma_\Phi^\vee(1)
+\]
+である。実際、\cite[Lemma~5.4.4]{HMP}により、identity component上で
+\[
+ q^{\alpha(\xi)}(z)
+   =\exp(2\pi i[-\xi,z]_V)
+   =\exp(2\pi i(\xi,z)_T).
+\]
+ここでは(5.4.1)の$(-2\pi i)^{-1}$と(5.4.9)の負号をともに含めている。
+一方だけを省けば指数の符号が逆転する。
+
+\begin{proposition}\label{prop:primitive-cusp-hodge-frame}
+$\lambda$を幾何的整模型の実際の重み一Hodge直線とする。
+$\mathcal D^+$のsimilitude像を$2\pi i$に選ぶと、
+原始cuspの代数的自明化に双対なframeは、identity componentのBetti表示で
+\begin{equation}\label{eq:two-pi-i-integral-hodge-frame}
+ h_{\mathrm{cusp}}(z)=(2\pi i)\mathbf v(z)
+\end{equation}
+となる。このframeは全ての$p$、特に$p=2$でHMPの整形式的cusp chartへ延長する。
+$s$を重み$k$の幾何的有理切断とし、Betti表示で
+\[
+ s^{\mathrm{an}}(z)=F_{\mathrm{B}}(z)\mathbf v(z)^{\otimes k}
+\]
+と書くと、代数的$q$展開の解析関数は
+\begin{equation}\label{eq:normalized-classical-fourier-function}
+ \mathcal F(s)(z)=(2\pi i)^{-k}F_{\mathrm B}(z),\qquad
+ s^{\mathrm{an}}(z)=\mathcal F(s)(z)h_{\mathrm{cusp}}(z)^{\otimes k}
+\end{equation}
+である。これを本稿の整数性を論じる古典的Fourier正規化とする。
+\end{proposition}
+\begin{proof}
+\cite[Proposition~3.5.1, Remark~3.5.2]{HMP}は、similitudeの一次元表現の
+代数的自明化を$\operatorname{Lie}(\mathbf G_m)$の生成元$q\partial/\partial q$から定める。
+そのBetti表示は$1/(2\pi i)$である。
+したがって\cite[Proposition~4.6.1の直前の式]{HMP}にある代数的切断は
+\[
+ \ell_{\mathrm{dR}}^{\mathrm{an}}=-\frac{e}{2\pi i}
+\]
+であり、Hodge直線の自明化は
+\[
+ u\longmapsto[\ell_{\mathrm{dR}},u]_V
+       =\frac{(e,u)_T}{2\pi i}.
+\]
+$(e,\mathbf v(z))=1$なので、その値が一となるframeは
+\eqref{eq:two-pi-i-integral-hodge-frame}である。
+$\ell_{\mathrm{HMP}}$が$I\cap V_{\mathbf Z_{(p)}}$の原始生成元であるため、
+\cite[Proposition~8.2.1]{HMP}はこの代数的自明化の整延長を与える。
+\cite[Proposition~8.2.3]{HMP}の整$q$ chartは、
+標数零でLemma~5.4.4の指数関数を与える射の一意な延長である。
+従って\eqref{eq:standard-integral-fourier-monomial}との一致にも、
+$p=2$で追加の係数や指数の二倍は現れない。
+\end{proof}
+
+\begin{remark}\label{rem:period-pullback-and-two-pi-i}
+$h_{\mathrm{cusp}}$の表示に$2\pi i$が含まれることと、
+その代数的frameが整数上定義されることは矛盾しない。
+$2\pi i$はBetti--de Rham比較に現れる周期であり、整数環の元として扱っていない。
+本稿のK3周期引戻しは、MP/KMの整de Rham比較により
+$\lambda$をK3族の実際のHodge直線と同一視している。
+従って係数側のresidue frame、$\mathcal R_{\mathbf Z}^{W}$および
+$\tau_{252}=s_{252}/(4\cdot3^{20})$の正規化を変更する必要はない。
+変わるのは、同じ切断をBettiのtube vectorで表した係数と、
+代数的cusp frameで表したFourier係数の間を明示することである。
+$\mathbf v(z)$自体を整frameと呼ぶと、ここに重みごとの$(2\pi i)^k$を落とす。
+\end{remark}
+
+
+\subsection{原始cuspの整Fourier展開と垂直付値}
+\label{subsec:integral-fourier-valuation}
+
+ここではFourier係数の規約を、HMPの自動保型束の代数的自明化で固定する。
+以下の付値命題は\cite[Propositions~8.2.1, 8.2.3,
+Corollary~8.2.4とその証明]{HMP}の整$q$展開原理を、
+本稿の格子比較に必要な形で書き直したものである。
+この既知の原理と、係数不変式環への本稿の適用を区別する。
+
+\paragraph{素数ごとのlevelとcuspの指定.}
+$T=2U\perp E_8(-1)$を固定し、$I\subset T_{\Q}$を原始等方直線とする。
+整双曲平面の二つの等方直線を$I,I^*$として取り、
+$I\cap T$の原始生成元を$\ell$とする。
+HMPの二次形式の符号規約を用いるときは、対応する生成元と対の符号も同時に選ぶ。
+各素数$p$で
+\[
+ K=K_p^{\max}K^p\subset G(\mathbf A_f),\qquad G=\operatorname{GSpin}(V_{\Q}),\quad V=T(-1)
+\]
+を取り、$K_p^{\max}$は自己双対格子のhyperspecial subgroup、
+$K^p$は十分小さく、$K$はneatとする。
+必要なcone decompositionもprime-to-$p$ levelだけを縮めて選ぶ。
+全素数に共通する一つのneat levelは仮定しない。
+
+cusp labelを$\Phi=(P,\mathcal D^+,1)$とし、$P$は$I$の安定化群、
+$\sigma\in\Sigma_\Phi$は次元十の有理多面錐とする。
+$\Gamma_\Phi=U_\Phi(\Q)\cap K_\Phi$、
+\[
+ M_{\Phi,\sigma}
+ =\{\alpha\in\Gamma_\Phi^\vee(1):\langle\alpha,\sigma\rangle\ge0\}
+\]
+と置く。$\sigma$が最大次元なので、この半群に非自明な可逆元はない。
+$R[[M_{\Phi,\sigma}]]$は、半群環の非定数単項式イデアルに関する完備化である。
+
+$I^*$から得られる\cite[式~(4.6.6)]{HMP}のsectionを
+$s:\mathbf G_m\to Q_\Phi$とする。
+整双曲平面の存在と\cite[Lemma~9.1.3]{HMP}により、
+$s(\Z_p^\times)\subset K_{\Phi,p}$である。
+従って
+\[
+ K_0=\Z_p^\times K_0^p\subset\mathbf A_f^\times,
+ \qquad s(K_0)\subset K_\Phi
+\]
+を選べる。相互法則で定まる有限アーベル拡大$F/\Q$と有限集合を
+\[
+ \mathcal A=\Q_{>0}^\times\backslash\mathbf A_f^\times/K_0
+       \simeq\operatorname{Gal}(F/\Q)
+\]
+で表し、$\mathfrak p\mid p$を一つ選んで$R=\mathcal O_{F,\mathfrak p}$とする。
+$F/\Q$は$p$で不分岐なので、$R$は一様化元$p$のDVRであり、
+$v_{\mathfrak p}(p)=1$と正規化できる。
+
+$X=\mathscr S_K(T,\Sigma)_R$を整トロイダルコンパクト化とする。
+HMPのHodge直線を本稿の記号で$\lambda$と書く。
+$\ell$が$I\cap T_{\Z_{(p)}}$を生成することから、
+\cite[Proposition~8.2.1]{HMP}は境界stratumに沿う完備化上に整同型
+\begin{equation}\label{eq:fourier-integral-hodge-frame}
+ \iota_\ell:\lambda\xrightarrow{\sim}\mathcal O,
+ \qquad u\longmapsto[\ell_{\mathrm{dR}},u]
+\end{equation}
+を与える。ここで$\ell_{\mathrm{dR}}$は同文献の代数的切断であり、
+Betti局所系の定数ベクトル$\ell$と規約を区別する。
+
+\cite[Proposition~8.2.3]{HMP}により、各$a\in\mathcal A$に対して形式的cusp chart
+\[
+ \operatorname{Spf}R[[M_{\Phi,\sigma}]]\longrightarrow\widehat X
+\]
+があり、対応する点の\'etale局所環の射は忠実平坦である。
+形式近傍への制限、\eqref{eq:fourier-integral-hodge-frame}の$k$乗、
+このchartへの引戻しで、切断$u$の展開を
+\[
+ \operatorname{FJ}^{(a)}_\ell(u)
+   =\sum_{\alpha\in M_{\Phi,\sigma}}c_{a,\alpha}(u)q^\alpha
+\]
+と定義する。
+
+\begin{proposition}[垂直付値とFourier係数の付値]
+\label{prop:fourier-componentwise-valuation}
+上の設定で、$C$を$X$の連結成分、$\eta_C$をその特殊ファイバーの一般点とする。
+$a\in\mathcal A$の閉cuspが$C$に属するならば、任意の
+$u\in H^0(X_F,\lambda^k)$に対して
+\begin{equation}\label{eq:fourier-componentwise-minimum}
+ \operatorname{ord}_{\eta_C}(u)
+       =\min_{\alpha\in M_{\Phi,\sigma}}
+                   v_{\mathfrak p}(c_{a,\alpha}(u)).
+\end{equation}
+$u|_{C_F}=0$の場合は両辺を$+\infty$とする。
+非零の場合、右辺は有限な整数であり、最小値は達成される。
+
+一つの$\Phi,\sigma$から得られる全$a$のcuspは$X$の全連結成分を検出する。
+従って任意の整数$n$に対して
+\begin{equation}\label{eq:fourier-all-coefficients-divisibility}
+ u\in p^n H^0(X,\lambda^k)
+ \quad\Longleftrightarrow\quad
+ c_{a,\alpha}(u)\in p^nR\quad(\text{全ての }a,\alpha)
+\end{equation}
+である。特に展開射は単射で、その像は$p$飽和である。
+これらは$p=2$を含む全ての素数で成立する。
+\end{proposition}
+\begin{proof}
+$T$は$p$で自己双対なので、open Shimura模型は滑らかで、
+特殊ファイバーは幾何学的に正規である。
+\cite[Corollary~8.2.4の証明, Remark~8.2.5]{HMP}により、
+整トロイダルコンパクト化の各連結成分の特殊ファイバーは
+幾何学的に連結かつ正規であり、従って整である。
+同じ証明および\cite[Proposition~4.6.3の証明]{HMP}の強近似により、
+上の全$a$の閉cuspは全連結成分に到達する。
+
+非零の$u|_{C_F}$について$m=\operatorname{ord}_{\eta_C}(u)$と置く。
+特殊ファイバーは被約なので$\operatorname{ord}_{\eta_C}(p)=1$である。
+$u$は標数零のコンパクト化上で正則なので水平な余次元一の点には極がない。
+従って$p^{-m}u$は$C$の全ての余次元一の点で正則であり、
+$C$の正規性から$C$全体で正則である。
+その特殊ファイバー上への還元は一般点で非零である。
+特殊ファイバーが整であるため、この還元のgermはそのどの点でも零にならない。
+
+選んだ閉cuspの局所環を完備化しても、さらにHMPの形式的cusp chartへ引き戻しても、
+このgermの非零性は保たれる。
+前者はNoether局所環の完備化の忠実平坦性、
+後者はProposition~8.2.3の\'etale局所環の忠実平坦性を使う。
+いずれも$p$による剰余を取った後も忠実平坦である。
+\eqref{eq:fourier-integral-hodge-frame}が整同型なので、
+$\operatorname{FJ}^{(a)}_\ell(p^{-m}u)$は
+$R[[M_{\Phi,\sigma}]]$の元であり、modulo $p$で零ではない。
+従って全係数の付値は非負で、少なくとも一つの係数の付値は零である。
+これが\eqref{eq:fourier-componentwise-minimum}を与える。
+
+ここでは係数の分母が一様に有界であることも従う。
+別の説明として、$X$はquasi-compactかつseparatedで、
+平坦局所化による$H^0$の基底変換から
+\[
+ H^0(X,\lambda^k)[1/p]=H^0(X_F,\lambda^k)
+\]
+である。従ってある$p^N$を掛ければ$u$は整切断となる。
+任意の$F[[M_{\Phi,\sigma}]]$の元に一様な分母を仮定しているのではなく、
+大域的有理切断の展開は$R[[M_{\Phi,\sigma}]][1/p]$に入るのである。
+
+全成分について\eqref{eq:fourier-componentwise-minimum}を適用し、
+水平正則性と正規性を再び使えば\eqref{eq:fourier-all-coefficients-divisibility}を得る。
+単射性は各成分の一つの形式近傍で検出できる。
+像の$p$飽和性は$n=1$の場合から従う。
+証明の入力は全て自己双対な$p=2$の場合も含み、群の位数で割る操作は用いていない。
+\end{proof}
+
+\begin{remark}
+連結成分を指定せずに、任意の一つのneat-level cuspだけから全成分の整性を
+結論することはできない。命題では、一つの原始cusp型の全$a$を用いる。
+また$\ell$を$\Z_{(p)}$の単元倍に変えると係数も重み$k$の単元倍となり、
+付値は変わらない。一方、非原始な生成元への変更は付値を変える。
+Betti表示の単なるtube vectorを代数的な整Hodge frameと同一視してもいけない。
+\end{remark}
+
+\begin{lemma}[最大levelの一つの展開への帰着]
+\label{lem:full-level-single-cusp-expansion}
+$K^{\max}=G(\mathbf A_f)\cap C(V_{\widehat\Z})^\times$とし、
+$u$を最大levelのHodge直線の切断で、標数零のトロイダル模型上で正則なものとする。
+$u$を上のneat levelへ引き戻したとき、全ての$a$の展開は、
+最大levelの平行移動格子
+\[
+ \Gamma_{\max}=U_\Phi(\Q)\cap K_\Phi^{\max}
+\]
+の双対による共通の指数付けで、一つの同じ展開になる。
+小さなlevelの双対格子に新たに現れる指数の係数は零である。
+$u$が$\Q$上定義されていれば、この共通展開の係数は$\Q$に属す。
+\end{lemma}
+\begin{proof}
+この議論は\cite[Lemma~9.1.3, 式~(9.1.7)の直後]{HMP}にある。
+そこで用いられる展開の一致は、Borcherds積であるという性質を必要としない。
+
+各類$a\in\mathcal A$の代表を$\widehat\Z^\times$に取る。
+整双曲平面に対するLemma~9.1.3から$s(a)\in K_\Phi^{\max}$である。
+従って各成分から最大levelへの複素解析的な射は、いずれも
+\[
+ z\longmapsto[z,s(a)K^{\max}]=[z,K^{\max}]
+\]
+となる。よって$\mathcal D^+$上へ引き戻した切断は全て同じである。
+さらに\cite[Proposition~4.6.1の直前の式]{HMP}のHodge自明化に現れる
+$\operatorname{rat}(a)$は$1$である。
+\cite[Lemma~5.4.4]{HMP}の指数座標に現れる同じ因子も$1$なので、
+自明化した解析関数と指数座標の両方が$a$に依存しない。
+
+neat levelの平行移動格子は$\Gamma_{\max}$に含まれるが、
+関数自体は$\Gamma_{\max}$を周期に持つ。
+Fourier展開の一意性により、追加された双対指数の係数は零で、
+残る係数は全て同じである。
+錐やその細分を変えた場合も、同じ周期的な正則関数のFourier係数を使うので、
+共通の指数に対する係数は変わらない。
+これは、実周期に関する積分で与えられるFourier係数が
+正の錐内の虚部の選択に依存しないことからも分かる。
+最後に\cite[Proposition~4.6.3]{HMP}の相互法則は
+\[
+ c_{aa_\tau,\alpha}(u)=\tau(c_{a,\alpha}(u))
+ \qquad(\tau\in\operatorname{Aut}(\C/\Q))
+\]
+を与える。左辺は$a$に依存しないので、係数は$\Q$に属す。
+\end{proof}
+
+\paragraph{全整数のFourier格子.}
+最大levelの原始cuspと\eqref{eq:fourier-integral-hodge-frame}の代数的frameを固定し、
+full $O^+(T)$の自明characterの有理形式$u\in M_k^{\mathrm{geom}}(\Q)$について、前補題の共通展開を
+\[
+ \operatorname{FJ}_\ell(u)=\sum_\alpha c_\alpha(u)q^\alpha,
+ \qquad c_\alpha(u)\in\Q
+\]
+と書く。ここでfull $O^+$の切断はまず最大GSpin levelへ引き戻している。
+指数格子を$T=U\perp L_0$の$L_0^\vee$で表示する際の符号と
+$2\pi i$の規約は、この代数的frameと整合するものを用いる。
+各重みについて
+\[
+ M_k^{\mathrm{Fourier}}(\Z)
+ =\{u\in M_k^{\mathrm{geom}}(\Q):c_\alpha(u)\in\Z\text{ for all }\alpha\}
+\]
+と定義し、その直和を$M_\bullet^{\mathrm{Fourier}}(\Z)$と書く。
+
+\begin{corollary}\label{cor:all-integer-fourier-lattice}
+上の規約による一つの原始cuspで、全Fourier係数が整数である自明characterの環は
+\[
+ M_\bullet^{\mathrm{Fourier}}(\Z)=M_\bullet^{\mathrm{geom}}(\Z)
+ \simeq\mathcal R_{\Z}^{W}
+\]
+である。より正確に、$u\ne0$の周期引戻しを$f\in\mathcal R_{\Q}^{W}$とすれば、
+全ての素数$p$に対して
+\begin{equation}\label{eq:fourier-weierstrass-gauss-valuation}
+ \min_\alpha v_p(c_\alpha(u))
+  =\sup\{n\in\Z:u\in p^nM_k^{\mathrm{geom}}(\Z_{(p)})\}
+  =\min_\beta v_p([a^\beta]f).
+\end{equation}
+従って、整Fourier係数の最大公約因子が各素数で単元であることと、
+対応するWeierstrass不変多項式が各素数で原始的であることも同値である。
+\end{corollary}
+\begin{proof}
+$p$を固定し、上のhyperspecial $p$部分を持つneat levelと、
+$p$で不分岐なcusp fieldを選ぶ。
+前補題により、最大levelの一つの展開の係数が$p$整であることは、
+neat levelの全$a$の展開の係数が$R$に属すことと同値である。
+命題\ref{prop:fourier-componentwise-valuation}により、これは
+引き戻した切断が整トロイダル模型上に延長することと同値である。
+係数拡大$\Z_{(p)}\to R$は忠実平坦なので、その整延長も降下する。
+
+levelおよびfull $O^+$への降下は、実際のHodge作用の等化子として取る。
+標数零で不変な切断の正則延長は一意だから、延長後も不変である。
+従って有限群の平均化を用いず、$p=2$でも同じ結論を得る。
+これで
+\[
+ c_\alpha(u)\in\Z_{(p)}\ (\text{全ての }\alpha)
+ \quad\Longleftrightarrow\quad u\in M_k^{\mathrm{geom}}(\Z_{(p)})
+\]
+が示された。全$p$について交叉し、
+定理\ref{thm:all-integer-trivial-hodge-ring}を適用すれば環の同型を得る。
+
+同じ同値を$p^{-n}u$に適用すると
+\eqref{eq:fourier-weierstrass-gauss-valuation}の最初の等式を得る。
+最後の等式は整周期比較と
+$\mathcal R_{\Z}^{W}\otimes\Z_{(p)}
+ =\mathcal R_{\Q}^{W}\cap(S_{\Z}^{W}\otimes\Z_{(p)})$
+から従う。従って全成分の付値一致を別途仮定していない。
+\end{proof}
+
+\begin{remark}
+この系は全重み・全係数についての整数格子の比較であり、
+有限個のFourier係数の一致による推測ではない。
+一方、有限個の係数だけで整性を判定できる明示的な範囲や、
+十一個の不変式の具体的なFourier展開はここでは計算していない。
+また整切断環の比較から、特殊ファイバー上の全Hodge切断への基底変換同型は従わない。
+character別の切断環と、標数二のSO-oriented全切断環との区別も維持する。
+\end{remark}
+
+\paragraph{full $O^+$とdeterminantの降下.}
+$\chi\in\{1,\det\}$とする。orientation被覆上で$\varepsilon$の生成元を一つ選び、
+$\varepsilon^{\otimes2}\simeq\mathcal O$の下でその平方を一とする。
+これにより、$\lambda^k\otimes\varepsilon^\epsilon$の切断にも
+\eqref{eq:normalized-classical-fourier-function}を用いる。
+最大GSpin模型へ引き戻した$\varepsilon$は自明であり、その生成元を全ての$a$で同じに取る。
+$\det(n_a)=1$なのでdeterminant形式にも半整数のtranslation指数は現れない。
+
+$E_8(-1)$の一つの$(-2)$根に関する反射$r$は$e,f$を固定する。
+この選択では$r\mathbf v(z)=\mathbf v(rz)$、$rh_{\mathrm{cusp}}(z)=h_{\mathrm{cusp}}(rz)$であり、
+\[
+ \mathcal F(s)(rz)=\chi(r)\mathcal F(s)(z),\qquad
+ c_{r\xi}(s)=\chi(r)c_\xi(s).
+\]
+この作用は整数上定義される。
+full $O^+$への降下は実際のcharacter作用の等化子を用い、$1/2$による射影を用いない。
+従って$p=2$で符号の還元が一になっても、二つのcharacterの整格子の比較は有効である。
+二つのcharacterの直和がSO模型の全整切断環になるという主張は含めない。
+
+ここで古典的な定義も独立に固定する。
+$M_{k,\mathrm{cl}}^\chi(\Z)$を、$O^+(T)$に関する重み$k$、character $\chi$の
+古典的正則保型関数で、\eqref{eq:standard-integral-fourier-monomial}に関する全係数が
+整数となるものの群とする。最初から幾何的有理切断の像に限定しない。
+この関数$F$に対応する複素解析的なHodge切断は
+\[
+ \mathcal A_k(F)=(2\pi i)^kF(z)\mathbf v(z)^{\otimes k}
+                     \otimes\varepsilon^{\epsilon}
+ \quad(\chi=\det^{\epsilon})
+\]
+である。\eqref{eq:normalized-classical-fourier-function}は
+$\mathcal F\mathcal A_k(F)=F$を与える。
+
+\begin{corollary}\label{cor:two-character-fourier-normalization}
+$\chi\in\{1,\det\}$について、上記の一つの原始cusp、指数格子$L_0$、
+代数的frameにより、$\mathcal F$と$\mathcal A_k$は互いに逆な同型
+\[
+ M_k^{\chi}(\Z)\xrightarrow{\sim}M_{k,\mathrm{cl}}^\chi(\Z)
+\]
+を与える。この同型は重みとcharacterを加える積に両立する。
+特に$\mathcal F(\tau_{252})$は整数係数を持ち、
+全ての素数$p$について
+\[
+ \min_{\xi}v_p\bigl(c_\xi(\tau_{252})\bigr)=0.
+\]
+従ってそのFourier係数全体のcontentは一である。
+\end{corollary}
+\begin{proof}
+古典的正則保型形式と複素代数的Hodge切断の既知の比較により、
+$\mathcal A_k(F)$を代数的切断とみなす。
+古典的関数$F$の全Fourier係数が整数ならば、複素切断$\mathcal A_k(F)$の
+最大levelでの展開も同じ整数係数を持つ。
+補題\ref{lem:full-level-single-cusp-expansion}の全$a$の一致と
+\cite[Proposition~4.6.3]{HMP}の逆向きの有理$q$展開原理により、
+$\mathcal A_k(F)$は$\Q$上定義される。
+従って以下の整性判定を適用でき、既に有理な切断だけに定義を制限する循環はない。
+
+自明characterについては、上の符号・指数・frameの指定により
+命題\ref{prop:fourier-componentwise-valuation}と
+補題\ref{lem:full-level-single-cusp-expansion}を通常のFourier級数へ適用できる。
+determinantについては、orientation被覆上で$\varepsilon$を整係数で自明化し、同じ証明を使う。
+全$a$の一致と反射による降下は上で確認した。
+整延長の一意性により、標数零でのcharacter同変性は整模型でも保持される。
+最後に、$\tau_{252}$は全ての垂直一般点で付値零であることを既に証明している。
+命題\ref{prop:fourier-componentwise-valuation}が、その付値をFourier係数の最小付値に移す。
+\end{proof}
+
+\subsection{原始determinant形式と規格化Borcherds積}
+\label{subsec:primitive-borcherds-252}
+次の同定では、Borcherds積そのものの存在や重みを新しい結果とはしない。
+既知の積と本稿の整数上の原始生成元の尺度を一致させる。
+\[
+ h(\tau)=\frac{E_4(\tau)^2}{\Delta(\tau)}
+       =q^{-1}+504+O(q)
+       =\sum_{n\ge-1}b(n)q^n
+\]
+とし、$E_4=1+240\sum_{n\ge1}\sigma_3(n)q^n$、
+$\Delta=q\prod_{n\ge1}(1-q^n)^{24}$で正規化する。
+全ての$b(n)$は整数で、$b(-1)=1,b(0)=504$である。
+\cite[Corollary~5.3, Remark~5.4]{DKW}は、この入力のBorcherds積が
+重み$252$、character $\det$のcusp formであることを与える。
+
+$\mathcal C^+$の中で$(-2)$根の壁を避けたWeyl chamberを一つ選び、
+その内部の最大次元の有理多面錐で展開する。
+格子のunimodularityと$(e,f)=1$により、\cite[Theorem~5.3.2]{HMP}の積には
+非自明なdiscriminant groupに由来する一の冪根因子は現れず、定数$N,A$は一である。
+従って積の最初の係数を一に固定した解析的保型形式を
+\begin{equation}\label{eq:normalized-borcherds-252}
+ \Phi_{252}^{\mathrm{Bor}}(z)
+   =q^{\rho}\prod_{\substack{\xi\in L_0\\(\xi,W)>0}}
+        (1-q^\xi)^{b(Q_T(\xi))}
+\end{equation}
+と定義できる。指数$b(n)$は$n<-1$で零とする。
+Weyl vector$\rho$は$L_{0,\mathbf Q}$に属するが、
+最大levelの平行移動に対するcharacterが自明であるため$\rho\in L_0$である。
+正錐内の固定されたベクトルに対する正の高さを使うと、
+$Q_T(\xi)\ge-1$の下で高さが有界な格子点は有限個なので、積は形式的にもwell-definedである。
+その$ q^{\rho}$の係数は一で、他の係数も全て整数である。
+
+\begin{corollary}\label{cor:tau252-normalized-borcherds}
+$\tau_{252}$の符号を一つ選べば
+\[
+ \mathcal F(\tau_{252})=\Phi_{252}^{\mathrm{Bor}}.
+\]
+従って、積\eqref{eq:normalized-borcherds-252}の先頭係数を一にする条件が、
+全整数上の原始determinant生成元の符号まで固定する。
+この規約では
+\[
+ \mathcal F(s_{252})=4\cdot3^{20}\Phi_{252}^{\mathrm{Bor}},\qquad
+ \mathcal F(F_{504})=(\Phi_{252}^{\mathrm{Bor}})^2.
+\]
+\end{corollary}
+\begin{proof}
+解析的なtautological切断
+$\Phi_{252}^{\mathrm{Bor}}(z)\mathbf v(z)^{\otimes252}$を
+$(2\pi i)^{252}$倍した切断を$u_{252}$とする。
+すると\eqref{eq:normalized-classical-fourier-function}により
+$\mathcal F(u_{252})=\Phi_{252}^{\mathrm{Bor}}$である。
+これはHMPの式(9.1.4)と同じBetti--de Rham正規化である。
+
+既知のBorcherds積は複素数上の正則determinant形式なので、
+$u_{252}$は複素数上の幾何的Hodge切断となる。
+全$a$の展開の一致と有理$q$展開原理により、$u_{252}$は$\mathbf Q$上定義される。
+その展開は整数係数で先頭係数一なので、
+系\ref{cor:two-character-fourier-normalization}により
+$u_{252}\in M_{252}^{\det}(\mathbf Z)$であり、全ての素数で原始的である。
+既に証明した$M_{252}^{\det}(\mathbf Z)=\mathbf Z\tau_{252}$から
+$u_{252}=\pm\tau_{252}$を得る。
+\end{proof}
+
+
+\subsection{二でのSO切断環と二つのcharacter格子}
+\label{subsec:so-two-character-normalization}
+
+この小節では、既に指定した連結SO成分の正規整模型と実際のHodge直線を用い、
+その全切断環を$B_{\mathrm{SO}}$と書く。定義は前節と同様に、各素数で十分小さい
+neat levelの正規トロイダルコンパクト化上の切断を取り、有限level群と中心について
+降下するものである。前小節の整$q$展開原理はcharacterへの分解を仮定しないので、
+$B_{\mathrm{SO}}$は、固定した指数格子とframeに関する
+$SO^+(T)$の古典的Fourier整数環にも一致する。
+最大GSpin levelとこの算術群の対応には、既に確認した根反射の対による生成を使う。
+orientationを忘れる反射を$r$とし、
+\[
+ R:=\mathcal R_{\mathbf Z}^{W},\qquad
+ \tau:=\tau_{252},\qquad F:=F_{504},\qquad
+ C_{\mathrm{char}}:=R\oplus R\tau
+       \simeq R[T]/(T^2-F)
+\]
+とおく。$\deg\tau=252$、$\deg F=504$であり、$R_j=0$を$j<0$にも適用する。
+有限群の作用についての切断の降下は、二で平均化せず等化子を取るので、
+定理\ref{thm:all-integer-trivial-hodge-ring}と
+定理\ref{thm:all-integer-determinant-generator}は
+\begin{equation}\label{eq:so-integral-eigenlattices}
+ B_{\mathrm{SO}}^{r=1}=R,\qquad
+ B_{\mathrm{SO}}^{r=-1}=R\tau
+\end{equation}
+を与える。標数零では二つの固有部分の直和が全体なので、
+$B_{\mathrm{SO}}\otimes\mathbf Q=C_{\mathrm{char}}\otimes\mathbf Q$である。
+
+\begin{theorem}\label{thm:so-character-normalization-mod-four}
+$B_{\mathrm{SO}}$は$C_{\mathrm{char}}$の分数体における正規化であり、有限$R$加群である。
+さらに
+\begin{equation}\label{eq:so-exponent-two-defect}
+ 2B_{\mathrm{SO}}\subset C_{\mathrm{char}},\qquad
+ B_{\mathrm{SO}}[1/2]=C_{\mathrm{char}}[1/2]
+\end{equation}
+であり、全重みを通じて次の厳密な記述を持つ。
+\begin{equation}\label{eq:so-mod-four-normalization}
+ B_{\mathrm{SO}}
+ =\left\{\frac{a+b\tau}{2}:\ a,b\in R,
+                  \quad a^2-Fb^2\in4R\right\}.
+\end{equation}
+重み$k$の部分では$a\in R_k$、$b\in R_{k-252}$とする。
+\end{theorem}
+\begin{proof}
+まず$B_{\mathrm{SO}}$の正規性を確認する。正規整scheme上の直線束$L$の切断環
+$\bigoplus_{k\ge0}H^0(X,L^k)$は、$L^\vee$の全空間の大域関数環である。
+全空間は正規で、その大域関数環も正規である
+\cite[Lemma~28.7.9, Tag~0358]{Stacks}。
+有限levelへ移ってこの議論を適用し、降下群の不変部分を取っても正規性は保たれる。
+複数のlevel成分を使う場合は、群が推移的に置換する成分の一つとその安定化群へ
+還元すればよい。この議論を各$\Z_{(p)}$上で行い、
+共通の有理分数体内で交叉する。正規整域のこのような交叉も正規なので、
+固定した連結SO成分の切断環$B_{\mathrm{SO}}$は正規整域である。
+全素数に共通する一つのneat levelは必要ない。
+
+$z\in B_{\mathrm{SO}}$に対し、式\eqref{eq:so-integral-eigenlattices}から
+\[
+ z+r(z)\in R,\qquad z-r(z)\in R\tau
+\]
+なので$2z\in C_{\mathrm{char}}$である。また$z\,r(z)\in R$であり、$z$は
+\[
+ X^2-(z+r(z))X+z\,r(z)
+\]
+の根である。よって$B_{\mathrm{SO}}$は$C_{\mathrm{char}}$上整である。
+標数零の同一視により両者の分数体は等しいので、正規性から
+$B_{\mathrm{SO}}$が正規化である。定理\ref{thm:all-integer-finite-generation}により
+$R$はNoetherであり、$B_{\mathrm{SO}}\subset\frac12C_{\mathrm{char}}$は
+有限$R$加群の部分加群だから有限である。
+
+任意の$z\in B_{\mathrm{SO}}$は、一意に$z=(a+b\tau)/2$、$a,b\in R$と書ける。
+そのtraceは$a$、normは
+\[
+ z\,r(z)=\frac{a^2-Fb^2}{4}
+\]
+なので、式\eqref{eq:so-mod-four-normalization}の必要性が従う。
+逆に右辺の条件を満たす元は
+\[
+ X^2-aX+\frac{a^2-Fb^2}{4}
+\]
+という$R$上のmonic多項式を満たす。正規化の同定からその元は$B_{\mathrm{SO}}$に属する。
+trace、anti-traceとも次数を保つので、斉次部分の記述も従う。
+\end{proof}
+
+\begin{proposition}\label{prop:so-two-linear-congruence-tests}
+$\bar R:=R/2R$とおく。各$k\ge0$について、第一の$\mathbf F_2$線型写像を
+\[
+ \alpha_k:\bar R_k\oplus\bar R_{k-252}\longrightarrow\bar R_{2k},
+ \qquad (\bar a,\bar b)\longmapsto\bar a^{\,2}-\bar F\bar b^{\,2},
+ \qquad L_k:=\ker\alpha_k
+\]
+と定める。$L_k$上では第二の写像
+\[
+ \beta_k:L_k\longrightarrow\bar R_{2k},\qquad
+ \beta_k(\bar a,\bar b):=\frac{a^2-Fb^2}{2}\pmod {2R}
+\]
+もwell-definedな$\mathbf F_2$線型写像であり、
+\begin{equation}\label{eq:so-defect-linear-kernel}
+ (B_{\mathrm{SO}})_k/(C_{\mathrm{char}})_k
+       \simeq\ker\beta_k
+\end{equation}
+が成立する。特にこの商は有限次元$\mathbf F_2$ベクトル空間であり、
+\begin{equation}\label{eq:so-defect-rank-bound}
+ \dim_{\mathbf F_2}
+       \bigl((B_{\mathrm{SO}})_k/(C_{\mathrm{char}})_k\bigr)
+ \le \operatorname{rank}_{\mathbf Z}R_{k-252}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+一般Weierstrass係数環を$A=S_{\mathbf Z}^{W}$と書く。
+$R=A^{\mathbf G}$は$A$の中で二に関して飽和している。
+実際、$2a\in R$ならcoactionの等式を二で割れる。
+その値域$A\otimes_{\mathbf Z}\mathbf Z[\mathbf G]$はtorsion-freeだからである。
+従って$\bar R\hookrightarrow A/2A$は単射であり、$\bar R$は整域である。
+また$F$の二での原始性から$\bar F\ne0$である。
+
+標数二のFrobeniusは$\mathbf F_2$線型なので$\alpha_k$は線型である。
+$L_k$の元の任意の持上げ$a,b$について$a^2-Fb^2\in2R$であり、
+持上げを$2c,2d$だけ変えると分子は$4R$だけ変わる。
+従って$\beta_k$はwell-definedである。
+
+$(\bar a,\bar b),(\bar c,\bar d)\in L_k$の和についての加法性の障害は
+$\bar a\bar c-\bar F\bar b\bar d$である。その平方は
+\[
+ \bar a^{\,2}\bar c^{\,2}-\bar F^{\,2}\bar b^{\,2}\bar d^{\,2}=0
+\]
+なので、$\bar R$の被約性から障害自身も零である。
+従って$\beta_k$も線型である。
+
+$\ker\beta_k$の元を$(a+b\tau)/2$の剰余類へ送る。
+持上げの変更は$C_{\mathrm{char}}$の元を加えるだけであり、
+定理\ref{thm:so-character-normalization-mod-four}によりこれは全射である。
+$1,\tau$が$\operatorname{Frac}(R)$上線型独立なので、
+その剰余類が零であることは$a,b\in2R$と同値である。従って単射でもある。
+最後に$L_k\to\bar R_{k-252}$は単射である。
+実際、$\bar b=0$なら$\bar a^2=0$であり、$\bar a=0$となる。
+これで次元の上界が従う。
+\end{proof}
+
+\begin{corollary}\label{cor:so-lowweight-equality}
+$0\le k<252$では$(B_{\mathrm{SO}})_k=R_k$である。
+重み$252$では
+\[
+ (B_{\mathrm{SO}})_{252}/(R_{252}\oplus\mathbf Z\tau)
+        \simeq0\quad\text{または}\quad\mathbf Z/2\mathbf Z.
+\]
+後者であるための必要十分条件は
+\begin{equation}\label{eq:so-first-defect-test}
+ \text{ある }a\in R_{252}\text{ に対して}\quad a^2\equiv F\pmod {4R}
+\end{equation}
+が成立することである。その場合は$\theta=(a+\tau)/2$により
+$(B_{\mathrm{SO}})_{252}=R_{252}\oplus\mathbf Z\theta$となる。
+\end{corollary}
+\begin{proof}
+$k<252$では前命題の上界が零である。
+$k=252$では$R_0=\mathbf Z$なので、商が非零なら
+$\bar b=1$でなければならない。$b$を$1$に取り替えても剰余類は変わらず、
+奇数$b$について$b^2\equiv1\pmod4$だから、条件は
+式\eqref{eq:so-first-defect-test}に一致する。
+\end{proof}
+
+\begin{remark}\label{rem:so-finite-weightwise-algorithm}
+命題\ref{prop:all-integer-weightwise-lattice}で得られる整数基底と乗法を入力にすれば、
+前命題は各重みにおける有限算法である。
+$R\cap4A=4R$も同じ飽和の議論で成り立つので、二と四の可除性は
+係数環$A$の多項式係数で判定してもよい。
+従って$R_{2k}$の全基底を作ること自体は算法の必須段階ではない。
+
+有理Hilbert級数
+\[
+ \prod_{w\in\{4,10,12,16,18,22,24,28,30,36,42\}}(1-t^w)^{-1}
+\]
+から、$R_{126},R_{252},R_{504}$の階数はそれぞれ
+$3211,257784,50696827$である。
+式\eqref{eq:so-defect-rank-bound}は、例えば重み$378,504$の欠損次元を
+それぞれ$3211,257784$で上から抑える。
+これは有限性と実行可能な判定条件を与えるが、これらの巨大な重みの
+全行列を計算済みであるという意味ではない。
+特に本小節では、式\eqref{eq:so-first-defect-test}の成否も、
+$B_{\mathrm{SO}}\ne C_{\mathrm{char}}$という厳密な不等式も主張しない。
+\end{remark}
+
+\begin{proposition}\label{prop:determinant-square-special-coefficients-two}
+標数二の一般Weierstrass係数環$\bar A=A/2A$で、$\bar F$は平方である。
+さらにその一意な平方根$g_{252}\in\bar A$は重み$252$の$\mathbf G_{\mathbf F_2}$不変式である。
+具体的に
+\[
+ u=[x]\bar A_1,\qquad J=\operatorname{Res}_{1,3}(\bar A_1,\bar A_3)
+\]
+とおき、$D(x)=\bar\Delta_W(x)$を
+\[
+ D(x)=E(x^2)+xO(x^2),\qquad\deg E,\deg O\le6
+\]
+と分けると、分数体内で
+\begin{equation}\label{eq:determinant-square-root-characteristic-two}
+ g_{252}=\frac{\operatorname{Res}_{6,6}(E,O)}{J^{12}}.
+\end{equation}
+この分数式は$\bar A$上の多項式へ一意に延長する。
+\end{proposition}
+\begin{proof}
+$\mathscr R=\operatorname{Res}_{4,7}(c_4,c_6)$とし、
+$\mathscr R_2:=\mathscr R/2^{12}\in A\otimes\mathbf Z_{(2)}$とおく。
+補題\ref{lem:gauss-resultant-two-three}の二での証明を剰余も保って読む。
+$u$を可逆とし、$A_1=ux$へ平行移動すると、$c_4$の先頭係数は$u^4$に還元され、
+各根上で$c_6/8$は$A_3(0)^2$へ還元される。
+従ってresultantの積表示から
+\[
+ \overline{\mathscr R_2}=u^{28}A_3(0)^8=u^4J^8
+\]
+を得る。最後の等号では$J=u^3A_3(0)$を使った。
+これは一般点での等式なので$\bar A$上の多項式恒等式である。
+
+$D$は次数十三で、先頭係数は$u^6$である。
+一般の奇数次数十三の多項式$D=E(x^2)+xO(x^2)$について、
+標数二では
+\[
+ \operatorname{Disc}_{13}(D)=\operatorname{Res}_{6,6}(E,O)^2
+\]
+が成立する。実際、$D'=O(x^2)$であり、resultantの根による積表示から
+$\operatorname{Res}(D,D')=[x^{13}]D\cdot\operatorname{Res}(E,O)^2$
+となる。これは普遍係数の一般点で証明すれば多項式恒等式として全体で成り立つ。
+次数低下に伴う判別式の恒等式により
+\[
+ \overline{\mathscr D}
+  =u^{12}\operatorname{Res}_{6,6}(E,O)^2,
+ \qquad \mathscr D=\operatorname{Disc}_{14}(\Delta_W).
+\]
+一方、定理\ref{thm:all-integer-determinant-generator}の証明から
+\[
+ F=3^{18}\frac{\mathscr D}{\mathscr R_2^3}.
+\]
+これを剰余体で計算すると
+\[
+ \bar F
+ =\left(\frac{\operatorname{Res}_{6,6}(E,O)}{J^{12}}\right)^2
+\]
+である。右辺の平方根は$X^2-\bar F$を満たすので$\bar A$上整である。
+$\bar A$は多項式環で正規だから、その平方根は$\bar A$に属する。
+
+$\mathbf G_{\mathbf F_2}$の座標環は幾何的に被約であり、
+coactionの値域$\bar A\otimes\mathbf F_2[\mathbf G]$も被約である。
+$\bar F$の不変性とFrobeniusの単射性から$g_{252}$も不変である。
+次数についても、$\bar F$の重みが$504$でありFrobeniusが単射なので
+$g_{252}$は重み$252$に斉次である。
+\end{proof}
+
+\begin{remark}\label{rem:so-square-root-two-distinct-obstructions}
+上の命題は特殊ファイバーの係数不変式環
+$(A/2A)^{\mathbf G_{\mathbf F_2}}$における主張である。
+これから$g_{252}\in R/2R$とは結論できない。
+重み$252$の欠損を決定するには、まず$g_{252}$が$R_{252}/2R_{252}$から来ること、
+次にその整数持上げ$a$が$a^2\equiv F\pmod4$を満たすことが必要である。
+後者の障害は$\beta_{252}$であり、$a$を$2R_{252}$だけ変えても変わらない。
+
+もしこの合同式が成立すれば、$\theta=(a+\tau)/2$は
+\[
+ \theta^2-a\theta+\frac{a^2-F}{4}=0,\qquad r(\theta)=a-\theta
+\]
+を満たす。$\bar a\ne0$の開集合上で$z=\theta/a$とおけば、標数二の式は
+\[
+ \bar z^{\,2}+\bar z
+       =\overline{\frac{a^2-F}{4a^2}},\qquad r(\bar z)=\bar z+1
+\]
+というArtin--Schreier方程式となる。
+これはorientationについての二次拡大を記述する。
+一方、式\eqref{eq:small-char2-as-gauge}のArtin--Schreier方程式は
+ordinary係数族を正規化する座標変換と楕円反転の慣性に由来する。
+二つの$C_2$を同一視したり、ordinary係数商の$BC_2$だけから
+$B_{\mathrm{SO}}/C_{\mathrm{char}}$の非零性を推定したりはしない。
+\end{remark}
+
 \begin{thebibliography}{GHHPS}
 \bibitem[Achter]{Achter}
 Jeffrey D. Achter,
@@ -12720,7 +13589,7 @@ C. Dieckmann, A. Krieg and M. Woitalla,
 \emph{The graded ring of modular forms on the Cayley half-space of degree two},
 arXiv:1707.05029v4 (2017).
 \url{https://arxiv.org/abs/1707.05029}.
-確認箇所：Theorem 3.1, Theorem 4.3, \S5.
+確認箇所：Theorems~3.1, 4.3, Corollary~5.3, Remark~5.4, \S5.
 \bibitem[GHHPS]{GHHPS}
 S. Ganatra, A. Hanlon, J. Hicks, D. Pomerleano and N. Sheridan,
 \emph{Integrality of mirror maps and arithmetic homological mirror symmetry
@@ -12748,7 +13617,9 @@ B. Howard and K. Madapusi Pera,
 \emph{Arithmetic of Borcherds products},
 arXiv:1710.00347v2 (2020).
 \url{https://arxiv.org/abs/1710.00347}.
-確認箇所：\S1.1, Proposition~6.6.1, Corollary~8.2.4の証明, Remark~8.2.5, Lemma~9.1.3.
+確認箇所：\S1.1, Propositions~4.6.1--4.6.3, Lemma~5.4.4, Proposition~6.6.1,
+Propositions~8.2.1, 8.2.3, Corollary~8.2.4とその証明, Remark~8.2.5,
+Lemma~9.1.3および式~(9.1.7)直後の全cusp比較.
 \bibitem[HLYY]{HLYY}
 A. Huang, B. Lian, S.-T. Yau and C. Yu,
 \emph{Hasse--Witt matrices, unit roots and period integrals},

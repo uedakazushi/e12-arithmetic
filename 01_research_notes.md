@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-12 / v0.18
+2026-12-12 / v0.19
 
 
 ## 研究上の価値と次に証明する命題
@@ -38,32 +38,43 @@ I_Fは定数7を含まず、I_trは含む。Fanの「mod7 reduction」は多項�
 
 追加関係は最高cohom次数126で、C_gの必要次数220がretractionで残る。表示の追加192本を最小関係数とは呼ばない。68は通常のgraded代数の最小数であり、Fanの構成ではs=β(a)、t=P¹(s)、r=β(t)なのでunstable最小数は別問題である。次の計算候補は自然なChern多項式、非分解元へのBockstein・Steenrod作用。新しいperiod-index boundや自然な生成族の正準性はまだ得ていない。
 
-### 幾何的主定理の監査とFourier比較
+### 全整数Hodge環とFourier整数格子
 
-全Zの新しい比較では、一般Weierstrass三境界チャート、p2/p3の接写像、H′²=1426、修正済みKMのsmooth locus、neat level全成分、GSpin/SO/full O⁺への降下とHodge作用を独立に点検した。小標数について任意の非被約基底でのmonomorphismは要求しない。determinantの−3という平方類と、全Zでの原始なτ252の尺度を区別する。MP [arXiv:1301.6326v3](https://arxiv.org/html/1301.6326v3), Proposition4.11・Theorem4.8・Corollary4.15、HMP [arXiv:1710.00347v2](https://arxiv.org/html/1710.00347v2), Proposition6.6.1・Corollary8.2.4の証明・Lemma9.1.3は現稿の論証経路と整合する。これらの命題本文の照合を、全依存証明の独立検証の完了とはしない。
+全Zの周期比較・有限生成・原始determinant形式は主稿§11に証明がある。一般Weierstrass三境界チャート、p2/p3の接写像、H′²=1426、修正済みKMのsmooth locus、全neat成分とGSpin/SO/full O⁺降下、Cliffordの中心characterを保持する。全境界の分類や任意の非被約基底でのmonomorphismは比較の前提ではない。旧A.12だけを使わず2020訂正も使う。
 
-Fourier比較は「全cuspsで多数の係数を計算する」という課題ではない。標数零ですでに正則な有理保型形式sについて、各成分の垂直一般点ηと、原始frameを持つその成分のq-chartで
+Fourier比較は主稿 `subsec:primitive-cusp-normalization`、`subsec:integral-fourier-valuation` で完了した。T=U(e,f)⊥L0、L0=U(u,v)⊥E8(-1)、正錐はu+vを含む成分、v(z)=f+z−(z,z)e/2を固定する。Eichler変換は整Spin元1−eaに持ち上がるので、最大levelの平行移動格子と双対指数格子はいずれもL0で、二で余分な指数は出ない。HMPではV=T(-1), ℓ=−e, ℓ*=f、指数α_HMP(−ξ)を使う。
+
+代数的な原始frameはBetti表示でh_cusp=(2πi)v(z)。幾何的切断s=F_B v(z)^kの通常のFourier関数はF(s)=(2πi)^−k F_Bである。これはLie(Gm)の自明化に由来し、係数環のresidue frameやτ252の整数正規化を変更するものではない。
+
+HMPの一次資料 [arXiv:1710.00347v2](https://arxiv.org/pdf/1710.00347) のPropositions4.6.1–4.6.3、Lemma5.4.4、Propositions8.2.1・8.2.3、Corollary8.2.4の証明、Lemma9.1.3と(9.1.7)直後の議論を確認した。自己双対性、pでhyperspecialなlevel、pで不分岐なcusp fieldにより、各成分で ord_eta(s)=min Fourier係数付値 が成立する。最大levelからの形式ではa∈Zhat×に対する全持上げの関数・frame・指数が一致し、追加の分数指数の係数は零となる。これで一つの原始cuspから全成分を検出できる。一般のneat levelの任意の一成分だけでよい、という主張ではない。
+
+全pで幾何的格子と通常のFourier整数格子が両characterについて一致する。有理q展開原理の逆向きも使うため、最初から有理な幾何的切断だけに定義を制限していない。自明characterでは min Fourier v_p = min Weierstrass係数 v_p。det形式fτについてもτの垂直付値が零なので同じcontent比較が成り立つ。有限個の係数による明示的判定範囲や十一不変式の展開表は未計算である。
+
+### 原始determinant形式と既知のBorcherds積
+
+主稿 `cor:tau252-normalized-borcherds` により、E4²/Δ=q^−1+504+O(q)を入力とする既知の重み252・determinantのBorcherds積を、選んだWeyl chamberで先頭係数一に取ると、F(τ252)=Φ252となるようτの符号を選べる。q^ρの係数は一であり、単に係数全体の最大公約数が一という主張より強い。従ってF(s252)=4·3^20 Φ252、F(F504)=Φ252²である。
+
+既知の存在とcharacterはDKW [arXiv:1707.05029v4](https://arxiv.org/pdf/1707.05029), Corollary5.3・Remark5.4、積と指数規約はHMP Theorem5.3.2・Proposition5.4.2による。DKW Remark5.4のq係数16404は定義E4²/Δと整合せず、正しくは73764である。E4=1+240Σσ3(n)q^nとΔ=qΠ(1−q^n)^24からの厳密計算では、指数−1,…,4の係数は1,504,73764,2695040,54755730,778640256。新スクリプト `scripts/verify_e12_fourier_cusp.py` はこの入力と整数Eichler/tube/Levi恒等式を検算する。直交保型形式の巨大Fourier表を生成したものではない。
+
+### 標数二のSO全切断と法四の合同式
+
+主稿 `subsec:so-two-character-normalization` が証明の正本。R=R_Z^W、τ=τ252、F=F504、C_char=R⊕Rτとする。SOの全幾何的切断環B_SOは、固定したframeでの古典的SO Fourier整数環でもあり、C_charの分数体内の正規化に等しい。2B_SO⊂C_charなので有限R加群で、差は二で消える。正確な記述は
 
 \[
- v_\eta(s)=\min_\alpha v_p(a_\alpha),\qquad s=\sum_\alpha a_\alpha q^\alpha
+ B_{SO}=\{(a+b\tau)/2: a,b\in R,\ a^2-Fb^2\in4R\}.
 \]
 
-を証明することを目標とする。HMP Proposition8.2.1は原始isotropic vectorによるHodge frameの整延長、Proposition8.2.3はq-chartの局所的faithful flatnessを与える。Corollary8.2.4の証明では、指定したcusp stratumが全連結成分を検出する。
+R/2↪S_Z^W/2は整域である。重みkではまずα_k(ā,b̄)=ā²−F̄b̄²の核L_kを求め、L_k上のβ_k=(a²−Fb²)/2 mod2の核を取れば(B_SO/C_char)_kを得る。βの加法性はR/2の被約性により交差項が消えることから従う。二・四の可除性は係数環内で調べてよい。k<252では一致、k=252では差は0またはF2。非零の必要十分条件はa∈R252でa²≡F mod4が解けることである。これは未計算であり、B_SO≠C_charともまだ断言しない。
 
-証明案は次の通り。pのべきでsを、垂直一般点で単元となる整切断へ正規化する。その還元がq-chartで零なら、faithful flatnessと完備化の単射性から境界の局所環でも零となり、特殊ファイバーの整性から一般点でも零となる矛盾を得る。従って少なくとも一つの係数がp単元である。全成分と実際のframeを指定して初めて、この案は本研究の比較補題となる。
-
-p=7、自明characterの最初の試験では
+標数二の係数環内ではF̄の一意な平方根g252が存在する。Δ̄_W(x)=E(x²)+xO(x²)、J=Res1,3(A1,A3)として
 
 \[
- L=U(e,f)\perp L_0,\quad L_0=U\perp E_8(-1),\quad(e,f)=1,
- \qquad v(z)=f+z-\tfrac{(z,z)}2e
+ g_{252}=\operatorname{Res}_{6,6}(E,O)/J^{12}.
 \]
 
-を固定する。必要な入力は、unipotent translation latticeとFourier指数格子、HMPのΓ_Φ^∨(1)との同定、Tate twistと2πiの規約、原始Hodge frameと古典的tube frameの整な一致である。任意の複素スカラー倍を許して整格子が一致したとしない。
+この式は係数環上の多項式へ延長し、G_F2不変である。証明はRes(c4,c6)/2^12 mod2=u^4J^8、Disc14(Δ_W) mod2=u^12 Res(E,O)^2と係数環の正規性による。g252がR/2から来ること、そしてmod4の障害β252が消えることは別々の未解決条件である。ordinary係数商のBC2は楕円反転の慣性であり、orientationのC2とは同一視しない。
 
-neat coverは複数成分・複数a添字を持ち得るため、一つのaだけで全比較を終えたとしない。各成分のliftを調べるか、normal levelのdeck群とGalois reciprocity（HMP Proposition4.6.3）で全liftへの整性を証明して降下する。平均化は用いない。小さな重みの初期係数は規約の補助検算であり、全重み・全係数の付値等式の代用ではない。成功後に全p、次いで全Zの原始determinant形式τ252へ拡張する。
-
-CとShimura特殊ファイバー上の全切断環との比較は、このFourier格子問題とも別である。全WからDMへのHodge保存射を前提にできず、適切な開部分からの切断の延長または別の模型・対応が必要である。
+実行方針としてはR252階数257784、R504階数50696827の全行列を直ちに作らず、g252の明示式・合同式・幾何から持上げを調べる。特殊ファイバーの全Shimura Hodge切断への基底変換や全K3 locusは、Fourier比較とSO正規化のいずれからも自動的には従わない。
 
 ### 一般素数の作業定理候補
 
@@ -457,7 +468,7 @@ R[\Delta_g^{-1}]=A_{\mathrm{ms}}[\Delta_g^{-1}][a_4,I_{32}],
 
 R=S^Gaは、主稿§10のRDP WeierstrassスタックW=[U/(Ga⋊Gm)]のHodge切断環と同定できた。Uは非極小係数f=a(x-r)^4,g=(x-r)^6(x-v)の閉像を除いた開集合で、補集合の余次元は全幾何学的ファイバーで9。λ=(R²π_*O)∨を用い、πの普遍超曲面は重み付き射影のcoarse schemeとして扱う。
 
-標数7で直接Hodge切断を取った環はC=(S/7)^Ga。A=R/7とは異なり、CはAの有限正規化である。これはHodge切断の基底変換の失敗として無条件に解釈できる。主稿§11では、Γ=O⁺(2U⊥E8(-1))の自明character、実際のHodge作用、正規トロイダル模型で定義する整保型環とRを同定した。周期引戻しの整Hodge比較を使い、有理定数倍で整構造を選ばない。det-characterも主稿§11でR[s252]/(s252²+3Δ504)として決定した。全Zでは一般Weierstrass不変式R_Z^Wとの同定と有限生成、τ252=s252/(4·3²⁰)による両character直和の記述まで証明した。全cuspsのFourier規約、特殊ファイバー上の切断・高次コホモロジー、p2のSO全切断と固有部分直和の比較は別項目として残る。
+標数7で直接Hodge切断を取った環はC=(S/7)^Ga。A=R/7とは異なり、CはAの有限正規化である。これはHodge切断の基底変換の失敗として無条件に解釈できる。主稿§11では、Γ=O⁺(2U⊥E8(-1))の自明character、実際のHodge作用、正規トロイダル模型で定義する整保型環とRを同定した。周期引戻しの整Hodge比較を使い、有理定数倍で整構造を選ばない。det-characterも主稿§11でR[s252]/(s252²+3Δ504)として決定した。全Zでは一般Weierstrass不変式R_Z^Wとの同定と有限生成、τ252=s252/(4·3²⁰)による両character直和の記述まで証明した。Fourier規約と格子比較は主稿§11で確定した。特殊ファイバー上の切断・高次コホモロジー、p2のSO正規化の具体的な欠損の有無は別項目として残る。
 
 ## Hasse非持上げとコホモロジー
 
@@ -573,7 +584,7 @@ p≥5でp∤H²となるHを選び、N=H⊥∩M、L_d=N⊥Tを用いる。orient
 
 determinant直線εはSO→Oのorientation被覆の符号表現と、その正準平方自明化で定義する。MPの有理周期比較はその引戻しを実際のM⊥H²_et(1)のdeterminantと同定する。f=0,g=x7+1の有理K3はMを固定するμ42作用を持ち、rank T=φ(42)=12なのでTの特性多項式はΦ42。μ3に対して階数6のHermitian空間となり、Galois作用の行列式は線形・共役線形のいずれも1。従ってorientation torsorがsplitする。この点でΔ504は−3の平方類を持つため、有理det形式の平方をs252²=−3Δ504と固定できる。
 
-全p≥5での原始性と既存の垂直付値比較からs252は整で垂直単元となり、det部分はR·s252。両character環はR[s252]/(s252²+3Δ504)となる。一般Weierstrass係数の全Zでは、τ252=s252/(4·3²⁰)、F504=−Δ504/(16·3³⁹)が全pでprimitiveとなり、det部分はR_Z^W·τ252である。Gauss付値はv2 Res(c4,c6)=12、v3 Res(c4,c6)=6。主稿 `thm:all-integer-determinant-generator` に証明を置く。これはcharacter別の直和環であり、p2のSO-oriented全切断環との同定やFourier自明化は別である。wild像上では−3Δ504=Δg²。従ってその二次拡大は被約な二成分を持ち、正規化はT0×T0、Δg≠0上では分裂、Δg=0上のファイバーが非被約になる。
+全p≥5での原始性と既存の垂直付値比較からs252は整で垂直単元となり、det部分はR·s252。両character環はR[s252]/(s252²+3Δ504)となる。一般Weierstrass係数の全Zでは、τ252=s252/(4·3²⁰)、F504=−Δ504/(16·3³⁹)が全pでprimitiveとなり、det部分はR_Z^W·τ252である。Gauss付値はv2 Res(c4,c6)=12、v3 Res(c4,c6)=6。主稿 `thm:all-integer-determinant-generator` に証明を置く。これはcharacter別の直和環である。Fourier自明化と格子比較は主稿§11で確定し、p2のSO-oriented全切断環はこの環の有限正規化・法四の合同式として記述する。wild像上では−3Δ504=Δg²。従ってその二次拡大は被約な二成分を持ち、正規化はT0×T0、Δg≠0上では分裂、Δg=0上のファイバーが非被約になる。
 
 ## 文献と先行性
 
