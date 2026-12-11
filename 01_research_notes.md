@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-12 / v0.16
+2026-12-12 / v0.17
 
 
 ## 研究上の価値と次に証明する命題
@@ -613,13 +613,57 @@ Tonini–Yasuda, [Notes on the motivic McKay correspondence for the group scheme
 
 一般点の局所次元4・深さ2と、頂点の局所次元5・深さ3を区別する。本稿の最小328関係、P0上の具体的な最小自由分解30,7,1、そこから得る頂点深さ3は、この既知の特異点の記述に接続する具体計算である。その網羅的先行性確認も未完了である。
 
-## HMSと小標数
+## 標数2・3：ordinary係数商と整Hodgeへの接続
+
+一般Weierstrass模型は主稿§9の二十一係数と十次元の変換群Gを使う。主稿 `prop:small-hasse-power-lifts`、`prop:small-ordinary-slices`、`cor:small-ordinary-coefficient-stacks`、`prop:small-ordinary-k3-open` に証明を置く。これらは具体的な係数計算と既知のWeierstrass・楕円曲面理論の適用であり、網羅的な先行性確認は未完。例の初出性を主張しない。
+
+### 低重みの障害とordinary上の差
+
+u=[x]A1, v=[x²]A2, h=[x³]A3, q=[x⁴]A4とすると、Ha2=u、Ha3=u²+v。整係数不変式の重み1,2は零なので大域的には双方とも持ち上がらない。U=[x⁴]c4=(u²+4v)²−24(uh+2q)は整不変式で、mod2はHa2⁴、mod3はHa3²。
+
+V=[x³]c4、D=[x⁶]c6に対してI10=UD+1512Vも整不変式。x平行移動はV→V+4Ur、D→D−6048rだから二つの変化が相殺する。C4=U逆転後には−I10/U²がmod3のHa3を持ち上げる。mod2ではI10/U²=Ha2²となるが、Ha2自身は持ち上がらない。整環はtorsion-freeで有理化の全生成重みが偶数なので、Uを逆転しても奇重みは零である。この差は、p3における全ordinary基底変換の同型を証明したものではない。
+
+### Hasse非零係数商の完全な正規形
+
+p3では平方完成、A2の一次項の消去、A4の次数4,3,2の消去により、A1=A3=0、A2=αx²+γ、A4=d1x+d0、A6 monic7次へ一意に移る。α=Ha3は単元で、G商はk[α±1,γ,d1,d0,g0,…,g6]。これは十一変数Laurent環。Gm商は全重みが偶数であることからA10×Bμ2となり、μ2は線形還元的、Hodge characterはsign。
+
+p2ではétale局所的にA1=ux、A2=b、A3=h、A4=d、A6 monic7次へ移る。途中にs1²+us1=mというétale二次方程式を使うが、二根は楕円反転σ→σ+ux、τ→τ+hで結ばれ、全正規形係数は一致する。従って係数は元の基底へ降下し、G商はΣ2×BC2、Σ2=Spec k[u±1,b,h,d,g0,…,g6]となる。uの重み1でGmを割るとA10×BC2。ここでC2は定数Z/2で、非被約なμ2ではない。残余はétaleだが線形還元的ではなく、Hodge直線には自明に作用する。
+
+従って両者の粗係数商はA10でありながら、p2ではH^i(O)=k[A10]（全i>0）、p3では高次H^i(O)=0。この構造はnonemptyなK3主開集合へ制限しても残る。係数商の記述から全偏極K3 stackとの同値は結論しない。
+
+### 非空ordinary K3開集合
+
+通常の楕円判別式D_W(x)はp2,3で次数≤13、最高次係数はそれぞれHa2⁶、−Ha3³。Ha_p Res(D_W,D_W')≠0を課すと有限点に13個のI1、無限遠にII*があり、wild指数は1となる。正の基本線束O(2)、section、標準束公式により最小正則模型はK3。section・fiber・II*から原始なU⊥E8(-1)が得られる。
+
+非空性を与える例はp2: z²+xyz+z=y³+x7（D_W=x13+x3+1）、p3: z²=y³+x²y²+y+x7（D_W=−x13+x4−1）。いずれもHa=1、D_W−xD_W'=±1。relative cubic HasseとR¹π_*O=O(-2)のČech計算により、K3上のFrobenius係数を直接得る。この証明は重み付きProjの全特異点がRDPであるという未確認の前提を置かない。
+
+一次資料はTate, *Algorithm for determining the type of a singular fiber in an elliptic pencil*, LNM476 (1975), pp33–52, §7 pp47–49 Steps8–10、[原紙p48](https://www.wstein.org/Tables/antwerp/tate/48.jpg)。標準束公式はBombieri–Mumford, *Enriques’ Classification of Surfaces in Char. p, II*, (1977), §1 Theorem2・Proposition3 p27、[著者PDF](https://www.dam.brown.edu/people/mumford/alg_geom/papers/1976d--EnrClass-II-NC.pdf)。後者の「wild multiple fiber」とSwan conductorによるwild additive reductionを混同しない。height1とF:H²(O)≠0の同値はvdGK Theorem5.1・Cor5.2で、§1の仮定p>0と§5本文を確認し、p2にも適用できる。
+
+### 整周期側の既知入力と残る比較
+
+p3はMPの奇標数理論に含まれる。L=2U⊥E8(-1)は自己双対、H30²=1240とH32²=1492はいずれも3で可逆なので、現行のambient偏極の選択を使える。最初の新しい課題は上のK3開集合の族としての解消・M標識・Hodge比較、次に垂直一般点と境界での延長である。短い模型のDisc(4f³+27g²)をそのまま3で使わない。
+
+p2にも整周期理論がある。Kim–Madapusi Pera, *2-adic integral canonical models*, Forum Math. Sigma4 (2016), e28, [DOI10.1017/fms.2016.23](https://doi.org/10.1017/fms.2016.23)、Theorem1とAppendix A.5・A.12、およびMadapusi Pera, *Erratum to appendix…*, Forum Math. Sigma8 (2020), e14, [DOI10.1017/fms.2020.2](https://doi.org/10.1017/fms.2020.2)、Lemma1.11と修正A.12を使う。K3側は向き付き原始準偏極モジュライのsmooth locus上のétale周期写像。旧A.12のspecial endomorphismのde Rham原始性に関する誤りは訂正で修復され、Tate予想自体を未解決としない。
+
+小さい補助入力として、現行の交点計算が適用できる標識楕円K3ではH'=H31+F=31O+64F−ρが原始豊富で、H'²=1364+2·31=1426=2·713となる。Fはnef、H'E_i=1なので豊富性・原始性が従う。対応するrank21のL713はHMP Definition6.1.1のalmost self-dual条件を満たす。元のH30もH30E_i=1からde Rham Chern類はFil²に入らない。この補助計算は2-adicの族・大域比較が完成したことを意味しない。
+
+偶rankのSOは二次形式q(v)=(v,v)/2そのものとDickson invariantで扱う。Conrad, *Reductive group schemes*, Appendix C, CorC.3.2, [著者PDF](https://math.stanford.edu/~conrad/papers/luminysga3.pdf) では、標数2でker(det)=O全体となる。向きの定数Z/2被覆はsign直線がmod2で自明になることによって消えない。±固有部分への1/2射影は使えず、full O⁺と両character環は別監査が必要である。
+
+最新の関連入力としてMadapusi, *Connected components of special cycles on Shimura varieties*, [arXiv2505.02084](https://arxiv.org/abs/2505.02084), Manuscripta Math.177 (2026), article56, [DOI10.1007/s00229-026-01736-0](https://doi.org/10.1007/s00229-026-01736-0), TheoremAは全p,dの原始偏極K3特殊ファイバーの幾何既約性を与える。§5.7のp2周期写像は修正済みKMのsmooth locusを使い、全非smooth locusへの延長をそこからは結論しない。
+
+### 保持する未解決点
+
+上のopenは楕円であり準楕円ではない。短い式の単純なmod2還元は楕円判別式が恒等的に零となり、mod3還元は楕円であり得てもHa3=0でordinaryを含まない。準楕円とさらに悪い退化は別に判定する。Lang, *Quasi-elliptic surfaces in characteristic three*, Ann. Sci. ENS12 (1979), pp473–500, Propositions1.1–1.2 p475、[一次PDF](https://www.numdam.org/article/ASENS_1979_4_12_4_473_0.pdf) を参照する。
+
+全K3 locus、族の同時解消、M偏極stackとの同定、整保型環との比較、全整数不変式の有限生成と全正規化差は未完。p2の奇重み障害はordinary上でも残り、p7と同じbirationalな正規化の図式を最初から仮定しない。新しい式は既存 `verify_e12_hasse.py` に統合し、全座標変換でのc4/c6/Δ恒等式、C4/I10、一般判別式の最高次係数、二例の平方因子なし・Tateへの付値入力・Hasse=1を厳密検算した。sliceの降下とK3の幾何は本文の証明による。
+
+## HMSとの比較
 
 GHHPS Proposition3.5/Theorem CとTheorem Bの射程を分ける。toric13係数を3次元トーラスで割る10次元moduliと、体積形式込み11次元空間を区別する。標数7のweighted-stack版HMSを解消schemeへ移す比較は未実施。
 
 標数7の境界A6点は、z/y=1の切片とy微分=1から [Spf k[[w,x]]/μ7]、作用は重み(1,6)となる。μ7は非被約だが対角化可能・線形簡約的であり、モジュライのC7/α7慣性とは区別する。Liedtke arXiv:2207.06286v2 §7 Theorem7.1（出版版も照合）は有限線形簡約的群schemeの二次元商と最小解消の間の完全忠実関手・左随伴を与える。Introduction1.9(3)のequivalenceという記述だけから本質的全射性を引用せず、定理本文の射程を使う。局所核の大域貼合、全射性と族上の適合が次の具体的な比較課題。
 
-全ZのJacobi商Z[x,y,z]/(7x6,3y2,2z)を標数零の12次元Jacobi代数として扱わない。p2,p3のHasse係数はweighted Proj schemeのH²(O)に対して証明したが、K3の高さへの解釈は依然として正規・有理特異点・K3解消を仮定する。
+全ZのJacobi商Z[x,y,z]/(7x6,3y2,2z)を標数零の12次元Jacobi代数として扱わない。p2,p3のHasse係数はweighted Proj schemeのH²(O)に対して証明した。上のordinary開集合では楕円曲面からK3の高さを直接確認済みである。一般のweighted Proj模型の公式から高さを解釈する際には、正規性・有理特異点・K3解消の仮定を確認する。
 
 ### pure-gの全生成元と既知低次数計算の位置付け
 

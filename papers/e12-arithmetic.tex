@@ -20,7 +20,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の整Hodge環と標数七の不変式}
-\author{}\date{2026年12月12日\quad v0.16}
+\author{}\date{2026年12月12日\quad v0.17}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -53,10 +53,14 @@ $\mathrm{CH}^*(B\mathrm{PGL}_{7,\mathbf C})\otimes B$、
 $H^*(BPU(7);B)$、$H^*(BPU(7);\mathbf F_7)$の
 最小代数生成数はそれぞれ百六、百七、六十八となる。
 
+標数二・三では一般Weierstrass係数のHasse非零部分の商を求め、
+双方に$13I_1+II^*$型の非空なordinary K3開集合を構成する。
+標数二の反転によるwild慣性と奇重みの非持上げは、この開部分にも残る。
+
 本稿は証明と再現可能な計算資産を備えた研究草稿である。
 全混合環の最小表示、純七次式とその正規化の全関係係数・最小関係本数、
 Fourier格子の規約を含む比較、Shimura特殊ファイバーの全Hodge切断との比較、
-標数二・三および全整数族のHMSは未完成であり、網羅的な先行性確認も残る。
+標数二・三の全境界を含む整比較および全整数族のHMSは未完成であり、網羅的な先行性確認も残る。
 \end{abstract}
 
 \section{問題と主張の状態}
@@ -9852,8 +9856,9 @@ $0\to S_0(-42)\xrightarrow{F}S_0\to S_0/(F)\to0$と、
 $H^2(\mathcal O)$とFrobeniusは解消前後で一致する。
 \end{proof}
 
-以下のordinaryという解釈では、命題\ref{prop:hasse-coefficient}の
-K3解消の仮定を課す。完全体上のK3曲面では、
+命題\ref{prop:hasse-coefficient}だけからordinary性を解釈する場合には、
+そのK3解消の仮定を課す。後の命題\ref{prop:small-ordinary-k3-open}では楕円曲面から直接確認する。
+完全体上のK3曲面では、
 $H^2(\mathcal O)$のFrobeniusが非零であることは高さ一、すなわちordinaryと同値である
 \cite[Theorem 5.1, Corollary 5.2]{vdGK}。
 非ordinaryからsupersingularまでを結論することはしない。
@@ -9908,6 +9913,284 @@ $\rho_2$の平行移動から$3\beta=0$、次に$\sigma_1$から$4\alpha=0$と�
 この計算自体は全係数で成立するが、標数$2,3$の全ファイバーが
 正規で有理特異点のみを持つK3模型になるとは主張しない。
 全整数上の有限生成性や整保型形式環との比較も、この命題だけからは従わない。
+
+\subsection{Hasseの冪とordinary部分での持上げ}
+\label{subsec:small-hasse-lifting}
+古典的な一般Weierstrass不変式を
+\[
+ \begin{gathered}
+ b_2=A_1^2+4A_2,\quad b_4=A_1A_3+2A_4,\quad b_6=A_3^2+4A_6,\\
+ c_4=b_2^2-24b_4,\qquad
+ c_6=-b_2^3+36b_2b_4-216b_6
+ \end{gathered}
+\]
+とする。$c_4,c_6$は$y,z$の許された座標変換で不変である。
+\begin{proposition}\label{prop:small-hasse-power-lifts}
+$h=[x^3]A_3$, $q=[x^4]A_4$と置くと、重み四の整不変式
+\[
+ U=[x^4]c_4=(u^2+4v)^2-24(uh+2q)
+\]
+は$U\bmod2=\operatorname{Ha}_2^4$、
+$U\bmod3=\operatorname{Ha}_3^2$を満たす。
+さらに$V=[x^3]c_4$, $D=[x^6]c_6$とすれば
+\[
+ I_{10}=UD+1512V\in(\mathcal R_{\Z}^{W})_{10},\qquad
+ -I_{10}/U^2\bmod3=\operatorname{Ha}_3.
+\]
+これに対し$U$を逆転しても$\operatorname{Ha}_2$は整不変式から持ち上がらない。
+$I_{10}/U^2\bmod2=\operatorname{Ha}_2^2$は持ち上がる。
+\end{proposition}
+\begin{proof}
+$\deg c_4\le4$なので最高次係数$U$は$x$の平行移動にも不変である。
+その表示を還元すれば最初の二つの等式を得る。
+$c_6=-864x^7+Dx^6+\cdots$なので、$x\mapsto x+r$に対して
+\[
+ V\longmapsto V+4Ur,\qquad D\longmapsto D-6048r.
+\]
+従って$I_{10}$は不変である。標数三では$c_4=b_2^2,c_6=-b_2^3$、
+$\alpha=[x^2]b_2=\operatorname{Ha}_3$だから
+$U=\alpha^2,D=-\alpha^3,I_{10}=-\alpha^5$となる。
+標数二では$c_4=A_1^4,c_6=A_1^6$なので$I_{10}=u^{10}$となる。
+
+最後に$\mathcal R_{\Z}^{W}$は整数係数多項式環の部分環なので$\Z$平坦である。
+その有理化は平方完成と二次項除去により既出の$\mathcal R_{\Q}$であり、
+全生成重みが偶数である。従って全ての奇重み成分は零で、重み四の$U$を逆転しても変わらない。
+非零な重み一の$u$は還元写像の像に入らない。
+\end{proof}
+
+この命題は、重み二の大域的非持上げと、標数三のHasse非零領域における持上げを区別する。
+標数三のordinary部分で全不変式の基底変換が同型になることまでは主張しない。
+
+\subsection{小標数のHasse非零係数領域の商}
+\label{subsec:small-ordinary-slices}
+$k$を標数$p=2,3$の体とし、二十一係数のアフィン空間を$\mathscr A_p$と書く。
+$\mathscr U_p=D(\operatorname{Ha}_p)\subset\mathscr A_p$と置く。
+ここではK3 locusとの同定を仮定せず、定義した係数空間と変換群の商を求める。
+
+\begin{proposition}\label{prop:small-ordinary-slices}
+標数三では全ての係数が一意に
+\[
+ A_1=A_3=0,\qquad A_2=\alpha x^2+\gamma,\qquad
+ A_4=d_1x+d_0,\qquad A_6=x^7+\sum_{j=0}^6 g_jx^j
+\]
+という形へ移る。ここで$\alpha=\operatorname{Ha}_3$は単元である。
+従って
+\[
+ [\mathscr U_3/\mathbf G_k]\simeq\Sigma_3,
+ \qquad\Sigma_3=\operatorname{Spec}
+ k[\alpha^{\pm1},\gamma,d_1,d_0,g_0,\ldots,g_6].
+\]
+標数二では\'etale局所的に正規形
+\[
+ A_1=ux,\qquad A_2=b,\qquad A_3=h,\qquad A_4=d,\qquad
+ A_6=x^7+\sum_{j=0}^6 g_jx^j
+\]
+へ移せ、その係数は元の基底へ降下して一意に定まる。
+正規化する座標変換には楕円反転の二択が残り、
+\[
+ [\mathscr U_2/\mathbf G_k]\simeq\Sigma_2\times B C_2,
+ \qquad\Sigma_2=\operatorname{Spec}
+ k[u^{\pm1},b,h,d,g_0,\ldots,g_6].
+\]
+ここで$C_2$は定数群scheme $\Z/2\Z$であり、$\mu_2$ではない。
+特に双方の係数不変式環は、表示した十一変数のLaurent多項式環である。
+\end{proposition}
+\begin{proof}
+標数三では二が可逆なので、平方完成により$A_1=A_3=0$とできる。
+その後の$A_2$の最高次係数は$\alpha=u^2+v$である。
+$A_2=\alpha x^2+\beta x+\gamma_0$に対し、
+$x\mapsto x-\beta/(2\alpha)$で一次項を消す。
+残る$y\mapsto y+\rho$の作用は
+\[
+ A_2'=A_2,\quad A_4'=A_4+2A_2\rho,\quad
+ A_6'=A_6+A_4\rho+A_2\rho^2+\rho^3.
+\]
+多項式除法により$A_4'$の次数四・三・二の項を一意に零にする。
+その三角方程式の対角係数は$2\alpha$であり単元である。
+$A_6'-A_6$の次数は六以下なので、monic七次という条件を保つ。
+いずれの操作も任意の$k$代数上で一意に行え、逆変換も正則である。
+従って作用は自由で、上の正規形が商を与える。
+
+標数二ではまず$x$の平行移動で$A_1=ux$とし、
+$A_3'=A_3+A_1\rho$を使い$A_3'=h$を定数にする。
+これらの操作は一意である。その後の係数を
+$B_2=B_0+B_1x+B_2^{\mathrm{top}}x^2$, $B_4,B_6$と書く。
+$z\mapsto z+(s_0+s_1x)y+\tau$により
+\[
+ A_2'=B_2+ux(s_0+s_1x)+(s_0+s_1x)^2.
+\]
+従って$s_0=B_1/u$、
+\begin{equation}\label{eq:small-char2-as-gauge}
+ s_1^2+us_1=B_2^{\mathrm{top}}
+\end{equation}
+を選べば$A_2'$は定数となる。後者は導関数$u$が単元の\'etale二次方程式である。
+さらに
+\[
+ A_4'=B_4+ux\tau+h(s_0+s_1x),\qquad
+ A_6'=B_6+\tau^2+h\tau
+\]
+となる。$A_4'$の非定数部分を消す$\tau$は、$ux$による除法で一意に定まる。
+二つの根$s_1,s_1+u$に対して、対応する$\tau$は$\tau,\tau+h$である。
+$\tau^2+h\tau$はこの置換で不変なので、正規形の全係数は二次被覆から降下する。
+
+正規形の安定化群は、式\eqref{eq:small-char2-as-gauge}の右辺を零にした
+$s_1(s_1+u)=0$と$\tau=hs_1/u$から成る。
+これは恒等写像と$z\mapsto z+uxy+h$による定数$C_2$である。
+同じ正規形を持つ点は\'etale局所的に同型であり、正規形自身が普遍対象を与える。
+従って商は中性$C_2$ gerbe $\Sigma_2\times BC_2$となる。
+\end{proof}
+
+\begin{corollary}\label{cor:small-ordinary-coefficient-stacks}
+重みの$\mathbb G_{\mathrm m}$作用も含めた係数スタックは
+\[
+ \mathscr Q_2^{\mathrm{ord}}:=[\mathscr U_2/(\mathbf G_k\rtimes\mathbb G_{\mathrm m})]
+ \simeq\mathbb A^{10}_k\times BC_2,
+\]
+\[
+ \mathscr Q_3^{\mathrm{ord}}:=[\mathscr U_3/(\mathbf G_k\rtimes\mathbb G_{\mathrm m})]
+ \simeq\mathbb A^{10}_k\times B\mu_2.
+\]
+両者の粗空間は$\mathbb A^{10}$である。標数二の残余群は線形還元的ではなく、
+標数三の残余群は線形還元的である。Hodge characterは前者で自明、後者で符号となる。
+\end{corollary}
+\begin{proof}
+標数二の$u$の重みは一、残り十座標の重みは
+$(14,21,28,42,36,30,24,18,12,6)$である。
+各座標を対応する$u$の冪で割ると$u=1$の断面を得る。
+残る反転群は定数$C_2$である。
+標数三の$\alpha$の重みは二、残りは
+$(14,22,28,42,36,30,24,18,12,6)$で全て偶数である。
+各座標を対応する$\alpha$の冪で割ると、$\alpha$の平方根を選ぶ被覆の残余$\mu_2$が
+全係数に自明に作用する。$\alpha=1$の断面が中性化を与える。
+標数二の反転は不変微分に$-1=1$として作用し、標数三の残余は重み一に符号で作用する。
+\end{proof}
+
+例えば構造層のコホモロジーは、$i>0$について
+\[
+ H^i(\mathscr Q_2^{\mathrm{ord}},\mathcal O)=k[t_1,\ldots,t_{10}],\qquad
+ H^i(\mathscr Q_3^{\mathrm{ord}},\mathcal O)=0
+\]
+となる。前者は自明係数に対する$C_2$の周期分解で二つの微分がともに零となること、
+後者は$\mu_2$の線形還元性による。
+これは係数スタックの結論であり、全小標数の偏極K3スタックとの同定を前提にしない。
+
+\subsection{非空なordinary楕円K3開集合}
+\label{subsec:small-ordinary-k3-open}
+標数二・三でも、上の係数領域が実際のK3曲面を含むことを直接示せる。
+一般Weierstrass判別式を
+\[
+ \begin{gathered}
+ b_8=A_1^2A_6+4A_2A_6-A_1A_3A_4+A_2A_3^2-A_4^2,\\
+ D_W=-b_2^2b_8-8b_4^3-27b_6^2+9b_2b_4b_6
+ \end{gathered}
+\]
+と置く。$\Delta_{504}$や$\Delta_g$とは異なる楕円曲線の判別式である。
+
+\begin{proposition}\label{prop:small-ordinary-k3-open}
+$k$を標数$p=2,3$の代数閉体とする。$\deg D_W\le13$であり、
+\[
+ [x^{13}]D_W=
+ \begin{cases}
+  \operatorname{Ha}_2^6 &(p=2),\\
+  -\operatorname{Ha}_3^3 &(p=3).
+ \end{cases}
+\]
+従って
+\[
+ \mathscr V_p=D\bigl(\operatorname{Ha}_p\Res_x(D_W,D_W')\bigr)
+ \subset\mathscr A_p
+\]
+の各幾何学的点の最小正則楕円模型はordinaryなK3曲面で、
+特異ファイバーは$13I_1+II^*$となる。
+無限遠の$II^*$のwild指数は一である。
+零切断・ファイバー・$II^*$の非恒等成分は、原始的な
+$U\perp E_8(-1)\hookrightarrow\operatorname{NS}(X)$を与える。
+開集合$\mathscr V_2,\mathscr V_3$はともに非空である。
+\end{proposition}
+\begin{proof}
+標数二では$b_2=A_1^2,b_6=A_3^2$であり、次数十三に寄与するのは
+$-b_2^2b_8$の$A_1^6A_6$だけである。
+標数三でも次数十三に寄与するのは$-b_2^2b_8$で、
+$b_8$の最高次項は$b_2A_6$のそれに等しい。
+他の項の次数は十二以下なので、二つの最高次係数の式を得る。
+
+有限点では$D_W$の零点が十三個の単純零点なので、ファイバーは$I_1$であり模型は極小である。
+$s=1/x$, $y_\infty=s^4y$, $z_\infty=s^6z$と置くと、無限遠の係数は
+\[
+ \operatorname{ord}(a_1,a_2,a_3,a_4,a_6)\ge(1,2,3,4,5),
+ \qquad\operatorname{ord}(a_6)=5.
+\]
+Tateの算法\cite[\S7, pp.~47--49, Steps~8--10]{TateAlgorithm}により
+$II^*$で停止する。この段階では二・三を割らない。
+また$D_{W,\infty}=s^{24}D_W(1/s)$だから、その付値は十一である。
+非極小模型からの極小化が判別式付値を十二の正の倍数だけ減らすことからも、極小性が分かる。
+$II^*$のEuler数は十なので、wild指数は$11-10=1$となる。
+
+この全域極小模型の正の基本線束は$\mathcal L=\mathcal O_{\mathbb P^1}(2)$である。
+切断があるのでmultiple fiberはなく、標準束公式
+\cite[\S1, Theorem~2]{BombieriMumfordII}により
+\[
+ R^1\pi_*\mathcal O_X=\mathcal O_{\mathbb P^1}(-2),\qquad
+ \omega_X=\pi^*(\omega_{\mathbb P^1}\otimes\mathcal L)=\mathcal O_X.
+\]
+Lerayから$H^1(X,\mathcal O_X)=0$となり、$X$はK3である。
+ここでmultiple fiberに由来する$R^1\pi_*\mathcal O_X$のtorsionと、
+上の加法的還元のwild指数を区別する。
+零切断とファイバーは$U$、残る$II^*$成分は$E_8(-1)$を与える。
+この格子はunimodularなので埋込みは原始的である。
+
+ordinary性は重み付きProjの特異点を仮定せず、楕円曲面上で直接計算する。
+相対平面三次曲線の\v{C}ech計算による相対Frobenius係数は
+\[
+ H_{\mathrm{rel},2}(x)=A_1(x),\qquad
+ H_{\mathrm{rel},3}(x)=A_1(x)^2-2A_2(x).
+\]
+これは斉次三次式$G$における$[(XYZ)^{p-1}]G^{p-1}$から得られる。
+さらに
+$H^2(X,\mathcal O_X)=H^1(\mathbb P^1,\mathcal O(-2))$
+の基底$x^{-1}$へのFrobeniusは
+$x^{-1}\mapsto H_{\mathrm{rel},p}(x)x^{-p}$である。
+\v{C}ech商に残る$x^{-1}$の係数は
+$[x^{p-1}]H_{\mathrm{rel},p}=\operatorname{Ha}_p$だから非零であり、
+\cite[Theorem~5.1, Corollary~5.2]{vdGK}より高さ一となる。
+同箇所の仮定は$p>0$であり、標数二も含む。
+
+非空性は次の二例による。
+\[
+ \begin{array}{c|c|c}
+ p&\text{方程式}&D_W(x)\\\hline
+ 2&z^2+xyz+z=y^3+x^7&x^{13}+x^3+1\\
+ 3&z^2=y^3+x^2y^2+y+x^7&-x^{13}+x^4-1
+ \end{array}
+\]
+双方とも$\operatorname{Ha}_p=1$であり、
+$D_W-xD_W'=1$（標数二）、$D_W-xD_W'=-1$（標数三）だから判別式は平方因子を持たない。
+\end{proof}
+
+判別式の平方因子なし条件は座標変換とスケールで保たれる。
+従って$\mathscr V_p$の係数商は、系\ref{cor:small-ordinary-coefficient-stacks}の
+$\mathbb A^{10}$の非空な主開集合に制限して得られる。
+この命題は幾何学的各点のK3構成であり、全基底での同時解消、
+全K3 locus、偏極K3スタックとの同値を証明したものではない。
+例の初出性は主張しない。
+
+\subsection{小標数で残る整周期比較}
+\label{subsec:small-period-scope}
+標数三は\cite{MP,HMP}の奇標数の整周期理論に含まれる。
+本稿の周期格子$L$は自己双対であり、既出の豊富偏極の平方
+$H_{30}^2=1240,H_{32}^2=1492$も三で可逆である。
+従って新たに必要なのは、一般Weierstrass係数模型からの解消・標識・族の構成と、
+垂直付値およびHodge切断の比較である。
+
+本格子のSO/GSpin Shimura多様体には、標数二にもhyperspecial levelの整canonical modelが存在する
+\cite[Theorem~1]{KimMP2}。K3の周期写像には
+\cite[Appendix, Proposition~A.12]{KimMP2}とその訂正\cite{MP2Erratum}を併用する。
+射程は向き付き原始準偏極K3モジュライのsmooth locus上の\'etale周期写像であり、
+本係数空間の全境界への比較を自動的に与えるものではない。
+また二では符号characterの還元と向きの二重被覆を区別し、
+$1/2$による固有部分への分解を使わない。
+これらの一般理論の存在と、$\mathcal R_{\Z}^{W}$の有限生成・全表示、
+整保型環との同定、標数二・三の全正規化差の決定は別問題である。
 
 \section{係数空間のK3 locusとWeierstrass Hodge環}
 \label{sec:weierstrass-hodge}
@@ -11487,6 +11770,33 @@ K. Madapusi Pera,
 arXiv:1301.6326v3 (2014).
 \url{https://arxiv.org/abs/1301.6326}.
 確認箇所：\S4.1, Propositions~4.2, 4.6--4.7, Theorem~4.8, Proposition~4.11, Corollary~4.15.
+\bibitem[KM16]{KimMP2}
+W. Kim and K. Madapusi Pera,
+\emph{2-adic integral canonical models},
+Forum Math. Sigma \textbf{4} (2016), e28.
+\url{https://doi.org/10.1017/fms.2016.23}.
+確認箇所：Theorem~1, Appendix~A.5, Proposition~A.12。
+K3周期写像には次の訂正を併用する。
+\bibitem[MP20]{MP2Erratum}
+K. Madapusi Pera,
+\emph{Erratum to appendix to ``2-adic integral canonical models''},
+Forum Math. Sigma \textbf{8} (2020), e14.
+\url{https://doi.org/10.1017/fms.2020.2}.
+確認箇所：Lemma~1.11とProposition~A.12の修正証明。
+\bibitem[Tate75]{TateAlgorithm}
+J. Tate,
+\emph{Algorithm for determining the type of a singular fiber in an elliptic pencil},
+in \emph{Modular Functions of One Variable IV}, Lecture Notes in Math. \textbf{476},
+Springer, 1975, pp.~33--52.
+\url{https://doi.org/10.1007/BFb0097582}.
+確認箇所：\S7, pp.~47--49, Steps~8--10。
+\url{https://www.wstein.org/Tables/antwerp/tate/48.jpg}.
+\bibitem[BM77]{BombieriMumfordII}
+E. Bombieri and D. Mumford,
+\emph{Enriques' Classification of Surfaces in Char. $p$, II},
+in \emph{Complex Analysis and Algebraic Geometry}, 1977, pp.~23--42.
+\url{https://www.dam.brown.edu/people/mumford/alg_geom/papers/1976d--EnrClass-II-NC.pdf}.
+確認箇所：\S1, Theorem~2とProposition~3, p.~27、証明pp.~28--29。
 \bibitem[SS]{SS}
 M. Sch\"utt and T. Shioda,
 \emph{Elliptic surfaces},

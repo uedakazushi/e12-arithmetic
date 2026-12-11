@@ -77,4 +77,82 @@ assert sp.resultant(sp.Integer(1), g_wild, x) == 1
 assert int(sp.discriminant(g_wild, x)) % 7 == 6
 assert sp.Poly(sp.diff(g_wild, x), x, modulus=7).as_expr() == 1
 print('Wild point f=1, g=x^7+x: translation, resultant, and discriminant checks passed.')
-print('All checks passed; integral non-lifting and normalization use the written proofs.')
+
+# General Weierstrass invariants, including their integral change identities.
+def weierstrass_invariants(a1, a2, a3, a4, a6):
+    b2 = a1*a1 + 4*a2
+    b4 = a1*a3 + 2*a4
+    b6 = a3*a3 + 4*a6
+    b8 = a1*a1*a6 + 4*a2*a6 - a1*a3*a4 + a2*a3*a3 - a4*a4
+    c4 = b2*b2 - 24*b4
+    c6 = -b2**3 + 36*b2*b4 - 216*b6
+    delta = -b2*b2*b8 - 8*b4**3 - 27*b6*b6 + 9*b2*b4*b6
+    return c4, c6, delta
+
+a1, a2, a3, a4, a6, R, S, T = sp.symbols('a1 a2 a3 a4 a6 R S T')
+changed = (
+    a1 + 2*S,
+    a2 + 3*R - a1*S - S*S,
+    a3 + a1*R + 2*T,
+    a4 + 2*a2*R + 3*R*R - 2*S*T - a1*T - a1*S*R - a3*S,
+    a6 + a4*R + a2*R*R + R**3 - T*T - a1*R*T - a3*T,
+)
+old_inv = weierstrass_invariants(a1, a2, a3, a4, a6)
+new_inv = weierstrass_invariants(*changed)
+for before, after in zip(old_inv, new_inv):
+    assert sp.expand(after-before) == 0
+
+affine_A = [A[i].subs(w, 1) for i in (1, 2, 3, 4, 6)]
+c4, c6, delta = (sp.expand(q) for q in weierstrass_invariants(*affine_A))
+U = c4.coeff(x, 4)
+V = c4.coeff(x, 3)
+D = c6.coeff(x, 6)
+h, q = coeff[3, 3], coeff[4, 4]
+assert sp.expand(U-((u*u+4*v)**2-24*(u*h+2*q))) == 0
+assert sp.Poly(c4, x).degree() <= 4
+assert c6.coeff(x, 7) == -864
+I10 = sp.expand(U*D+1512*V)
+assert sp.expand(c4.subs(x,x+r).expand().coeff(x,3)-(V+4*U*r)) == 0
+assert sp.expand(c6.subs(x,x+r).expand().coeff(x,6)-(D-6048*r)) == 0
+assert sp.expand(U*(D-6048*r)+1512*(V+4*U*r)-I10) == 0
+
+def reduce_coefficients(expr, p):
+    return sp.Poly(expr, x, *coeff.values(), modulus=p)
+
+for p, hp in ((2, u), (3, u*u+v)):
+    assert reduce_coefficients(U-hp**(4//(p-1)), p).is_zero
+    expected_I = u**10 if p == 2 else -hp**5
+    assert reduce_coefficients(I10-expected_I, p).is_zero
+    dp = reduce_coefficients(delta, p).as_expr()
+    assert sp.Poly(dp, x).degree() == 13
+    top = hp**6 if p == 2 else -hp**3
+    assert reduce_coefficients(dp.coeff(x,13)-top, p).is_zero
+print('C4 lifts Ha2^4 and Ha3^2; I10 gives the localized Hasse lift at 3.')
+print('General small-characteristic discriminant: degree 13 and leading Ha2^6 / -Ha3^3.')
+
+examples = [
+    (2, [x, 0, 1, 0, x**7], x**13+x**3+1),
+    (3, [0, x**2, 0, 1, x**7], -x**13+x**4-1),
+]
+for p, values, expected in examples:
+    ec4, ec6, edelta = weierstrass_invariants(*values)
+    ep = sp.Poly(edelta, x, modulus=p)
+    assert ep == sp.Poly(expected, x, modulus=p)
+    assert sp.gcd(ep, ep.diff()).degree() == 0
+    assert ep.degree() == 13
+    assert sp.Poly(ec4-x**4, x, modulus=p).is_zero
+    assert (ep-ep.diff()*sp.Poly(x,x,modulus=p)).degree() == 0
+    lower_orders = [1, 2, 3, 4, 5]
+    for i, value, lower in zip((1,2,3,4,6), values, lower_orders):
+        if value != 0:
+            assert 2*i-sp.Poly(value,x).degree() >= lower
+    assert 12-sp.Poly(values[-1], x).degree() == 5
+    rel_hasse = values[0] if p == 2 else values[0]**2-2*values[1]
+    assert int(sp.expand(rel_hasse).coeff(x,p-1)) % p == 1
+    print(f'Characteristic {p}: discriminant, squarefreeness, II* valuation input, and Hasse=1 checked.')
+
+# Residual characteristic-two involution, over every coefficient ring.
+uu, hh, ss, tt = sp.symbols('uu hh ss tt')
+assert sp.Poly((tt+hh)**2+hh*(tt+hh)-(tt**2+hh*tt), tt,hh,modulus=2).is_zero
+assert sp.Poly((ss+uu)**2+uu*(ss+uu)-(ss**2+uu*ss), ss,uu,modulus=2).is_zero
+print('All checks passed; slice descent, K3 geometry, and cohomology use the written proofs.')
