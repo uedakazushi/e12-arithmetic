@@ -3,7 +3,9 @@
 
 Checks the f-degree-two splitting and full coaction windows for f-degrees
 3, 4, 5.  The accompanying Tate/Koszul proof supplies the all-weight bound;
-finite computation alone does not.  Default max-f=5 takes several minutes;
+finite computation alone does not.  An independent integral tilting proof now
+proves vanishing for all m=3,...,6; see verify_e12_tilting.py for its character
+identities.  Default max-f=5 takes several minutes;
 --max-f=4 omits the f-degree-five verification.  No claim for f>=7 is made.
 """
 import sympy as s
