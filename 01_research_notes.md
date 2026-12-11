@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-12 / v0.19
+2026-12-12 / v0.20
 
 
 ## 研究上の価値と次に証明する命題
@@ -684,11 +684,44 @@ Madapusi *Connected components of special cycles on Shimura varieties*, [arXiv25
 
 ## HMSとの比較
 
-GHHPS Proposition3.5/Theorem CとTheorem Bの射程を分ける。toric13係数を3次元トーラスで割る10次元moduliと、体積形式込み11次元空間を区別する。標数7のweighted-stack版HMSを解消schemeへ移す比較は未実施。
+### 既知定理と現在の研究固有の課題
 
-標数7の境界A6点は、z/y=1の切片とy微分=1から [Spf k[[w,x]]/μ7]、作用は重み(1,6)となる。μ7は非被約だが対角化可能・線形簡約的であり、モジュライのC7/α7慣性とは区別する。Liedtke arXiv:2207.06286v2 §7 Theorem7.1（出版版も照合）は有限線形簡約的群schemeの二次元商と最小解消の間の完全忠実関手・左随伴を与える。Introduction1.9(3)のequivalenceという記述だけから本質的全射性を引用せず、定理本文の射程を使う。局所核の大域貼合、全射性と族上の適合が次の具体的な比較課題。
+Lekili–Perutz, [Arithmetic mirror symmetry for the 2-torus, arXiv:1211.4632v1](https://arxiv.org/abs/1211.4632), Theorem Aは相対Fukaya圏とTate曲線のperfect圏をZ[[q]]上で比較する。本研究が目指す全整数族の比較の実例だが、E12にそのまま適用する定理ではない。
 
-全ZのJacobi商Z[x,y,z]/(7x6,3y2,2z)を標数零の12次元Jacobi代数として扱わない。p2,p3のHasse係数はweighted Proj schemeのH²(O)に対して証明した。上のordinary開集合では楕円曲面からK3の高さを直接確認済みである。一般のweighted Proj模型の公式から高さを解釈する際には、正規性・有理特異点・K3解消の仮定を確認する。
+Lekili–Ueda, [arXiv:1806.04345v5](https://arxiv.org/abs/1806.04345), Theorem 1.6・Example 2.2・§3.5は、E12の正重み変形とA∞構造のモジュライを結ぶ。同論文§1.8の一般設定は代数閉標数零体。整数候補は B_Z=Z[A6]⊗Z[A2]⊗Z[A1]（階数63）、A_Z=B_Z⊕B_Z^∨[-2]（階数126、十二標識冪等元）である。整数上で定義できることと整モジュライ定理は別であり、標数零のJacobi代数を全Z上へ転用しない。
+
+GHHPS, [arXiv:2312.01949v3](https://arxiv.org/abs/2312.01949), Advances in Mathematics 481 (2025),110535, DOI [10.1016/j.aim.2025.110535](https://doi.org/10.1016/j.aim.2025.110535)：
+Proposition 3.5はR_B=Z[[N^P]]からR_A=Z[[NE_A]]への整形式mirror mapと指定curved filtered部分圏の比較を与える。Theorem Cの全圏生成性はNovikov体への特殊化後の結果。E12の既存MPCS証明書は22錐、体積分布1が8、2が8、3が6で、lcm=6。従って標数7を含む標数≠2,3のstack版HMSが既知定理から従う。このlcmは正規化体積のものであり、有理heightの分母ではない。選んだchamberの条件であり、2,3が全chamberで除外されるとは主張しない。
+
+Theorem Bの旧基礎論条件は現在も未解決として残さない。Ganatra–Sheridan, [The cyclic open–closed map and variations of Hodge structures, arXiv:2511.04498v1](https://arxiv.org/abs/2511.04498), Introduction・Theorems 1.13,1.15–1.17・Remark 1.18・§1.5、およびSheridan, [arXiv:2511.01656v1](https://arxiv.org/abs/2511.01656)がFukaya側の入力を与え、Tu, [A remark on the B-model Comparison of Hodge structures, arXiv:2404.13805v1](https://arxiv.org/abs/2404.13805), Theorem 0.1・Remark 0.3がB側の比較を与える。E12は通常のGreene–Plesserデータでembeddednessを満たし、MPCSは計算証明書で確認、複素K3はc1=0でsemipositive。smallなHodge鏡写像とhypergeometric平坦座標の同定を利用できる。Tuが保つのはrational structureで、全整数の原始格子ではない。big B-modelとの全比較はGS25 §1.5末尾の未完部分を保つ。これらの定理記述・適用条件を一次資料で確認したが、新論文全証明の独立再構成ではない。
+
+K=ker(Z^P→Z³)は階数10。K_+=Σ_p K_p、K_p={u∈K:u_q≥0 (q≠p)}とおく。Hodge的に特徴付けられるのはトーラス商のdegree zero部分であり、積 ∏φ_p^(u_p)=∏ψ_p^(u_p)∈Z[[K_+]]（u∈K）の整数性である。各φ_p単独の整数性や十三座標全体での一意性を付け加えない。GHHPS Appendix A冒頭・Remark A.7は整数versalityの同変版を証明していないと明記する。wildなgauge作用・Hodge線の降下まで比較した結果ではない。
+
+### 整保型形式を既知のmirror mapで評価する具体的な橋
+
+主稿§3の補題・系（ams-gp-weierstrass-bridge / ams-integral-modular-evaluation）は十三係数を a,b,c,g0,…,g6,d,e,h とし、三Fermat係数a,b,cを逆転して根不要の座標変換を与える。α=a⁻³b⁻²c⁻¹、β=a⁻⁷b⁻⁵c⁻²、γ=a⁻¹¹b⁻⁷c⁻³、κ=(αβγ)⁻¹。式をκ倍すると三Fermat係数と−wxyzの係数が規格化され、Jacobianとの相殺によりresidueも符号を含めて一致する。
+
+G_j=a^(21−3j)b^(14−2j)c^(6−j)g_j（0≤j≤6）、D0=a¹⁴b⁹c⁴d、E0=a⁷b⁴c²e、H0=a¹⁰b⁷c³h はすべて多項式である。K=ker(Z^13→Z³)の非負monoidはN10であり、これらがその自由monomial座標になる。理由は、a,b,cに対応する三点が標準基底、残りの十点が全て非正座標なので、後者の指数を選ぶと前三点の指数が一意に非負に決まること。
+
+Weierstrassへの代入はA1=−x、A2=−E0、A3=H0、A4=D0、A6=x7−Σ(-1)^jG_j x^j。従ってθはR_Z^WからZ[K≥0]へ入り、既知のclosed mirror mapと合成してev:R_Z^W→Z[[K_+]]を得る。GHHPSのΨの全十三座標の一意性は不要で、閉部分への制限がHodge平坦座標によって特徴付けられる。C4↦1なので非次数付きevは非注入的。Hodge次数を残すならf_k↦t^k ev(f_k)を用いる。これは通常のFourier展開との一致や、全形式族の同型・全族HMSを主張するものではない。基本周期τ_GPの全十変数の階乗式は主稿§3に記した。一次係数は[G6]=60、[G5]=27720、[E0]=360360で、整数階乗計算と独立照合済み。これは既知のGHHPS基本周期の書換えであり、新しい周期比較定理ではない。次の比較はこの基本周期でresidue frameを正規化し、原始cusp・モノドロミー格子とつなぐことである。
+
+### 二つの形式中心と接複体
+
+GHHPSの中心は積の単項式 −wxyz、LUのE12中心は z²−y³−x7 である。13−3=10というトーラス商の次元、十一変数のHodge cone、二つの完備局所環を同一視しない。主稿§3のGreene–Plesser–Weierstrass比較では三頂点係数を逆転した座標同型を用いる。係数式の多項式延長と、族同型の延長は異なる。residue形式の一致から原始cuspの指数格子・monodromy・Betti尺度までの一致を自動推論しない。
+
+主稿の命題「E12中心の係数商の接複体」は、RDP開部分を取る前の全21係数・10次元座標群の商について、十一自由方向と [Z --2→ Z] 六個（重み1,3,7,9,15,21）、[Z --3→ Z] 三個（重み2,8,14）、[Z --7→ Z] 一個（重み6）の直和を与える。微分 δF=2z(σy+τ)−3y²ρ−7x6r から証明し、符号・重み・gaugeの独立点検を行った。
+
+A_Zはcohomological degree 0,2だけなので、最小A∞構造の奇数arity演算は零。LU (1.15)の作用 t·μ^d=t^(d−2)μ^dとgauge作用は全て偶数重みになる。一方F2の係数商には六つの奇重み接方向がある。従って、この固定graded最小模型・自然なGm作用・中心を対応させる条件での形式変形groupoid同値は存在しない。滑らかなK3/RDP部分でのHMS、affinization、不変式環、別grading・非最小dg模型は排除しない。標数2でもGmのcharacterは整数で区別される。
+
+V=Z_(7)では×2・×3成分が可縮になり、標的は十一自由方向と [V{6} --7→ V{6}]。次の初手はA_Vの整数Hochschild cochainの内部次数−6を調べ、この×7成分を一次変形とinfinitesimal gaugeの双方で再現するか確認すること。V上H⁰=V/7、導来基底変換後はH⁻¹=H⁰=F7である。整数Hochschildの実計算、高次障害の消滅、整generatorの構成は未実施。classical二項接複体と全derived tangentを即同一視しない。HH³が非零でもKuranishi写像が零の場合がある。
+
+### wild降下と解消scheme
+
+C/Aは個々のK3圏のHochschild torsionではなく、Weierstrassモジュライ上のH¹(W,λ^k)[7]によるHodge切断の基底変換障害である。鏡側の候補は変形モジュライ上の線束とその導来大域切断の比較。重み6,34,38、T0加群構造、wild locus上の支持を再現するのが成功条件となる。β≠0のwild平面の慣性C7はétaleなので、Lie代数や接Hochschild群だけでは見えない。全gauge groupoidの降下が必要である。
+
+標数7の境界A6点は、z/y=1の切片とy微分=1から [Spf k[[w,x]]/μ7]、作用は重み(1,6)となる。μ7は非被約だが対角化可能・線形簡約的であり、モジュライのC7/α7慣性とは区別する。Liedtke [arXiv:2207.06286v2](https://arxiv.org/abs/2207.06286) §7 Theorem7.1は有限線形簡約的群schemeの二次元商と最小解消の間の完全忠実関手・左随伴を与える。Introduction1.9(3)のequivalenceという記述だけから本質的全射性を引用せず、定理本文の射程を使う。局所核の大域貼合、全射性と族上の適合は未実施である。
+
+全ZのJacobi商Z[x,y,z]/(7x6,3y2,2z)を標数零の12次元Jacobi代数として扱わない。p2,p3のHasse係数はweighted Proj schemeのH²(O)に対して証明した。ordinary開集合では楕円曲面からK3の高さを直接確認済み。一般のweighted Proj模型の公式から高さを解釈する際には、正規性・有理特異点・K3解消の仮定を確認する。
 
 ### pure-gの全生成元と既知低次数計算の位置付け
 
