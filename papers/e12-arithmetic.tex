@@ -20,7 +20,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の算術ミラー対称性と整Weierstrass不変式}
-\author{}\date{2026年12月11日\quad v0.13}
+\author{}\date{2026年12月11日\quad v0.14}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -44,6 +44,9 @@ $7$飽和算法の最初の三段階の完全な核を計算し、
 重み$90,108,144$の根の差の軌道和はそれぞれ第八、九、十段階で初めて現れる。
 純七次式部分の最小代数生成元数を正確に百五と決定し、
 斉次生成族の最大重みの最適値三百三十を達成する。飽和の停止段数は十以上四十四以下である。
+その標数七での正規化は最小六十五生成元を持ち、最高生成重み三百三十は正規化後にも残る。
+六パラメータ環上では、純七次式の特殊ファイバーの最小加群生成数は百七十、
+最高必要根次数は六十九であり、同じ族が七局所の整環も最小生成する。
 四次式の$\alpha_7$不変式環を最小三十生成元・最小三百二十八関係で完全に表示し、
 最小関係の最大重み四百八十四を決定する。
 五変数パラメータ環上の最小自由分解の階数は$30,7,1$、深さは三である。
@@ -64,14 +67,17 @@ $\alpha_7$不変式への評価により十五元と三本の正$f$次数関係�
 determinant characterを含む整環には、重み$252$の一元を
 $s_{252}^2=-3\Disc(4f^3+27g^2)/\Res(f,g)^3$という一関係で添加する。
 純七次式の関係加群を根次数二十四以下で整Smith型まで計算し、
-最小関係数の下界二百七十を得る。
-全定義関係は根次数百十・保型重み六百六十以下で生成される。
-また、純七次式の全正次数群コホモロジーを十二周期の次数移動で明示する。
+高次数のArtin商と合わせて最小関係数の下界三百二十四を得る。
+全定義関係の最高必要根次数は正確に百十、保型重みは六百六十であり、
+正規化の六十五元表示でも同じ値が最適となる。
+純七次式と全混合環の全正次数群コホモロジーを十二周期の加群として明示する。
 混合環のwild locus上では、$h$をその点の局所次元として、
-整環と特殊ファイバーの深さはそれぞれ$h+2,h+1$となり、次元との差は常に八である。
+整環、特殊ファイバー、正規化の深さはそれぞれ$h+2,h+1,h+2$となる。
+次元との差は前二者で八、正規化で七となり、非Cohen--Macaulay部分は正確にwild locusである。
 特殊ファイバーの埋込み次元を$e$とすると、導手とその整逆像の最小生成数は
 正確に$e-1,e$であり、純七次式ではそれぞれ百四、百五となる。
-増大点の余接複体の七primary torsionを使い、全混合環の関係数にも下界三百八十二を与える。
+正規化上では純七次式の導手の最小生成数は六十四である。
+増大点の余接複体の七primary torsionを使い、全混合環の関係数にも下界四百三十六を与える。
 全混合環の最小生成族、純七次式と全混合環の全定義関係の係数と最小個数、標数$2,3$を含む整環、
 全整数上の全族HMSは未解決である。
 初等的な不変式計算と整環の結果の網羅的先行性は未確認である。
@@ -99,9 +105,10 @@ $\Z[[q]]$上の比較へ拡張するには、整係数の変形理論と生成�
 有限停止算法には初等的証明を与える。
 正規化の差の支持を、標数七の非自明な平行移動安定化群を持つ部分の像として決定する。
 この支持は二次元で余次元九である。
-定理\ref{thm:mixed-wild-depth-strata}は、その全ての点で整環と特殊ファイバーの
-深さを決定する。斉次原点ではそれぞれ四と三、生成点では二と一であり、
-全wild locusでCohen--Macaulay欠損は八となる。
+定理\ref{thm:mixed-wild-depth-strata}は、その全ての点で整環、特殊ファイバー、正規化の
+深さを決定する。斉次原点ではそれぞれ四、三、四、生成点では二、一、二である。
+全wild locusでCohen--Macaulay欠損は整環と特殊ファイバーが八、正規化が七となり、
+その外では三つの環は全てCohen--Macaulayである。
 定理\ref{thm:weierstrass-hodge-ring}では、非極小係数を除いた明示的な
 RDP Weierstrassスタックの整Hodge環が$\mathcal R$であり、
 その特殊ファイバーのHodge環が正規化$\widetilde{\mathcal R}_7$であることを証明する。
@@ -131,6 +138,9 @@ $\Disc(g)$を可逆化した正規化差を完全に計算する。
 定理\ref{thm:pure-g-reduced-trace-family}は不変式イデアルの三百十五個の標準単項式から、
 三百十三個の全生成候補を与える。定理\ref{thm:pure-g-minimal-generators}は、
 これらの有限な全乗法計算と整係数での復元式から最小百五生成元を決定する。
+定理\ref{thm:pure-g-normalization-minimal-generators}は、その標数七の正規化を
+$c_1$、判別式、六十三個のtraceによる最小六十五元で生成し、
+系\ref{cor:pure-g-normalized-conductor-generators}は正規化上の導手を最小六十四元で生成する。
 中心化した根のNewton和による分母評価から、
 系\ref{cor:pure-g-minimal-stopping-upper-bound}は第四十四段階での停止を示す。
 Rydhの多重対称式の定理による生成系も、独立な方法として記す。
@@ -162,12 +172,24 @@ trace源へ添加する二十二元を整数係数で完全に指定する。
 系\ref{cor:pure-g-local-cohomology}が最高次未満の局所コホモロジーを明示する。
 定理\ref{thm:pure-g-relation-degree-bound}は既知のregularityの評価と有限加群源を組み合わせ、
 全定義関係の根次数を百十以下に抑える。
+系\ref{cor:pure-g-relation-degree-sharp}は唯一の根次数五十五の生成元だけを残す商が
+双対数環であることから、この上界の最適性を証明する。
+系\ref{cor:pure-g-normalization-relation-degree-sharp}は正規化にも同じ最適値を与える。
+命題\ref{prop:pure-g-residue-matrix}は千八箱上の留数行列の全係数を構成し、
+定理\ref{thm:pure-g-minimal-P-generators}はその像と単位から
+六パラメータ上の最小百七十生成元を選ぶ。
+残る加群核の階数は二十六で、その生成次数は九十一以下である。
 命題\ref{prop:pure-g-relation-smith-window}は根次数二十四以下の関係加群の整Smith型を、
 系\ref{cor:pure-g-cotangent-window}は増大点の余接複体の第一ホモロジーを計算する。
-このtorsionから、純七次式と全混合環の必要な関係数はそれぞれ
-二百七十以上、三百八十二以上となる。
+命題\ref{prop:pure-g-high-relations-obstruction}の五十九変数Artin商は、
+次数四十八以上にさらに五十四個以上のtorsion方向を要求する。
+これらを合わせ、純七次式と全混合環の必要な関係数はそれぞれ
+三百二十四以上、四百三十六以上となる。
+定理\ref{thm:mixed-all-group-cohomology}では、全混合環の全正次数群コホモロジーを
+正規化差$M$、導手商$\mathscr B$、transfer商$T$の十二周期列として決定する。
+系\ref{cor:mixed-lower-local-cohomology}は最高次を除く局所コホモロジーを明示する。
 標数$2,3$、純七次式の全関係式の係数と最小個数、全混合環の最小表示、整数上の全族HMSは未完成である。
-根次数百十は関係イデアルの生成次数の上界であり、Gr\"obner基底の次数上界や最適上界とは主張しない。
+根次数百十は関係イデアルの最適な生成次数上界であり、Gr\"obner基底の次数上界ではない。
 「計算による確認」はリポジトリの有限な厳密演算を指し、形式証明器は使用していない。
 
 Huang--Lian--Yau--Yu \cite[\S2]{HLYY}はHasse--Witt行列と周期の係数公式を扱う。
@@ -215,13 +237,15 @@ monic代数の留数双対とtrace公式はOgus \cite{OgusTrace}および
 関係加群の具体的なSmith型と増大点におけるtorsionを計算する。
 Symonds \cite[Theorem~0.1, Proposition~1.2]{Symonds2011}のregularity定理は
 標数七の正規化へ適用し、明示的な正規化差を介して特殊ファイバーの関係次数へ移す。
-この一般定理と、本稿の千八箱・三百十五源による百十という具体的な上界を区別する。
+この一般定理と、本稿の千八箱・三百十五源による百十という具体的な上界、
+および一変数Artin商によるその最適性を区別する。
 群コホモロジーと局所コホモロジーの比較はEllingsrud--Skjelbred
 \cite[\S2, Lemma~2.1]{ES80}の方法を使う。
 純七次式の標数七の正規化の深さ三はKemper
 \cite[Proposition~3.7, Example~3.8]{Kemper01}の既知結果に含まれる。
-混合環では基点変更が非線形なので、resultantに関するmonic分解を用いて
-必要な群コホモロジーの正則元を直接構成する。
+混合環では基点変更が非線形なので、線形表現の深さ公式をそのまま移さない。
+Hermiteの外冪分解、monic norm、置換単項式軌道と正規化群の作用から
+全正次数群コホモロジーを求め、二重複体を直接用いて深さと非Cohen--Macaulay部分を決定する。
 本稿固有の一根不変式・trace表示、十二周期の明示式と全混合環の構造について、
 網羅的な先行性確認は残る。
 
@@ -3943,8 +3967,300 @@ $J_g$についても、七の独立な重み零方向を加える上の議論を
 全混合環で最小族を具体的に選ぶには、なお全$A$の最小生成元の決定が必要である。
 \end{remark}
 
-\subsection{全wild locusにおける深さと頂点の局所コホモロジー}
+\subsection{全混合環の十二周期コホモロジー}
+\label{subsec:mixed-all-group-cohomology}
+
+$V=\mathbf Z_{(7)}$、$k=\mathbf F_7$、$G=\mathfrak S_7$とし、
+\[
+ Q=V[d_1,\ldots,d_6],\qquad
+ D=Q[a_0,\ldots,a_4],\qquad
+ R=D^G=\mathcal R\otimes_BV
+\]
+を用いる。作用は全根の基点変更によるものである。
+以下、$I,J$も$V$への局所化後のイデアルを表す。
+$\Pi=C_7\subset G$とし、その正規化群の商を
+$N_G(\Pi)/\Pi=\mathbf F_7^\times$と同一視する。
+また、既に決定した加群と代数を
+\[
+ T=R/I=\widehat H^0(G,D),\qquad
+ M=H^1(G,D),\qquad
+ \mathscr B=R/J=A/\mathfrak f,\qquad
+ T_0=k[P,\Delta]
+\]
+と書く。
+定理\ref{thm:global-hermite-defect}、
+\ref{thm:global-transfer-evaluation}、
+\ref{thm:global-conductor-algebras}、
+\ref{thm:residue-conductor-ideal}により
+\[
+ M=T_0[c]\oplus T_0[H]\oplus T_0[a_4H],\qquad
+ \mathscr B=T_0\{1,\alpha,\iota\},\qquad
+ \tau=\operatorname{Ann}_T(\Delta),\quad T/\tau=\mathscr B.
+\]
+$M$の三基底の保型重みは$6,34,38$、
+$\mathscr B$の三基底の保型重みは$0,4,32$である。
+
+\begin{lemma}[Steinberg因子の全Tate次数における消滅]
+\label{lem:mixed-steinberg-full-tate}
+$E_6=Q\langle1,z,\ldots,z^6\rangle$とする。
+$L$を有限自由$V$加群上の平行移動群の有理表現とし、
+$E_6\otimes_VL$には対角的な基点変更作用を入れる。
+このとき
+\[
+ \widehat H^q(G,E_6\otimes_VL)=0
+                    \qquad(q\not\equiv0\pmod {12})
+\]
+である。従って同じ消滅は、この加群の任意の整同変直和因子にも成り立つ。
+\end{lemma}
+\begin{proof}
+まず任意の$V[G]$加群$W$について、restrictionは
+\[
+ \widehat H^q(G,W)
+   \simeq\widehat H^q(\Pi,W)^{N_G(\Pi)/\Pi}
+ \tag{*}
+\]
+を与える。指数$720$は$V$で可逆であり、
+異なるSylow七部分群の交わりは自明なので、
+これは定理\ref{thm:pure-g-all-group-cohomology}と同じ
+restriction--corestrictionとMackey公式の議論である。
+Tateコホモロジーでは自明群の全次数が零なので、この議論は全整数$q$に適用できる。
+
+$\eta\in\widehat H^2(\Pi,V)$を巡回群の周期生成元とする。
+$a\in\mathbf F_7^\times$は$\eta$を$a^{-1}\eta$へ送るから、
+\[
+ \widehat H^*(G,V)
+       =k[\upsilon,\upsilon^{-1}],\qquad
+ \deg_{\mathrm{coh}}\upsilon=12,\qquad
+ \operatorname{res}\upsilon=\eta^6.
+ \tag{**}
+\]
+ここで内部次数は零である。
+さらに$\eta^6$は全係数の巡回Tateコホモロジーで周期同型を与え、
+正規化群で不変である。
+従って$(*)$より、$\upsilon$とのcup積は任意の係数$W$で十二周期同型を与える。
+
+次に$x_i=z+d_i$、$d_0=0$と置く。
+$Q[z]=V[x_0,\ldots,x_6]$上で$G$は$x_i$を置換する。
+$L$の平行移動表現を$\rho$とすると、
+\[
+                 v\longmapsto\rho(-z)v
+\]
+は、$L$を自明に作用させた側から対角作用の側への整同変同型である。
+実際、$g(z)=z+d_{g(0)}$であり、
+$\rho(-z-d_{g(0)})\rho(d_{g(0)})=\rho(-z)$となる。
+逆写像は$\rho(z)$であり、いずれも整係数の有限な多項式行列である。
+この基底変更の後では、各単項式軌道の安定化群は$L$に自明に作用する。
+
+置換単項式の安定化群は、その指数の等しい変数ごとの対称群の積である。
+その位数が七で割れるのは、七指数が全て等しく、軌道が一点である場合だけである。
+他の軌道の加群は位数が七で割れない部分群からの誘導加群だから、
+Shapiroの同型と平均化により全Tateコホモロジーが零となる。
+一点軌道は$N_z^n$、$N_z=\prod_{i=0}^6x_i$であり、
+その係数加群は自明な$L$である。
+従って、上の基底変更を用いて
+\[
+ \widehat H^q(G,Q[z]\otimes_VL)
+ \simeq
+ V[N_z]\otimes_VL\otimes_V\widehat H^q(G,V)
+\]
+を得る。
+標準の群cochain複体は各次数で有限自由な分解から作れるので、
+ここで用いた単項式軌道の直和とコホモロジーは可換する。
+
+$N_z$は不変な七次monic多項式なので、
+\[
+ Q[z]\otimes_VL
+       =\bigoplus_{n\ge0}N_z^n(E_6\otimes_VL)
+\]
+は対角作用に関する同変直和分解である。
+右辺の各因子は$z$次数の上限から安定である。
+$(**)$を適用し、直和因子を取れば結論を得る。
+この証明は$L$のtilting性を仮定しない。
+\end{proof}
+
+$j$の六を法とする最小非負剰余を$\rho_j$と書く。
+
+\begin{theorem}[全混合環の正次数群コホモロジー]
+\label{thm:mixed-all-group-cohomology}
+全ての$j\ge1$について、保型重みと$f$次数を保つ$R$加群の同型
+\[
+ \boxed{\displaystyle
+ H^{2j-1}(G,D)\simeq M(-42\rho_{j-1})}
+\]
+および
+\[
+ \boxed{\displaystyle
+ H^{2j}(G,D)\simeq
+ \begin{cases}
+   \mathscr B(-42\rho_j),&\rho_j\ne0,\\
+   T,&\rho_j=0
+ \end{cases}}
+\]
+がある。表示したshiftは保型重みだけに作用し、$f$次数は変えない。
+特に正次数全体は十二周期であり、
+$H^2(G,D)$は$T_0$上自由階数三、基底重みは$42,46,74$である。
+
+$12\nmid q$のとき$H^q(G,D)$の零化イデアルは$J$、
+$12\mid q$のときは$I$である。
+判別式torsionは正確に
+\[
+ H^q(G,D)[\Delta^\infty]\simeq
+ \begin{cases}
+   0,&12\nmid q,\\
+   \tau,&12\mid q
+ \end{cases}
+\]
+である。従って、$H^1$でのtorsion消滅は$H^2$にも及ぶが、
+全正次数でのtorsion消滅ではない。
+\end{theorem}
+\begin{proof}
+\textbf{Hermite分解による$f$次数の削減。}
+補題\ref{lem:quartic-integral-hermite}の同型で
+$D^{[m]}$を$\det^{-6}\bigwedge_Q^4E_{m+3}$へ移す。
+補題\ref{lem:hermite-norm-reduction}のnorm分解で現れる因子のうち、
+$E_6$を含むものは$E_6\otimes_VL$の整同変直和因子である。
+外冪の次数が四以下なので、必要な反対称化の分母は全て$V$で可逆である。
+従って前補題により、これらは$q\not\equiv0\pmod {12}$の全Tate次数で消える。
+determinantの捻りは基点変更に用いるunipotent行列には自明であり、
+新たな正規化群characterを生じない。
+
+唯一残り得る項は$m=7l+r$、$r=0,1,2$の場合の
+$\bigwedge^4(N_z^lE_{r+3})$である。
+$r=3$では残りも$E_6$因子を持ち、
+$r=4,5,6$では残りの自由階数が四未満なので外冪が零となる。
+式\eqref{eq:hermite-resultant-compatible}により、この残りの項への移動は
+元の係数環の実際の$P^l$倍である。
+したがって$q\not\equiv0\pmod {12}$では
+\[
+ H^q(G,D^{[7l+r]})
+ =
+ \begin{cases}
+  P^lH^q(G,D^{[r]}),&r=0,1,2,\\
+  0,&r=3,4,5,6.
+ \end{cases}
+ \tag{1}
+\]
+この等式は単なるHilbert級数の一致ではなく、$P$倍が誘導する同型である。
+
+\textbf{低い$f$次数と正規化群character。}
+補題\ref{lem:root-polynomial-tate}により、
+$0\le r\le5$について
+$Q\hookrightarrow E_r$は巡回群の全偶数Tate次数で同型を誘導する。
+特に$f$次数一の$F\simeq E_4$では、
+この同型は実際の$a_4$倍による。
+また、定理\ref{thm:low-f-defect}の証明で用いた整分裂は
+\[
+ \operatorname{Sym}^2E_4\simeq QI_{32}\oplus\ker\psi
+\]
+を与え、$\ker\psi$は$E_6\otimes E_2$の直和因子である。
+従って$q\not\equiv0\pmod {12}$では、$f$次数二の寄与は
+実際の$I_{32}$倍による純七次式の寄与だけである。
+
+巡回群の根差normを$N$と書くと、
+正規化群の元$a\in\mathbf F_7^\times$は
+$N\mapsto aN$、$\eta\mapsto a^{-1}\eta$と作用する。
+また$N^6=\Delta$はTateコホモロジー上の等式である。
+既存の三つの$H^1$の類$[c],[H],[a_4H]$は$G$の類であり、
+restriction後も各小次数の$k[N]$加群の基底となる。
+従ってこれらの基底自体は正規化群で固定される。
+$H^{2j-1}$での基底を$\eta^{j-1}$倍するとcharacterは$a^{-(j-1)}$となり、
+不変部分を取るための最小norm冪は$N^{\rho_{j-1}}$である。
+これは根次数$7\rho_{j-1}$、保型重み$42\rho_{j-1}$を加える。
+$(1)$と合わせ、奇数次数の表示を得る。
+
+この表示が$R$加群の同型であることも確認できる。
+純七次式のコホモロジーの元
+\[
+ \theta_{j-1}\in H^{2(j-1)}(G,Q),\qquad
+ \operatorname{res}\theta_{j-1}=N^{\rho_{j-1}}\eta^{j-1}
+\]
+を取る。ただし$j=1$では$\theta_0=1$とする。
+前記のcharacter計算は、$\theta_{j-1}$とのcup積が
+$M(-42\rho_{j-1})$から$H^{2j-1}(G,D)$への全単射であることを示す。
+cup積は係数環$R$の作用と可換するので、
+$f$正次数の不変式を含む全ての$R$作用が既存の$M$の作用と一致する。
+
+\textbf{偶数次数の作用と十二周期。}
+$\rho_j\ne0$とする。
+純七次式の元
+\[
+ \theta_j\in H^{2j}(G,Q),\qquad
+ \operatorname{res}\theta_j=N^{\rho_j}\eta^j
+\]
+を取る。小次数の計算と$(1)$により、$H^{2j}(G,D)$は
+\[
+        \theta_j,\qquad a_4\theta_j,\qquad I_{32}\theta_j
+\]
+を$T_0$基底とする。
+したがって$\Delta$は非零因子である。
+transferは正次数コホモロジーを殺すので、$R$作用は$T=R/I$を経由する。
+さらに$\Delta\tau=0$から、$\tau$はこの加群を殺す。
+よって作用は$T/\tau=\mathscr B$を経由し、表示した三基底への写像
+$\mathscr B(-42\rho_j)\to H^{2j}(G,D)$は同型となる。
+これにより、$\alpha^2,\alpha\iota,\iota^2$だけでなく、
+全ての$f$正次数の不変式の作用が指定される。
+
+$\rho_j=0$なら、前補題の$\upsilon^{j/6}$とのcup積が
+\[
+        T=\widehat H^0(G,D)\simeq H^{2j}(G,D)
+\]
+を与える。$\upsilon$の内部次数は零である。
+以上で全公式が証明された。
+最後に、$M$は$\mathscr B$上忠実であり、
+$\mathscr B$自身もその上忠実である。
+従って零化イデアルは表示の通りである。
+$M,\mathscr B$は$T_0$自由なので$\Delta$-torsionを持たず、
+$T$のtorsionは既知の$\tau=\operatorname{Ann}_T(\Delta)$である。
+\end{proof}
+
+\begin{corollary}[標数七での低次数コホモロジー]
+\label{cor:mixed-modular-low-cohomology}
+$\bar D=D/7D$、$F_q=H^q(G,\bar D)$と置く。
+$1\le q\le10$について、$F_q$は$T_0$上自由階数六である。
+より具体的に、$1\le j\le5$について、次数付き$T_0$加群として
+\[
+ \begin{split}
+ F_{2j-1}&\simeq
+    M(-42(j-1))\oplus\mathscr B(-42j),\\
+ F_{2j}&\simeq
+    \mathscr B(-42j)\oplus M(-42j).
+ \end{split}
+\]
+この直和分裂は$T_0$加群としての分裂であり、
+$C=\bar D^G$加群としての分裂や分裂の一意性は主張しない。
+特に$F_1$の自由基底の保型重みは
+\[
+                         6,34,38,42,46,74
+\]
+である。
+\end{corollary}
+\begin{proof}
+$7\cdot720=|G|$かつ$720\in V^\times$なので、
+正次数の$H^q(G,D)$は七で消える。
+$0\to D\xrightarrow{7}D\to\bar D\to0$の完全列から
+\[
+ 0\longrightarrow H^q(G,D)
+ \longrightarrow H^q(G,\bar D)
+ \longrightarrow H^{q+1}(G,D)\longrightarrow0
+ \qquad(q>0)
+ \tag{2}
+\]
+を得る。
+$1\le q\le10$では両端が前定理の$T_0$自由加群だから、
+右端の斉次自由基底を持ち上げれば次数付き$T_0$加群として分裂する。
+前定理のshiftを代入して結論を得る。
+また両端は$A$の導手$\mathfrak f$で消えるので、
+$F_q$は$\mathfrak f^2$で消える。
+ここで$\mathfrak f$は$A$と$C$の共通のイデアルだから、
+$\mathfrak f^2$による消滅は$C$加群としても同じ意味を持つ。
+$q=11$では右端に$T$が現れるので、
+同じ自由階数六の主張をそのまま延長してはいけない。
+\end{proof}
+
+
+\subsection{全wild locusにおける正規化の深さと局所コホモロジー}
 \label{subsec:mixed-depth-strata}
+\label{subsec:mixed-normalization-exact-depth}
 
 ここでは$V=\mathbf Z_{(7)}$へ局所化する。
 全根環を
@@ -3989,129 +4305,184 @@ $P$の不変性と除法の一意性から、上の分解は$G$同変である�
 この議論は係数環を$k=\mathbf F_7$へ替えてもそのまま成立する。
 \end{proof}
 
-\begin{theorem}\label{thm:mixed-wild-depth-strata}
-$Z=\operatorname{Spec}k[P,\Delta]$を非正規部分の被約支持とする。
-$z\in Z$に対応する$\operatorname{Spec}A$と$\operatorname{Spec}\mathcal R$の点を
-$\eta,\xi$とし、$h=\dim\mathcal O_{Z,z}$と置く。このとき
+\begin{theorem}\label{thm:mixed-normalization-exact-depth}
+\label{thm:mixed-wild-depth-strata}
+$Z=\operatorname{Spec}T_0$を非正規部分の被約支持とし、
+$z\in Z$、$h=\dim\mathcal O_{Z,z}\in\{0,1,2\}$と置く。
+$z$に対応する$A,R$の点を$\eta,\xi$、
+$C$のただ一つの点を$\widetilde\eta$とすると、
 \[
  \begin{array}{c|cc}
- &\text{次元}&\text{深さ}\\\hline
+       &\text{次元}&\text{深さ}\\ \hline
+ R_\xi&10+h&2+h\\
  A_\eta&9+h&1+h\\
- \mathcal R_\xi&10+h&2+h
+ C_{\widetilde\eta}&9+h&2+h
  \end{array}
- \qquad(h=0,1,2).
 \]
-特に斉次原点$\mathfrak m=(7,\mathcal R_+)$において
-\[
-             \boxed{\operatorname{depth}\mathcal R_{\mathfrak m}=4},
- \qquad
-             \boxed{\operatorname{depth}A_{A_+}=3}.
-\]
-同じ深さは$Z$の全閉点で成立する。
-全wild locusで次元と深さの差は八である。
-正規化$C$については、$Z$の全閉点の上で深さが少なくとも三である。
-ここでは$C$の深さの正確な値は決定しない。
+である。特に$C$の全閉点で、$Z$の上にあるものの深さは正確に四である。
+正規化してもCohen--Macaulayにはならず、
+$Z$上の$C$の次元と深さの差は七である。
+
+$R,A,C$それぞれの非Cohen--Macaulay部分の被約支持は、
+それぞれの環における$Z$である。
+大域環$\mathcal R$についても、標数七のこの$Z$が全てである。
 \end{theorem}
 \begin{proof}
-$\mathfrak p$を$\xi$に対応する素イデアル、
-$\mathfrak q\subset T_0=k[P,\Delta]$を$z$に対応する素イデアルとする。
-局所化した$\mathcal R_{\mathfrak p}$の極大イデアルに関する局所コホモロジーを$H^i_{\mathfrak p}$と略記する。
-全正規化差の定理により
-\[
- H^1(G,D)\simeq M
- =T_0[c]\oplus T_0[H_{34}]\oplus T_0[a_4H_{34}].
-\]
-$M_{\mathfrak p}$への作用の根基は$\mathfrak q$の作用と同じである。
-$T_{0,\mathfrak q}$は次元$h$の正則局所環であり、$M_{\mathfrak p}$はその上自由だから、
-\[
- H^i_{\mathfrak p}(M_{\mathfrak p})=0\quad(i\ne h),
- \qquad H^h_{\mathfrak p}(M_{\mathfrak p})\ne0.
-\]
+導手商の表示より$(C/\mathfrak f)_{\mathrm{red}}=T_0$だから、
+$Z$の各点の上には$C$の点がただ一つあり、その剰余体も同じである。
+全環の次元と$Z$の次元公式から、$R,A,C$の対応する局所環の次元は
+それぞれ$10+h,9+h,9+h$となる。
+以下、$R$と$C$の深さを共通の二重複体で計算する。
 
-$D$は$\mathcal R_V$上有限である。
-対応する半局所環の各極大点は正則で、次元は$10+h$である。
-従って
+$(U,D')=(R,D)$または$(C,\bar D)$とし、対応する素イデアルを
+$\mathfrak n$、$z$の$T_0$における素イデアルを$\mathfrak q$と書く。
+$U$は正規な不変式環であり、$D'$は$U$上有限である。
+going-downとincomparabilityにより、$D'_{\mathfrak n}$の各極大点の高さは
+$d=\dim U_{\mathfrak n}$に等しい。
+これらは正則局所環なので
 \[
-              H^i_{\mathfrak p}(D_{\mathfrak p})=0
-                         \qquad(i<10+h).
+           H^p_{\mathfrak n}(D'_{\mathfrak n})=0\qquad(p<d)
 \]
-ここでは$\dim\mathcal R_{\mathfrak p}=10+h$という次元公式と、
-有限整拡大における対応する高さの一致を用いた。
-後者は$\mathcal R$の正規性によるgoing-downとincomparabilityからも従う。
-
-$\mathfrak p\mathcal R_{\mathfrak p}$の有限生成元による\v Cech複体と
-$G$のcochain複体の二重複体を考える。
-生成元は$G$不変なので局所化と群コホモロジーが可換し、
-一方のspectral sequenceは
+となる。不変な元の\v Cech複体と群cochain複体から
 \[
  E_2^{p,q}
- =H^p_{\mathfrak p}\bigl(H^q(G,D)_{\mathfrak p}\bigr)
- \quad\Longrightarrow\quad\mathbb H^{p+q}
+    =H^p_{\mathfrak n}\bigl(H^q(G,D')_{\mathfrak n}\bigr)
+    \Longrightarrow\mathbb H^{p+q},\qquad
+ \mathbb H^n=0\quad(n<d)
 \]
-となる。その微分の次数は$(r,1-r)$である。
-もう一方は$H^q(G,H^p_{\mathfrak p}(D_{\mathfrak p}))$から始まるため、
-$\mathbb H^n=0$ $(n<10+h)$である。
-これは非線形な基点変更の作用にも適用できる直接の二重複体である。
+を得る。微分の次数は$(r,1-r)$である。
 
-$h=0,1$では、$E_2^{h,1}=H^h_{\mathfrak p}(M_{\mathfrak p})$への
-入射微分はすべて第一添字が負となるため零である。
-$h=2$の場合は$z$が閉点なので、その$P$座標は$k$上代数的である。
-従って$\mathfrak p$は$V[P]$のmonic多項式$F(P)$を含む。
-補題\ref{lem:resultant-cohomology-regular}から$F(P)$は$H^2(G,D)$の非零因子であり、
+定理\ref{thm:mixed-all-group-cohomology}と
+系\ref{cor:mixed-modular-low-cohomology}により、
+$1\le q\le10$の群コホモロジーは、
+$D'=D$では$T_0$自由階数三、$D'=\bar D$では自由階数六である。
+その支持は$Z$であり、局所化後の作用の根基は$\mathfrak q$の作用と同じである。
+後者については、Bockstein完全列の両端を$\mathfrak f$が殺すため
+$\mathfrak f^2H^q(G,\bar D)=0$となることを使う。
+$C/\mathfrak f^2$は$T_0$上有限で、その被約環は$T_0$である。
+従って$C$の素点での局所化は$T_0$の対応する素点での局所化と一致する。
+この議論は$C$加群としての自由分裂を仮定しない。
+よって両方の場合について
 \[
-                         H^0_{\mathfrak p}(H^2(G,D)_{\mathfrak p})=0
+ H^p_{\mathfrak n}(H^q(G,D')_{\mathfrak n})=0\quad(p\ne h),\qquad
+ H^h_{\mathfrak n}(H^q(G,D')_{\mathfrak n})\ne0
+                 \quad(1\le q\le10)
 \]
-となる。よってこの場合の唯一可能な入射$d_2:E_2^{0,2}\to E_2^{2,1}$も零である。
+を得る。
 
-どの場合も$E_2^{h,1}$から出る可能性のある微分は
+$E_2^{h,1}$へ入り得る微分は、$h=2$での
+$E_2^{0,2}\to E_2^{2,1}$だけであり、上の消滅により零である。
+そこから出る微分は
 \[
- d_2:H^h_{\mathfrak p}(M_{\mathfrak p})
-                 \longrightarrow H^{h+2}_{\mathfrak p}(\mathcal R_{\mathfrak p})
+ d_2:H^h_{\mathfrak n}(H^1(G,D')_{\mathfrak n})
+               \longrightarrow H^{h+2}_{\mathfrak n}(U_{\mathfrak n})
 \]
-だけである。低次数のabutmentが零なので、この写像は単射である。
-一方、$q=0$行の$p<h+2$へ入る可能性のある項は、
-$H^i_{\mathfrak p}(M)$ $(i<h)$と、$h=2$での$H^0_{\mathfrak p}(H^2(G,D))$だけであり、
-いずれも零である。従って
-\[
- H^i_{\mathfrak p}(\mathcal R_{\mathfrak p})=0\quad(i<h+2),
- \qquad H^{h+2}_{\mathfrak p}(\mathcal R_{\mathfrak p})\ne0.
-\]
-これで$\operatorname{depth}\mathcal R_\xi=h+2$を得る。
-$7$は$\mathcal R_\xi$の非零因子なので、$A_\eta$の深さは一だけ小さい。
+だけである。始域の全次数$h+1$でabutmentが零なので、
+これは単射であり、始域は非零である。
+一方、$q=0$行の$p<h+2$へ入る可能性のある項は全て、
+第一添字が$h$未満となるため零である。
+従って$H^p_{\mathfrak n}(U_{\mathfrak n})=0$ $(p<h+2)$であり、
+$\operatorname{depth}R_\xi=\operatorname{depth}C_{\widetilde\eta}=h+2$を得る。
+この議論は$h=0,1,2$を全て含む。
+七は$R_\xi$の非零因子だから、$A_\eta$の深さは一つ下がって$h+1$となる。
 
-最後に正規化$C$について、$C=(D/7D)^G$を用いる。
-閉点の上では$D/7D$の局所化は次元十一の正則半局所環であり、
-前補題のmonic $F(P)$による単射性から
-$H^0_{\mathfrak p}(H^1(G,D/7D))=0$である。
-同じ二重複体では、$q=0$行の$p\le2$へ入る項がすべて零となる。
-従って$H^i_{\mathfrak p}(C)=0$ $(i\le2)$であり、深さは三以上である。
+次に$\mathfrak p\in\operatorname{Spec}R$が$Z$の外にあるとする。
+前定理により
+\[
+          H^q(G,D)_{\mathfrak p}=0\qquad(1\le q\le11).
+\]
+$d=\dim R_{\mathfrak p}\le12$と置く。
+$R$は正規なので、有限拡大$R\subset D$における対応する高さは一致し、
+$D_{\mathfrak p}$は次元$d$の正則半局所環である。
+従って$R_{\mathfrak p}$に対する\v Cech--群コホモロジーの二重複体の
+abutmentは全次数$d$未満で零である。
+$H^i_{\mathfrak p}(R_{\mathfrak p})$、$i<d$へ入る微分の始域は
+$H^p_{\mathfrak p}(H^q(G,D)_{\mathfrak p})$で
+$1\le q\le i-1\le d-2\le10$を満たすため、全て零である。
+従って$H^i_{\mathfrak p}(R_{\mathfrak p})=0$ $(i<d)$であり、
+$R_{\mathfrak p}$はCohen--Macaulayである。
+これは群作用が自由であることを仮定せず、
+高いコホモロジー次数に残るtransfer商$T$も無視していない。
+その寄与は、この次元範囲の$q=0$行へ到達できないのである。
+
+七を含むこのような点では、非零因子七による商$A$もCohen--Macaulayである。
+$Z$外では$M=C/A$が零なので$C=A$であり、$C$もCohen--Macaulayとなる。
+$Z$上の三つの環は表示した深さと次元からいずれもCohen--Macaulayではない。
+最後に$\mathcal R[1/7]$は既知のcentered座標による多項式環だから正則である。
+従って標数七以外に新たな非Cohen--Macaulay部分はない。
 \end{proof}
 
-\begin{corollary}\label{cor:mixed-fourth-local-cohomology}
-$\mathfrak m=(7,\mathcal R_+)$において、次数を保つ自然な単射
+\begin{corollary}[頂点の最高次以外の局所コホモロジー]
+\label{cor:mixed-lower-local-cohomology}
+\label{cor:mixed-fourth-local-cohomology}
+$\mathfrak m_R=(7,R_+)$、$\mathfrak m_C=C_+$とする。
+次数を保つ自然な同型
 \[
- H^2_{(P,\Delta)}(M)\lhook\joinrel\longrightarrow
- H^4_{\mathfrak m}(\mathcal R_V)
+ H^i_{\mathfrak m_R}(R)
+     \simeq H^2_{(P,\Delta)}(H^{i-3}(G,D))
+                       \qquad(4\le i\le11)
 \]
-がある。左辺は七で消え、具体的には
+および
 \[
- \mathscr E[c]\oplus\mathscr E[H_{34}]
-                   \oplus\mathscr E[a_4H_{34}],\qquad
+ H^i_{\mathfrak m_C}(C)
+     \simeq H^2_{(P,\Delta)}(F_{i-3})
+                       \qquad(4\le i\le10)
+\]
+がある。
+従って既存の
+$H^2_{(P,\Delta)}(M)\hookrightarrow H^4_{\mathfrak m_R}(R)$
+は同型へ強まる。
+前定理・前系の表示により、右辺はそれぞれ三個・六個の
+\[
  \mathscr E=
  \frac{k[P^{\pm1},\Delta^{\pm1}]}
       {k[P^{\pm1},\Delta]+k[P,\Delta^{\pm1}]}
 \]
-である。
-従って$P^{-1}\Delta^{-1}$を三つの基底に掛けた非零元は、
-保型重み$-442,-414,-410$の局所コホモロジー類を与える。
-これは$H^4_{\mathfrak m}(\mathcal R_V)$の非零部分を明示するものであり、
-その全体との同型は主張しない。
+の次数移動として完全に定まる。
+$C$の場合の六因子への直和表示は$T_0$加群としてのものである。
+特に$H^4_{\mathfrak m_R}(R)$では、$P^{-1}\Delta^{-1}$を
+$[c],[H],[a_4H]$に掛けた三つの非零類の保型重みは
+$-442,-414,-410$である。
+
+また、$\mathfrak m_A=A_+$において
+\[
+ H^3_{\mathfrak m_A}(A)\simeq H^2_{(P,\Delta)}(M),\qquad
+ H^i_{\mathfrak m_A}(A)\simeq H^i_{\mathfrak m_C}(C)
+                                      \quad(i\ge4).
+\]
 \end{corollary}
 \begin{proof}
-前定理の$d_2$を斉次原点で用いる。
-$M$は表示された三元を$T_0$基底に持ち、
-$T_0$の最高局所コホモロジーは表示された二変数\v Cech商である。
-重みは$196+252=448$を各基底の重み$6,34,38$から引いて得る。
+まず$R$の二重複体を考える。
+$1\le q\le11$では$H^q(G,D)$は$T_0$自由なので、
+$q>0$の該当する行は$p=2$列にだけ非零項を持つ。
+$4\le i\le11$に対して$q=i-3$と置く。
+$E_2^{2,q}$へ入る可能性のある微分は
+$E_2^{0,q+1}$からのものだけであり、これは零である。
+また、$q=0$行へ到達する前の出射は、
+$p>2$かつ$0<q'<q$の項へ行くため零である。
+従って唯一の出射は
+\[
+ d_{q+1}:E_{q+1}^{2,q}
+                \longrightarrow E_{q+1}^{q+3,0}
+ \tag{5}
+\]
+である。
+行先へ入る他の微分も、$1\le q'\le i-1\le10$の範囲で
+$p\ne2$の項を始域とするため零である。
+始域・行先の全次数はそれぞれ$i-1,i$であり、どちらも$\dim R=12$未満である。
+従って両者のabutmentが零であることから、$(5)$は同型である。
+
+$C$については$F_q$、$1\le q\le10$が同じ$p=2$列に集中する。
+$4\le i\le10$では同じ議論の全添字がこの範囲に入り、
+始域・行先の全次数はともに$\dim C=11$未満である。
+従って同じ同型を得る。
+最高次の$H^{12}(R)$や$H^{11}(C)$では行先のabutmentは零とは限らず、
+この同型の主張に含めていない。
+
+最後の二式は
+$0\to A\to C\to M\to0$の局所コホモロジー完全列から従う。
+$M$の局所コホモロジーは次数二だけに集中し、
+$C$の深さは四である。
 \end{proof}
 
 \subsection{全Veroneseの正規性とcoarse Proj}
@@ -6035,17 +6406,60 @@ $7$以外のtorsionが存在しないことから、$V$上の結果は$B$上の�
 上の$B$加群のSmith表示と、この局所的な代表式の生成性を区別する。
 また、次数二十五以上の全関係核は本計算の範囲に含めない。
 
+\begin{proposition}\label{prop:pure-g-high-relations-obstruction}
+$Q_{\mathrm{rel}}$の根次数四十八以上の部分には、少なくとも
+五十四個の$7$primary torsion巡回直和因子が必要である。
+これは根次数二十四以下のSmith計算とは次数の重ならない下界であり、
+これらの新しい因子の指数は決定しない。
+\end{proposition}
+\begin{proof}
+$k=\mathbf F_7$とし、百五元の最小表示
+$k[Y_\lambda]\twoheadrightarrow A_g=\mathcal R^g/7\mathcal R^g$
+の核を$I_g$と置く。最小性から$I_g\subset(Y_\lambda)^2$である。
+根次数二十四未満の全生成元、および選択済みの二元
+\[
+ H_5=T(c_6^5)\quad(\deg H_5=30),\qquad
+ H_6=\Delta_g\quad(\deg H_6=42)
+\]
+を零にする。残る生成元は五十九個であり、全て根次数二十四以上である。
+対応する多項式環を$S=k[Z_1,\ldots,Z_{59}]$、$I_g$の像を$J$とする。
+補題\ref{lem:pure-g-trace-parameters}の残りの四パラメータの次数は
+$2,4,6,12$なので、これらも零になる。
+$A_g$は六パラメータ上有限であるから、$S/J$は非零のArtin環である。
+従って$J$の高さは五十九であり、Krullの高さ定理から
+\[
+                         \dim_k J/S_+J\ge59
+\]
+となる。
+
+$I_g$に一次項がないため、$J$の非零な斉次元の次数は四十八以上である。
+また特殊化は全射
+\[
+ (I_g/(Y_\lambda)I_g)_{\ge48}\twoheadrightarrow J/S_+J
+\]
+を誘導する。$\mathcal R^g$の$B$平坦性により
+$I_g=\mathcal J^g\otimes_B k$であるから、左辺は
+$(Q_{\mathrm{rel}}\otimes_Bk)_{\ge48}$に等しい。
+他方、この次数範囲の有理自由階数は、既知の式
+$f_d=\#\{\lambda:d_\lambda=d\}-\mathbf1_{\{2,\ldots,7\}}(d)$より
+\[
+             f_{49}+f_{50}+f_{51}+f_{53}+f_{55}=5
+\]
+であり、その他の次数では零である。
+従って少なくとも$59-5=54$個の$7$primary torsion方向が必要になる。
+\end{proof}
+
 \begin{corollary}\label{cor:pure-g-relations-lower-bound}
 百五生成元に関する$\mathcal R^g$の定義関係には、少なくとも
-二百七十個の関係式が必要である。
+三百二十四個の関係式が必要である。
 \end{corollary}
 \begin{proof}
 $Q_{\mathrm{rel}}$の全自由階数は$105-6=99$である。
-前命題の次数窓だけで、torsionの非分解方向が
-$109+56+6=171$個ある。従って
+根次数二十四以下のSmith計算から$109+56+6=171$個、
+前命題からそれらと次数の重ならない五十四個のtorsion方向を得る。従って
 \[
  \dim_{\mathbf F_7}\bigl(Q_{\mathrm{rel}}\otimes\mathbf F_7\bigr)
- \ge99+171=270.
+ \ge99+171+54=324.
 \]
 任意の関係イデアルの生成族は、極大イデアル$(7,Y_\lambda)$での
 この商を張らなければならない。斉次性を仮定しない生成族にも同じ下界が成り立つ。
@@ -6086,8 +6500,8 @@ $Q_{\mathrm{rel}}$のtorsionは全てこの写像の核に属する。
 
 \begin{corollary}\label{cor:mixed-relations-lower-bound}
 全混合環$\mathcal R$の$N$個の$B$代数生成元に関する
-定義関係には、少なくとも$N+160$個の関係式が必要である。
-特に$N\ge222$なので、全混合環には少なくとも三百八十二個の
+定義関係には、少なくとも$N+214$個の関係式が必要である。
+特に$N\ge222$なので、全混合環には少なくとも四百三十六個の
 定義関係が必要である。斉次生成元・斉次関係に限定しない。
 \end{corollary}
 \begin{proof}
@@ -6097,7 +6511,9 @@ $\mathcal R^g\longrightarrow\mathcal R\longrightarrow\mathcal R^g$
 余接複体の関手性により、増大写像における導来ファイバーについても
 この合成が恒等射となる。従って
 $D_1(\mathcal R^g/B;B)$は$D_1(\mathcal R/B;B)$の直和因子であり、
-後者は少なくとも百七十一個の七primary torsion方向を持つ。
+後者は少なくとも二百二十五個の七primary torsion方向を持つ。
+このうち百七十一個は根次数二十四以下のSmith計算から、
+残りの五十四個は命題\ref{prop:pure-g-high-relations-obstruction}から得られる。
 
 任意の生成元から定数項を引き、
 $\mathcal P=B[Z_1,\ldots,Z_N]\twoheadrightarrow\mathcal R$
@@ -6110,7 +6526,7 @@ $D_1(\mathcal R/B;B)$に等しい。
 よって
 \[
  \dim_k\left((\mathcal J/\mathcal P_+\mathcal J)\otimes k\right)
- \ge (N-11)+171=N+160.
+ \ge (N-11)+225=N+214.
 \]
 関係イデアルの任意の生成族はこの商を張るため、主張が従う。
 \end{proof}
@@ -6227,8 +6643,8 @@ $B$上の表示の関係イデアルを$\mathcal J^g$とする。
  \quad}
 \]
 従って全定義関係は保型重み$660$以下に取れる。
-この上界が最適であること、関係の最小個数、
-全関係の係数、またはGr\"obner基底の次数上界は主張しない。
+この上界は系\ref{cor:pure-g-relation-degree-sharp}で最適と分かる。
+関係の最小個数、全関係の係数、またはGr\"obner基底の次数上界は主張しない。
 \end{theorem}
 \begin{proof}
 まず$k$上で計算する。
@@ -6311,6 +6727,42 @@ $V$と$B[1/7]$への局所化の両方で零なので零となる。
 これで$B$上の等式を得る。
 \end{proof}
 
+\begin{corollary}\label{cor:pure-g-relation-degree-sharp}
+百五元の固定表示において、関係生成次数の上界百十は最適である。
+実際、唯一の最高根次数五十五の生成元
+$y_{55}=T(c_5^5c_6^5)$以外の百四元を$A_g$で零にすると
+\[
+ \boxed{\quad
+ A_g/(y_\lambda:\ d_\lambda<55)
+       \simeq k[\epsilon]/(\epsilon^2),\qquad\deg\epsilon=55.
+ \quad}
+\]
+従って$(Q_{\mathrm{rel}})_{110}\otimes k\ne0$であり、
+$(Q_{\mathrm{rel}})_{110}$には非零な$7$primary torsionがある。
+全混合環$\mathcal R$の任意の斉次代数表示でも、
+保型重み六百六十の非分解な関係が必要である。
+\end{corollary}
+\begin{proof}
+六パラメータの次数は全て四十二以下なので、表示した商では全て零になる。
+従って商は有限次元であり、$k[\epsilon]/(\epsilon^n)$の形を持つ。
+$y_{55}$の最小性から$n\ge2$である。
+前定理の標数七での次数上界により、
+この非零な一変数関係イデアルも次数百十以下の元で生成される。
+従って$55n\le110$となり、$n=2$を得る。
+
+次数百十未満の全関係は$k[\epsilon]$へ零に写るので、
+次数百十の関係をそれらの積で生成することはできない。
+$\mathcal R^g$の平坦性と
+$Q_{\mathrm{rel}}\otimes k=I_g/(Y_\lambda)I_g$から、
+整係数の非分解関係にも同じ非零性が従う。
+有理自由部分は根次数五十五以下に限られるため、
+次数百十の部分は$7$primary torsionである。
+最後に系\ref{cor:pure-g-cotangent-window}の余接複体の同定と、
+系\ref{cor:mixed-relations-lower-bound}の増大写像を保つretractionを使う。
+これは保型重みを保つので、純七次式の根次数百十のtorsion方向は
+全混合環の保型重み六百六十の非分解関係にも直和因子として残る。
+\end{proof}
+
 \paragraph{全計算に向けた有限な加群算法。}
 この証明は百五変数の全形式単項式を次数百十まで列挙することを要求しない。
 標数七では六式$H_j(c)-X_j$の$c$に関する先頭項が
@@ -6321,7 +6773,8 @@ $c_1^2,c_2^2,c_3^2,c_4^3,c_5^6,c_6^7$であり、互いに素である。
 その像が$A_g$であり、核の加群生成次数は九十一以下である。
 十個の追加不変式の作用を加え、三百十五留数へ生成族を変更した核は
 次数九十三以下、最後の百五元の作用関係は次数百十以下だけを処理すればよい。
-行列と作用の全係数を取得し、その加群関係を計算する工程は残っている。
+留数行列の全係数は命題\ref{prop:pure-g-residue-matrix}で構成する。
+その$P$加群核、追加する十係数と代数生成元の作用関係の全計算は残っている。
 
 百一個のtrace生成元は全て$\lambda(c_6h)$として表され、
 その入力$c_6h$は既に三百十五のstaircaseに属する。
@@ -6343,6 +6796,480 @@ $c_1^2,c_2^2,c_3^2,c_4^3,c_5^6,c_6^7$であり、互いに素である。
 regularity、生成族変更、整係数への下降は上の証明に依存する。
 次数二十四以下のSmith型は既存の独立した有限窓計算であり、
 今回の上界だけから次数二十五以上のSmith型や関係数を推定しない。
+高次数商の五十九変数、有理階数五、既存Smith窓との次数分離、
+三百二十四・四百三十六の下界および百十の最適性に用いる有限な次数データは
+\texttt{verify\_e12\_relation\_obstructions.py}で照合する。
+Artin商、Krullの高さ定理、平坦性と余接複体のretractionによる結論は、
+上記の構造証明に依存する。
+
+\subsubsection{六パラメータ上の留数行列の完全計算}
+\label{subsubsec:pure-g-residue-matrix}
+
+$k=\mathbb F_7$とし、補題\ref{lem:pure-g-trace-parameters}の
+六パラメータの像を$H_1,\ldots,H_6$と書く。
+係数を明確にするため
+\[
+ P=k[X_1,\ldots,X_6],\qquad X_i\longmapsto H_i,\qquad
+ (\deg X_i)=(2,4,6,12,30,42)
+\]
+と同一視する。一根環$E=k[c_1,\ldots,c_6]$の$P$自由基底を
+\[
+ \mathcal B=\{c^e:0\le e_i<a_i\},\qquad
+ (a_1,\ldots,a_6)=(2,2,2,3,6,7)
+\]
+とする。基底の順序は根次数、次いで指数の辞書式順序で固定する。
+$\#\mathcal B=1008$である。
+
+\begin{proposition}\label{prop:pure-g-residue-matrix}
+留数写像$\lambda:E\to E$の$\mathcal B$に関する
+$1008\times1008$行列$L=(L_{f,e})$は、$P$の多項式係数として
+全て計算できる。各成分は
+\[
+ \deg L_{f,e}=\deg(c^e)-6-\deg(c^f)
+\]
+の斉次多項式であり、負の次数では零である。
+固定した基底で得られる行列は非零多項式成分$183582$個、
+その係数単項式の総数$3009364$個を持ち、零列は二十列である。
+一列の係数単項式数の最大値は$28881$である。
+
+この行列は
+\[
+ L^2=0,\qquad
+ \operatorname{rank}L\big|_{X=0}=112,\qquad
+ \operatorname{rank}L\big|_{X=(1,2,3,4,5,6)}=144
+\]
+を満たす。従って$P$の分数体上の階数は$144$である。
+$X=0$での階数$112$は、$A_g/P_+A_g$または
+$\lambda(E)/P_+\lambda(E)$の次元を意味しない。
+\end{proposition}
+
+\begin{proof}[構成と検算]
+\[
+ q(t)=t^7+c_1t^6+\cdots+c_6t,\qquad
+ C_j(t)=\sum_{\ell=0}^j
+       \binom{7-\ell}{j-\ell}c_\ell t^{j-\ell},\quad c_0=1
+\]
+と置く。$q$で割った剰余を用いて
+\[
+ B_e(t)=\prod_{j=1}^6 C_j(t)^{e_j}\bmod q(t),\qquad
+ \lambda(c^e)=[t^6]B_e(t)
+\]
+を計算し、後者を$P$自由基底$\mathcal B$へ正規化する。
+$B_e$は指数を一つ下げた既計算の剰余に$C_j$を掛けて求めるので、
+全ての高冪を展開し直す必要はない。
+
+正規化には、互いに素な純冪$c_i^{a_i}$を先頭項とする
+$H_i(c)-X_i$を用いる。先頭係数は$k$の単元である。
+根次数、次いで$-e_1,\ldots,-e_6$で比較する順序を、
+次の単項式埋込みによって通常の辞書式順序に移す。
+\[
+ c^eX^\alpha\longmapsto
+ w^d\prod_{i=1}^6v_i^{\,d-e_i}\,c^eX^\alpha,
+ \qquad d=\sum_{i=1}^6 i e_i .
+\]
+$d-e_i\ge0$なのでこれは単項式環の埋込みである。
+変数の順序は
+$w,v_1,\ldots,v_6,c_1,\ldots,c_6,X_1,\ldots,X_6$とする。
+元の$c$指数も残しているため、埋め込んだ純冪先頭項による
+可除性は、元の$c_i^{a_i}$による可除性と同値である。
+従って埋め込んだ多項式の除算は$P$係数の正しい除算を与え、
+各段階の差は$(H_i-X_i)$のイデアルに属する。
+純冪先頭項の互いに素性から元の六式はGr\"obner基底であり、
+最終的な正規形は一意である。
+
+実装は六つの完全な多項式について
+\[
+                 H_i(C_1(t),\ldots,C_6(t))\equiv H_i(c)\pmod q
+\]
+を独立に検算する。この恒等式が$\lambda$の$P$線形性を保証する。
+さらに$c_1=C_1(t)$、$H_1=c_1^2=X_1$なので、
+$e_1=0$の五百四列を直接計算すれば、残りは$c_1$倍と
+$c_1^2=X_1$によって厳密に復元できる。
+
+Newton恒等式によるtraceと、$t^6$係数による留数を別々に計算し、
+全基底入力について
+\[
+ \operatorname{Tr}(c^e)
+       =[t^6]\bigl(C_6(t)B_e(t)\bmod q(t)\bigr)
+\]
+を確認する。ここで$C_6(t)=q'(t)$であり、右辺は
+$\lambda(c_6c^e)$である。
+得られた$P$多項式行列を実際に合成して、五百四の独立列について
+$L^2=0$を検算する。
+残る五百四列は$c_1$との可換性と$c_1^2=X_1$で従い、
+この可換性も行列座標上で検算する。
+
+二つの特殊化の階数は$k$上の完全な行列消去による。
+一般階数の上界$144$は
+\[
+ \operatorname{rank}_P A_g
+ =\frac{2\cdot4\cdot6\cdot12\cdot30\cdot42}
+        {2\cdot3\cdot4\cdot5\cdot6\cdot7}=144
+\]
+と$\lambda(E)\subset A_g$から従う。
+上記の一点で階数$144$を得るので一般階数も$144$である。
+一方、包含$\lambda(E)\hookrightarrow E$を$P/P_+$へ
+テンソルしても単射とは限らないため、原点の階数を最小生成数へ
+読み替えることはできない。
+\end{proof}
+
+完全な再現資産は
+\texttt{scripts/e12\_pure\_g\_residue\_matrix.py}
+である。全入力の正規形、六パラメータの不変性、trace--residue恒等式、
+$L^2=0$および二つの階数を同じ有限入力から再計算する。
+係数を行・パラメータ指数・係数の順に正規化した、headerを除く
+非圧縮列レコードのSHA256は
+\[
+\begin{gathered}
+\texttt{aa77d2cfeadd3d431e56e7dadfb12a503}\\
+\texttt{2c18aa8ff8a2571d5bb821947e4dcd9}
+\end{gathered}
+\]
+である。展開データは再生成可能なので、大量の係数を本文または
+恒常的な入力資産として重複収録しない。
+この完全行列の構成は、$P$加群核の全係数や
+百五変数表示の全関係係数を既に計算したという主張とは別である。
+
+\subsubsection{六パラメータ上の最小百七十生成元}
+\label{subsubsec:pure-g-minimal-P-generators}
+
+\begin{theorem}\label{thm:pure-g-minimal-P-generators}
+上記の六パラメータ環$P$に対して
+\[
+              \mu_P(A_g)=\dim_k A_g/P_+A_g=170.
+\]
+最小生成族は$1$と百六十九個の箱単項式の留数から選べる。
+最高生成根次数は六十九であり、その次数の非分解方向は一つである。
+その代表として
+\[
+           \lambda(c_1c_2c_3c_4^2c_5^5c_6^6)
+\]
+を取れる。特に、この$P$に関する加群生成次数六十九の上界は最適である。
+これは$A_g$の$k$代数としての最小生成数百五とは別の不変量である。
+
+同じ留数と単位を$V=\mathbb Z_{(7)}$へ持ち上げると、
+$P_V=V[H_1,\ldots,H_6]$上の$\mathcal R^g_V$の
+最小斉次百七十生成族を得る。
+\end{theorem}
+
+\begin{proof}
+既知の全次数表示$A_g=P+\lambda(E)$と千八個の
+箱単項式から、$1$と留数行列の全列は$A_g$を$P$加群として生成する。
+これらの出力次数は六十九以下である。
+ここから次数順に列を処理し、先行列が生成する$P$部分加群に
+属さない列だけを採択する。
+
+所属判定は$X_i=0$での線形代数ではなく、
+$P$上の斉次加群Gr\"obner計算で行う。
+自由加群の位置は$c^e\in\mathcal B$で標識し、位置の辞書式順序を
+$X$単項式の辞書式順序に優先させる。
+次数$d$の原列を判定する直前に、それ以前の原列から生じる
+次数$d$以下の全$S$-pairを処理する。
+非零の剰余をGr\"obner族へ追加したときに生じる新しいpairも、
+同じ次数の待ち行列が空になるまで処理する。
+この操作で追加する補助ベクトルは既に選んだ原列の加群に属するので、
+新しい原生成元とは数えない。
+
+斉次次数$d$の関係の先頭項の相殺に必要なpairの次数は$d$以下である。
+従って、より高い次数のpairを計算しなくても、
+この時点の正規形は次数$d$で正しい所属判定を与える。
+同次数で後から来る列についても、既採択の同次数の列を含めて
+簡約するため、定数係数の線形依存は全て除かれる。
+この操作を全入力の最高次数六十九まで行うと、単位を含む百七十元を得る。
+
+切断計算の最終的なGr\"obnerベクトルは二百三十六元であり、
+処理した次数六十九以下のpairは百五十九個である。
+その先頭項錐の和集合から独立に求めたHilbert級数は、
+全ての$d\le69$について
+\[
+             H_{A_g}(t)=\frac{1}{\prod_{d=2}^7(1-t^d)}
+\]
+と一致する。ここで分母を$\prod_i(1-t^{\deg X_i})$へ通分した
+既知の分子は
+\[
+  (1+t^3+t^6+t^9)
+  (1+t^5+t^{10}+t^{15}+t^{20}+t^{25})
+  (1+t^7+t^{14}+t^{21}+t^{28}+t^{35})
+\]
+である。二百三十六元の先頭項錐の分子は次数六十九を超えると
+この全分子とは一致しないため、この二百三十六元を全Gr\"obner基底とは
+呼ばない。
+
+一方、最小生成数については全次数の結論が得られる。
+元の全生成族の次数が六十九以下なので、それより上の次数に新しい
+最小生成元は存在しない。
+各次数での貪欲選択は、先行する低次数の$P$倍と同次数の定数線形結合を
+全て取り除いているから、選択された元の類は$A_g/P_+A_g$の基底になる。
+最終次数六十九で選ばれる列は
+$e=(1,1,1,2,5,6)$の一列である。
+これで個数と最高次数の最適性を得る。
+
+最後に同じ百六十九留数と単位を$V$へ持ち上げる。
+$\mathcal R^g_V$は$P_V$上有限であり、これらが生成する部分加群を
+除いた商の各次数成分は有限生成$V$加群である。
+七を法としてその商は零なので、次数別のNakayamaの補題により
+全商も零となる。
+さらに$(7,(P_V)_+)$による商の次元は百七十なので、より少ない
+$P_V$生成族は存在しない。
+\end{proof}
+
+\begin{corollary}\label{cor:pure-g-minimal-P-kernel-source}
+上の最小族の次数を$d_1,\ldots,d_{170}$とし
+\[
+ 0\longrightarrow\mathcal K_P
+ \longrightarrow\bigoplus_{i=1}^{170}P(-d_i)
+ \longrightarrow A_g\longrightarrow0
+\]
+と置く。このとき$\operatorname{rank}_P\mathcal K_P=26$であり、
+$\mathcal K_P$は根次数九十一以下で生成される。
+\end{corollary}
+\begin{proof}
+階数は$170-144=26$である。
+生成次数の上界は、定理\ref{thm:pure-g-relation-degree-bound}で用いた評価
+\[
+                \max\deg\operatorname{Tor}_1^P(k,A_g)\le91
+\]
+を、今回得た最小$P$加群表示に適用すればよい。
+\end{proof}
+
+\begin{corollary}\label{cor:pure-g-parameter-quotient-torsion}
+有限$V$加群$\mathcal R^g_V/(H_1,\ldots,H_6)$は、
+自由階数百四十四と、ちょうど二十六個の非零な$7$primary巡回因子を持つ。
+そのtorsion因子の根次数は、
+\[
+\begin{gathered}
+ 7,9,11,15,17,25,27,29,32,33,35,37,\\
+ 45,47,50,51,53,55,56,58,60,68
+\end{gathered}
+\]
+が各一個、十九と四十三が各二個である。各巡回因子の七進指数は未計算である。
+\end{corollary}
+\begin{proof}
+標数零では$\mathcal R^g_{\mathbf Q}$は多項式環であり、
+六パラメータは正則列をなす。
+従ってパラメータ商の次数別次元は、前定理の百四十四項のHilbert分子で与えられる。
+七を法とした商の次数別次元は、今回得た$170$元の次数分布である。
+各次数で離散付値環$V$上の有限加群の構造定理を用いれば、
+この二つの次元の差が非零な$7$primary巡回因子の個数となる。
+差を各次数で取ると表示した表を得て、総数は$170-144=26$である。
+この加群商のtorsionと、前系の核の階数二十六は異なる不変量である。
+\end{proof}
+
+全百七十元の添字と全次数分布は
+\texttt{scripts/verify\_e12\_pure\_g\_module\_generators.py}
+で再生成する。入力行列のSHA256を確認し、全入力の所属判定、
+次数六十九以下の全pair、および上記のHilbert級数比較を再計算する。
+次の有限計算は、千九列の冗長な源をこの百七十列へ縮め、
+$\mathcal K_P$の係数を次数九十一まで求めることである。
+本項ではその核の全係数は計算していない。
+
+\subsection{純七次式の正規化の最小六十五生成元}
+\label{subsec:pure-g-normalization-generators}
+
+$k=\mathbf F_7$、$A_g=\mathcal R^g/7\mathcal R^g$、
+$C_g=(\operatorname{Sym}_k(A_6\otimes k))^{\mathfrak S_7}$とし、根次数を用いる。
+一根環$E_g/7E_g=k[c_1,\ldots,c_6]$の中で$c=c_1$と置く。
+$c_{i,1}=7r_i-\sum_h r_h$なので、$c$は標数七では$\mathfrak S_7$不変である。
+既に求めた正規化差と導手から
+\begin{equation}\label{eq:pure-g-monogenic-normalization}
+ C_g=A_g[c],\qquad
+ C_g/A_g=k[\Delta_g]\cdot[c],\qquad
+ A_g/\mathfrak f_g=k[\Delta_g],\qquad
+ C_g/\mathfrak f_g=k[\Delta_g,c]/(c^2)
+\end{equation}
+を得る。第二式の$[c]$は商加群中の類を表し、$\deg c=1$である。
+最後の式では$1,c$が$k[\Delta_g]$上の基底となる。
+実際、$c^2$は$A_g$に属し、その根次数が二なので、
+$A_g/\mathfrak f_g=k[\Delta_g]$における像は零である。
+従って正規化のHilbert級数は
+\begin{equation}\label{eq:pure-g-normalization-hilbert-series}
+ H_{C_g}(t)=\prod_{j=2}^7(1-t^j)^{-1}+\frac{t}{1-t^{42}}
+\end{equation}
+となる。
+
+\begin{theorem}\label{thm:pure-g-normalization-minimal-generators}
+$C_g$の$k$代数としての最小生成元数は正確に$65$である。
+具体的には$c,\Delta_g$と、
+表\ref{tab:pure-g-normalization-traces}の$63$個の$T(Mc_6^j)$が最小斉次生成族をなす。
+その非分解商$Q(C_g)=C_{g,+}/C_{g,+}^2$の全次数の次元は
+表\ref{tab:pure-g-normalization-indecomposables}の通りである。
+最大根次数は$55$、最大保型重みは$330$であり、
+斉次生成族の最大次数としてこれより小さい値は不可能である。
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{正規化の六十三個のtrace生成元。$a{:}b$は$a,a+1,\ldots,b$を表す。}
+\label{tab:pure-g-normalization-traces}
+\begin{tabular}{c|c|r}
+$M$&$j$&個数\\\hline
+$1$&$1{:}5$&$5$\\
+$c_5$&$1,2,3,5$&$4$\\
+$c_5^m\ (2\leq m\leq5)$&$0{:}5$&$24$\\
+$c_4c_5^m\ (0\leq m\leq3)$&$0$&$4$\\
+$c_4^2$&$0{:}5$&$6$\\
+$c_4^2c_5$&$4,5$&$2$\\
+$c_3c_5^4$&$0{:}5$&$6$\\
+$c_3c_4c_5$&$0{:}5$&$6$\\
+$c_3c_4c_5^2$&$0,2,3,4,5$&$5$\\
+$c_2c_4$&$0$&$1$\\\hline
+合計&&$63$
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{正規化$C_g$の非分解商。記載のない根次数では零。}
+\label{tab:pure-g-normalization-indecomposables}
+\begin{tabular}{c|l}
+$\dim_k Q(C_g)_d$&根次数$d$\\\hline
+$1$&$1,4,8,9,10,11,15,16,19,21,22,25,27,28,$\\
+   &$31,33,34,36,39,40,44,45,49,50,53,55$\\
+$2$&$6,12,14,17,18,20,23,24,26,29,30,32,37,38,41,42,43,47$\\
+$3$&$35$
+\end{tabular}
+\end{table}
+
+\begin{proof}
+$c$は不変な非零因子なので、
+\begin{equation}\label{eq:pure-g-normalization-c-quotient-embedding}
+ C_g/cC_g\lhook\joinrel\longrightarrow
+ k[c_1,\ldots,c_6]/(c_1)=k[c_2,\ldots,c_6]
+\end{equation}
+は単射である。
+実際、$h\in k[c_1,\ldots,c_6]$に対して$ch$が$\mathfrak S_7$不変なら、
+整域$\operatorname{Sym}_k(A_6\otimes k)$の中で$c$を消去して$h$も不変と分かる。
+$\overline C_g=C_g/cC_g$と書くと、
+\[
+ H_{\overline C_g}(t)=(1-t)H_{C_g}(t),\qquad
+ Q(C_g)\simeq k\cdot[c]\oplus Q(\overline C_g)
+\]
+が次数付き$k$ベクトル空間として成り立つ。
+後式の$k\cdot[c]$は$c$の類が張る一次元空間であり、
+次数二以上では$cC_{g,+}\subset C_{g,+}^2$を用いている。
+
+定理\ref{thm:pure-g-reduced-trace-family}の$313$候補と$c$は$C_g$を生成する。
+従って$\overline C_g$は、これら$313$候補の$c_1=0$における像で全生成される。
+その非零な像は$204$個であり、全て根次数$61$以下にある。
+ここで$c_1=0$は上の単射で実現した正確な剰余環であり、
+任意の点への数値的特殊化ではない。
+
+\texttt{scripts/verify\_e12\_pure\_g\_normalization\_generators.py}は、
+既存の剰余・Newton和による$313$候補の展開だけを再利用し、
+$k[c_2,\ldots,c_6]$で根次数$1,\ldots,61$を順に処理する。
+次数$d$では、既に採用した低次数の生成元による積を正確に行簡約し、
+分解可能部分$(\overline C_{g,+}^2)_d$の基底を求める。
+次に次数$d$の全候補を加え、その商で独立なものを採用する。
+各段階の全階数は\eqref{eq:pure-g-normalization-hilbert-series}の差分から得る
+$\dim_k(\overline C_g)_d$と一致する。
+
+積の冗長な列挙は、既存の計算と同じ標準単項式の方法で省く。
+採用した形式単項式を、生成元の指数を逆順に比較する辞書式順序で並べる。
+非標準な真の約数を持つ単項式は、その約数の既知の線形関係により、
+より小さい形式単項式へ還元できる。
+従って全ての真の約数が標準な積だけを行簡約しても、
+分解可能部分の全体が得られる。
+計算は有限体上の係数そのものを用い、ランダムな評価を行わない。
+
+この計算が選ぶのは、表の$63$個のtraceと$\Delta_g$である。
+全候補の次数上界$61$まで処理したので、これより高い次数に
+$Q(\overline C_g)$の新しい方向は存在しない。
+$\overline C_g$での生成を$c$とともに持ち上げれば、
+次数についての帰納法により$C_g$での生成を得る。
+非分解商の次元は$64+1=65$であり、選ばれた族は最小である。
+次数$55$の商は$T(c_5^5c_6^5)$の類で生成される一次元空間なので、
+最大次数についての主張も従う。
+\end{proof}
+
+\begin{corollary}\label{cor:pure-g-normalized-conductor-generators}
+表\ref{tab:pure-g-normalization-traces}の$63$個のtraceを$u_1,\ldots,u_{63}$と書く。
+導手は$C_g$のイデアルとして
+\[
+ \mathfrak f_g=(c^2,u_1,\ldots,u_{63})_{C_g},\qquad
+ \mu_{C_g}(\mathfrak f_g)=64
+\]
+を満たす。この最小数は斉次原点への局所化でも同じである。
+また、元の非正規環は
+\begin{equation}\label{eq:pure-g-reconstruction-from-normalized-generators}
+ A_g=k[\Delta_g,c^2,c^3,u_1,\ldots,u_{63},cu_1,\ldots,cu_{63}]
+\end{equation}
+と復元できる。後式は$129$個の生成候補であり、最小族とは主張しない。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:residue-conductor-ideal}より、全ての$u_j$は導手に属する。
+\eqref{eq:pure-g-monogenic-normalization}の商は$c,\Delta_g$で生成され、
+定義関係は$c^2=0$だから、$\mathfrak f_g=(c^2,u_1,\ldots,u_{63})$となる。
+自然な写像
+\[
+ \mathfrak f_g/(C_{g,+}\mathfrak f_g)\longrightarrow Q(C_g)
+\]
+の像には$u_1,\ldots,u_{63}$の独立な類がある。
+さらに$c^2$は次数二の非零元であり、導手は次数二未満に非零元を持たないから、
+$c^2\notin C_{g,+}\mathfrak f_g$である。
+その像は$Q(C_g)$では零なので、前の六十三方向と独立である。
+これで上界と下界が一致する。
+
+最後に$A_g$は$C_g\to C_g/\mathfrak f_g$による$k[\Delta_g]$の逆像である。
+$c,\Delta_g,u_1,\ldots,u_{63}$の単項式のうち、$u_j$を含むものは
+$u_j$または$cu_j$と$c^2$の積に分解できる。
+$u_j$を含まないものは$c^r\Delta_g^s$であり、$r=0$または$r\ge2$なら
+$\Delta_g,c^2,c^3$で生成される。
+$r=1$の項は導手商における$c$成分を与えるから、$A_g$の元ではその係数が零になる。
+従って\eqref{eq:pure-g-reconstruction-from-normalized-generators}を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:pure-g-normalization-relation-degree-sharp}
+定理\ref{thm:pure-g-normalization-minimal-generators}の六十五元による
+$k$上の表示の核を$\mathcal I_{C_g}$、形式変数の正次数イデアルを$\mathfrak n$とする。
+このとき
+\[
+ \mathcal I_{C_g}=(\mathcal I_{C_g,d}:d\le110),\qquad
+ (\mathcal I_{C_g}/\mathfrak n\mathcal I_{C_g})_{110}\ne0
+\]
+である。従って全関係を生成するために必要な最大根次数は正確に$110$、
+最大保型重みは正確に$660$である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:pure-g-relation-degree-bound}の証明と同じ
+$P=k[\overline H_1,\ldots,\overline H_6]$および
+$Q=P[Z_1,\ldots,Z_{10}]$を用いる。
+パラメータの次数は$(2,4,6,12,30,42)$、追加する十係数の最大次数は$24$である。
+$C_g/A_g=k[\Delta_g]\cdot[c]$と$\Delta_g\in P$から
+$C_g=A_g+Pc$である。
+従って既存の$P$加群源、すなわち$1$と千八個の箱の留数へ$c$を加えれば、
+$C_g$の$P$加群源となり、その最大次数は依然として$69$である。
+
+補題\ref{lem:pure-g-special-regularity}の証明で用いた
+Symondsの定理から$\operatorname{reg}C_g\le0$である。
+従って最小$P$加群関係の次数は$0+90+1=91$以下であり、
+上の源を用いてもこの上界は保たれる。
+十係数の作用を加えると、補題\ref{lem:module-coefficient-extension-bound}により
+$Q$加群関係の次数は$\max\{91,69+24\}=93$以下になる。
+$1$、三百十五個の階段の留数、および$c$へ加群源を変更しても、
+その最大次数は$55$なので関係次数の上界$93$は変わらない。
+六十五個の代数生成元の最大次数も$55$だから、
+補題\ref{lem:module-action-algebra-relation-bound}により
+全代数関係の次数は$\max\{93,55+55\}=110$以下に取れる。
+
+鋭さを示す。次数$55$の唯一の生成元$T(c_5^5c_6^5)$に対応する形式変数を$z$とし、
+他の六十四変数を零とする。
+六つのパラメータは全て次数$55$未満なので、この商では零になる。
+$C_g$は$P$上有限だから、得られる$k[z]$の商は非零な有限次元代数である。
+また、六十五元は最小生成族なので$\mathcal I_{C_g}\subset\mathfrak n^2$であり、
+得られる関係には定数項も一次項もない。
+上界$110$から、$\deg z=55$の一変数環における非零な関係の像は
+$z^2$の定数倍に限られる。
+従ってこの商は$k[z]/(z^2)$であり、次数$110$未満の関係だけでは生成できない。
+よって$(\mathcal I_{C_g}/\mathfrak n\mathcal I_{C_g})_{110}\ne0$となる。
+\end{proof}
+
+\begin{remark}
+正規化は最小代数生成数を$105$から$65$へ下げるが、最高根次数$55$は下がらない。
+導手についても$\mu_{A_g}(\mathfrak f_g)=104$と
+$\mu_{C_g}(\mathfrak f_g)=64$は異なる係数環上の不変量である。
+本節は正規化の最小生成族と関係次数の最適上界を決定したものであり、
+全定義関係の係数や最小関係数はまだ与えていない。
+\end{remark}
 
 \subsection{二係数平面の像と高い重みの非分解元}
 一根係数環$E_g=B[c_1,\ldots,c_6]$において、標数七の二係数平面

@@ -9,7 +9,9 @@ source index sets and all numerical degree bounds are checked independently.
 
 The old degree-24 Smith certificate remains a separate computation.  The
 bound 110 applies to the defining ideal of the fixed 105-generator family
-over B=Z[1/6]; it is neither a Groebner-basis bound nor a claim of minimality.
+over B=Z[1/6]; it is not a Groebner-basis bound.  Sharpness of 110 follows
+from the separate Artinian-quotient proof in the manuscript; its finite
+degree data are checked by verify_e12_relation_obstructions.py.
 
 Dependencies: Python 3, SymPy and python-flint (the latter is imported by
 verify_e12_pure_g_minimal_generators).  No large expanded polynomial list is
