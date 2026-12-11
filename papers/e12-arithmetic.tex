@@ -20,7 +20,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の算術ミラー対称性と整Weierstrass不変式}
-\author{}\date{2026年12月11日\quad v0.9}
+\author{}\date{2026年12月11日\quad v0.10}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -47,7 +47,7 @@ $7$飽和算法の最初の三段階の完全な核を計算し、
 二係数平面と低次数transferの新しい方向を合わせ、
 整環の代数生成元が少なくとも百五十六個必要であることを示す。
 二係数平面への像は七元十五関係で表示され、斉次生成系には重み三百三十以上が必要となる。
-正規化差の$f$次数三から六までの全重み消滅と七次・八次の表示を整tilting加群から証明し、残余因子を$f$次数九以上へ限定する。
+正規化差を$f$次数四十八以下の全重みで決定し、残余因子を$f$次数四十九以上へ限定する。
 transfer商の$f$次数六以下で判別式を零とした環は、
 $\alpha_7$不変式への評価により十五元と三本の正$f$次数関係で表示する。
 判別式の作用と、判別式を可逆化した全代数も決定する。
@@ -116,7 +116,8 @@ Rydhの多重対称式の定理による生成系も、独立な方法として�
 定理\ref{thm:transfer-six-presentation}と系\ref{cor:full-transfer-six-with-discriminant}は
 低い$f$次数のtransfer商を乗法と関係式まで決定する。
 定理\ref{thm:low-f-defect}では低い$f$次数の正規化差を全重みで決め、
-系\ref{cor:f-nine-defect}では正規化差の残余全体を$f$次数九以上へ限定する。
+定理\ref{thm:defect-below-forty-nine}では、七次核と整偏極を用いて
+正規化差の残余全体を$f$次数四十九以上へ限定する。
 定理\ref{thm:mixed-one-step-saturation}は全混合環を有限なtrace源の一回の七飽和と同定する。
 その源の正規化との差は$(7,\Delta_g)$上に支持され、
 系\ref{cor:mixed-two-local-generators}は判別式を可逆化した多重対称式像へ
@@ -141,6 +142,9 @@ $BPU_7$の整数コホモロジーをtorsionで割った環およびprimitive Ch
 Rydh \cite[Theorem~7.19]{RydhMulti}の生成定理を用いる前に、
 対象への多重対称式環の全射をtransferで証明する。
 その全射は混合環には成立せず、命題\ref{prop:mixed-multisymmetric-failure}で障害を示す。
+定理\ref{thm:defect-below-forty-nine}では七次Cartan核と整偏極から、
+$f$次数四十八以下の正規化差を全保型重みにわたって決定する。
+残余因子が現れ得るのは$f$次数四十九以上である。
 低い$f$次数の構造証明はHeidersdorf--Wenzl \cite{HW22}の整tilting加群の還元と
 Doty--Henke \cite{DH05}の$SL_2$ character公式を使う。
 七次・八次のCartan核にはHague--McNinch \cite{HM13}のgood-filtration部分群の定理を用いる。
@@ -2776,17 +2780,124 @@ $v_0^7v_1^2$と$v_0^8v_2$がある。
 核の自己双対性をこの形式から証明する方法の障害である。
 \end{remark}
 
-\begin{corollary}\label{cor:f-nine-defect}
-大域分解に現れる正規化差の残余因子は、全て$f$次数九以上である。
-従ってcoarse Projの非正規性を生み得る残余も、この範囲に限られる。
-\end{corollary}
+\subsection{七個ずつの偏極による四十八次までの正規化差}
+\label{subsec:polarized-defect-forty-eight}
+
+七次のCartan核が持つSteinberg因子は、任意の有限自由な係数とのtensor積でも
+奇数Tateコホモロジーを消す。この性質と整偏極により、
+九次以降で新しいCartan核のtilting性を証明する必要はなくなる。
+
+\begin{lemma}\label{lem:cartan-kernel-tensor-vanishing}
+$\mathcal O=W(\overline{\mathbf F}_7)$、$W=\operatorname{Sym}^4(\mathcal O^2)$、
+$Q_{\mathcal O}=\mathcal O[d_1,\ldots,d_6]$とする。
+補題\ref{lem:quartic-seventh-cartan-kernel}の核$K_7$と、
+任意の有限自由な有理$SL_{2,\mathcal O}$加群$L$について、
+全ての奇数$j$で
+\[
+ \widehat H^j(\mathfrak S_7,Q_{\mathcal O}\otimes K_7\otimes L)=0
+\]
+となる。$L$のtilting性は仮定しない。
+\end{lemma}
 \begin{proof}
-定理\ref{thm:low-f-defect}と系\ref{thm:f-six-vanishing}により、
-$f$次数零から二までは既知の自由三方向であり、三から六までは零である。
-定理\ref{thm:f-seven-defect}と定理\ref{thm:f-eight-defect}により、
-七次と八次も既知自由方向の$P$倍に尽きる。
-従って大域分解の残余$\Delta_g$-primary因子は、これらの次数に現れない。
+$K_7$の各tilting因子$\mathsf T_n$は$n\ge6$を満たす。
+補題\ref{lem:steinberg-tate-vanishing}の証明により、
+$\mathsf T_n$は$\mathsf T_6\otimes\mathsf T_{n-6}$の整直和因子である。
+$\mathsf T_{n-6}\otimes L$のトーラス重みを順に並べれば、
+unipotent部分群に安定な有限自由の旗が得られ、随伴次数は自明加群の直和となる。
+従って$Q_{\mathcal O}\otimes\mathsf T_6\otimes\mathsf T_{n-6}\otimes L$には、
+$E_6$の有限直和を商とする$\mathfrak S_7$安定な旗がある。
+補題\ref{lem:root-polynomial-tate}の奇数次消滅と長完全列を用い、
+整直和因子を取れば結論を得る。
 \end{proof}
+
+\begin{theorem}\label{thm:defect-below-forty-nine}
+$m=7q+r$、$0\le q,r\le6$とする。全ての保型重みにわたり
+\[
+ \mathcal M^{[7q+r]}=\bar P^q\mathcal M^{[r]}
+ =\begin{cases}
+ k[\overline\Delta_g]\bar P^q[c],&r=0,\\
+ k[\overline\Delta_g]\bar P^q[H_{34}],&r=1,\\
+ k[\overline\Delta_g]\bar P^q[\bar a_4H_{34}],&r=2,\\
+ 0,&3\le r\le6.
+ \end{cases}
+\]
+従って定理\ref{thm:global-defect-splitting}の残余因子は、
+全て$f$次数四十九以上である。
+\end{theorem}
+\begin{proof}
+$V=\mathbf Z_{(7)}$から$\mathcal O$へ忠実平坦に基底変換し、
+$F_j=\operatorname{Sym}^j W$と置く。
+対称代数のcomultiplicationの多重次数$(7,\ldots,7,r)$の部分は
+整同変写像
+\[
+ \delta:F_m\longrightarrow F_7^{\otimes q}\otimes F_r
+\]
+を与える。最後の$r=0$の因子は自明とする。
+積写像$\pi$との合成は
+\[
+ \pi\delta=\frac{m!}{(7!)^q r!}\operatorname{id}_{F_m}.
+\]
+$m<49$では$v_7(m!)=q$だから、この係数は$\mathcal O$の単元である。
+従って$F_m$は$F_7^{\otimes q}\otimes F_r$の整同変直和因子となる。
+
+七次のCartan全射$F_7\to\operatorname{Sym}^{28}(\mathcal O^2)$を
+$q$個の因子に順に適用する。
+得られる全射の核には、$K_7$と有限自由な有理$SL_2$加群とのtensor積を
+商とする有限の旗がある。前補題により、$Q_{\mathcal O}$をtensorした核の
+全ての奇数Tateコホモロジーは零である。
+従って長完全列と上の整分裂から単射
+\[
+ H^1(\mathfrak S_7,Q_{\mathcal O}\otimes F_m)
+ \hookrightarrow
+ H^1\left(\mathfrak S_7,
+       E_{28}^{\otimes_{Q_{\mathcal O}}q}\otimes_{\mathcal O}F_r\right)
+\]
+を得る。各$E_{28}$に別の変数$z_i$を用い、全て同じ根環上でtensorする。
+
+$N_i=\prod_{j=0}^6(z_i+d_j)$は不変な七次monic多項式であり、
+同変なmonic除法により各因子は
+\[
+ E_{28}=E_6\oplus N_iE_6\oplus N_i^2E_6
+               \oplus N_i^3E_6\oplus N_i^4E_0
+\]
+と分解する。tensor積を展開したとき、$E_6$を少なくとも一つ含む項の
+奇数Tateコホモロジーは、前補題と同じ重みの旗の議論で零となる。
+$N_i$の冪は不変な乗数であり、この同変分解を妨げない。
+唯一残る項は$(N_1\cdots N_q)^4\otimes F_r$である。
+その保型重みのずれは
+\[
+             6\cdot28q+4\cdot7q=196q
+\]
+である。従って単射の右辺は、既知の$\mathcal M^{[r]}$を
+重み$196q$だけずらした加群に等しい。
+定理\ref{thm:low-f-defect}と系\ref{thm:f-six-vanishing}により、
+$r=0,1,2$では$k[\overline\Delta_g]$上自由階数一、$3\le r\le6$では零である。
+
+定理\ref{thm:global-defect-splitting}により$\bar P$は$\mathcal M$上の非零因子である。
+従って$r=0,1,2$の三つの場合、表示した既知の$\bar P^q$倍は非零であり、
+単射の右辺の自由生成元と同じ最小重み$196q+6,196q+34,196q+38$を持つ。
+単射は$\overline\Delta_g$の作用と重みを保つから、
+それぞれ自由生成元の非零定数倍へ写る。よって単射は全射でもある。
+忠実平坦性により元の係数へ戻して結論を得る。
+\end{proof}
+
+\begin{remark}
+通常の九次Cartan核
+$\ker(F_9\to\operatorname{Sym}^{36}(\mathcal O^2))$はtiltingではない。
+そのcharacterをtilting characterで最高重みから三角的に分解すると、
+$\mathsf T_{26}$の係数が$-1$となる。
+従って九次でFischer形式が退化するという障害を、
+同じ核のtilting性の証明で解消することはできない。
+前定理はこの核を用いず、七次核と整偏極だけを使う。
+
+$m=49$では偏極係数$49!/(7!)^7$の七進付値が一となるので、
+上の整分裂は使えない。これは四十九次の残余が非零であるという主張ではない。
+$0\le m<49$の全偏極係数、境界$m=49$の付値、低対称冪のcharacter、
+norm基底と重み、および九次核の符号付きcharacter恒等式は
+\texttt{verify\_e12\_f9.py}で厳密に検算できる。
+コホモロジーの全重みにわたる結論は上の構造証明による。
+\end{remark}
+
 
 \section{全表示へ至る有限停止算法}
 二つの明示的な整sliceから、共通の分数体内で
