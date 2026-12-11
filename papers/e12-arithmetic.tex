@@ -40,8 +40,8 @@ $g$の判別式を可逆化すると三つの明示的な類が自由基底と�
 $7$飽和算法の最初の三段階の完全な核を計算し、
 二つの整sliceでは第七段階で全環に到達すること、各段階の像の分数体を決定する。
 重み$90,108,144$の根の差の軌道和はそれぞれ第八、九、十段階で初めて現れる。
-純七次式部分には千十三個の明示候補からなる全次数の生成族を与え、飽和の停止段数を十以上七十五以下に抑える。
-全混合環には有限なtrace源を構成し、その一回の七飽和で全環を得る。
+純七次式部分には三百十三個の明示候補からなる全次数の生成族を与え、飽和の停止段数を十以上四十九以下に抑える。
+全混合環には三万九百四個の候補からなるtrace源を構成し、その一回の七飽和で全環を得る。
 判別式を可逆化すると多重対称式の像へ二元を加えるだけでよく、全域の補正は$(7,\Delta_g)$上に支持される。
 全混合環の重み八十四以下と純七次式部分の重み百四十四以下の非分解元商を完全に計算し、
 二係数平面と低次数transferの新しい方向を合わせ、
@@ -106,8 +106,9 @@ $H_{30}^2$と$H_{32}^2=1492$の最大公約数が四であることから、
 $\Disc(g)$を可逆化した正規化差を完全に計算する。
 重み$90,108,144$の反例は明示的な多項式と完全な有限格子計算により、少なくとも十段階を要求する。
 純七次式ではtransfer商を$k[\Delta_g]$と計算する。
-定理\ref{thm:pure-g-reduced-trace-family}は一根環の千八個の箱基底から、
-千十三個の全生成候補と第七十五段階での停止を与える。
+定理\ref{thm:pure-g-reduced-trace-family}は不変式イデアルの三百十五個の標準単項式から、
+三百十三個の全生成候補を与える。中心化した根のNewton和による分母評価から、
+系\ref{cor:pure-g-stopping-upper-bound}は第四十九段階での停止を示す。
 Rydhの多重対称式の定理による生成系も、独立な方法として記す。
 全混合環の非分解元商の有限窓、wild像への全射、二係数平面への像と低次数transferから、
 系\ref{cor:generator-lower-bound}の生成元数の下界を得る。
@@ -2488,6 +2489,70 @@ $\Delta\alpha^2=\Delta\kappa=\Delta\alpha\iota=\Delta\iota^2=0$と
 $f$次数零の非定数元は$\Delta$の倍数で重みが少なくとも$252$だからである。
 
 
+\subsection{重み104・132のtransfer類の整代表}
+\label{subsec:explicit-transfer-x104-x132}
+
+以下の構成は、定理\ref{thm:transfer-six-presentation}で存在を示した
+$x_{104},x_{132}$の整代表を具体的に与える。
+$\partial=\sum_{i=0}^3(i+1)a_{i+1}\partial/\partial a_i$とし、
+\[
+ G_i^{(2)}=[x^{14-i}]g(x)^2,\qquad
+ (14)_i=14\cdot13\cdots(15-i),\qquad(14)_0=1
+\]
+と置く。$\partial^{15}q=0$を満たす多項式$q$に対して
+\[
+ \Phi_{14}(q)=\sum_{i=0}^{14}
+       \frac{(-1)^i\partial^i(q)G_i^{(2)}}{(14)_i}
+\]
+を定める。ここではまず有理数係数で式を作り、次の命題で整性を確認する。
+
+$(A,B,C,D,E)=(a_4,a_3,a_2,a_1,a_0)$と書き、
+\begin{align*}
+ q_{104}={}&ACE^3-\frac38B^2E^3+\frac58AD^2E^2
+       +\frac{17}{8}BCDE^2+\frac{151}{36}C^3E^2\\
+       &{}+BD^3E-\frac{79}{36}C^2D^2E+\frac{185}{96}CD^4,\\
+ q_{132}={}&ACE^4-\frac38B^2E^4+\frac{37}{8}AD^2E^3
+       +\frac{25}{8}BCDE^3+\frac{143}{36}C^3E^3\\
+       &{}-\frac{19}{8}BD^3E^2-\frac{55}{12}C^2D^2E^2
+       +\frac{15}{8}CD^4E-\frac{27}{128}D^6
+\end{align*}
+とする。この係数の$B$は$a_3$を表し、基礎環$B=\mathbf Z[1/6]$とは区別する。
+
+\begin{proposition}\label{prop:explicit-transfer-x104-x132}
+\[
+              X_{104}=1716\Phi_{14}(q_{104}),\qquad
+              X_{132}=1716\Phi_{14}(q_{132})
+\]
+は$\mathcal R$の元であり、$(f\text{次数},\text{保型重み})$は
+それぞれ$(5,104)$、$(6,132)$である。
+全根差を零にした標数七の像は、それぞれ既出の$x_{104},x_{132}$である。
+両式の係数の分母は$288$を割る。
+\end{proposition}
+\begin{proof}
+全係数空間の平行移動微分を$\partial_{\mathrm{tot}}$とする。
+$G_i^{(2)}$は
+\[
+       \partial_{\mathrm{tot}}G_i^{(2)}=(15-i)G_{i-1}^{(2)}
+       \qquad(1\le i\le14)
+\]
+を満たす。従って$\Phi_{14}(q)$の隣接項の微分が相殺し、
+$\partial^{15}q=0$なら$\partial_{\mathrm{tot}}\Phi_{14}(q)=0$である。
+表示した$q_{104},q_{132}$について$\partial^{15}q=0$を直接計算すると、
+それぞれの$1716\Phi_{14}(q)$は$284$項、$496$項となり、
+$288$倍した全係数は整数である。
+よって両者は$B$係数である。標数零で微分が消えることから
+平行移動群に不変であり、$B[a_i,b_j,s]$のtorsion-freenessにより
+不変性の多項式恒等式は$B$上でも成立する。
+
+根差零では$g=x^7$なので$G_0^{(2)}=1$、$G_i^{(2)}=0$ ($i>0$)となる。
+$1716\equiv1\pmod7$と表示した係数の還元から、
+像は定理\ref{thm:transfer-six-presentation}の$x_{104},x_{132}$と一致する。
+全ての単項式について二重次数も一致する。
+これらは有限の多項式恒等式であり、
+\texttt{verify\_e12\_transfer\_lifts.py}が全係数を厳密に検査する。
+\end{proof}
+
+
 \subsection{七次・八次対称冪のCartan核と正規化差}
 \label{subsec:f-seven-defect}
 七次対称冪全体はtiltingではないが、最高重みへの積写像の核はtiltingとなる。
@@ -2894,9 +2959,84 @@ $m=49$では偏極係数$49!/(7!)^7$の七進付値が一となるので、
 上の整分裂は使えない。これは四十九次の残余が非零であるという主張ではない。
 $0\le m<49$の全偏極係数、境界$m=49$の付値、低対称冪のcharacter、
 norm基底と重み、および九次核の符号付きcharacter恒等式は
-\texttt{verify\_e12\_f9.py}で厳密に検算できる。
+\texttt{verify\_e12\_polarized\_defect.py}で厳密に検算できる。
 コホモロジーの全重みにわたる結論は上の構造証明による。
 \end{remark}
+
+
+\begin{corollary}\label{cor:transfer-evaluation-below-forty-nine}
+$0\le m<49$について、全根差を零にする評価は保型次数を保つ全射
+\[
+ \operatorname{ev}:\mathcal T^{[m]}
+ \longrightarrow
+ \ker\bigl(\partial:k[a_0,\ldots,a_4]_m
+                     \longrightarrow k[a_0,\ldots,a_4]_m\bigr)
+ =\mathcal K_m
+\]
+を与える。従ってこの範囲の全ての$\alpha_7$不変式は、
+斉次整平行移動不変式のtransfer類の評価として実現する。
+この主張は評価の核や全関係式を決定するものではない。
+\end{corollary}
+\begin{proof}
+$\mathcal O,W,F_j,Q_{\mathcal O}$は前定理と同じものとする。
+有限自由な有理$SL_{2,\mathcal O}$加群$L$に対し
+\[
+ T(L)=\widehat H^0(\mathfrak S_7,Q_{\mathcal O}\otimes L),
+ \qquad E(L)=(L/7L)^{\alpha_7}
+\]
+と置く。ここでも根の基点変更による半線形作用を用いる。
+根差零への評価は自然な写像$T(L)\to E(L)$を与える。
+この一般の係数についての主張を確認しておく。
+
+$x_i=z+d_i$、$d_0=0$とし、$L$の平行移動表現を$\rho$と書く。
+不変元$h(d)\in(Q_{\mathcal O}\otimes L)^{\mathfrak S_7}$に対して
+$H(x)=\rho(z)h(d)$は、$L$を自明に作用させた置換群に関して不変である。
+従ってその係数は$x_0,\ldots,x_6$の基本対称式の多項式である。
+標数七で$s^7=0$なら、全ての基本対称式は
+$(s,\ldots,s)$と$(0,\ldots,0)$で同じ値を取る。
+一方$H(x+s)=\rho(s)H(x)$だから、$h(0)\bmod7$は$\alpha_7$不変である。
+transferは根差零で七の倍数になるため零へ写る。
+これで評価の定義と同変射に関する自然性を得る。
+
+$L=\mathsf T_6\otimes L'$の場合、
+補題\ref{lem:steinberg-transfer-evaluation}はこの評価が同型であることを示す。
+自然性により、その整直和因子についても同じである。
+特に前補題の$K_7\otimes L'$では評価は同型で、奇数Tateは零である。
+
+以下の初等的な完全列の議論を繰り返し用いる。
+有限自由加群の完全列$0\to L_1\to L_2\to L_3\to0$について、
+$H^1(\mathfrak S_7,Q_{\mathcal O}\otimes L_1)=0$なら
+$T(L_2)\to T(L_3)$は全射である。
+さらに$T(L_i)\to E(L_i)$が$i=1,3$で全射なら、$i=2$でも全射となる。
+実際、$E(L_2)$の元の$E(L_3)$での像をまず$T(L_3)$へ持ち上げ、
+次に$T(L_2)$へ持ち上げる。元との差は$E(L_1)$に属するので、
+$T(L_1)$からの持上げで補正できる。
+ここでは不変部分を取る関手の左完全性だけを使う。
+
+$m=7q+r$とし、前定理の全射
+\[
+ B=F_7^{\otimes q}\otimes F_r
+ \longrightarrow C=(\operatorname{Sym}^{28}(\mathcal O^2))^{\otimes q}\otimes F_r
+\]
+を考える。その核には$K_7$と有限自由な係数とのtensor積を商とする旗があり、
+各商と旗の各段の奇数Tateは零である。
+上の議論により、この核の評価は全射である。
+
+$Q_{\mathcal O}\otimes C$へ前定理のmonic norm分解を施す。
+根差零では$N_i\mapsto z_i^7$となるので、
+この分解は評価先でも$\alpha_7$安定な直和分解を与える。
+$E_6$を含む項の評価はSteinbergの場合の同型である。
+残る項は$(N_1\cdots N_q)^4\otimes F_r$であり、
+その評価の全射性は定理\ref{thm:low-transfer-alpha-seven}の$r\le6$の場合から従う。
+従って$C$の評価は全射である。
+核の$H^1$消滅と上の完全列の議論により、$B$の評価も全射となる。
+
+最後に、前定理の順序付き偏極と積写像は$F_m$を$B$の整同変直和因子にする。
+評価の自然性により、この直和因子にも全射性が誘導される。
+$F_m/7F_m$の$\alpha_7$不変部分は$\mathcal K_m$であり、
+$\mathfrak S_6$の位数が七で可逆なので$T(F_m)=\mathcal T^{[m]}$である。
+忠実平坦性により$k=\mathbf F_7$へ降下して結論を得る。
+\end{proof}
 
 
 \section{全表示へ至る有限停止算法}
@@ -3687,44 +3827,154 @@ $\mathbf F_7[H_1,\ldots,H_6]$上で表示した箱基底を持つ。
 最大根次数は$1+2+3+8+25+36=75$となる。
 \end{proof}
 
-\begin{theorem}\label{thm:pure-g-reduced-trace-family}
-$\mathcal E^\circ=\mathcal E\setminus\{0,(1,0,0,0,0,0)\}$と置き、
+\subsection{不変式イデアルによる三百十五元への縮小}
+六つの純冪を先頭項とする自由基底の最適性は、
+より多くの不変式を係数環に加えた有限生成族の縮小を妨げない。
+ここでは自由性を要求せず、一根環を生成する単項式を選ぶ。
+$\tau(h)=\operatorname{tr}(h)$と略記し、既存の
+$H_1,\ldots,H_6$に次の十個の不変式を加える。
 \[
- T_e=\sum_{i=0}^6\prod_{j=1}^6c_{i,j}^{e_j}\qquad(e\in\mathcal E^\circ)
+\begin{gathered}
+ \tau(c_2c_4),\quad \tau(c_4^2),\quad \tau(c_4c_5),\quad
+ \tau(c_5^2),\quad \tau(c_4c_5^2),\quad \tau(c_5^3),\\
+ \tau(c_5^2c_6),\quad \tau(c_6^3),\quad
+ \tau(c_5^2c_6^2),\quad \tau(c_6^4).
+\end{gathered}
 \]
-と定める。既存の初期中心化生成元$\widehat G_0,\ldots,\widehat G_5$を用いると
+その根次数は順に$6,8,9,10,14,15,16,18,22,24$である。
+これら十元と$H_1,\ldots,H_6$からなる族を$\mathscr P_g$とし、その生成する$V=\mathbf Z_{(7)}$部分代数を
+$P_\star\subset\mathcal R^g\otimes_BV$とする。
+これは十六個の代数的に独立なパラメータを意味せず、
+以下の有限生成加群も自由とは主張しない。
+
+\begin{lemma}\label{lem:pure-g-staircase}
+$k=\mathbf F_7$とし、$k[c_1,\ldots,c_6]$で上の十六不変式の還元が
+生成するイデアルを$J_\star$とする。
+補題\ref{lem:pure-g-trace-parameters}と同じweighted grevlexについて、
+$J_\star$の被約Gr\"obner基底は次の二十四式である。
+各式の最初の単項式が先頭単項式であり、係数は$k$で解釈する。
+\[
+\begin{gathered}
+ c_1^2,\qquad c_2^2-c_1c_3,\qquad c_1c_2c_3,\\
+ c_3^2+c_2c_4-2c_1c_5,\qquad
+ c_1c_3c_4+2c_1c_2c_5,\\
+ c_2c_3c_4+2c_1c_4^2-3c_1c_3c_5,\qquad
+ c_2c_4^2+2c_2c_3c_5-2c_1c_4c_5,\\
+ c_1c_2c_4c_5,\qquad
+ c_4^3+3c_3c_4c_5+3c_2c_5^2,\qquad c_1c_3c_5^2,\\
+ c_1c_4^2c_5,\qquad
+ c_2c_3c_5^2+2c_1c_4c_5^2,\qquad
+ c_3c_4^2c_5+2c_1c_5^3,\\
+ c_1c_2c_5^3,\qquad
+ c_4^2c_5^2-2c_3c_5^3,\qquad c_1c_4c_5^3,\\
+ c_2c_4c_5^3-3c_1c_5^4,\qquad c_2c_5^4,\qquad
+ c_3c_4c_5^3,\qquad c_4c_5^4,\\
+ c_1c_5^5,\qquad c_3c_5^5,\qquad c_5^6,\qquad c_6^7.
+\end{gathered}
+\]
+これらの先頭単項式で割り切れない単項式の集合を$\mathcal B_g$とする。
+すると
+\[
+ \#\mathcal B_g=315,\qquad
+ \max_{c^e\in\mathcal B_g}\sum_{j=1}^6je_j=61,
+ \qquad
+ \max_{c^e\in\mathcal B_g}\left(\sum_{j=1}^6(j-1)e_j-1\right)=49.
+\]
+また$E_g\otimes_BV$は$P_\star$加群として$\mathcal B_g$で生成される。
+\end{lemma}
+\begin{proof}
+Gr\"obner基底の入力と有限検算を具体的に固定する。
+$g(t)=t^7+c_1t^6+\cdots+c_6t$、$p_m=\sum_i r_i^m$とし、
+$p_0=7$、Newton恒等式によって$p_1,\ldots,p_{30}$を整数係数で定める。
+各根での係数は
+\[
+ c_{i,j}=\sum_{\ell=0}^j\binom{7-\ell}{j-\ell}
+                   c_\ell r_i^{j-\ell},\qquad c_0=1.
+\]
+従って表示した十五個のtraceは、この式を展開し$r_i^m$を$p_m$へ置き換えて求まる。
+判別式は
+\[
+ H_6=\Delta_g
+   =c_6^2\operatorname{Disc}(t^6+c_1t^5+\cdots+c_6)
+\]
+から計算する。この十六入力に対して$k$上で正確なGr\"obner計算を行うと、
+表示した二十四式を得る。
+\texttt{verify\_e12\_trace\_reduction.py}は入力多項式を全て再生成して
+Gr\"obner基底を計算し、二十四式との一致、全入力の剰余零、
+全$\binom{24}{2}=276$組のS-pairの剰余零をそれぞれ検査する。
+単なる標本点での数値照合ではない。
+
+先頭イデアルは$c_1^2,c_2^2,c_3^2,c_4^3,c_5^6,c_6^7$を含むので、
+標準単項式は既知の千八個の箱に含まれる。
+この箱の全指数を列挙し、二十四先頭単項式で割り切れるものを除くと
+三百十五個となり、二つの最大値も得られる。
+上の十五個のtraceを定義する各入力単項式は全て$\mathcal B_g$に入る。
+
+次数付き環$k[c]/J_\star$の基底が$\mathcal B_g$なので、
+次数に関する帰納法により$k[c]$は$P_\star/7P_\star$の像の上で
+$\mathcal B_g$により生成される。
+各根次数の成分は有限生成$V$加群であるから、
+その生成写像の余核へNakayamaの補題を適用すれば、
+$V$上でも$E_g$が$\mathcal B_g$で生成される。
+全次数の主張はこの帰納法とNakayamaの補題に基づき、
+根次数二十四までの探索を高次数へ外挿したものではない。
+\end{proof}
+
+\begin{theorem}\label{thm:pure-g-reduced-trace-family}
+$G_k=\widehat G_{7-k}$ ($2\le k\le6$)、$G_7=\widehat G_0$と置く。
+また
+\[
+ \mathcal B_g^\circ
+   =\mathcal B_g\setminus\{1,c_1,c_1c_2,c_2c_3\}
+\]
+とする。このとき$B=\mathbf Z[1/6]$上で
 \[
  \mathcal R^g
-   =B[\widehat G_0,\ldots,\widehat G_5,\Delta_g,
-                                     T_e\ (e\in\mathcal E^\circ)].
+    =B\bigl[G_2,\Delta_g,\tau(h):h\in\mathcal B_g^\circ\bigr].
 \]
-これは$1013$個の候補からなる全生成族であり、根次数は全て$75$以下、
-保型重みは全て$450$以下である。最小性は主張しない。
+これは三百十三個の明示的な全生成候補であり、
+根次数は六十一以下、保型重みは三百六十六以下である。
+最小性は主張しない。
 \end{theorem}
 \begin{proof}
-まず$V$上で議論する。$P=V[H_1,\ldots,H_6]$とすれば前補題から
-$E_g\otimes V=\bigoplus_ePh_e$である。
-定理\ref{thm:pure-g-transfer-quotient}と$H_6=\Delta_g\in P$を使うと、
-$\mathcal R^g\otimes V$は$P$加群として$1$と全$\operatorname{tr}(h_e)$で生成される。
-ここで$\operatorname{tr}(1)=7$、$\operatorname{tr}(c_1)=0$である。
-また$H_1,\ldots,H_5$は、いずれも箱基底に属する単項式のtransferである。
-従って$P$自体も$\Delta_g$と$T_e$の生成する代数に含まれ、
-$V$上ではこれらだけで全環を生成する。
+まず$V$上で考える。
+transfer商の定理\ref{thm:pure-g-transfer-quotient}と前補題により、
+$\mathcal R^g\otimes_BV$は$P_\star$加群として$1$と
+$\tau(h)$ ($h\in\mathcal B_g$)で生成される。
+$P_\star$を定義する十五個のtraceの入力単項式は全て$\mathcal B_g$に属するから、
+$\Delta_g$とこれらのtraceは$V$上で全環を代数として生成する。
 
-表示した右辺の$B$部分代数を$R'$とする。七を反転すれば六つの初期中心化生成元が
-全環を生成するので$R'[1/7]=\mathcal R^g[1/7]$である。
-上で$R'\otimes_BV=\mathcal R^g\otimes_BV$も示した。
-各重みの商$\mathcal R^g_d/R'_d$は有限$B$加群であり、全ての素イデアルで零となるので零である。
-これにより$B$上の等式を得る。
-候補数は$6+1+(1008-2)=1013$、次数上界は前補題から従う。
+$\tau(1)=7$、$\tau(c_1)=0$に加え、整数係数の恒等式
+\[
+ 2\tau(c_1c_2)=9\tau(c_3),\qquad
+ \tau(c_2c_3)=5\tau(c_1c_4)-25\tau(c_5)
+\]
+により、表示した四つの入力単項式を除ける。
+これらの式の右辺に現れる単項式は全て$\mathcal B_g^\circ$に属する。
+
+七を反転した環を比較するため、残る初期中心化生成元を明示的に復元する。
+Newton恒等式と中心化係数の式から
+\begin{align*}
+ G_3={}&-\tfrac12\tau(c_3),\\
+ G_4={}&10G_2^2+49\tau(c_4)-7\tau(c_1c_3),\\
+ G_5={}&\tfrac12\bigl(9G_2G_3-49\tau(c_5)\bigr),\\
+ G_6={}&\tfrac1{18}\bigl(-154G_2^3+80G_2G_4+45G_3^2
+                                      -343\tau(c_1c_5)\bigr),\\
+ G_7={}&-112G_2^2G_3+20G_2G_5+24G_3G_4-2401\tau(c_1c_6)
+\end{align*}
+を得る。必要な分母は$2,3$だけであり、全て$B$の単元である。
+これらの恒等式も同じスクリプトが有理多項式として全係数を検算する。
+右辺のtraceの入力は全て$\mathcal B_g^\circ$に属する。
+従って定理の右辺の環を$R'$とすれば
+$R'[1/7]=\mathcal R^g[1/7]$であり、既に
+$R'\otimes_BV=\mathcal R^g\otimes_BV$を示した。
+各根次数の商は有限生成$B$加群なので、局所化の比較から$R'=\mathcal R^g$となる。
+候補数は$315-4+2=313$である。
 \end{proof}
 
 
-
-この生成族についても、$r_6=0$として六根変数へ代入したgraph idealを消去することで、
-全関係式の有限入力を指定できる。全関係式の消去後の生成リスト、最小生成系、
-最小関係式は計算していない。Rydh生成族は独立な全生成系を与える既知定理の適用として保持するが、
-実計算の候補族と停止上界には本定理の小さい族を用いる。
+この生成族の全関係式は、六つの根差変数への代入のgraph idealの消去に帰着する。
+消去後の全関係式と最小化は未計算である。
 
 \subsection{二係数平面の像と高い重みの非分解元}
 一根係数環$E_g=B[c_1,\ldots,c_6]$において、標数七の二係数平面
@@ -3892,7 +4142,8 @@ $c_1^{m_1},\ldots,c_6^{m_6}$とする六パラメータ法では、
 特に$\operatorname{tr}(c_6^5)$を、根次数$10,15,20,25$の不変式で置き換えて
 $c_5^2,c_5^3,c_5^4,c_5^5$を先頭冪にすることはできない。
 これは先頭項が各一根係数の純冪である方法に関する最適性であり、
-$1013$元の生成族の最小性や、別の座標・先頭イデアル・trace関係による改善を否定しない。
+多くの不変式を用いた別の先頭イデアルやtrace関係による改善を否定しない。
+実際、補題\ref{lem:pure-g-staircase}は自由性を要求せずに三百十五個へ縮小する。
 \end{corollary}
 \begin{proof}
 先頭項$c_j^{m_j}$の係数は非零なので、対応する一係数軸へ制限すると
@@ -4037,17 +4288,93 @@ $7^d h\in A_0^g$となる。
 飽和の定義から$h\in A_d^g$を得る。
 \end{proof}
 
-\begin{corollary}\label{cor:pure-g-stopping-upper-bound}
-pure-$g$の飽和列について$A_{75}^g=\mathcal R^g$である。
-従って既存の下界と合わせて
+\subsection{中心化した根による分母の一様評価}
+既存の根次数そのものによる分母評価を、traceに固有の可除性で改善する。
+$\widetilde b_j$を$g(t-b_6/7)$の係数とし、前定理と同じ記号で
 \[
-             10\le n_{\mathrm{stop}}^g\le75
+ G_k=7^{k-1}\widetilde b_{7-k}\ (2\le k\le6),\qquad
+ G_7=7^7\widetilde b_0,\qquad A_0^g=B[G_2,\ldots,G_7]
 \]
-となる。この上界は全混合環の上界ではない。
+と書く。
+
+\begin{lemma}\label{lem:pure-g-trace-denominator}
+$e\in\mathbf Z_{\ge0}^6$、
+$s(e)=\sum_{j=1}^6(j-1)e_j\ge1$とする。このとき
+\[
+       7^{s(e)-1}\tau(c^e)\in A_0^g,
+       \qquad 7^{35}\Delta_g\in A_0^g.
+\]
+\end{lemma}
+\begin{proof}
+元の七根を$r_i$とし、$\zeta_i=7r_i+b_6$と置く。
+これらのmonic多項式は
+\[
+ q(Z)=Z^7+7G_2Z^5+7G_3Z^4+7G_4Z^3+7G_5Z^2+7G_6Z+G_7.
+\]
+$1\le j\le6$に対して
+\[
+ C_j(Z)=\frac1{7}\binom7j Z^j
+     +\sum_{k=2}^j\binom{7-k}{j-k}G_kZ^{j-k}
+        \in\mathbf Z[G_2,\ldots,G_7,Z]
+\]
+と定めると、中心化の二項展開から
+$c_{i,j}=7^{1-j}C_j(\zeta_i)$となる。
+従って
+\[
+ 7^{s(e)}\tau(c^e)=\sum_i\prod_{j=1}^6C_j(\zeta_i)^{e_j}.
+\]
+$q(Z)\bmod7=Z^7+G_7$なので、Newton恒等式により
+全ての$m\ge0$で$\sum_i\zeta_i^m$は七で割れる。
+具体的には$m=0$で七、$1\le m\le7$でNewton公式から零modulo七となり、
+$m>7$では$\sum_i\zeta_i^m\equiv-G_7\sum_i\zeta_i^{m-7}\pmod7$を用いる。
+よって上の右辺全体が$7A_0^g$に入り、最初の主張を得る。
+
+根の差を七倍しているので
+$\operatorname{Disc}(q)=7^{42}\Delta_g$である。
+一方$q'(Z)=7Q(Z)$で
+$Q=Z^6+5G_2Z^4+4G_3Z^3+3G_4Z^2+2G_5Z+G_6$だから、
+通常の判別式規約により
+\[
+ \operatorname{Disc}(q)=-7^7\operatorname{Res}(q,Q).
+\]
+従って$7^{35}\Delta_g=-\operatorname{Res}(q,Q)\in A_0^g$である。
+\end{proof}
+
+\begin{corollary}\label{cor:pure-g-stopping-upper-bound}
+pure-$g$の飽和列は$A_{49}^g=\mathcal R^g$を満たす。
+既存の下界と合わせて
+\[
+                        10\le n_{\mathrm{stop}}^g\le49
+\]
+である。
 \end{corollary}
 \begin{proof}
-定理\ref{thm:pure-g-reduced-trace-family}の全生成元に補題\ref{lem:pure-g-degree-denominator}を適用する。
+三百十三候補のうち$G_2$は$A_0^g$に属し、
+$\Delta_g$の分母指数は三十五以下である。
+残るtraceは前補題と$\mathcal B_g$の有限列挙により
+分母指数四十九以下である。
+$7^Nh\in A_0^g$かつ$h$が整係数不変式なら、
+七による商を一段ずつ取る定義から$h\in A_N^g$となる。
+従って全生成元が$A_{49}^g$に入り、結論を得る。
 \end{proof}
+
+\begin{remark}
+この三百十五単項式に対する直接の$A_0^g$分母評価では、四十九は達成される。
+実際、$h=c_5^5c_6^6\in\mathcal B_g^\circ$とし、
+$(G_2,G_3,G_4,G_5,G_6,G_7)=(0,0,0,1,0,1)$へ特殊化する。
+$q=Z^7+7Z^2+1$、$C_5=3Z^5+1$、$C_6=Z^6+2Z$となり、
+Newton恒等式による正確な整数計算は
+\[
+ \frac17\sum_{q(\zeta)=0}(3\zeta^5+1)^5(\zeta^6+2\zeta)^6
+                           \equiv1\pmod7
+\]
+を与える。従って$7^{49}\tau(h)$を$G_2,\ldots,G_7$の多項式として書いた
+係数は全て七で割れるわけではない。
+これら六元は代数的に独立なので、$7^{48}\tau(h)\notin A_0^g$である。
+これは当該直接分母法の鋭さを述べるものであり、
+飽和列が四十九段階を必要とするという下界ではない。
+\end{remark}
+
 
 \subsection{七段階の大域的停止を妨げる重み九十の不変式}
 \label{subsec:eighth-stage-obstruction}
@@ -4649,62 +4976,186 @@ modulo 七で同型なので、その行列式は単元であり、$V$ 上でも
 となる。
 \end{proof}
 
-十一個の初期中心化不変式からなる $A_0$ の既存生成系を $\mathcal F_0$ とする。
-次の有限な不変式族を、重複があっても添字付きの族として取る。
+\subsection{混合trace源の有限加群による縮小}
+\label{subsec:mixed-trace-staircase}
+
+一つの根$r_0=0$を固定し、
 \[
- \begin{aligned}
- \mathscr Z={}&\{H_1,\ldots,H_6,a_4,K_{20},I_{32},N_1,P\}\\
- &\cup\mathcal F_0
- \cup\{\operatorname{tr}(h):h\in\mathcal H,\ h\ne1\}.
- \end{aligned}
+ \frac{g(t+r_i)}t=t^6+c_{i,1}t^5+\cdots+c_{i,6},\qquad
+ f(t+r_i)=\sum_{\ell=0}^4u_{i,\ell}t^\ell
 \]
+と書く。$c_j=c_{0,j}$、$u_\ell=u_{0,\ell}$と置けば、一根環は
+$E_B=B[c_1,\ldots,c_6,u_0,\ldots,u_4]$である。
+以下で$E_B$の添字は係数環を表し、係数$E=u_0$と区別する。
+$V=\mathbf Z_{(7)}$、$k=\mathbf F_7$とし、$E_V=E_B\otimes_BV$と置く。
+
+\begin{lemma}\label{lem:mixed-f-staircase}
+$(A,B,C,D,E)=(u_4,u_3,u_2,u_1,u_0)$と書く。
+一根環の標数七の還元において、
+\[
+ \mathfrak j=(\bar a_4,\overline K_{20},\overline I_{32},
+                     \overline J_{48},\overline V_{76})
+\]
+は次のイデアルと等しい。
+\[
+             \mathfrak j=(A,B^2,C^2-3BD,BCD,BD^3).
+\]
+さらに
+\[
+ \overline X_{104}\equiv2CD^4\pmod{\mathfrak j},\qquad
+ \overline X_{132}\equiv-3D^6\pmod{(\mathfrak j,CD^4)}.
+\]
+従って$P$も加えた八個の$f$係数を含む不変式に関して、
+次の九十八個の単項式を剰余の候補に取れる。
+\[
+ \begin{gathered}
+ \mathcal B_f=\{B^\epsilon C^\eta D^dE^e:
+       \epsilon,\eta\in\{0,1\},\quad0\le e\le6,\quad
+       0\le d\le d_{\epsilon\eta}\},\\
+ (d_{00},d_{01},d_{10},d_{11})=(5,3,2,0).
+ \end{gathered}
+\]
+\end{lemma}
+\begin{proof}
+$a_4=0$の下で$K_{20}=3B^2$、$I_{32}=C^2-3BD$、
+$J_{48}=9BCD-2C^3$となる。
+最初の三式で簡約すると$J_{48}$の剰余は$3BCD$である。
+同様に命題\ref{prop:explicit-transfer-u-v}の$V_{76}$を全ての根係数も含めて簡約すると、
+その剰余は$BD^3$となる。これで最初の等式を得る。
+
+このイデアルで簡約した$f$単項式は$B^\epsilon C^\eta D^dE^e$で、
+$\epsilon,\eta\le1$、$\epsilon=\eta=1$なら$d=0$、
+$\epsilon=1,\eta=0$なら$d\le2$を満たす。
+$X_{104}$の$f$次数は五、根次数は十四である。
+上の単項式で$f$次数五、根次数十四以下となるのは$CD^4$だけであり、
+他は根次数十五以上となる。根係数の根次数は非負なので、
+根係数を含む補正項から別の剰余は生じない。
+根差零での既知の値により、剰余は$2CD^4$である。
+
+さらに$CD^4=0$を課すと、$f$次数六、根次数十八以下の剰余単項式は$D^6$だけとなる。
+他の剰余単項式は根次数十九以上である。
+$X_{132}$の二重次数と評価により、その剰余は$-3D^6$となる。
+従ってここまでのイデアルは
+\[
+              (A,B^2,C^2-3BD,BCD,BD^3,CD^4,D^6)
+\]
+である。表示した式は、同じ正の保型重みでは
+$A,B,C,D,E$の順に最初に異なる指数が小さい方を大きいとする順序に関して、
+表示通りの先頭単項式を持つ。
+
+最後に$P=\prod_i f(r_i)$は$E$についてmonicの七次であり、
+他の項には$A,B,C,D$の少なくとも一つが現れる。
+従って同じ順序での先頭項は$E^7$である。
+これを使って$e\le6$へ簡約すれば、各$e$について$6+4+3+1=14$個、
+合計$98$個の候補を得る。
+\end{proof}
+
+\begin{proposition}\label{prop:mixed-trace-staircase}
+補題\ref{lem:pure-g-staircase}のpure-$g$不変式族を$\mathscr P_g$、
+その剰余単項式族を$\mathcal B_g$とし、
+\[
+ s=\#\mathscr P_g,\qquad b=\#\mathcal B_g,\qquad
+ \rho=\max_{h\in\mathcal B_g}\deg_{\mathrm{root}}h
+\]
+と置く。ここで$s=16$、$b=315$、$\rho=61$である。
+不変式の部分代数
+\[
+ \mathcal P'_B=B[\mathscr P_g,a_4,K_{20},I_{32},J_{48},V_{76},
+                                      X_{104},X_{132},P]
+\]
+に対し、$E_V$は$\mathcal P'_B\otimes_BV$上、
+\[
+                 \mathcal H'=\{h_g h_f:h_g\in\mathcal B_g,
+                                          h_f\in\mathcal B_f\}
+\]
+で生成される。生成候補数は$98b=30870$であり、自由基底という主張ではない。
+本稿では$s=16$、$b=315$、$\rho=61$なので、生成候補数は$30870$である。
+候補の補助次数、保型重み、全根座標での通常次数には、それぞれ
+\[
+                 \rho+39=100,\qquad6\rho+278=644,\qquad\rho+50=111
+\]
+という上界がある。
+\end{proposition}
+\begin{proof}
+標数七で、まず$f$係数の指数を前補題の順に比較し、
+同じ$f$指数では補題\ref{lem:pure-g-staircase}の根係数の順序を使う。
+全体では先に正の保型重みを比較するので、整列された単項式順序となる。
+pure-$g$の簡約は$f$指数を変えず、前補題の簡約はこの順序で単項式を小さくする。
+従って正次数のパラメータが生成するイデアルで割った商は、
+$\mathcal H'$の像で$k$上生成される。
+追加の交差関係が生じても生成性は保たれる。
+
+斉次多項式をこの商で簡約した後の差は、正次数のパラメータと
+それより低い保型重みの多項式の積の和となる。
+重みに関する帰納法により、$E_V/7E_V$はパラメータの像の部分代数上
+$\mathcal H'$で生成される。
+各保型重みで、パラメータの形式的な単項式と$\mathcal H'$からなる
+有限自由$V$加群を$E_V$の該当する重み成分へ写す。
+この写像は七で還元すると全射なので、有限生成な余核へのNakayamaの補題により
+$V$上でも全射である。パラメータ間の代数的独立性は必要ない。
+
+有限集合$\mathcal B_f$では根次数の最大値が$39$、
+保型重みの最大値が$278$、根次数と$f$次数の和の最大値が$50$であり、
+いずれも$D^5E^6$が達成する。
+全根座標では$c_j$の通常次数は$j$、$u_\ell$は高々$5-\ell$である。
+従って$\mathcal B_g$の最大根次数$\rho$を加えると、表示した三つの上界を得る。
+\end{proof}
+
+十一個の初期中心化不変式族を$\mathcal F_0$とし、
+次の有限族を添字付きの候補として取る。
+\[
+ \mathscr Z=
+ \mathscr P_g\cup
+ \{a_4,K_{20},I_{32},J_{48},V_{76},X_{104},X_{132},P\}
+ \cup\mathcal F_0
+ \cup\{\operatorname{tr}(h):h\in\mathcal H',\ h\ne1\}.
+\]
+ここで$\operatorname{tr}:E_B\to\mathcal R$は七つの根の選択に関する相対traceである。
 候補数は
 \[
- N=11+11+(197568-1)=197589
+                         N=98b+s+18=30904
 \]
-であり、$A_{\mathrm{tr}}=B[Z_\nu:Z_\nu\in\mathscr Z]$ と置く。
-これは初項 $A_0$ からの既存の飽和列 $A_n$ とは別の有限な源である。
+であり、重複や零があってもこの添字付きの数を用いる。
+$A_{\mathrm{tr}}=B[\mathscr Z]$と置く。
 
 \begin{theorem}\label{thm:mixed-one-step-saturation}
-$B$ 上で
-\begin{gather*}
- \operatorname{tr}(E)\subset A_{\mathrm{tr}},\qquad
- 7\mathcal R\subset A_{\mathrm{tr}}\subset\mathcal R,\\
- \mathcal R=\frac{A_{\mathrm{tr}}\cap7E}{7}\subset E.
-\end{gather*}
-である。従って $A_{\mathrm{tr}}$ の $E$ 内での $7$ 飽和は一段階で全環に達する。
-さらに $\mathcal R$ は $A_{\mathrm{tr}}$ の有限正規化であり、導手は $7\mathcal R$ を含む。
+$B$全体で
+\[
+ \operatorname{tr}(E_B)\subset A_{\mathrm{tr}},\qquad
+ 7\mathcal R\subset A_{\mathrm{tr}}\subset\mathcal R,\qquad
+ \mathcal R=\frac{A_{\mathrm{tr}}\cap7E_B}{7}
+\]
+が成り立つ。特に$\mathcal R$は$A_{\mathrm{tr}}$の有限正規化であり、
+導手は$7\mathcal R$を含む。
 \end{theorem}
 \begin{proof}
-まず $V$ 上で考える。$\mathcal P_V$ は不変式からなるので trace は
-$\mathcal P_V$ 線形である。前補題から
-\[
- \operatorname{tr}(E\otimes_BV)
-   =\sum_{h\in\mathcal H}\mathcal P_V\operatorname{tr}(h)
-   \subset A_{\mathrm{tr}}\otimes_BV.
-\]
-$\operatorname{tr}(1)=7$ は基礎環にあるため、候補から $h=1$ を除いてよい。
-$\operatorname{tr}(r)=7r$ により
-$7\mathcal R\otimes_BV\subset A_{\mathrm{tr}}\otimes_BV$ となる。
-一方、$\mathcal F_0$ を加えたので
-$A_{\mathrm{tr}}[1/7]=\mathcal R[1/7]$ である。
-任意の $r\in\mathcal R$ に対して、七と素な整数 $q$ と整数 $n\ge0$ を選び
-$q(7r),7^n(7r)\in A_{\mathrm{tr}}$ とできる。
-$q$ と $7^n$ のB\'ezout等式から $7r\in A_{\mathrm{tr}}$ を得る。
-同じ局所化の議論を各 $\operatorname{tr}(h)$ に適用すれば、
-$\operatorname{tr}(E)\subset A_{\mathrm{tr}}$ も $B$ 上で成り立つ。
+相対traceは不変式の部分代数上線形である。
+命題\ref{prop:mixed-trace-staircase}により、$V$上では全traceが
+$\mathscr Z$で生成する部分代数に入る。
+$\operatorname{tr}(1)=7$なので定数候補は不要であり、
+$\operatorname{tr}(r)=7r$ ($r\in\mathcal R$)から$7\mathcal R$もこの部分代数に入る。
+一方、$\mathcal F_0$を加えたため
+$A_{\mathrm{tr}}[1/7]=\mathcal R[1/7]$である。
+従って各traceおよび$7r$には、七と素な整数倍と七の冪倍の両方が
+$A_{\mathrm{tr}}$へ入る。B\'ezout等式により、元自身が
+$A_{\mathrm{tr}}$に入り、二つの包含が$B$全体で従う。
 
-$a\in A_{\mathrm{tr}}\cap7E$ に対して $a/7\in E$ は、
-$E[1/7]$ 内では根の変更に不変である。
-一根表示のgroupoidの射の環は $E$ 上有限自由で $7$-torsion-free なので、
-この不変性は七を反転する前にも成り立つ。
-一根表示のequalizerから $a/7\in\mathcal R$ であり、逆包含は $7r$ を使う。
+$a\in A_{\mathrm{tr}}\cap7E_B$なら$a/7\in E_B$であり、
+七を反転した後は根の変更に不変である。
+一根表示のgroupoidの射の環は七に関してtorsion-freeなので、
+この不変性は七を反転する前にも成立する。
+一根表示のequalizerにより$a/7\in\mathcal R$を得る。
+逆包含は$7\mathcal R\subset A_{\mathrm{tr}}$から従う。
 
-最後に、$A_{\mathrm{tr}}$ はNoether環で、
-$\mathcal R\subset(1/7)A_{\mathrm{tr}}$ はその部分加群だから有限である。
-七を反転すると等しく、$\mathcal R$ は正規なので、これは有限正規化である。
-$7\mathcal R\cdot\mathcal R\subset7\mathcal R\subset A_{\mathrm{tr}}$ が導手の主張を与える。
+$A_{\mathrm{tr}}$はNoether環であり、
+$\mathcal R\subset(1/7)A_{\mathrm{tr}}$はその部分加群だから有限である。
+七を反転した分数体は共通で、$\mathcal R$は正規なので有限正規化となる。
+最後に$7\mathcal R\cdot\mathcal R\subset7\mathcal R\subset A_{\mathrm{tr}}$が
+導手の主張を与える。
 \end{proof}
+
+この構成は全源を展開したことや、その標数七の関係核を計算したことを意味しない。
+有限加群の生成性によりtrace候補を削減し、残る全環の計算を一回の飽和へ保ったものである。
 
 \begin{corollary}\label{cor:mixed-finite-relation-lifts}
 $P_{\mathrm{tr}}=B[Y_1,\ldots,Y_N]$、$Y_\nu\mapsto Z_\nu$ とし、
@@ -4730,7 +5181,7 @@ $\overline F\in I_7$ を $\sum_i\overline q_i h_i$ と書く。
 である。
 \end{proof}
 
-この帰着は、$197589$ 個の源を全て展開したことや、$I_7$ の生成式を計算済みであることを
+この帰着は、$30904$ 個の源を全て展開したことや、$I_7$ の生成式を計算済みであることを
 主張しない。全混合環に到達するための有限な源を指定し、必要な追加を一回の標数七の核へ
 まとめたものである。既存の $A_n$ で多段階の飽和が必要であることとは両立する。
 
@@ -4740,31 +5191,58 @@ $\overline F\in I_7$ を $\sum_i\overline q_i h_i$ と書く。
 全環についても具体的な上界を与えられる。
 以下の数は実用的な探索範囲を与えず、有限性を実効化するための粗い上界である。
 
-全根環の根差に次数一、$u_\ell$ に次数 $4-\ell$ を与える補助次数を $d$ と書く。
-$f$ 次数を $m$ とすると保型重みは $6d+4m$ であり、根の変更は両次数を保つ。
-一根係数 $c_j$ の補助次数は $j$ である。
-箱の元の補助次数の最大値は
-\[
- 75+1+2+6\cdot3+6\cdot4=120.
-\]
-traceは両次数を保つので、全ての $Z_\nu$ の補助次数は120以下、保型重みは776以下である。
+全根環の根差に次数一、$u_\ell$に次数$4-\ell$を与える補助次数を$d$と書く。
+$f$次数を$m$とすると保型重みは$6d+4m$であり、根の変更は両次数を保つ。
+一根係数$c_j$の補助次数は$j$である。
+命題\ref{prop:mixed-trace-staircase}の生成候補の補助次数は
+$61+39=100$以下、保型重みは$6\cdot61+278=644$以下である。
 全根環の十一変数を全て通常次数一としたとき、
-$c_{i,j}$ の次数は $j$、$u_{i,\ell}$ の次数は $5-\ell$ 以下である。
-従ってtraceの通常次数は
+$c_{i,j}$の次数は$j$、$u_{i,\ell}$の次数は$5-\ell$以下だから、
+全候補の通常次数は$61+50=111$以下である。
+二十四個の不変式パラメータと十一個の初期中心化不変式もこの範囲に入る。
+
+\begin{lemma}\label{lem:mixed-trace-denominator}
+$\widetilde a_i$を$f(t-b_6/7)$の係数とし、
+$F_i=7^{4-i}\widetilde a_i$ ($0\le i\le4$)とする。
+初期中心化環は$A_0=B[F_0,\ldots,F_4,G_2,\ldots,G_7]$である。
+一根単項式$h=c^e\prod_{\ell=0}^4u_\ell^{\rho_\ell}$に対して
 \[
- 75+2+3+6\cdot4+6\cdot5=134
+ s(e,\rho)=\sum_{j=1}^6(j-1)e_j
+                     +\sum_{\ell=0}^4(4-\ell)\rho_\ell
 \]
-以下である。十一個のパラメータと初期中心化不変式もこの範囲に入る。
+と置く。$s(e,\rho)\ge1$ならば
+\[
+                  7^{s(e,\rho)-1}\operatorname{tr}(h)\in A_0.
+\]
+\end{lemma}
+\begin{proof}
+補題\ref{lem:pure-g-trace-denominator}の$\zeta_j=7r_j+b_6$を用いる。
+\[
+ U_\ell(Z)=\sum_{i=\ell}^4\binom{i}{\ell}F_iZ^{i-\ell}
+\]
+と書けば、$u_{j,\ell}=7^{-(4-\ell)}U_\ell(\zeta_j)$である。
+従って$7^{s(e,\rho)}\operatorname{tr}(h)$は
+$\prod_k C_k(\zeta_j)^{e_k}\prod_\ell U_\ell(\zeta_j)^{\rho_\ell}$の七根にわたる和となる。
+各Newton和が七で割れることは前補題と同じなので結論を得る。
+\end{proof}
+
+三百十五個の根単項式では$\sum(j-1)e_j\le50$、
+九十八個の$f$単項式では$\sum(4-\ell)\rho_\ell\le39$である。
+指数$s(e,\rho)=0$となる候補は$1,c_1$だけで、それぞれのtraceは$7,0$である。
+よって全trace源の候補に対し、$A_0$に対する七の分母指数は八十八以下となる。
+trace以外の源の候補も既存の中心化式による補助次数の評価から同じ上界を満たす。
+従って源の各元$Z_\nu$について$7^{88}Z_\nu\in A_0$である。
+
 
 \begin{theorem}\label{thm:mixed-effective-degree-bound}
-$N=197589$ に対して
+$N=30904$ に対して
 \[
- D=2\,9112^{\,2^{N+10}},\qquad W=776D
+ D=2\cdot6272^{\,2^{N+10}},\qquad W=644D
 \]
 と置くと、$\mathcal R$ は保型重み $W$ 以下の斉次不変式で生成される。
 さらに十一個の初期中心化不変式から始まる既存の飽和列について
 \[
-                         A_{120D}=\mathcal R
+                         A_{88D+1}=\mathcal R
 \]
 である。
 \end{theorem}
@@ -4775,30 +5253,27 @@ $N=197589$ に対して
  J=(Y_\nu-\overline Z_\nu(x):1\le\nu\le N)
        \subset k[Y_1,\ldots,Y_N,x_1,\ldots,x_{11}]
 \]
-は $N+11$ 変数、通常次数134以下の生成式で与えられる。
+は $N+11$ 変数、通常次数111以下の生成式で与えられる。
 一根環から全根環への包含は標数七でも単射なので、
 $I_7=J\cap k[Y_1,\ldots,Y_N]$ である。
 Dub\'e \cite[Corollary~8.3]{Dube90}の任意の単項式順序に対する上界
 \[
  2\left(\frac{d^2}{2}+d\right)^{2^{n-1}}
 \]
-を $d=134$、$n=N+11$ とし、$x$ を消去する順序で適用する。
-$134^2/2+134=9112$ なので、$I_7$ は通常次数 $D$ 以下の多項式で生成される。
+を $d=111$、$n=N+11$ とし、$x$ を消去する順序で適用する。
+$111^2/2+111=6271.5<6272$ なので、$I_7$ は通常次数 $D$ 以下の多項式で生成される。
 グラフイデアルは補助次数と $f$ 次数の両方について斉次だから、
 これらの生成式を二重次数で分解してよい。
-各成分の通常次数はなお $D$ 以下で、その補助次数は120$D$以下、保型重みは776$D$以下である。
+各成分の通常次数はなお $D$ 以下で、その補助次数は100$D$以下、保型重みは644$D$以下である。
 係数を同じ二重次数で持ち上げ、前系で七で割れば、所望の重み上界を持つ全生成系を得る。
 
-補助次数 $d$ の $r\in\mathcal R$ を $b_6=0$ で評価すると、
-中心化された十一係数の補助次数 $d$ の $B$ 係数多項式になる。
-$f$ の $i$ 次係数を整化するための七の指数は $4-i$、
-$g$ の $j$ 次係数では $6-j$ ($1\le j\le5$)、定数係数では7である。
-それぞれの補助次数は $4-i,7-j,7$ なので、各単項式の分母の指数は $d$ 以下である。
-従って
-\[
-                    7^dr\in A_0,\qquad r\in A_d.
-\]
-補助次数120$D$以下の生成系に適用して停止上界を得る。
+補題\ref{lem:mixed-trace-denominator}により、源の全候補は
+$7^{88}Z_\nu\in A_0$を満たす。
+通常次数$D$以下の関係式の係数持上げ$\widetilde h$には
+$7^{88D}\widetilde h(Z)\in A_0$が成り立つので、
+追加生成元$G=\widetilde h(Z)/7$は$7^{88D+1}G\in A_0$を満たす。
+全ての生成元が整係数不変式であるため、七による商を一段ずつ取れば
+$G\in A_{88D+1}$となる。源自体もこの段階に含まれるから停止上界を得る。
 \end{proof}
 
 この定理は、全生成族を有限の線形代数で指定する方法も与える。
