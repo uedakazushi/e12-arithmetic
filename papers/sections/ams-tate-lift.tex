@@ -1,0 +1,102 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{Witt 持上げの巡回鎖からの cyclotomic 加群}
+\label{subsec:ams-tate-lift}
+
+前小節で指定した三組の負巡回類には、法 $p$ の比較より強い使い方がある。
+$R$ は前定理の通りとし、$S\to W(R)=W$ は
+補題\ref{lem:ams-witt-closed}の持上げを使う。
+$\widetilde{\mathcal C}$ をこの基底での標識付き圏、
+\[
+ D=\mathrm{HH}(\widetilde{\mathcal C}/W)_{\mathrm{prim}}
+\]
+を円周作用付き $HW$ 加群とする。これは相対 Hochschild 鎖から
+十二の評価を除いたものである。ここでの $H$ は環に付けるとき
+Eilenberg--Mac Lane スペクトルを表す。
+
+\begin{lemma}\label{lem:ams-witt-thh-coeff}
+自明な円周作用を持つ $HW$ から $T=\mathrm{THH}(R)$ への
+円周同変な $E_\infty$ 環の射 $\iota$ があり、
+$\pi_0$ 上で $W\to\pi_0 TC^-(R)=W$ を恒等にする。
+標準的な $H\Z_p$ 構造を固定するとこのような射の空間は可縮である。
+\end{lemma}
+\begin{proof}
+\cite[Corollary~IV.4.10]{NSCyclotomic}の
+$H\Z_p\to\mathrm{THH}(\mathbf F_p)$ を使う。随伴により、
+$HW\to\tau_{\ge0}TC^-(R)$ を $H\Z_p$ 上で作ればよい。
+相対的なスペクトルの余接複体を $\mathbb L$ と書くと
+\[
+ \mathbb L_{HW/H\Z_p}\otimes_{HW}HR
+    \simeq\mathbb L_{HR/H\mathbf F_p}=0.
+\]
+最初は $W$ の平坦性と\cite[Proposition~7.3.3.7]{LurieHigherAlgebra}による。
+後半の零は次のように分かる。
+完全性と通常の HKR 濾過から
+$\mathrm{HH}(R/\mathbf F_p)\to HR$ は同値である。
+左辺は $H\mathbf F_p$ 上の可換代数の圏で $HR$ と円周のテンソルである。
+実際、\cite[Proposition~IV.2.2]{NSCyclotomic}の証明で各単体の余積を
+$H\mathbf F_p$ 上で取れば相対 cyclic bar になる。
+従って $HR$ から任意の $H\mathbf F_p$ 上の可換代数への写像空間は
+定値ループの包含が同値であり、離散的である。
+特に平方零拡大への導分の空間も離散的である。
+係数加群を一回懸垂して同じことを適用しループを取ると、
+各導分空間が可縮であることが分かる。これで零を得る。
+
+従って $\mathbb L_{HW/H\Z_p}$ では $p$ 倍が同値であり、
+導来 $p$ 完備な加群への写像スペクトルは零である。
+$TC^-(R)$ の各ホモトピー群は $W$ 自身または零で導来 $p$ 完備である。
+従って\cite[Corollary~7.4.1.28, Remark~7.4.1.29]{LurieHigherAlgebra}の
+Postnikov 塔で、恒等写像を持ち上げる各段の導分の空間は可縮である。
+逆極限を取って主張を得る。
+\end{proof}
+
+\begin{proposition}[円周同変な係数拡大と固定基底]\label{prop:ams-tate-lift}
+$D_T=D\otimes_{HW,\iota}T$ に対し、次の手順で
+cyclotomic $T$ 加群の同値 $D_T\simeq X$ を得る。
+\begin{enumerate}
+\item $W$ での三組の巡回語を $\widetilde g_{a,i}$ とする。
+その円周同変な射 $\Sigma^{2a-2}HW\to D$ を $\iota$ で移して
+$D_T$ を自由な円周同変 $T$ 加群として表示する。
+\item 各生成元で係数の cyclotomic 構造射を使う。
+すなわち $D_T\to D_T^{tC_p}$ はこの表示で
+$\Sigma^{2a-2}\varphi_{p,T}$ の直和である。
+\end{enumerate}
+この同値を円周同変 $T$ 加群として $T\to HR$ で引き戻すと、
+通常の基底変更 $D\otimes_{HW}HR\simeq M$ とホモトピックになる。
+\end{proposition}
+\begin{proof}
+$D^{h\mathbb T}$ の次数 $2a-2$ の元は、円周同変な $HW$ 加群の圏で
+$\Sigma^{2a-2}HW$ からの射である。
+$\widetilde g_{a,i}$ の直和は円周作用を忘れると
+通常の語の基底を与えるので同値である。
+実際、定理\ref{thm:ams-hp-middle}の逐次商で
+$f',v'(l_i),e'$ はそれぞれ $F^2,F^1/F^2,H/F^1$ の基底であり、
+この計算は $W$ への基底変更後も保たれる。
+これで第一の手順が正当化される。
+第二の手順はこの同値で自由 cyclotomic 加群の構造を移すものだから、
+定理\ref{thm:ams-cyclotomic-split}で $\ell_{a,i}$ を用いた同値と
+合成して $X$ に至る。根の整基底の変更や全体の符号変更には、
+自由加群上の同じ整数行列を使える。
+
+$\iota$ と $T\to HR$ の合成は通常の還元である。
+実際、標的は離散環であり、射は $\pi_0$ で決まる。
+相対 cyclic bar の各項の導来基底変更は実現と可換で、
+評価の射影も移る。従って通常の基底変更の下で
+$\widetilde g_{a,i}$ の還元は $g_{a,i}$ である。
+他方、構成した同値を還元すると、各生成元の像は
+定理\ref{thm:ams-tate-words}(1)で同じ $g_{a,i}$ となる。
+円周作用を残した射を比較しているので、これで結論が従う。
+\end{proof}
+
+この構成で $n\ge1$ とし、次数 $2j$ の第 $(a,i)$ 成分を
+$j+1\ge a$ では $u_T^{j+1-a}$ 倍、
+$j+1<a$ では $v_T^{a-j-1}$ 倍した生成元で表示する。
+$TP$ 側は $b^{j+1-a}$ 倍で表示する。
+このとき法 $p^n$ での二つの写像は $W_n(R)$ の座標 $z$ に対して
+\[
+ \mathrm{can}(z)=p^{(j+1-a)_+}z,\qquad
+ \varphi(z)=p^{(a-j-1)_+}\sigma_W(z)
+\]
+である。従ってこの表示には Witt 持上げの通常の負巡回語と
+係数の演算を使える。一般の相対 $HH$ が cyclotomic 構造を持つという
+主張はしていない。また、ここでの $\iota$ は環の射であり、
+周期変数 $u$ の像を整数上で $v_T$ に固定することは用いていない。

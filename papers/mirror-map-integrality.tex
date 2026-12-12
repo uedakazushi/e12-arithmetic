@@ -24,6 +24,8 @@ Adolphson--Sperber の完全交叉に対する予想も得る。
 複数の内部格子点がある場合には、各成分の整数係数性を判定する有限手続きを与える。
 さらに固定した素数で全ての対数について整性が成立するかを有限グラフで判定し、
 個々の対数について最初の非整次数の式を与える。
+閉路の重みが非負なら、指定した有理関数の対数について
+整にする最小の正整数冪を有限決定できる。
 十分大きい素数では以後の分母の増大も決定する。
 特別な変数すべての整性から、生成格子での Fano 条件と
 非零の列を持つブロックの指数 $-1$ が従う。
@@ -61,6 +63,11 @@ Cartier 作用素の反復で定数項零の成分に付値を一つずつ得る
 定理\ref{thm:ams-carry-graph}と系\ref{cor:ams-carry-first}では、
 素数を一つ固定し、桁上がりのグラフによって必要な内部点を絞る。
 全ての対数に関する整性は有限回で判定できる。
+定理\ref{thm:ams-carry-finite-rational}と系\ref{cor:ams-carry-finite-power}では、
+閉路の重みが全て非負なら、有理関数一つの対数に対しても
+整性と整にする最小の正整数冪を有限回で決定する。
+\cite[Theorems~2--3]{DelaygueLucas}の階乗比の Lucas 合同との関係は
+系\ref{cor:ams-carry-family}の例で調べる。
 例\ref{exa:ams-carry-235}では個々の成分についても、
 整性が成り立つ素数の集合を $\{2,3\}$ と決定する。
 小さい素数でも一つの非整係数を与えれば、命題\ref{prop:ams-one-bad-prime}により
@@ -81,6 +88,8 @@ Cartier 作用素の反復で定数項零の成分に付値を一つずつ得る
 \input{sections/ams-ct-integral}
 \input{sections/ams-denominator}
 \input{sections/ams-carry-graph}
+\input{sections/ams-carry-finite}
+\input{sections/ams-carry-window}
 
 \section{一つの辺での補正}
 $E_{12}$ の一ブロックの例は $(j-1,-1,-1)$ ($0\le j\le7$)、

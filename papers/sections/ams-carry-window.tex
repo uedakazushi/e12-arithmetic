@@ -1,0 +1,77 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{閉路に仮定を置かない分母の検査}
+\label{subsec:ams-carry-window}
+
+有理関数 $h$ に対しては、閉路の重みが負になり得る場合にも、
+分母の上界から一定の幅に入る係数を一括して検査できる。
+$\alpha\ne0$ に対し
+$j(\alpha)=\lfloor\log_\ell(\max_i\alpha_i)\rfloor$ と置く。
+
+\begin{proposition}[分母の上界に近い係数の有限検査]
+\label{prop:ams-carry-window}
+$X$ は Laurent 変数 $x$ と変数 $\mathbf y$ の有理式で、
+分子は $A$ に属する多項式、分母は $1+JA$ に属する多項式とする。
+前節と同じ有理関数 $h$ について
+$T=\operatorname{CT}(X\log h)$ と置く。
+任意の固定した $M\ge1$ に対して
+\[
+ \alpha\longmapsto
+       \ell^{j(\alpha)}[\mathbf y^\alpha]T\bmod\ell^M
+\]
+は有限オートマトンで計算できる。原点での出力は零とする。
+従って出力が非零となる指数が無限個あるかどうかも判定できる。
+\end{proposition}
+\begin{proof}
+$\Phi=\log h-\ell^{-1}\log h^\sigma(x^\ell)$ は整で
+$\mathbf y$ の定数項が零だから、変数進に
+\[
+ \log h=\sum_{k\ge0}\ell^{-k}\Phi(x^{\ell^k},\mathbf y^{\ell^k})
+\]
+である。$\mathbf y^\alpha$ の係数を取り $\ell^{j(\alpha)}$ を掛けると、
+法 $\ell^M$ では $0\le j(\alpha)-k<M$ の項だけが必要になる。
+$\alpha=a+\ell^k c$、$0\le a_i<\ell^k$ と書く。
+$X$ から変数 $\mathbf y$ の下位 $k$ 桁を $a$、
+$x$ の下位 $k$ 桁を零と指定して抽出したものを $X_{a,k}$ とすると、
+この項の寄与は
+\[
+ \ell^{j(\alpha)-k}
+      [\mathbf y^c]\operatorname{CT}(X_{a,k}\Phi)
+\]
+である。定理\ref{thm:ams-carry-finite-rational}の最後の
+有理式の計算より、$X_{a,k}$ は法 $\ell^M$ で有限通りである。
+また $c$ は高々 $M$ 桁である。
+従って最上位の桁の組が零でない表示を下から読み、
+最後の $M$ 桁とその直前までの抽出結果を保持すれば、
+必要な全ての項が有限通りのデータから計算できる。
+最後の桁の組が零でないという条件も有限個の状態で確認できる。
+非零出力で終わる任意に長い入力が存在することは、
+初期状態から非零出力に至る道の途中で閉路を通れることに等しい。
+\end{proof}
+
+\begin{corollary}[正の整数冪でも消えない分母]
+\label{cor:ams-carry-window-power}
+$V=\ell T_0P_0^\sigma-P_0T_0^\sigma$ と置く。
+ある $M$ に対して前命題の $T$ を $V$ に替えた出力が
+無限個の指数で非零なら、$E=\exp(T_0/P_0)$ の
+どの正の整数冪も $\ell$ 進整数係数にならない。
+\end{corollary}
+\begin{proof}
+$V$ は二組の Laurent 変数を使えば前命題の形の二項の差なので、
+両者のオートマトンを並行して用いればよい。
+仮定の下で $V$ の係数の付値には下界がない。
+一方、$E^a$ が整なら $(E^a)^\ell/(E^a)^\sigma$ の対数を取ると
+$aV\in\ell R$ となり矛盾する。
+\end{proof}
+
+例として先の二ブロック $(1,2),(-1)$ で第二成分の真の補正を考える。
+$r_3=0$ で $P_0=1$ となり、$n=\ell^k-1$ ($k\ge1$) とすれば
+$[\left(tz_1^2\right)^n]V$ は
+$\ell(-1)^{n-1}/(n\binom{2n}{n})$ となる。
+実際 $\ell\nmid n$ であり、各 $1\le j\le k$ について
+$\lfloor2n/\ell^j\rfloor-2\lfloor n/\ell^j\rfloor=1$ だから
+$\operatorname{ord}_\ell\binom{2n}{n}=k$ である。
+$\ell^k\le 2n<\ell^{k+1}$ より $M=2$ で上の非零出力が無限回得られる。
+従ってこの一成分は全ての素数に対し正の整数冪を取っても非整である。
+
+この検査では $M$ を固定する。各 $M$ で非零出力が有限個であることから、
+元の級数の分母が有界であることや整性が従うとは主張しない。

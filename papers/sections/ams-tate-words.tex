@@ -1,0 +1,300 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{固定格子の巡回語と法 \texorpdfstring{$p$}{p} の Tate 対角}
+\label{subsec:ams-tate-words}
+
+\S\ref{subsec:ams-cyclotomic}の $R,W,T,\mathcal C,X$ を用い、
+$b$ は補題\ref{lem:ams-tp-orientation}で規格化する。
+$M=X\otimes_T HR$ とし、$HH,HC^-,HP$ は以下
+$M,M^{h\mathbb T},M^{t\mathbb T}$ を表す。
+すなわち $\mathcal C/R$ の相対理論のうち十二評価の核を取る。
+$|u|=-2$ とし、$HP_0$ から de Rham への写像を
+定理\ref{thm:ams-hp-middle}の $\kappa$ とする。
+
+\begin{lemma}[二つの中間商の還元]\label{lem:ams-tp-hp-middle}
+係数の自然な射 $TP_*(R)\to HP_*(R/R)$ で
+$b\mapsto u^{-1}$、従って $TC^-_*(R)\to HC^-_*(R/R)$ で $v_T\mapsto u$
+である。さらに次の図式は可換である。
+\[
+ \begin{array}{ccc}
+ TP_0(X)&\longrightarrow& HP_0\\
+ \downarrow\wr&&\downarrow\wr\,\kappa\\
+ H&\longrightarrow&H/p= M_{\mathrm{dR}}^\perp(Y_R/R).
+ \end{array}
+\]
+左縦射は式\eqref{eq:ams-cyclo}の同型、下段は結晶から de Rham への還元である。
+\end{lemma}
+\begin{proof}
+まずスキームの比較射 $TP\to HP$ の第零商を調べる。
+$R$ 上滑らかなアフィン開で準正則半完全 $R$ 代数 $E$ に降下する。
+両濾過はそこで二倍速の Postnikov 濾過である
+\cite[Theorems~1.12, 1.17]{BMSIntegral}。
+相対 $HP$ 側でこれが補題\ref{lem:ams-hp-two-filtrations}の濾過であることは
+\cite[Remark~1.2(i)]{AntieauCyclic}による。
+ここで $R$ は完全なので $L_{R/\mathbf F_p}=0$ であり、
+$\mathbf F_p$ から $R$ への変更で相対 $HH$ も導来 de Rham も変わらない。
+実際、前者は HKR の各商で、後者は Hodge 完備化なら Hodge の各商で、
+完備化前なら尽くす共役濾過の各商で余接複体の推移性を適用できる。
+円周作用付き $HH$ の比較は自然な商写像である。
+
+$E$ 上の第零商は
+\[
+ \pi_0 TP(E)=\widehat A_{\mathrm{crys}}(E)
+ \longrightarrow
+ \pi_0 HP(E/\mathbf F_p)=\widehat{L\Omega}_{E/\mathbf F_p}
+\]
+で、左は Nygaard 完備化、右は Hodge 完備化である。
+この射は通常の法 $p$ 還元である
+\cite[Propositions~5.15, 8.12, Theorems~8.14, 8.17]{BMSIntegral}。
+実際、これらの同定に使う $\pi_0 TC^-\to\pi_0 HC^-$ からの比較で、
+両縦の $\mathrm{can}$ は第零商で同型である。
+右辺の形式への同定は HKR の交代和を用い、微分は $d$ である。
+
+結晶の同定の整合性を補う。
+\cite[Theorem~5.2, Construction~7.6]{BSPrisms}の結晶比較を
+滑らかな代数から左 Kan 延長すると、第零商の比較に使う完備化前の
+$\sigma_W^*\Delta_{E/W}$ は導来結晶複体である。
+基底 $\mathbf F_p$ から $R$ への比較は導来 $p$ 還元で上記の
+導来 de Rham の同型だから同型である。
+$\mathbf F_p$ 上では滑らかな場合の結晶と de Rham--Witt の比較を
+同じく延長し、\cite[Theorem~8.14, Remark~8.15]{BMSIntegral}により
+$A_{\mathrm{crys}}(E)$ を得る。
+ここから絶対 BMS への射は定理\ref{thm:ams-bms-nygaard}の線型化した射と一致する。
+実際、$E^\flat$ は完全なので、その上では一回の捻りの後で
+ともに $W(E^\flat)$ 上の恒等である。
+自然性でこの環の像が一致し、標的が $p$ 捩れを持たないので
+PD 包絡上でも一致する。両射とも $p$ 進連続である。
+これにより第零商を降下した射は結晶から de Rham への通常の還元となる。
+滑らかな開では形式次数が有界で、Hodge 完備化の影響はない。
+
+係数で $b\mapsto d u^{-1}$ と書く。$b$ は $\mathbf F_p$ から取ったので
+$d\in\mathbf F_p^\times$ である。
+$\mathbf P^1_{\mathbf F_p}$ 上で
+$b^{-1}(1-\operatorname{ch}_T(\mathcal O(-1)))$ の第零商は
+$c_1^{\mathrm{crys}}(\mathcal O(1))$ である。
+対象関手と還元の自然性により、その像の第零商は
+補題\ref{lem:ams-hp-ch-one}から $d^{-1}c_1^{\mathrm{dR}}(\mathcal O(1))$
+である。従って $d=1$ である。
+$b$ 倍と $u^{-1}$ 倍で第零商から第一商の比較も得られる。
+$Y_R$ で評価の核は第一段に入り、第一商への射が両縦射を与える。
+各商が偶数次だけなので、これで所要の図式を得る。
+定理\ref{thm:ams-hp-middle}の計算はこの基底でも使える。
+実際、Hodge 各群は有限射影で任意の基底変更と両立し、
+開被覆と固定次数での濾過はいずれも有限である。
+\end{proof}
+
+\paragraph{整数の語の選択.}
+系\ref{cor:ams-intrinsic-frame}の適用基底から特殊化する。
+以下、対数微分は全て特殊化の前に行う。
+$\eta=\tau^{-1}\Omega_W$ に対応する $z\in HC^-_2$ は $uz$ が
+$\kappa$ で $\eta$ に移るものとする。
+$T_\lambda=u\nabla_\lambda^{\mathrm{GGM}}$ として、次の三組を取る。
+\[
+ \begin{array}{c|c|c}
+  a & g_a\in HC^-_{2a-2}&\kappa(u^{a-1}g_a)\\ \hline
+  2&z& f'\\
+  1&-T_\lambda z &v'(l_\lambda)\\
+  0&-T_\alpha T_\beta z&e'
+ \end{array}
+\]
+中央では $l_\lambda$ が $M_X$ の整基底を動き、下段では
+$l_\alpha\cdot l_\beta=1$ とする。右列は定理\ref{thm:ams-horizontal}と
+同系から従う。組の各項を $g_{a,i}$ と書き、
+$h_{a,i}=u^{a-1}g_{a,i}\in HP_0$ とする。
+$HH$ への像を $\bar g_{a,i}$ とすれば、
+$P_\lambda=-b^{1|1}(D_\lambda\mu\mid-)$、$z_0=z\bmod u$ により
+順に $z_0,-P_\lambda z_0,-P_\alpha P_\beta z_0$ である。
+$z_0$ から $z$ を得るには $b_{\mathrm{Hoch}} z_j=-Bz_{j-1}$ を解く。
+奇数次の消滅により解があり、$HH_{>2}=0$ により類は一意である。
+この記述には負巡回 $\mathrm{OC}$ の高次項を使わない。
+
+\begin{theorem}[固定類と二つの制限]\label{thm:ams-tate-words}
+$R\ne0$ は連結とし、上の特殊化を取る。
+\begin{enumerate}
+\item $L_a$ で右列の結晶基底に対応する元 $\ell_{a,i}$ の
+$TC^-\to HC^-\to HH$ での像はそれぞれ $g_{a,i},\bar g_{a,i}$ である。
+従って $HH_{2a-2}$ 内の固定格子の還元はちょうど
+$\bigoplus_i\mathbf F_p\bar g_{a,i}$ となる。
+\item $a\in\Z$、$m=2a-2$ とする。
+$TC^-_m(X)$ の二つの自然な射が同型
+\[
+ TC^-_m(X)/p \ \xrightarrow{\ \sim\ }\
+ HC^-_m\times_{HH_m}\pi_m X
+\]
+を誘導する。右辺の組 $(y,x)$ に、同じ群への次の二つの値を対応させる。
+\[
+ \begin{aligned}
+ r(y)&\colon HC^-_m\longrightarrow HP_m\longrightarrow\pi_m(M^{tC_p}),\\
+ \delta(x)&\colon\pi_m X\xrightarrow{\ \varphi_p\ }\pi_m(X^{tC_p})
+                                  \longrightarrow\pi_m(M^{tC_p}).
+ \end{aligned}
+\]
+ここで $r,\delta$ はそれぞれ $\mathrm{can},\varphi$ の法 $p$ での表示であり、
+$r(y)=\delta(x)$ となる組はちょうど $L_a/p$ の像である。
+$a\notin[0,2]$ ではこれを零とする。
+\item $\pi_m(M^{tC_p})$ を制限 $HP_m\to\pi_m(M^{tC_p})$ の逆と
+$u^{a-1}$ 倍で $HP_0$ に移すと、二つの像はそれぞれ
+\[
+ \mathcal F^a=\bigoplus_{c\ge a,i} R h_{c,i},\qquad
+ \mathcal D_a=\bigoplus_{c\le a,i} R h_{c,i}.
+\]
+これらは $\kappa$ で Hodge 濾過と共役濾過になる。
+$\bar g\in HH_m$ を任意に $x\in\pi_m X$ に持ち上げて $\delta$ を取り、
+$\mathcal D_{a-1}$ を法とする射は
+\[
+ \mathcal F^a/\mathcal F^{a+1}=HH_m\longrightarrow
+ \mathcal D_a/\mathcal D_{a-1},\qquad
+ \sum_i t_i\bar g_{a,i}\longmapsto \sum_i t_i^p h_{a,i}
+                           \pmod{\mathcal D_{a-1}}
+\]
+である。特にこの写像は線型化すると同型である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$\mathrm{can}(\ell_{a,i})$ を $b^{1-a}$ 倍して $TP_0(X)$ に入れると、
+中間商には表の右列の結晶基底が得られる。
+前補題を使うと $HP_0$ での像は $h_{a,i}$ である。
+$HC^-_m\to HP_m$ は単射なので (1) が従う。
+この単射は系\ref{cor:ams-cyclotomic-reduction}と
+定理\ref{thm:ams-cyclotomic-split}からも分かる。
+
+$M$ は円周作用付き $HR$ 加群であり、
+\cite[Lemma~IV.4.12]{NSCyclotomic}から
+$M^{tC_p}\simeq M^{t\mathbb T}\otimes_{\Z^{t\mathbb T}}\Z^{tC_p}$ である。
+$\Z^{tC_p}=\Z^{t\mathbb T}/p$ と $HP_{\mathrm{odd}}=0$ により、
+制限は全ての偶数次で同型である。奇数次での同型は使わない。
+$X$ から $M$ への射の自然性により
+$TP(X)\to X^{tC_p}\to M^{tC_p}$ は
+$TP(X)\to HP\to M^{tC_p}$ と一致する。
+また $\varphi$ は $\varphi_p$ の残余円周に関するホモトピー固定点であり、
+$TP(X)\to X^{tC_p}$ はその固定点を忘れる射である
+\cite[Lemma~II.4.2]{NSCyclotomic}。
+従って表示した二つの値は同じ標的で比較できる。
+完全体上の Tate 構成の比較については
+\cite[Propositions~2.12--2.15]{MathewDegeneration}も参照されたい。
+
+具体的に $s\in\pi_2 T$ を $u_T$ の像、$x_{c,i}\in\pi_{2c-2}X$ を
+$\ell_{c,i}$ の像とする。
+定理\ref{thm:ams-cyclotomic-split}の直和同値をこれらの生成元で取る。
+係数上で
+\[
+ TC^-_*(R)/p=R[u_T,v_T]/(u_Tv_T)
+       \ \simeq\ R[u]\times_R R[s]
+\]
+である。二つの射はそれぞれ $u_T$ を零にし $v_T$ を $u$ に、
+$v_T$ を零にし $u_T$ を $s$ に送る。この式を各直和因子で使えば
+(2) のファイバー積を得る。従って $(y,x)$ は一意に
+\[
+ y=\sum_{c\ge a,i}t_{c,i}u^{c-a}g_{c,i},\qquad
+ x=\sum_{c\le a,i}w_{c,i}s^{a-c}x_{c,i},\qquad
+ t_{a,i}=w_{a,i}
+\]
+と書ける。存在しない添字の条件は空とする。
+$\varphi(u_T)=b$ と各 $\ell_{c,i}$ が固定類であることから、
+$HP_0$ に移した二つの値は
+\begin{equation}\label{eq:ams-tate-words}
+ \sum_{c\ge a,i}t_{c,i}h_{c,i},\qquad
+ \sum_{c\le a,i}w_{c,i}^{\,p}h_{c,i}
+\end{equation}
+である。一致には $c\ne a$ の全係数が零で、
+$t_{a,i}^p=t_{a,i}$ が必要十分である。完全性と連結性から
+これらは $\mathbf F_p$ の元で、全て固定類に持ち上がる。
+ここでは $TC(X)/p$ のホモトピー群に代えて
+$\pi_m TC(X)$ 自体の還元を求めた。
+(3) の像と商の式も同時に従う。
+Hodge 濾過との一致は定理\ref{thm:ams-hp-middle}、
+共役濾過との一致は系\ref{cor:ams-nygaard-conjugate}による。
+\end{proof}
+
+\paragraph{二つの鎖模型.}
+$\delta$ の標的には通常の語を使える。
+実際、標識付き圏の平坦な dg 模型で cyclic nerve を $p$ 重に細分し、
+$C_p$ に $p$ 個のブロックを巡回させる。
+絶対側の一つの語の写像スペクトルの smash 積を $U$ と書く。
+$\delta$ は各単体で
+\[
+ U\longrightarrow(U^{\wedge p})^{tC_p}
+   \longrightarrow
+ \bigl(\text{$p$ 個のブロックを $HR$ 上でテンソルした語}\bigr)^{tC_p}
+\]
+を用い、実現から実現の Tate 構成への自然な射を施して得られる
+\cite[Construction~2.5]{MathewDegeneration}。
+第一射は Tate 対角で、第二射が係数の商である。
+ここで射影は実現後に取ればよい。自然性により十二評価の核に制限できる。
+$C_p$ 作用付きの相対鎖に移った後には、
+標準切断で次数 $[-2,2]$ の鎖に替えられる。
+全圏の $HH$ でもこの範囲以外の群が消えるからである。
+この有界鎖では Tate 構成に $R[C_p]$ の両側無限の完全分解
+\[
+ \cdots\xrightarrow{1-\gamma}R[C_p]
+ \xrightarrow{1+\gamma+\cdots+\gamma^{p-1}}R[C_p]
+ \xrightarrow{1-\gamma}R[C_p]\longrightarrow\cdots
+\]
+からの Hom を使える。$\gamma$ は生成元である。
+実際、通常の自由分解とその双対をノルムでつないだもので、
+その Hom はホモトピー軌道から固定点へのノルムの余ファイバーを計算する。
+各全次数では有限個の行だけが残る。
+この有界性は標的についてであり、絶対側の Tate 対角を
+通常の語の $p$ 回反復で置き換えることはしていない。
+
+\begin{corollary}[通常の語で計算する半線型写像]\label{cor:ams-tate-word-lift}
+$0\le a\le2$、$m=2a-2$ とする。
+$\bar x\in HH_m$ に対し、$\delta(x)\in\operatorname{im}r$ となる
+$\pi_m X$ への持上げ $x$ が一意に存在する。
+このとき
+\[
+ \mathfrak C_a:HH_m\longrightarrow HC^-_m,\qquad
+ \bar x\longmapsto r^{-1}\delta(x),\qquad
+ \mathfrak C_a\Bigl(\sum_i t_i\bar g_{a,i}\Bigr)=\sum_i t_i^p g_{a,i}.
+\]
+この演算は $S/p$ 上、また開変数では $A/p$ 上の相対巡回鎖で
+Frobenius 半線型な鎖写像として、鎖ホモトピーを除いて定義できる。
+$g_{a,i}$ の計算には $u^3$ を法とする語で足りる。
+\end{corollary}
+\begin{proof}
+式\eqref{eq:ams-tate-words}で $w_{a,i}=t_i$ とし、
+$c<a$ の全ての $w_{c,i}$ を零にすることが必要十分である。
+$\delta$ の係数の $p$ 乗は単射で、$r$ も単射なので主張の式を得る。
+
+特殊化前の環で、通常の Hochschild 鎖から
+$\bar g_{a,i}$ の座標を取る鎖写像を $\lambda_{a,i}$、
+$g_{a,i}$ を表す負巡回サイクルを $G_{a,i}$ とする。
+必要なら十二評価の核への射影を先に行う。
+座標は具体的に反転と対角評価を使い、次数の和が零となる
+$\bar g_{2-a,j}$ との対を並べ、その対の行列を逆にすればよい。
+これは $\kappa$ での交点行列の $(-1)^a$ 倍である。
+実際、周期次数零への移動で第一変数に $u^{a-1}$ を掛けると
+反転により $(-1)^{a-1}$ が出て、評価の負が交点対である。
+行列は単模である。
+
+通常の鎖の変数を $\xi$ とすれば求める式は
+\[
+ \xi\longmapsto \sum_{a,i}\lambda_{a,i}(\xi)^p\,G_{a,i}.
+\]
+座標写像は対応する次数以外で零とする。
+鎖レベルの選択には定理\ref{thm:ams-integral-negative}または
+命題\ref{prop:ams-pd-word-homotopies}の証明の収縮を用いる。
+すなわち通常の語は有限射影なホモロジーに収縮し、
+各座標は鎖写像として取れる。線型化のため Frobenius に沿って
+引き戻してもこの収縮は残る。従って同じホモロジー写像を誘導する
+二つの選択は鎖ホモトピックである。
+$HC^-_{m+6}=0$ と奇数次の消滅から
+$HC^-_m\to H_m(CC^-/u^3)$ は同型である。
+$T_\lambda$ は $u$ の次数を下げないので、
+$z_0,z_1,z_2$ と積の微分・挿入だけで右辺の類を求められる。
+基底変更ではまず有限商で移す。
+
+この式は完全化の前から定義され、完全な基底への引戻しが
+上の二つの制限で定まる演算と一致する。
+$S/p$、$A/p$ とも被約で完全化に単射であり、
+二つの有限自由加群の間の線型化された射はそこでの値で一意に決まる。
+この降下は相対巡回鎖への演算に関するもので、
+完全化前の絶対 $\mathrm{THH}$ の分解を要しない。
+\end{proof}
+
+開変数で定理\ref{thm:ams-horizontal-oc-words}の $Q_{\mathrm h}$ を使うと、
+$g_{2},g_{1,i},g_0$ は順に $1,l_i,-\mathrm{pt}$ に移る。
+従って $\mathfrak C_a$ はこの部分の通常のコホモロジー類の各係数を
+$p$ 乗し、そのまま負巡回の定数項に置く演算になる。
+$z$ の符号を反対にすると三組の符号は同時に変わるが、
+$\mathfrak C_a$ は変わらない。この演算だけで補正前の
+open--closed の共通符号は判別できない。

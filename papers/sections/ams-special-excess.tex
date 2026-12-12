@@ -1,0 +1,170 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{整モデル上の指定した枝と超特異部分の過剰交叉}
+\label{subsec:ams-special-excess}
+
+Howard--Madapusi \cite[Definition~5.1.3, Remark~5.1.4, Theorem~6.2.1]{HMSpecial}
+は直交Shimura多様体の整モデルで特殊自己準同型を指定し、
+導来交叉から補正したサイクル類とその生成級数の保型性を扱う。
+ここでは$M$標識付きK3でPicard類そのものを指定し、
+非被約な超特異部分との交叉に現れる各次数のTorと
+過剰法束を求める。Shimura模型の全サイクルへの押出しは扱わない。
+
+\paragraph{任意個の式の局所計算.}
+系\ref{cor:ams-special-length}の記号を使い、
+$\lambda_1,\ldots,\lambda_n$が$\Lambda$を生成するとする。
+$t=\dim T$と置き、
+\[
+ h=s-1+w+e',\qquad c=n-t+6-h,\qquad
+ D=C/(b_{\lambda_1},\ldots,b_{\lambda_n})
+\]
+とする。ここで$h$は交叉の記述に必要な高さ方程式の本数である。
+$h\le6$であり、$n>0$なら$c\ge1$である。
+
+\begin{proposition}[局所Koszulホモロジー]\label{prop:ams-special-koszul}
+$C$上で$n$本の持上げ方程式のKoszul複体を$K$とすれば、
+非標準的な次数付き代数の同型
+\[
+ H_*(K)\simeq\bigwedge_D^* D^c
+\]
+がある。各成分の生成点での$H_i(K)$の長さは
+$\binom ci\prod_{j=0}^{e'-1}(1+p^j)$である。
+さらに$T$の基底に写る$t$個の類を選ぶと、標数$p$の周囲の正則局所環$R$で
+交叉のイデアルは、それらの持上げ方程式と$a_1,\ldots,a_h$で生成される。
+\end{proposition}
+
+\begin{proof}
+定理\ref{thm:ams-height-local}の座標を用い、$R/I_{s-1}$から
+$R$へパラメータを持ち上げる。$I_6$を
+$a_1,\ldots,a_{s-1}$と、これらの持上げ変数の斉次式
+$f_j=B(Y,\phi^jY)$、$0\le j\le r$で生成する。
+この順の最初の$i$本は$I_i$を生成する。
+定理\ref{thm:ams-special-linear}により全交叉イデアル$J$は
+$I_6$と$t$本の独立な線型式で生成される。
+線型式を消去した後は、系\ref{cor:ams-special-length}の証明から、
+$f_j$のうち$j<w+e'$のものだけで足りる。
+しかも後続の$f_j$は次数が真に大きいので
+$\mathfrak m_R J$に属する。実際、消去後の関係を斉次に取り、
+消去前の差を一次式の正次数係数の結合で書けばよい。
+従って$J$の生成系として$I_h$と選んだ$t$本の持上げ方程式で足りる。
+これは中山の補題による。余次元も
+$10-(s-1+\delta+w)=t+h$だから正則列である。
+
+$I_6$の六本は正則列なので、$K$は$R$上でその六本と$n$本の
+持上げ方程式を並べたKoszul複体に擬同型である。
+このうち$t+h$本を上の正則列に取り、残りの$c$本を
+可逆な行基本変形で零にすれば外積代数を得る。
+生成点での長さは系\ref{cor:ams-special-length}を使う。
+$t>0$なら$2w+e'=2r-t-\delta$から$w+e'\le r$であり、
+$t=0$なら$h=6$である。これで$c$の不等式も従う。
+\end{proof}
+
+\paragraph{算術的な基底と交叉類.}
+$p$を奇素数とし、$X$を$\Z_{(p)}$上の標識付きモジュライ
+$\mathscr P_{M,H}$の有限型エタールチャートとする。
+$\omega$をHodge直線束とし、$\Sigma\hookrightarrow X$を
+標数$p$かつ$I_6=0$で定まる閉部分とする。
+$X$上で$M$に直交する$n\ge1$個のPicard類を順序付きで指定し、
+交点行列を固定する。この空間の有限型エタールチャートを$V$、
+$Z=\Sigma\times_X V$とする。$X,V$はスキームに取る。
+この指定は補題\ref{lem:marked-k3-stack-smooth}の証明と同様に
+相対Picard代数空間の積を用いて行う。
+以下は$Z$の全幾何学的点で$t=n$となる場合を考える。
+特に交点行列の行列式が$p$と素ならこの条件を満たす。
+一点で$t=n$を仮定する場合にも、以下の計算はその点のある近傍で成立する。
+このとき近傍の全点で$t=n$となることは仮定しない。
+
+\begin{theorem}[過剰法束のHodge重み]\label{thm:ams-special-excess}
+$Z$が空でないとする。法$p$の交点行列の階数を$d$とし、
+$e'$は系\ref{cor:ams-special-length}のものとする。
+$h=5-n+(d+e')/2$は一定である。
+$Z$の近傍で$V$は$\Z_{(p)}$上滑らかで相対次元$10-n$であり、
+$Z\hookrightarrow V$は$p,a_1,\ldots,a_h$による正則埋込みである。
+ここで$a_j$は標数$p$での式を局所的に持ち上げて使う。
+過剰法束
+\[
+ E=\operatorname{coker}(N_{Z/V}\longrightarrow N_{\Sigma/X}|_Z)
+\]
+は階数$6-h$であり、その濾過の逐次商は
+$\omega^{p^j-1}|_Z$、$h<j\le6$である。特に
+\[
+ \begin{split}
+ \operatorname{Tor}^{\mathcal O_X}_i(\mathcal O_\Sigma,\mathcal O_V)
+     &\simeq\bigwedge^i E^\vee,\\
+ [\Sigma]^! [V]&=
+ \left(\prod_{j=h+1}^6(p^j-1)\right)
+ c_1(\omega)^{6-h}\cap[Z]\quad\text{in }\operatorname{CH}_{4-n}(Z).
+ \end{split}
+\]
+$[\Sigma]^!$は正則埋込み$\Sigma\hookrightarrow X$の精密Gysin写像である。
+$Z$の近傍で$V\to X$も閉埋込みとして取った場合、左辺は
+$[V]^![\Sigma]=2(p+1)[V]^![\Sigma_{\mathrm{red}}]$と一致する。
+ここでは冪零閉埋込みによるChow群の同一視を使う。
+\end{theorem}
+
+\begin{proof}
+$t=n$なので$\delta=n-d$であり、$2w+e'=2r-2n+d$である。
+$d$が奇数なら$e'=1$である。$d$が偶数なら、
+法$p$の交点行列の非退化商の行列式平方類を$D_T$と書いて
+$(-1)^{d/2}D_T$が非平方のとき$e'=0$、平方のとき$e'=2$である。
+これは系\ref{cor:ams-special-module-length}の判定式に
+$\det(B|_U)=(-1)^r\cdot(\text{非平方元})$を入れたものである。
+従って$e'$と$h$は一定となる。
+
+$X$は相対次元十で滑らかである。
+完備局所環で$V$は$n$本の$b_{\lambda_i}$を課して得られる
+（定理\ref{thm:ams-local-special}）。
+これらの一次項は$C$上で既に独立なので、$V$は$Z$に沿って
+所要の相対次元で滑らかである。
+命題\ref{prop:ams-special-koszul}から$V$上で$Z$を定めるには
+$p$に加えて最初の$h$本で足り、正則列となる。
+$\Sigma$も$X$で$p$と六本による正則埋込みである。
+これらのイデアルの一致と正則性は厳密局所化の完備化で確かめてよい。
+一点での仮定から進めるときには、滑らかさ、有限生成イデアルの一致、
+所定の列の正則性が近傍に広がることを使う。
+
+$N_{\Sigma/X}^\vee$には、まず$p$、次いで$a_j$の順で生成される
+部分束による濾過がある。最初の$h+1$段は
+$N_{Z/V}^\vee$に同型に写る。$a_j$による逐次商は
+$\omega^{1-p^j}$である。実際、形式群の余接直線は
+$(R^2 f_*\mathcal O)^\vee=\omega$であり、
+座標を$t'=u t+O(t^2)$と変えると$I_{j-1}$を法として
+$a'_j=u^{1-p^j}a_j$である。
+よって核$E^\vee$の逐次商が決まる。
+
+局所的には$\Sigma$のKoszul分解を$V$に引き戻し、
+余分な式を零にすればよい。一次ホモロジーから
+$N_{\Sigma/X}^\vee|_Z$への写像はサイクルの係数を$Z$へ制限して得られ、
+この局所表示で核$E^\vee$との同型となる。
+高次は積でその外冪と同一視されるから、これらの同型は貼り合わさる。
+過剰交叉公式\cite[Tags~0FV7, 0FBM]{Stacks}を適用して
+Chow群の式を得る。閉埋込みの場合の対称性は
+\cite[Tag~0FBP]{Stacks}から従う。各成分でArtin不変量五の点が稠密なので、
+定理\ref{thm:ams-height-local}の証明からサイクルとして
+$[\Sigma]=2(p+1)[\Sigma_{\mathrm{red}}]$である。
+\end{proof}
+
+\begin{corollary}[判別式による消滅と捩れの上界]\label{cor:ams-special-torsion}
+同じ仮定で$p\ne3,7$なら上の精密交叉類は整数係数で零であり、
+$G_0(Z)$でのTorの交代和も零である。
+$p=3,7$なら精密交叉類はそれぞれ九倍、七倍で零となる。
+\end{corollary}
+\begin{proof}
+系\ref{cor:critical-discriminant-504}と定理\ref{thm:all-integer-determinant-generator}
+から$F_{504}$は$\omega^{504}$を自明化する。
+$n>0$なので最後の重み$p^6-1$は必ず現れる。
+$p\nmid504$なら$504=8\cdot9\cdot7$の各因子を法として$p^6=1$である。
+従って過剰法束の逐次商の一つが自明となり、最高Chern類も
+$\prod_{j=h+1}^6(1-[\omega^{1-p^j}])\,[\mathcal O_Z]$も消える。
+残る場合は$504/\gcd(504,p^6-1)$がそれぞれ九、七である。
+これは消去整数の上界であり、非消滅を主張しない。
+\end{proof}
+
+例えば標数七の系\ref{cor:ams-height-artin-seven}の点で、
+$U$での像が非零の一類を指定すると$h=5$、独立な二類なら$h=4$である。
+生成点のTorの長さを次数零から並べると、それぞれ$(2,2)$と$(1,2,1)$になる。
+これらの類を七倍したときは$t=0$なので、命題\ref{prop:ams-special-koszul}
+のKoszulホモロジーの長さはそれぞれ$(16,16)$と$(16,32,16)$である。
+後者の計算は七倍後の同時持上げ空間の滑らかさを仮定しない。
+
+\texttt{verify\_e12\_special\_excess.py}では異方的平面を分解した環で
+各Koszul微分の階数を計算し、これらの長さを検算する。

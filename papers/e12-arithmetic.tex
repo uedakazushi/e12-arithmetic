@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.43}
+\author{}\date{2026年12月13日\quad v0.44}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -286,14 +286,21 @@ Todd類の平方根を整係数で仮定しない。
 原始部分の水平性を隣接二根に対する一つの $u^1$ 係数に帰着する。
 定理\ref{thm:ams-horizontal-oc-words}は通常の語から出発して、
 十二標識の定数項を使い、巡回の円板計数に依存せず水平な比較を作る。
-定理\ref{thm:ams-oc-low}ではさらに、出力を一点と補助因子を避ける
+ここで角の向きには注意を要する。弦を時計回りに読むとき、
+切れ目から先頭までの弧にある因子の子だけが $B^{1|1}$ に現れる。
+\S\ref{subsec:ams-oc-scalar}では複比の偏角を正の側で切り、
+一段の面上での通過数から符号も含めて接続の三式を導く。
+定理\ref{thm:ams-oc-low}では、出力を一点と補助因子を避ける
 閉曲面に限り、三族に関する解析と向きの仮定の下で未補正の写像と同定する。
 \cite[\S7]{GSCyclic25}の全次数の角領域の代わりに、
 一次までの円板族と、この族の単模格子を使う。
+定理\ref{thm:ams-oc-sublevel}はさらに、\cite{SchwarzMorse}の交点表示を使い、
+準位集合に適合する Morse 出力のままで全二十四列の比較を得る。
+通常の円板、因子作用と巡回の対は入力である。
 別に\S\ref{subsec:ams-oc-spheres}では、\cite{KwonOh00}の
 単純円板への帰着と\cite{IvashkovichShevchishin99,FrauenfelderZehmisch15}の
 局所コンパクト性・除去可能性を用い、埋込み球面への制限を
-有限範囲で小さい摂動に移せる場合に Chern 類の像を直接求める。
+有限範囲で小さい摂動に移すための二重化を構成し、Chern 類の像を直接求める。
 
 形式群の超曲面公式と単位根の合同には\cite{VlasenkoHW,ZhangFormal}がある。
 定理\ref{thm:ams-brauer-period}は重み付き模型と境界解消で座標を合わせ、
@@ -330,6 +337,19 @@ Nygaard の各段と法 $p^n$ の出力を求める。
 被約成分とその生成点の非被約構造で持ち上がる格子の指数の比は $p^2$ となる。
 定理\ref{thm:ams-cyclotomic-pairing}では射影直線で
 $TP$ の係数を規格化し、標数二を含めて固定格子の整交点対を決める。
+定理\ref{thm:ams-tate-words}では\cite{MathewDegeneration,NSCyclotomic}の
+Tate 対角と制限を使い、固定類の像を構造定数の微分から計算する。
+絶対 $TP$ と Witt 持上げの $HP$ の比較は標数 $p>2$ の完全体上で
+\cite[Theorem~1]{PetrovVologodskyTP}が一般の dg 圏に与えている。
+系\ref{cor:ams-tate-all}とその後の議論では本例の標識を用い、
+標数二を含む完全な基底上で、指定した Witt 持上げの
+相対 Hochschild 鎖から絶対側への円周同変射を構成し、
+周期化と全ての $C_{p^n}$ の Tate 構成を対とともに比較する。
+また直交 Shimura 多様体での\cite{HMSpecial}の導来交叉に関連して、
+定理\ref{thm:ams-special-excess}では指定した Picard 類の独立な枝について
+過剰法束の重みを求める。定理\ref{thm:ams-artin-fitting}は
+\cite{OgusHeight}の Artin 不変量の閉条件を Fitting イデアルで定め、
+その交叉の生成点での長さを計算する。
 
 トーリック鏡の正実周期、$\Gamma$ 格子と消滅サイクル、熱帯的な体積漸近には
 \cite[Theorems~5.7, 6.9--6.10, \S6.6]{IritaniPeriods}、
@@ -376,6 +396,11 @@ Hochschild作用から標構と閉変数を同時に決める。
 定理\ref{thm:ams-carry-graph}と系\ref{cor:ams-carry-first}では、
 \cite{RowlandYassawi}の有理関数の対角級数に対する桁の方法と関連して、
 対数の分母を許す有限グラフを作り、小さい素数でも最初の非整次数を求める。
+定理\ref{thm:ams-carry-finite-rational}と系\ref{cor:ams-carry-finite-power}では、
+閉路の重みが全て非負なら、有理関数一つの対数に対しても
+整性と整にする最小の正整数冪を有限回で決定する。
+\cite[Theorems~2--3]{DelaygueLucas}の階乗比の Lucas 合同との関係は
+系\ref{cor:ams-carry-family}の例で調べる。
 系\ref{cor:ams-as-exponents}は生成格子に関する Fano 条件と非自明なブロックの
 指数 $-1$ を特別な対数解の整性で特徴付ける。
 定理\ref{thm:ams-moment}では、自由な指数による階乗比の整性
@@ -3594,6 +3619,9 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-geometric-transport}
 \input{sections/ams-framed-integral-hms}
 \input{sections/ams-integral-cyclic}
+安定化標点については\cite[Definition~6.2, (27)]{PSrelative}の
+軌道ごとの整数計数を全ての円板で用いる。
+三族の境界での積との両立は\S\ref{subsec:ams-oc-spheres}で確かめる。
 \input{sections/ams-angular-faces}
 \input{sections/ams-primitive}
 \input{sections/ams-hp-middle}
@@ -3632,6 +3660,14 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-cyclotomic-pairing}
 \input{sections/ams-carry-graph}
 \input{sections/ams-oc-small}
+\input{sections/ams-oc-sublevel}
+\input{sections/ams-tate-words}
+\input{sections/ams-tate-lift}
+\input{sections/ams-tate-all}
+\input{sections/ams-special-excess}
+\input{sections/ams-artin-fitting}
+\input{sections/ams-carry-finite}
+\input{sections/ams-carry-window}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -16838,11 +16874,39 @@ arXiv:1711.02802v1 (2017).
 確認箇所：\S\S3.1--3.2、式 (3.1)、Lemma~3.1、Proposition~3.2。
 平滑有限生成基底上の semi-free dg 代数での一次近傍と Getzler の公式の比較。
 
+\bibitem[PV23]{PetrovVologodskyTP}
+Alexander Petrov and Vadim Vologodsky,
+\emph{On the periodic topological cyclic homology of DG categories in characteristic $p$},
+\url{https://arxiv.org/abs/1912.03246v2}.
+参照箇所は Theorem~1, (1.1), Remark~2.8。
+\bibitem[Sch99]{SchwarzMorse}
+Matthias Schwarz,
+\emph{Equivalences for Morse homology},
+\url{https://arxiv.org/abs/math/9905152v1}.
+参照箇所は (4.19), Corollaries~4.12--4.13 とその直後。
+\bibitem[HM25]{HMSpecial}
+B. Howard and K. Madapusi,
+\emph{Kudla's modularity conjecture on integral models of orthogonal Shimura varieties},
+arXiv:2211.05108v2 (2025).
+\url{https://arxiv.org/abs/2211.05108v2}.
+確認箇所：Definition~5.1.3, Remark~5.1.4, Theorem~6.2.1.
+\bibitem[WY03]{WYQuadric}
+K.-i. Watanabe and K.-i. Yoshida,
+\emph{Hilbert--Kunz multiplicity of three-dimensional local rings},
+arXiv:math/0307294v1 (2003).
+\url{https://arxiv.org/abs/math/0307294v1}.
+確認箇所：Definition~1.1.
+\bibitem[Lur17]{LurieHigherAlgebra}
+Jacob Lurie,
+\emph{Higher Algebra}, September 18, 2017,
+\url{https://www.math.ias.edu/~lurie/papers/HA.pdf}.
+参照箇所は Proposition~7.3.3.7、Corollary~7.4.1.28、Remark~7.4.1.29。
 \bibitem[Mat19]{MathewDegeneration}
 Akhil Mathew,
 \emph{Kaledin's degeneration theorem and topological Hochschild homology},
 arXiv:1710.09045v3 (2019).
 \url{https://arxiv.org/abs/1710.09045v3}.
+参照箇所に Construction~2.5, Propositions~2.12--2.15 を含む。
 確認箇所：Constructions~2.3, 2.5、Definition~2.11、\S4.1、Lemma~4.3、Corollaries~4.4--4.5。
 標数零の局所 Artin 環上 smooth proper な圏の絶対周期ホモロジーと閉ファイバー。
 
@@ -17000,6 +17064,7 @@ Benjamin Antieau,
 \emph{Periodic cyclic homology and derived de Rham cohomology},
 arXiv:1808.05246v1 (2018).
 \url{https://arxiv.org/abs/1808.05246v1}.
+参照箇所に Remark~1.2(i) を含む。
 確認箇所：Theorem~1.1(a)--(c)、\S3、特に Definition~3.1 と Lemma~3.2。
 
 \bibitem[HSS17]{HSSCharacter}
@@ -17168,6 +17233,10 @@ Section~10.134, The naive cotangent complex.
 \url{https://stacks.math.columbia.edu/tag/03BE}.
 確認箇所：Lemma 39.23.6 (Tag 03BL), Proposition 39.23.9 (Tag 03BM),
 および同節のノルムの不変性と整性の補題。
+過剰交叉とGysin写像の可換性：
+\url{https://stacks.math.columbia.edu/tag/0FV7},
+\url{https://stacks.math.columbia.edu/tag/0FBM},
+\url{https://stacks.math.columbia.edu/tag/0FBP}.
 Example~49.12.5 (Tag~0BWB): monic代数のdifferent。
 \url{https://stacks.math.columbia.edu/tag/0BWB}.
 Section~10.134 (Tag~00S0): 多項式表示の余接複体。
@@ -17515,7 +17584,7 @@ A. Ogus,
 \emph{Singularities of the height strata in the moduli of K3 surfaces},
 in \emph{Moduli of abelian varieties}, Progr. Math. 195 (2001), 325--343.
 \url{https://math.berkeley.edu/~ogus/preprints/k3strat.pdf}.
-確認箇所：Lemmas~5, 9, pp.~333--335, (1)--(2),
+確認箇所：Lemmas~5, 9, Corollary~10, pp.~333--335, (1)--(2),
 Propositions~11--12, Corollary~13, Proposition~14,
 Theorem~15, Corollary~16, Theorems~17, 19.
 \bibitem[BMS19]{BMSIntegral}
@@ -17523,14 +17592,15 @@ B.~Bhatt, M.~Morrow and P.~Scholze,
 \emph{Topological Hochschild homology and integral $p$-adic Hodge theory},
 Publ. Math. Inst. Hautes \'Etudes Sci. 129 (2019), 199--310,
 \url{https://arxiv.org/abs/1802.03261v2}.
-参照箇所は Theorem~1.12, Lemmas~4.28, 4.30, Proposition~4.31,
-Propositions~6.2--6.3, Theorem~7.2, Definition~8.9, Theorems~8.14, 8.17, \S8.3.
+参照箇所は Theorems~1.12, 1.17, Lemmas~4.28, 4.30, Proposition~4.31,
+Propositions~5.15, 6.2--6.3, Theorem~7.2, Definition~8.9, Proposition~8.12,
+Theorems~8.14, 8.17, Remark~8.15, \S8.3.
 \bibitem[BS22]{BSPrisms}
 B.~Bhatt and P.~Scholze,
 \emph{Prisms and prismatic cohomology},
 Ann. of Math. (2) 196 (2022), 1135--1275,
 \url{https://arxiv.org/abs/1905.08229v4}.
-参照箇所は Corollary~4.12, Theorems~5.2, 6.3, Proposition~7.10,
+参照箇所は Corollary~4.12, Theorems~5.2, 6.3, Construction~7.6, Proposition~7.10,
 Definition~12.1, \S12.4, (12), Theorem~13.1, Definition~15.1, Theorems~15.2--15.3.
 
 \bibitem[BM12]{BMTHH}
@@ -17541,6 +17611,7 @@ Andrew J. Blumberg and Michael A. Mandell,
 Thomas Nikolaus and Peter Scholze,
 \emph{On topological cyclic homology},
 \url{https://arxiv.org/abs/1707.01799v2}.
+参照箇所に Proposition~IV.2.2, Corollary~IV.4.10, Lemma~IV.4.12 を含む。
 \bibitem[AB19]{ABTopological}
 Benjamin Antieau and Daniel Bragg,
 \emph{Derived invariants from topological Hochschild homology},

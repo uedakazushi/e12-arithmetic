@@ -1,0 +1,350 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{一つの有理関数を指定した場合の有限判定}
+\label{subsec:ams-carry-rational}
+
+定理\ref{thm:ams-carry-graph}の右辺は無限個の係数の条件である。
+ここではグラフに関する検査可能な仮定の下で、個々の $h$ についても
+有限判定を与える。$\ell$ は引き続き任意の固定素数とする。
+$h$ は $\mathbf y$ と $x^{\pm1}$ の多項式の商で、
+分子・分母がともに $1+JA$ に属するとする。
+特に二つの鏡写像に使った $h$ と、特別な変数に使った $1-f_i$ を含む。
+
+先のグラフの状態 $s=(m,\delta)$ に
+\[
+ k(s)=|\delta|,\qquad
+ \eta(s)=
+ \begin{cases}
+ 0 & (s=o),\\
+ k(s)-1 & (s\ne o)
+ \end{cases}
+\]
+を対応させる。辺の重みは終点の $\eta$ とし、道の重みは辺の重みの和とする。
+式\eqref{eq:ams-carry-cost}による更新とは別の数である。
+
+\begin{theorem}[閉路の重みと一つの対数の有限判定]
+\label{thm:ams-carry-finite-rational}
+上のグラフの全ての閉路が非負の重みを持つとする。
+各 $m\in S_\ell$ に対し、計算可能な整数 $b\ge0$ があって
+$\ell^b D_m\in R$ となり、任意の $M\ge1$ に対して
+$\ell^b D_m$ の係数を法 $\ell^M$ で出力する有限オートマトンを
+構成できる。入力は各変数の指数を下位から並べた $\ell$ 進の桁の組である。
+従って、指定した $h$ に対する $\exp(T_0/P_0)$ の $\ell$ 進整性と、
+非整なら最初の非整次数を有限回で決定できる。
+\end{theorem}
+
+\begin{proof}
+\emph{二つの定数項の交代積。}
+状態 $s$ と関数 $f\colon\mathbf N^I\to\mathbf Z_\ell$ に対して
+\[
+ G_s[f]=\sum_{a\ge0} f(a) A_\delta(a)x^{m+V(a)}\mathbf y^{L(a)}
+\]
+と置く。特に $G_s[1]=g_s$ である。
+関数 $f$ は $a\equiv a'\pmod{\ell^j}$ なら
+$f(a)\equiv f(a')\pmod{\ell^j}$ を満たすものを用いる。
+Laurent 級数 $X,Y$ に対し
+\[
+ [X,Y]_H=\operatorname{CT}(XH)\operatorname{CT}Y
+            -\operatorname{CT}X\operatorname{CT}(YH),\qquad
+ Z_{s,t}(f,g)=[G_s[f],G_t[g]]_{\log h}
+\]
+と書けば $Z_{(m,0),o}(1,1)=D_m$ である。
+
+辺 $e=(s\xrightarrow{w}u)$ に対して
+$f_e(a)=\rho_e(a)f(w+\ell a)$ と置く。
+ここで $\rho_e$ は式\eqref{eq:ams-carry-unit}の単元である。
+辺 $e'=(t\xrightarrow{w'}v)$ について $g_{e'}$ を同様に定める。
+$\Phi=\log h-\ell^{-1}\log h^\sigma(x^\ell)$ とすると
+\begin{equation}\label{eq:ams-carry-pair}
+\begin{aligned}
+ Z_{s,t}(f,g)
+  &=[G_s[f],G_t[g]]_\Phi\\
+  &\quad+\sum_{e,e'}\ell^{k(u)+k(v)-1}
+       \mathbf y^{L(w+w')}\bigl(Z_{u,v}(f_e,g_{e'})\bigr)^\sigma .
+\end{aligned}
+\end{equation}
+実際、$\log h=\Phi+\ell^{-1}\log h^\sigma(x^\ell)$ とし、
+後者の項で二つの定数項の双方に先の桁分解を適用した。
+この式では $w+w'$ の異なる表示の寄与を全て加える。
+
+$u=v$ ではさらに $\ell$ が一つ得られる。
+$f_e,g_{e'}$ はそれぞれ法 $\ell$ で定数であるから、
+$N(F)=(F-F(0))/\ell$ と書いて
+\begin{equation}\label{eq:ams-carry-pair-gain}
+ Z_{u,u}(f_e,g_{e'})
+ =\ell Z_{u,u}(N(f_e),g_{e'})
+    +\ell f_e(0) Z_{u,u}(1,N(g_{e'}))
+\end{equation}
+となる。これは交代性による。新しい関数も前述の合同を満たす。
+実際、
+\[
+ N(f_e)(a)=
+ \rho_e(a)\frac{f(w+\ell a)-f(w)}{\ell}
+       +f(w)\frac{\rho_e(a)-\rho_e(0)}{\ell}
+\]
+に式\eqref{eq:ams-carry-unit}を用いればよい。
+
+\emph{分母の有界性。}
+状態対 $(s,t)$ から $(u,v)$ への辺に
+\[
+ \beta(u,v)=k(u)+k(v)-1+\mathbf1_{u=v}
+\]
+を与える。$\beta(u,v)\ge\eta(u)+\eta(v)$ なので
+状態対のグラフにも負の重みの閉路はない。
+出発点 $((m,0),o)$ から到達可能な各状態対への道の最小重みを
+$d(s,t)$ とし、$b=-\min d(s,t)$ と置く。
+出発点での最小重みは零であり、単純な道を調べればこれらは計算できる。
+式\eqref{eq:ams-carry-pair}に式\eqref{eq:ams-carry-pair-gain}を施して
+\[
+ Y_{s,t}(f,g)=\ell^{b+d(s,t)}Z_{s,t}(f,g)
+\]
+の関係式に書き換えると、右辺第一項の倍率は
+$\ell^{b+d(s,t)}$、各遷移の倍率は単元または整係数を除き
+$\ell^{d(s,t)+\beta(u,v)-d(u,v)}$ となる。
+いずれの指数も非負である。
+$\Phi$ は整であり、全ての $Y$ は定数項零である。
+従って右辺の $\sigma$ によって正の次数が少なくとも $\ell$ 倍になることから、
+全次数の帰納法で全ての $Y$ が整となる。
+特に $\ell^bD_m$ は整である。
+
+\emph{関数の有限個のデータ。}
+式\eqref{eq:ams-carry-pair-gain}で $\ell$ による除算が繰り返されるので、
+$f$ の値を法 $\ell^M$ で記憶するだけでは十分でない。
+標準基底 $e_i$ に対し、次の差商も記憶する。
+\[
+ \partial_{i,j} f(a)=
+       \frac{f(a+\ell^j e_i)-f(a)}{\ell^j}
+       \qquad (j\ge0).
+\]
+以下、関数と差商の値を法 $\ell^M$ で扱う。
+使用する関数では $\partial_{i,j}f(a)$ は $j\ge M$ で
+$j$ に依存しなくなることを示す。
+従って値と $0\le j\le M$ の差商だけを記憶すればよい。
+上の合同によりこれらは $a\bmod\ell^{2M}$ で定まる。
+
+まず $\rho_e$ と $N(\rho_e)$ について確かめる。
+$J(n)$ は先の証明の $\ell$ の倍数を除いた階乗とし、
+$H^*(n)=\sum_{1\le r\le n,\,\ell\nmid r}1/r$ と置く。
+$Q=\ell^{j+1}$ に対して
+\[
+ \frac{J(n+Q)}{J(n)J(Q)}
+   =\prod_{\substack{1\le r\le n\\\ell\nmid r}}
+       (1+Q/r)
+   \equiv1+QH^*(n)\pmod{Q^2}.
+\]
+$i$ がブロック $I_c$ に属するとし、
+$A_c=\delta_c+n_c(w)+\ell n_c(a)$、$B_i=w_i+\ell a_i$ と置く。
+$a$ に $\ell^j e_i$ を加えると $\rho_e$ の分子と分母で
+それぞれこの引数だけが $Q$ 増える。従って
+\[
+ \partial_{i,j}N(\rho_e)(a)
+  \equiv \rho_e(a)\bigl(H^*(A_c)-H^*(B_i)\bigr)
+                         \pmod{\ell^{j+1}}.
+\]
+これで両関数について所望の安定性が得られた。
+
+定数関数はこの性質を持ち、和と積も同様である。
+積では
+\[
+ \partial_{i,j}(fg)
+   =f\partial_{i,j}g+g\partial_{i,j}f+
+                       \ell^j(\partial_{i,j}f)(\partial_{i,j}g)
+\]
+を使う。さらに $D_w f(a)=(f(w+\ell a)-f(w))/\ell$ と置くと、
+$\partial_{i,j}D_w f(a)=\partial_{i,j+1}f(w+\ell a)$ である。
+$D_w f$ 自身の値は $w$ から $w+\ell a$ へ
+$\ell e_i$ ずつ進む際の $\partial_{i,1}f$ の和で計算できる。
+従って安定性は $D_w$ でも保たれ、有限データだけで更新できる。
+$f_e=\rho_e(f(w)+\ell D_w f)$ および先の $N(f_e)$ の表示から、
+初期関数 $1$ より生ずる全ての関数で主張が示された。
+以上により、法 $\ell^M$ で状態対と二関数のデータは有限通りである。
+
+\emph{オートマトンの構成。}
+法 $\ell^M$ で $G_s[f]$ は分母の $\mathbf y$ 定数項が一の有理式として
+計算できる。実際、$G_s[1]$ の各 $r_i$ に
+$(\mathbf Z/\ell^M\mathbf Z)^I$ の対応する群元を掛けて群環で計算する。
+逆数を取る行列は定数項が単位行列なので、行列式を分母にすればよい。
+群元の成分ごとに取り出して $f(a\bmod\ell^M)$ を重みとして加えれば
+所望の有理式となる。
+また $h^\ell/h^\sigma(x^\ell)=1+\ell V$ と書けば $V$ は整な有理式で、
+$\Phi=\sum_{n\ge1}(-1)^{n-1}\ell^{n-1}V^n/n$ は
+法 $\ell^M$ で有限和に切れる。
+よって各関係式の右辺第一項は、二組の Laurent 変数について有理式の定数項である。
+
+このような定数項の係数列は、法 $\ell^M$ で任意に桁を取り出して得られる
+係数列が有限通りであり、実際に列挙できる。
+\cite[Theorem~2.1]{RowlandYassawi}の計算をこの場合に述べる。
+$Q$ を分母として $A/Q^{\ell^{M-1}}$ の形に書き、
+$Q^{\ell^M}\equiv Q(x^\ell,\mathbf y^\ell)^{\ell^{M-1}}\pmod{\ell^M}$
+を用いる。$\mathbf y$ の桁 $a$ を指定する作用素
+\[
+ \Lambda_a\Bigl(\sum_c u_c\mathbf y^c\Bigr)
+        =\sum_c u_{\ell c+a}\mathbf y^c,\qquad 0\le a_i<\ell
+\]
+を定数項に施すには、分子を $AQ^{(\ell-1)\ell^{M-1}}$ に替えて、
+$\mathbf y$ では桁 $a$、Laurent 変数では全て桁零を取り出し、
+分母を元に戻せばよい。分子の各変数の指数の絶対値の上界は
+定数を加えてから $\ell$ で割られるので、有界に保たれる。
+従って有限環上での候補は有限である。
+
+最後に、法 $\ell^M$ の全ての $Y$ と、それらに有界な次数の
+$\mathbf y$ 単項式を掛けたもの、および上の第一項に同じ単項式を掛けて
+桁抽出を反復したものを考える。これらの張る有限加群は
+単項式の次数の上界を十分大きく取れば全ての $\Lambda_a$ で保たれる。
+実際 $\mathbf y^c Y$ に対して関係式を代入した後の遷移項は
+$\mathbf y^{c+L(w+w')}Y'^\sigma$ の整係数倍であり、
+桁抽出後の指数は成分ごとに $\lfloor(c+L(w+w'))/\ell\rfloor$ 以下となる。
+有限データが一致するものは右辺第一項と全遷移が一致するため、
+全次数についての帰納法で $Y$ も一致する。
+よってこの加群の生成元の形式的な線型結合を状態として、
+桁ごとに更新し、最後に定数項を出力すればよい。
+各 $Y$ の定数項は零であり、その他の定数項は有理式から読める。
+
+$M=b+1$ として到達状態の全出力が零かを確認すれば、
+$D_m\in\ell R$ かどうかが分かる。零でなければ係数を次数順に調べれば
+有限回で $d_\ell(m)$ が得られる。
+定理\ref{thm:ams-carry-graph}と系\ref{cor:ams-carry-first}によって
+主張が従う。後者で値が有限なら既知の上界を超える長さの道は不要である。
+\end{proof}
+\begin{corollary}[整数係数にするための最小の正の冪]
+\label{cor:ams-carry-finite-power}
+定理\ref{thm:ams-carry-finite-rational}の閉路の仮定を置く。
+状態対の出発点を $(o,o)$ に替えて計算した $b$ を $b_0$ と書くと、
+任意の $h\in1+JA$ について $E^{\ell^{b_0}}\in R$ となる。
+有理関数 $h$ を一つ指定すれば、$E^a\in R$ となる最小の正整数 $a$
+を有限回で決定できる。
+\end{corollary}
+\begin{proof}
+$W=B-\ell^{-1}B^\sigma$ とする。
+式\eqref{eq:ams-carry-rec}を初期状態に適用し、$P_0$ は整単元なので、
+\[
+ P_0P_0^\sigma W=
+ \operatorname{CT}(g_o\Phi)P_0^\sigma+
+ \sum_{e=(o\xrightarrow{w}u)}
+ \ell^{k(u)-1}\mathbf y^{L(w)}
+        \bigl(Z_{u,o}(\rho_e,1)\bigr)^\sigma
+\]
+を得る。右辺各項で $u=o$ なら
+$Z_{o,o}(\rho_e,1)=\ell Z_{o,o}(N(\rho_e),1)$ としてよい。
+従って実際の倍率の指数は $\beta(u,o)$ である。
+$o$ には桁零の自己辺があるので $d(u,o)\le\beta(u,o)$ であり、
+前定理の分母の評価から $\ell^{b_0}P_0P_0^\sigma W\in R$ となる。
+ここまで $h$ の有理性は用いていない。
+
+$E^a\in R$ は $aW\in R$ と同値だから、最小の正整数は
+$\ell^c$、$0\le c\le b_0$ の形である。有理関数 $h$ の場合、
+上の表示と前定理の構成により、$\ell^{b_0}P_0P_0^\sigma W$ の
+全係数が $\ell^{b_0-c}$ で割れるかを有限回で検査できる。
+\end{proof}
+\begin{corollary}[全ての鏡写像が整でも普遍整性が破れる場合]
+\label{cor:ams-carry-family}
+任意の素数 $\ell$ と $d\ge 2\ell$ に対し、
+$\mathbf Z^d$ の標準基底と $-\ell(e_1+\cdots+e_d)$ を
+一ブロックの列とする。すると
+\[
+ S_\ell=\{-a(e_1+\cdots+e_d):1\le a<\ell\}
+\]
+であり、任意の $h$ に対する $\ell$ 進整性は成り立たない。
+全ての $h$ について $E^a$ が整になる最小の正整数 $a$ は $\ell$ である。
+それでも二つの鏡写像の各成分と特別な変数の補正因子は
+全て $\ell$ 進整数係数を持つ。
+それらは十分大きい全ての素数では非整である。
+\end{corollary}
+\begin{proof}
+$\mathbf1=(1,\ldots,1)$ と書く。
+グラフの各状態は $(-a\mathbf1,\delta)$、$0\le a<\ell$ の形である。
+実際、次の桁は必ず $(a,\ldots,a,b)$、$0\le b<\ell$ で、
+終点は $(-b\mathbf1,\lfloor(\delta+da+b)/\ell\rfloor)$ である。
+初期状態から一歩で全ての $(-b\mathbf1,0)$ に到達できるので、
+$S_\ell$ は記載の通りである。
+
+$k(s)=0$ で初期状態でない $s$ から出るときには
+次の状態の $k$ は二以上となる。
+従って負の重みの辺を通れば次に重み一以上の辺を通り、
+定理\ref{thm:ams-carry-finite-rational}の閉路条件は満たされる。
+ここでは式\eqref{eq:ams-carry-pair}を直接用いる。
+状態対のうち $k(s)=k(t)=0$ かつ $s\ne t$ となるものを集合 $J_0$ に入れる。
+$\beta$ が負となるのは終点が $J_0$ のときに限り、このとき $-1$ となる。
+始点が $J_0$ なら終点の $k$ の一方が二以上なので $\beta\ge1$ である。
+従って $(o,o)$ からの道の最小重みは $-1$ である。
+実際、$J_0$ には一歩で到達でき、そこから出るときに重みが回復する。
+系\ref{cor:ams-carry-finite-power}により全ての $E^\ell$ は整で、
+全ての $h$ に共通の最小冪は $\ell$ となる。
+
+非負関係の対数では $h=(1-g)^{-1}$、
+特別な変数の対数では $h=1-f_1$ である。
+いずれも $a\ne0$、$s=(-a\mathbf1,0)$ なら
+\begin{equation}\label{eq:ams-carry-family-vanishing}
+ \operatorname{CT}G_s[f]\equiv
+ \operatorname{CT}(G_s[f]\Phi)\equiv0\pmod\ell
+\end{equation}
+が先の全ての関数 $f$ について成り立つ。
+実際、$G_s[f]$ の法 $\ell$ で非零の項の指数 $u$ については
+各成分の最下位桁の和が $\ell-1$ 以下である。
+これは $G_s[1]=x^{-a\mathbf1}(1-f_1)^{-1}$ において
+逆数を法 $\ell$ で $(1-f_1)^{\ell-1}/(1-f_1^\sigma(x^\ell))$
+に替えれば分かり、各項に $f(u)$ を掛けても保たれる。
+また $\Phi$ の法 $\ell$ で非零の項では最下位桁の和が $\ell$ 以下である。
+実際、$H=1-g$ または $1-f_1$ とし
+$V=(H^\ell-H^\sigma(x^\ell))/(\ell H^\sigma(x^\ell))$ と書けば、
+$\Phi$ は符号を除いて奇素数では $V$、$\ell=2$ では $V-V^2$ に合同である。
+$V$ の分子の次数は $\ell$ 以下で分母の指数は全て $\ell$ の倍数であり、
+$\ell=2$ の二乗項では最下位桁は全て零である。
+
+各変数の指数と $x$ の指数の対応から、積の定数項には最初の $d$ 文字の
+最下位桁が全て $a$ になることが必要である。その和は
+$da\ge2\ell$ で、積の二因子の桁の和の上界 $2\ell-1$ に反する。
+これで式\eqref{eq:ams-carry-family-vanishing}を得る。
+
+従って $J_0$ の上で式\eqref{eq:ams-carry-pair}の第一項は $\ell$ で割れる。
+先の $\beta$ の評価と式\eqref{eq:ams-carry-pair-gain}を用いれば、
+全次数の帰納法で全ての $Z_{s,t}(f,g)$ が整で、
+$J_0$ の上ではさらに $\ell$ で割れることが従う。
+特に $m\in S_\ell$ について $D_m\in\ell R$ である。
+関係は正ベクトル $(\ell,\ldots,\ell,1)$ の整数倍だけなので、
+真の補正因子も非負関係の場合と一致する。
+
+最後に $D_{-\mathbf1}$ の $r_1\cdots r_d$ の係数は、
+特別な変数で $-d!\mathsf h_d$、非負関係で
+$d!(\mathsf h_d-\mathbf1_{p\le d})$ である。
+実際、この単項式を割る非定数の関係単項式はない。
+いずれも非零なので定理\ref{thm:ams-moment}が適用できる。
+\end{proof}
+
+\begin{corollary}[次元の境界と固定素数での Lucas 合同]
+\label{cor:ams-carry-lucas}
+系\ref{cor:ams-carry-family}の族を $d\ge\ell$ で考える。
+関係の生成元を $u=(\ell,\ldots,\ell,1)$、$z=r^u$ とする。
+周期の係数
+\[
+ C(n)=\frac{((d\ell+1)n)!}{(\ell n)!^d\,n!}
+\]
+は全ての $d\ge\ell$ に対して
+$C(\ell n+a)\equiv C(n)C(a)\pmod\ell$ ($0\le a<\ell$) を満たす。
+一方、二種類の鏡写像の各成分、特別な変数の補正、
+および \cite[(1.2)--(1.3)]{DelaygueCriterion} の
+階乗比 $C$ に対する一変数の鏡写像のそれぞれが
+$\ell$ 進整となる必要十分条件は $d\ge2\ell$ である。
+\end{corollary}
+\begin{proof}
+$n>0$ なら多項係数の分母側の $\ell n$ が少なくとも $\ell$ 個あるため、
+$\ell n$ の最初の非零桁で桁上がりが起こり、$C(n)$ は $\ell$ で割れる。
+実際、階乗の付値を床関数の和で表せば、この桁から一つ以上の寄与がある。
+従って Lucas 合同が成り立つ。
+
+一変数の鏡写像は
+$z\prod_{p=1}^{d+1}\exp(\tau_p/\tau)^{u_p}$ である。
+実際、調和数の線型結合は
+$(d\ell+1)\mathsf h_{(d\ell+1)n}-d\ell\mathsf h_{\ell n}-\mathsf h_n$
+であり、$z$ の冪から各係数を読み戻せる。
+従って $d\ge2\ell$ なら前の系が適用できる。
+$\ell\le d<2\ell$ でも $-\mathbf1\in S_\ell$ は一歩で分かる。
+各補正に対し、先の $D_{-\mathbf1}$ の $r_1\cdots r_d$ の係数は $\ell$ 進単元である。
+実際、$d!$ の付値は一、$\mathsf h_d$ の付値は負一である。
+一変数の鏡写像については各 $h$ の $u_p$ 乗の積を取れば、
+同じ係数は $d!((d\ell+1)\mathsf h_d-d\ell)$ であり、これも単元となる。
+従って全ての場合に定理\ref{thm:ams-carry-graph}から非整性が従う。
+\end{proof}
+
+\cite[Theorem~3 直後の Remark]{DelaygueLucas} は階乗比の
+全素数での Lucas 合同と対応する鏡写像の整数係数性を結び付ける。
+上の系は両条件を一つの素数で問うときの違いを与える。

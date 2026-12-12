@@ -80,6 +80,44 @@ def check(p):
     print(f"p={p} fixed degrees/ranks {fixed}, Nygaard and skeleta n=1..12 OK")
 
 
+def finite_tate(p):
+    # Work over W(F_{p^2}) in an integral basis 1,t, with Frobenius
+    # t -> -t for odd p, and t -> -1-t if t^2+t+1=0 for p=2.
+    if p > 2:
+        nonsquare = next(i for i in range(2,p) if pow(i,(p-1)//2,p) == p-1)
+        assert pow(nonsquare,(p-1)//2,p)==p-1
+    sigma = Matrix([[1, -int(p == 2)], [0, -1]])
+    assert sigma**2 == eye(2)
+    for a in range(3):
+        # Use one vector of each weight c>=a. Lower triangular basis
+        # change preserves the filtration but conceals its splitting.
+        dim = 2*(3-a)
+        change = eye(dim)
+        for j in range(2,dim):
+            change[j,j-2]=1
+        phi = change*diag(*(p**c*sigma for c in range(a,3)))*change.inv()
+        for n in range(1,13):
+            q=p**n
+            divided = (phi % (q*p**a))/p**a
+            assert all(x.is_Integer for x in divided)
+            target=zeros(dim)
+            target[:2,:2]=sigma**n
+            assert (divided**n-change*target*change.inv())%q == zeros(dim)
+            # The fixed part modulo p^n is exactly the constants.
+            # On the two Witt coordinates the nonzero Smith factor is a p-adic unit.
+            assert any(x%p for x in sigma-eye(2))
+            assert (sigma-eye(2))[:,0]==zeros(2,1)
+            for c in range(3):
+                if c != a:
+                    assert (p**max(c-a,0)*sigma-p**max(a-c,0)*eye(2)).det()%p
+            if a>0 and n>=2:
+                err=p**max(n-a,1)
+                assert err%q and (err*p**a)%q==0
+    print(f"p={p} unramified quadratic Witt coordinates: fixed classes and divided powers n=1..12 OK")
+
+
+
 if __name__ == "__main__":
     for prime in (2, 3, 5, 7, 11, 13, 17, 19):
         check(prime)
+        finite_tate(prime)
