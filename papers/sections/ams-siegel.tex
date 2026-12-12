@@ -1,0 +1,189 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{アフィン \texorpdfstring{$E_8$}{E8} の面と整 Siegel 作用素}
+\label{subsec:ams-siegel}
+
+単純根は $g_0,g_1,\ldots,g_6,d,e,h$ の順に並べる。
+$K\simeq L_0$ で $v$ を $G_6$ の指数、$u=v+\delta_{g_6}$ とする。
+$E_8$ は $g_5,g_6$ を除いた八根が張る負定値格子の符号を変えたものとする。
+以下では式\eqref{eq:standard-integral-fourier-monomial}の規約を用いる。
+\[
+ v=6\delta_{g_0}+5\delta_{g_1}+4\delta_{g_2}
+       +3\delta_{g_3}+2\delta_{g_4}+\delta_{g_5}
+       +4\delta_d+2\delta_e+3\delta_h .
+\]
+実際、右辺と各単純根との対は $g_6$ だけ一でほかは零である。
+特に $v^2=u^2=0$、$(u,v)=1$ で、
+$L_0=(\Z u+\Z v)\perp E_8(-1)$ は整直交分解である。
+指数 $\xi$ の $\delta_{g_6}$ 係数は $(\xi,v)$ である。
+
+\begin{theorem}[原始平面での境界比較]\label{thm:ams-siegel}
+原始等方平面 $I=\Z e+\Z v\subset T$ の Siegel 作用素を
+$\mathcal F(s)$ の $m=(\xi,v)=0$ の項を取る規約で定める。
+$q_E=q^v$ とすると、自明指標の整形式に対し
+\[
+ \operatorname{Siegel}_I\mathcal F(s)=\mathfrak b(s)
+       \quad\text{in }\Z[[q_E]].
+\]
+従ってこの作用素の整数 Fourier 格子上の像は
+$\Z[E_4,\Delta_{\mathrm{ell}},E_4E_6,
+5E_6\Delta_{\mathrm{ell}},E_6\Delta_{\mathrm{ell}}^2]$
+であり、次数付き余核は重み六の $\Z$ と重み十八の $\Z/5$ である。
+determinant 指標では作用素は零である。
+\end{theorem}
+\begin{proof}
+$q^{\delta_{g_6}}=0$ と置く面は、正則 Fourier 展開では
+$m=0$ の部分を残す。正錐の支持条件によりこのとき $r=0$ であり、
+残る単項式は $q^{nv}$ ($n\ge0$) だけである。
+これは $\Im\omega\to\infty$ の通常の境界値である。
+実際、式\eqref{eq:primitive-tube-vector}の最高次の方向は
+$v-\tau e$ であり、平行移動 $n_v$ について
+$(n_v-1)T=I$、$(n_v-1)^2=0$ である。
+後者は $f,u$ の像が $v,-e$ であることからも分かる。
+定理\ref{prop:ams-betti-tube}によりこの平行移動は実周期の整単周に属する。
+determinant の場合は $v$ を固定する有限根の反射で係数が消える。
+
+補題\ref{lem:ams-positive-root-monoid}により、代入前の
+$\mathbf b^{\delta_{g_6}}=0$ と代入後の $q^{\delta_{g_6}}=0$ は
+鏡写像の互いに対応する主イデアルである。両側とも商は九変数の形式級数環である。
+$K_{\ge0}$ の基底単項式について $(\xi,v)$ は順に
+$(6,5,4,3,2,1,0,4,2,3)$ なので、前者の商で
+$\tau_{\mathrm{GP}}^k\theta(s)$ は $t=\mathbf b^v=G_6$ だけの級数
+$\varpi(t)^k\theta(s)|_{G_6=t,\ \mathrm{others}=0}$ となる。
+
+この九変数の商で $\mathcal Q^*(q^v)$ を直接計算する。
+$v$ の十三成分での台は $a,b,g_6$ である。
+面に残る指数は、$g_6$ 成分が $\delta_{g_5}$ の係数に等しく非負である。
+従って $\gamma_{g_6}$ は消え、$\gamma_a,\gamma_b$ はもともと零である。
+命題\ref{prop:ams-actual-gkz}より
+\[
+ \mathcal Q^*(q^v)=t\exp(P(t)/\varpi(t)),\qquad
+ P(t)=\sum_{n\ge1}\frac{(6n)!}{(3n)!(2n)!n!}
+   (6\mathsf h_{6n}-3\mathsf h_{3n}-2\mathsf h_{2n}-\mathsf h_n)t^n .
+\]
+括弧内の数の前項との差は
+$(n-5/6)^{-1}+(n-1/6)^{-1}-2/n$ である。
+これは係数比 $432(n-5/6)(n-1/6)/n^2$ の対数微分に等しい。
+従って式\eqref{eq:ams-elliptic-PF}のもう一つの解が
+$\varpi\log t+P$ となる。実際、係数漸化式の $n$ を $n+s$、
+$t^n$ を $t^{n+s}$ に替え、初項の誤差 $s^2t^s$ を一度微分すればよい。
+Wronskian は初項と微分方程式から $1/(t(1-432t))$ である。
+よって式\eqref{eq:ams-elliptic-q-definition}と先頭係数が一致し、
+この単項式の像は正確に $q_E(t)$ である。
+
+両方の原始単項式で作る一変数部分環は従って整数上で同型になる。
+定理\ref{thm:ams-flat-fourier}をこの面で読み、
+定理\ref{thm:ams-integral-elliptic-image}を使うと結論を得る。
+注意\ref{rem:ams-boundary-not-Kplus-specialization}の二つの因子は
+九変数の商でともに非単元として残る。$t$ のみの部分環への制限に
+商全体からの引戻しは必要ない。
+\end{proof}
+
+この比較は整切断の Fourier 展開と residue の標構に関するものである。
+整数上の任意の半安定退化に対する周期写像の延長や、
+特殊ファイバーで初めて生じる全切断の持上げは主張しない。
+
+\subsection{判別式の二つの Fourier--Jacobi 係数と積の重複度}
+\label{subsec:ams-jacobi}
+
+\cite[Theorem~3.1, Corollaries~3.2--3.3]{Grit24} は
+Borcherds 積の初めの二係数から Jacobi 入力を回収する。
+本格子では \cite[\S5]{DKW} の $E_8^3$ による準引戻しと
+\cite[Theorem~1.2]{Grit24} からも同じ形が予想される。
+ここでは積表示を先に用いず、標識から得た判別式の支持と反射を使って
+二係数を決め、既知の式との対応を調べる。
+
+$Q=q^v$、$S=q^u$、$Y^r=\exp(2\pi i\langle r,\zeta\rangle)$ と置く。
+八根に従う正根を $R^+$、その半和を $\rho_8$ とする。
+$w_0=30u+31v-\rho_8$ である。実際、$v,u$ との対が $30,31$ であり、
+有限単純根との対は全て一である。次の規格化を用いる。
+\begin{align*}
+ \Theta &=\sum_{r\in E_8} Q^{\langle r,r\rangle/2}Y^r,\\
+ \vartheta_\alpha
+ &= Q^{1/8}(Y^{\alpha/2}-Y^{-\alpha/2})
+    \prod_{j\ge1}(1-Q^j)(1-Q^jY^\alpha)(1-Q^jY^{-\alpha}),\qquad
+ P=\prod_{\alpha\in R^+}\vartheta_\alpha .
+\end{align*}
+
+\begin{theorem}[第一係数と隣の商]\label{thm:ams-two-jacobi}
+$\mathcal F(\tau_{252})=\sum_m \varphi_m(\tau,\zeta)S^m$ の最初の二項は
+\[
+ \varphi_{30}=\Delta_{\mathrm{ell}}^{16}P,\qquad
+ \varphi_{31}=-\Delta_{\mathrm{ell}}^{15}E_4^2P\Theta .
+\]
+特に $-\varphi_{31}/\varphi_{30}$ の $Q^nY^r$ の係数が
+$b(n-\langle r,r\rangle/2)$ である。
+\end{theorem}
+\begin{proof}
+先頭符号は $q^{w_0}$ の係数を一にする。
+命題\ref{prop:ams-wall-polynomial}の証明と同じく、
+$F_{504}$ の正規化後の支持と定数項一の平方根から $m\ge30$ を得る。
+$u-v$ の鏡映は $u,v$ を交換するので
+$[Q^n]\varphi_m=-[Q^m]\varphi_n$ であり、$n\ge30$、
+$m=30$ なら $n\ge31$ である。
+
+$\varphi_m$ は重み $252$、指数 $m$ の格子 Jacobi 形式である。
+これは平面 $I$ の安定化群の Jacobi 部分による変換則
+\cite[\S2]{Grit24} で、平行移動と $\mathrm{SL}_2$ は行列式一である。
+各根 $\alpha$ の鏡映に対する反不変性から
+$\langle\alpha,\zeta\rangle=0$ で消える。$\alpha$ は単模格子の原始元なので
+各 $\Z\tau+\Z$ 平行移動でも消える。
+他方 $\vartheta_\alpha$ の零点はまさにこれらで重複度一である。
+従って $\varphi_m/P$ は交叉点を含めて正則である。
+Jacobi の奇テータの変換則から $P$ は重み $60$、指数 $30$ である。
+実際、既約性と跡から
+$\sum_{\alpha\in R^+}\langle\alpha,z\rangle^2=30\langle z,z\rangle$ であり、
+平行移動の符号は $\sum\alpha=2\rho_8$ で、テータの乗数は
+$120$ 乗で消える。
+
+指数零の商は複素トーラス上で定数である。$P$ は一般の $\zeta$ で
+$Q$ 位数 $15$ なので $\varphi_{30}/P$ は重み $192$、位数 $\ge16$ である。
+$\Delta_{\mathrm{ell}}^{16}$ で割ると定数となり、
+$Q^{31}Y^{\rho_8}$ の係数から一である。
+指数一の商 $\varphi_{31}/P$ は $A(\tau)\Theta$ と書ける。
+実際、$\zeta\mapsto\zeta+\lambda\tau$ の変換則から $Y^r$ の係数は
+$Y^0$ の係数の $Q^{\langle r,r\rangle/2}$ 倍である。
+$\Theta$ は偶単模性と Poisson 和により重み四なので
+$A$ は重み $188$、位数 $\ge15$ となる。
+$Q^{30}$ の係数は交換の符号により第一項の $Q^{31}$ 係数の負である。
+従って $A/\Delta_{\mathrm{ell}}^{15}$ は定数項 $-1$ の重み八の正則形式、
+すなわち $-E_4^2$ である。これで二式が従う。
+\end{proof}
+
+特にアフィン面で、有限正根とその $\Z v$ 平行移動から来る正の実根の
+因子のほかに、全ての $j>0$ について $(1-Q^j)^{504}$ が現れる。
+実際 $120+16\cdot24=504$ である。重複度は標数零で決めたが、得た積と商の
+展開は整数係数である。標数二では判別式の平方根を取ってから還元する。
+
+\begin{corollary}[境界格子の二つのラベルと階数一の計数]\label{cor:ams-borcherds-pairs}
+複素数上の標識付き曲面 $Y$ に対し $E=E_8(-1)\subset M$ を
+切断とファイバーの直交補とする。$L$ は直線束、$F$ は階数一の torsion-free 層とし、
+$c_1(L),c_1(F)\in E$、$\chi(L)+\chi(F)=3-n$ となる組の粗モジュライを
+$Z_n$ と書く。このとき $e_{\mathrm{top}}(Z_n)=b(n)$ である。
+\end{corollary}
+\begin{proof}
+二つの類 $a,c\in E$ を決めれば、$L$ と $F^{\vee\vee}$ は一意であり、
+$F$ は後者に長さ $j$ のイデアル層を掛けたものである。
+従って $Z_n$ は
+\[
+            j-a^2/2-c^2/2=n+1,\qquad j\ge0
+\]
+で添字付けられた $Y^{[j]}$ の有限直和である。
+ここでは直線束は自己同型のスカラーを除き、階数一の層は
+二重双対とその中のイデアルでパラメータ付ける。
+式は曲面の Riemann--Roch による。
+G\"ottsche の公式\cite[\S2, (2.1)]{GoettschePoints}と
+$\Theta(\tau,0)=E_4(\tau)$ より
+\[
+ \sum_n e_{\mathrm{top}}(Z_n)Q^n
+ =\Theta(\tau,0)^2\,Q^{-1}\prod_{j\ge1}(1-Q^j)^{-24}
+ =-\frac{\varphi_{31}}{\varphi_{30}\Theta}.
+\]
+最後は前定理であり、右辺から $\zeta$ は消える。
+\end{proof}
+
+これは二つの独立な $E$ ラベルを付けた一つの数値的実現である。
+二つの theta 因子は \cite[\S5]{DKW} の直交補 $E_8(-1)^2$ に対応する。
+$n=-1$ なら $(\mathcal O,\mathcal O)$ だけで、$n=0$ の $504$ は
+曲面の Euler 数 $24$ と二組の根 $240+240$ の和である。
+組そのものが曲線類 $\xi$ の安定対象を与えることや、
+この Euler 数が Fukaya 側の円板計数であることは示していない。

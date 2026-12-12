@@ -38,7 +38,7 @@ $C$ は $[x^v] Cg=[x^{\ell v}]g$ で定まる係数環上線型な Cartier 作�
 を示す。
 
 任意の $N\ge1$ で $J^N$ を法とし、
-$R=\mathbf Z_\ell[[\mathbf y]]/J^N$ と置く。
+$R=\mathbf Z_\ell[[\mathbf y]]/J^N$ と置く。$R$ は $\mathbf Z_\ell$ 上有限自由である。
 $R[x^{\pm1}]$ 内の $R$ 加群 $M_F$ を
 \[
  (m-1)!\frac{P}{F^m},\qquad
@@ -365,3 +365,298 @@ $E=\exp L$ が整なら $E^\ell/E^\sigma$ は法 $\ell$ で一なので、
 $z^{\ell^{k+1}}$ を読むと、ちょうど式\eqref{eq:ams-ct-cartier}となる。
 逆は同式以降の証明による。この必要条件は任意の $h$ を許す場合のもので、
 個別の鏡写像に対する Fano 条件の必要性は主張しない。
+
+\begin{corollary}[Adolphson--Sperber の各変数の整性]\label{cor:ams-as-maps}
+\cite[Conjecture~6.3]{ASLog} の鏡写像は、各ブロックの特別な変数も含めて
+全て整数係数を持つ。
+\end{corollary}
+\begin{proof}
+同文献の各集合 $A_i=\{a^{(i)}_0,\ldots,a^{(i)}_{N_i}\}$ を
+$-a^{(i)}_0$ だけ平行移動し、$j>0$ に対し
+$v_{ij}=a^{(i)}_j-a^{(i)}_0$、$r_{ij}=-\lambda_j^{(i)}/\lambda_0^{(i)}$
+と置く。元の Minkowski 和の唯一の内部格子点
+$\delta=\sum_i a^{(i)}_0$ は原点に移る。
+一元集合のブロックは翻訳後の和に影響せず、その補正は零とする。
+このとき
+\[
+ U_i=\sum_{u\in K_{\ge0}} c(u)\mathsf h_{n_i(u)}r^u
+      =\operatorname{CT}\left(\frac{-\log(1-f_i)}F\right).
+\]
+等号は $(1-f_i)^{-1-\alpha}$ を $\alpha=0$ で微分すれば従う。
+従って定理\ref{thm:ams-ct-log}から $\exp(U_i/\tau)$ は整数係数である。
+
+\cite[Theorem~4.11, Proposition~6.2]{ASLog} の級数を
+$F_{\mathrm{AS}},G_j^{(i)}$ とし、$D=\prod_i(\lambda_0^{(i)})^{-1}$ とすると
+\[
+ F_{\mathrm{AS}}=D\tau,\qquad
+ G_0^{(i)}=-DU_i,\qquad
+ G_j^{(i)}=D(\tau_p+\gamma_p-U_i)\quad(p=(i,j),\ j>0).
+\]
+実際、同文献の関係の成分は $l_j^{(i)}=u_{ij}$ ($j>0$) と
+$l_0^{(i)}=-n_i(u)$ である。特別な変数に対する因子は
+$[-1]_{-n}=(-1)^n n!$ であり、符号は $r_{ij}$ の選択に吸収した。
+同文献 \S2 の記号では $n\ge1$ について
+\[
+ \frac{s_{n,n-1}(-1)}{[-1]_{-n}}=-\mathsf h_n,\qquad
+ m_{n,1}(0)=\mathsf h_n,\qquad
+ s_{n,n-1}(0)=(-1)^{n-1}(n-1)! .
+\]
+従って特別な変数に対応する補正は $-U_i$、
+通常の変数の非負関係の補正は $-\sum c(u)\mathsf h_{u_p}r^u=\tau_p-U_i$ であり、
+$p$ 成分だけが負の関係の補正は $\gamma_p$ となる。
+以上の表示と定理\ref{thm:ams-bs-b}により
+$\lambda_j^{(i)}\exp(G_j^{(i)}/F_{\mathrm{AS}})$ の整性が従う。
+指数 $u$ は $j>0$ の変数の指数から復元でき、
+完備化は同文献 Proposition~6.2 の共通の尖った錐で行える。
+\end{proof}
+
+\subsection{個々の補正因子に対する必要十分条件}
+\label{subsec:ams-ct-defect}
+
+$\Delta$ に複数の内部格子点があっても、どの補正因子に整性が残るかを
+内部格子点に対応する有限個の級数恒等式で判定できる。
+鏡写像に用いる二つの対数に対しては、この判定が有限回の計算で済むことも後で示す。
+
+\begin{theorem}[内部格子点ごとの恒等式]\label{thm:ams-moment}
+定理\ref{thm:ams-bs-b}の記号で、Fano 条件を外し、
+原点は $\Delta$ の内部にあり、列 $v_q$ は $\mathbf Z^d$ を張ると仮定する。
+変数 $\mathbf y$ は元の $r_q$、または同定理の $t,z_q,r_{q'}$ とする。
+いずれの場合も $F=\prod_a(1-f_a)$ とし、$h\in1+JA$ を任意に取る。
+$S=\operatorname{int}(\Delta)\cap\mathbf Z^d$ として
+\[
+ P_m=\operatorname{CT}(x^m/F),\qquad
+ T_m=\operatorname{CT}(x^m(\log h)/F),\qquad
+ D_m=P_0T_m-P_m T_0\qquad(m\in S)
+\]
+と置く。このとき
+\[
+ \exp(T_0/P_0)\in\mathbf Z[[\mathbf y]]
+       \quad\Longleftrightarrow\quad
+ D_m=0\quad(m\in S).
+\]
+一つでも $D_m\ne0$ なら、十分大きい全ての素数 $\ell$ で
+左辺は $\ell$ 進整数係数ではない。
+特に $h=(1-g)^{-1}$、$h=f_b/B$ をそれぞれ対応する変数で用いて、
+二種類の鏡写像の各成分について同じ判定を得る。
+\end{theorem}
+\begin{proof}
+まず全ての $D_m$ が零であるとする。
+この方向には $F\in1+JA$ の台が $\Delta$ に含まれることしか使わない。
+定理\ref{thm:ams-ct-log}の証明の $J^N$ を法とする記号を使う。
+$m\in S$ に対し
+\[
+ b_m=x^m/F-P_m\omega\in M_F^0,\qquad
+ \operatorname{CT}(b_m\log h)=D_m/P_0=0
+\]
+である。Cartier 展開で $s+j=1$ の分子は $S$ に台を持つので、
+定数項を引くと全ての $g\in M_F$ に対し
+\[
+ Cg-(\operatorname{CT}g)\omega^\sigma
+     \in\sum_{m\in S}R b_m^\sigma+\ell M_{F^\sigma}^0
+\]
+となる。従って $g'\in M_{F^\sigma}^0$ があり、
+\[
+ \operatorname{CT}(g\log h)
+  -\frac{\operatorname{CT}g}{\ell}\,(T_0/P_0)^\sigma
+    \equiv \operatorname{CT}(g'\log h^\sigma)
+       \pmod R
+\]
+が $R\otimes_{\mathbf Z_\ell}\mathbf Q_\ell$ 内で成り立つ。
+実際、$\log h-\ell^{-1}\log h^\sigma(x^\ell)$ が整なので
+左辺の第一項を $\ell^{-1}\operatorname{CT}((Cg)\log h^\sigma)$ で
+置き換え、直前の表示を使えばよい。
+最初は $g=\omega$ とし、次からは定数項零の $g'$ を使って反復する。
+$\ell^i\ge N$ で $\log h^{\sigma^i}=0$ になるので、
+$T_0/P_0-\ell^{-1}(T_0/P_0)^\sigma$ は整である。
+$N$ は任意なので、前と同じ指数化の議論が適用できる。
+
+次にある $m\in S$ で $D_m\ne0$ と仮定し、
+$[\mathbf y^a]D_m\ne0$ なる $a$ を固定する。
+$V(u)=\sum_q u_qv_q$ と書く。$m$ が内部格子点なので、
+$V(\xi)=m$、$\xi_q>0$、$n_i(\xi)<1$ (全ブロック $i$)
+となる実ベクトル $\xi$ がある。
+実際、$(1+\epsilon)m\in\Delta$ の表示を $1+\epsilon$ で割り、
+全成分が正の関係の十分小さい倍数を加えればよい。
+このような正の関係は、各 $-v_q$ の十分小さい正の倍数を
+$\Delta$ の元として表して得た関係の和で与えられる。
+従って十分大きい素数 $\ell$ ごとに
+\[
+ V(w)=\ell m,\qquad w\in\mathbf N^I,\qquad n_i(w)<\ell
+\]
+となる $w$ が存在する。実際、$V(\lfloor\ell\xi\rfloor)$ と $\ell m$ の差は
+有界な格子点を動くので、列の生成性から有界な整数ベクトルで補正できる。
+$\mathbf y^e=r^w$ と書けば、どちらの変数でも $0\le e_q<\ell$ である。
+
+多項係数の積 $c(w)$ を同じ式で全ての非負指数に定義する。
+各変数について $F^{\ell-1}$ の次数は $\ell-1$ 以下であり、
+\[
+ [\mathbf y^e] F^{\ell-1}
+ =x^{\ell m}\prod_i
+     (-1)^{n_i(w)}\binom{\ell-1}{n_i(w)}
+         \frac{n_i(w)!}{\prod_{q\in I_i}w_q!}
+ \equiv c(w)x^{\ell m}\pmod\ell ,
+ \qquad \ell\nmid c(w).
+\]
+この一桁の係数を用いて
+\begin{equation}\label{eq:ams-ct-defect-digit}
+ [\mathbf y^{e+\ell a}]
+ (\ell T_0P_0^\sigma-P_0 T_0^\sigma)
+      \equiv c(w)[\mathbf y^a]D_m\pmod\ell
+\end{equation}
+を示す。実際、括弧内は
+\[
+ \operatorname{CT}\left(
+ \frac{\ell (\log h)P_0^\sigma-T_0^\sigma}{F}
+ \right)
+ \equiv
+ \operatorname{CT}\left(
+ F^{\ell-1}
+ \frac{(\log h^\sigma(x^\ell))P_0^\sigma-T_0^\sigma}
+      {F^\sigma(x^\ell)}
+ \right)\pmod\ell
+\]
+と、指定した次数に限って計算できる。
+ここでは $\ell\log h\equiv\log h^\sigma(x^\ell)$ と
+$F^\ell\equiv F^\sigma(x^\ell)$ を用いた。
+後者の置換に際し、$\sigma$ 付きの対数および $T_0^\sigma$ は
+$\mathbf y^{e+\ell a}$ に寄与する範囲で $\ell$ 進整数係数である。
+実際その元の次数は $|a|=\sum_q a_q$ 以下であり、$\ell>|a|$ と取れる。
+右辺で $F^{\ell-1}$ 以外は全変数で指数が $\ell$ の倍数だから、
+$F^{\ell-1}$ からは $\mathbf y^e$ の係数だけが寄与する。
+$\operatorname{CT}(x^{\ell m}H(x^\ell))=\operatorname{CT}(x^m H(x))$
+を使えば式\eqref{eq:ams-ct-defect-digit}が従う。
+
+もし $E=\exp(T_0/P_0)$ が $\ell$ 進整数係数なら、
+$E^\ell/E^\sigma\equiv1\pmod\ell$ の対数から
+$\ell T_0P_0^\sigma-P_0T_0^\sigma\in\ell\mathbf Z_\ell[[\mathbf y]]$
+を得る。一方、式\eqref{eq:ams-ct-defect-digit}の右辺は
+十分大きい全ての素数で零にならない。これは矛盾である。
+\end{proof}
+
+\begin{corollary}[鏡写像の全成分の整性の逆]\label{cor:ams-mirror-fano-converse}
+前定理の配置で、各ブロックが二文字以上を含むなら、
+全ての $\exp(\tau_p/\tau)$ が整数係数を持つことは Fano 条件と同値である。
+さらに各ブロックが相異なる二ベクトルを含むなら、
+全ての $\exp((\tau_p+\gamma_p)/\tau)$ の整性も Fano 条件と同値である。
+どちらの場合も非 Fano なら、ある固定した成分が十分大きい全ての素数で
+$\ell$ 進整数係数にならない。
+\end{corollary}
+\begin{proof}
+$0\ne m\in S$ を取り、$V(a)=-m$ となる $a\in\mathbf N^I$ の中で
+$\sum_q a_q$ が最小のものを取る。
+列が格子を張り、全成分が正の整数関係があるので、非負解は存在する。
+$a_q>0$ となる $q\in I_b$ を一つ選び、$p\in I_b\setminus\{q\}$ とする。
+$0\ne u\in K_{\ge0}$ で $u\le a$ となるものはない。
+従って $h=(1-g)^{-1}$ に対する $D_m$ の $r^a$ の係数は
+\[
+ c(a)(\mathsf h_{n_b(a)}-\mathsf h_{a_p})>0
+\]
+である。実際、定数項に $x^m$ を入れると $V(a)=0$ の条件が
+$V(a)=-m$ に変わるだけである。
+
+二つ目の仮定の下では $p$ を、$v_q$ と異なる
+$\operatorname{conv}\{v_j:j\in I_b\}$ の頂点を与える文字に取る。
+$v_j=v_p$ である同じブロックの文字の重複度 $a_j$ は全て $p$ に移しておく。
+今度は $h=f_b/B$ とする。
+変数変換後の指数を $L(u)$ と書く。すなわち $L(u)_p=n_b(u)$、
+$L(u)_j=u_j$ ($j\ne p$) である。
+\[
+ V(a')=-m,\qquad 0\le L(a')\le L(a)
+\]
+を満たす $a'\in\mathbf Z^I$ で $L(a')$ が成分ごとに極小のものを取る。
+このとき $P_0$ と $T_0$ の非定数項の指数は $L(a')$ を割れないので、
+$D_m$ の $\mathbf y^{L(a')}$ の係数は $T_m$ の同じ係数である。
+$a'_p<0$ なら負成分の公式からこの係数は非零である。
+$a'_p\ge0$ なら、$a'$ は非負なので $a$ の全次数の最小性から
+$\sum_j a'_j=\sum_j a_j$ である。従って $a-a'$ はブロック $b$ にのみ
+台を持ち、$n_b(a-a')=0$ となる。もし $a'\ne a$ なら
+$v_p$ は $a_j>a'_j$ の列の凸結合である。
+頂点の選択によりこれらは全て $v_p$ に等しいはずだが、
+重複度を移しておいたので不可能である。
+ゆえに $a'=a$ であり、この場合は係数が上記の正の数に等しい。
+定理\ref{thm:ams-moment}により主張が従う。
+\end{proof}
+
+\begin{example}[ブロックの仮定と二つの鏡写像の違い]
+一次元で $I_1=(1,2)$、$I_2=(-1)$ とすると
+$\Delta=[-1,2]$ で非零の内部格子点は $m=1$ である。
+$U=r_1r_3$、$V=r_2r_3^2$ と書くと
+$\tau=(1-U-V)^{-1}$ である。
+非負関係では $u_3=u_1+2u_2$ なので、
+式\eqref{eq:ams-naive-log}で第三の文字の指数を消去することは
+$x=r_3$ の代入に等しい。従って非負の補正因子は順に
+$(1-V)^{-1},(1-U)^{-1},1$ であり全て整数係数である。
+
+真の鏡写像では $p=1$ のとき、
+変数変換後の $h=1+z_2 x$ には $x$ の負冪がないため
+同じ代入で $1+z_2r_3$ が得られる。
+$p=2$ のときは $h=1+z_1x^{-1}$ で、
+$t=r_3=0$ に特殊化すると $[z_1]D_1=1$ である。
+従ってこの成分だけは十分大きい全ての素数で非整である。
+実際には全素数で非整となる。$r_3=0$ で $Z=t z_1^2$ とすると
+対数は $\sum_{n\ge1}(-1)^{n-1}n!(n-1)!Z^n/(2n)!$ である。
+$n=\lceil\ell/2\rceil$ の係数の $\ell$ 進付値は $-1$ で、
+それ以前の係数は $\ell$ 進整数である。
+$n<\ell$ なので指数を取ってもこの項は非整のままである。
+また二ブロック $(1,1)$、$(-2,-2)$ では
+$\Delta=[-2,1]$ だが、真の補正に用いる $h$ がどの文字でも
+$x$ に依存しないので、真の補正因子は全て $h$ 自身である。
+これらの例から、系\ref{cor:ams-mirror-fano-converse}の
+各ブロックの文字数に関する仮定と列の相異性を区別する必要がある。
+\end{example}
+
+\begin{corollary}[有限判定]\label{cor:ams-moment-finite}
+定理\ref{thm:ams-moment}において、$h$ が Laurent 多項式の商で
+分子・分母がともに $1+JA$ に属する場合、
+各 $D_m=0$ は有理数の演算で有限回で判定できる。
+従って二つの鏡写像の各成分について、全素数で整か、
+十分大きい全ての素数で非整かを決定できる。
+\end{corollary}
+\begin{proof}
+$\mathbf y$ を代数的独立な係数と見て $K=\mathbf Q(\mathbf y)$ とし、
+$\mathbf y$ を $s\mathbf y$ に置き換えて $D_m$ を $K[[s]]$ の元とみなす。
+これは各全次数の係数を保つ単射である。
+二組の Laurent 変数 $x,x'$ を $X=(x,x')$ と書く。
+$D_m(s\mathbf y)$ は
+\[
+ G=\frac{(x^m-(x')^m)\log h(x,s\mathbf y)}
+           {(\prod_i X_i)F(x,s\mathbf y) F(x',s\mathbf y)}
+\]
+の $X^{-\mathbf1}$ の係数である。
+
+ここで D 有限級数の対角抽出で使う次元計数を直接行う。
+二変数の消去については \cite[Proposition~1.1]{ChenLiLipshitz} を参照。
+全ての $s^a\partial_s^b\partial_X^c G$ ($a+b+|c|\le n$) は、
+共通分母を払うと $1$ と $\log h$ の多項式係数の線型結合であり、
+その係数の全次数は $O(n+1)$ である。
+実際、$G$ の有理因子の分母と $h$ の分子・分母の積を
+Laurent 単項式の分母も含めて多項式 $Q$ に取れば、
+微分一回ごとに共通分母の $Q$ の冪を一つ増すだけでよい。
+対数を微分した場合も $\partial\log h=(\partial h)/h$ から同様である。
+$X$ は $2d$ 変数なので係数空間は $K$ 上 $O((n+1)^{2d+1})$ 次元であるが、
+微分式の個数は $\binom{n+2d+2}{2d+2}$ である。
+従って $n$ を増やして線型方程式を解けば
+\[
+ \sum_c P_c(s,\partial_s)\partial_X^c G=0
+\]
+という非自明な関係が得られる。
+$1$ と $\log h$ の形式的係数を両方零にする関係を求めれば十分である。
+
+$P_c\ne0$ の中から成分ごとの順序で極小の $c_0$ を選ぶ。
+$X^{-\mathbf1-c_0}$ の係数を取ると、ある $i$ で $c_i>(c_0)_i$ の項は、
+$X_i$ の非負次数 $c_i-1-(c_0)_i<c_i$ を $c_i$ 回微分するため零となる。
+残る項は $c=c_0$ だけであり、
+$(-1)^{|c_0|}\prod_i (c_0)_i!$ で割れば
+$P_{c_0}(s,\partial_s)D_m(s\mathbf y)=0$ を得る。
+
+$P_{c_0}=\sum_{a,b}p_{a,b}s^a\partial_s^b$ と書き、
+$p_{a,b}\ne0$ に対する $a-b$ の最小値を $j$ とする。
+非零解の最低次数 $k$ は
+\[
+ \sum_{a-b=j}p_{a,b}\,k(k-1)\cdots(k-b+1)=0
+\]
+を満たす。各 $b$ の次数が異なるためこれは非零多項式である。
+分母を払って $\mathbf y$ についての非零な係数を一つ取れば、
+非負整数根の候補を有理係数多項式から有限個列挙できる。
+これらの次数まで元の級数を計算すればよい。
+\end{proof}

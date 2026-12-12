@@ -1,0 +1,314 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{十の反射による結晶 Frobenius の決定}
+\label{subsec:ams-crystalline-frobenius}
+
+命題\ref{prop:ams-horizontal-frobenius}で残った定数を幾何側で決定する。
+閉変数を $Q_i=q^{\delta_i}$ とし、
+\[
+ S^+=\Z[[Q_1,\ldots,Q_{10}]],\qquad
+ S=S^+[(\textstyle\prod_i Q_i)^{-1}],\qquad
+ \widehat S_p=\varprojlim_n S/p^nS,\qquad \sigma_Q(Q_i)=Q_i^p
+\]
+と置く。$\Phi$ による十係数の像を
+$\mathbf U=\Phi(G_0,\ldots,G_6,D_0,E_0,H_0)$、$\tau=\Phi(\tau_{\mathrm{GP}})$
+と書く。補題\ref{lem:ams-positive-root-monoid}と鏡写像の整性から
+$\mathbf U,\tau\in S^+$（各成分について）であり、判別式が $S$ で
+可逆だから式\eqref{eq:ams-gp-normalized-weierstrass}の解消 $Y/S$ がある。
+$K$ を $M_X$ と同一視して $D_l(q^u)=(l,u)q^u$ とする。
+$M_{\mathrm{dR}}^\perp\subset H^2_{\mathrm{dR}}(Y/S)$ 上で
+系\ref{cor:ams-intrinsic-frame}の標構を使う。すなわち
+\[
+ f'=\Omega_W/\tau,\qquad v'(l)=-\nabla_l f',\qquad
+ e'=-\nabla_\alpha\nabla_\beta f'\quad ((\alpha,\beta)=1)
+\]
+である。ここでは $\alpha,\beta$ に隣接する二根を取る。
+この閉変数での標構と式 $\nabla_l=D_l-N_l$ は同系の証明で
+$d\Gamma=l_{d\log q}$ を代入して得られる。
+実際、定理\ref{prop:ams-betti-tube}と命題\ref{prop:ams-actual-gkz}の
+計算に $\mathcal Q^*$ の逆を適用すればよく、開変数への延長は要らない。
+
+\begin{lemma}[一つの鏡映を許す係数環]\label{lem:ams-wall-frobenius}
+$i$ を固定し $t=Q_i$、$\mathbf Q'=(Q_j)_{j\ne i}$ と置く。
+$\mathbf U,\tau,\tau^{-1}$ は $\Z[t][[\mathbf Q']]$ に属し、
+\[
+ s_i(t)=t^{-1},\qquad s_i(Q_j)=t^{(\delta_i,\delta_j)}Q_j\quad(j\ne i)
+\]
+の下で不変である。従って
+\[
+ S_i=\Z[t^{\pm1},(1-t)^{-1}][[\mathbf Q']]
+                 [(\textstyle\prod_{j\ne i}Q_j)^{-1}]
+\]
+上に同じ式で滑らかな解消族と標構が定義される。
+族の係数を固定する $s_i$ の標構への作用は
+$\operatorname{diag}(1,s_i,1)$ である。
+\end{lemma}
+\begin{proof}
+自明 character の整形式 $g$ に対し、$\mathcal F(g)$ の
+$\mathbf Q'$ の各係数は $t$ の多項式である。
+実際、定理\ref{thm:ams-flat-fourier}で全指数は非負で、
+$(u+n\delta_i)^2\ge0$ は $u$ を固定すると $n$ を有界にする。
+また双曲平面 $U$ を固定して延長した反射によって係数は不変である。
+ここで反射は $\mathbf Q'$ の各多重次数を保つので、
+この等式は $\Z[t^{\pm1}][[\mathbf Q']]$ 内で意味を持つ。
+
+$\tau^4=\mathcal F(C_4)$ であり、命題\ref{prop:ams-wall-polynomial}の
+計算から $\tau|_{\mathbf Q'=0}=1$ である。
+有理係数で $\mathbf Q'$ の次数ごとにこの四乗根と逆を求めると、
+やはり各係数は $t$ の多項式であり、一意性から反射で不変である。
+命題\ref{prop:ams-evaluation-kernel-faithful}(2)により、
+十係数は有理係数で斉次な $g_k$ の $\theta(g_k)$ の有限和として書ける。
+$\Phi$ を施すと各項は $\tau^{-k}\mathcal F(g_k)$ になるので、
+$\mathbf U$ にも同じ結論を得る。
+$S^+$ で既に整係数だから、これで整数上の主張となる。
+
+$q^{-2w_0}\mathcal F(F_{504})|_{\mathbf Q'=0}=(1-t)^2$ より
+判別式は $S_i$ で可逆である。二つの環を比較するには
+\[
+ S\longrightarrow
+ C_i=\Z((t))[[\mathbf Q']][(\textstyle\prod_{j\ne i}Q_j)^{-1}]
+ \longleftarrow S_i
+\]
+を使う。各矢は $p^n$ を法としても単射である。
+右の矢では $1-t$ の逆を原点で展開する。
+共通の環で標構の式と対を比較すると、$S_i$ でも等式が成立する。
+実際、有限射影加群上で比較でき、対の行列式が単元なので基底になる。
+反射は $f'$ を固定し、$D_l$ を $D_{s_i l}$ に移す。
+二階の式 $\nabla_l\nabla_m f'=-(l,m)e'$ により $e'$ も固定する。
+\end{proof}
+
+\paragraph{結晶コホモロジーの規約と水平性.}
+$D$ はここで用いる $p$ 進完備環、$D_n=D/p^nD$ とする。
+基底の $pD_n$ に標準の divided powers を入れる。
+滑らかな持上げ $Y_n/D_n$ に対し、特殊ファイバーの相対結晶
+コホモロジーを $Y_n$ の相対 de Rham コホモロジーで計算する。
+この比較には \cite[Tags~07IK, 07LH, 07LP]{Stacks} を用いる。
+具体的には、持上げ上の評価による自然射はアフィン開集合ごとに
+滑らかな表示の比較定理となる。特殊ファイバーの持上げ内での
+PD 包絡は持上げ自身だからである。従って開被覆で貼り合わせても
+同型である（同文献 Tag~07MW の議論）。
+射の引戻しについても具体的に、特殊ファイバー間の射のグラフを
+両持上げの積に入れ、その PD 包絡への二つの射影による引戻しを取る。
+始域側からの引戻しは上の比較で擬同型を誘導するので、
+これを逆にして終域側からの引戻しと合成する。
+両射影は積を保ち、射自体が持ち上がればそのグラフで通常の引戻しになる。
+この記述は基底変更による自然射と両立する。
+K3 族の de Rham コホモロジーでは各次数の局所自由性と基底変更を使う。
+
+二つの族の特殊ファイバー間の射による結晶引戻しは、両側の
+持上げの Gauss--Manin 接続に関して水平である。
+使う範囲でその理由を記す。$D_n$ の導分 $\partial$ に対し
+$E=D_n[\varepsilon]/(\varepsilon^2)$ の $(p,\varepsilon)$ に
+基底の PD を延長する。具体的には \cite[Tag~07HH]{Stacks} に従い
+$x\in pD_n$、$b\in D_n$ に対し
+\[
+ \gamma_j(x+\varepsilon b)=\gamma_j(x)+\varepsilon b\,\gamma_{j-1}(x)
+ \qquad(j\ge1)
+\]
+とする。$\gamma_j(pa)=(p^j/j!)a^j$ だから
+$a\mapsto a$ と $a\mapsto a+\varepsilon\partial a$ はどちらも PD を保つ。
+これらの写像で引いた二つの
+持上げは、共通の特殊ファイバーの結晶コホモロジーを経て比較できる。
+この比較は $\varepsilon=0$ で値と一次の共変微分を一致させる。
+
+実際、両持上げの $E$ 上の積の中で共通の特殊ファイバーの
+対角埋込みの PD 包絡を取り、両射影で比較する。
+各持上げと包絡で $E$ 上の相対 PD de Rham 複体を $L^\bullet$ とする。
+$D_n$ 上で $d\varepsilon$ も許した PD 微分の複体
+$\widetilde L^\bullet$ には自然な完全列
+\[
+ 0\longrightarrow d\varepsilon\wedge (L^\bullet/\varepsilon)[-1]
+ \longrightarrow\widetilde L^\bullet\longrightarrow L^\bullet
+ \longrightarrow0
+\]
+がある。実際、$D_n$ 上の $E$ の PD 微分は $D_n\,d\varepsilon$ である。
+$d\gamma_2(\varepsilon)=\varepsilon\,d\varepsilon=0$ を課すと
+全ての PD 微分の関係を満たすので、標数二でもこの計算が成り立つ。
+エタール座標では包絡は一方の持上げに差の PD 変数を加えたものである。
+実際、差の変数を指定すると、エタール性から他方の座標近傍への射が
+一意に定まる。ここでは $p$ が冪零で、PD イデアルの各元も冪零である。
+従って微分の生成元は相対座標と差の変数の微分、および
+$\varepsilon$ で消える $d\varepsilon$ であり、完全性が従う。
+両射影は右端で比較同型を与え、
+左端でも $\varepsilon=0$ で同じ比較を適用できる。
+持上げ上で連結写像は定義から $\varepsilon=0$ での接続である。
+定数方向の持上げでは $a+\varepsilon b$ の一次成分 $b$ を取り、
+他方で元の切断を引いたものには $\nabla_\partial$ を取る。
+これで比較の主張が従う。
+特殊ファイバー間の射は両方の基底写像で同一なので、
+結晶引戻しの自然性から水平性を得る。
+特に係数写像 $\sigma$ で引いた族からの引戻し行列では、
+入力側の接続を $\sigma$ で引いた接続として用いる。
+
+\begin{theorem}[原始結晶 Frobenius の整行列]\label{thm:ams-geometric-frobenius}
+任意の素数 $p$ について、$Y\bmod p$ の相対 Frobenius の
+結晶引戻しを $\widehat S_p$ 上で $\sigma_Q$ に関して半線型に表す。
+$M_{\mathrm{dR}}^\perp$ 上の作用は
+\[
+ \mathcal B=\operatorname{diag}(p^2,p\,1_{M_X},1)\,\sigma_Q
+ \qquad\text{（標構の順は $f',v'(M_X),e'$）}
+\]
+である。さらに $q^u=\epsilon^u r^u$ で $D_p$ に移し、
+$\sigma(r^v)=r^{pv}$ を使っても同じ行列になる。
+特に命題\ref{prop:ams-horizontal-frobenius}の条件は全て成立し、
+$d=0$ である。
+\end{theorem}
+\begin{proof}
+\paragraph{定数行列と反射.}
+各 $p^n$ を法として相対 Frobenius の引戻しを取り、逆極限を取る。
+これは原始部分を保つ。実際、十の境界曲線への制限の共通核が
+$M_{\mathrm{dR}}^\perp$ であり、制限は結晶引戻しと可換する。
+ここで各曲線への制限の trace と曲線類との対の一致は、
+普遍係数環の滑らかな開上で標数零の比較と無捩れ性から確かめ、
+基底変更すればよい。
+
+行列を $B$ とすると、水平性により
+$D_l B=N_lB-pBN_l$ である。
+命題\ref{prop:ams-horizontal-frobenius}と同じく、右辺の行列への
+作用が五乗零なので、非零指数の全係数は零であり、
+$B$ は $\Z_p$ 上の定数となる。ここで整除性も単位根の値も仮定しない。
+$\sigma_Q$ は $\widehat{S_i}_p$ にも作用する。
+実際 $1-t^p$ は $p$ を法として可逆である。
+補題\ref{lem:ams-wall-frobenius}の $C_i$ に移して比較すると、
+$\widehat{S_i}_p$ 上の結晶引戻しも同じ定数行列である。
+反射はこの環で $\sigma_Q$ と可換するから、
+$B$ は全ての $\operatorname{diag}(1,s_i,1)$ と可換する。
+十根の共通直交補が $M_X$ 内で零なので $Bf'=a f'+c e'$ である。
+さらに $N_l B=pBN_l$ により
+\[
+ pBv'(l)=a v'(l),\qquad p^2Be'=a e'.
+\]
+積を保つので $(Bf')^2=0$、従って $2ac=0$ である。
+
+\paragraph{トーラス上での規格化.}
+既に定数行列なので、一つの高さ $\lambda$ を
+式\eqref{eq:ams-novikov-height}のように取り
+$q^u=T^{\langle\lambda,u\rangle}$ としてよい。
+$D=\widehat{\Z((T))}_p$ 上で $\sigma_T(T)=T^p$ とする。
+元の十三係数でこの基底変更を実現するには、
+$a,b,c$ をそれぞれ $T^{\lambda_a},T^{\lambda_b},T^{\lambda_c}$ とし、
+残る各係数 $b_j$ について、それを含む正規化単項式を
+$\mathbf b^{u_j}$ として
+\[
+ b_j=T^{\lambda_j}
+       \left.\left(\frac{\Phi(\mathbf b^{u_j})}{q^{u_j}}\right)
+        \right|_{q^u=T^{\langle\lambda,u\rangle}}
+\]
+とすればよい。各比は定数項一の単元で、全係数は $T$ の正次数から始まる。
+補題\ref{lem:ams-gp-weierstrass-bridge}により residue の尺度は変わらない。
+
+$w=1$ で元の方程式を $f=0$ とし、
+命題\ref{prop:ams-integral-period-summand}と同じ小さい解
+$z=Z(x,y)$ を $\Z[x^{\pm1},y^{\pm1}][[T]]$ に取る。
+$T$ を逆転し $p$ 進完備化した環への制限で、二形式の
+$d\log x\wedge d\log y$ の係数の定数項を取る。
+これは $x\partial_x,y\partial_y$ の像を消すので、
+アフィン開 $xyf_z\ne0$ への制限を経て
+$H^2_{\mathrm{dR}}$ に線型汎関数 $P$ を与える。
+同命題の定数項計算により $P(f')=-1$ である。
+
+この汎関数に対し
+\[
+ P(\mathcal B h)=p^2\sigma_T(P(h))
+\]
+が成立する。実際、各 $p^n$ を法としてこのアフィン開では、
+$x,y$ を $p$ 乗に送る Frobenius の持上げがエタール性で一意に存在する。
+特殊ファイバーでの $z$ の像は $z^p$ と指定する。
+小さい解への制限後、$T,x,y$ の一斉 $p$ 乗代入も同じ持上げを与えるので
+一意性により両者は一致する。従ってこの開での結晶引戻しを
+実際の微分形式の引戻しで計算すれば、定数項は $\sigma_T$ で移り、
+二つの対数微分から $p^2$ が出る。
+
+もし $a=0$ なら $Be'=0$ であり、上式と $\sigma_T$ の単射性から
+$P(e')=0$ となる。すると $P(Bf')=0$ となり $-p^2$ に矛盾する。
+よって $a\ne0$、$2ac=0$ より $c=0$、最後に $a=p^2$ となる。
+
+\paragraph{標数二における符号.}
+奇素数では $q^u=\epsilon^u r^u$ と二つの持上げが可換する。
+$p=2$ では $\epsilon^{\delta_i}=-1$ の添字で入力の
+$Q_i^2$ を $-Q_i^2$ に替える必要がある。
+$(l,\delta_i)$ をその添字で一、他で零とする $l\in M_X$ を取り、
+$\widehat S_2[s]$ の二進完備化上で
+\[
+ \sigma_s(Q_i)=Q_i^2(1+2s)^{(l,\delta_i)}
+\]
+とする。各 $2^n$ を法として二項展開は $s$ の次数 $<n$ で済む。
+特殊ファイバーの相対 Frobenius は一定であり、入力の持上げだけを
+$\sigma_s$ で変えた結晶引戻しの行列を $B_s$ とすると、
+$s$ 方向の水平性から
+\[
+ \partial_s B_s=-B_s\,\frac{2N_l}{1+2s},\qquad
+ B_s=B_0\exp\bigl(-\log(1+2s)N_l\bigr).
+\]
+後式は二を逆転して形式級数の一意性から従い、指数は二次で止まる。
+対数は閉単位円板で収束し、$\log(-1)=0$ より $B_{-1}=B_0$ である。
+係数環は二捩れを持たないのでこれは整係数での等式である。
+この持上げで $D_2$ に基底変更すれば主張を得る。
+\end{proof}
+
+定理\ref{thm:ams-hp-middle}を通じて上の作用を
+$V_{\mathrm{prim}}$ の $p$ 進完備化にも移せる。
+これは標識から復元した曲面を経由する結晶 Frobenius であり、
+$TC^-$ から $TP$ への cyclotomic Frobenius との比較は別に必要である。
+
+\begin{corollary}[境界部分と Frobenius の持上げの変更]\label{cor:ams-crystalline-lifts}
+定理\ref{thm:ams-geometric-frobenius}の二つの基底で、
+$H^2_{\mathrm{dR}}$ 全体の結晶 Frobenius の行列は
+$f',v'(M_X),M_{\mathrm{dR}},e'$ の順に
+$\operatorname{diag}(p^2,p\,1_{20},1)$ となる。
+$H^0,H^4$ での行列はそれぞれ $1,p^2$ である。
+
+さらに $D$ を $p$ 捩れのない $p$ 進完備 Noether 環、
+$g:\widehat S_p\to D$ を環準同型、$\rho:D\to D$ を
+Frobenius の任意の持上げとする。
+$\delta_i^\vee$ を $\delta_i$ の交点対による双対基底とし、
+\[
+ d_\rho=-\frac1p\sum_i\delta_i^\vee\,
+       \log\left(\frac{\rho(g(Q_i))}{g(Q_i)^p}\right)
+       \in M_X\otimes D
+\]
+と置く。このとき $Y_D$ の原始部分の作用は
+\[
+ \mathcal B_\rho=n_{d_\rho}\operatorname{diag}(p^2,p\,1_{M_X},1)\,\rho .
+\]
+境界の行列は $p\,1_{10}$ のままである。
+特にいずれの持上げに対しても $\mathcal B_\rho(\mathcal F^i)\subset p^i V$
+であり、$p^{-i}\mathcal B_\rho(\mathcal F^i)$ の和は原始加群 $V$ を生成する。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:marked-finite-weierstrass}の各境界曲線では
+$\mathbf P^1$ の二つの座標開集合で座標を $p$ 乗に送る持上げを使える。
+重なりでの $d\log$ を取ると、trace 基底で $H^2$ の行列は $p$ となる。
+従って原始部分で割った商でも境界基底で $p\,1_{10}$ である。
+実際、境界十類の各曲線への制限行列は整可逆な交点行列である。
+一方、原始部分の像は $p$ を逆転すると原始部分を張るので、
+積との両立から境界の像は境界に入る。無捩れ性でこの結論は整係数に戻る。
+$H^0$ は単位、$H^4$ は積 $f'e'$ によって値が決まる。
+
+各比を $1+p b_i$ と書く。各 $p^n$ を法として変数 $s$ を加え、
+入力の基底写像を
+\[
+ g_s(Q_i)=g(Q_i)^p(1+p b_i s)
+\]
+とする。厳密には $Q_i\mapsto Q_i^p(1+p X_i)$ をまず
+$(S/p^n)[X_1,\ldots,X_{10}]$ に値を取る写像として二項展開で作り、
+$g$ と $X_i\mapsto b_i s$ を施す。$g_0=g\circ\sigma_Q$ で、
+$g_1=\rho\circ g$ でもある。後者を確かめるには、二つの写像が
+$p$ を法として一致し、各 $Q_i$ で一致することを使う。
+両者が $p^m$ を法として一致すれば $p$ 乗上では $p^{m+1}$ を法として
+一致する。$S/p$ の各元は $0\le a_i<p$ の単項式 $\prod_i Q_i^{a_i}$
+と $p$ 乗との積の有限和だから、全ての元で $p^{m+1}$ を法として
+一致する。これにより $g$ の変数方向の連続性は不要である。
+
+定理の符号の計算と同じく $s$ 方向の水平性を使う。
+$N_l$ 同士は可換なので、$s=1$ での行列は
+\[
+ \operatorname{diag}(p^2,p\,1_{M_X},1)
+ \exp\left(-\sum_i\log(1+p b_i)N_{\delta_i^\vee}\right)
+ =n_{d_\rho}\operatorname{diag}(p^2,p\,1_{M_X},1)
+\]
+である。ここで $\log(1+p b_i)$ は $pD$ に収束し、
+$\exp(N_d)=n_d$ は偶格子上の整二次式である。
+これにより $p=2$ も含めて原始部分の式を得る。
+境界については前段の制限と直交性の議論がそのまま適用できる。
+最後の整除性と生成は $n_{d_\rho}$ の整可逆性から従う。
+\end{proof}

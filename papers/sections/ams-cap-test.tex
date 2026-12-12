@@ -1,0 +1,165 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{閉変数の決定に必要な Hochschild 演算}
+\label{subsec:ams-cap-test}
+
+\begin{proposition}[二度の cap 作用による閉鏡写像の判定]
+\label{prop:ams-double-cap-criterion}
+命題\ref{prop:ams-novikov-subcategory}の指定部分圏の比較だけを固定し、
+$E=\operatorname{Frac}(\C[[\operatorname{NE}_A]])$ とする。
+$\alpha,\beta$ は命題\ref{prop:ams-novikov-unit}の両端の元である。
+閉鏡写像の等式 $\Psi^*\mathcal Q^*(q^v)=q^v$ ($v\in K$) は、
+ある $h\in E$ に対する
+\begin{equation}\label{eq:ams-double-cap-criterion}
+ P_\lambda P_\mu\alpha=h(l_\lambda,l_\mu)\beta
+ \quad(\lambda,\mu\in\Z^P)
+\end{equation}
+と同値である。ここでは open--closed 写像に関する入力は要らない。
+さらに $h=\pm\tau^2$ となる。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:ams-horizontal}の普遍族での比較と
+\cite[Remark~3.31, Proposition~4.8, Remark~4.11]{SheridanFormulae}
+により、最高段から最低段への二度の cap 作用は
+$\nabla_\lambda\nabla_\mu\Omega_W\bmod F^1$ に対応する。
+二階微分の途中で $F^2$ 内の代表を変えても、
+その一階微分は $F^1$ に入る。
+$F^2$ と $H^2/F^1$ の対で $\Omega_W$ と $\beta$ の値を
+$s$ とすれば $s=\pm1$ である。実際、
+補題\ref{lem:ams-smooth-surface-hh-edges}の両端では
+二形式と $H^2(\mathcal O)$ の Serre 双対であり、
+定理\ref{thm:boundary-smooth-left-cy}の規格化を使える。
+$P_\lambda P_\mu\alpha=t_{\lambda\mu}\beta$ と書くと、
+$(\Omega_W,\nabla_\mu\Omega_W)=0$ を微分して
+\[
+ s\,t_{\lambda\mu}
+ =-(\nabla_\lambda\Omega_W,\nabla_\mu\Omega_W)
+ =-\tau^2g_{\lambda\mu}
+\]
+を得る。従って式\eqref{eq:ams-double-cap-criterion}は、
+周期計量が $(l_\lambda,l_\mu)$ のスカラー倍となることと同値である。
+定理\ref{thm:ams-flat-mirror}の周期表示と最小正高さでの階数比較だけを
+用いれば、その倍率は一であり、閉鏡写像の等式を得る。
+逆に同等式の対数微分から $d\Gamma=l_{d\log r}$ となり、
+同じ周期表示で $g_{\lambda\mu}=(l_\lambda,l_\mu)$ を得る。
+\end{proof}
+
+\begin{remark}[相対因子の式で十分な範囲]
+\label{rem:ams-relative-divisor-criterion}
+式\eqref{eq:ams-double-cap-criterion}の別の十分条件は、
+四十二の内部 twist に対応する指定部分圏上で、全補助因子に対し共通の符号で
+\[
+ [D_{\lambda(q)}\mu]=\pm\mathrm{CO}(l_{\lambda(q)})
+       \quad\text{in } HH^2(\mathcal L_E)
+\]
+となることである。実際、\cite[Theorems~5.7--5.8, Lemma~2.21]{SheridanBig25}
+による積の保存と、小量子積 $l\star l'=(l,l')\mathrm{pt}$ から、
+二度の作用は $(l,l')\mathrm{CO}(\mathrm{pt})\cap\alpha$ となる。
+$H^2 C(\mathcal L_E)$ は一次元だから判定条件を得る。
+さらに \cite[Theorem~5.9, Lemma~2.23]{SheridanBig25}の加群性が
+$h\nu=a_0$ を与える。従って両端の対から $a_0\nu=\pm1$ が分かれば
+$\nu\tau=\pm1$ も従う。実際 $(\nu\tau)^2=\pm1$ で、
+負号は $A\hookrightarrow R$ に移し Laurent 級数の最低項を見れば除外できる。
+
+ここで必要な相対因子の式は、同文献 Theorem~5.7 にある
+\emph{bulk 変数}方向の微分公式だけからは出ない。
+左辺の微分は曲線の係数を交点数倍する。
+一方、右辺の一次の bulk 挿入では因子の絶対類を表す Morse cocycle と
+流線を使う。この二つの挿入の同定には別の比較が要る。
+\end{remark}
+
+\begin{corollary}[一方向の判定]
+\label{cor:ams-single-higgs}
+開錐 $\mathcal N^\circ$ と MPCS 開錐の共通部分に、
+次数二十五の実代数体に係数を持つ高さ $\lambda$ を次の性質を満たすように取れる。
+$r^w\mapsto T^{\langle\lambda,w\rangle}$ として一度だけ特殊化し、
+$\Lambda_{\Q}\subset\Lambda_{\mathbf R}$ を実指数の Novikov 体の係数拡大とする。
+$P_{T\partial_T}^2\alpha=t_\lambda\beta$ と書くと、全ての閉鏡写像の等式は
+\begin{equation}\label{eq:ams-positive-higgs-test}
+ t_\lambda/(l_\lambda,l_\lambda)\in\Lambda_{\Q}
+\end{equation}
+と同値である。ここで $T\partial_T$ は $T^s$ に $s$ を掛ける導分である。
+別に、正の特殊化を使わなければ、次数十七の実代数体に係数を持つ
+一つの等方方向 $\lambda'$ について $P_{\lambda'}^2\alpha=0$ も同値である。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:ams-log-lattice}の全射の整数切断を取り、
+$M_X=U(e_*,f_*)\perp E_8(-1)$ を $\Z^P$ 内に持ち上げる。
+$z_1,\ldots,z_8$ を $E_8(-1)$ の単純根、$k_1,k_2,k_3$ を核の基底とする。
+$Q(x)=(x,x)/2$ とし、指定した開錐内の整数点を $a$ とする。
+$t=2^{1/25}$、$m$ を十分大きい正整数として
+\[
+ \lambda=L(t),\quad
+ L(x)=e_*+2f_*+4ma+2xf_*+
+       2\sum_{i=2}^8 x^iz_i+2\sum_{j=1}^3x^{8+j}k_j+x^{12}z_1
+\]
+と置く。$L(x)$ の十三の係数ベクトルは定数項の $e_*$ 成分が奇数なので
+一次独立である。$Q(l_{L(x)})$ は次数二十四で、
+二を法として $-x^{24}$、定数項は四を法として二である。
+従って Eisenstein の判定で既約である。$t$ の次数は二十五であるから、
+$\lambda$ の十三成分は $\Q$ 上一次独立で、
+$Q(l_\lambda)$ は $L(x)$ の成分の有理一次結合二つの積を $x=t$ で
+評価したものにはなり得ない。実際、そのような等式は次数二十四以下の
+多項式恒等式となり、既約性と矛盾する。
+
+特殊化は指数について単射であり、正値性から高さの有界な項は有限個である。
+よって $A$ は $\Lambda_{\Q}$ に入り、$D_\lambda$ は $T\partial_T$ に移る。
+前命題の $s\,t_\lambda=-\tau^2 g_{\lambda\lambda}$ は
+この体上でも成立する。閉鏡写像の等式から
+式\eqref{eq:ams-positive-higgs-test}が従う。
+逆にその条件を仮定し、定理\ref{thm:ams-flat-mirror}の周期表示で
+$C\ne0$ とする。$C$ の係数は有理数である。
+$\lambda$ に関して最低の項を $C_w r^w$ とすると、
+$g_{\lambda\lambda}/(l_\lambda,l_\lambda)$ の
+$T^{\langle\lambda,w\rangle}$ の係数は
+\[
+ \frac{\langle\lambda,w\rangle(l_\lambda,C_w)}{Q(l_\lambda)} .
+\]
+分子の両因子は一次独立性と非退化性により非零である。
+従って先の既約性からこの値は有理数でなく、矛盾する。
+
+第二の判定には $u_*=2^{1/17}$、
+$z=\sum_{i=1}^8 u_*^iz_i$ として
+\[
+ \lambda'=e_*+z-Q(z) f_*+\sum_{j=1}^3u_*^{8+j}k_j
+\]
+を取る。$Q(z)$ の最高次は十六で係数は $-1$ だから、
+この場合も十三成分は $\Q$ 上一次独立である。
+$(l_{\lambda'},l_{\lambda'})=0$ である。
+$P_{\lambda'}^2\alpha=0$ なら $g_{\lambda'\lambda'}=0$ である。
+今度は任意の正の整数高さで $C$ の最低項の一つを取る。
+同じ指数での係数は $2\langle\lambda',w\rangle(l_{\lambda'},C_w)$
+となり非零であるから、やはり $C=0$ となる。
+逆向きは前命題から従う。
+\end{proof}
+
+例えば上の一つの正の特殊化で
+$\mathrm{KS}(T\partial_T)=\pm\mathrm{CO}(l_\lambda)$ が成立すれば、
+式\eqref{eq:ams-positive-higgs-test}を得る。
+実際、$t_\lambda/(l_\lambda,l_\lambda)$ は
+$\mathrm{CO}(\mathrm{pt})\cap\alpha$ の $\beta$ に関する係数であり、
+これは符号付き計数と有理係数の基底変換で $\Lambda_{\Q}$ に属する。
+異なる高さでの closed--open の同定は要らない。
+この一次の式は \cite[\S2.8, (6)]{PSauto} の型の条件である。
+同文献の \S1.2 と \S2 はこれを Fukaya 圏に要求する性質としており、
+相対模型での証明として引用することはしない。
+
+\begin{remark}[一次データと基底の取り直し]
+\label{rem:ams-base-reparametrization}
+閉方向の平坦座標の決定には、固定した係数の微分と交点の対応が必要である。
+実際、$v\in K_{\ge0}\setminus\{0\}$、$p\in P$ とし、
+任意に大きい $n$ に対して
+\[
+ r^w\longmapsto r^w(1+r^{nv})^{w_p}
+ \qquad(w\in\operatorname{NE}_A)
+\]
+は $A^+$ の連続な次数付き自己同型である。
+括弧は定数項一であり、負の指数でも二項級数は整数係数である。
+恒等との差は単項式の濾過を真に上げるので、幾何級数で逆を得る。
+単項式の局所化 $A$ にも延びる。
+族、対、標識、部分圏比較を全てこの写像で引き戻すと、
+そのまま基底変換できる代数的な関係と、任意に指定した有限次数の
+中心近傍のデータは保たれる。しかし $w_p\ne0$ となる $w\in K$ では
+$q^w$ が非自明な単元倍に変わる。
+従ってこの種のデータだけから閉鏡写像の等式を導くことはできない。
+これは固定した Fukaya 族に二つの比較が存在するという主張ではない。
+\end{remark}

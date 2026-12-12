@@ -1,0 +1,248 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{混合複体の比較の一意性と乗法の規格化}
+\label{subsec:ams-mixed-lift}
+
+系\ref{cor:ams-horizontal-complex}の鎖代表の選択がどこまで消えるかを調べる。
+以下の一意性は負巡回ホモロジー上で指定した比較に関するものである。
+$D$ は定理\ref{thm:ams-horizontal}の普遍平滑開集合の係数環とする。
+混合複体を $\Lambda=D[\eta]/(\eta^2)$ 上の dg 加群とし、
+$|\eta|=-1$、$d\eta=0$、$\eta$ の作用を $B$ と書く。
+$M$ の負巡回複体を $M^-=(M[[u]],b+uB)$ と置く。$|u|=2$ である。
+
+\begin{lemma}[負巡回ホモロジーによる混合複体間の射の検出]
+\label{lem:ams-mixed-detection}
+$H^*(M^-)$ 上の $u$ が単射で、
+$G=H^*(M^-)/u$ が有限個の次数に支持された有限射影 $D$ 加群とする。
+同じ二条件を満たす混合複体 $N$ について自然な同型
+\[
+ \operatorname{Hom}_{\mathrm D(\Lambda)}(M,N[m])
+ \xrightarrow{\ \sim\ }
+ \operatorname{Hom}^{m,\mathrm{cont}}_{D[[u]]}
+       \bigl(H^*(M^-),H^*(N^-)\bigr)
+\]
+がある。右辺では $u$ 進完備次数付き加群の次数 $m$ の連続な写像を取る。
+\end{lemma}
+\begin{proof}
+自明な混合複体 $D$ の半自由分解を
+\[
+ K=\bigoplus_{j\ge0}\Lambda e_j,\qquad
+ |e_j|=-2j,\qquad de_j=-\eta e_{j-1},\qquad e_{-1}=0
+\]
+とする。$e_0\mapsto1$ とし、ほかの $e_j$ は零に送る。
+実際 $j\ge1$ の $e_j$ と $\eta e_{j-1}$ の対は非輪状である。
+$e_j$ への値を $u^j$ の係数とすると
+$\operatorname{Hom}_{\Lambda}(K,N)=N^-$ が複体として成立し、
+$e_j\mapsto e_{j-1}$ による前合成は $u$ の作用である。
+
+$u$ の単射性により $G=H^*(M)$ である。
+商への次数付き $D$ 線型な切断を選ぶと $G[[u]]\simeq H^*(M^-)$ となる。
+実際 $M^-/u^n$ のコホモロジーは $H^*(M^-)/u^n$ で、
+その塔は全射である。従って次数ごとの逆極限で回収でき、
+各有限商での同型は $u$ の単射性から従う。
+選んだ切断を $M^-$ のサイクルへ持ち上げ、
+$g\in G$ の像を $\sum_{j\ge0}u^j a_j(g)$ と書く。
+すると
+\[
+ K\otimes_D G\longrightarrow M,\qquad e_j\otimes g\longmapsto a_j(g)
+\]
+は混合複体の射である。$b a_j=-B a_{j-1}$ が微分との可換性を与え、
+$a_0$ がコホモロジー上の同型を与える。
+左辺は $\Lambda$ 上 K 射影であるから、これで導来 Hom を計算できる。
+結果は次数 $m$ で $\operatorname{Hom}_D^m(G,H^*(N^-))$ となる。
+負巡回複体上で $g$ を表すサイクル $\sum_{j\ge0}u^j e_j\otimes g$
+の像を読むと、これは主張した自然な射そのものである。
+\end{proof}
+
+\begin{proposition}[混合複体の導来圏での一意な比較]
+\label{prop:ams-mixed-comparison}
+系\ref{cor:ams-horizontal-complex}の左辺と右辺のもとの混合複体を
+それぞれ $M$ と $N$ とする。右辺の $B$ は \v{C}ech 次数 $q$ 上で $(-1)^q d$ とする。
+同系で指定した負巡回ホモロジー上の比較を誘導する同型
+$M\simeq N$ が $\mathrm D(\Lambda)$ に一意に存在する。
+この同型は十二標識による原始射影を、幾何側の対応する射影に移す。
+これらの同定は任意の可換環への導来基底変換で保たれる。
+\end{proposition}
+\begin{proof}
+両複体は前補題の仮定を満たす。
+系\ref{cor:ams-horizontal-complex}で共通の分裂を選ぶと、
+前補題の構成は混合複体の擬同型の列
+$M\leftarrow K\otimes_D G\rightarrow N$ を与える。
+負巡回複体を取り $g\mapsto\sum_j u^j e_j\otimes g$ を前合成すれば、
+同系の二本の矢をそのまま得る。
+従って $u\nabla$ との可換性はそこで示した鎖ホモトピーの意味で成立する。
+前補題を $m=0$ で用いると選択によらず同じ導来圏の射となる。
+命題\ref{prop:ams-primitive-mixed}の射影と
+定理\ref{thm:ams-hp-middle}の直交射影も、負巡回上で対応するため、
+前補題により混合複体の導来圏で対応する。
+ここで幾何側では各 $L^j$ を保つ直交射影の一意な持上げを取る。
+
+$K\otimes_D G$ は $D$ 上 K 平坦であり、
+$M,N$ についても系\ref{cor:ams-horizontal-complex}の $u=0$ の議論が使える。
+よって上の列を係数変更できる。負巡回への移行は各 $u^n$ 商で
+係数変更してから逆極限を取ればよい。これで同じ一意性が基底変更後にも成り立つ。
+ここでの接続の引戻しには基底の関数の微分にも Leibniz 則を使う。
+\end{proof}
+
+\begin{remark}[一意性の次数]
+負巡回上の比較を固定した写像空間の成分では、
+$\pi_1$ は前補題の $m=-1$ により零である。
+一方 $G$ の次数 $-2,0,2$ の階数は $1,22,1$ であるため、
+$m=-2,-4$ に対する階数は $22+23=45$ と $1$ である。
+従ってこの成分の $\pi_2,\pi_4$ は一般に消えない。
+原始部分だけを取る場合、対応する階数は $10+11=21$ と $1$ である。
+これは混合複体の写像空間で、負巡回ホモロジー上の写像だけを固定した計算である。
+特に全高次の整合性まで含む可縮な選択はこの議論からは従わない。
+\end{remark}
+
+\begin{proposition}[乗法を保つ比較と Mukai 対]
+\label{prop:ams-mukai-product}
+定理\ref{thm:ams-horizontal}の像を $(r,v,s)$ と書く。
+$H^4$ を積分で $D$ と同定するとき
+\[
+ x\longmapsto(r,v,w),\qquad w=s-r
+\]
+は、$\Perf(Y)$ の tensor 積による $HP_0$ の乗法と
+$H^0\oplus H^2\oplus H^4$ の cup 積を保つ水平な濾過付き環同型である。
+この座標で対は
+\[
+ b(x,x')=v\cdot v'-rw'-r'w-2rr'
+\]
+となる。環同型は負巡回ホモロジーの積にも適用できる。
+\end{proposition}
+\begin{proof}
+$1=\operatorname{ch}(o)$、$z=\operatorname{ch}(p)$ とし、
+$v$ の $V$ への持上げを $\widetilde v$ とする。
+すると $x=r1+\widetilde v+wz$ と書ける。
+補題\ref{lem:ams-hp-two-filtrations}で $P$ は乗法的であり、
+$z$ は第二段 $P^2$ の積分一の基底である。従って
+\[
+ P^1z=0,\qquad
+ \widetilde v\,\widetilde v'=(v\cdot v')z .
+\]
+ゆえに積の座標は $(rr',rv'+r'v,rw'+r'w+v\cdot v')$ となる。
+両端の直線は同じ濾過段で水平なので $s$ から $w$ への変換は濾過と接続を保つ。
+対の公式は $s=w+r$ の代入による。
+$HC^-_{2j}=u^{-j}L^j\subset HP_{2j}$ が単射であり、
+奇数次数は零なので負巡回の主張も従う。
+\end{proof}
+
+例えば直線束 $A$ について $\operatorname{ch}(A)$ のこの座標は
+$(1,c_1(A),\chi(A)-2)$ である。ここで $\chi(A)$ は相対 Euler 数とする。
+実際、第二成分は補題\ref{lem:ams-hp-ch-one}により、
+第三成分は $J_o$ による。$\rho$ は第二成分だけの符号を変えるから、
+$\operatorname{ch}(A)\operatorname{ch}(A^\vee)=1$ は
+$2(\chi(A)-2)=c_1(A)^2$ を与える。
+標数二でこの最後の等式から第三成分を復元する必要はない。
+補正は $\chi(A)-2$ 自身で定義されている。
+
+\begin{proposition}[正標数での絶対周期ホモロジーの余分な類]
+\label{prop:ams-jet-positive-characteristic}
+$k$ を標数 $p>0$ の体、$R=k[\varepsilon]/\varepsilon^2$ とする。
+$R$ 上の族 $Y_R$ が切断を持てば
+\[
+ HP_0(\Perf Y_R/k)\longrightarrow HP_0(\Perf Y_0/k)
+\]
+の核は非零である。特に本稿の平滑な K3 族の一次引き戻しにも適用できる。
+\end{proposition}
+\begin{proof}
+まず $R$ 自身の $k$ 上の正規化 Hochschild 鎖で
+$A_n=1[\varepsilon|\cdots|\varepsilon]$、
+$B_n=\varepsilon[\varepsilon|\cdots|\varepsilon]$ と書く。
+括弧内の長さは $n$ とし、Connes 作用素を $B$ とする。
+$n\ge1$ で
+\[
+ bA_n=(1+(-1)^n)B_{n-1},\qquad bB_n=0 ,
+\]
+また $n\ge0$ で $BA_n=0$、$BB_n=\sum_{i=0}^n(-1)^{ni}A_{n+1}$ である。
+これは $\varepsilon^2=0$ と正規化から直ちに従う。
+従って
+\[
+ \begin{cases}
+ u A_2 & (p=2),\\
+ u^{(p-1)/2}B_{p-1} & (p>2)
+ \end{cases}
+\]
+は周期次数零の非零サイクルである。奇数長から出る $b$ と $B$ は
+いずれも零なので、周期複体でも境界ではない。剰余体へ移すと消える。
+構造射による引戻しには切断による引戻しが左逆を与え、
+この分裂は閉ファイバーへの特殊化と可換である。
+本稿では二つの境界成分の交点切断を使える。
+\end{proof}
+
+従って補題\ref{lem:ams-absolute-lift}の同型をそのまま正標数で用いることはできない。
+さらに $p=2$ では $\Omega^1_{R/k}=R\,d\varepsilon$ で
+$\varepsilon\,d\varepsilon\ne0$ となり、絶対形式の完全列の左端を
+閉ファイバーの形式とする議論もそのままでは成立しない。
+定理\ref{thm:ams-horizontal}で整数に戻すのは普遍平滑開集合上の
+有限射影加群間の等式である。この例は正標数での特殊化の全射性を否定しない。
+
+\begin{proposition}[二文字以上の微小項を除いた絶対鎖]
+\label{prop:ams-integral-jet-quotient}
+$T$ を可換環とし、$S=T[\varepsilon]/\varepsilon^2$ と置く。
+$D\to S$ による普遍十二対象模型の引戻しを $\mathcal C_S$、
+剰余模型を $\mathcal C_T$ とする。
+$S$ 線型性を忘れた $T$ 上の周期複体
+$P_{\mathrm{abs}}$ で、少なくとも $r$ 個の文字が
+$\varepsilon\mathcal C_S$ に属する語による部分を $W^r$ とする。
+補助単位は数えず、$u$ の各係数でこの条件を課す。
+$P_T,P_S$ をそれぞれ $T,S$ 上相対の周期複体とする。
+自然な図式
+\[
+ P_T\xleftarrow{\ p\ } P_{\mathrm{abs}}/W^2
+       \xrightarrow{\ q_1\ } P_S
+\]
+で $p$ は鎖ホモトピー同値である。
+$D\to S$ の一次方向を $\delta$ とすれば、
+$q_{1*}p_*^{-1}$ は $HP(\mathcal C_T/T)$ を
+$\ker(\partial^{\mathrm{GGM}}_\delta:HP(\mathcal C_S/S)
+  \to HP(\mathcal C_T/T))$ に同型に写す。
+したがって定理\ref{thm:ams-horizontal}の下で、全素数における
+幾何的接続の一次の水平持上げもこの商で計算できる。
+\end{proposition}
+\begin{proof}
+これは\cite[\S3.2, Lemma~3.1, Proposition~3.2]{PVVGaussManin}
+で用いられた二段階の商を、本稿の整数 $A_\infty$ 模型で計算するものである。
+積は微小な入力を二つ含めば零、一つなら微小である。
+したがって $W^r$ は部分複体で、相対テンソル積への商 $q$ は
+$W^2$ を消す。基底で $T$ 加群を分裂すると
+$W^1/W^2$ は構造定数を $\mu_0$ とした定数変形
+$\mathcal C_T\otimes_T S$ の微小文字がちょうど一つの部分である。
+
+ここで式\eqref{eq:ams-jet-cartan}のホモトピーを二度使う。
+係数環を確認しておく。普遍的な方向を
+$D[\lambda_1,\ldots,\lambda_{21}]$ 上の
+$c_i\mapsto c_i+\varepsilon\lambda_i$ とすれば、
+この環は整域で各語の加群は自由である。
+分数体上で補題\ref{lem:ams-absolute-lift}と同じ基底変更をし、
+パラメータを零に戻す。
+\cite[Appendix~B, (52), (53), (72)]{SheridanFormulae}
+のホモトピーの各項は、構造写像と恒等関手の成分に一次微分を一回だけ挿入する。
+従って零での式には $E$ が一回だけ現れ、各係数は普遍環に属する。
+この点は $E^2=E$ でも
+$(1-tE)^{-1}=1+t(1-t)^{-1}E$ が $t=0$ で正則なため同じである。
+等式を各語で普遍環へ戻してから $T$ に移す。
+従って無限積とテンソル積の交換も、$T$ での整数の除算も生じない。
+
+まず定数変形で $E(x+\varepsilon y)=\varepsilon y$ とする。
+これは積の導分なので $[E,\mu]=0$ であり、一文字部分で $L_E=1$ である。
+式\eqref{eq:ams-jet-cartan}をこの部分に制限して同じ部分へ射影すれば、
+$u$ の逆転後に $W^1/W^2$ の収縮を得る。
+従って $p$ は鎖ホモトピー同値である。実際、基底による分裂で
+微分を $\left(\begin{smallmatrix}d_0&0\\a&d_1\end{smallmatrix}\right)$
+と書き、$d_1h+hd_1=1$ とすれば、$x\mapsto(x,-hax)$ は鎖切断で、
+恒等と切断射影の差のホモトピーは $(x,y)\mapsto(0,hy)$ である。
+
+次に変形した積で $E(x+\varepsilon y)=y$ とする。
+このときホモトピーの各項で微小文字は高々一つしか減らない。
+ゆえに剰余写像を後に合成したホモトピーは $W^2$ を消す。
+補題\ref{lem:ams-absolute-lift}の最後の計算が商に降り、
+$\partial^{\mathrm{GGM}}_\delta q_1\simeq0$ を得る。
+一方、相対周期ホモロジーは有限射影で基底変換に両立するから、
+同じ剰余類を持つ二つの持上げの差は $\varepsilon x$ と書ける。
+$\partial^{\mathrm{GGM}}_\delta(\varepsilon x)=x(0)$ より
+水平な持上げは一意である。$q_1$ の剰余が $p$ なので主張が従う。
+\end{proof}
+
+この商は微小文字の個数で絶対鎖を切ったものである。
+命題\ref{prop:ams-jet-positive-characteristic}のサイクルは
+いずれも $W^2$ に入る。商の類を絶対鎖全体で持ち上げられるとは仮定していない。

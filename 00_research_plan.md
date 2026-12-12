@@ -1,6 +1,6 @@
 # 現行研究方針
 
-2026-12-13 / v0.40
+2026-12-13 / v0.41
 
 ## 入口・正本・選択した目標
 
@@ -39,15 +39,15 @@ Novikov 基底では全単項式を逆転しているので、任意の有限体
 
 | 課題 | 主稿に統合した到達点 | 次の研究 |
 | --- | --- | --- |
-| A | 補題3.132、命題3.147 の監査と補助単位の核の修正。[§3.44 の角領域](papers/sections/ams-angular-faces.tex) で GS v1 §7 の閉包、符号、指数の修正候補を提示。 | 角を保存したグラフ上で摂動・貼り合わせを検査。命題3.172 には定理3.224 の別証がある。 |
-| B | [定理3.213・系3.214](papers/sections/ams-horizontal.tex) が普遍族の全 $R_i=0$ と整数上の共通 Rees 模型を与える。GS 入力の下、Fukaya 側では $uD-N$。 | 鎖比較の独立監査、曲率付き模型からの GS 接続比較の検証。 |
-| C | 十二標識による整射影、濾過、対、接続。[定理3.221](papers/sections/ams-direct-tube.tex) は原始 Betti 単周と整格子、系3.227 は二階微分による整標構を与える。 | 選択に関する降下と結晶格子の比較。 |
-| D | 乗法座標と四十三項の合成による六条件。[§3.53](papers/sections/ams-height-exceptional.tex) で標数2の無限高さを除外、標数7で実現、標数3・5の二例で Artin 不変量3。 | 標数7の例の Artin 不変量と超特異層の局所方程式、可換環復元を経由しない鎖演算。 |
-| E | 形式群の共変結晶は階数一。[命題3.208](papers/sections/ams-categorical-arithmetic.tex) はモノイド Frobenius 上で条件付きの水平な候補を分類。 | まず原始部分の cyclotomic 実現と単位根の規格化を証明し、残る十定数を決める。 |
-| F | [§§3.54–3.57](papers/sections/ams-flat-fourier.tex) で実周期、積分定数、十変数の整 Fourier 展開と CY 規格化を同定。GHHPS v3 (1–3) は逆に用い $q_p=\psi_p(0)r_p$ とする。 | 定理3.224 の通常の語に対する (29),(30) の監査。楕円境界と Siegel 作用素の幾何的比較。 |
-| G | [§3.62](papers/sections/ams-simple-walls.tex) は $K_+$ の単純根基底と十壁での $1-4x,\ 1-t$ を与える。単純根の重複度は反射と支持で独立に決まる。 | 壁での対象の変形と反射の対応、非単純な積指数の計数、special cycles を調べる。 |
+| A | 補題3.132、命題3.147 と補助単位の核を修正。[角領域](papers/sections/ams-angular-faces.tex)の閉包・向き・添字を監査し、[§3.67](papers/sections/ams-morse-divisor.tex) で長さ零の因子挿入を直接計算した。 | 区間族での相対正則性、分裂端の襟と向き、GS v1 の角を残す全層の貼り合わせを検証。既存の中央 cap と標識付きモジュライの独立監査も続ける。 |
+| B | 普遍族の水平性は[定理3.213](papers/sections/ams-horizontal.tex)。[命題3.247・3.251](papers/sections/ams-mixed-lift.tex) は混合複体の導来圏での一意性と、二文字以上の微小項を除く全素数の一次持上げ。絶対鎖全体では正標数で核がある。 | Fukaya 側の具体的な負巡回 OC の水平性には GS Theorem 7.10 が残る。一次の商と幾何的 PD 比較の整合性を鎖で追い、乗法・高次の整合性を調べる。 |
+| C | 十二標識の整射影、濾過、対、接続。[定理3.221](papers/sections/ams-direct-tube.tex) は原始 Betti 格子と単周。系3.227 の微分標構で結晶行列も得た。 | 標識選択に関する降下と、再構成を経ない整数結晶格子。 |
+| D | [定理3.252・系3.253](papers/sections/ams-height-rank.tex) で高さ方程式の微分の階数を全素数で決定。有限高さ層は滑らかで余次元 h−1。無限高さは標数2で除外、標数3・5の二例で Artin 不変量3、標数7の例で5。 | 超特異層の局所環と高次方程式、四十三項の可換環復元を経由しない演算。 |
+| E | [定理3.264・系3.265](papers/sections/ams-crystalline-frobenius.tex) は閉座標の p 進完備環と指定鏡の幾何的作用を決定。十反射とトーラスの定数項で未知定数を消し、持上げを変更する対数公式も得た。 | 相対 TC⁻・TP の定義域を定め、十二標識の射影と Nygaard、cyclotomic Frobenius を比較。対角行列を仮定で与えない。 |
+| F | [定理3.224・3.228](papers/sections/ams-flat-fourier.tex) で周期と十変数の整数 Fourier 展開を同定。GHHPS v3 (1–3) は先頭符号を揃えて逆代入。[定理3.260](papers/sections/ams-siegel.tex) で原始平面の Siegel 作用素と普遍楕円制限を同定。 | [系3.256](papers/sections/ams-cap-test.tex) の一方向判定を Fukaya 計数で直接検査。SO の法4、特殊ファイバーの像、境界族の延長。 |
+| G | [定理3.261](papers/sections/ams-siegel.tex) は二つの Fourier–Jacobi 係数を支持と反射から復元。[定理3.266](papers/sections/ams-special.tex) は局所枝の方程式を形式 Brauer 群の乗法で与え、球面対象の加群演算で持上げを検出する。 | 直線束の枝の重複度と整 special cycle の対応、球面対象の安定性と反射。二つの境界ラベルの Euler 数を直接の曲線・円板計数と同一視しない。 |
 
-**公表単位を分ける。** 主稿の比較と並行して [独立短稿](papers/mirror-map-integrality.tex) で [§§3.58–3.61](papers/sections/ams-ct-integral.tex) の整数性を扱う。Bleau–Sheridan arXiv:2409.07601v3 の A(1)・B に対する全ブロック証明、A(2) の一ブロック・反射的な場合の証明と一般の反例を先行して監査する。短稿は HMS や GS の入力に依存しない。標数2での打切りと成分ごとの完備環、Fano と反射性の区別が要点である。A–G の達成基準は維持する。
+**公表単位を分ける。** [独立短稿](papers/mirror-map-integrality.tex) は [§§3.58–3.62](papers/sections/ams-ct-integral.tex) の証明を共有する。Bleau–Sheridan A(1)・B、Adolphson–Sperber 6.3 の証明、A(2) の成立範囲と一般の反例を提示。さらに内部格子点ごとの判定を用い、一成分の非整性を十分大きい全素数へ伝える。再査読ではとくに特殊変数の符号、非 Fano での指数順序、消去の有限性と先行性を確認する。短稿に HMS と GS の入力は要らない。A–G の達成基準は維持する。
 
 ## 第一目標：整数上の標識付きモジュライ比較
 

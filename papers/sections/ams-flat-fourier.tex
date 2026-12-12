@@ -38,23 +38,58 @@ $P_\lambda$ と書く。符号規約を\S\ref{subsec:ams-integral-cyclic}に合�
  P_\lambda=-b^{1|1}(D_\lambda\mu\mid-),\qquad
  \mathrm{OC}(P_\lambda\alpha)=-a_0 l_\lambda .
 \end{equation}
-実際、まず補助因子方向を取り、
-\cite[Lemma~7.2, (29), (30)]{GSCyclic25}を
-$k=0$、補助単位を含まない $\vee$ 語に限る。
-このとき $D_0$ は一点で $\partial D_0$ は空だから $H^{23}$ はなく、
-$uB$ もない。$H_2$ の条件は $\theta_*=\theta_0$ で、
-$t=0$ でも失われる角は既に指定済みである。
-両式の共有面を消すと、$b^{1|1}$ の作用は $\mathrm{PD}(V_q)\star$
-に移る。単位への作用だけが必要である。
-bulk を零とし、正の挿入を行う。挿入後の微分で加わる
-bounding cochain の微分の項は、挿入を各隙間で一つだけ微分すれば
-変形後の積と零入力 cochain との括弧となる。
-その cap 作用は Hochschild 境界まで零である
-（同文献 Lemma~2.14 の $u=0$ の式）。
-従って各有限次数で挿入してから局所化してよい。
-通常の語で全 Hochschild ホモロジーが計算できることは
-\S\ref{subsec:ams-integral-cyclic}の冒頭で示した。
-補助因子の方向が有理数上で張ることと捩れのなさから全方向を得る。
+\paragraph{通常の鎖への制限と正の挿入.}
+補助因子 $V_q$ の相対類を $\lambda(q)\in H^2(X,W;\Z)$ とし、
+その絶対類を $l_{\lambda(q)}$ と書く。係数の微分は
+$D_{\lambda(q)}r^v=(v\cdot V_q)r^v$ である。
+bulk を零とし、挿入前の演算を $\mu_0$、挿入前の写像を
+$O_0$、因子を指定した球の演算を $C_q$ とする。
+ここでの添字 $0$ は単項式次数零への還元を意味しない。
+$\partial$ を Morse 微分、$b_0$ を曲率を含む Hochschild 微分とする。
+必要な解析的入力は \cite[Lemmas~7.2--7.4, (29), (30)]{GSCyclic25}
+の通常の語での定数項
+\begin{equation}\label{eq:ams-ordinary-input}
+ C_q O_0-O_0 b^{1|1}_{\mu_0}(D_{\lambda(q)}\mu_0\mid-)
+      =\partial H_q+H_q b_0,\qquad [C_q](1)=l_{\lambda(q)}
+\end{equation}
+である。すなわち $k=0$、$\vee$ 語で両式を加え、共有面を消す。
+$D_0$ は一点で $\partial D_0$ が空なので $H^{23}$ はなく、
+$uB$ も現れない。第二式は球の演算について必要な値だけを記した。
+
+正の bounding cochain の組を $\mathfrak b$、挿入後の全演算を
+$\mu=\mu_0^{\mathfrak b}$ とする。両辺の一次演算には、
+初めから交点基底での Floer 微分も含める。
+$D=D_\lambda$ とし、$z$ を零入力成分 $z_L=D\mathfrak b_L$ だけを
+持つ cochain とすると、懸垂した記法で
+\[
+ D\mu=(D\mu_0)^{\mathfrak b}+[\mu,z],\qquad
+ [\mu,z]=\mu\{z\}.
+\]
+実際、積を微分する項のほかは各隙間で一つの挿入を微分した項である。
+微分した文字の両側の挿入を別々に足すと右辺の brace となる。
+$z$ は懸垂後次数零で $z\{\mu\}=0$ である。
+零入力での等式は Maurer--Cartan 式の微分であり、
+$(D\mu_0)^{\mathfrak b}$ の零入力成分を捨てていない。
+
+\cite[\S\S2.7--2.8, Lemmas~2.15, 2.21, 2.23]{SheridanBig25}
+により、$[\mu,z]$ の cap 作用は鎖ホモトピーで零であり、
+挿入写像 $F_*$ は通常の語で
+\[
+ F_* b_\mu=b_0 F_*,\qquad
+ F_* b^{1|1}_\mu(\varphi^{\mathfrak b}\mid-)
+   =b^{1|1}_{\mu_0}(\varphi\mid-)F_*
+\]
+を満たす。従って式\eqref{eq:ams-ordinary-input}に $F_*$ を前合成し、
+$\mathrm{OC}=O_0 F_*$ とすれば
+$\mathrm{OC}\,P_{\lambda(q)}=-[C_q]\mathrm{OC}$ である。
+各語での計算は $\mathfrak m^n$ を法として有限である。
+完備環で挿入した後、非曲率の通常の鎖を局所化し、
+指定充満部分圏に制限する。すなわち無限積の cochain 複体を
+局所化と交換する操作はない。
+$\lambda(q)$ は相対空間を有理数上張る。
+両辺を $\alpha$ に作用させると値域 $H^2(X;A)$ は整数捩れを持たないので、
+式\eqref{eq:ams-higgs-only}を全ての $\lambda\in\Z^P$ に対して得る。
+ここでは巡回鎖上の挿入に関する接続の自然性は用いていない。
 
 $\eta=\Omega_W/\tau$ とし
 $g_{\lambda\mu}=(\nabla_\lambda\eta,\nabla_\mu\eta)_{\mathrm{dR}}$ と書く。
@@ -64,12 +99,35 @@ $\nabla\eta\in F^1$ で、対には $F^1/F^2$ の成分だけが寄与する。
 \begin{equation}\label{eq:ams-conformal-higgs}
  g_{\lambda\mu}=(a_0/\tau)^2(l_\lambda,l_\mu).
 \end{equation}
-ここで幾何側の $u=0$ の最高段は交代和による $\Omega_W$ である
-（定理\ref{thm:boundary-smooth-left-cy}）。
-その像 $P_\lambda\alpha$ の対は、次数零で反転した評価の負であり、
-式\eqref{eq:ams-higgs-only}により $a_0^2(l_\lambda,l_\mu)$ となる。
-この議論には指定部分圏の圏同値だけを用い、
-定理\ref{thm:ams-horizontal}末尾の接続行列は用いない。
+\paragraph{指定部分圏での対の規約.}
+$E=\operatorname{Frac}(\C[[\operatorname{NE}_A]])$ 上で比較すればよい。
+各 $D_\lambda$ は $E$ に延び、非曲率の指定部分圏の
+$[D_\lambda\mu]$ とその cap 作用は
+\cite[Proposition~4.8, Remark~4.11, Lemma~4.12]{SheridanFormulae}
+により Morita 同値で保たれる。
+同文献 Definition~3.29, Remark~3.31 により
+$P_\lambda$ は $u\nabla$ の $u=0$ での作用である。
+従って定理\ref{thm:ams-horizontal}の普遍族での幾何側の比較を用いれば、
+$P_\lambda\alpha$ は $\nabla_\lambda\Omega_W$ の $F^1/F^2$ での像となる。
+ここで普遍族からの代入には命題\ref{prop:ams-gm-jet-test}の連鎖律だけを使う。
+$D_\lambda\tau$ を含む項は $F^2$ にあり、$F^1$ との対は零である。
+
+$H^0 C$ の対は \cite[Propositions~5.20--5.22]{SheridanFormulae} により
+鎖の反転を入れた対角評価である。反転を第一変数に置くか第二変数に
+置くかは、周期次数零の値に影響しない。
+定理\ref{thm:ams-hp-middle}でこの評価の負が交点対となる。
+ここでは $L^0/L^1$ の二つの元の対を取るので、
+両方を $HP_0$ へ持ち上げる際の $u$ の冪は零である。
+従って式\eqref{eq:ams-novikov-pair}と式\eqref{eq:ams-higgs-only}より
+\[
+ \tau^2 g_{\lambda\mu}
+ =-\langle P_\lambda\alpha,P_\mu\alpha\rangle_{\mathrm{Muk}}
+ =\langle -a_0 l_\lambda,-a_0 l_\mu\rangle
+ = a_0^2(l_\lambda,l_\mu).
+\]
+これらの値は $A$ に属するから $A\hookrightarrow E$ で検出できる。
+指定部分圏から Fukaya 圏全体への生成性と、巡回 open--closed 写像の
+水平性はどちらも用いない。
 
 \paragraph{同じ計量の周期表示.}
 対数を微分する記法で

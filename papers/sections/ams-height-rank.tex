@@ -1,0 +1,146 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{高さ方程式の微分とArtin不変量}
+\label{subsec:ams-height-rank}
+
+\begin{theorem}[全標数での微分の階数]\label{thm:ams-height-rank}
+$S_{\mathrm{sm}}$の正標数の幾何学的点で、解消K3を$Y$、高さを$h$とする。
+定理\ref{thm:ams-height-jets}の係数$a_s=[t^{p^s}][p](t)$について
+$1\le s<h$のとき、二十一係数に関する微分は
+\[
+ \operatorname{rank}(da_1,\ldots,da_s)=
+ \begin{cases}
+ s& h<\infty,\\
+ \min(s,\sigma-1)& h=\infty
+ \end{cases}
+\]
+を満たす。ここで$\sigma$はArtin不変量である。
+従って高さが有限なら高さ$h$の層は滑らかで余次元$h-1$である。
+高さ無限大なら$\sigma\le5$であり、最初の四本の微分の階数に
+一を加えると$\sigma$を得る。
+\end{theorem}
+
+\begin{proof}
+$\mathcal B_i=B_i\Omega_Y^1$をCartier作用素$C$で定まる微分形式の層
+\cite[\S6]{vdGK}とし、
+$V_i=\operatorname{Im}(H^1(\mathcal B_i)\to H^1(\Omega_Y^1))$とする。
+偏極次数が$p$で割れる場合も扱うため、形式Brauer群の一次変形を直接計算する。
+
+\paragraph{一次変形と切断した単元群.}
+$q=p^{s-1}$と置き、$\mathcal U_m=1+T\mathcal O_Y[T]/(T^{m+1})$と書く。
+係数方向の一次変形$Y_\epsilon$を取り、$\epsilon^2=0$とする。
+$da_1,\ldots,da_s$がその方向で全て零であることは、変形上の
+$[p](t)$が次数$pq$まで消えることと同値である。
+実際、特殊ファイバーでは$h>s$だからこの次数まで零であり、
+変形上で初めて現れる非零項の次数も、準同型の等式から$p$の冪となる。
+これは二項係数のうち$p$と素なものが変形上でも単元だからである。
+定理\ref{thm:ams-brauer-period}の座標によれば、同じ条件は
+$H^2(Y_\epsilon,\mathcal U_{pq})$の全元が$p$倍で消えることである。
+以下、変形上では構造層も変形上のものとする。
+
+$Y$のアフィン被覆で$\alpha\in Z^2(\mathcal U_q)$を取る。
+この類は$H^2(Y_\epsilon,\mathcal U_{pq})$へ持ち上がる。
+実際、切断と還元の核は構造層で濾過され、$H^3(\mathcal O_Y)=0$である。
+持上げの$p$倍は、係数を$p$乗する写像を$F$として、
+$(F\alpha)(T^p)$で表される。ここでは特殊ファイバーの関数の$p$乗に
+任意の持上げの$p$乗という標準的な持上げがあることを使った。
+特殊ファイバーで$T\mapsto T^p$は
+$H^2(\mathcal U_q)\to H^2(\mathcal U_{pq})$上単射である。
+実際、形式群座標では切断多項式への代入である。
+従って特殊ファイバーで$F\alpha=\delta\gamma$と書ける。
+ここで$\gamma\in C^1(\mathcal U_q)$である。
+
+変形を各アフィン上で自明化し、貼合せを
+$1+\epsilon\theta_{ij}$と書く。$\gamma_{ij}(T^p)$を第$i$開集合の
+自明化で持ち上げて境界を取ると、$(F\alpha)(T^p)$との差は乗法的に
+\[
+ 1+\epsilon\,\theta_{ij}\mathbin{\lrcorner}
+         (d_Y\log\gamma_{jk})(T^p)
+\]
+である。実際、第$j$開集合から移す因子だけが変化する。
+$H^1(Y,\mathcal U_{pq})=0$は構造層による濾過から従うので、
+この差の類が零になる条件は、各係数で
+$[\theta]\mathbin{\lrcorner}[d_Y\log\gamma]=0$が
+$H^2(\mathcal O_Y)$で成立することである。
+
+\paragraph{現れる微分形式.}
+$\delta(d_Y\log\gamma)=0$であり、その全係数は$\mathcal B_s$に入る。
+実際、$\gamma$を$1-bT^j$の積に分解すると
+$T^{jm}$の係数に寄与するのは$-b^{m-1}db$である。
+$m=p^r u$、$p\nmid u$ならこれは
+$-u^{-1}(b^u)^{p^r-1}d(b^u)$であり、
+$\mathcal B_{r+1}\subset\mathcal B_s$に属する。
+
+逆に$\mathcal B_s$の任意の一次コサイクル$\beta$を
+$[T^q]d_Y\log\gamma$として実現できる。
+\cite[\S6, (4)]{vdGK}により、各交叉上で
+\[
+ \beta=\sum_{j=0}^{s-1} b_j^{p^{s-1-j}-1}db_j
+\]
+と書ける。アフィン上での持上げには$H^1(W_s\mathcal O)=0$を使う。
+M\"obius関数$\mu$を用いて
+\[
+ E(X)=\prod_{p\nmid n,\ n\ge1}(1-X^n)^{-\mu(n)/n}
+       \in1+X\Z_p[[X]],\qquad
+ \gamma=\prod_{j=0}^{s-1} E(b_jT^{p^j})\pmod{T^{q+1}}
+\]
+とする。各指数は$p$進整数なので二項展開は整であり、
+約数和から$E'/E=\sum_{r\ge0}X^{p^r-1}$である。
+従って$d_Y\log\gamma$の係数は$T^{p^i}$の
+$C^{s-1-i}\beta$だけであり、全てコサイクルとなる。
+ゆえに$\delta\gamma$の係数は微分が零であり、平滑性と完全基礎体により
+$p$乗である。係数の$p$乗根は一意なので$\delta\gamma=F\alpha$となる
+二次コサイクル$\alpha$を得る。
+以上で微分の共通核は、Kodaira--Spencer写像による
+$V_s$の零化空間の逆像と分かった。
+
+\paragraph{標識と次元.}
+系\ref{cor:marked-k3-integral-equivalence}の滑らかな商表示と
+補題\ref{lem:marked-k3-stack-smooth}の証明により、
+Kodaira--Spencer写像の像は$H^1(T_Y)$で$c_1(M)$を零化する空間である。
+一方、$d\log$はCartier作用素で保たれるので
+\cite[Lemma~9.3(i)]{vdGK}から$V_s\perp c_1(M)$である。
+$c_1(M)$は単模性から非退化なので$V_s\cap c_1(M)=0$であり、
+Serre双対性で求める階数は$\dim V_s$となる。
+有限高さの場合は\cite[Corollary~9.2]{vdGK}を適用すればよい。
+
+高さ無限大では定理\ref{thm:ams-height-two}により$p$は奇数である。
+命題\ref{prop:ams-height-artin-three}の証明のうち
+$N=M\perp L$の分裂と$\sigma=6$の排除は任意のこのような点で働く。
+従って$\rho=22$、$\sigma\le5$である。
+\cite[Lemma~6.1, Theorem~6.2, Corollary~11.12]{vdGK}により、
+$H^1(\mathcal B_i)$は次元$i$の増大列で、
+$i\ge\sigma$では$\dim V_i=\sigma-1$となる。
+途中で一度$V_{i-1}=V_i$となれば以後も一定であることを確認する
+（\cite[Proposition~9.1の証明]{vdGK}）。
+$H^1(\mathcal B_{i-1})$に属さず$V_i$で零となる類を
+$\delta\eta$と書く。ここで$\eta$は一形式の零次コチェインである。
+各アフィン上で閉形式$\widetilde\eta$を
+$C\widetilde\eta=\eta$と選べば、
+$\delta\widetilde\eta$は$\mathcal B_{i+1}$のコサイクルである。
+その類は$V_{i+1}$で零となり、$C$の像を見れば
+$H^1(\mathcal B_i)$からは来ない。これを繰り返せば主張が従う。
+従って$\dim V_s=\min(s,\sigma-1)$である。
+\end{proof}
+
+\begin{corollary}[標数七の例のArtin不変量]\label{cor:ams-height-artin-seven}
+命題\ref{prop:ams-height-seven}の点で$\sigma=5$である。
+\end{corollary}
+\begin{proof}
+$W'$に$x^6,x,1,x^5$をそれぞれ正符号で加える四方向を取る。
+定理\ref{thm:ams-height-jets}で$s=1,2,3,4$を行とする微分行列は
+\[
+ \begin{pmatrix}
+ 4&0&0&0\\
+ 0&4&0&2\\
+ 4&0&3&0\\
+ 0&4&0&5
+ \end{pmatrix},
+ \qquad \det=4\quad\text{in }\mathbf F_7.
+\]
+実際、$x^i$方向では命題\ref{prop:ams-height-seven}の三式の
+右辺を$k/2-1,k-i,k$とし、指定する一項の選び方が$k$通りあるため
+分子の$k!$は変えない。
+\texttt{verify\_e12\_seven\_artin.py}では$f,e,c$を順に選び、
+$d,b,a$を三式から決めて七進付値を分離し直接和を取る。
+従って定理\ref{thm:ams-height-rank}が適用できる。
+\end{proof}

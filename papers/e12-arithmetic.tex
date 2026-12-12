@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.40}
+\author{}\date{2026年12月13日\quad v0.41}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -102,6 +102,10 @@ Hochschild上の因子作用から閉鏡写像の方向を決め、
 一ブロックまたは反射的な場合に示し、一般のFano配置には反例を与える。
 さらにこの鏡の形式Brauer群に基本周期で規格化された整乗法座標を与える。
 二十一係数の平滑開集合では、各正標数で高さの判定を六つの係数に帰着する。
+その微分の階数から標数七の例の Artin 不変量五を得る。
+閉 Fourier 座標で幾何側の原始結晶 Frobenius を
+$\operatorname{diag}(p^2,p\,1_{10},1)$ と決定する。
+形式 Brauer 群の乗法を球面対象の変形が定める局所枝の方程式に適用する。
 全係数商の$E_{12}$中心における接複体を計算し、
 最小$A_\infty$模型の幾何学的重みがHochschild内部次数の負の半分であることを明示する。
 整数Serre周期と巡回作用の全冪のtraceにより、
@@ -262,6 +266,11 @@ Todd類の平方根を整係数で仮定しない。
 で絶対類を取り、基底の微分と絶対形式の連結写像を比較して差を消す。
 系\ref{cor:ams-horizontal-complex}は整数上の共通鎖模型を与える。
 この部分はFukaya側の接続定理の監査から独立である。
+さらに命題\ref{prop:ams-mixed-comparison}は指定した負巡回比較を誘導する
+混合複体の導来圏での同型が一意であることを示す。
+絶対周期ホモロジーの一次特殊化は正標数で単射ですらない。
+\cite[\S3.2]{PVVGaussManin}の商を使い、
+命題\ref{prop:ams-integral-jet-quotient}で全素数の水平な一次持上げを与える。
 
 形式群の超曲面公式と単位根の合同には\cite{VlasenkoHW,ZhangFormal}がある。
 定理\ref{thm:ams-brauer-period}は重み付き模型と境界解消で座標を合わせ、
@@ -274,7 +283,12 @@ Todd類の平方根を整係数で仮定しない。
 さらに\S\ref{subsec:ams-height-exceptional}で、標数二での無限高さを
 排除し、標数七での実現と標数三・五の二例のArtin不変量を与える。
 命題\ref{prop:ams-horizontal-frobenius}は原始格子上の水平な候補に残る
-自由度を決める。cyclotomic Frobeniusとその候補の同定は未解決である。
+自由度を決める。定理\ref{thm:ams-height-rank}では
+切断した単元の変形と Cartier 作用素から高さの方程式の微分の階数を求め、
+標数七の例で Artin 不変量五を得る。
+定理\ref{thm:ams-geometric-frobenius}では、十の反射と定数項により
+幾何側の未知定数を決定し、全素数で結晶 Frobenius の整行列を与える。
+cyclotomic Frobenius との比較は未解決である。
 
 トーリック鏡の正実周期、$\Gamma$ 格子と消滅サイクル、熱帯的な体積漸近には
 \cite[Theorems~5.7, 6.9--6.10, \S6.6]{IritaniPeriods}、
@@ -290,6 +304,18 @@ Hochschild作用から標構と閉変数を同時に決める。
 整Fourier展開を得る。後者の積公式自体は既知である。
 命題\ref{prop:ams-wall-polynomial}は十本の単純根への制限を
 判別式の支持と鏡映から独立に決める。
+命題\ref{prop:ams-double-cap-criterion}と系\ref{cor:ams-single-higgs}は
+閉変数の比較を一つの Hochschild 作用の検査に帰着する。
+\S\ref{subsec:ams-morse-divisor}には区間族の解析的仮定を明記した別証を与える。
+定理\ref{thm:ams-two-jacobi}では、
+既知の積の初めの二つの Fourier--Jacobi 係数
+\cite[Corollaries~3.2--3.3]{Grit24}を支持と変換則から再構成する。
+系\ref{cor:ams-borcherds-pairs}はこの商の係数に階数一の組の Euler 数を対応させる。
+さらに定理\ref{thm:ams-local-special}と命題\ref{prop:ams-module-obstruction}で、
+個々の直線束の指定する局所枝を、形式 Brauer 群の乗法と
+球面対象の加群演算の平方によって検出する。
+一次項に関する古典的な障害\cite[\S1]{DeligneK3Lift}と、
+高次の持上げおよび正標数での重複度を区別する。
 
 鏡写像の整性については、階乗比の判定
 \cite[Theorem~2(i)]{DelaygueCriterion}、幾何的な $K$ 理論を使う
@@ -304,6 +330,11 @@ Hochschild作用から標構と閉変数を同時に決める。
 命題\ref{prop:ams-bs-a2}と定理\ref{thm:ams-bs-nef}はブロックが一つ、
 または Minkowski 和が反射的な場合に、関係格子の階数を問わず非負性を示す。
 一方、命題\ref{prop:ams-bs-negative}は一般の Fano 配置で同予想の反例を与える。
+系\ref{cor:ams-as-maps}は\cite[Conjecture~6.3]{ASLog} の特別な変数も扱う。
+定理\ref{thm:ams-moment}では、自由な指数による階乗比の整性
+\cite[Theorems~1.11--1.12]{ASRatio} とは別に、
+原点の内部性と列の生成性の下で、内部格子点に対応する
+定数項の恒等式を用いて各補正因子の整性を判定する。
 
 補題\ref{lem:ams-gp-weierstrass-bridge}と
 系\ref{cor:ams-integral-modular-evaluation}は、閉変形座標の具体化を通じて
@@ -451,7 +482,7 @@ Tate算法・一般Weierstrass構成・極小正則模型の一意性は既知�
 その具体化と既存の開埋込みを組み合わせて、非被約・混標数基底にも同値を得る。
 別のchamberやnefにとどまる標識、非Noether基底への内在的定義の拡張は含めない。
 strictly cyclicな整数最小模型、非切断のderived moduli、
-次数付きliftを指定しない継続の一意性、原始結晶格子・cyclotomic Frobeniusの比較は未解決である。
+次数付きliftを指定しない継続の一意性、一般の結晶格子の降下とcyclotomic Frobeniusの比較は未解決である。
 整数上の一般手法は既知のものを使っており、
 この具体的な全係数比較と判別因子の記述についての網羅的な先行性確認は残る。
 $HH^3$が既に標数零でも非零となるため、比較するmoduli問題の切断を明示する。
@@ -469,8 +500,9 @@ $HH^3$が既に標数零でも非零となるため、比較するmoduli問題�
 命題\ref{prop:ams-elliptic-nine-relations}と
 系\ref{cor:ams-elliptic-local-cohomology}は、この像について
 最小五生成元・九関係、非分解商と頂点の局所コホモロジーを完全に記述する。
-全K3 mirror mapの境界制限との同定は別途必要であり、
-注意\ref{rem:ams-boundary-not-Kplus-specialization}に、指定chartの単純な特殊化を妨げる関係を記す。
+定理\ref{thm:ams-siegel}で原始平面における整 Siegel 作用素と同定する。
+九変数の商を経由するのは、
+注意\ref{rem:ams-boundary-not-Kplus-specialization}に示すように、指定 chart の単純な特殊化ができないためである。
 
 \paragraph{中心となる問い.}
 複素係数の保型形式環が整数上でどう変わるか、
@@ -1485,11 +1517,8 @@ $B_+\to\mathbf Z[[t]]$は存在しない。
 もし存在すれば$v,w$の像はともに$(t)$へ入り、
 その積が$t$になることと矛盾する。
 
-この具体的な障害は、分岐した基底変更や別のtoric chartでの比較を
-否定するものではない。上で得た楕円Eisenstein境界値は厳密な恒等式だが、
-全閉mirror写像の境界制限、K3のSiegel作用素、
-あるいは本稿の原始K3 cuspでの通常のFourier展開との同一視には、
-それぞれ追加の幾何的比較が必要である。
+定理\ref{thm:ams-siegel}では、まずアフィン型の九変数を残し、
+その中の一変数部分環を比較してこの障害を避ける。
 \end{remark}
 
 \subsection{普遍楕円境界への整制限とその像}
@@ -2043,16 +2072,11 @@ coarseなProjの同型とは両立する。
 \cite[Introduction, \S3]{HU}は複素粗モジュライの周期写像と
 Satake--Baily--Borelコンパクト化を比較し、
 上で用いた非RDP境界も明示する。
-しかし、本節の$\operatorname{res}_{\mathrm{ell}}$を
-指定した原始isotropic planeにおけるK3のSiegel作用素と同一視するには、
-境界を横切るK3の退化族に対して、
-その平面を定める原始モノドロミー格子、
-整周期写像の境界への延長、
-および拡張Hodge直線と上記のresidue直線との正規化を比較する必要がある。
-特に、複素粗境界の一致だけでは整数上のframeの倍率は決まらない。
-これらの比較は本節の定理の仮定にも結論にも含めていない。
-また注意\ref{rem:ams-boundary-not-Kplus-specialization}の
-$K_+$における単純な境界特殊化の障害はそのまま残る。
+本節の $\operatorname{res}_{\mathrm{ell}}$ と指定した原始平面における
+Siegel 作用素の対応は、複素粗境界の一致だけからは出ない。
+定理\ref{thm:ams-siegel}では整単周と Hodge 標構を固定して
+Fourier 係数として比較する。任意の整退化族の境界を横切る
+周期写像の延長はこの主張に含めない。
 \end{remark}
 
 \subsection{標数七の境界点と局所McKay比較}
@@ -3539,6 +3563,13 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-flat-fourier}
 \input{sections/ams-ct-integral}
 \input{sections/ams-simple-walls}
+\input{sections/ams-mixed-lift}
+\input{sections/ams-height-rank}
+\input{sections/ams-cap-test}
+\input{sections/ams-morse-divisor}
+\input{sections/ams-siegel}
+\input{sections/ams-crystalline-frobenius}
+\input{sections/ams-special}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -16838,6 +16869,16 @@ K. Hashimoto and K. Ueda,
 arXiv:1406.0332v2 (2020).
 \url{https://arxiv.org/abs/1406.0332}.
 確認箇所：Corollary 1.2, \S3, \S5, Lemma~6.1, \S6.
+\bibitem[Goe03]{GoettschePoints}
+Lothar G\"ottsche, \emph{Hilbert Schemes of Points on Surfaces},
+\url{https://arxiv.org/abs/math/0304302v1} (2003).
+確認箇所：\S2, (2.1) と直後の Euler 数の公式。
+
+\bibitem[Gri12]{Grit24}
+Valery Gritsenko, \emph{24 faces of the Borcherds modular form $\Phi_{12}$},
+\url{https://arxiv.org/abs/1203.6503v1} (2012).
+確認箇所：Theorem~1.2, \S2, Theorem~3.1, Corollaries~3.2--3.3.
+
 \bibitem[DKW]{DKW}
 C. Dieckmann, A. Krieg and M. Woitalla,
 \emph{The graded ring of modular forms on the Cayley half-space of degree two},
@@ -16854,6 +16895,12 @@ N. Sheridan and I. Smith,
 \emph{Homological mirror symmetry for generalized Greene--Plesser mirrors},
 \url{https://arxiv.org/abs/1709.08937v2}.
 確認箇所：\S1.3, Definition~1.8, Remark~1.4, Lemma~2.1, Remark~2.2, \S2.3, Lemma~3.7, \S4.4.
+
+\bibitem[PS15]{PSauto}
+T. Perutz and N. Sheridan,
+\emph{Automatic split-generation for the Fukaya category},
+\url{https://arxiv.org/abs/1510.03848v2}.
+確認箇所：\S\S1.2, 2.8, (6).
 
 \bibitem[PS23]{PSrelative}
 T. Perutz and N. Sheridan,
@@ -16986,7 +17033,8 @@ G. van der Geer and T. Katsura,
 J. Eur. Math. Soc. 2 (2000), 259--290.
 DOI: 10.1007/s100970000021.
 \url{https://ems.press/content/serial-article-files/31479}.
-確認箇所：Theorem 5.1, Corollary 5.2, \S14（偏極次数の仮定を含む）。
+確認箇所：Theorem 5.1, Corollary 5.2, \S6 (4), Lemma 6.1, Theorem 6.2,
+Proposition 9.1 の証明, Corollary 9.2, Lemma 9.3(i), Corollary 11.12, \S14（偏極次数の仮定を含む）。
 \bibitem[MP]{MP}
 K. Madapusi Pera,
 \emph{The Tate conjecture for K3 surfaces in odd characteristic},
@@ -17394,4 +17442,3 @@ arXiv:2511.09264v1 (2025).
 
 \end{thebibliography}
 \end{document}
-
