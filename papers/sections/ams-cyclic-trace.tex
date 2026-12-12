@@ -1,0 +1,362 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{全係数族の整数cyclic trace}
+\label{subsec:ams-integral-cyclic-trace}
+
+前小節のSerre traceは、ここでは全係数族上で円周不変な構造へ持ち上がる。
+用いるのは可換環上のperfect複体のsupertraceとaffine atlasである。
+Hochschild複体のstack上の降下同値、HKR分解、Hodge--de Rham退化は仮定しない。
+ringed spaceのperfect複体からsheafified mixed complexへのtraceは
+Keller\cite[\S4.2]{KellerRingedSpaces}の既知の構成である。
+以下ではその局所supertraceを明示し、任意の整数基底と本稿のweighted stackで
+必要な射を直接構成する。
+
+基礎環$D$上の導来Hochschild複体を$\operatorname{HH}_D(\mathcal T)$と書く。
+これは$S^1$作用、またはmixed-complex構造を備える。
+任意のdg模型を項ごとにtensorするという意味ではなく、
+$D$上のflatまたはcofibrantな模型を用いた導来不変量とする。
+mixed complexのMorita不変性には
+\cite[\S5.3, Theorem~5.2(a),(b)]{KellerDGCategories}を用いる。
+同文献の基礎環は可換環であり、体に限定されない。
+
+ここでの二次元proper/right Calabi--Yau構造とは、trivialな円周作用を持つ
+$D[-2]$への$S^1$同変な射
+\[
+ \theta:\operatorname{HH}_D(\mathcal T)\longrightarrow D[-2]
+\]
+で、その下にあるtraceが全Hom間のSerre対を完全にするものをいう。
+同値に、これはhomotopy orbitを用いた射
+\[
+ \overline\theta:
+ \operatorname{HH}_D(\mathcal T)_{hS^1}\longrightarrow D[-2]
+\]
+である。この定義は、smooth/left構造に用いるnegative cyclic homologyの類とは
+向きが異なる\cite[Definitions~1.2, 1.5]{BravDyckerhoffRelative}。
+
+\begin{lemma}[affine perfect複体の整数mixed trace]
+\label{lem:ams-affine-mixed-trace}
+$A$を$D$上flatな可換環とする。
+trivialな円周作用を持つ$A$への自然なmixed-complex射
+\[
+ \epsilon_A:\operatorname{HH}_D(\operatorname{Perf}A)\longrightarrow A
+\]
+があり、各perfect複体のendomorphism上では通常のsupertraceに一致する。
+これは可換$D$代数の準同型、および任意の基底変換に自然である。
+\end{lemma}
+\begin{proof}
+$\operatorname{Perf}A$のdg模型として、有限生成projective $A$加群からなる
+有界複体の圏を取る。
+長さ零のHochschild chainに対し
+\[
+ \epsilon_A(f)=\operatorname{str}_P(f)
+   =\sum_r(-1)^r\operatorname{tr}_{P^r}(f^r)
+ \quad (f\in\operatorname{End}^0(P))
+\]
+と定め、内部次数が零でない長さ零成分、および正のbar lengthの成分では零とする。
+有限生成projective加群のtraceは任意の可換環上で定義され、
+基底の選択と有限自由加群への埋込みに依存しない。
+
+supertraceは微分のgraded commutatorに零を取り、斉次写像$f,g$について
+\[
+ \operatorname{str}(gf)=(-1)^{|f||g|}\operatorname{str}(fg)
+\]
+を満たす。
+従って内部微分を消し、長さ一から零へのHochschild境界も消す。
+長さ二以上からの境界は正の長さに残るので消え、
+Connes作用素$B$はbar lengthを増すため$\epsilon_AB=0$となる。
+これでmixed-complex射を得る。
+
+各Hom複体は有界な$D$-flat複体である。
+Hochschild bar複体を有限長さのfiltrationで表すと、各逐次商はこれらの
+有限tensor積の直和なので$K$-flatであり、全複体も$K$-flatである。
+従ってこの模型は導来Hochschild複体を計算する。
+有限projective traceとこのbar構成は任意の基底変換に両立する。
+
+環$A$を一対象圏として見るMorita同値に沿っては、$\epsilon_A$は
+可換cyclic bar objectの積
+$A^{\otimes_D(q+1)}\to A$が定めるaugmentationに対応する。
+可換性・結合性・単位律により、この積はcyclic permutation・face・degeneracyと両立する。
+従って整数上で円周同変であり、巡回群の平均化は不要である。
+正規化後は長さ零への射影である。
+この記述から、可換代数の準同型に関する自然性と、
+Morita同値の逆を選ぶことに依存しないことも分かる。
+\end{proof}
+
+\begin{proposition}[weighted stackのcircle不変trace射]
+\label{prop:ams-stack-mixed-trace}
+定理\ref{thm:ams-relative-perfect-window}の$\mathcal X_W$に対し、
+trivialな円周作用を持つ$\mathrm R\Gamma(\mathcal X_W,\mathcal O)$への自然な射
+\[
+ \epsilon_{\mathcal X_W}:
+ \operatorname{HH}_D(\operatorname{Perf}\mathcal X_W)
+ \longrightarrow\mathrm R\Gamma(\mathcal X_W,\mathcal O)
+\]
+が$S^1$同変に存在する。
+各perfect複体$E$のendomorphismからの合成は
+\[
+ \mathrm R\operatorname{Hom}(E,E)
+   \xrightarrow{\operatorname{tr}_E}
+ \mathrm R\Gamma(\mathcal X_W,\mathcal O)
+\]
+という通常のevaluation traceである。
+\end{proposition}
+\begin{proof}
+$x_\nu$を四座標とし、affine smooth atlas
+\[
+ V=\coprod_\nu\operatorname{Spec}R[x_\nu^{-1}]
+       \longrightarrow\mathcal X_W
+\]
+とその\v{C}ech nerve $V_\bullet$を取る。
+各$V_q$は、複数座標を逆転した$R$と$q$個のLaurent変数の環からなる
+affine schemeの有限直和である。
+従って$V_q=\operatorname{Spec}A_q$と書け、$A_q$は$D$-flatである。
+
+perfect複体のpullbackはhomotopy coherentなcone
+\[
+ \operatorname{Perf}\mathcal X_W\longrightarrow
+        \operatorname{Perf}V_\bullet
+\]
+を与える。
+Hochschild複体の関手性と前補題を適用し、$S^1$作用を持つ複体の圏で
+homotopy limitを取ることで
+\[
+ \operatorname{HH}_D(\operatorname{Perf}\mathcal X_W)
+ \longrightarrow
+ \operatorname*{Tot}_q
+       \operatorname{HH}_D(\operatorname{Perf}A_q)
+ \longrightarrow
+ \operatorname*{Tot}_q A_q
+ \simeq\mathrm R\Gamma(\mathcal X_W,\mathcal O)
+\]
+を得る。
+最後の同値は構造層のsmooth descentであり、Hochschild複体のdescent同値を
+主張しているのではない。
+各$A_q$の円周作用はtrivialで、trivial作用はhomotopy limitでも保たれる。
+
+局所traceは前補題のsupertraceである。
+perfect複体のevaluation traceはpullbackに自然であり、affine atlas上では
+同じsupertraceで計算される。
+従ってhomotopy coherentなcone全体の降下により、
+各endomorphism上の合成は大域のevaluation traceに一致する。
+ここでは各affine上のcohomology写像だけを取るのではなく、
+coneのhigher coherenceも含めてtotalizationしている。
+\end{proof}
+
+\begin{theorem}[全係数族の原始proper/right Calabi--Yau構造]
+\label{thm:ams-integral-right-cy}
+$D$を任意のNoether可換環とし、二十一係数を任意に取る。
+$\operatorname{Perf}\mathcal X_W$および
+$\operatorname{Perf}\mathcal C(W)$は、原始adjunction frameで規格化された
+二次元proper/right Calabi--Yau構造を持つ。
+この構造は全てのNoether基底間の導来基底変換に両立する。
+基底・係数の形式性や、二・三・七の可逆性を仮定しない。
+形式最小模型のcohomology上に誘導するtraceは、中央の符号を合わせれば
+$\tau(b,f)=f(1)$である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:ams-projective-cech-duality}により
+$\mathrm R\Gamma(\mathcal X_W,\mathcal O)$は次数零と二だけにcohomologyを持ち、
+その両方は$D$である。
+次数二以上への標準切断と原始生成元$\xi_W$によって
+\[
+ I_W:\mathrm R\Gamma(\mathcal X_W,\mathcal O)
+       \longrightarrow H^2(\mathcal X_W,\mathcal O)[-2]
+       \xrightarrow{\int_W}D[-2]
+\]
+を定める。
+両辺にtrivialな円周作用を入れ、前命題の射と合成して
+$\theta_W=I_W\epsilon_{\mathcal X_W}$とおく。
+これは求める$S^1$同変な射である。
+
+その下にあるtraceは、前命題によりevaluation traceと$\int_W$の合成である。
+従って命題\ref{prop:ams-projective-primitive-trace}の完全なSerre対そのものであり、
+非退化性を満たす。
+同命題から圏のproperness、すなわち全Hom複体の$D$-perfect性も分かる。
+定理\ref{thm:ams-relative-perfect-window}のdg Morita同値に沿って運ぶことで
+$\operatorname{Perf}\mathcal C(W)$にも同じ構造を得る。
+形式最小模型のcohomology上の規格化は
+命題\ref{prop:ams-primitive-serre-trace}による。
+
+基底変換$D\to D'$について、導来Hochschild複体はMorita基底変換に両立する。
+一方、前命題のatlasからの構成は、各affine項の基底変換と
+supertraceの自然性によって可換な比較図式を持つ。
+ここでtensorと無限totalizationが一般に可換するとは仮定しない。
+常に存在する比較
+\[
+ \bigl(\operatorname*{Tot}_q A_q\bigr)\otimes_D^{\mathrm L}D'
+    \longrightarrow
+ \operatorname*{Tot}_q(A_q\otimes_D D')
+\]
+を用い、その両辺を構造層の導来大域切断と同定する。
+本例では四座標の有限\v{C}ech複体の次数零成分が有界$D$-flat模型を与えるので、
+この比較は擬同型である。
+$I_W$も、同じ\v{C}ech模型と係数一の積分から作られた基底変換自然な射である。
+従って$\theta_W$全体が基底変換に両立する。
+MF側では、前定理のMorita基底変換同値を用いる。
+rawな非有界MF Hom複体の通常のtensorについての主張は不要である。
+\end{proof}
+
+\begin{proposition}[cyclic functional全体の座標同変性]
+\label{prop:ams-cyclic-trace-character}
+三角群$\mathbf G$は$\theta_W$を保存する。
+正係数作用$s\star c_w=s^wc_w$に対応する関手$F_s$について
+\[
+ \theta_{s\star W}\circ\operatorname{HH}_D(F_s)
+       =s^{-1}\theta_W
+\]
+が$S^1$同変な射として成立する。
+従って共変に運ぶproper/right Calabi--Yau直線のcharacterは一である。
+\end{proposition}
+\begin{proof}
+$\epsilon_{\mathcal X_W}$は座標同型のpullbackに自然である。
+積分の変換は命題\ref{prop:ams-dualizing-coordinate-character}の
+adjunction直線と$H^2(\mathcal O)$の双対性から決まる。
+これはcohomology上の等式だけではなく、$I_W$という導来射の等式を与える。
+実際、$\mathrm R\Gamma(\mathcal O)$の二つのcohomologyはprojectiveな$D$であり、
+\[
+ \operatorname{Hom}_{\mathrm D(D)}
+       (\mathrm R\Gamma(\mathcal O),D[-2])=D
+\]
+で、その射は$H^2$への値で一意に決まる。
+同じmapping complexの負次数cohomologyは零なので、
+この規格化に追加のhigher homotopyの選択も生じない。
+従って$\mathbf G$では倍率一、$s$では倍率$s^{-1}$の積分の等式を
+自然なmixed traceと合成すればよい。
+\end{proof}
+
+\begin{corollary}[標準right Calabi--Yau類を保つ形式比較]
+\label{cor:ams-cyclic-framed-formal-comparison}
+全係数族の原始right Calabi--Yau射を、形式族の最小模型へ移したものを
+\[
+ \theta_W:\operatorname{CC}_{\mathrm{HH}}(\mathcal A_W)_{hS^1}
+       \longrightarrow D[-2]
+\]
+と書く。ここで$D$はArtin局所可換$\mathbf Z$代数であり、
+$\theta_W$のHochschild長さ零で誘導されるcohomology traceは
+$\tau(b,f)=f(1)$である。
+定理\ref{thm:ams-artin-groupoid-equivalence}の任意の射は、
+この標準right Calabi--Yau類を保存する。
+定理\ref{thm:ams-scaled-artin-groupoid}の射$F$がlinear part $r_s$を持つならば、
+\[
+ \theta_{W'}\circ\operatorname{CC}_{\mathrm{HH}}(F)_{hS^1}
+      =s^{-1}\theta_W.
+\]
+従って、標準right Calabi--Yau類の標構を保存する射は、
+正確に$s=1$の射である。これは標数二を含み、余分な$\mu_2$を残さない。
+\end{corollary}
+\begin{proof}
+まず係数側の射$\sigma\in\mathbf G(D)$を考える。
+普遍dg族の作用とperfect windowの比較は、対応する次数付き環同型と両立する。
+幾何側のcyclic traceはpullbackに関して自然であり、
+$\mathbf G$は原始adjunction frameを保存する。
+従って$\Theta_D(\sigma)$は$\theta$を保存する。
+
+一般のlinear partが恒等のgauge射$F$は、
+定理\ref{thm:ams-artin-groupoid-equivalence}の完全忠実性により、
+一意の$\Theta_D(\sigma)$のhomotopy類で表される。
+Hochschild chainsとその$S^1$作用は$A_\infty$射のhomotopyに不変なので、
+$F$も同じright Calabi--Yau類を保存する。
+
+拡大した射はhomotopy類として$\Theta_D(\sigma)\circ r_s$と書ける。
+前段落と重み作用に関するcyclic traceのcharacterから表示した式を得る。
+もし右辺が$\theta_W$と等しければ、Hochschild長さ零のcohomologyへ制限して
+\[
+ s^{-1}\tau=\tau
+\]
+となる。各頂点の双対基底元$e_i^*$に対して$\tau(e_i^*)=1$なので、
+$s=1$が従う。逆は既に示した。
+\end{proof}
+
+\begin{remark}[ここでの標構と一意性の意味]
+この系における保存は、$S^1$同変な導来圏、同値にmixed derived categoryでの
+射の等式を意味する。保存を実現するhomotopyそのものは、
+groupoidの射に追加するデータとして数えない。
+従って、保存homotopyやそのhigher coherenceまで指定する
+derivedなCalabi--Yau標構moduliとの同値は、この系の主張には含まれない。
+
+また、この系は幾何から選んだ標準類についての結果であり、
+同じbinary traceを持つ全てのright Calabi--Yau liftが一意であるとは主張しない。
+任意の正重み最小変形を係数族の模型へ同定して標準類を移すときには、
+上で示した全gauge射による保存から、その導来射の類は同定の選択に依存しない。
+\end{remark}
+
+\begin{corollary}[Artin基底上の有限なcyclic代表]
+\label{cor:ams-finite-cyclic-artin}
+$D$をArtin局所可換環、$\mathfrak m_D^N=0$とし、
+係数族から選んだhomogeneousな最小模型$\mathcal A_D$を用いる。
+前系の標準right Calabi--Yau類は、normalized ordinary cyclic chains上の
+chain functionalであって、bar length $n$、cyclic変数$u^{-r}$の成分が
+\[
+ n\equiv0\pmod2,\qquad
+ 2r\le n,\qquad n+2r\le84(N-1)
+\]
+の場合にだけ非零となる代表を持つ。
+特に$r\le21(N-1)$である。
+中央では$n=r=0$の成分だけが残り、これは$\tau(b,f)=f(1)$である。
+\end{corollary}
+\begin{proof}
+普遍冪零係数環$S_N=\mathbf Z[c_w]/(c_w)^N$上で議論する。
+その最小模型は$S_N$上自由で、cohomological degree零の$\mathcal B$と
+degree二の$D\mathcal B[-2]$だけに支持される。
+単位$1$はprimitiveなので、
+$\overline{\mathcal A}=\mathcal A/S_N\cdot1$も有限自由である。
+ordinary cyclic chainsには、次のnormalized模型を使う：
+\[
+ CC^{\mathrm{ord}}(\mathcal A)=
+ \bigoplus_{n,r\ge0}
+ \mathcal A\otimes_{S_N}
+       (\overline{\mathcal A}[1])^{\otimes n}\,u^{-r},
+ \qquad |u|=2,\qquad d=b+uB.
+\]
+これは$C_{\mathrm{HH}}[u,u^{-1}]/uC_{\mathrm{HH}}[u]$の直接和模型であり、
+cyclic coinvariantsへの商で代用していない。
+$uB$は$r=0$の項からは零となる。
+
+$\ell=n+2r$による増大filtrationを考える。
+最小かつuncurvedなので、$b_d$は$d\ge2$について$\ell$を$d-1$減らし、
+$uB$は$(n,r)$を$(n+1,r-1)$へ移して$\ell$を一減らす。
+従って各filtration段の新しい有限自由な生成元の微分は先行段に入る。
+このcomplexは$S_N$上semi-freeであり、同じことが補助重みを保つ圏でも成り立つ。
+
+ここでsection側のgradingとして、係数$c_w$に重み$w$、
+$\mathcal B$に零、$D\mathcal B[-2]$に一、$u$に零を与え、
+traceの値域$S_N[-2]$の生成元にも重み一を与える。
+これはfiber作用$r_s$の逆規約である。
+$\mu^d$の係数重みが$(d-2)/2$なので、上の微分はこの重みを保つ。
+標準right Calabi--Yau射は同変であり、semi-free性から、
+同変な導来射を重み零の実際のchain mapとして表すことができる。
+
+入力$n+1$個のうちdegree二のものが$k$個であるとする。
+そのcohomological degreeは$2k-n-2r$なので、
+値域のdegree二へ寄与するためには
+\[
+ 2k-n-2r=2
+\]
+が必要である。従って$n$は偶数であり、$k\le n+1$から$2r\le n$を得る。
+また重み保存から出力係数の重みは
+\[
+ w=k-1=\frac n2+r=\frac\ell2
+\]
+となる。
+$S_N$の非零係数単項式は通常の係数次数が$N-1$以下であり、
+各$c_w$の重みは四十二以下なので、$w\le42(N-1)$である。
+これが$\ell\le84(N-1)$を与え、$2r\le n$から$r\le21(N-1)$も従う。
+任意の$S_N\to D$へ基底変換して結論を得る。
+$N=1$では$n=r=0$だけが許され、既に固定したprimitive traceが残る。
+\end{proof}
+
+\begin{remark}[有限性の射程]
+これは、選んだ標準right Calabi--Yau類について存在するhomogeneousな
+chain代表の上界であり、任意の代表がこの範囲に自動的に収まるという主張ではない。
+代表の一意性、上界の最適性、全higher係数の実際の列挙も主張しない。
+homotopy orbitを用いるordinary cyclic chainsの有限性と、
+homotopy fixed pointを用いるnegative cyclic homologyの基底変換は別の問題である。
+\end{remark}
+
+\begin{remark}[cyclic構造の到達点]
+本定理は全係数族のproper/rightな$S^1$不変traceを構成したものである。
+その最小模型への移送には、正のbar lengthまたはhigher bimodule成分が現れ得る。
+固定したbinary pairingに関して全$\mu^d$がstrictly cyclicであることや、
+そのような模型へ整数上で座標を取り直せることは主張しない。
+smooth/leftなnegative cyclic class、Hodge filtrationの分裂、
+Gauss--Manin接続、原始Betti格子、Frobeniusとの比較も別の課題である。
+\end{remark}

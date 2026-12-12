@@ -1,6 +1,6 @@
 # 現行研究方針
 
-2026-12-12 / v0.26
+2026-12-12 / v0.27
 
 ## 研究固有の目標と達成基準
 
@@ -19,7 +19,8 @@
 | 整数matrix factorizationと全座標群のdg降下 | 十二個のrank16対象、中央Hom・積・strict dg formality、整数接chain map、全10次元座標群と係数重みGmの普遍strict dg半直積作用を構成 | 主稿§3、prop:ams-strict-integral-coordinate-lift / prop:ams-full-weight-dg-action。全接方向の単元性、最小模型のhomotopy類への同変移送を証明。真の長方形部分圏ではHH²内部−12が零。非形式のA∞分類、全higher係数展開、全族HMSは未完 |
 | 自然な接比較と全Artin変形groupoid | 自然な整数切断接比較は擬同型。任意のArtin局所Z代数上、中央形式係数groupoidと固定積・十二標識の正重み最小A∞変形のhomotopy groupoidはGm同変に同値。scale sを含む射にも拡張 | 主稿§3、thm:ams-artin-groupoid-equivalence / thm:ams-scaled-artin-groupoid。圏側のlinear partはB上1・DB[-2]上s⁻¹。m^N=0ならarity≤84(N−1)+2の代表。raw gauge、非形式族、非切断derived moduliとは区別 |
 | 全Noether基底のPerf windowとArtin復元 | 任意のNoether可換Dと全21係数でPerf C(W)≃Perf X_W、X_Wはweighted Proj stack。M_j=R(j)≥0のwindowをO(j)へ送り、O(1),…,O(42)が生成する。中央Artin近傍ではgraded Rとfiltered affine環を選択に依存せず復元 | 主稿§3、thm:ams-relative-perfect-window。非Gorenstein・混標数・非形式係数を含み、基底変換に両立。全DsgとDbcohの同値、coarse scheme・K3解消のPerfとの同値ではない |
-| 原始dualizing/Serre直線と中心慣性 | Čech生成元[(x0xyz)⁻¹]への値1の原始Serre traceを全Noether基底で構成し、relative Serre functorは[2]。原始residueとtrace直線の順方向Gm characterは+1、Gはframeを保存。中心G慣性はp2/3で長さ512/81の高さ2・非可換群、p7はα7 | 主稿§3、prop:ams-projective-primitive-trace / prop:ams-central-wild-stabilizers。形式最小模型のbinary traceは中央の符号を一度固定してτ(b,f)=f(1)と一致。S¹-compatibleなproper/right cyclic functionalとstrict cyclic模型は未構成。中心群のLie代数は可換、大域étale C7・C/Aとは別 |
+| 原始dualizing/Serre直線と中心慣性 | Čech生成元[(x0xyz)⁻¹]への値1の原始Serre traceを全Noether基底で構成し、relative Serre functorは[2]。原始residueとtrace直線の順方向Gm characterは+1、Gはframeを保存。中心G慣性はp2/3で長さ512/81の高さ2・非可換群、p7はα7 | 主稿§3、prop:ams-projective-primitive-trace / prop:ams-central-wild-stabilizers。形式最小模型のbinary traceは中央の符号を一度固定してτ(b,f)=f(1)と一致。中心群のLie代数は可換、大域étale C7・C/Aとは別 |
+| 全整数族のproper/right Calabi–Yau構造 | 全Noether基底・全21係数で、primitive Serre traceをS¹不変functional θ:HH_D(Perf X_W)→D[-2]へ持ち上げた。局所supertrace、affine atlasのhomotopy coherent cone、原始Čech積分を用い、任意基底変換とG⋊Gm作用に両立 | 主稿§3、thm:ams-integral-right-cy / prop:ams-cyclic-trace-character。canonical classを固定した形式groupoidもG-only比較に一致する。正重みArtin模型では有限support代表を選べる。全CY liftsの一意性、strict cyclic最小模型、smooth/left CY、Betti格子・Frobeniusは未完 |
 | 幾何的整保型環 | 全Z・full O⁺の自明characterで R_Z^W=S_Z^G。有限生成・有限表示・正規・平坦。両character直和は R_Z^W[τ252]/(τ252²−F504)、τ252=s252/(4·3²⁰)、F504=−Δ504/(16·3³⁹) | 主稿§9,11。一様Disc14開集合の整数上のK3族、修正済みKM、HMP有限射、全垂直一般点、Clifford/Hodgeによる有限生成。原始cusp・指数格子・(2πi)vのframeを固定し、通常のFourier整数格子とも一致。p2のSO全切断は下記の正規化で扱う |
 | 全整数上の有効記述 | 十一個の明示的な整数seedの42飽和。各重みの整数基底・乗法を有限計算でき、全有限表示を求める飽和算法も停止。重み20の非分解元はZ/(2¹²3⁵7²) | 主稿§9,11。重み≤20の完全格子と分母なし恒等式を確定。古典c4,c6,Δ係数不変式は重み12で指数6だけ不足。最小生成系・全関係係数・具体的停止上界は未計算 |
 | Fourier整数格子と規格化Borcherds積 | 両character・全素数で幾何的整数格子＝通常のFourier整数格子。一つの原始cuspで全level成分を検出し、min Fourier付値＝係数Gauss付値。先頭係数一のΦ252は符号を選べばτ252 | 主稿§11。HMPの既知の整q展開原理、全成分の一致、Betti–de Rham正規化を具体化。有限係数だけの判定上界や十一不変式の展開表は未計算 |
@@ -67,15 +68,17 @@
 
 **Gm同変比較と尺度：** 正係数作用sはW_sc=W_c(sx0,x,y,z)で、圏側ではr_sがB上1・DB[-2]上s⁻¹として作用する。全Artinのhomotopy groupoid同値はこの作用と両立し、任意のs∈D×と中央恒等のσ∈G(D)による射(σ,s)にも拡張する。x0固定のgraded復元で(a,b,c)=(t⁶,t¹⁴,t²¹)と書く場合、同じ正係数作用にはt=s⁻¹が対応する。幾何的引戻しφ_s*Ω_sc=s⁻¹Ω_cに対し、直線の順方向の作用はsである。trace functionalの共変移送もsであり、このprimitiveな代数的直線を同定した。形式最小模型でのbinary traceは中央の符号を一度固定するとτ(b,f)=f(1)に厳密に一致する。比較の比u(c)は単元かつ重み零で、全係数の正重みからu(c)=u(0)=1となる。
 
-**次の核心：** 第一に、このproper Serre traceをS¹-compatibleなright cyclic functionalへ持ち上げる。中央の評価traceを起点とし、normalized cyclic複体の係数・重みごとの障害を、2,3,7で割らずに調べる。ordinaryなSerre双対、S¹不変性、strictly cyclicな最小A∞模型を分ける。第二に、境界μ2/μ3/μ7を持つweighted stackからcoarse/RDP解消のK3圏へ移す核を、既知の局所McKayの完全忠実性から大域化し、本質的全射性と族上の適合を証明する。第三に、形式A∞分類の非形式化ではRees族と正重み帰納を用い、非冪零係数上の転送写像・homotopyの有限性を明示する。普遍dg族のPerf同値だけから非形式最小A∞分類や原始Betti格子・Gauss–Manin・Frobeniusの一致を推論しない。
+**全族cyclic traceの到達点：** 局所perfect複体のsupertraceをHochschild bar length零へ、他の長さへ零と拡張すると、整数上のmixed-complex射になる。affine atlasの神経へ制限してhomotopy coherentにtotalizeし、HH_D(Perf X_W)→RΓ(O)→D[-2]を構成した。HHのstack descent同値やHKR、Hodge–de Rham退化は不要である。通常のtraceは既存のSerre対と一致するので非退化、全functionalがGでは不変・正係数作用sではs⁻¹倍となる。canonical classの標構を保存する射はs=1であり、標数2でも同じ。m^N=0では正重みhomogeneous代表を選ぶと、bar length nとordinary cyclic項u⁻ʳの指数rはn+2r≤84(N−1)、r≤21(N−1)に限られる。これは存在上界で、任意代表の自動打切りや最適性ではない。
+
+**次の核心：** proper/right cyclic構造そのものの存在は解決したため、Hodge理論への接続に必要な範囲へ進む。第一に、境界μ2/μ3/μ7を持つweighted stackからcoarse/RDP解消のK3圏へ移す核について、既知の局所McKayの完全忠実性を大域化し、本質的全射性・族上の適合・原始CY classの保存を示す。第二に、strictly cyclicな最小A∞模型への整数strictificationを有限support窓から調べる。まず最小の非零重みと小標数でgauge補正の整数障害を計算し、除算が必要ならその障害を定理として抽出する。strict化をHodge比較全体の前提にはしない。第三に、形式A∞分類の非形式化ではRees族と正重み帰納を用い、非冪零係数上の転送写像・homotopyの有限性を明示する。原始Betti格子・Gauss–Manin・Frobenius、全CY liftsの分類・一意性は引き続き独立した未完部分である。
 
 **比較対象の精密化：** 十一自由方向はHH³にも現れるため、古典的な滑らかな係数商stackとCC[2]を接複体とする非切断の導来変形問題は同値にならない。HH³非零だけで実際の障害写像が非零とは結論しない。普遍係数族でのweighted stackのPerf同値と、全ArtinのGm同変形式分類は確定した。非形式最小A∞分類、全Dsg/Dbcoh比較、解消側の圏、全整数族HMS・Frobenius比較はまだ得ていない。全整数族HMSという元の目標は未完成の長期課題として保持する。
 
 LU (4.12)直後の尺度はinternal=2×geometricである。最小演算にはs^((d−2)/2)、gaugeにはs^((d−1)/2)が全Zで作用し、奇偶だけから標数2の障害は得られない。Hasse形式の奇重みの非持上げという大域的現象はこれとは別である。C/Aの鏡側対応は、変形モジュライ上のHodge線と導来大域切断の比較として定式化する。局所HH²のZ/7、E12中心のα7慣性、大域wild平面のétale C7慣性、大域H¹(W,λ*)[7]を同一視しない。
 
-この課題への再開は主稿§3とノート「HMSとの比較」、特に普遍Perf window・原始Serre直線・Gm同変形式groupoidから行う。自然接比較、全半直積群のdg作用、Marklの整数transfer、Chenの相対特異圏への完全忠実性、Hall–Rydhのcompact/perfect一般論と明示Čech計算が入力である。既知の完全分解・perturbation・変形帰納の方法と、本稿のE12での自然比較・整数分類・wild群schemeの具体的成果を分け、網羅的新規性確認は未完とする。切断加群、graded復元、homotopy持上げ、普遍window・生成・Serre trace・尺度の論証を独立に論理点検したことと、有限検算・全組版・形式証明を区別する。
+この課題への再開は主稿§3とノート「HMSとの比較」、特に普遍Perf window・原始right CY構造・canonical classを固定した形式groupoidから行う。自然接比較、全半直積群のdg作用、Marklの整数transfer、Chenの相対特異圏への完全忠実性、Hall–Rydhのcompact/perfect一般論、Kellerのmixed Morita不変性と明示Čech計算が入力である。Kellerのsheafified traceとChen–Tuのscheme上の基底環一般化は先行研究として区別し、本例のstackでは必要な比較射をatlasから直接構成した。一般的なtrace・完全分解・perturbation・変形帰納の方法と、本稿のE12での原始規格化・整数分類・wild群schemeの具体的成果を分け、網羅的新規性確認は未完とする。構造証明の独立論理点検、有限検算・全組版・形式証明を区別する。
 
-再現入口は `verify_e12_ks_map.py`（一次比較と全群の普遍行列恒等式）、`verify_e12_hh_sectors.py --rectangles`（真の長方形での検出不能性の有限入力）、`verify_e12_tangent_reconstruction.py`（cone・42残余・Tjurinaの有限入力）、`verify_e12_central_stabilizers.py`（中心群の係数ideal・群法・長さ）である。実行状態と組版・反映の状態はREADMEを正本とする。これらの計算をgroupoid比較の形式証明としない。全Rの巨大な最小表示やcyclic open–closedの一般基礎論の再構築は前提にしない。
+再現入口は `verify_e12_ks_map.py`（一次比較と全群の普遍行列恒等式）、`verify_e12_hh_sectors.py --rectangles`（真の長方形での検出不能性の有限入力）、`verify_e12_tangent_reconstruction.py`（cone・42残余・Tjurinaの有限入力）、`verify_e12_central_stabilizers.py`（中心群の係数ideal・群法・長さ）、`verify_e12_cyclic_trace.py`（cyclic augmentation・supertrace・有限supportの次数重みの有限検算）である。実行状態と組版・反映の状態はREADMEを正本とする。これらの計算をgroupoid比較の形式証明としない。全Rの巨大な最小表示やcyclic open–closedの一般基礎論の再構築は前提にしない。
 
 ### 3. A6の成果を外部の読者に届く公表単位へ整理する
 
