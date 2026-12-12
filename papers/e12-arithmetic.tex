@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月12日\quad v0.35}
+\author{}\date{2026年12月12日\quad v0.36}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -84,6 +84,8 @@ Greene--Plesserの閉変形座標とWeierstrass係数をresidueを保って明�
 さらに被覆の二十一の次数付きliftを中央で同定すると、独立な比較で
 正規化した十係数は一致し、関手の差は恒等または楕円反転となる。
 四十二の中央liftを保てば、四次積から反転も除外できる。
+両端で同じ次数付き球面を使うとき、補助因子の変更と
+相対Kähler形式の局所Moser移送はこの条件を満たす。
 判別式による局所化は全単項式の逆転に一致し、有限個の細分で同時に比較を選べる。
 全係数商の$E_{12}$中心における接複体を計算し、
 最小$A_\infty$模型の幾何学的重みがHochschild内部次数の負の半分であることを明示する。
@@ -215,6 +217,9 @@ smallなHodge平坦座標との比較に必要な基礎論は
 定理\ref{thm:ams-full-monomial-open}は
 \cite[Definition~3.39]{SheridanVersality}を元の辺の支持条件へ移し、
 系\ref{cor:ams-finite-cones}で有限個の錐に同時に比較を与える。
+定理\ref{thm:ams-common-spheres}は、共通の埋め込み球面を使う場合に、
+\cite[\S\S7--9]{PSrelative}の二重化と局所Moser移送の列で
+中央の対象の同型類を追跡し、全liftの条件を検証する。
 補題\ref{lem:ams-gp-weierstrass-bridge}と
 系\ref{cor:ams-integral-modular-evaluation}は、閉変形座標の具体化を通じて
 この整Hodge環から既知の整mirror基礎環への評価準同型を構成する。
@@ -3429,6 +3434,7 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-novikov-period}
 \input{sections/ams-marked-continuation}
 \input{sections/ams-cone-descent}
+\input{sections/ams-geometric-transport}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -16657,20 +16663,21 @@ Theorems B,C, Definitions 1.7,1.10, Proposition 3.5, \S1.1, \S1.4,
 \bibitem[She19]{SheridanVersality}
 Nick Sheridan, \emph{Versality of the relative Fukaya category},
 \url{https://arxiv.org/abs/1709.07874v2}.
-確認箇所：Definitions~3.38--3.39, Lemmas~3.40--3.44.
+確認箇所：Definitions~3.2, 3.38--3.39, Lemmas~3.40--3.44, 4.11.
 
 \bibitem[SS21]{SSgp}
 N. Sheridan and I. Smith,
 \emph{Homological mirror symmetry for generalized Greene--Plesser mirrors},
 \url{https://arxiv.org/abs/1709.08937v2}.
-確認箇所：\S1.3, Definition~1.8, Lemma~2.1, Remark~2.2, \S\S2.3, 4.4.
+確認箇所：\S1.3, Definition~1.8, Remark~1.4, Lemma~2.1, Remark~2.2, \S2.3, Lemma~3.7, \S4.4.
 
 \bibitem[PS23]{PSrelative}
 T. Perutz and N. Sheridan,
 \emph{Constructing the relative Fukaya category},
 \url{https://arxiv.org/abs/2203.15482v2}.
 確認箇所：\S\S1.1--1.4, 1.6, Definitions~2.5--2.6, Theorem~2.12, Corollary~2.13,
-Lemma~2.19, Proposition~7.1, \S7.6.
+Lemma~2.19, Proposition~1.5, Definitions~5.4--5.5, Lemmas~5.6, 5.9,
+Corollary~5.10, Proposition~7.1, \S\S7.1, 7.6, 8--9.
 
 \bibitem[She20]{SheridanFormulae}
 N. Sheridan, \emph{Formulae in noncommutative Hodge theory},
@@ -16690,7 +16697,7 @@ Nick Sheridan,
 \emph{Constructing the big relative Fukaya category, and its open--closed maps},
 arXiv:2511.01656v1 (2025).
 \url{https://arxiv.org/abs/2511.01656}.
-確認箇所：\S\S1.1--1.5, 2.5--2.9, 5.4--5.6, Theorems~1.12--1.14, 5.8, 5.10.
+確認箇所：\S\S1.1--1.5, 2.5--2.9, 4.3, 5.4--5.6, Definitions~1.4, 4.2, Theorems~1.12--1.14, 5.8, 5.10.
 
 \bibitem[Tu24]{TuBModel24}
 Junwu Tu,

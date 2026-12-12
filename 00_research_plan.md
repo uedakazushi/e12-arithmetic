@@ -1,6 +1,6 @@
 # 現行研究方針
 
-2026-12-12 / v0.35
+2026-12-12 / v0.36
 
 ## 入口・正本・選択した目標
 
@@ -30,7 +30,7 @@
 
 ### 次の研究課題
 
-**現在の主課題は整数係数の族としての HMS。** [整族 HMS](papers/sections/ams-novikov.tex) と [周期規格化・共通基底](papers/sections/ams-novikov-period.tex) に加え、[中央の次数付き lift と比較の剛性](papers/sections/ams-marked-continuation.tex)、[錐をまたぐ同時構成](papers/sections/ams-cone-descent.tex) を参照する。一次資料に基づく継続の仮定、向きと標識の比較、先行性を監査する。第一目標の公表前監査も継続する。
+**現在の主課題は整数係数の族としての HMS。** [整族 HMS](papers/sections/ams-novikov.tex) と [周期規格化・共通基底](papers/sections/ams-novikov-period.tex) に加え、[中央の次数付き lift と比較の剛性](papers/sections/ams-marked-continuation.tex)、[錐をまたぐ同時構成](papers/sections/ams-cone-descent.tex)、[幾何データの移送](papers/sections/ams-geometric-transport.tex) を参照する。一次資料に基づく継続の仮定、向きと標識の比較、先行性を監査する。第一目標の公表前監査も継続する。
 
 | 課題 | 現在の到達点 | 残る終了条件 |
 | --- | --- | --- |
@@ -57,8 +57,9 @@
 | H6 | 中央で二十一の次数付き lift が対応すれば正規化十係数が一致し、十二標識を復元できる。関手は恒等または楕円反転に限られ、trace を揃えた同定は三重交叉でも整合する | `thm:ams-lift-rigidity`、`thm:ams-independent-comparisons`、`cor:ams-trace-cocycle` |
 | H7 | 四十二の中央ラベルを保つ継続では四次積から反転を排除。異なる積分 trace の相対符号を中央の第一対象で判定 | `lem:ams-quartic-orientation`、`thm:ams-full-lift-continuation`、`cor:ams-central-trace-test` |
 | H8 | 全単項式の局所化と判別式開集合の一致。有限個の MPCS 細分で一つの比較を選べる。二つの四角形を経る具体例 | `thm:ams-full-monomial-open`、`cor:ams-finite-cones`、`ex:ams-two-quadrilaterals` |
+| H9 | 固定した対・錐・次数での PS の二重化と局所 Moser 移送は中央の対象の同型類上で道に依存しない。両端で四十二の共通の次数付き球面を使えば補助因子や相対 Kähler 形式を変えても H7 が適用できる | `lem:ams-central-geometric-transport`、`thm:ams-common-spheres` |
 
-**次の判定点**は、補助因子系と Liouville 領域を変える PS の準同値の列で、被覆の次数付き lift の対応を具体的に追跡することである。同じ brane の摂動変更では二重化を使える。有限個の錐の和から一つの比較を取れることと、独立な幾何選択の間で全ラベルが保たれることを分ける。向きの規約を明示して、第一の lift の中央での積分 trace と代数的な生成元の絶対符号も調べる。標数二では反転を trace の符号だけで検出できない。
+**次の判定点**は、共通の球面を使う場合に中央の第一対象で積分 trace を同定することである。ゼロ面積の open–closed 写像、向きの直線、代数的な次数二の生成元の規約を照合し、相対符号と絶対符号を区別する。独立な被覆の選択が共通の次数付き球面まで完全同位で動くかも検討する。標数二では反転を trace の符号だけで検出できない。
 
 GHHPS Theorem C は標数 7 を既に含む。今回の族比較に使うのは同論文の Proposition 3.5 と §3.4 の指定部分圏、PS の相対圏、Sheridan の整数 Cardy ホモトピーと Ganatra–Sheridan の対・接続である。全形式中心、非切断 derived moduli、拡大した絶対 Fukaya 圏、全整数 VSHS・Frobenius・Betti 格子を結論に含めない。
 

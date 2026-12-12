@@ -1,6 +1,6 @@
 # Cloud Codex で研究を再開する
 
-2026-12-12 / v0.35
+2026-12-12 / v0.36
 
 研究の正本は [e12-arithmetic の main](https://github.com/uedakazushi/e12-arithmetic/tree/main)。最初に [AGENTS.md](AGENTS.md) と [研究方針](00_research_plan.md) を読む。第一目標は整数上の標識付きモジュライ比較、第二目標は整数係数の族としての HMS。[研究ノート](01_research_notes.md) と [主原稿](papers/e12-arithmetic.tex) は着手課題の指定箇所から読む。
 
@@ -76,9 +76,10 @@ cor:marked-k3-integral-equivalence が正本です。quasi-elliptic除外、Tate
 整族HMSは papers/sections/ams-novikov.tex と ams-novikov-period.tex に
 完備モノイド環の平滑開集合上の比較、ams-marked-continuation.tex と
 ams-cone-descent.tex に継続の剛性と有限個の錐での同時構成があります。
-二十一の次数付きliftでの十係数の一致、四十二の中央ラベルと四次積を使う
-反転の排除を点検し、PSの補助因子系・Liouville領域を変える継続で
-ラベルと第一のlift上の積分traceを追跡してください。
+ams-geometric-transport.tex では共通の次数付き球面を使う場合に
+PSの二重化・相対Kähler形式の局所Moser移送で四十二ラベルの対応を検証しています。
+第一のliftの中央で積分traceの向きと代数的な生成元を比較し、相対符号と
+絶対符号を区別してください。独立に選んだ球面の完全同位の条件も点検してください。
 
 第一目標の独立した公表監査・先行性調査も継続しますが、解決済みの点分類を
 再び未解決と扱わず、一般論の拡張を第二目標の不要な前提にしないでください。

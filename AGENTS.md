@@ -1,14 +1,14 @@
 # 研究リポジトリの作業指示
 
-2026-12-12 / v0.35
+2026-12-12 / v0.36
 
 ## ユーザー指定の優先順位
 
 1. **第一目標：標識付き圏のモジュライと、標識付きK3曲面のモジュライを整数上で比較する。** 非形式の古典的モジュライについて、標識・射とその同一視・基底変換・降下を定義し、比較関手の充満忠実性と本質的全射性を証明する。
 2. **第二目標：整数係数の族としてのHMS。** 正確に指定したNovikov領域で、Fukaya側の相対生成性と原始CY構造を保つ全圏比較を証明する。
-3. 第一目標は、固定したH30豊富標識とNoether fppf siteについて比較同値を証明済みである。第二目標は固定した鏡写像について、完備モノイド環の平滑開集合上で全素数を残す族同値の証明がある。現在の主課題は整族HMS。中央の次数付きliftからの継続の剛性と有限個の細分での同時構成の証明を監査し、幾何選択を変える場合のラベルと向きを調べる。Hodge実現、Frobenius、巨大な不変式表示、一般素数への拡張を、依存理由なく先行必須課題へ置き換えない。既存の有効な成果は保持する。
+3. 第一目標は、固定したH30豊富標識とNoether fppf siteについて比較同値を証明済みである。第二目標は固定した鏡写像について、完備モノイド環の平滑開集合上で全素数を残す族同値の証明がある。現在の主課題は整族HMS。中央の次数付きliftからの継続の剛性、有限個の細分での同時構成、共通の球面を使う継続の証明を監査し、第一の球面で積分traceの向きを調べる。Hodge実現、Frobenius、巨大な不変式表示、一般素数への拡張を、依存理由なく先行必須課題へ置き換えない。既存の有効な成果は保持する。
 
-Cloud Codexでの環境設定・研究開始文は [CODEX.md](CODEX.md)。数学的な着手点と達成基準の正本は [研究方針](00_research_plan.md)。Noether基底の内在的な圏モジュライとH30豊富な標識付きK3の全整数上の同値を入力とする。quasi-elliptic除外と有限jetによる全標数のWeierstrass復元は `marked-k3-essential-image.tex` に証明がある。第二目標の再開先は `ams-novikov.tex` 、`ams-novikov-period.tex`、`ams-marked-continuation.tex`、`ams-cone-descent.tex`。
+Cloud Codexでの環境設定・研究開始文は [CODEX.md](CODEX.md)。数学的な着手点と達成基準の正本は [研究方針](00_research_plan.md)。Noether基底の内在的な圏モジュライとH30豊富な標識付きK3の全整数上の同値を入力とする。quasi-elliptic除外と有限jetによる全標数のWeierstrass復元は `marked-k3-essential-image.tex` に証明がある。第二目標の再開先は `ams-novikov.tex` 、`ams-novikov-period.tex`、`ams-marked-continuation.tex`、`ams-cone-descent.tex`、`ams-geometric-transport.tex`。
 
 ## 入口と正本
 
