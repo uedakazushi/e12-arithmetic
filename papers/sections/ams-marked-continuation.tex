@@ -1,0 +1,420 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{剰余加群の標識からの復元}
+\label{subsec:ams-residue-rigidity}
+
+ここから比較関手の選択を変える。
+A側で直接追跡できるのは被覆のliftに付けた次数とラベルである。
+十二対象を継続で保つことは仮定せず、これらのliftから標識を復元する。
+
+$D$をNoether可換環、$R=R_W$を二十一係数の次数付き環、
+$D(j)$を$R/R_{>0}$の次数シフト、$K_j$をその安定化とする。
+$K_j$は補題\ref{lem:ams-all-residue-twists}の$\mathcal S_{11}(j)$である。
+$\mathcal T$は補題\ref{lem:ams-rigid-truncations}の次数付き特異圏とする。
+
+\begin{lemma}[剰余加群への普遍拡大]\label{lem:ams-residue-coextension}
+$j\ge1$、$1\le k\le j$に対し
+$V_{j,k}=(R/R_{\ge k})(j)$とし、像も同じ記号で表す。
+$V_{j,1}=K_j$から始めて、$1\le k<j$で
+\[
+ E_{j,k}=\operatorname{Hom}_{\mathcal T}(V_{j,k},K_{j-k}[1]),\qquad
+ V_{j,k+1}\simeq\operatorname{fib}
+ \bigl(V_{j,k}\longrightarrow E_{j,k}^{\vee}\otimes_D K_{j-k}[1]\bigr)
+\]
+と復元できる。$E_{j,k}=R_k^\vee$であり、矢は恒等元に対応する。
+最後に$V_{j,j}[-1]\simeq M_j$である。
+\end{lemma}
+\begin{proof}
+まず$U=V_{j,k}$、$l=j-k$とする。$U$の次数濾過の商は
+$i>l$に対する$D(i)$の有限直和である。
+補題\ref{lem:ams-rigid-truncations}の作用差による双対計算から
+\[
+ \mathrm R\operatorname{Hom}_{\mathrm{gr}R}(U,R(b))=0\quad (b\le l)
+\]
+を得る。実際、$D(i)$から$R(b)$へは内部次数零の双対成分が
+$b=i$のときにしか残らない。
+
+従って全ての$n$について自然な写像
+\[
+ \operatorname{Hom}_{D^b(\mathrm{gr}R)}(U,D(l)[n])
+ \longrightarrow \operatorname{Hom}_{\mathcal T}(U,K_l[n])
+\]
+は同型である。詳しくは、$D(l)$を$R(b)$、$b\le l$の有限直和で
+順次自由分解し、第$m$シジジーを$Z_m$とする。
+連結射の合成$D(l)[n]\to Z_m[n+m]$のconeはperfectであり、
+上の消滅により$U$からのHomを変えない。
+また固定した任意のperfect複体$P$について、
+$P$および$P[-1]$から$Z_m[n+m]$へのHomは$m$が十分大きければ零になる。
+従って分母$U'\to U$のconeが$P$である任意の屋根は、
+標的をこのシジジーへ送れば$U$からの一意な射に延長できる。
+元の射が商で零になる場合も、ある分母との合成が零となるので同じ議論で
+元から零である。これで全射性と単射性が従う。
+
+$0\to R_{\ge k}(j)\to R(j)\to U\to0$を使う。
+$R(j)$から$D(l)$への次数零の写像はなく、
+$R_{\ge k}(j)$からは次数$-l$の成分$R_k$上の線型写像が自由に取れる。
+従って$\operatorname{Ext}^1_{\mathrm{gr}R}(U,D(l))=R_k^\vee$である。
+この計算で
+\[
+ 0\longrightarrow R_k\otimes_D D(l)\longrightarrow V_{j,k+1}
+ \longrightarrow U\longrightarrow0
+\]
+の拡大類は$R_{\ge k}\to R_k$を使った押出し、すなわち恒等元である。
+全ての$R_k$は有限自由なので、示したfiberの構成は基底を選ばず、
+任意のNoether基底変更で同じ拡大を与える。
+$V_{j,j}=T_j$より最後の主張も従う。
+\end{proof}
+
+\begin{theorem}[二十一のliftによる関手の復元]\label{thm:ams-lift-rigidity}
+二つの二十一係数族の間の$D$線型Morita同値が
+$K_1,\ldots,K_{21}$を番号ごとに同型な対象に送るとする。
+この同値は一意な$w$固定の次数付き座標同型の誘導する関手と自然同型である。
+十二$B$標識を保つ比較同型を入れることができ、標識付き射の二同型類は一意である。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:marked-boundary-module-image}の$z$のClifford演算による
+$K_{j-21}\simeq K_j[-1]$から、全ての番号の像が決まる。
+前補題の普遍拡大を反復すれば$M_1,\ldots,M_{42}$が保たれる。
+実際、同値で移した拡大類は移したHom加群の恒等元に対応するので、
+各段階でfiberの同型類が一致する。
+定理\ref{thm:marked-finite-morita-rigidity}から座標同型が復元され、
+定理\ref{thm:marked-twelve-morita-full-faithfulness}の証明から
+十二対象と商写像の比較が得られる。逆に座標同型は正次数イデアルを保つので
+全ての$K_j$を保つ。ここでは二十一が最小であるとは主張しない。
+\end{proof}
+
+\subsection{独立な比較の一致と楕円反転}
+\label{subsec:ams-choice-independence}
+
+まず正規化された式\eqref{eq:ams-gp-normalized-weierstrass}に対して
+前定理が許す変換を決める。$U=(G_0,\ldots,G_6,D_0,E_0,H_0)$と記す。
+
+\begin{lemma}[正規化した十係数の分離]\label{lem:ams-gp-separated}
+$D$を標数零の整域で$\operatorname{Frac}(D)$に$-1$の平方根がないものとする。
+$U,U'$から得る二つの次数付き環の間に$w$固定の次数付き同型が存在すれば
+$U=U'$である。同型は恒等または楕円反転
+\[
+ \iota:(\xi,\eta,\zeta)\longmapsto
+ (\xi,\eta,-\zeta+w\xi\eta-H_0w^{21})
+\]
+だけであり、原始traceへの作用はそれぞれ$+1,-1$である。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:marked-finite-graded-reconstruction}の記法で、
+$w=1$における$\xi$の像を$t^6\xi+b$とする。
+分数体上で平方と立方を完成すると、短いWeierstrass式の縦座標の変換は
+先頭係数$t^{14},t^{21}$の倍率だけになる。実際、平方完成後の
+$\zeta$の一次項と、立方完成後の$\eta^2$の係数を順に比較すれば、
+変換の加法項はともに零である。従って
+\[
+ c_4^U(t^6\xi+b)=t^{28}c_4^{U'}(\xi),\qquad
+ c_6^U(t^6\xi+b)=t^{42}c_6^{U'}(\xi).
+\]
+ここで
+\[
+ c_4^U=\xi^4-8E_0\xi^2+24H_0\xi+16E_0^2-48D_0.
+\]
+四次と三次の比較で$t^4=1,\ b=0$を得る。仮定から$t=\pm1$である。
+残る係数から$E_0,H_0,D_0$が一致する。
+$c_6=-b_2^3+36b_2b_4-216b_6$で$b_6=H_0^2+4A_6$だから
+$A_6$も一致し、七個の$G_j$が決まる。
+短い式から戻して得る二つの変換はともに$D$上で定義される。
+斉次代表の一意性と$D$から分数体への単射で結論が戻る。
+traceの主張は系\ref{cor:marked-morita-cy-scalar}による。
+\end{proof}
+
+\begin{lemma}[同じ中央liftの比較]\label{lem:ams-lift-bc-rigidity}
+完備分離な$J$進環$S^+$上で、相対圏の二つの非曲率化された対象が
+$J$を法として同型で、その一方の自己Homの一次コホモロジーが
+還元後に零とする。還元後の混合Homが有界有限自由でコホモロジーも
+各次数で自由とする。このとき中央の任意の同型は同型に持ち上がる。
+ここで還元前のHomは有界有限自由、対象はc-unitalとする。
+\end{lemma}
+\begin{proof}
+還元後の混合Homは一方の自己Homとコホモロジーが同型である。
+その複体は分裂するので、$J^n/J^{n+1}$を掛けても一次コホモロジーは零である。
+次数零の閉じた代表を$J^n$まで持ち上げたとき、
+次の障害はこの一次コホモロジーに入る。従って完備性から閉じた射を得る。
+左右の合成のconeは還元後に有界有限自由な非輪状複体で可縮である。
+命題\ref{prop:ams-novikov-subcategory}の収縮の持上げにより元から可縮だから、
+この射は同型を与える。
+\end{proof}
+
+\paragraph{比較の条件.}
+同じ$\mathcal N$と同じ次数規約で、
+定理\ref{thm:ams-monoid-hms}を独立に二回構成する。
+添字を$i=1,2$とする。以下のいずれかを考える。
+\begin{enumerate}
+\item 同じ相対圏の模型へ二つの比較を入れる。$1\le j\le21$の$K_j$に当たる
+次数付きliftは、正のbounding cochainを忘れて$\mathfrak m$を法とすると
+同じ番号の同型な対象になるとする。
+\item 二つの相対圏を、正の非曲率化の前に与えられた
+curved filtered準同値の列で比較する。還元すると$j=1,\ldots,21$の
+上記の次数付きliftが番号ごとに同型になるとする。
+\end{enumerate}
+列は$A^+$線型とし、中間の模型も$\mathfrak m$進濾過を付けた有界有限自由な
+Homを持つものとする。中央は$\operatorname{Gr}^0$を意味する。
+この同型条件はA側の中央の対象だけに課す。
+単項式中心のB側方程式は$-wxyz$であり、
+$W_0$の十二対象はここで用いていない。
+
+例えば\cite[Proposition~3.5, \S3.4]{GHHPS}の同じ被覆、anchoring、
+次数原点およびliftの対応を使い、versality関手とその鏡写像を選び直すと
+第一の場合に当たる。関手の定数成分は正の濾過にあり、
+元の被覆のliftを還元後に変えない。
+また同じLiouville領域、補助因子系と同じ次数付きbraneで摂動を変える場合は
+\cite[Proposition~7.1, (28), \S7.6]{PSrelative}の二重化を使える。
+両方の完全埋込みの中で同じbraneの二つのコピーは
+還元後のexact圏で通常の継続により同型である。
+この同型の次数は同じ次数付けについて零である。
+\cite[Theorem~2.12, Lemma~2.19]{PSrelative}により
+非曲率化後も準同値が得られる。逆向きの対象の移送では
+同補題の逐次解法を使い、次数一のbounding cochainと次数零の閉じた射を取る。
+次数には同文献\S1.6の脚注4の通り体積形式による細分を使う。
+中央の構成で次数を変えたり、liftを任意に置換する同値は仮定に含めない。
+
+\begin{theorem}[標識付き比較の選択独立性]\label{thm:ams-independent-comparisons}
+上の条件の下で次が成り立つ。
+\begin{enumerate}
+\item 両鏡写像の十係数$U$は$A^+$で一致する。従って閉部分
+$\Z[[K_{\ge0}]]$への制限、基本周期、判別式と平滑開集合も一致する。
+十三係数の単元因子の比は一意な格子指標
+$\Z^3\to(A^+)^\times$で与えられる。
+\item 平滑開集合上で二つの比較を$\Phi_i$、相対圏の移送を$C$と書く。
+B側での差$\Phi_2 C\Phi_1^{-1}$は、十二標識を伴う関手として
+恒等か$\iota$の誘導する関手のどちらかである。
+同じA側の模型で同じ積分traceを使い、対応する標構を
+$\Omega_W/\tau_{\mathrm{GP}}$に揃えた二つの比較は、
+標識と両立する一意な二同型を除いて一致する。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+まず$A^+$で、各liftの中央の自己Homのコホモロジーは次数零と二に
+それぞれ$\Z$だけである。実際、命題\ref{prop:ams-novikov-subcategory}の
+次数変更後、原点安定化の中央最小模型は四つの外積生成元を持つ。
+自己Homには部分集合の重みの和が$42$の倍数のものだけが残る。
+重みは$1,6,14,21$なので空集合と全集合だけであり、後者は
+四つの次数一と周期による$-2$から次数二となる。
+これは\cite[\S\S2.2, 3.1--3.4]{GHHPS}の零次比較でも同じである。
+補題\ref{lem:ams-lift-bc-rigidity}により、
+指定liftの二つの像は正の非曲率化の後も同型である。
+準同値の列では各矢印の向きに応じて像を取り、
+逆向きには中央の本質的全射性で代表を取り、
+\cite[Lemma~2.19, Theorem~2.12の証明]{PSrelative}によって
+指定した中央の同型とともにbounding cochainを持ち上げる。
+各段階の還元後の対象はもとのラベルの像と同型である。
+ここで同型の持上げの一意性は必要ない。
+
+二つの判別式を$\Delta_1,\Delta_2$とし、まず
+$D=A^+[(\Delta_1\Delta_2)^{-1}]$を用いる。
+定理\ref{thm:ams-monoid-hms}の十三方向の単射は両方に共通に使え、
+$D$は反復Laurent級数体$\Q((q_1))\cdots((q_{13}))$に入る。
+最低項を順次取れば、この体に$-1$の平方根はない。
+$D$上で比較を合成し、B側を十二MFのperfect圏で表示する。
+三頂点の座標変換は原点を保つため、
+各$K_j$はまさに上で同型を得た指定liftに対応する。
+定理\ref{thm:ams-lift-rigidity}から$w$固定の座標同型を得る。
+補題\ref{lem:ams-gp-separated}によって$U_1=U_2$である。
+この等式は$A^+$の単射によって局所化前にも成り立つ。
+特に$\Delta_1=\Delta_2$であり、比較に使った$D$は両者の共通の$A$である。
+
+補題\ref{lem:ams-closed-monoid-ten-coordinates}から閉部分での一致が従う。
+基本周期の各項もこの部分にある。
+$\chi_p=\psi_{2,p}/\psi_{1,p}$と書くと、共通の単項式を約して
+$\prod_p\chi_p^{u_p}=1$が十個の格子基底$u$について成立する。
+従って$e_p\mapsto\chi_p$は$\Z^P/K=\Z^3$を通る。
+三頂点$c,b,a$がこの商の基底なので因子化は一意である。
+この証明は平坦座標による鏡写像の一意性を入力にしていない。
+
+関手については、定理\ref{thm:ams-lift-rigidity}と
+補題\ref{lem:ams-gp-separated}の残りの結論を使う。
+$\iota$の関手は相対windowと境界McKayを通して移すものとする。
+$\iota$は標識を保ち原始traceを$-1$倍するので、
+必要なら後から一回合成すれば定理\ref{thm:ams-monoid-hms}の
+標構の符号を正に揃えられる。共通の積分traceを使う場合、
+揃えた二つの比較の差はtraceを保つので恒等である。
+二同型の一意性は十二対象の比較同型を入れた後の
+定理\ref{thm:marked-twelve-morita-full-faithfulness}による。
+\end{proof}
+
+\begin{corollary}[継続の符号と三重交叉]\label{cor:ams-trace-cocycle}
+上の比較をそれぞれ$\Omega_W/\tau_{\mathrm{GP}}$に揃えたものを
+$\widehat\Phi_i$とする。指定liftを保つ継続$C_{ji}$に対し、
+\[
+ (C_{ji})_*\theta_i=\epsilon_{ji}\theta_j,\qquad
+ \epsilon_{ji}\in\{1,-1\}
+\]
+である。符号は第一のlift一つの次数二の自己射に対するtraceで検出できる。
+$J_j=\widehat\Phi_j^{-1}\iota^*\widehat\Phi_j$と置き、
+$\epsilon_{ji}=-1$のときだけ$J_j$を後置して得た$C^+_{ji}$は
+標識付き二同型を除いて選択に依存せず、三重交叉上で
+$C^+_{kj}C^+_{ji}\simeq C^+_{ki}$が成り立つ。
+\end{corollary}
+\begin{proof}
+$\widehat\Phi_j C_{ji}\widehat\Phi_i^{-1}$に前定理を適用すれば
+同じ二つの可能性だけが残る。第一のliftの自己Homの次数零は$A$で、
+Serre双対性により次数二でのtraceは$A$への同型である。
+従ってその生成元一つで判定できる。
+補正後は$\widehat\Phi_j C^+_{ji}\widehat\Phi_i^{-1}$が恒等と
+標識付きで同型になる。三重交叉ではどちらも同じ恒等に対応する。
+標識付き二同型の一意性から四重交叉での整合性も従う。
+これらの二同型を任意のNoether基底へ引き戻すことができる。
+\end{proof}
+
+この結論は独立な比較の間の標識付き同定を与える。
+\cite[Proposition~7.1直後のRemark]{PSrelative}で扱わない
+生の継続関手の一意性や、その全てが無補正で積分traceを保つことは仮定しない。
+特に符号の判定は整数環上で行ってから基底変換する。
+標数二では$\iota$もtraceに自明に作用するが、式の$w\xi\eta$の項により
+座標同型としては恒等と異なる。
+
+\subsection{中央の四次積による反転の排除}
+\label{subsec:ams-quartic-continuation}
+
+定理\ref{thm:ams-independent-comparisons}の中央の条件を
+$j=1,\ldots,42$の全てに課す。これは同じ次数原点と被覆の全てのliftを使い、
+同じbraneの摂動だけを変える場合に成立する。
+局所化前に$z$の平方の係数は単元でないので、二十一個から
+四十二個への先の帰着を中央で用いることはできない。
+
+\begin{lemma}[積単項式の中央での向き]\label{lem:ams-quartic-orientation}
+$-wxyz$の原点安定化の内部twistを$P_j$と書く。
+$\Q$上で$P_1,\ldots,P_{43}$の充満部分圏の
+$A_\infty$自己準同値が各ラベルの同型類を保てば、
+$H^2\operatorname{End}(P_1)$への作用は恒等である。
+ここで$P_{43}=P_1[2]$であり、標識対象上の同型の選択は問わない。
+\end{lemma}
+\begin{proof}
+\cite[\S3.1, Lemmas~3.3--3.4]{GHHPS}の最小模型で計算する。
+内部twistの移動に対しては同じKoszul基底と収縮を使う。
+$Q=(1,6,14,21)$とし、$e_i$を四つの次数一の矢
+$P_j\to P_{j-Q_i}$とする。始点は語から決める。
+$H^n\operatorname{Hom}(P_j,P_{j-d})$の基底は
+\[
+ (J,m),\qquad
+ d=\sum_{i\in J}Q_i+42m,\qquad n=|J|+2m,\quad m\in\Z
+\]
+で添字付けられる。これは外積基底と周期の次数の式である。
+零次の多項式は四次なので二項積は外積である。
+実際、変数次数零の二項積への補正には二次項が必要である。
+Koszul微分のwedge部分が変数次数三を持ち、収縮一回で
+次数は一しか下がらないことからも分かる。
+
+$P_{43}$から$P_1$へ四つの相異なる矢を任意の順に並べる。
+この路の二項積の反復は並べ替えの符号を除いて
+$H^4\operatorname{Hom}(P_{43},P_1)$の同じ基底$g$になる。
+一方、同文献Lemma~3.4で$wxyz$の係数を取れば
+\[
+ \sum_{\sigma\in\mathfrak S_4}
+   \mu^4(e_{\sigma(1)},e_{\sigma(2)},e_{\sigma(3)},e_{\sigma(4)})
+      =\pm p,
+ \qquad p:P_{43}\xrightarrow{\sim}P_1[2]
+\]
+となる。全ての入力の懸垂後の次数は零である。
+従ってここでは符号なしの和であり、階乗で割らない。
+出力の基底は空集合と$m=1$に対応する周期同型である。
+
+ラベルごとの同型を選び、関手を最小模型の間の関手$F$で表す。
+これは体上で各Homの収縮を取り、対象を同型な代表に取り替えて得られる。
+各矢の空間は一次元だから$F^1$は各矢を単元倍する。
+四つの倍率の積は路の順序によらない。実際、二項積と可換することから
+その積は$F^1$が$g$に作用する倍率に等しい。この共通値を$c$とする。
+
+四入力の関手方程式を全順序で足す。
+隣接二入力に$\mu^2$を施してから$F^3$に入れる項は、
+隣接交換で外積の符号が逆転するので消える。
+二つの重みの和は$7,15,22,20,27,35$であり、
+一つの重みとも三つの相異なる重みの和とも一致しない。
+従って二入力の$F^2$は次数一の行先がなく、
+三入力の$\mu^3$は次数二の行先がない。
+三入力の$F^3$は重み$1+6+14=21$で$e_z$の倍数となる場合だけが残るが、
+残りの矢も$e_z$であり、二項積は零である。
+四次積の和の符号を$s\in\{1,-1\}$と書けば、
+以上で残る式は$F^1(sp)=s c p$である。
+従って$g$と$p$は同じ倍率で変わる。
+$p$との合成で$H^2\operatorname{End}(P_1)$を
+$H^4\operatorname{Hom}(P_{43},P_1)$に同定すれば、
+作用は恒等となる。対象同型の変更はスカラーの共役なので影響しない。
+\end{proof}
+
+\begin{theorem}[全liftを保つ比較の剛性]\label{thm:ams-full-lift-continuation}
+四十二個の中央の条件の下で、
+定理\ref{thm:ams-monoid-hms}の構成による比較を、楕円反転を後置する前に取る。
+このとき$\Phi_2 C\Phi_1^{-1}$は標識付きで恒等と同型である。
+従って同じ次数付きliftの対応を保つ継続の列は、十二標識を入れた後に
+一意な二同型を除いて一致し、その合成も整合する。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:ams-independent-comparisons}により正規化した式は一致している。
+正規化前の二つの多項式を$f_i$とし、補題\ref{lem:ams-gp-weierstrass-bridge}の
+変換を対角行列$S_i=\operatorname{diag}(1,-\alpha_i,-\beta_i,\gamma_i)$と
+倍率$\kappa_i$で表す。$\kappa_1 f_1(S_1 v)=\kappa_2 f_2(S_2 v)$である。
+三頂点の係数比は$A^+$の単元なので、
+\[
+ f_2(v)=(\kappa_1/\kappa_2)f_1(S_1 S_2^{-1}v)
+\]
+は全ての対角成分と倍率が単元である$A^+$上の同一式である。
+従って局所化前の原点安定化の全twistの間に比較$E$がある。
+命題\ref{prop:ams-novikov-subcategory}の二周期複体の倍率の公式は
+倍率の積について合成を保つ。よって局所化して両者を正規化すれば
+$E$は恒等に対応する。Koszul安定化の同型の選択を変えても、
+第一対象の自己Homへの作用は次数零の単元による共役しか変わらない。
+
+もう一つの比較を、A側への指定部分圏の二つの準完全忠実な関手と
+$C$の局所化前の列から得る。具体的には各関手で第一対象の
+次数二の自己Homをその像の自己Homに同定し、
+補題\ref{lem:ams-lift-bc-rigidity}の同型で像の間を移す。
+局所化前のこの加群は自由階数一で、次数零も自由階数一である。
+実際、\cite[\S3.1]{GHHPS}の最小模型で原点の一次項はなく、
+自己Homの基底は上記の二つだけなので微分は零である。
+準完全忠実性は命題\ref{prop:ams-novikov-subcategory}の完備環上の収縮による。
+従って二つの比較のこの加群上での比は$u\in(A^+)^\times$となる。
+
+$\mathfrak m$を法とし、さらに$\Q$へ移す。
+還元された部分圏の準同値の列と$E$の差は、
+前補題の中央の自己準同値である。実際、各矢印で指定対象とその同型な
+像に充満に制限できる。必要なら形式的にshiftを加え、
+四十三番目には第一対象の二重shiftを使える。
+体上の最小模型では準同値の逆を取れる。
+したがって$u\bmod\mathfrak m=1$である。ここで比較したのは
+局所化前の自由階数一の加群であり、$A$の元を形式中心に戻していない。
+
+$A$へ移すと、同じ比は$\Phi_2 C\Phi_1^{-1}$の第一対象の
+次数二への作用である。系\ref{cor:marked-morita-cy-scalar}と
+第一対象での完全なSerre対により、恒等なら$1$、反転なら$-1$になる。
+$A^+\hookrightarrow A$は単射であり、$\Z$で二つの符号は異なる。
+従って$u=1$で、反転は起こらない。
+最後の整合性は標識を保つ二同型の一意性から従う。
+\end{proof}
+
+特に一つのA側の模型で積分traceも固定した場合、
+全liftを保つ二つの比較の周期規格化の符号は等しい。
+この相対的な符号の決定からは、独立に定義したopen--closed写像の
+向きの規約そのものや、一つの規約での絶対符号の値は決まらない。
+
+\begin{corollary}[積分traceの中央での判定]\label{cor:ams-central-trace-test}
+定理\ref{thm:ams-independent-comparisons}の継続における
+系\ref{cor:ams-trace-cocycle}の符号は、$\mathfrak m$を法とした
+第一のliftの次数二の自己Hom上で二つの積分traceを比較すれば決まる。
+従って一つの基準模型でこの階数一の整数加群の向きを指定し、
+全liftを保つ継続でその向きを移せば、各模型のtraceをこの向きで
+規格化した整族比較は一つの共通の符号を持つ。
+\end{corollary}
+\begin{proof}
+$A^+$で第一のliftの次数二の生成元$x$を取り、
+二つの模型へ移した像を$x_i$とする。$h_i=\int_X\mathrm{OC}_i(x_i)$は
+局所化前から$A^+$の元である。
+$\mathfrak m$を法としてその値は$\pm1$である。
+実際、\cite[Theorem~4.1, Lemma~4.2]{GSCyclic25}の
+双加群の互いに逆な射とそのホモトピーをbulk零、単項式次数零で取ると、
+積分traceが誘導する対は完全である。長さ零では
+二項積にtraceを施した対であり、次数零の単位と次数二の生成元を対にすればよい。
+従って各$h_i$は単元である。系\ref{cor:ams-trace-cocycle}の等式
+$h_1=\epsilon_{21}h_2$は$A^+\hookrightarrow A$により既に$A^+$にあり、
+中央で二つの符号を区別できる。
+全liftの場合、向きを移す経路の独立性は
+補題\ref{lem:ams-quartic-orientation}を二つの経路の差に適用して従う。
+これは有理化後の計算だが、元の次数二は自由階数一の整数加群である。
+各中央traceがその向きで$+1$となるように全体符号を選べば
+$\epsilon_{21}=1$となり、定理\ref{thm:ams-full-lift-continuation}から
+周期に対する倍率の符号も共通になる。
+\end{proof}

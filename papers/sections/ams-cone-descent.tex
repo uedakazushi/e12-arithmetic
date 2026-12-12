@@ -1,0 +1,159 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{細分に共通な支持条件と単項式の局所化}
+\label{subsec:ams-cone-descent}
+
+$P$を含む元の反射的単体を$\Delta$とする。$P$は六辺上の全格子点からなる。
+元の各辺を格子点で分けて得る隣り合う二点の組を$B$と書く。
+次の開錐$\mathcal H\subset\mathbb R^P$を用いる。
+\[
+ h_p>0,\qquad
+ \text{各組 }B\text{ に対し線型形式 }\ell_B\text{ が存在し、}\quad
+ \ell_B|_B=h|_B,\quad \ell_B(p)<h_p\ (p\notin B).
+\]
+二点は線型独立なので等式を保った微小変更ができる。
+また支持形式も同じ比で足せるため、これは凸な開錐である。
+
+\begin{lemma}[辺上の二点の同時支持]\label{lem:ams-pair-support}
+上のMPCS高さは$\mathcal H$に属する。
+また、\cite[\S2.3]{SSgp}の有効なamb-nice錐$\mathcal N$に対し
+$\operatorname{Int}\mathcal N\subset\mathcal H$である。
+後者で$\mathcal N$の全ての内部点に同じ単体細分を要求しない。
+\end{lemma}
+\begin{proof}
+MPCS細分の各組$B$は二つの境界三角形に共通する辺である。
+両三角形の支持形式の平均が条件を満たす。
+
+A側で各組に対応する二次元錐の軌道は$X$と交わる。
+実際、元の辺の双対辺の両端が軌道上で残り、異なる二つの指標の和は
+複素一次元トーラス上に零を持つ。
+\cite[Definition~3.39]{SheridanVersality}によれば、$\mathcal N$の
+任意の元は同じ絶対ambient類を持ち$B$上で零となる
+$\mathcal N$の元で置き換えられる。
+ここで境界成分の対応は一対一である。
+係数ベクトルの差は格子上の実線型形式の制限である。
+実際、トーラスとその境界の相対コホモロジー完全列で、
+絶対類への写像の核はトーラスの$H^1$からの像であり、
+各指標の境界写像は各rayでの位数を並べたものになる。
+商特異点がある場合も、トーラスと余次元一の軌道からなる滑らかな開集合へ
+制限して同じ計算ができる。
+
+$h\in\operatorname{Int}\mathcal N$に対して
+$h-\varepsilon\mathbf1_{P\setminus B}$を$\mathcal N$内に取る。
+これを上記の方法で$B$上で零の有効な元に替える。
+置換前から置換後を引いた線型形式は、$B$上で$h$と一致し、
+他の全ての点で$h$より小さい。これが求める$\ell_B$である。
+\end{proof}
+
+\begin{theorem}[判別式による局所化と全単項式の局所化]\label{thm:ams-full-monomial-open}
+系\ref{cor:ams-novikov-leading}の初期項は$\mathcal H$全体で共通である。
+$A^+=\Z[[\operatorname{NE}_A]]$で
+\begin{gather*}
+ \Delta_A=\bigl(G_0\cdots G_6D_0E_0H_0\bigr)^2(1+\rho),
+ \qquad \rho\in\mathfrak m,\\
+ A=A^+\bigl[(\textstyle\prod_{p\in P}r_p)^{-1}\bigr]
+   =A^+[(r^v)^{-1}:v\in\operatorname{NE}_A].
+\end{gather*}
+\end{theorem}
+\begin{proof}
+有理な$h\in\mathcal H$について、三次元多面体
+\[
+ Q_h=\{\ell:\ell(p)\le h_p\ \text{for all }p\in P\}
+\]
+を取る。$0$はその内部にあり、$\Delta$が原点を内部に含むので有界である。
+各組$B$でちょうど二つの等号を持つ点があるため、法線扇は
+各$\operatorname{Cone}(B)$を二次元錐に持つ。
+従って元のfacetの間の壁は全て扇の錐の和であり、最大錐は
+一つの元のfacet上の錐に含まれる。
+各頂点$\ell$で等号を満たす点はそのfacet内にあり、それらの凸包と
+原点が張る多面体が$\Delta$を被覆する。実際、各法線錐の生成rayを
+そのfacetで切れば、ちょうどこの凸包になる。
+
+従って命題\ref{prop:ams-all-prime-smooth}の重心の議論は、四面体を
+この多面体に替えて成立する。すなわち最小集合は原点と
+一つのfacet上の等号点からなる集合に含まれる。
+元の一辺上の等号点は高々隣り合う二点である。
+非隣接の二点が等号なら中間のrayが同じ法線錐の面になれないからである。
+よって一次従属する最小集合は一意の元のfacetに属し、
+その法線方向に動かした最初の追加点は原点だけである。
+同命題の積の項の微分による証明が零座標の場合も含めて適用できる。
+ここで有理高さを整数倍し、一変数の判別式を扱えば十分である。
+単体的でない法線錐でも同じ結論になる。
+
+従って独立なLaurent変数を単元因子に使う
+系\ref{cor:ams-novikov-leading}の議論により、
+各有理高さで最低項は一つである。$\mathcal H$の凸性から全て同じで、
+式\eqref{eq:ams-novikov-height}で決定した正の係数一の単項式となる。
+実の高さでの同点も有理係数の線型条件であり、開錐内で同点なら
+有理な同点を持つので除外される。
+
+鏡写像を入れる前に、この最低項の十三指数を$u$とする。
+他の任意の項の指数$v$は$\langle h,v-u\rangle>0$を
+$\mathcal N$の内部で満たす。閉包へ移れば
+$v-u\in\operatorname{NE}_A\setminus\{0\}$である。
+従って$r^u$を括り出せる。鏡写像後にも各比には
+$\prod_p\psi_p^{v_p-u_p}$という単元が掛かるだけである。
+ここで指数の差に負の成分を許している。
+$u$は全成分正なので$\Delta_A$と$\prod r_p$の可逆性は同値である。
+最後に$\mathcal N$は有効なので、$\mathbf1$はその双対錐の内点である。
+任意の$v\in\operatorname{NE}_A$に対し十分大きな$n$で
+$n\mathbf1-v\in\operatorname{NE}_A$となるため、最後の等式を得る。
+\end{proof}
+
+\begin{corollary}[有限個の錐に対する同時構成]\label{cor:ams-finite-cones}
+この$E_{12}$データの有限個のMPCS高さと、それぞれを内部に含む
+\cite[\S2.3]{SSgp}の錐$\mathcal N_i$を取る。
+同じ相対対の上で、これらの錐に対する整族比較を
+一つの完備モノイド環の単項式局所化上の比較から取れる。
+\end{corollary}
+\begin{proof}
+\cite[\S1.3, Definition~1.8]{SSgp}の構成で、元のトーリック多様体の
+固定点の上を除けば、残る扇は零錐、$P$のrayおよび上記の隣接二点の錐である。
+元の二次元錐の細分はこの順序で一意である。
+超曲面は除いた部分と交わらないので、対$(X,D_X)$と
+その境界成分の番号は全ての細分で同じである。
+
+$\mathcal N_*=\sum_i\mathcal N_i$と置く。
+有効性、有理多面体性と原点以外での豊富性を保ち、各指定高さが内点になる。
+$X$に会う軌道の添字集合$B$は共通で、係数が非負だから
+$\mathcal N_*^B=\sum_i\mathcal N_i^B$である。
+ここで上付き$B$はその成分を零とする面を表す。
+面の相対内部の条件も、絶対類の像が変わらない条件も加法で保たれる。
+後者には前補題の指標による表示を使い、
+指標の因子は各細分で主因子であることに注意する。
+従って$\mathcal N_*$もamb-niceである。
+
+$\mathcal N_*$で一つの元のMPCS高さを使い、
+定理\ref{thm:ams-monoid-hms}の比較を構成する。
+固定した例の高さを含める必要があれば、その錐も和に加えてよい。
+双対モノイドは各$\mathcal N_i^\vee\cap\Z^P$に入り、
+非零指数を非零指数に送るので各完備環への連続な準同型を得る。
+前定理により単項式局所化も両立する。
+\cite[\S1.2, (2)]{PSrelative}により、係数変更した相対圏は各錐の
+相対圏とcurved filtered準同値の列で結ばれる。
+正の非曲率化と新対象については定理\ref{thm:ams-monoid-hms}を使い、
+原始類と標識をこの一つの構成から移せばよい。
+\end{proof}
+
+最後の系は有限個の領域で整合的な比較を選ぶ存在主張である。
+さらに独立に構成した比較が同じ基底で中央liftの条件を満たすなら、
+定理\ref{thm:ams-independent-comparisons}と
+系\ref{cor:ams-trace-cocycle}によって比較できる。
+全てのLiouville領域の変形が指定したliftを保つとは主張しない。
+
+\begin{example}[二つの四角形が現れる高さ]\label{ex:ams-two-quadrilaterals}
+式\eqref{eq:ams-novikov-height}の$\lambda$と
+$w^{14}y^2$の係数$e$の単位ベクトル$f_e$を取り、
+$h(s)=10(\lambda-f_e)+s f_e$、$s=-1,0,1$とする。
+三つとも$\mathcal H$に入り、最大錐は順に$22,20,22$個である。
+中央では$\{b,e,g_2,g_3\}$と$\{a,d,e,h\}$の二つが四角形をなし、
+両側ではそれぞれ異なる対角線で分割される。判別式の次数は
+$43438,43440,43442$で、最低単項式は変わらない。
+
+有限確認では、独立な三点での等式を解き、残る全ての点で不等式を
+満たす解を$Q_{h(s)}$の頂点として列挙する。
+十五の隣接対それぞれで等号となる二頂点の中点が厳密な支持形式を与える。
+次数は十係数の次数和の二倍である。
+\texttt{scripts/verify\_e12\_continuation.py}はこれらを有理演算で確認し、
+補題\ref{lem:ams-quartic-orientation}の二十四順序の次数条件と隣接交換、
+Weierstrass不変量と標数二での反転も検査する。
+\end{example}

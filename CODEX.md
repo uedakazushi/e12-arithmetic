@@ -1,6 +1,6 @@
 # Cloud Codex で研究を再開する
 
-2026-12-12 / v0.34
+2026-12-12 / v0.35
 
 研究の正本は [e12-arithmetic の main](https://github.com/uedakazushi/e12-arithmetic/tree/main)。最初に [AGENTS.md](AGENTS.md) と [研究方針](00_research_plan.md) を読む。第一目標は整数上の標識付きモジュライ比較、第二目標は整数係数の族としての HMS。[研究ノート](01_research_notes.md) と [主原稿](papers/e12-arithmetic.tex) は着手課題の指定箇所から読む。
 
@@ -46,6 +46,7 @@ bash scripts/setup_codex.sh --check
 .venv/bin/python scripts/verify_e12_marked_reconstruction.py
 .venv/bin/python scripts/verify_e12_novikov.py
 .venv/bin/python scripts/verify_e12_novikov_leading.py
+.venv/bin/python scripts/verify_e12_continuation.py
 latexmk -norc -r .latexmkrc papers/e12-arithmetic.tex
 ```
 
@@ -58,7 +59,7 @@ e12-arithmetic の研究を進めてください。
 AGENTS.md、00_research_plan.md、および 01_research_notes.md の
 「標識付きモジュライ比較の定式化と着手点」を読み、必要な現行本文を確認してください。
 第一目標は標識付き圏と標識付き K3 曲面のモジュライの整数上での比較、
-第二目標は整数係数の族としての HMS です。この優先順位を守ってください。
+第二目標は整数係数の族としての HMS です。第一目標の既存の比較を用い、現在は整族 HMS を主課題としてください。
 
 圏側は、十二生成対象・B標識・次数0/2の有限射影Hom・proper/right CY類の
 内在的条件から全21係数族への実現を証明しました。全Morita射の復元と合わせ、
@@ -72,12 +73,12 @@ cor:marked-k3-integral-equivalence が正本です。quasi-elliptic除外、Tate
 有限jetによる大域化、全標数の点の実現と既存の開埋込みを組み合わせます。
 この第一目標はH30豊富な固定標識とNoether fppf siteについて到達基準を満たしました。
 
-第二目標は papers/sections/ams-novikov.tex と ams-novikov-period.tex の
-完備モノイド環の平滑開集合上の整族比較（thm:ams-monoid-hms）から再開してください。
-全標数の平滑性、十三方向の単射によるスカラーの検出、両端の原始元、
-整数Cardyと有限bar分解、周期による標構の証明を独立に監査してください。
-固定した比較の正の係数変更と、異なる局所比較の貼り合わせを区別し、
-共通基底での十二標識と三重交叉、積分traceの全体符号を調べてください。
+整族HMSは papers/sections/ams-novikov.tex と ams-novikov-period.tex に
+完備モノイド環の平滑開集合上の比較、ams-marked-continuation.tex と
+ams-cone-descent.tex に継続の剛性と有限個の錐での同時構成があります。
+二十一の次数付きliftでの十係数の一致、四十二の中央ラベルと四次積を使う
+反転の排除を点検し、PSの補助因子系・Liouville領域を変える継続で
+ラベルと第一のlift上の積分traceを追跡してください。
 
 第一目標の独立した公表監査・先行性調査も継続しますが、解決済みの点分類を
 再び未解決と扱わず、一般論の拡張を第二目標の不要な前提にしないでください。
@@ -85,7 +86,7 @@ cor:marked-k3-integral-equivalence が正本です。quasi-elliptic除外、Tate
 42個は全圏のMorita同値に対して十分ですが、その最小性は未主張です。
 内在的な平滑圏モジュライとH30豊富な固定M標識付きK3モジュライ全体との同値は、
 Noether fppf site上で証明済みです。全非Noether基底の内在的定義との比較、
-別chamberへの拡張、独立な領域のHMSの貼り合わせは未証明です。
+別chamberへの拡張、任意の継続での無補正のtrace保存は未証明です。
 E12 の特異中心のArtin形式比較と非形式比較を区別し、任意形式級数の評価を使わないでください。
 G と G⋊Gm、原始 CY 類の固定と直線の保存、古典的モジュライと非切断 derived moduli、
 接 Lie 代数と小標数の同型群スキームを混同しないでください。

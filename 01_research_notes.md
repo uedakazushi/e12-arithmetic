@@ -1,11 +1,11 @@
 # 現行研究ノート
 
-2026-12-12 / v0.34
+2026-12-12 / v0.35
 
 
 ## 標識付きモジュライ比較の定式化と着手点
 
-第一目標は標識付き圏と標識付き K3 のモジュライの整数上の比較、第二目標は整数係数の族としての HMS である。第一目標について、十二標識からの全 Morita 射の復元、arity 正規形による内在的対象の分類、全標数の Weierstrass 復元を合わせ、Noether fppf site 上で内在的な平滑圏モジュライと全 $H_{30}$ 豊富 $M$ 標識付き K3 モジュライの同値を得た。非被約・混標数基底、基底変換・降下と CY/Hodge 標構を含む古典的同値である。第二目標は、固定した鏡写像の完備モノイド環の平滑開集合上で整族 HMS の証明を得た。次は比較の選択への依存と貼り合わせである。優先順位は `00_research_plan.md`、Cloud Codex の環境手順は `CODEX.md` を正本とする。
+第一目標は標識付き圏と標識付き K3 のモジュライの整数上の比較、第二目標は整数係数の族としての HMS である。第一目標について、十二標識からの全 Morita 射の復元、arity 正規形による内在的対象の分類、全標数の Weierstrass 復元を合わせ、Noether fppf site 上で内在的な平滑圏モジュライと全 $H_{30}$ 豊富 $M$ 標識付き K3 モジュライの同値を得た。非被約・混標数基底、基底変換・降下と CY/Hodge 標構を含む古典的同値である。第二目標は、固定した鏡写像の完備モノイド環の平滑開集合上で整族 HMS の証明を得た。中央の次数付き lift を追跡して比較の選択への依存を判定し、有限個の細分で同時に比較を構成した。優先順位は `00_research_plan.md`、Cloud Codex の環境手順は `CODEX.md` を正本とする。
 
 ### M1・M3：十二標識と全Morita射の復元
 
@@ -116,7 +116,7 @@ $f=z^2-y^3-y-x^7$、$f'=f+\epsilon x^4$ はともに平滑開集合に属する�
 
 体上の smooth-proper 判定の一次資料は Dmitri Orlov, *Smooth and proper noncommutative schemes and gluing of DG categories*, Adv. Math.302 (2016),59–105, [DOI](https://doi.org/10.1016/j.aim.2016.07.014), [arXiv:1402.7364v5](https://arxiv.org/abs/1402.7364), Proposition 3.31（PDF p24）。任意の体上の分離有限型 scheme を対象とする。整数係数の homotopy transfer は Markl, *Transferring A-infinity (strongly homotopy associative) structures*, [arXiv:math/0401007](https://arxiv.org/abs/math/0401007), Theorem 5 を用い、単位に対する収縮の正規化を本文で行う。
 
-$m_D^N=0$ で選べる arity 上界 $84(N-1)+2$ は、非冪零基底の一様有限 arity 上界ではない。cyclic 代表の支持 $n$ 偶数、$2r\le n$、$n+2r\le84(N-1)$、$r\le21(N-1)$ も同じ Artin 条件の存在上界である。全係数の証明は各 arity の有限性だけを使い、これらを raw 代表の自動打切りとしない。非切断の導来変形問題には自由11方向の $HH^3$ が残り、古典的モジュライ同値をそのまま導来モジュライ同値と呼ばない。$HH^3\ne0$ だけで実際の障害写像の非零性を推定することも避ける。全非 Noether 基底の内在的圏スタックへの拡張、豊富性の chamber を変える幾何的比較、異なる領域の整族 HMS の貼り合わせは別の残存課題である。
+$m_D^N=0$ で選べる arity 上界 $84(N-1)+2$ は、非冪零基底の一様有限 arity 上界ではない。cyclic 代表の支持 $n$ 偶数、$2r\le n$、$n+2r\le84(N-1)$、$r\le21(N-1)$ も同じ Artin 条件の存在上界である。全係数の証明は各 arity の有限性だけを使い、これらを raw 代表の自動打切りとしない。非切断の導来変形問題には自由11方向の $HH^3$ が残り、古典的モジュライ同値をそのまま導来モジュライ同値と呼ばない。$HH^3\ne0$ だけで実際の障害写像の非零性を推定することも避ける。全非 Noether 基底の内在的圏スタックへの拡張、豊富性の chamber を変える幾何的比較、任意の幾何選択での中央ラベルの対応は別の残存課題である。
 
 ### 第二目標の整族比較と共通基底
 
@@ -126,7 +126,10 @@ $m_D^N=0$ で選べる arity 上界 $84(N-1)+2$ は、非冪零基底の一様�
 - **生成性**。GHHPS [Proposition 3.5 と §3.4](https://arxiv.org/abs/2312.01949v3) の比較を三頂点逆転後に十二 MF の厚い閉包と同定する。Sheridan [Lemma 2.26](https://arxiv.org/abs/2511.01656v1) の体仮定に注意する。Theorems 5.8, 5.10 の鎖ホモトピーを使い、各対象に対し有限 bar 長で恒等射を分解する。正の一変数特殊化を使うのは原始元のスカラーの検出であり、任意加群の消滅判定には使わない。
 - **周期と標識**。Ganatra–Sheridan [Corollaries 6.2, 6.5, Theorem 7.10](https://arxiv.org/abs/2511.04498v1) の幾何データは固定し、可変高さによる導分だけを変更する。v1 の式 (3) と §2.5 の量子積の符号は逆だが、三回微分の消滅は共通である。形式トーラスでの定数項による周期は特性零で計算し、比例係数と逆がともに整であることにより ±1 を得る。一つの全体符号は未計算である。十二対象は perfect 包絡で指定し、単独の Lagrangian としての実現は要しない。
 - **共通基底**。体積形式の次数に移して単項式イデアルで通常の完備化を取る。正規化した方程式の判別式は abc で割れるため、境界解消が平滑な開集合では三頂点を逆転できる。十三方向 Nλ+eᵢ の指数行列の行列式は 1+N∑λᵢ であり、完備モノイド環から十三変数環への写像は単射である。標数零で得たスカラー等式の検出には十分であり、生成性は共通基底自身の上で証明する（`thm:ams-monoid-hms`）。
-- **貼り合わせ**。固定した比較の正の係数変更では、新しい bounding cochain にも旧 OC 単位が使える。異なる比較を共通基底で同定するには、まず十二標識を比較し、次に M3 の座標復元で三重交叉の障害を計算する。鏡写像の閉部分の一致だけでは対象や矢に関する選択は消えない。
+- **二十一と四十二の違い**。局所化後は Clifford 演算により K(j−21)≃K(j)[−1]。次数の若い部分からの普遍拡大が M₁,…,M₄₂ を復元し、十二標識と座標同型が従う。正規化十係数は c₄・c₆ により一致する。分数体に √−1 がないことを使う。十三係数の比は三次元トーラスの指標であり、個々の補正級数の一致は要しない。主稿 [§§3.37–3.38](papers/sections/ams-marked-continuation.tex)。
+- **中央の四次積**。GP 中心では z² の係数は単元でない。全四十二の次数付き lift が中央で対応すれば、P₄₃=P₁[2] から P₁ への四つの矢の全順序の四次積の和は周期射の符号付き一倍となる（[GHHPS Lemma 3.4](https://arxiv.org/abs/2312.01949v3)）。唯一可能な三次関手成分は w,x,y から z へのものだが、残る z との外積が零。周期射と四矢の外積が同じ倍率で動くので次数二への作用が決まる。整数で符号を判定してから基底変換する。標数二単独では反転が trace を保存する。
+- **継続**。同じ補助因子系の摂動変更には [PS Proposition 7.1 と §7.6](https://arxiv.org/abs/2203.15482v2) の二重化を使う。中央で指定した同型を同論文 Lemma 2.19 により持ち上げる。全 lift を保つ継続は十二標識を伴う Morita 射として一意になる。二十一個の条件だけを使うときは、必要に応じて楕円反転で補正する。別途選んだ open–closed 写像の相対符号は第一対象の中央の次数二で判定できる。生の filtered 関手の一意性は主張しない。
+- **細分の壁**。[Sheridan Definition 3.39](https://arxiv.org/abs/1709.07874v2) の面の条件により、元の辺の十五の隣接対は同時に厳密支持される。最大錐が非単体的でも判別式の初期単項式が保たれる。高さ 10(λ−fₑ)+sfₑ（s=−1,0,1）で最大錐は 22,20,22 個。中央の四角形は {b,e,g₂,g₃} と {a,d,e,h}。有限個の錐の和で同時に比較を選ぶ [§3.40](papers/sections/ams-cone-descent.tex) と、独立な継続が中央ラベルを保つという条件は別である。
 
 Hodge 理論は第一・第二目標の標識と規格化を精密化する入力として用いる。$M$ は階数10、原始 $T=M^\perp\subset H^2$ と mirror 側の $U\oplus M$ は階数12、全 Mukai 実現は階数24である。十二対象の個数や numerical $K_0$ と全 Mukai 格子を同一視せず、原始部分は指定 $K$ 類の実現の直交補として扱う。CY 類だけでこの部分は選べない。原始 Betti 格子、全整数 VSHS、Frobenius は未完であり、抽象的 Morita 不変性だけから原始規格化を保存する具体的比較が済んだとしない。
 
@@ -894,7 +897,7 @@ p=3,7について h_p(m)=m−1−2 floor(m/p)+1_(p|m)、rankはp|mならp−1、
 
 HH²の自由重みは4,10,12,16,18,22,24,28,30,36,42、2捩れは1,3,7,9,15,21、3捩れは2,8,14、7捩れは6。q≥m/21−1によりm≤63の式の検査で全HH²が尽くされる。HH¹_<0は整数上零。自由な十一重みにはHH³=Zもあり、他の負内部次数の整数HH³は零。任意基底環への二項模型の基底変換も有効だが、HH³そのものの単純tensorは全基底変換ではない。再現資産は `scripts/verify_e12_hh_sectors.py` と `certificates/ams_hh_sectors.json`。
 
-全係数接複体との一致はτ≤0(CC(A)_{<0}[2])との自然な整数擬同型として、切断加群による比較で証明した。HH¹=ker(d:C¹→C²)/dC⁰なので、homotopyを割る前のraw gauge stabilizerとは区別する。HH³非零から障害写像非零は導かないが、CC[2]のH¹が非零なので、滑らかな古典的係数商の非切断導来変形問題との同値は成立しない。古典的切断とhomotopy gauge groupoidの全Artin比較は成立した。導来的比較には追加の幾何的構造を指定する。全G⋊Gmの普遍strict dg作用、Gm同変な形式groupoid比較、weighted stackの普遍Perf window、原始dualizing/Serre直線に加え、全係数族のproper/right S¹不変functionalを構成した。全係数の境界解消とのPerf比較と原始right CY classの保存も得た。固定した原始Serre traceのright cyclic liftは一意である。非形式最小A∞分類は M4 の arity 正規形で証明し、strict cyclic最小模型、内部特異点の追加解消、全非 Noether 基底への内在的比較と異なる領域のHMSの貼り合わせは別の課題として残す。
+全係数接複体との一致はτ≤0(CC(A)_{<0}[2])との自然な整数擬同型として、切断加群による比較で証明した。HH¹=ker(d:C¹→C²)/dC⁰なので、homotopyを割る前のraw gauge stabilizerとは区別する。HH³非零から障害写像非零は導かないが、CC[2]のH¹が非零なので、滑らかな古典的係数商の非切断導来変形問題との同値は成立しない。古典的切断とhomotopy gauge groupoidの全Artin比較は成立した。導来的比較には追加の幾何的構造を指定する。全G⋊Gmの普遍strict dg作用、Gm同変な形式groupoid比較、weighted stackの普遍Perf window、原始dualizing/Serre直線に加え、全係数族のproper/right S¹不変functionalを構成した。全係数の境界解消とのPerf比較と原始right CY classの保存も得た。固定した原始Serre traceのright cyclic liftは一意である。非形式最小A∞分類は M4 の arity 正規形で証明し、strict cyclic最小模型、内部特異点の追加解消、全非 Noether 基底への内在的比較と次数付きliftを固定できない領域間の比較は別の課題として残す。
 
 ### 切断加群の全Noether基底への拡張、自然接比較とArtin復元
 
@@ -1014,7 +1017,7 @@ strictificationの先行結果として、Cho–Lee, [arXiv:1002.3653v2](https:/
 
 m_D^N=0なら、普遍係数の重み上限42とμ^dの係数重み(d−2)/2から、係数族で選ぶ代表の演算はarity≤84(N−1)+2に限られる。gaugeの有限arity評価は本系の主張に含めない。この主張は任意のraw gaugeのTaylor成分が同じ次数で自動消滅するという意味ではない。全higher transfer係数の列挙を前提にせず、Gm同変性と上記の原始Serre trace比較も証明できる。
 
-主稿 `prop:ams-equivariant-minimal-comparison` により、この同値は正係数重みGm作用と両立する。`thm:ams-scaled-artin-groupoid` の射は(σ,s)、s∈D×任意、σ∈G(D)は剰余体上恒等、W′=σ(s⋆W)である。圏側の射はF1=r_s、higher成分は極大ideal値で、同じnormalized homotopy zigzagで割る。合成は(τ,t)∘(σ,s)=(τ α_t(σ),ts)。従ってscaleを含めた古典的形式groupoidも同値となる。これは全Artin上の同変比較であり、非形式の最小A∞分類、raw gauge、非切断derived moduliの同値ではない。自由11重みのHH³は残る。全Dsg/Dbcoh、内部特異点の追加解消、領域間のHMSの貼り合わせ・Frobeniusの比較も未完。境界解消のPerf圏との比較は上記の別定理で得ている。一般transfer・完全分解・変形帰納の既知方法とE12での具体的成果を区別し、網羅的新規性確認と形式証明器による検証は未実施。
+主稿 `prop:ams-equivariant-minimal-comparison` により、この同値は正係数重みGm作用と両立する。`thm:ams-scaled-artin-groupoid` の射は(σ,s)、s∈D×任意、σ∈G(D)は剰余体上恒等、W′=σ(s⋆W)である。圏側の射はF1=r_s、higher成分は極大ideal値で、同じnormalized homotopy zigzagで割る。合成は(τ,t)∘(σ,s)=(τ α_t(σ),ts)。従ってscaleを含めた古典的形式groupoidも同値となる。これは全Artin上の同変比較であり、非形式の最小A∞分類、raw gauge、非切断derived moduliの同値ではない。自由11重みのHH³は残る。全Dsg/Dbcoh、内部特異点の追加解消、非標識の継続の一意性・Frobeniusの比較も未完。境界解消のPerf圏との比較は上記の別定理で得ている。一般transfer・完全分解・変形帰納の既知方法とE12での具体的成果を区別し、網羅的新規性確認と形式証明器による検証は未実施。
 
 非形式化では、係数c_wをt^w c_wへ置き換えるRees族の形式級数を t=1 へ評価するだけでは不十分である。固定arityの積の転送係数が多項式であることと、非冪零係数上のI_W/P_W・homotopyの各成分の有限性を区別する。M4 の lem:marked-degreewise-polynomial-transfer は各 cohomological degree の有限補助重みから実 MF 複体への移送を与え、thm:marked-global-minimal-normal-form は全基底の接比較による arity ごとの係数補正と gauge 持上げで非形式分類を証明する。普遍dg族のPerf同値やRees族の存在だけで分類を推定する経路を用いていない。
 

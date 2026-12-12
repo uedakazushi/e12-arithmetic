@@ -20,8 +20,8 @@
 \DeclareMathOperator{\lcm}{lcm}
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
-\title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の整Hodge環と標数七の不変式}
-\author{}\date{2026年12月12日\quad v0.34}
+\title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
+\author{}\date{2026年12月12日\quad v0.35}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -81,6 +81,10 @@ Greene--Plesserの閉変形座標とWeierstrass係数をresidueを保って明�
 積分traceに対応する二形式は全体の符号を除き基本周期で割ったresidueである。
 固定した鏡写像については、通常の完備モノイド環で$F_{504}$を逆転した
 平滑開集合全体で一つの標識付き同値を構成する。
+さらに被覆の二十一の次数付きliftを中央で同定すると、独立な比較で
+正規化した十係数は一致し、関手の差は恒等または楕円反転となる。
+四十二の中央liftを保てば、四次積から反転も除外できる。
+判別式による局所化は全単項式の逆転に一致し、有限個の細分で同時に比較を選べる。
 全係数商の$E_{12}$中心における接複体を計算し、
 最小$A_\infty$模型の幾何学的重みがHochschild内部次数の負の半分であることを明示する。
 整数Serre周期と巡回作用の全冪のtraceにより、
@@ -158,7 +162,7 @@ c_6(c_4,5\Delta,\Delta^2)\mathbf Z[c_4,\Delta]$であり、
 全混合環の最小表示、純七次式とその正規化の全関係係数・最小関係本数、
 SOの重み二百五十二での整数格子欠損の有無、
 Shimura特殊ファイバーの全Hodge切断との比較、
-標数二・三の全K3 locusと全境界のモジュライ解釈、独立に選んだ鏡写像に沿う同値の貼り合わせは未完成であり、
+標数二・三の全K3 locusと全境界のモジュライ解釈、任意の継続での無補正のtrace保存は未完成であり、
 網羅的な先行性確認も残る。
 \end{abstract}
 
@@ -199,8 +203,18 @@ smallなHodge平坦座標との比較に必要な基礎論は
 最大錐の正規化体積を逆転しない。
 命題\ref{prop:ams-novikov-cy-normalization}は形式トーラスに制限した
 水平な汎関数により、原始類と基本周期による標構の関係を与える。
-最後に定理\ref{thm:ams-monoid-hms}では、独立な十三方向による係数の単射を使い、
+定理\ref{thm:ams-monoid-hms}では、独立な十三方向による係数の単射を使い、
 これらの同値を完備モノイド環の平滑開集合上の共通の比較から得る。
+さらに\cite[Proposition~7.1]{PSrelative}で与えられる準同値の列について、
+中央の次数付きliftが対応するときの選択依存性を決定する。
+定理\ref{thm:ams-lift-rigidity}は剰余加群の普遍拡大により標識を復元し、
+定理\ref{thm:ams-independent-comparisons}は閉係数の一致と
+楕円反転による曖昧さを示す。
+定理\ref{thm:ams-full-lift-continuation}では中央の四次積と周期同型を使い、
+全liftを保つ継続についてこの反転を除く。
+定理\ref{thm:ams-full-monomial-open}は
+\cite[Definition~3.39]{SheridanVersality}を元の辺の支持条件へ移し、
+系\ref{cor:ams-finite-cones}で有限個の錐に同時に比較を与える。
 補題\ref{lem:ams-gp-weierstrass-bridge}と
 系\ref{cor:ams-integral-modular-evaluation}は、閉変形座標の具体化を通じて
 この整Hodge環から既知の整mirror基礎環への評価準同型を構成する。
@@ -347,7 +361,7 @@ Tate算法・一般Weierstrass構成・極小正則模型の一意性は既知�
 その具体化と既存の開埋込みを組み合わせて、非被約・混標数基底にも同値を得る。
 別のchamberやnefにとどまる標識、非Noether基底への内在的定義の拡張は含めない。
 strictly cyclicな整数最小模型、非切断のderived moduli、
-異なる錐をまたぐHMS、Hodge filtration・Gauss--Manin接続・原始Betti格子・Frobeniusの比較は未解決である。
+次数付きliftを指定しない継続の一意性、Hodge filtration・Gauss--Manin接続・原始Betti格子・Frobeniusの比較は未解決である。
 整数上の一般手法は既知のものを使っており、
 この具体的な全係数比較と判別因子の記述についての網羅的な先行性確認は残る。
 $HH^3$が既に標数零でも非零となるため、比較するmoduli問題の切断を明示する。
@@ -447,7 +461,7 @@ $BPGL_7$のChow環と$BPU(7)$のコホモロジーの
 全混合環の留数生成族、飽和停止上界、関係加群の算術的torsionを本文に保持する。
 全混合環の最小生成族と全関係係数、純七次式の全関係係数と最小本数、
 小標数の全K3 locus・全正規化差、
-全整数での最小生成系・全関係係数、異なる錐の間のHMSの貼り合わせは未完成である。
+全整数での最小生成系・全関係係数、任意の継続での原始類の一致は未完成である。
 定理\ref{thm:ams-integral-family-hms}の整族比較は指定した局所化上であり、
 積単項式の形式中心を含む全係数基底への延長は扱わない。
 根次数百十は関係イデアルの最適な生成次数上界であり、
@@ -3413,6 +3427,8 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/marked-k3-essential-image}
 \input{sections/ams-novikov}
 \input{sections/ams-novikov-period}
+\input{sections/ams-marked-continuation}
+\input{sections/ams-cone-descent}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -16636,25 +16652,31 @@ arXiv:2312.01949v3 (2024).
 \url{https://arxiv.org/abs/2312.01949}.
 定理番号と確認箇所はarXiv v3：
 Theorems B,C, Definitions 1.7,1.10, Proposition 3.5, \S1.1, \S1.4,
-\S\S2.4, 3.1, 3.3--3.5, Appendix A冒頭およびRemark A.7.
+\S\S2.1--2.4, 3.1, 3.3--3.5, Appendix A冒頭およびRemark A.7.
+
+\bibitem[She19]{SheridanVersality}
+Nick Sheridan, \emph{Versality of the relative Fukaya category},
+\url{https://arxiv.org/abs/1709.07874v2}.
+確認箇所：Definitions~3.38--3.39, Lemmas~3.40--3.44.
 
 \bibitem[SS21]{SSgp}
 N. Sheridan and I. Smith,
 \emph{Homological mirror symmetry for generalized Greene--Plesser mirrors},
 \url{https://arxiv.org/abs/1709.08937v2}.
-確認箇所：Lemma~2.1, Remark~2.2, \S\S2.3, 4.4.
+確認箇所：\S1.3, Definition~1.8, Lemma~2.1, Remark~2.2, \S\S2.3, 4.4.
 
 \bibitem[PS23]{PSrelative}
 T. Perutz and N. Sheridan,
 \emph{Constructing the relative Fukaya category},
 \url{https://arxiv.org/abs/2203.15482v2}.
-確認箇所：\S\S1.1--1.4, Definitions~2.5--2.6, Theorem~2.12, Corollary~2.13.
+確認箇所：\S\S1.1--1.4, 1.6, Definitions~2.5--2.6, Theorem~2.12, Corollary~2.13,
+Lemma~2.19, Proposition~7.1, \S7.6.
 
 \bibitem[She20]{SheridanFormulae}
 N. Sheridan, \emph{Formulae in noncommutative Hodge theory},
 \url{https://arxiv.org/abs/1510.03795v3}.
 確認箇所：Theorem~3.32, Corollary~4.13, Definitions~5.1, 5.19,
-Propositions~5.20--5.22, Appendix~B.
+Propositions~5.20--5.22, 5.24, Appendix~B.
 
 \bibitem[GS25]{GSCyclic25}
 Sheel Ganatra and Nick Sheridan,

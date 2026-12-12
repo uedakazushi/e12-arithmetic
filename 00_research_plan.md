@@ -1,12 +1,12 @@
 # 現行研究方針
 
-2026-12-12 / v0.34
+2026-12-12 / v0.35
 
 ## 入口・正本・選択した目標
 
 最初に本方針と [AGENTS.md](AGENTS.md) を読む。正本は [uedakazushi/e12-arithmetic](https://github.com/uedakazushi/e12-arithmetic) の main、主原稿は [papers/e12-arithmetic.tex](papers/e12-arithmetic.tex)。詳細は [研究ノート](01_research_notes.md) の「標識付きモジュライ比較の定式化と着手点」と、そこが指定する本文を必要な範囲で読む。Cloud Codex の環境・起動手順は [CODEX.md](CODEX.md)。公開研究草稿・未投稿であり、網羅的新規性確認は未完である。
 
-**第一目標は、標識付き圏のモジュライと、標識付き K3 曲面のモジュライを整数上で比較すること。第二目標は、整数係数の族としての HMS を構成すること。** この順序を研究の優先順位とし、Hodge 実現の一般論、Frobenius、巨大な不変式表示を第一目標の先行必須課題へ置き換えない。
+**第一目標は、標識付き圏のモジュライと、標識付き K3 曲面のモジュライを整数上で比較すること。第二目標は、整数係数の族としての HMS を構成すること。** 第一目標の古典的比較を基に、現在は整数係数の族としての HMS を主課題とする。Hodge 実現の一般論、Frobenius、巨大な不変式表示を第一目標の先行必須課題へ置き換えない。
 
 十二生成対象・次数零の矩形道代数 $B$・次数0,2の有限射影 Hom・非退化な proper/right CY 類で内在的に定義した圏を、全21係数族の商スタックで分類した。CY 標構版は $[S/G]$、直線版は $[S/(G\rtimes\mathbf G_m)]$ と同値であり、圏が smooth である条件はちょうど $F_{504}$ の可逆性である。さらに任意の $H_{30}$ 豊富な原始 $M$ 標識付き K3 を全標数でこの係数族から復元した。従って Noether fppf site 上で
 \[
@@ -30,7 +30,7 @@
 
 ### 次の研究課題
 
-第二目標の証明の公表前監査を行い、固定した鏡写像に対する共通の比較を、独立に得た局所比較の貼り合わせへ進める。主な参照先は [整族 HMS](papers/sections/ams-novikov.tex)、[CY 標構](papers/sections/ams-novikov-period.tex)、研究ノート「第二目標の整族比較」。同じ錐、同じ摂動・鏡写像、同じ正の係数変更の合成と、独立な局所比較の貼り合わせを分ける。第一目標についても公表前監査・先行性調査を継続する。
+**現在の主課題は整数係数の族としての HMS。** [整族 HMS](papers/sections/ams-novikov.tex) と [周期規格化・共通基底](papers/sections/ams-novikov-period.tex) に加え、[中央の次数付き lift と比較の剛性](papers/sections/ams-marked-continuation.tex)、[錐をまたぐ同時構成](papers/sections/ams-cone-descent.tex) を参照する。一次資料に基づく継続の仮定、向きと標識の比較、先行性を監査する。第一目標の公表前監査も継続する。
 
 | 課題 | 現在の到達点 | 残る終了条件 |
 | --- | --- | --- |
@@ -53,9 +53,12 @@
 | H2 | 両端の原始元で OC 単位を回収し、各 Yoneda 加群を有限 bar 加群の直和因子にする。OC は全次数で擬同型 | `prop:ams-novikov-unit`, `cor:ams-novikov-oc`, `lem:ams-integral-bar-generation` |
 | H3 | 指定した相対圏全体の perfect 包絡と Perf(Y) の族同値。右 CY は積分 OC の一意な円周不変 lift。Hodge 標構は ±Ω/τ_GP | `thm:ams-integral-family-hms`, `prop:ams-novikov-cy-normalization` |
 | H4 | 同一領域で標数 2,3 も含む。F504 の初期形は十単項式の積の二乗。既存標識の導来基底変換と正の完備係数変更に両立 | `prop:ams-all-prime-smooth`, `cor:ams-novikov-leading` |
-| H5 | 固定した鏡写像と幾何データに対する完備モノイド環の平滑開集合全体。F504 の逆転が三頂点の逆転も与え、上の正の多変数族を共通の同値から得る | `thm:ams-monoid-hms`。独立な比較の貼り合わせは残る |
+| H5 | 固定した鏡写像と幾何データに対する完備モノイド環の平滑開集合全体。F504 の逆転が三頂点の逆転も与え、上の正の多変数族を共通の同値から得る | `thm:ams-monoid-hms` |
+| H6 | 中央で二十一の次数付き lift が対応すれば正規化十係数が一致し、十二標識を復元できる。関手は恒等または楕円反転に限られ、trace を揃えた同定は三重交叉でも整合する | `thm:ams-lift-rigidity`、`thm:ams-independent-comparisons`、`cor:ams-trace-cocycle` |
+| H7 | 四十二の中央ラベルを保つ継続では四次積から反転を排除。異なる積分 trace の相対符号を中央の第一対象で判定 | `lem:ams-quartic-orientation`、`thm:ams-full-lift-continuation`、`cor:ams-central-trace-test` |
+| H8 | 全単項式の局所化と判別式開集合の一致。有限個の MPCS 細分で一つの比較を選べる。二つの四角形を経る具体例 | `thm:ams-full-monomial-open`、`cor:ams-finite-cones`、`ex:ams-two-quadrilaterals` |
 
-**次の判定点**は、独立な二つの構成を同じ完備基底へ引き戻して十二対象と矢、原始 trace を比較することである。標識を保つ同値があれば M3 により座標同型に復元され、二同型は一意である。まず隣接領域での同値の存在とその三重交叉上の合成を調べる。独立な摂動や versality 同型の選択が標識を尊重することは仮定しない。積分 trace と代数的 residue の全体符号を一つの向き規約で直接決めることも残る。
+**次の判定点**は、補助因子系と Liouville 領域を変える PS の準同値の列で、被覆の次数付き lift の対応を具体的に追跡することである。同じ brane の摂動変更では二重化を使える。有限個の錐の和から一つの比較を取れることと、独立な幾何選択の間で全ラベルが保たれることを分ける。向きの規約を明示して、第一の lift の中央での積分 trace と代数的な生成元の絶対符号も調べる。標数二では反転を trace の符号だけで検出できない。
 
 GHHPS Theorem C は標数 7 を既に含む。今回の族比較に使うのは同論文の Proposition 3.5 と §3.4 の指定部分圏、PS の相対圏、Sheridan の整数 Cardy ホモトピーと Ganatra–Sheridan の対・接続である。全形式中心、非切断 derived moduli、拡大した絶対 Fukaya 圏、全整数 VSHS・Frobenius・Betti 格子を結論に含めない。
 

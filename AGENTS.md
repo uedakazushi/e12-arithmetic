@@ -1,14 +1,14 @@
 # 研究リポジトリの作業指示
 
-2026-12-12 / v0.34
+2026-12-12 / v0.35
 
 ## ユーザー指定の優先順位
 
 1. **第一目標：標識付き圏のモジュライと、標識付きK3曲面のモジュライを整数上で比較する。** 非形式の古典的モジュライについて、標識・射とその同一視・基底変換・降下を定義し、比較関手の充満忠実性と本質的全射性を証明する。
 2. **第二目標：整数係数の族としてのHMS。** 正確に指定したNovikov領域で、Fukaya側の相対生成性と原始CY構造を保つ全圏比較を証明する。
-3. 第一目標は、固定したH30豊富標識とNoether fppf siteについて比較同値を証明済みである。第二目標は固定した鏡写像について、完備モノイド環の平滑開集合上で全素数を残す族同値の証明がある。次はこの証明の監査と独立な比較の貼り合わせを優先する。Hodge実現、Frobenius、巨大な不変式表示、一般素数への拡張を、依存理由なく先行必須課題へ置き換えない。既存の有効な成果は保持する。
+3. 第一目標は、固定したH30豊富標識とNoether fppf siteについて比較同値を証明済みである。第二目標は固定した鏡写像について、完備モノイド環の平滑開集合上で全素数を残す族同値の証明がある。現在の主課題は整族HMS。中央の次数付きliftからの継続の剛性と有限個の細分での同時構成の証明を監査し、幾何選択を変える場合のラベルと向きを調べる。Hodge実現、Frobenius、巨大な不変式表示、一般素数への拡張を、依存理由なく先行必須課題へ置き換えない。既存の有効な成果は保持する。
 
-Cloud Codexでの環境設定・研究開始文は [CODEX.md](CODEX.md)。数学的な着手点と達成基準の正本は [研究方針](00_research_plan.md)。Noether基底の内在的な圏モジュライとH30豊富な標識付きK3の全整数上の同値を入力とする。quasi-elliptic除外と有限jetによる全標数のWeierstrass復元は `marked-k3-essential-image.tex` に証明がある。第二目標の再開先は `ams-novikov.tex` と `ams-novikov-period.tex`。
+Cloud Codexでの環境設定・研究開始文は [CODEX.md](CODEX.md)。数学的な着手点と達成基準の正本は [研究方針](00_research_plan.md)。Noether基底の内在的な圏モジュライとH30豊富な標識付きK3の全整数上の同値を入力とする。quasi-elliptic除外と有限jetによる全標数のWeierstrass復元は `marked-k3-essential-image.tex` に証明がある。第二目標の再開先は `ams-novikov.tex` 、`ams-novikov-period.tex`、`ams-marked-continuation.tex`、`ams-cone-descent.tex`。
 
 ## 入口と正本
 
@@ -55,7 +55,7 @@ Cloud Codexでの環境設定・研究開始文は [CODEX.md](CODEX.md)。数学
 - 十二対象と次数零の道代数Bの標識から、固定境界加群と普遍拡大で全正切断加群列を構成できる。十二B標識付きMorita射は座標同型から完全に復元され、核は零である。内在的なproper圏は全係数族から来て、smoothnessはF504の可逆性と同値である。全標数の幾何学的点の実現と既存の開埋込みにより、smooth部分はH30豊富な標識付きK3全体とNoether fppf site上で同値である。非Noether基底・別chamber・nef標識への拡張は別途必要。CY標構の固定は復元スカラーt=1に対応する。43は通常Homと合成だけを使う連続列の最小長、42は全圏のMorita同値に対する十分長であり、その最小性は主張しない。
 - 自己同型はLie代数だけでなく群関手で比較する。特異中心のα7、p2/p3の非可換有限群scheme、平滑部分のétale C7は別。全WからDMへのHodge保存射には385の指標障害があり、平滑部分の比較と境界の延長を分ける。
 - proper/right CY functional、smooth/left negative-cyclic class、strict cyclic最小模型を区別する。指定CY類の基底変換はnegative-cyclic複体全体の基底変換同型ではない。
-- GHHPS Proposition 3.5の整数形式部分圏比較とTheorem Cの体上生成性を区別する。本例のlcmは6で標数7は既知HMSの射程に入る。GPの積単項式中心とE12中心は異なり、三頂点係数の可逆化を明示する。指定した局所化上の整族比較では、Cardyと有限bar分解から相対生成性を得た。固定した比較の基底変換と独立な比較の貼り合わせを区別する。
+- GHHPS Proposition 3.5の整数形式部分圏比較とTheorem Cの体上生成性を区別する。本例のlcmは6で標数7は既知HMSの射程に入る。GPの積単項式中心とE12中心は異なり、三頂点係数の可逆化を明示する。指定した局所化上の整族比較では、Cardyと有限bar分解から相対生成性を得た。二十一の中央ラベルでの反転を除く一致、四十二ラベルでの反転の排除、有限個の錐での同時構成と、任意の継続でのtraceの保存を区別する。
 - 整Hodge環の同定と特殊ファイバーの全切断環比較は別。C/Aを一つのK3圏のHH torsionと同一視しない。
 
 ## 環境と検証の入口
@@ -70,6 +70,6 @@ latexmk
 ```
 
 - セットアップshellのPATHが後続タスクに残るとは仮定せず、Python計算は `.venv/bin/python` を使う。依存・TeXの設定と不足時の手順はCODEX.md。
-- 今回の主張に必要な検証だけを選ぶ。Novikov基底の支持不等式と指数行列は `verify_e12_novikov.py`、判別式の先頭項は `verify_e12_novikov_leading.py`。全平滑開集合の境界交点数・有限列・標数3の障害、Koszul立方体・Clifford演算・境界切断加群の整数入力は `verify_e12_marked_reconstruction.py`、形式同型復元の有限入力は `verify_e12_tangent_reconstruction.py`、中心慣性は `verify_e12_central_stabilizers.py`、境界解消は `verify_e12_integral_mckay.py`。全手順と実行範囲はREADMEにある。
+- 今回の主張に必要な検証だけを選ぶ。四次積の次数・反転・二つの四角形は `verify_e12_continuation.py`、Novikov基底の支持不等式と指数行列は `verify_e12_novikov.py`、判別式の先頭項は `verify_e12_novikov_leading.py`。全平滑開集合の境界交点数・有限列・標数3の障害、Koszul立方体・Clifford演算・境界切断加群の整数入力は `verify_e12_marked_reconstruction.py`、形式同型復元の有限入力は `verify_e12_tangent_reconstruction.py`、中心慣性は `verify_e12_central_stabilizers.py`、境界解消は `verify_e12_integral_mckay.py`。全手順と実行範囲はREADMEにある。
 - 有限検算を全次数証明、モジュライ同値、形式証明器の検証としない。依存を変えていない旧大規模窓を定常的に再実行しない。
 - `.latexmkrc` と `.vscode/` を使い、PDFとSyncTeXはbuild/へ出力する。`.venv/`、PDF、組版中間物はGitで追跡しない。原稿・設定の変更では必要な組版と参照確認を行い、未実行・環境不足も明記する。
