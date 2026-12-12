@@ -1,0 +1,178 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{周期ホモロジーの中間部分と原始 de Rham 濾過}
+\label{subsec:ams-hp-middle}
+
+命題\ref{prop:ams-primitive-k-classes}の族を
+$f:Y\to\operatorname{Spec}D$ とする。以下では smooth な開集合に限る。
+$HH,HC^-,HP$ は $\Perf(Y)/D$ の相対不変量とし、この小節の下添字はホモロジー次数で、
+$HC^-_i=H^{-i}(CC^-)$、$|u|=-2$（コホモロジー次数では $2$）とする。$HP_0$ の減少濾過を
+\[
+ L^r=\operatorname{im}\bigl(HC^-_{2r}\xrightarrow{u^r}HP_0\bigr)
+ \qquad (r\in\Z)
+\]
+とする。$H^j=H^j_{\mathrm{dR}}(Y/D)$、$F$ をその Hodge 濾過とする。
+$HP_0$ の対 $b$ は、第一変数を鎖の向きの反転で反対圏に送り、
+評価関手の誘導する対を取ったものの負とする。従って対象類上で $-\chi$ となる。
+
+\begin{lemma}[二つの濾過]\label{lem:ams-hp-two-filtrations}
+$HP_0$ には、スキームから来る乗法的減少濾過
+$HP_0=P^0\supset P^1\supset P^2\supset P^3=0$ があり、
+\[
+ \operatorname{gr}_P^n HP_0=H^{2n},\qquad
+ \operatorname{gr}_P^n L^r=F^{n+r}H^{2n}\quad(0\le n\le2).
+\]
+後者は交わりの濾過であり、$HC^-_{2r}\to HP_0$ は単射である。
+これらの加群は有限射影で、Noether 基底への任意の基底変換と両立する。
+\end{lemma}
+\begin{proof}
+幾何学的ファイバー上の $h^{a,b}$ は
+$(0,0),(2,0),(1,1),(0,2),(2,2)$ で順に $1,1,20,1,1$、他で零である
+\cite[Proposition~2.4]{LiedtkeK3Hodge}。
+$\mathrm Rf_*\Omega^a_{Y/D}$ は perfect で導来基底変換を満たす。
+各局所環上で極小な有限自由複体を取ると、剰余体上の次数から
+$b\equiv a\bmod 2$ の項しかなく、微分は零である。
+従って非被約基底でも各 Hodge 群は有限局所自由で基底変換に両立する。
+$\Omega^{\ge j}_{Y/D}$ の Hodge スペクトル系列は全次数の偶奇から退化する。
+特にその超コホモロジーは全複体の $F^j$ に単射で入り、各商も有限射影である。
+
+スキーム上の相対 mixed 複体との同定には
+\cite[Theorem~4.7]{ChenTuKellerBase}を用いる。
+平滑 affine 開集合上では構造環の一対象圏からの Morita 比較を逆にしたもので、
+tensor 積、制限と両立する。有限 affine 被覆の交わりによる降下を使える。
+Antieau \cite[Theorem~1.1, \S3]{AntieauCyclic} の完備かつ尽くす
+Beilinson 濾過の第 $n$ 商は、$HC^-,HP$ でそれぞれ
+\[
+ \mathrm R\Gamma(Y,\Omega^{\ge n}_{Y/D})[2n],
+ \qquad \mathrm R\Gamma(Y,\Omega^\bullet_{Y/D})[2n].
+\]
+相対平滑で形式次数は $0$ から $2$ なので Hodge 完備化はこれを変えない。
+比較射と積を確認する。平滑 affine 上で $HH$ の Postnikov 濾過の
+第 $a$ 商は $\Omega^a[a]$ であり、円周のホモトピー固定点と Tate 構成の後、
+上の第 $n$ 商に現れる項は $u^{a-n}\Omega^a$ である。
+前者では $a-n\ge0$、後者では制限がない。
+これが同文献の二倍速の切断であり、隣接項間は Connes 作用から来る $d$、
+積は HKR の積から来る外積である。よって $HC^-\to HP$ は切断の包含を、
+$u^r$ は $n+r$ 番から $n$ 番への指数の移動を与える。
+ここでの HKR は $\Omega^a\to HH_a$ の交代和であり、
+鎖から形式への $1/a!$ 倍を用いない。
+
+各商のホモロジーは偶数次数のみである。収束については
+第 $n$ 商の次数が $[2n-4,2n]$ に入るので、固定次数とその両隣では
+有限区間の商で計算できる。実際、上端側は完備性により有限区間の逆極限で、
+各次数で群は安定し、下端側は尽くす性質で順極限を取る。
+従って退化し、各 $n$ で $HC^-_{2r}$ からの写像は
+$F^{n+r}H^{2n}\hookrightarrow H^{2n}$ である。
+有限濾過上の逐次商での単射から厳密単射を得る。
+基底変換の自然な比較は平滑 affine 上の同じ Postnikov 構成で得られ、
+各商では相対形式の引き戻しになる。有限射影な商の有限回の拡大により
+各次数で同型を得る。一般の無限積と tensor 積の交換は使わない。
+\end{proof}
+
+\begin{lemma}[直線束の第一成分]\label{lem:ams-hp-ch-one}
+対象関手の単位の像を $\operatorname{ch}^-$、その $HP_0$ での像を
+$\operatorname{ch}$ と書く。直線束 $A$ に対し
+$\operatorname{ch}(A)-1\in P^1$ の $P^1/P^2$ での像は
+$c_1^{\mathrm{dR}}(A)$ である。
+\end{lemma}
+\begin{proof}
+対象の同型も含めて円周同変な trace を取る
+\cite[Corollary~6.11, Remark~6.12]{HSSCharacter}。
+ここでは基礎を $\Perf D$ とし、$\Perf D$ からの対象関手を用いる。
+これは直和・三角に加法的で、対象の tensor 積を積に送る。
+以下、$\operatorname{ch}^-(A)-1$ を自明化する局所経路を使う。
+$HC^-$ の上の濾過の負の商は負次数に集中し、第零商には正の
+ホモロジーがない。従って零次空間を取ると、第零段から全体への写像は
+同値で、第一段は第零商で零となる連結成分の合併である。
+直線束は局所自明なので差は第一段に入り、自明化の経路もそこで取れる
+（第零商の次数零は閉じた関数の層である）。
+
+第一商 $\Omega^{\ge1}[2]$ へ写すと、affine 上の零次空間は
+二形式を対象、一形式 $\lambda$ を $\beta$ から $\beta+d\lambda$ への
+矢とする加法的亜群で表される。従って局所的な零対象と重なりの
+自己同型を知れば降下類が決まる。重なりの単元 $g$ に対応するループは
+$HH_1$ に忘れると cyclic bar で $g^{-1}[g]$ である。
+実際、同型の列を cyclic bar に送るときはその合成の逆射で閉じるので、
+長さ一ではこの表示になる。$HC^-\to HH$ は先の表示で $u^0$ を残し、
+第一商上では $\Omega^{\ge1}[2]\to\Omega^1[1]$ である。
+この射はループの群 $\ker(d:\Omega^1\to\Omega^2)$ 上で包含なので、
+閉一形式としてこの矢は $g^{-1}dg$ である。
+遷移を $g_{ij}$ と記し、同じ向きで $c_1$ を定めると、
+零二形式と $\{d\log g_{ij}\}$ が与える類はまさに
+$F^1H^2$ 内の第一 Chern 類である。前補題の包含で結論を得る。
+\end{proof}
+
+\begin{theorem}[十二標識による濾過付き原始 de Rham 実現]
+\label{thm:ams-hp-middle}
+命題\ref{prop:ams-primitive-mixed}の評価のうち、$K_0$ 類 $o,p$ に
+対応する $HP_0$ 上の汎関数を $J_o,J_p$ とする。
+$V=\ker J_o\cap\ker J_p$、
+$V_{\mathrm{prim}}=\operatorname{im}(\pi_{\mathrm{prim}}:HP_0\to HP_0)$ と置く。
+$P^1\to P^1/P^2$ は次の濾過付き等長同型を誘導する。
+\[
+ \begin{aligned}
+ (V,L^r\cap V,b)&\simeq (H^2,F^{1+r}H^2,\,\cdot\,),\\
+ (V_{\mathrm{prim}},L^r\cap V_{\mathrm{prim}},b)
+   &\simeq (M_{\mathrm{dR}}^\perp,
+             F^{1+r}H^2\cap M_{\mathrm{dR}}^\perp,\,\cdot\,).
+ \end{aligned}
+\]
+ここで $\cdot$ は de Rham 交点対、$M_{\mathrm{dR}}$ は十境界成分の
+第一 Chern 類の張る部分である。原始部分の階数は十二、
+$r=1,0,-1$ の順に $L$ の逐次商の階数は $1,10,1$ である。
+これらは上記の基底変換に両立する。
+\end{theorem}
+\begin{proof}
+$J_o$ は $\mathrm Rf_*$ が誘導する写像である。
+交点切断 $i:P\hookrightarrow Y$ の Koszul 分解により、
+$\mathrm R\operatorname{Hom}_Y(\mathcal O_P,-)$ は
+$\mathbf Li^*(-)\otimes\det N_{P/Y}[-2]$ である。
+基底の直線束は $HP_0(D/D)=D$ に $1$ として作用するので $J_p=i^*$ である。
+第零商 $H^0=D$ では恒等であり、基底側に正の段はないから
+$\ker J_p=P^1$ となる。
+
+$P$ で交わる境界成分を $C,C'$ とすれば、横断交叉より
+\[
+ z=\operatorname{ch}(p)
+ =(1-\operatorname{ch}(\mathcal O_Y(-C)))
+  (1-\operatorname{ch}(\mathcal O_Y(-C')))\in P^2\cap L^0 .
+\]
+$J_o(z)=1$ なので階数一の $P^2$ は $Dz$ であり、
+その $H^4$ での像は前補題から $c_1(C)c_1(C')$ である。
+従って $J_o|_{P^2}$ はこの交点を $1$ に送る de Rham 積分である。
+ここで積分は横断する二因子の $d\log$ 類の積に交点数を与える正規化で取る。
+この正規化は普遍平滑開集合で標数零の交点公式からも確認できる。
+実際、その基底は $\Z$ 平坦で $H^4$ は直線、$H^4=H^2(Y,\Omega^2)$
+の Serre trace は基底変換に両立するので、同じ等式が全基底で保たれる。
+よって $x\mapsto x-J_o(x)z$ が $P^1/P^2$ を $V$ に持ち上げる。
+$r\le0$ では $z\in L^r$、$r>0$ では $HC^-_{2r}(D/D)=0$ から
+$J_o(L^r)=0$ である。従ってこの持ち上げは全ての $L^r$ を保つ。
+
+対も確かめる。鎖反転と perfect 双対を合成した自己写像を $\rho$ とすると、
+評価関手は双対、tensor 積、$\mathrm Rf_*$ の合成だから
+$b(x,y)=-J_o(\rho(x)y)$ である。$\rho$ は affine 上で
+\[
+ a_0[a_1|\cdots|a_j]\longmapsto
+ (-1)^{j(j+1)/2}a_0[a_j|\cdots|a_1],\qquad u\longmapsto-u
+\]
+である。反転は Postnikov 濾過とその Beilinson 切断を保ち、
+HKR の交代和上で $(-1)^j$ となる。
+第 $n$ 商の $u^{j-n}\Omega^j$ では従って一様に $(-1)^n$ となり、
+この計算は開集合の制限に両立する。
+$x,y\in V$ なら積は $P^2$ に入るので、第一商での負号が評価対の
+負号と相殺し、$b$ はちょうど $H^2$ の交点対となる。
+
+最後に $J_p(\operatorname{ch}(e_C))=J_o(\operatorname{ch}(e_C))=0$ は
+命題\ref{prop:ams-primitive-k-classes}の Euler 行列から従い、
+式\eqref{eq:ams-boundary-k-line}と補題\ref{lem:ams-hp-ch-one}により
+この類の像は $c_1(C)$ である。対象類の第一変数での評価は
+$-J_{e_C}$ だから、十二の核の共通部分は記した直交補に一致する。
+交点行列が unimodular で、十類は $F^1$ に入り $F^2$ に直交する。
+従って $F^1$ からもこの十次元の直和因子を除け、主張の階数と
+濾過の基底変換を得る。
+\end{proof}
+
+ここで $P$ は幾何側の計算に用いた補助濾過である。
+原始部分とその $L$ は十二標識付き圏の側で定まり、整族 HMS の
+適用範囲では Fukaya 側にも同じ結論を得る。
+比較したのは濾過付き加群と対であり、Getzler 接続の水平性、
+Betti 格子や Frobenius を含む比較は別に必要である。

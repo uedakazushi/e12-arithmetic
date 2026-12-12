@@ -1,0 +1,152 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{積の微分から得る原始格子と放物型平行移動}
+\label{subsec:ams-cyclic-periods}
+
+定理\ref{thm:ams-integral-negative}の模型で
+$HP_0=H^0(C^{\mathrm{nu}}[[u]][u^{-1}])$を扱う。
+$\mathcal C$側の評価対の負を$b$とし、前節の$L^r$を用いる。
+$H_X^2=H^2(X,\Z)$、$M_X=\sum\Z[D_{X,p}]$とする。
+
+\begin{lemma}[対数方向の整格子]\label{lem:ams-log-lattice}
+$\Z^P\to H_X^2,\ \lambda\mapsto l_\lambda$は、指標の主因子を核とし、
+像$M_X$は$M$に等長な直和因子である。その整双対は
+$K=\ker(\Z^P\to N_\Delta)$である。
+\end{lemma}
+\begin{proof}
+扇の四頂点を$A_0=(-6,-14,-21),B_0,C_0,D_0$とし、後の三点は標準基底とする。
+指標の三つの関係で後の三成分を整数上消去できる。残りは$A_0$と
+長さ$7,3,2$の辺の内点である。これらの点から出る細分の辺のうち、
+元の辺に沿う隣接対は交点数一を与える。実際、二次元錐の格子は
+飽和しており（端点との小行列式の最大公約数は各辺で一）、
+対応する一次元軌道での超曲面は原始双対辺の二項式で切られる。
+面の内部を通る細分辺や三次元錐では単項式一つなので交点はない。
+各内点の両隣の和はその点の二倍であり、
+$A_0$の三つの隣の和も$2A_0$である。
+従って指標の主因子と各成分の交点数から、残した自己交点は全て$-2$となる。
+得た行列は式\eqref{eq:marked-boundary-graph}の三本の腕を持つ行列で、
+行列式は$-1$である。よって他に関係はなく、交点対で整射影ができる。
+関係列を双対化すれば最後の主張を得る。
+\end{proof}
+
+\begin{theorem}[標識と積の微分による同一の原始部分]
+\label{thm:ams-primitive-connection}
+定理\ref{thm:ams-integral-negative}の接続比較を用いる。
+$Q$で$HP_0$の元を$ur+v+u^{-1}t\,\mathrm{pt}$と書くと
+\begin{align*}
+ b(x,x')&=v\cdot v'-rt'-tr',&
+ \nabla_\lambda&=D_\lambda-N_\lambda,\\
+ N_\lambda(r,v,t)&=(0,rl_\lambda,l_\lambda\cdot v),&
+ L^1&=\{v=t=0\},\quad L^0=\{t=0\}.
+\end{align*}
+十二対象の円周不変類は$H_X^2$内の定数で$M_X^\perp$の整基底をなす。
+その結果
+\[
+ Q(V_{\mathrm{prim}})=A\oplus(M_X\otimes A)\oplus A .
+\]
+この部分は接続で保たれ、標識を使わずとも、
+$L^1$とその全ての一階・二階共変微分の$A$線型包として得られる。
+特に$L^0/L^1$内の原始部分は、$A_\infty$積を微分した
+$-b^{1|1}(\dot\mu_\lambda\mid-)$の、最上段からの像の和である。
+\end{theorem}
+\begin{proof}
+次数と式\eqref{eq:ams-integral-negative-connection}から接続と濾過を得る。
+$K$と評価対の一致には、係数を
+$\operatorname{Frac}(\C[[\operatorname{NE}_A]])$に移し、
+\cite[Propositions~5.34--5.36]{SheridanFormulae}を適用する。
+実際、有限自由な射複体上では同所の鎖の式が
+\cite[(9), \S2.4]{GSCyclic25}の対であり、dg側で反転を用いる評価対となる。
+第一変数と第二変数の反転の違いは値に$u\mapsto-u$を施すだけで、
+次数零の値では消える。両辺は$A$に値を持つので、単射で検出できる。
+従って$b=-K$が上の式となる。
+
+対象の$\operatorname{ch}^-$は水平である。これも同じ体への単射でよい。
+各$D_\lambda$をこの体へ延長し、
+\cite[Theorem~3.32, Corollary~4.13]{SheridanFormulae}を
+対象関手とMorita同値に適用する。単位は基礎体の相対複体で水平である。
+体への写像には各$u$係数を送ればよく、定理\ref{thm:ams-integral-negative}
+の縮約によって元のコホモロジー上の単射が保証される。
+$Q\operatorname{ch}^-(S_\alpha)=ur+v$と書くと
+\[
+ D_\lambda r=0,\qquad D_\lambda v=r l_\lambda,\qquad l_\lambda\cdot v=0.
+\]
+$A$の元は一つの単項式で分母を払えるので、平行移動したモノイド上の
+一意なLaurent展開を持つ。第一式を全$\lambda$で見ると$r\in\Z$、
+第二式の定数項から$r=0$、従って$v\in M_X^\perp$は定数である。
+これら十二元の交点行列は$-G$、直交補の階数は十二である。
+命題\ref{prop:ams-primitive-k-classes}から指数は一となり、
+命題\ref{prop:ams-primitive-mixed}の射影は表示した直交射影になる。
+最後に$(1,0,0)$の一階微分は全ての$-l_\lambda$を与え、
+二階微分には隣接交点数一が現れる。よって二階までで十分であり、
+一階の随伴次数は$T_\lambda\bmod u$である。
+\end{proof}
+
+
+\begin{corollary}[順序付き周期の全成分]\label{cor:ams-period-all}
+$\widehat\Phi$を定理\ref{thm:ams-framed-integral-hms}の同値とする。
+比較$Q$全体に一つの共通符号を掛けて、$\widehat\Phi$による
+$\tau^{-1}\eta_W$の原像を$1$へ送るものを$Q'$とする。
+$P_A$の値域の生成元を省くと、$HP_0$上で
+\[
+ (-P_A)\widehat\Phi_*(Q')^{-1}(ur+v+u^{-1}t\,\mathrm{pt})=ur .
+\]
+従って順序付き周期は最高段の分裂から全周期加群上の一つの座標を指定する。
+\end{corollary}
+\begin{proof}
+符号の存在は命題\ref{prop:ams-novikov-unit}と
+定理\ref{thm:ams-monoid-hms}の証明の$a_0\nu=\pm1,\ \nu\tau=\pm1$、
+および負巡回の次数$-2$には$H^0$しか寄与しないことから従う。
+この表記で左辺を$u\,\Lambda(r,v,t)$と書く。
+$\Lambda(1,0,0)=1$である。
+任意の正の整方向$\lambda$への特殊化で
+補題\ref{lem:ams-novikov-formal-period}の証明を使える。
+実際、形式トーラスの根と順序付き定数項はそのまま特殊化でき、
+$\widehat\Phi$の関手にも体上の接続の自然性が適用できる。
+従って定数ベクトル$x$に対し
+\[
+ (D_\lambda\Lambda)(x)=-\Lambda(N_\lambda x)
+\]
+がその方向への特殊化後に成立する。左辺の微分は係数にだけ作用する。
+両辺の差は$\lambda$について線型なので、元の環で全方向の等式を得る。
+実際、差の十三係数の共通分母を単項式で払い、非零な係数ベクトルの
+支持が空でなければ、錐の内部で最小の指数を一意にする開集合を取れる。
+高さの有界な部分では有限集合だけが問題になるからである。
+この最小指数の係数ベクトルに直交しない整方向をその中に取れば矛盾する。
+
+まず$x=(0,0,1)$で$\Lambda(x)$は定数である。
+$x=(0,v,0)$の式の定数項に隣接する二成分を使うと
+$\Lambda(0,0,1)=0$となる。$x=(1,0,0)$の式から
+$\Lambda(0,M_X,0)=0$も従う。残る十二対象の類は
+命題\ref{prop:ams-primitive-k-classes}により$o,p,e_C$の和である。
+形式トーラスへの制限で境界支持の類は消え、構造層の類は
+式\eqref{eq:ams-ordered-period}で零になる。前定理からこれで全成分を得た。
+\end{proof}
+
+\begin{corollary}[整数平行移動と全素数の曲率]\label{cor:ams-log-translations}
+$V_{\mathrm{prim}}$の定数格子で$f=(1,0,0),e=(0,0,-1)$とする。
+$l_\lambda=a$なら
+\[
+ 1+N_\lambda+\tfrac12N_\lambda^2=n_a,\qquad
+ n_a(f)=f+a-\tfrac{a^2}{2}e .
+\]
+ここで$n_a$は補題\ref{lem:integral-eichler-cusp-lattice}の写像である。
+全$\lambda$を動かして得る群は同補題の平行移動格子全体であり、
+その指標格子は$K$となる。さらに$A/pA$上では
+\[
+ \psi_\nabla(D_\lambda)=\nabla_\lambda^p-\nabla_{D_\lambda^{[p]}}
+     =N_\lambda\qquad(\text{全素数 }p).
+\]
+\end{corollary}
+\begin{proof}
+$N_\lambda^2$は$f$を$-a^2 e$へ送り他の二段を消す。
+偶格子なので二で割る操作は整数上で済む。$v\in M_X$について
+$N_\lambda v=-(v,a)e$であるから、平行移動の式が従う。
+補題\ref{lem:ams-log-lattice}により格子に有限指数の損失はない。
+標数$p$で$D_\lambda^p=D_\lambda$は各単項式上で成り立ち、
+$N_\lambda$は定数、$N_\lambda^3=0$である。
+$p=2$でも$N_\lambda^2\equiv0$だから結論を得る。
+\end{proof}
+
+この平行移動は接続の行列から作ったものである。
+式\eqref{eq:primitive-tube-vector}の二次式まで一致するが、
+複素解析的なBetti単周や指数座標の積分定数をこの計算だけで決めてはいない。
+特にNovikov単項式と保型形式のFourier変数をまだ同一視しない。

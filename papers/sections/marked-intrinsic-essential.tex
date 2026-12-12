@@ -99,6 +99,19 @@ Morita同値
 が存在する。この段階ではsmoothnessを要求しない。
 \end{proposition}
 \begin{proof}
+まず普遍係数環$\Lambda=\mathbf Z[c_\alpha]$上で、
+補題\ref{lem:marked-degreewise-polynomial-transfer}の中央収縮には
+命題\ref{prop:ams-primitive-serre-trace}で定めた
+$B^\vee[-2]$の共通符号を用いる。
+この転送の$I_c$を通じて、定理\ref{thm:ams-integral-right-cy}の
+原始traceを$A_\Lambda$上で読む。
+binary積はtrivial extensionの積なので、
+命題\ref{prop:ams-primitive-serre-trace}によりこのtraceは$u\tau$である。
+対の完全性から$u\in\Lambda^\times=\{1,-1\}$であり、
+中央$c=0$で$u=1$だから、普遍環上ですでに$u=1$となる。
+転送と原始traceはともに基底変換に両立するので、
+任意の特殊化でもこの等式が成り立つ。
+
 前補題の最小模型に定理\ref{thm:marked-global-minimal-normal-form}を適用する。
 linear partが恒等の$A_\infty$同型によって、ある$c\in D^{21}$に対する
 普遍転送模型$\mu(c)$へ移る。
@@ -106,27 +119,14 @@ linear partが恒等の$A_\infty$同型によって、ある$c\in D^{21}$に対�
 これは非冪零係数でも実際のdg代数$\mathcal C(W(c))$と擬同値である。
 従って十二対象と$B_D$標識を保つMorita同値
 $\Phi:\mathcal P\simeq\mathcal P_{W(c)}$を得る。
-この同値を、CY構造に関する追加の主張をせずにまず構成する。
-
-right CY類を$\Phi$で移す。
-系\ref{cor:ams-mckay-cyclic-preservation}によれば、
-$\mathcal P_{W(c)}$上の次数二のcyclic functionalの類は
-自由階数一の加群$D\vartheta_{W(c)}$をなし、非退化なものはその単元倍である。
-従ってある$a\in D^\times$について
-\[
- \Phi_*\vartheta=a\vartheta_{W(c)}
-\]
-となる。この一意性は全係数のproperな境界解消と最高次数のcyclic計算によるもので、
-strictly cyclicな最小模型を仮定していない。
-
-正の係数作用で$s=a^{-1}$とし、$c'=s\star c$とおく。
-系\ref{cor:marked-morita-cy-scalar}と$s=t^{-1}$の規約により、
-対応する十二$B$標識付き同値$T_s:\mathcal P_{W(c)}\to\mathcal P_{W(c')}$は
-\[
- (T_s)_*\vartheta_{W(c)}=s\vartheta_{W(c')}
-\]
-を満たす。従って$T_s\Phi$は指定したCY類を正確に保存する。
-$c'$を$c$と書き直せば主張を得る。
+補題\ref{lem:marked-intrinsic-binary-algebra}による同定の下では
+$\vartheta$の誘導traceも$\tau$である。
+正規形への同型の一次成分は恒等なので、
+$\Phi_*\vartheta$と$\vartheta_{W(c)}$は十二対象の直和の
+cohomology上で同じtraceを与える。
+系\ref{cor:ams-mckay-cyclic-preservation}により前者は後者のスカラー倍であり、
+標識冪等元の双対元$e_i^*$への値はともに$1$だから、そのスカラーは$1$である。
+従って$\Phi$自身が指定したright CY類を保つ。
 \end{proof}
 
 \begin{lemma}[復元係数の平滑性の検出]

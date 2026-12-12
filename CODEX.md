@@ -1,6 +1,6 @@
 # Cloud Codex で研究を再開する
 
-2026-12-13 / v0.38（方針改訂、数学的成果は v0.37 の範囲）
+2026-12-13 / v0.39
 
 研究の正本は [e12-arithmetic の main](https://github.com/uedakazushi/e12-arithmetic/tree/main)。最初に [AGENTS.md](AGENTS.md) と [研究方針](00_research_plan.md) を読む。第一目標は整数上の標識付きモジュライ比較、第二目標は整数係数の族としての HMS。第三・第四目標と A–G の統合長期計画は研究方針を正本とする。[研究ノート](01_research_notes.md) と [主原稿](papers/e12-arithmetic.tex) は着手課題の指定箇所から読む。
 
@@ -95,6 +95,10 @@ ams-cone-descent.tex に継続の剛性と有限個の錐での同時構成が�
 ams-geometric-transport.tex では共通の次数付き球面を使う場合に
 PSの二重化・相対Kähler形式の局所Moser移送で四十二ラベルの対応を検証しています。
 ams-framed-integral-hms.tex の定理3.192で原始標構付きの同値を得ています。
+主稿 §§3.44–3.51 に負巡回比較と標識の格子、原始 de Rham 濾過と対、
+形式 Brauer 群と高さの判定を統合しました。A は Ganatra–Sheridan v1 の
+補助単位と接続の表示、B は命題3.211 の一次変形での水平性を優先します。
+幾何的接続との一致、TC^-・TP の Frobenius、Betti 単周と Fourier 展開の一致は未完成です。
 中央のcapの正則性、Sheridan v1の空の木の扱い、向きの線の同定を監査し、
 補正前の絶対符号の数値と、共通の球面での相対符号の一致を区別してください。
 独立に選んだ球面の完全同位の条件も点検してください。

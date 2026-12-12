@@ -1,0 +1,160 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{十二標識の整数格子と円周同変な射影}
+\label{subsec:ams-primitive-lattice}
+
+十二対象を $S_{11},\ldots,S_{61},S_{12},\ldots,S_{62}$ の順に並べ、
+添字を $\alpha=(i,j),\,\beta=(k,l)$ とする。
+補題\ref{lem:marked-twelve-hom-all-bases}により Euler 行列は
+\[
+ G_{\alpha\beta}=\chi(S_\alpha,S_\beta)
+ =\mathbf 1_{i\ge k,\ j\ge l}+\mathbf 1_{i\le k,\ j\le l}.
+\]
+幾何学的な Mukai 格子の符号は $-\chi$ とする。
+標識が生成する部分の原始性を、実際の $K_0$ の等式から調べる。
+
+\begin{proposition}[十二標識と境界の $K$ 類]
+\label{prop:ams-primitive-k-classes}
+二十一係数の普遍平滑開集合 $S_{\mathrm{sm}}$ 上とその任意の
+Noether 基底への引き戻しで、相対 window と境界 McKay 同値による
+$[S_\alpha]$ の像の整数線型包は、$K_0(\Perf Y)$ の次の十二類の整数線型包と等しい。
+\[
+ o-p,\quad p,\quad e_O,e_{E_0},\ldots,e_{E_8},\qquad
+ o=[\mathcal O_Y],\quad p=[\mathcal O_P],\quad
+ e_C=[\mathcal O_C(-P_C)].
+\]
+ここで $P$ は境界の隣り合う二成分の交点切断、
+$P_C$ は $C$ 上のそのような切断とし、層は $Y$ に押し出す。
+空でない基底ではこれらは自由階数十二の直和因子を張る。
+この格子の $-\chi$ は $U\perp M$ であり、
+$\det G=1$、$G$ の符号数は $(10,2)$ である。
+\end{proposition}
+\begin{proof}
+まず普遍基底で計算する。各境界成分は補題\ref{lem:marked-finite-weierstrass}の
+定数な $\mathbf P^1$ であり、基底の環は整数多項式環の局所化なので
+$\operatorname{Pic}(S_{\mathrm{sm}})=0$ である。
+同じ成分上の交点切断は線型同値で、グラフは連結だから
+$p$ は切断の選択によらない。$e_C$ も同様である。
+境界因子 $D'=\sum_C m_C C$ に対して
+\begin{equation}\label{eq:ams-boundary-k-line}
+ [\mathcal O_Y(D')]=o+\sum_C m_C e_C+\frac{(D')^2}{2}p .
+\end{equation}
+実際、$D'$ から $D'+C$ に移る差は
+$[\mathcal O_C(D'+C)]=e_C+(D'\cdot C-1)p$ である。
+これは $C^2=-2$ と $\mathbf P^1$ 上の点の完全列から従い、負の係数にも使える。
+半分は偶格子の整数値二次形式である。
+
+$E_4$ から外へ並べた三本の腕の成分 $C_{n,k}$ ($1\le k<n$) は
+\[
+ (C_{2,k})=(E_2),\qquad (C_{3,k})=(E_3,E_1),\qquad
+ (C_{7,k})=(E_5,E_6,E_7,E_8,E_0,O)
+\]
+である。$\mathcal O_{\mathcal X}(j)$ の McKay 像は
+$\mathcal O_Y(D_j)$ であり、
+\[
+ D_j=jE_4+\sum_{n=2,3,7}\sum_{k=1}^{n-1}
+ \bigl((n-k)\lfloor j/n\rfloor+\max(0,(j\bmod n)-k)\bigr)C_{n,k}.
+\]
+実際、補題\ref{lem:ams-integral-boundary-quotient}の
+chart では可逆な重み $n$ の関数により $j$ を $r=j\bmod n$ に戻せる。
+従って $j>6$ でも定理\ref{thm:ams-boundary-resolution-morita}の
+局所関手は同じ $L_r$ を与える。$w^j$ の像は $w\ne0$ で自明化し、
+$E_4$ 上で消滅次数 $j$ を持つ。腕の第 $k$ 成分では
+補題\ref{lem:ams-integral-cyclic-tilting}の ray $v_k$ と frame より
+その消滅次数は
+\[
+ \frac{j(n-k)-\min\{r(n-k),(n-r)k\}}{n}
+ =(n-k)\lfloor j/n\rfloor+\max(0,r-k)
+\]
+となる。これは不変単項式の指数計算であり、小標数でも成立する。
+
+$h_m=[t^m](1-t^{42})/\bigl((1-t)(1-t^6)(1-t^{14})(1-t^{21})\bigr)$ とし、
+剰余加群の安定化 $K_j$ の類を $d_j$ と書く。
+定理\ref{thm:ams-relative-perfect-window}の $T_j$ の次数濾過と
+$M_j\simeq T_j[-1]$、補題\ref{lem:marked-twelve-hom-all-bases}の
+$Q_{ij}$ の単項式濾過より
+\begin{equation}\label{eq:ams-twelve-k-window}
+ \begin{aligned}
+ d_j&=-[\mathcal O_Y(D_j)]-\sum_{k=1}^{j-1}h_{j-k}d_k
+       &&(1\le j\le42),\\
+ [S_{ij}]&=\sum_{a=0}^{i-1}\sum_{b=0}^{j-1}d_{-6a-14b},
+       &\qquad d_{m+42}&=d_m .
+ \end{aligned}
+\end{equation}
+周期は $(42)=[2]$ による。
+式\eqref{eq:ams-boundary-k-line}により、表示した十二類を行、
+$[S_\alpha]$ を列とする係数行列は次の通りである。
+\[
+ \scriptstyle
+ W_*=\left(\begin{smallmatrix}
+ 1&0&0&0&0&0&0&0&0&0&0&0\\
+ 1&1&1&1&1&1&1&1&1&1&1&1\\
+ 0&0&0&0&0&0&1&1&1&1&1&1\\
+ 0&0&0&0&0&1&1&1&1&1&1&1\\
+ 0&0&0&1&1&1&0&0&0&1&1&1\\
+ 0&0&0&0&1&1&0&0&1&1&1&1\\
+ 0&0&0&1&1&1&0&0&1&2&2&1\\
+ 0&-1&-1&0&1&1&0&0&1&2&2&1\\
+ 0&-1&-1&0&1&1&1&0&1&2&2&1\\
+ 0&0&-1&0&1&1&1&1&1&2&2&1\\
+ 0&0&0&0&1&1&1&1&1&2&2&1\\
+ 0&0&0&0&1&1&1&1&1&1&2&1
+ \end{smallmatrix}\right).
+\]
+$J$ を式\eqref{eq:marked-boundary-graph}の交点行列とすると、直接計算で
+\[
+ \det W_*=-1,\qquad
+ W_*^{\,t}\bigl((-U)\perp J\bigr)W_*=-G,\qquad
+ (G^{-1})_{\alpha\beta}\in\{0,1,-1\}.
+\]
+ここで $U$ は非対角成分が一の双曲平面である。
+再帰と行列の検算は \texttt{verify\_e12\_primitive.py} による。
+定理\ref{thm:marked-boundary-ample}の $F,O+F,E_1,\ldots,E_8$ は
+$J$ を $M$ に移す整基底であり、$-U\simeq U$ である。
+全ての $K$ 類の等式は導来引き戻しで保たれる。
+空でない基底で幾何学的ファイバーを一つ取り、十二対象との Euler 数の列に
+$G^{-1}$ を掛けると整数線型包への左逆を得る。
+従って Picard 数が増えるファイバーでもこの整数線型包は原始的である。
+\end{proof}
+
+\begin{proposition}[標識による mixed 複体の分裂]
+\label{prop:ams-primitive-mixed}
+$D$ 上で補題\ref{lem:marked-twelve-hom-all-bases}の Hom を持つ十二標識付き proper 圏 $\mathcal C$ に対し、
+$C=HH_D(\mathcal C)$ の円周同変な射
+\[
+ I:D^{12}\longrightarrow C,\qquad J_S:C\longrightarrow D^{12}
+\]
+を、それぞれ $V\mapsto V\otimes S_\alpha$ と
+$E\mapsto\mathrm R\operatorname{Hom}(S_\alpha,E)$ の誘導する射で定める。
+$D^{12}$ は自明作用とする。このとき
+\[
+ J_S I=G,\qquad \pi_{\mathrm{prim}}=1-I G^{-1}J_S,\qquad
+ C\simeq D^{12}\oplus\operatorname{fib}(J_S)
+\]
+が mixed 複体の導来圏で成り立つ。第二因子への射影が
+$\pi_{\mathrm{prim}}$ である。標識付き Morita 同値と導来基底変換は
+この分裂を保つ。特に定理\ref{thm:ams-framed-integral-hms}の両側で一致する。
+\end{proposition}
+\begin{proof}
+$HH_D(\Perf D)=D$ と同定する。
+\cite[\S5.1, Theorem~5.2(a)]{KellerDGCategories}により
+mixed 複体への関手は双加群の $K_0$ 類に加法的である。
+第 $(\alpha,\beta)$ 合成は
+$\mathrm R\operatorname{Hom}(S_\alpha,S_\beta)$ との tensor から来る。
+その類は次数零と二の自由な成分から $G_{\alpha\beta}[D]$ である。
+従って $G^{-1}J_S$ は $I$ を分裂させる。
+評価対 $HH_D(\mathcal C^{\mathrm{op}})\otimes_D^{\mathbf L}C\to D$
+の第一因子に $S_\alpha^{\mathrm{op}}$ の類を入れたものが
+$J_S$ の第 $\alpha$ 成分だから、第二因子は標識の直交補である。
+この記述は perfect 双加群とその評価の基底変換に両立する。
+円周のホモトピー固定点、さらに $u$ の局所化を取っても分裂し、
+$u$ 進濾過も保たれる。基底変換は固定点を取る前に行える。
+
+具体的に A 側では $K_m$ に対応する次数付き lift を $\widetilde K_m$ とすれば、
+式\eqref{eq:ams-twelve-k-window}により $I$ の第 $(i,j)$ 列は
+$\sum_{a<i,\,b<j;\,a,b\ge0}\operatorname{ch}^-(\widetilde K_{-6a-14b})$ である。
+ここで $\operatorname{ch}^-$ は対象関手が単位を送る円周不変類であり、
+$J_S$ にも同じ和を使える。実際、第一引数の三角は
+$\mathrm R\operatorname{Hom}(-,E)$ で逆向きの三角になる。
+従って射影は lift のラベルと Hom から計算できる。
+分裂を得たのは加法的不変量であり、圏の半直交分解は使わない。
+\end{proof}

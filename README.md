@@ -1,6 +1,6 @@
 # E12の標識付き圏・K3モジュライと算術的鏡映対称性
 
-2026-12-13 / v0.38（方針改訂、数学的成果は v0.37 の範囲）
+2026-12-13 / v0.39
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
@@ -12,7 +12,7 @@
 
 幾何側では、豊富標識が強制する十曲線と種数一束から、全幾何学的点を係数族へ復元した。quasi-ellipticをEuler数の矛盾で除外し、TateのII*正規形をO(4),O(2),O(6)の有限jetで大域化することで、全標数の係数次数(1,2,3,4,7)を得る。既存の全整数上の開埋込みと合わせて、`[S_sm/(G⋊Gm)]≃P_(M,H30)` とHodge標構版 `[S_sm/G]≃P_(M,H30)^ω` を証明した。従って十二B標識付きsmooth proper圏の内在的モジュライも、このK3モジュライ全体と同値となる。別chamber・nef標識・全非Noether基底への拡張は別問題である。証明は [marked-k3-essential-image.tex](papers/sections/marked-k3-essential-image.tex)、現在の達成基準と次の課題は [研究方針](00_research_plan.md) に置く。
 
-第二目標の主結果は [定理3.192](papers/sections/ams-framed-integral-hms.tex#L297) である。共通基底と相対生成性は [定理3.173](papers/sections/ams-novikov-period.tex#L202) で証明する。正のbounding cochainを取った後、鏡写像による判別式の引戻しだけを逆転する。三頂点係数はここで全て単元になる。各素数の上に点があり、[定理3.170](papers/sections/ams-novikov.tex#L460) の一変数 Z((T)) と多変数の明示的な族は共通基底の上の同値から得られる。open–closed写像は全次数で擬同型であり、積分traceを固定し、必要なら比較に楕円反転を一度合成することで原始CY標構は Ω/τ_GP に一致する。
+第二目標の主結果は [定理3.192](papers/sections/ams-framed-integral-hms.tex#L297) である。共通基底と相対生成性は [定理3.173](papers/sections/ams-novikov-period.tex#L204) で証明する。正のbounding cochainを取った後、鏡写像による判別式の引戻しだけを逆転する。三頂点係数はここで全て単元になる。各素数の上に点があり、[定理3.170](papers/sections/ams-novikov.tex#L460) の一変数 Z((T)) と多変数の明示的な族は共通基底の上の同値から得られる。open–closed写像は全次数で擬同型であり、積分traceを固定し、必要なら比較に楕円反転を一度合成することで原始CY標構は Ω/τ_GP に一致する。
 
 補正前の符号は、第一の次数付きliftの中央で [Tate生成元](papers/sections/ams-framed-integral-hms.tex#L63) の像を積分open–closedで評価した整数 s である。s が負の場合だけ楕円反転を使う。標数2へ移す前にこの選択を行う。[順序付き定数項](papers/sections/ams-novikov-period.tex#L34) から得た整数係数の周期汎関数は、規格化した二形式に値 −1 を取る。
 
@@ -24,7 +24,11 @@
 
 ## 統合長期目標
 
-第三目標は全素数における算術的Hodge鏡映対称性、第四目標は整保型形式論の圏論的・シンプレクティックな構成。ユーザー指定の課題 A–G は [研究方針](00_research_plan.md) を正本とする。A: 既存定理の監査・公表、B: 整数cyclic homologyとGauss–Manin接続、C: 原始階数12のHodge実現、D: 全素数のHasse不変量・形式Brauer群、E: TC^-・TPとFrobenius、F: Fukaya側の整数周期と保型Fourier展開、G: Borcherds積・special cyclesの圏論的説明。A・B優先、C・D・Fの独立部分を並行。B–Gは今後の達成基準であって証明済みではない。今回の方針改訂は既存原稿・検証結果を変更しない。
+第三目標は全素数における算術的Hodge鏡映対称性、第四目標は整保型形式論の圏論的・シンプレクティックな構成。ユーザー指定の課題 A–G は [研究方針](00_research_plan.md) を正本とする。A: 既存定理の監査・公表、B: 整数cyclic homologyとGauss–Manin接続、C: 原始階数12のHodge実現、D: 全素数のHasse不変量・形式Brauer群、E: TC^-・TPとFrobenius、F: Fukaya側の整数周期と保型Fourier展開、G: Borcherds積・special cyclesの圏論的説明。A・B優先、C・D・Fの独立部分を並行。公表前の研究草稿。個々の到達点と未証明箇所は以下の通り。
+
+- **原始階数12**。十二標識と境界の [整数行列と射影](papers/sections/ams-primitive.tex) は $K_0$ と円周作用の段階で定まる。[定理3.198](papers/sections/ams-hp-middle.tex) は全標数の濾過と対を原始 de Rham 部分に同定する。
+- **接続と周期**。[定理3.193](papers/sections/ams-integral-cyclic.tex) は整係数で負巡回 open–closed を比較する。Ganatra–Sheridan の接続定理を入力に、[§3.47](papers/sections/ams-cyclic-periods.tex) は積の微分から同じ原始部分と整数平行移動格子を回収し、順序付き周期と $p$ 曲率を計算する。[命題3.211](papers/sections/ams-connection-test.tex) が与える幾何的接続との一致の一次判定は未決で、Betti 単周と Fourier 座標の同定も残る。
+- **全素数の高さ**。[§3.48](papers/sections/ams-formal-brauer.tex) では指定 Novikov 開集合の形式 Brauer 群に周期で規格化した整乗法座標を与える。この開集合では全て ordinary。[§3.49](papers/sections/ams-categorical-arithmetic.tex) と [§3.50](papers/sections/ams-height-strata.tex) は一般の標識付き族で有限な合成から方程式を復元して高さを六係数で判定する。標数 2・3・5・7 の各有限高さと標数 3・5 の無限高さを計算した。水平な半線型写像の分類には規格化の条件があり、TC^-・TP の Frobenius との同定は未証明である。
 
 ## Cloud Codexで始める
 
@@ -156,6 +160,10 @@ Kは代数閉包後に長さ5の単一Jordan blockの線形α7商となる。ter
 
 ## 現行原稿の論理・組版確認
 
+補題3.132 の自然変換の持上げを双加群の bar 分解で、命題3.147 の trace を普遍多項式環の単元で点検した。曲率のある補助単位の処理を §3.44 で修正した。GS v1 の (31) に $u$ 因子が必要で、(29)–(34) をそのまま加えて接続定理を導くことはできない。定理3.193 の接続部分と命題3.172 は同文献の Theorem 7.10 の主張を外部入力として使う。窓と境界 McKay、Antieau の二倍速の濾過、Vlasenko の素数冪合同、Zhang の共変結晶の適用範囲と先行性を主稿・ノートに記した。
+
+v0.39 の有限検算は下記の4本と既存の framed_hms、continuation、novikov、novikov_leading、marked_reconstruction、integral_mckay、weighted_trace、cyclic_trace、fourier_cusp の計13本が通過した。十二標識の基底変換の行列式は −1、Euler 行列は行列式 1。十三方向の169組の積と六素数での78組の行列を照合した。形式群では十単項式の全次数3以下の286項につき座標の次数49まで、周期合同は素数 2,3,5,7,11,13 で順に指数 7,5,4,3,2,2 まで確認した。平滑性・高さ・二十一係数方向の微分は26例。これらは有限計算で、鎖ホモトピーや全素数の証明は主稿にある。
+
 [Sheridan v1](https://arxiv.org/abs/2511.01656v1) の §4.6 で、Definition 4.11 直前の空の木の条件と同定義のbulk標点の扱いに食い違いがある。補題3.191では同定義と §5.5 に従い、中央で非定数bubbleが出ない理由を示した。基準概複素構造、端点を固定した摂動、出力半直線、Hochschild境界の符号を点検した。これは原稿での論証であり、引用する解析定理の独立した再証明や査読は未完である。
 
 `verify_e12_framed_hms.py` で順序付き汎関数の b に対する15625例、B と交換順序の恒等式の有限例、全十三係数を t にしたときの定数項 1+60t⁶+41580t¹²（次数十二まで）、普遍係数での16次Tate行列の恒等式と Čech の符号を検算した。有限計算は全て通過した。円板の符号付き計数を実行したものではない。
@@ -172,9 +180,9 @@ Kは代数閉包後に長さ5の単一Jordan blockの線形α7商となる。ter
 
 全係数の実MF移送、arity正規形、内在的proper/smooth圏の分類には、固定cohomological degreeの有限性・arity帰納・単位を保つ最小模型・全CY類の補正・Orlov Proposition 3.31の適用について既存の独立点検がある。十二標識の全正列、Koszul立方体、導来局所化と二同型の一意性の証明も入力として保持する。今回の幾何的同値では、これらの全体を再証明してはいない。
 
-`python scripts/verify_e12_marked_reconstruction.py` をPython 3.12.16・SymPy 1.14.0で再実行し、全検査にPASSした。五つのWeierstrass座標変換を元の式へ整数上で直接再代入し、相対変換の交差項、誤差付値(3,4,5,6,8)、全体の切断次数、次数制約(1,2,3,4,7)と根抽出なしの先頭係数正規化も確認した。既存の境界Gram行列・E8・H_nの交点数・単項式数・標数3の双対数例・Lie階数10/11/12に加え、42対象のKoszul立方体の重み、整数Clifford演算と局所収縮、全十二MFのzによる奇shift、r=1,…,43の境界切断加群の乗法行列とTate恒等式を検算した。固定境界加群の最大階数は23である。有限検算を幾何復元・Morita剛性・モジュライ同値の証明とはしない。Toënの任意可換基礎環上の導来Morita理論Theorem7.2(1)と、Kellerの§4.3・Theorem4.6を一次本文で確認した。網羅的新規性確認、第三者査読、形式証明器による検証は未実施。
+`python scripts/verify_e12_marked_reconstruction.py` をPython 3.12.14・SymPy 1.14.0で再実行し、全検査にPASSした。五つのWeierstrass座標変換を元の式へ整数上で直接再代入し、相対変換の交差項、誤差付値(3,4,5,6,8)、全体の切断次数、次数制約(1,2,3,4,7)と根抽出なしの先頭係数正規化も確認した。既存の境界Gram行列・E8・H_nの交点数・単項式数・標数3の双対数例・Lie階数10/11/12に加え、42対象のKoszul立方体の重み、整数Clifford演算と局所収縮、全十二MFのzによる奇shift、r=1,…,43の境界切断加群の乗法行列とTate恒等式を検算した。固定境界加群の最大階数は23である。有限検算を幾何復元・Morita剛性・モジュライ同値の証明とはしない。Toënの任意可換基礎環上の導来Morita理論Theorem7.2(1)と、Kellerの§4.3・Theorem4.6を一次本文で確認した。網羅的新規性確認、第三者査読、形式証明器による検証は未実施。
 
-Python 3.12.16仮想環境には固定依存（python-flint 0.9.0、NumPy 2.3.5、SymPy 1.14.0、mpmath 1.3.0）を導入済みで、import・版・ネイティブFLINTの計算、`verify_e12_weighted_trace.py` と `verify_e12_tangent_reconstruction.py` に既存のPASSがある。`setup_codex.sh` の構文、再実行、`--check`、TeX入力・format不足時の失敗検出も確認済みである。今回の組版にも利用可能なTeX runtimeを用いた。aptによるTeXの新規導入分岐とformat再生成分岐は、この環境では未実行。Cloud環境の作成・Install scriptの設定・Publishは、このリポジトリの準備とは別の操作である。
+Python 3.12.14仮想環境には固定依存（python-flint 0.9.0、NumPy 2.3.5、SymPy 1.14.0、mpmath 1.3.0）を導入済みで、import・版・ネイティブFLINTの計算、`verify_e12_weighted_trace.py` と `verify_e12_tangent_reconstruction.py` に既存のPASSがある。`setup_codex.sh` の構文、再実行、`--check`、TeX入力・format不足時の失敗検出も確認済みである。今回の組版にも利用可能なTeX runtimeを用いた。aptによるTeXの新規導入分岐とformat再生成分岐は、この環境では未実行。Cloud環境の作成・Install scriptの設定・Publishは、このリポジトリの準備とは別の操作である。
 
 全Zの比較には既存の独立点検があり、一般Weierstrass三境界チャート、p2/p3の一次座標変換、H′²=1426・H′E1=1、HMPのmaximality/有限射、グラフ閉包、全level成分の検出、Gauss付値、実際のHodge作用を独立に点検した。一次資料はDeligneの全標数K3変形、Kim–MP Appendix A.5/A.12と2020訂正、HMP6.6.1・8.2.4の証明・8.2.5・9.1.3、GHSの反射生成である。新しい小標数証明は任意の非被約基底でのmonomorphismを前提とせず、接写像の単射を使う。
 
@@ -182,7 +190,7 @@ Python 3.12.16仮想環境には固定依存（python-flint 0.9.0、NumPy 2.3.5�
 
 Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本文で確認し、格子・符号・(2πi)vの原始frame、全level成分、古典的関数からの逆向き有理降下を独立点検した。SO環の正規性・有限性・法4条件、二段階線型算法、標数二の平方根も別に点検した。DKW Corollary5.3・Remark5.4のΦ252は既知の形式であり、本稿のτ252との整数正規化の比較を区別する。新小節の統合後にも独立確認を行った。これは形式証明器による検証ではない。
 
-`python scripts/verify_e12_fourier_cusp.py` には既存の実行PASSがあり、今回は再実行していない。偶数ユニモジュラー格子、Eichler変換、tube vector、Levi作用と符号を厳密な多項式恒等式で検算し、E4²/Δの初期係数1,504,73764,2695040,54755730,778640256とBorcherds重み252を確認する。一般q展開原理や周期比較の証明、直交保型形式そのもののFourier係数表の計算ではない。
+`python scripts/verify_e12_fourier_cusp.py` を再実行しPASSした。偶数ユニモジュラー格子、Eichler変換、tube vector、Levi作用と符号を厳密な多項式恒等式で検算し、E4²/Δの初期係数1,504,73764,2695040,54755730,778640256とBorcherds重み252を確認する。一般q展開原理や周期比較の証明、直交保型形式そのもののFourier係数表の計算ではない。
 
 `python scripts/verify_e12_integral_z.py` と `python scripts/verify_e12_boundary_charts.py` には既存の独立PASSがある。前者は重み20以下の完全な整数基底、分母なし恒等式、原始性・飽和証明書、重み20のSmith形、十一seedの平行移動恒等式、二例の整数resultant/判別式とdeterminantの尺度を検算する。後者は一般21係数の三境界チャートと単元微分を全Zで検算する。今回はこの二本を再実行していない。コード単独で周期理論や有限生成を証明したとはせず、それらは本文の構造証明と一次資料による。
 
@@ -216,10 +224,19 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 `python scripts/verify_e12_integral_mckay.py` には既存の実行PASSがある。n=2,3,7のtoric chart・単項式Hom、1772個の有限単項式Čech複体と30個の符号配置、全12 chartのcluster syzygy 24本、臨界代数の中心関係を整数演算で検算した。さらに独立21係数の方程式から偏微分を生成し、a61,a40,a30,a60のpivot −1,−1,+1,−1による三角消去と元の全四式への再代入を確認した。これは生成性・大域Morita同値・原始CY類保存・判別因子の全域同定の形式証明ではない。全次数の単項式計算、大域化、cyclic一意性は本文の構造証明による。旧大規模計算は今回は再実行していない。
 
-現行v0.37をLuaLaTeX・latexmkで組版し、329ページのPDFとSyncTeXを生成した。最終ログの警告・未定義参照・overfull/underfull・欠字は零で、全22 TeXソースの616個のlabelと76件の文献キーに重複・参照切れはない。第1ページと §3.35 の125–126ページ、§§3.42–3.43 を含む139–145ページを画像で確認した。PDFのSHA-256は `4c1be1eae294114c705fa5da196a48383dbc4230b9e0d1698589be5995db66eb`。システムへのTeX導入ができなかったため、作業用ディレクトリで日本語TeX・LuaTeXのパッケージを展開した。`bash scripts/setup_codex.sh --check` を通し、VS Code設定を検査してレシピ相当の `latexmk -norc -r .latexmkrc papers/e12-arithmetic.tex` を実行した。VS Code UIと形式証明器は未使用。組版・有限検算・論理点検・保存を別々に扱い、build/のPDFとSyncTeXはGitで追跡しない。
+現行v0.39をLuaLaTeX・latexmkで組版し、346ページのPDFとSyncTeXを生成した。最終ログの警告・未定義参照・overfull/underfull・欠字は零で、全30 TeXソースの649個のlabelと81件の文献キーに重複・参照切れはない。第1ページ、102、111、127ページと §§3.44–3.51 を含む145–160ページの表示を確認した。PDFのSHA-256は `04c1db73b8864f018f838b38d4e1b0bbfb3771eeae1355c8b6560d4ad8efd9d5`。システムへのTeX導入ができなかったため、作業用ディレクトリで日本語TeX・LuaTeXのパッケージを展開した。`bash scripts/setup_codex.sh --check` を通し、VS Code設定を検査してレシピ相当の `latexmk -norc -r .latexmkrc papers/e12-arithmetic.tex` を実行した。VS Code UIと形式証明器は未使用。組版・有限検算・論理点検・保存を別々に扱い、build/のPDFとSyncTeXはGitで追跡しない。
 
 
 ## 再現
+
+原始部分、接続、形式群、高さの検算はリポジトリ直下で実行する。
+
+```bash
+.venv/bin/python -B scripts/verify_e12_primitive.py
+.venv/bin/python -B scripts/verify_e12_log_connection.py
+.venv/bin/python -B scripts/verify_e12_formal_brauer.py
+.venv/bin/python -B scripts/verify_e12_height_strata.py
+```
 
 算術mirror評価・楕円像を支える恒等式、全負内部次数HH公式と長方形部分圏の有限初期値、中央MF Homと一次比較・有限座標変換の行列恒等式は、repo直下から次で再現する。
 
@@ -429,4 +446,4 @@ LuaLaTeX・LuaTeX-ja・mathrsfs・latexmkを用意し、ルートで次を実行
 latexmk
 ```
 
-PDFとSyncTeXは build/ に出力する。現行v0.37の確認状態は上の「現行原稿の論理・組版確認」を参照する。通常の完全なTeX Live環境では同梱設定で再生成できる。Cloudでの環境導入は `CODEX.md` と `scripts/setup_codex.sh` を参照する。論証と一次文献の適用、厳密計算、組版・参照・表示確認、保存は別々に扱う。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。
+PDFとSyncTeXは build/ に出力する。現行v0.39の確認状態は上の「現行原稿の論理・組版確認」を参照する。通常の完全なTeX Live環境では同梱設定で再生成できる。Cloudでの環境導入は `CODEX.md` と `scripts/setup_codex.sh` を参照する。論証と一次文献の適用、厳密計算、組版・参照・表示確認、保存は別々に扱う。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。

@@ -1,7 +1,31 @@
 # 現行研究ノート
 
-2026-12-12 / v0.37
+2026-12-13 / v0.39
 
+
+## 算術的実現を比較する際の留意点
+
+### 巡回鎖、向きと検出
+
+[GS v1](https://arxiv.org/abs/2511.04498v1) §2.3 の補助単位だけの語は曲率のある退化部分に加えられない。しかも曲率零でも正の定数成分を持つ関手では、単位だけの語から挿入項が出る。内側の退化だけを割り、補助単位への射影の核を使う。[§3.44](papers/sections/ams-integral-cyclic.tex) は通常の鎖との比較で、コホモロジーの平坦性を使わず bar の端の単位挿入との交換子を利用する。局所化前に正の挿入を行い、局所化後は各 $u$ 係数で有限長の語を使う。$u$ 完備化は最後であり、$\mathfrak m A=A$ での再完備化は零環を与える。
+
+GS (32) の $k-1$ は (31) に戻すと $u$ を生む。Definition 7.1 と §2.5 の符号、Example 2.7 と Lemma 7.2 の証明の違いも要注意。主稿は Theorem 7.10 の主張と Definition 7.1 に依存する。独立監査では $H_{12},H_{23},H_{34}$ の共有面と外側の $B^{1|1}$ 項の次数を別々に突き合わせる。通常の OC 単位・有限 bar 生成と、接続を使う標構決定の依存範囲を分ける。脆弱なところは単なる符号全体の反転より、同じホモトピー内の相対符号である。
+
+### 接続と原始部分
+
+[§3.46](papers/sections/ams-hp-middle.tex) の $P$ は Antieau のスキームから来る濾過で、$L$ は $u$ による濾過である。両者を混同すると $F^2$ と $H^0$ の位置を間違える。$P$ は中間部分への写像を作るためだけに使い、核は標識から作る。Keller の加法性、Chen–Tu の相対 mixed 比較、Antieau の逐次商は既知の入力。整数上での切り出しに使った交点切断の $K_0$ 類と十境界類への変換行列は [§3.45](papers/sections/ams-primitive.tex) にある。$H_X^2$ の十二対象の像と鏡の原始階数12は別の直交因子である。
+
+[§3.51](papers/sections/ams-connection-test.tex) では形式的 Novikov 基底から複素閉点を取る必要を除いた。普遍族の各係数を独立に一次変形して調べる。Tu の Theorem 0.1(3) の解析的変形は補正した HKR を使う。次は $\mathcal O(j)$ を含む Čech 模型の比較を一次まで作り、円周同変 trace・反転・$P^1/P^2$ への射が同じ同定を与えるか検証する。接続の自然性を体上で使う箇所は体の微分と構造定数の微分を揃える。$A$ への係数代入が普遍環から単射であるとは仮定できない。
+
+### 高さと Frobenius の範囲
+
+[Huang–Lian–Yau–Yu](https://arxiv.org/abs/1801.01189v1) Theorem 1.2 は滑らかなトーリック周囲空間等での周期切断、[Cao–Elmi–Movasati](https://arxiv.org/abs/2603.03055v2) Conjecture 2 は全周期の冪と Hasse 係数の積の合同を扱う。十三係数の全次数による切断を代入前に行うと後者の積は既に 1 mod p になる。形式座標の整数性とこの積の恒等式を分ける。[Vlasenko](https://arxiv.org/abs/1501.04280v1) Theorem 1(ii) の単元合同と [Zhang](https://arxiv.org/abs/2009.10512v1) Theorem 2.14 の共変結晶は先行結果である。
+
+[§3.48](papers/sections/ams-formal-brauer.tex) の $E$ は単元で書くので通常の形式群座標は $E-1$。形式中心で $\ell=-\log(1-t)$ となり、対数自体は整数係数でない。Vlasenko の合同を二つの係数環に別々に適用する。鏡写像が二つの単項式 Frobenius を交換する必要はない。形式 Brauer 群の乗法座標は開集合全体の結論であり、§3.50 の非 ordinary 例はこの開集合の特殊化ではない。
+
+[六係数判定](papers/sections/ams-height-strata.tex) は任意の持上げを使えるが、低い高さの条件が消えてから初めて次の除算が正当化される。微分では次数 $p^s$ 未満の $[p]$ の値が $p$ で割れれば足り、その微分の消滅は要らない。標数3の $g=y$ と標数5の $g=z$ では六条件の一次部分が二方向しか見ない。残る四条件の初期形式は局所構造を調べる次の入力になる。有限高さの例の階数をここへ外挿できない。van der Geer–Katsura §14 の偏極次数の条件も確認する。
+
+[§3.49](papers/sections/ams-categorical-arithmetic.tex) の水平行列は $p$ 進完備環の各係数を個別に検出できる。一つの単項式で全 $p$ 進精度を通して分母を払えるとは限らない。単位根と強い整除を仮定しても $M_X\otimes\mathbf Z_p$ の平行移動が残る。最上直線の保存を課すだけで消えるこの自由度を、幾何的または cyclotomic な Frobenius の計算で決める必要がある。
 
 ## 標識付きモジュライ比較の定式化と着手点
 
@@ -105,7 +129,7 @@ $f=z^2-y^3-y-x^7$、$f'=f+\epsilon x^4$ はともに平滑開集合に属する�
 
 1. **実 MF 複体への移送。** 中央 Hom 複体 $C(W_0)^q$ は固定 cohomological degree ごとに有限個の重み付き多項式切片の和なので有限自由である。$w$ と第四外積生成元の補助重みを一とすると、係数 $c_\alpha$ の摂動演算子は補助重みを正の $w_\alpha$ だけ上げ、中央収縮 $h$ は保つ。従って $h\delta,\delta h$ は各 $q$ で冪零であり、HPL の逆元は有限和となる。係数の冪零性や完備化を仮定せず、任意可換環上の実際の $C(W(\mathbf c))$ へ移送できる。各 arity では有限個の tree の和である。次数零 $B$ の代表は摂動と可換し、既存の標識も保つ（lem:marked-degreewise-polynomial-transfer）。
 2. **全 arity の最小正規形。** $\mathcal A_D=B_D\oplus B_D^\vee[-2]$ 上の指定 binary 積を持つ任意の strictly unital・$E_D$ 相対最小構造を考える。最低未一致重み $w$ の差は arity $2w+2$ の中央 Hochschild cocycle である。全基底の自然接比較で係数補正を選び、残る境界を arity $2w+1$ の gauge で消す。正斉次性により高重み係数は既に一致した部分を変えない。係数重みは42以下なので係数は有限段階で確定し、その後の差は gauge で除去される。無限合成も各 bar 長では有限で、linear part が恒等の実 $A_\infty$ 同型を得る（lem:marked-arity-correction、thm:marked-global-minimal-normal-form）。この代数的正規形は任意可換環上で成立する。
-3. **内在的対象の最小模型と CY 類。** Noether 基底の proper 圏では、非退化な right CY pairing が次数二の Hom を $B_D^\vee$ と同定する。次数四が零なので双対部分の積は零で、binary 代数は $\mathcal A_D$ に決まる。$E_D$ 相対 semi-free dg 置換と射影 cohomology から単位を保つ最小模型を取り、上の正規形と実 MF 移送を適用する。実現後の全 cyclic 汎関数の次数二部分は $D\vartheta_W$ であり、指定非退化類は $a\vartheta_W$（$a\in D^\times$）となる。正トーラスを $s=a^{-1}$ として補正し、binary trace だけでなく指定した全 right CY 類を保存する実現を得る（lem:marked-intrinsic-binary-algebra、lem:marked-intrinsic-minimal-model、prop:marked-intrinsic-proper-realization）。strictly cyclic 最小模型は仮定していない。
+3. **内在的対象の最小模型と CY 類。** Noether 基底の proper 圏では、非退化な right CY pairing が次数二の Hom を $B_D^\vee$ と同定する。次数四が零なので双対部分の積は零で、binary 代数は $\mathcal A_D$ に決まる。$E_D$ 相対 semi-free dg 置換と射影 cohomology から単位を保つ最小模型を取り、上の正規形と実 MF 移送を適用する。実現後の全 cyclic 汎関数の次数二部分は $D\vartheta_W$ であり、指定非退化類は $a\vartheta_W$（$a\in D^\times$）となる。普遍多項式環上の trace の倍率は単元であり、中央で向きを合わせると恒等的に一になる。従って上の一次成分を固定した実現では $a=1$ となり、指定した全 right CY 類を保存する（lem:marked-intrinsic-binary-algebra、lem:marked-intrinsic-minimal-model、prop:marked-intrinsic-proper-realization）。strictly cyclic 最小模型は仮定していない。
 4. **smoothness と判別式。** $F_{504}(\mathbf c)$ が単元なら境界解消 $Y_{\mathbf c}$ は平滑・固有であり、その Perf 圏は smooth である。逆に圏の smoothness を全幾何学的ファイバーへ移し、境界 McKay 同値と Orlov の scheme/Perf smooth-proper 判定を適用する。全幾何学的ファイバーが平滑なので判別式は全剰余体で非零、従って $D$ の単元となる。一般基底の scheme と圏の smoothness 判定を無条件に引用せず、体上の判定だけを使う（lem:marked-categorical-smooth-discriminant）。
 5. **商スタック同値と降下。** 内在的 proper 圏の古典的 groupoid を fppf stack 化したものを $\mathscr D_B^{\rm fr/line}$、smooth 部分を $\mathscr C_B^{\rm fr/line}$ とする。対象の実現と M3 の全 Morita 射の復元を組み合わせ、Noether fppf site 上で
    \[

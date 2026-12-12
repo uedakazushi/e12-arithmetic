@@ -1,0 +1,199 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{周期標構と形式Brauer群の整数上の乗法座標}
+\label{subsec:ams-formal-brauer}
+
+定理\ref{thm:ams-framed-integral-hms}の鏡の全域で、K3の高さは
+各正標数で一になる。さらに高さを調べる前の整数上で、形式Brauer群に
+乗法座標を与えられる。超曲面の冪から形式群を作る方法には
+\cite[\S1]{VlasenkoHW}と\cite[Remark~0.2, Lemma~1.13, Corollary~1.17]{ZhangFormal}がある。
+ここでは重み付き射影空間と境界解消の間の比較、符号および
+周期で微分を指定した乗法座標の整性を示す。
+
+式\eqref{eq:ams-gp-polynomial}を$F$とし、
+$R_B=\Z[[\mathbb N^P]]$上でまず十三係数を独立に取る。
+$w=1$でのLaurent多項式を
+\[
+ J=-F(1,x,y,z)/(xyz)=1-L,\qquad
+ B_n=\operatorname{CT}_{x,y,z}J^{n-1}\quad(n\ge1)
+\]
+と書く。$\operatorname{CT}J^{-1}=\sum_{m\ge0}\operatorname{CT}L^m
+=\tau_{\mathrm{GP}}=\tau$である。$A^+$上では十三係数を鏡写像で移す。
+これらの定数項は十単項式だけを通じて決まる。
+
+\begin{theorem}[形式Brauer群の乗法座標]\label{thm:ams-brauer-period}
+$A$上の解消K3族$Y_A$の形式Brauer群に、接ベクトルが
+$\int_{Y_A}\xi_Y=1$の$\xi_Y$に対応する座標$t$がある。
+有理化後の形式群対数と、整数上の形式乗法群への同型は
+\begin{equation}\label{eq:ams-brauer-coordinate}
+ \ell(t)=\sum_{n\ge1}B_n\frac{t^n}{n},\qquad
+ E(t)=\exp\bigl(\ell(t)/\tau\bigr)\in1+t A^+[[t]]
+\end{equation}
+で与えられる。後者は乗法群の単元表示であり、
+$d\log E$は単位元で$\Omega_W/\tau$に対応する。
+従ってHMSで指定された標構と一致する。
+この同型は任意のNoether基底変換で保たれる。
+\end{theorem}
+
+\begin{proof}
+\paragraph{対数の座標.}
+まず$R_B$上の重み付き射影空間$Q=\mathbf P(1,6,14,21)$の
+coarse schemeで$Z=(F=0)$と置く。
+$\mathcal O_Q(-42)$は可逆層であり、
+補題\ref{lem:ams-tate-cech-sign}の次数別分裂により
+$0\to\mathcal O_Q(-42)\xrightarrow{F}\mathcal O_Q\to\mathcal O_Z\to0$
+は任意の係数加群とのtensor後も完全である。
+冪零な非単位的可換$R_B$代数$N$について
+$\mathcal U_V(N)=1+\mathcal O_V\otimes N$と書き、積の法則を用いる。
+$V$の構造層が基底上平坦なので、$N$の冪で濾過した逐次商は
+$\mathcal O_V\otimes(N^i/N^{i+1})$となる。従ってこの層の
+Zariskiと\'etaleのコホモロジーは一致する。
+$H^2(V,\mathcal U_V(N))$は分裂拡大に対する
+$\mathbf G_m$の二次コホモロジーの核であり、K3では形式Brauer群を与える。
+
+$\mathcal K(N)=\ker(\mathcal U_Q(N)\to\mathcal U_Z(N))$の逐次商は
+$\mathcal O_Q(-42)\otimes(N^i/N^{i+1})$である。
+四標準開集合による計算で、任意の係数加群に対して
+$\mathcal O_Q$の正次数コホモロジーは消え、
+$\mathcal O_Q(-42)$は次数三だけに$1/(wxyz)$を基底とする
+コホモロジーを持つ。従って連結同型の右辺で
+\[
+ H^2(Z,\mathcal U_Z(N))\simeq H^3(Q,\mathcal K(N)),\qquad
+ t\in N\longmapsto[1+tF/(wxyz)]
+\]
+と座標を取れる。実際、各交叉はアフィンであり、冪零濾過から
+\v{C}ech計算が使える。各$N/N^{i+1}\to N/N^i$で右辺の写像は全射で、
+核は$N^i/N^{i+1}$である。$t$をその核の元だけ変えると
+表示した類も同じ元だけ動くので、帰納的に全単射である。
+これにより形式群則は整数係数となる。
+有理化して$\log(1+tF/(wxyz))$を$F$で割り、
+$1/(wxyz)$の係数を取ると式\eqref{eq:ams-brauer-coordinate}の
+$\ell$になる。ここで符号$(-1)^{n-1}$を$J$に入れた。
+
+この計算は$A$上でも同じである。対角変換の$\kappa\det S=1$により
+$F/(wxyz)$は正規化した式の同じ比へ移る。
+解消$\rho:Y_A\to Z_A$については命題\ref{prop:ams-boundary-primitive-dualizing}
+の$R\rho_*\mathcal O_{Y_A}=\mathcal O_{Z_A}$を使う。
+両辺の構造層の基底上の平坦性により、同じ比較が任意の係数加群に対して
+成り立つ。実際、アフィン開集合の逆像を有限アフィン被覆で計算すれば
+有界平坦複体の比較となる。冪零濾過を通じて
+$H^2(\mathcal U)$も一致する。接空間の生成元の比較は同命題の
+$\xi_Y$の規格化そのものである。
+
+\paragraph{素数冪の合同式.}
+$R_B$または$A^+$を$D$とし、$\sigma$をその単項式の指数を$p$倍し
+整数を固定するFrobenius持上げとする。$J$のNewton多面体は自己双対行列で
+移した反射的単体で、内点格子点は原点だけである。
+$\alpha_s=B_{p^s}$は定数項一の単元である。
+従って\cite[Theorem~1(ii)]{VlasenkoHW}から
+\[
+ \frac{\alpha_{s+1}}{\sigma(\alpha_s)}
+ \equiv\frac{\alpha_s}{\sigma(\alpha_{s-1})}
+ \equiv\frac{\tau}{\sigma(\tau)}\pmod{p^sD}\qquad(s\ge1).
+\]
+実際、最初の合同を反復し、各単項式ごとに$p$進極限を取れば第二の合同になる。
+各固定単項式には$(1-L)^{p^s-1}$の二項展開で有界な次数しか寄与せず、
+$\binom{p^s-1}{j}\to(-1)^j$である。単元の逆の各係数も有限計算である。
+この議論は二つの$D$に別々に適用し、鏡写像が$\sigma$と可換とは仮定しない。
+
+\paragraph{指数の整性.}
+$D=R_B$で$E=\sum e_nt^n$とし、各素数$p$で$D_{(p)}=D\otimes\Z_{(p)}$上の整性を
+$n$について帰納する。$e_0=1,\ e_1=\tau^{-1}$である。
+$n>1$が$p$の冪でなければ、上で得た整形式群則$\mathcal G$に対する
+$E(\mathcal G(x,y))=E(x)E(y)$の混合項を比べて
+$\binom{n}{i}e_n\in D_{(p)}$を得る。$0<i<n$で$p$が二項係数を割らない
+$i$が存在することは$(1+x)^n\bmod p$を$p$進展開で分解すれば分かる。
+
+$n=p^s$なら
+\[
+ V(t)=E(t)^p/E^\sigma(t^p),\qquad
+ [t^n]\log V=\frac{\alpha_s/\tau-\sigma(\alpha_{s-1}/\tau)}{p^{s-1}}
+ \ \in pD_{(p)}
+\]
+である。$E^\sigma$は係数に$\sigma$を施したものとする。
+帰納法から$n$未満では$V\equiv1\bmod p$なので、
+$\log V$の次数$n$で線型項以外は$p^j/j\in p\Z_{(p)}$により
+$pD_{(p)}$に入る。従って$[t^n]V\in pD_{(p)}$である。
+一方、$E$を次数$n$未満に切ったときの$V$は全次数で$1\bmod p$であり、
+次数$n$での差は$p e_n$である。よって$e_n\in D_{(p)}$を得る。
+$p=2$でも同じ証明である。全素数での整性から$E\in D[[t]]$となる。
+一次係数が単元なので逆も整であり、鏡写像で移して所要の同型を得る。
+$d\log E$の単位元での値は$\tau^{-1}dt$である。
+\end{proof}
+
+例えば$[G_6t]E=-60$、$[G_6t^7]E=-147$である。十単項式の全次数三、
+$t$の次数四十九までの整除と六素数での合同の有限検算は
+\texttt{scripts/verify\_e12\_formal\_brauer.py}を参照されたい。
+
+\begin{corollary}[任意のFrobenius持上げ]\label{cor:ams-brauer-any-frobenius}
+$R_B$から$p$-torsion-freeな環$D$へ任意の係数変更を行い、
+$D$上のFrobenius持上げ$\sigma$を一つ取る。$c_m=B_m/\tau$とすると
+\[
+ c_{pm}\equiv\sigma(c_m)\pmod{p^{1+v_p(m)}D}\qquad(m\ge1).
+\]
+\end{corollary}
+\begin{proof}
+今度は$E$の整性により$V(t)\in1+ptD[[t]]$なので、
+$\log V\in ptD_{(p)}[[t]]$である。$t^{pm}$の係数は
+$(c_{pm}-\sigma(c_m))/m$であり、
+$D/p^jD=D_{(p)}/p^jD_{(p)}$より結論を得る。
+\end{proof}
+
+\begin{corollary}[$p$-典型座標]\label{cor:ams-brauer-typical}
+$D=R_B\otimes\Z_{(p)}$で、同じ形式群の接写像が恒等の座標変換
+$t=\gamma_p(u)$を
+\[
+ E(\gamma_p(u))=\exp\left(\sum_{j\ge0}\frac{B_{p^j}}{\tau}
+                                      \frac{u^{p^j}}{p^j}\right)
+\]
+によって定められる。この座標での対数は
+$\sum_{j\ge0}B_{p^j}u^{p^j}/p^j$である。
+\end{corollary}
+\begin{proof}
+右辺を$U$と書く。上の合同式により
+$\log(U^p/U^\sigma(u^p))\in puD[[u]]$であり、
+$p^j/j!\in p\Z_{(p)}$（$j\ge1$）からこの比は$1\bmod p$である。
+従って定理\ref{thm:ams-brauer-period}の係数の帰納法の最後の段を
+全次数で用いて$U\in1+uD[[u]]$を得る。一次係数は$E$と等しい。
+$E-1$の合成逆を$U-1$に施し、有理化して対数を取ればよい。
+\end{proof}
+
+\begin{corollary}[高さ一と周期標構]\label{cor:ams-brauer-hasse}
+各素数$p$で$Y_A$の全幾何学的標数$p$ファイバーはordinaryである。
+$\Omega_W$に双対な基底に対するHasse係数は
+\[
+ \operatorname{Ha}_p=B_p\bmod p
+ =\sum_{j=0}^{p-1}\operatorname{CT} L^j\bmod p
+ =\tau^{1-p}\bmod p .
+\]
+特に$p=2,3,5$で$1$、$p=7$で$1+4G_6$であり、
+$\Omega_W/\tau$に双対な基底では全ての$p$で$1$となる。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:hasse-coefficient}で$(-1)^{p-1}=1\bmod p$を使う。
+二項展開と上の$s=1$の合同から表示式を得る。
+十単項式のうち十三係数に関する全次数が六以下のものは
+次数六の$G_6$だけで、係数は$6!/(3!2!1!)=60$である。
+基底を$\tau\xi_Y$に替えると半線型性により係数は$\tau^{p-1}$倍される。
+乗法群の$p$倍写像は標数$p$で高さ一である。
+\end{proof}
+
+ここでの切断は十三係数での全次数についてであり、鏡写像の代入より前に行う。
+この部分は滑らかなトーリック周囲空間での
+\cite[Theorem~1.2, (2.14)--(2.15)]{HLYY}の現象と同じである。
+さらに$\tau^{p-1}B_p$は代入前から整で$1\bmod p$だから、
+整数鏡写像の代入後も同じである。これは
+\cite[Conjecture~2]{CEM}の周期とHasse係数の合同を、
+本稿の標構と多変数の代入について与える。一般のCalabi--Yau族や
+保型形式のFourier展開に関する主張は含まない。
+
+\paragraph{階数一のFrobenius.}
+$A$の$p$進完備化はNoetherで$p$-torsion-freeである。
+定理\ref{thm:ams-full-monomial-open}により$\sigma$は局所化とその完備化に延びる。
+式\eqref{eq:ams-brauer-coordinate}は\cite[(1.2)--(1.3)]{ZhangFormal}の
+$J$に対する形式群則を与える。従って同文献のTheorem~2.14の仮定を満たし、
+形式Brauer群の標数$p$還元の共変Dieudonn\'e結晶には、Frobeniusが
+$(\tau/\sigma(\tau))\sigma$となる基底がある。その基底を$\tau$倍すれば
+作用は$\sigma$となる。これは形式Brauer群についての結果であり、
+原始階数十二の結晶やFukaya圏のcyclotomic Frobeniusの比較を含まない。
+また、形式中心で用いたのは補助的な超曲面の冪零係数コホモロジーであり、
+局所化した$A$を中心へ特殊化していない。

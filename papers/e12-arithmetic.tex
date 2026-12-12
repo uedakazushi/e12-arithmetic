@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月12日\quad v0.37}
+\author{}\date{2026年12月13日\quad v0.39}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -89,6 +89,12 @@ Greene--Plesserの閉変形座標とWeierstrass係数をresidueを保って明�
 両端で同じ次数付き球面を使うとき、補助因子の変更と
 相対Kähler形式の局所Moser移送はこの条件を満たす。
 判別式による局所化は全単項式の逆転に一致し、有限個の細分で同時に比較を選べる。
+この開集合上で負巡回open--closedの整係数比較を与え、
+十二標識で切り出す原始階数十二の濾過付き加群と対を幾何側で同定する。
+接続の比較定理を入力として、積の微分でこの部分を生成し、
+整数平行移動格子と全素数の$p$曲率を計算する。
+さらにこの鏡の形式Brauer群に基本周期で規格化された整乗法座標を与える。
+二十一係数の平滑開集合では、各正標数で高さの判定を六つの係数に帰着する。
 全係数商の$E_{12}$中心における接複体を計算し、
 最小$A_\infty$模型の幾何学的重みがHochschild内部次数の負の半分であることを明示する。
 整数Serre周期と巡回作用の全冪のtraceにより、
@@ -229,6 +235,36 @@ smallなHodge平坦座標との比較に必要な基礎論は
 補題\ref{lem:ams-central-cap}では相対類零の一入力と二入力の円板を用いて、
 共通の球面の移送における積分traceの符号を比較する。
 補正前の関手の一つの絶対符号については幾何的な数値評価を残す。
+
+\paragraph{整数係数の算術的実現.}
+\cite[\S\S5--7]{GSCyclic25}の鎖とホモトピーを出発点とし、
+定理\ref{thm:ams-integral-negative}では正の挿入・局所化・完備化を区別して
+負巡回複体を整数上で縮約する。接続には同文献Theorem~7.10を用い、
+そのv1の表示上の問題を\S\ref{subsec:ams-integral-cyclic}で述べる。
+\cite[Theorem~1.1]{AntieauCyclic}の幾何側の濾過に対し、
+標識の$K_0$行列と二つの評価写像によって中間部分を分離する。
+定理\ref{thm:ams-hp-middle}で原始de Rham加群の濾過と対を得るのに
+Todd類の平方根を整係数で仮定しない。
+定理\ref{thm:ams-primitive-connection}と系\ref{cor:ams-period-all}では
+一次・二次微分から同じ階数十二を生成し、順序付き周期の全成分を求める。
+\cite[Theorem~0.1]{TuBModel24}の解析的比較からこの整比較の
+幾何的Gauss--Manin接続に関する水平性を直ちに推論することはできない。
+命題\ref{prop:ams-gm-jet-test}では、その差を整数上の二十一個の
+自己準同型として定義し、複素点上の一次変形に判定を帰着する。
+
+形式群の超曲面公式と単位根の合同には\cite{VlasenkoHW,ZhangFormal}がある。
+定理\ref{thm:ams-brauer-period}は重み付き模型と境界解消で座標を合わせ、
+基本周期で指定された乗法群への同型を全素数で同時に与える。
+命題\ref{prop:ams-hasse-products}はそのHasse作用を有限な合成で回収する。
+定理\ref{thm:ams-height-jets}と命題\ref{prop:ams-height-examples}では
+高さによる層別化\cite{vdGK}について、鏡の開集合を越えて全素数で働く
+六係数の判定と微分公式を与え、標数二・三・五・七で高さ一から六までの
+各点と接方向を具体的に求める。
+命題\ref{prop:ams-horizontal-frobenius}は原始格子上の水平な候補に残る
+自由度を決める。cyclotomic Frobeniusとその候補の同定、
+またBetti単周とFourier座標の比較は未解決である。
+
+
 補題\ref{lem:ams-gp-weierstrass-bridge}と
 系\ref{cor:ams-integral-modular-evaluation}は、閉変形座標の具体化を通じて
 この整Hodge環から既知の整mirror基礎環への評価準同型を構成する。
@@ -3445,6 +3481,14 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-cone-descent}
 \input{sections/ams-geometric-transport}
 \input{sections/ams-framed-integral-hms}
+\input{sections/ams-integral-cyclic}
+\input{sections/ams-primitive}
+\input{sections/ams-hp-middle}
+\input{sections/ams-cyclic-periods}
+\input{sections/ams-formal-brauer}
+\input{sections/ams-categorical-arithmetic}
+\input{sections/ams-height-strata}
+\input{sections/ams-connection-test}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -16694,14 +16738,14 @@ Corollary~5.10, Proposition~7.1, Definition~7.11, Lemma~7.28, \S\S7.1, 7.6, 8--9
 N. Sheridan, \emph{Formulae in noncommutative Hodge theory},
 \url{https://arxiv.org/abs/1510.03795v3}.
 確認箇所：Theorem~3.32, Corollary~4.13, Definitions~5.1, 5.19,
-Propositions~5.20--5.22, 5.24, Appendix~B.
+Propositions~5.20--5.22, 5.24, 5.34--5.36, Appendix~B.
 
 \bibitem[GS25]{GSCyclic25}
 Sheel Ganatra and Nick Sheridan,
 \emph{The cyclic open--closed map and variations of Hodge structures},
 arXiv:2511.04498v1 (2025).
 \url{https://arxiv.org/abs/2511.04498}.
-確認箇所：\S\S1.2, 1.5, 2.4, 2.6, 4, 6--7, Theorems~1.9--1.16, Remark~1.18.
+確認箇所：\S\S1.2, 1.5, 2.3--2.6, 4--7, Theorems~1.9--1.16, Remark~1.18.
 
 \bibitem[She25]{SheridanBig25}
 Nick Sheridan,
@@ -16711,6 +16755,40 @@ arXiv:2511.01656v1 (2025).
 確認箇所：\S\S1.1--1.5, 2.5--2.9, 4.1--4.4, 4.6--4.8, 5.4--5.6,
 Definitions~1.4, 4.2--4.4, Lemmas~4.12--4.13, 4.17--4.18,
 Theorems~1.12--1.14, 5.8--5.10, (7), (28), Appendix~C.5.
+
+\bibitem[Ant18]{AntieauCyclic}
+Benjamin Antieau,
+\emph{Periodic cyclic homology and derived de Rham cohomology},
+arXiv:1808.05246v1 (2018).
+\url{https://arxiv.org/abs/1808.05246v1}.
+確認箇所：Theorem~1.1(a)--(c)、\S3、特に Definition~3.1 と Lemma~3.2。
+
+\bibitem[HSS17]{HSSCharacter}
+Marc Hoyois, Sarah Scherotzke and Nicolò Sibilla,
+\emph{Higher traces, noncommutative motives, and the categorified Chern character},
+arXiv:1511.03589v3 (2017).
+\url{https://arxiv.org/abs/1511.03589v3}.
+確認箇所：Corollary~6.11、Remark~6.12 の円周同変 trace と $K$ 理論。
+
+\bibitem[Lie23]{LiedtkeK3Hodge}
+Christian Liedtke,
+\emph{Lectures on supersingular K3 surfaces and the crystalline Torelli theorem},
+arXiv:1403.2538v4 (2023).
+\url{https://arxiv.org/abs/1403.2538v4}.
+確認箇所：Propositions~2.4--2.5, 6.17, Exercise~6.18。
+
+
+\bibitem[Vla15]{VlasenkoHW}
+M. Vlasenko,
+\emph{Explicit $p$-adic unit-root formulas for hypersurfaces},
+\url{https://arxiv.org/abs/1501.04280v1} (2015).
+確認箇所：\S1, (1.1)--(1.3), Theorem~1(ii).
+\bibitem[Zha20]{ZhangFormal}
+D. Zhang,
+\emph{On Vlasenko's formal group laws},
+\url{https://arxiv.org/abs/2009.10512v1} (2020).
+確認箇所：Remark~0.2, (1.2)--(1.3), Lemma~1.13, Corollary~1.17,
+(2.1), Theorem~2.14.
 
 \bibitem[Tu24]{TuBModel24}
 Junwu Tu,
@@ -16765,7 +16843,7 @@ A. Huang, B. Lian, S.-T. Yau and C. Yu,
 \emph{Hasse--Witt matrices, unit roots and period integrals},
 arXiv:1801.01189v1 (2018).
 \url{https://arxiv.org/abs/1801.01189}.
-確認箇所：Corollaries 2.3, 2.5, Remark 2.6.
+確認箇所：Theorem 1.2, Corollaries 2.3, 2.5, Remark 2.6, (2.14)--(2.15).
 \bibitem[CEM]{CEM}
 J. Cao, M. Elmi and H. Movasati,
 \emph{Hasse--Witt invariants of Calabi--Yau varieties},
@@ -16778,7 +16856,7 @@ G. van der Geer and T. Katsura,
 J. Eur. Math. Soc. 2 (2000), 259--290.
 DOI: 10.1007/s100970000021.
 \url{https://ems.press/content/serial-article-files/31479}.
-確認箇所：Theorem 5.1, Corollary 5.2.
+確認箇所：Theorem 5.1, Corollary 5.2, \S14（偏極次数の仮定を含む）。
 \bibitem[MP]{MP}
 K. Madapusi Pera,
 \emph{The Tate conjecture for K3 surfaces in odd characteristic},
@@ -17171,7 +17249,7 @@ European Mathematical Society, 2006, 151--190.
 \url{https://doi.org/10.4171/022-2/8}.
 \url{https://arxiv.org/abs/math/0601185}.
 確認箇所：\S2.1の任意可換基底、\S5.3とTheorem~5.2(a),(b)のmixed Morita不変性。
-標識関手の復元には\S4.3の射影Hom・分裂単位を持つ$A_\infty$関手模型と
+加法性には\S5.1、標識関手の復元にはTheorem~4.5の平坦な源に対する双加群模型と
 Theorem~4.6の直和を保つ関手のMorita表示を用いる。
 2021年7月24日付訂正も確認し、Lemma~3.10直後の逆命題は使用しない。
 \url{https://webusers.imj-prg.fr/~bernhard.keller/publ/KellerCorrDGCategories.pdf}.

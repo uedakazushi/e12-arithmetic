@@ -25,28 +25,36 @@ $H^0P\Rightarrow H^0Q$は、quasi-functorの自然変換へ持ち上がり、
 特に持上げはhomotopyまで一意で、通常の自然同型を持ち上げたものは自然同型である。
 \end{lemma}
 \begin{proof}
-$\mathcal A$を次数零のdg圏とみなす。
-射影性と単位の分裂により、quasi-functorとその自然変換を
-strictly unitalな$A_\infty$模型で計算できる
-\cite[\S4.3]{KellerDGCategories}。
-自然変換のarity $r$の成分は、$r$個の通常射のテンソル積から
-標的Hom複体への次数$-r$の写像である。
-arity零では与えられた対象上の射の閉代表を選ぶ。
-arity一の方程式の障害は通常Hom上の自然性により零である。
-arity $r\ge2$の方程式の右辺は、既に構成した低arity成分と
-$A_\infty$恒等式によって次数$1-r$の閉写像となる。
-入力のテンソル積が射影であり、標的のこの負次数のcohomologyは零なので、
-方程式を解く次数$-r$の成分を選べる。
-
-二つの持上げの差にも同じ帰納を適用する。
-arity零の差は通常Homで零なのでhomotopyを選べ、
-それより上のhomotopyの方程式は標的の負次数cohomologyの消滅により解ける。
-さらに負次数の自然変換の閉元も同様に境界となる。
-従って指定した通常の自然変換に対する持上げはhomotopyまで一意であり、
-その持上げ空間の正のhomotopy群も零となる。
-各arityでは有限個の合成しか用いず、全arityを持つ自然変換は成分ごとに定まるので、
-無限和の収束や一様有限arity上界を仮定していない。
-通常の自然同型の場合、その逆も持ち上げ、合成の一意性から逆自然同型を得る。
+標的を$\mathcal T$とし、$P,Q$を右$\mathcal T$加群に値を取る
+$\mathcal A$上の双加群として表す
+\cite[Theorem~4.5]{KellerDGCategories}。
+$\mathcal A$のHomは$D$平坦なので、双加群の導来圏を通常の
+$\mathcal A^{\mathrm{op}}\otimes_D\mathcal T$の右加群で計算できる。
+$\mathbf a=(a_0,\ldots,a_r)$に対し
+$V_{\mathbf a}=\mathcal A(a_{r-1},a_r)\otimes_D\cdots
+\otimes_D\mathcal A(a_0,a_1)$とし、$r=0$では$V_{\mathbf a}=D$とする。
+$P$のbar分解の第$r$項は
+\[
+ \bigoplus_{\mathbf a}
+ \mathcal A(a_r,-)\otimes_D V_{\mathbf a}\otimes_D P(a_0)
+\]
+である。各対象で評価すると単位を挿入する余分な退化写像により
+増大付き単体対象が分裂するので、導来幾何学的実現は$P$である。
+自由加群の随伴とHomの射影性から、$P$から$Q$へのmapping spaceは
+次の余単体空間の極限となる。
+\[
+ [r]\longmapsto
+ \prod_{\mathbf a}
+ \operatorname{Map}_{\mathrm D(D)}
+ \bigl(V_{\mathbf a},
+ \mathrm R\operatorname{Hom}_{\mathcal T}(P(a_0),Q(a_r))\bigr).
+\]
+$V_{\mathbf a}$は射影で、標的複体の負次数cohomologyは零だから、
+各空間は離散的である。離散空間の極限は集合の極限であり、
+余単体集合の極限は次数零から一への二つの余面写像の等化子である。
+この二写像は通常の射への前合成と後合成なので、
+等化子は$H^0P\Rightarrow H^0Q$の通常の自然変換の集合に一致する。
+従って各持上げ空間は可縮であり、自然同型の場合は逆も同様に持ち上がる。
 \end{proof}
 
 \begin{lemma}[次数付き加群からの導来localization]

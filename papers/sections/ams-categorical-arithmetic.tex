@@ -1,0 +1,104 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{有限個の積によるHasse作用と水平な半線型写像の分類}
+\label{subsec:ams-categorical-arithmetic}
+
+\begin{proposition}[標識からのHasse作用の計算法]\label{prop:ams-hasse-products}
+系\ref{cor:marked-k3-integral-equivalence}の圏側の対象を取り、
+定理\ref{thm:marked-twelve-flag-reconstruction}の列を四十三項で切る。
+その通常Homと合成から、各標数$p$で
+$V_{\mathrm{prim}}/L^0 V_{\mathrm{prim}}$のFrobeniusを次の有限計算で得られる。
+ここで$L^0 V_{\mathrm{prim}}$は$L^0$との交わりである。
+\end{proposition}
+\begin{proof}
+局所的に$w_i:M_i\to M_{i+1}$を次数一の基底とする。
+$d=6,14,21$の順に、$\operatorname{Hom}(M_1,M_{1+d})$で
+既に選んだ元の積の張る部分を法とした基底を一つずつ取り、$x,y,z$とする。
+長さ$d$の矢$a_i$を
+\[
+ a_{i+1}w_i=w_{i+d}a_i\qquad(1\le i\le42-d)
+\]
+でずらす。式\eqref{eq:marked-finite-hom}の座標で各$w_i$は$w$の単元倍なので、
+対象の自動同型で全て$w$に揃う。$w$倍は単射だから各解は一意に存在し、
+合成の順序も問わない。各段の商が直線であることも、重み四十二未満に
+関係がないことから従う。全重み四十二の単項式の合成を並べ、
+\[
+ D[w,x,y,z]_{42}\longrightarrow\operatorname{Hom}(M_1,M_{43})
+\]
+の核の基底$W'$を取る。$z^2$の係数を一にできる。
+得た環は復元された切断環である。入力が$A_\infty$模型なら、
+評価のfiberは有限なtwisted complexとその直和因子で作り、
+合成には構造写像$\mu^{2+\sum j_i}$に各twistを$j_i$個挿入した和を使う。
+有限上三角な表示では各$j_i$がその表示の長さで抑えられる。
+直和因子ではこの合成を冪等元で挟む。
+従って元の十二対象のbinary積だけでは失われる変形係数を読むことができる。
+
+定理\ref{thm:ams-hp-middle}で商は$H^2(\mathcal O_Y)$に同定される。
+実際、境界十類は$F^1$にあり、その射影を引いてもこの商は変わらない。
+$W'$の完全列で$1/(wxyz)$に対応する基底を$\xi'$とする。
+このとき求める写像は
+\begin{equation}\label{eq:ams-hasse-products}
+ d\,\xi'\longmapsto d^p [(wxyz)^{p-1}](W')^{p-1}\,\xi'.
+\end{equation}
+命題\ref{prop:hasse-coefficient}の\v{C}ech計算は
+係数環上でも自由な最高項一つへの計算であり、解消との比較は
+定理\ref{thm:ams-brauer-period}と同じである。
+$W'$が標準形と違っても三角座標変換と単元倍なので同じ計算ができる。
+基底を$c\xi'$に替えると係数は$c^{p-1}$倍になる。
+復元同型の自然性と構造層の$p$乗の自然性により、局所計算は降下する。
+これは復元した可換環を経由する公式であり、元の射の$p$回合成を
+Frobeniusと解釈していない。
+\end{proof}
+
+同じ窓から形式群の係数も、$1+tW'/(wxyz)$の積を
+定理\ref{thm:ams-brauer-period}の連結同型で計算すれば各有限次数で得られる。
+標数$p$で単に有理対数を還元することはできない。特にNovikov開集合では
+原始標構の双対基底で式\eqref{eq:ams-hasse-products}の係数は一となる。
+この計算を一般の標識付き対象での高さ一の主張に拡張することはできない。
+
+\paragraph{原始部分のFrobeniusに残る自由度.}
+$D_p=\varprojlim_j A/p^jA$とし、$\sigma(r^v)=r^{pv}$とする。
+以下は定理\ref{thm:ams-primitive-connection}の接続模型上の計算である。
+$f,M_X,e$の順の格子を$D_p$に延長して$V_p$とし、
+$\mathcal F^2=D_pf,\ \mathcal F^1=D_pf+M_X\otimes D_p,\ \mathcal F^0=V_p$
+と置く。
+
+\begin{proposition}[水平な候補の分類]\label{prop:ams-horizontal-frobenius}
+$V_p$上の$\sigma$半線型写像$\mathcal B$に、全対数方向の水平性
+$\nabla_\lambda\mathcal B=p\mathcal B\nabla_\lambda$、
+$b(\mathcal Bx,\mathcal By)=p^2\sigma b(x,y)$、
+$\mathcal B f\in p^2V_p$および規格化
+$\mathcal B e=e$を課すと、解はちょうど
+\[
+ \mathcal B=n_d\,\operatorname{diag}(p^2,p\,1_{M_X},1)\,\sigma,
+ \qquad d\in M_X\otimes\Z_p
+\]
+である。いずれも$\mathcal B(\mathcal F^i)\subset p^iV_p$で、
+$p^{-i}\mathcal B(\mathcal F^i)$は合わせて$V_p$を生成する。
+\end{proposition}
+\begin{proof}
+行列を$B$と書く。各$p^j$商で、単項式による局所化後の級数の係数を
+全指数について読める。従って$D_p$は係数列の集合
+$\prod_v\Z_p$に加法的に単射する。各商で分母の指数を一様に取る必要はない。
+$D_\lambda\sigma=p\sigma D_\lambda$より
+\[
+ D_\lambda B=N_\lambda B-pB N_\lambda .
+\]
+右辺の行列作用素は可換な二つの三乗零作用素の差で、五乗零である。
+指数$v\ne0$には$\langle\lambda,v\rangle\ne0$となる方向を使うと、
+その係数は非零整数の五乗で消えるので零である。従って$B$は定数である。
+
+$B f=p^2(af+d+ce)$と書く。$e$との対より$a=1$、自己対より
+$c=-d^2/2$である。$p=2$でも偶格子と$\Z_2$の無捩れ性でこれは一意である。
+$N_\lambda B=p B N_\lambda$を$f$に適用すると
+$B l_\lambda=p(l_\lambda-(l_\lambda,d)e)$を得る。これで全列が決まり、
+逆に表示式は水平で対の条件も満たす。各列から指定した$p$冪を外せば
+整可逆な$n_d$が残る。
+\end{proof}
+
+ここで$\mathcal B e=e$は単位根の規格化を課した条件である。
+最下商の標数$p$の情報だけからこの等式を仮定なしに導いたわけではない。
+さらに最上直線を保つことを課すと$d=0$になるが、水平性と上の整除だけでは
+十個の定数が残る。いずれの条件も$TC^-$、$TP$のcyclotomic Frobeniusについて
+ここで証明したものではない。
+\texttt{verify\_e12\_log\_connection.py}では双対辺と格子の関係、
+十三方向の平行移動および六素数での行列の恒等式を検算する。
