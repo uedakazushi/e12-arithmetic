@@ -20,7 +20,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の整Hodge環と標数七の不変式}
-\author{}\date{2026年12月12日\quad v0.23}
+\author{}\date{2026年12月12日\quad v0.24}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -87,8 +87,10 @@ $\mathbf Z[A_6]\otimes\mathbf Z[A_2]$のdegree two自明拡大と同定する。
 係数商の接複体からHochschild複体への整数chain mapを明示する。
 全十次元座標群をこのdg族へ整数多項式で厳密に持ち上げ、
 群法則に関するcocycle恒等式と、係数商へのdg族の降下を証明する。
-一方、比較写像の各接成分での同型性と、選んだ最小$A_\infty$模型での
-具体的なcoherent比較は未証明である。
+剰余体安定化の全次数シフトと剛直な切断加群からアフィン座標環を復元し、
+自然な接比較が全整数上で擬同型であることを示す。
+正重み最小変形の古典的な形式的versalityも従う。
+選んだ最小$A_\infty$模型での具体的なcoherentなgauge groupoid比較は未完成である。
 基本周期によるframe変更は全整数上で整であり、
 楕円境界への自然な制限は全重みで古典的な整数モジュラー形式を与える。
 その像は$\mathbf Z[c_4,\Delta]\oplus
@@ -152,7 +154,10 @@ Koszul factorizationの基底変換は既知の手法
 \cite[\S3.3, Definition~3.7とp.~3050の行操作]{RasmussenKR}である。
 ここではこの手法を普遍十二対象族に適用し、任意基底環上の斉次性と
 全座標群に関する厳密なcocycleを具体的に確認する。
-各接成分での同型性、選んだ最小$A_\infty$模型でのcoherent比較、
+定理\ref{thm:ams-natural-tangent-isomorphism}で自然な接比較の全整数同型を証明し、
+系\ref{cor:ams-formal-versality}で古典的な正重み最小変形のversalityを得る。
+既知のLUの標数零の比較と異なり、dual number基底上の切断加群を使う。
+選んだ最小$A_\infty$模型でのcoherentなgauge groupoid比較と
 全族HMSは別の未解決問題である。
 $HH^3$が既に標数零でも非零となるため、比較するmoduli問題の切断を明示する。
 命題\ref{prop:ams-period-normalized-evaluation}は、周期によるframe変更後も
@@ -1960,7 +1965,8 @@ $7$倍写像の同じ二項複体が現れることを示す。
 定理\ref{thm:ams-hh-all-negative-internal}で全負内部次数まで計算し、
 \S\ref{subsec:ams-natural-integral-comparison}で整数matrix factorizationに由来する
 一次比較射を構成する。
-その各ブロックでの同型性、高次bracketと全gaugeの比較は未解決である。
+各ブロックでの同型性は定理\ref{thm:ams-natural-tangent-isomorphism}で証明する。
+高次bracketと全gaugeの比較は別の課題である。
 $HH^1$とhomotopyを割る前のraw gauge stabilizerの区別も
 注意\ref{rem:ams-hh-weight-three-scope}に記す。
 
@@ -2275,7 +2281,8 @@ $\times2,\times3,\times2,\times7$を、固定した整数代数のHochschild複�
 全重みの抽象的な複体は次小節で決定する。
 整数matrix factorizationからの一次比較射は
 \S\ref{subsec:ams-natural-integral-comparison}で構成する。
-その同型性、高次の障害とgaugeの比較、および全族HMSは別の課題である。
+その同型性は定理\ref{thm:ams-natural-tangent-isomorphism}で証明する。
+高次の障害とgaugeの比較、および全族HMSは別の課題である。
 特に、有限接データの同型から二つの形式moduli問題の同値を結論しない。
 また$HH^1$は$\ker(d:CC^1\to CC^2)$を$d(CC^0)$で割ったものである。
 従って、$A_\infty$ homotopyを割る前のraw gauge groupoidの
@@ -2506,7 +2513,8 @@ $HH^1(\mathcal A)_{<0}=0$であり、$HH^2$の負内部次数は次の表で尽�
 三つの$\times3$、一つの$\times7$という係数側の接複体と一致する。
 正確には、係数側接複体と
 $\tau_{\le0}(CC^\bullet(\mathcal A)_{<0}[2])$の抽象的同型型が一致する。
-ここでは自然な比較射が同型になるとは主張しない。
+自然な比較射については定理\ref{thm:ams-natural-tangent-isomorphism}で
+別途その同型性を証明する。
 \end{corollary}
 \begin{proof}
 式\eqref{eq:ams-hh-all-q}から
@@ -3013,7 +3021,8 @@ $[\mathbf Z\{6\}\xrightarrow7\mathbf Z\{6\}]$から
 $CC^\bullet(\mathcal A)_{-12}[2]$への導来圏内の射を与える。
 ただし、その$\mathbf Z/7$上の作用が単元倍であることは、
 この恒等式だけからは従わない。
-その非零性・単元性は、既知の循環gap証明書とこの明示的な射を照合する次の計算である。
+その非零性・単元性は定理\ref{thm:ams-natural-tangent-isomorphism}で、
+切断加群による座標環復元を用いて証明する。
 
 \begin{proposition}[重み六は真の長方形部分圏では検出できない]
 \label{prop:ams-weight-six-rectangle-vanishing}
@@ -3160,7 +3169,8 @@ $(1-h\delta)^{-1}$などの級数は$\mathfrak m$進に収束する。
 $d$項演算の係数重みは$(d-2)/2$となる。
 この構成の具体的なtree係数と、構成済みの厳密なdg降下データを
 選んだ最小模型へ移した際のcoherenceは別の検証事項である。
-この段落を、比較射の微分が同型であることや全形式moduli問題の同値の主張としない。
+この形式族の構成だけから比較射の微分の同型や全形式moduli問題の同値は従わない。
+前者は定理\ref{thm:ams-natural-tangent-isomorphism}で別途証明する。
 
 なお\cite[Theorem~1.1]{UedaHyperplane}の仮定は
 $W=W_0+x_0g$かつ$g\in x_0P$である。
@@ -3176,6 +3186,8 @@ $CC^\bullet(\mathcal A)[2]$全体の導来同値を目標にしない。
 classicalまたは切断した変形問題の比較と、
 導来幾何側を指定した上での比較は別の問題である。
 \end{remark}
+
+\input{sections/ams-tangent}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -16318,6 +16330,16 @@ $B_{\mathrm{SO}}/C_{\mathrm{char}}$の非零性を推定したりはしない。
 \end{remark}
 
 \begin{thebibliography}{GHHPS}
+\bibitem[BJ]{BerghJorgensenMF}
+P.~A.~Bergh and D.~A.~Jorgensen,
+\textit{Complete intersections and equivalences with categories of matrix factorizations},
+\href{https://arxiv.org/abs/1509.04204}{arXiv:1509.04204}, Theorem~3.4.
+
+\bibitem[Bu]{BuchweitzTate}
+R.-O.~Buchweitz, \textit{Maximal Cohen--Macaulay Modules and Tate Cohomology},
+Mathematical Surveys and Monographs 262, American Mathematical Society, 2021,
+Theorem~4.4.1, \href{https://doi.org/10.1090/surv/262}{DOI:10.1090/surv/262}.
+
 \bibitem[Achter]{Achter}
 Jeffrey D. Achter,
 \emph{Arithmetic occult period maps},
