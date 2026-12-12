@@ -1,0 +1,323 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{一つの素数での桁上がりと対数平均}
+\label{subsec:ams-carry-graph}
+
+素数 $\ell$ を一つ固定する。ここでは $\ell=2$ を除外しない。
+定理\ref{thm:ams-moment}の $F,\mathbf y,V,S,D_m$ を用い、
+定理\ref{thm:ams-denominator}と同じく $r^u=\mathbf y^{L(u)}$ と書く。
+以下の有限グラフは $h$ に依存しない。
+有理関数の対角級数に対する桁ごとの処理については
+\cite[Theorem~2.1, Algorithm~2]{RowlandYassawi}を参照。
+ここでの対数には分母が現れるため、固定した素数冪で全係数を
+先に還元することはできない。多項係数の単元部分の合同と
+対数微分を組み合わせて、桁上がりに応じた付値の下界を伝播させる。
+
+状態を $s=(m,\delta)$ と書き、初期状態を $o=(0,0)$ とする。
+$w\in\{0,\ldots,\ell-1\}^I$ に対し $m+V(w)$ の全成分が
+$\ell$ で割れるときに辺 $s\xrightarrow{w}t=(m',\delta')$ を引く。ただし
+\[
+ m'=\frac{m+V(w)}{\ell},\qquad
+ \delta'_i=\left\lfloor\frac{\delta_i+n_i(w)}{\ell}\right\rfloor ,
+ \qquad |\delta'|=\sum_i\delta'_i .
+\]
+初期状態から到達できる状態だけを残す。
+$\|m\|_\infty\le\sum_q\|v_q\|_\infty$、$0\le\delta_i<|I_i|$ が
+保たれるのでグラフは有限である。
+初期値 $a=0$ から各辺を通るたびに
+\begin{equation}\label{eq:ams-carry-cost}
+ a\longmapsto\max(0,a+|\delta'|-1)
+\end{equation}
+と更新する。各状態で到達値の最小値だけを記録すればよい。
+更新は単調で、各状態で有限の値を得た後に狭義に減少できるのは
+有限回だから、全ての最小値が計算できる。
+
+最小値零の状態から一本の辺で到達する $(m,0)$ のうち、
+$m\ne0$ となる $m$ 全体を $S_\ell$ とする。
+すると $S_\ell\subset S$ である。実際、長さ $k$ の道に沿った桁を
+下から並べた指数を $u=\sum_{j=0}^{k-1}\ell^j w_j$ とすれば、
+終点で $V(u)=\ell^k m$、$\lfloor n_i(u)/\ell^k\rfloor=\delta_i$
+である。従って $\delta=0$ なら $m\in(1-\ell^{-k})\Delta$ である。
+
+\begin{theorem}[固定素数における判定]\label{thm:ams-carry-graph}
+$R=\mathbf Z_\ell[[\mathbf y]]$ と置く。
+定理\ref{thm:ams-moment}の任意の $h$ に対し
+\[
+ \exp(T_0/P_0)\in R
+ \quad\Longleftrightarrow\quad
+ D_m\in\ell R\quad(m\in S_\ell).
+\]
+特に、全ての $h$ に対する $\ell$ 進整性は
+$S_\ell=\varnothing$ と同値であり、有限回で判定できる。
+個々の $h$ に対する右辺は級数の全係数についての条件である。
+\end{theorem}
+\begin{proof}
+補助変数があるときはその変数について $F$ が独立なので、
+桁抽出の際に $F^{-1}$ 側の指数は常に零とする。
+$B=T_0/P_0$、$W=B-\ell^{-1}B^\sigma$、$H=\log h-B$ と置き、
+各状態について
+\[
+ g_s=\frac{x^m\prod_i\delta_i!}{\prod_i(1-f_i)^{1+\delta_i}},
+ \quad Q_s=\operatorname{CT} g_s,\quad
+ U_s=\operatorname{CT}(g_s H),\qquad
+ g_s=\sum_{b\ge0} A_\delta(b)x^{m+V(b)}\mathbf y^{L(b)}
+\]
+とする。ここで $A_\delta(b)=\prod_i(\delta_i+n_i(b))!/\prod_q b_q!$ である。
+$U_o=0$ であり、$U_{(m,0)}=D_m/P_0$ となる。
+
+まず辺 $s\xrightarrow{w}t$ について
+\[
+ A_\delta(w+\ell b)=
+       \ell^{|\delta'|} A_{\delta'}(b)\,\rho(b)
+\]
+と書くと、$\rho(b)$ は $\ell$ 進単元であり
+\begin{equation}\label{eq:ams-carry-unit}
+ b\equiv b'\pmod{\ell^k}
+ \quad\Longrightarrow\quad
+ \rho(b)\equiv\rho(b')\pmod{\ell^{k+1}}\qquad(k\ge0)
+\end{equation}
+を満たす。実際、$J(n)=\prod_{1\le j\le n,\ \ell\nmid j}j$ として
+階乗から $\ell$ の倍数を除くと
+\[
+ \rho(b)=\frac{\prod_i J(\delta_i+n_i(w)+\ell n_i(b))}
+                   {\prod_q J(w_q+\ell b_q)} .
+\]
+引数の $\ell^{k+1}$ ごとの増加による乗数は
+法 $\ell^{k+1}$ で常に $J(\ell^{k+1})$ に等しく、
+分子・分母で増分の総和が等しいので相殺する。
+
+
+この辺に対し $g_t$ の $b$ の項に $\rho(b)$ を掛けた級数を
+$g_{s,w}^*$、$U_{s,w}^*=\operatorname{CT}(g_{s,w}^* H)$ と置く。
+$\Phi=\log h-\ell^{-1}\log h^\sigma(x^\ell)$ は整であり、
+\begin{equation}\label{eq:ams-carry-rec}
+ \ell U_s=\ell\operatorname{CT}(g_s\Phi)-\ell Q_s W
+       +\sum_{s\xrightarrow{w}t}
+              \mathbf y^{L(w)}\ell^{|\delta'|}
+                   (U_{s,w}^*)^\sigma .
+\end{equation}
+実際、$H=\Phi-W+\ell^{-1}H^\sigma(x^\ell)$ の最後の項で
+$g_s$ の指数を $w+\ell b$ に分ける。
+$x$ の定数項が生じ得るのは辺の条件を満たすときだけである。
+$L$ は整数格子の自己同型なので、異なる辺からの寄与は
+$\mathbf y$ の指数が法 $\ell$ で異なる。
+変数変換後に $L(w)$ のある成分が $\ell$ 以上でもこの議論は変わらない。
+
+次の点が対数の分母を扱う鍵である。
+$E=\exp B$ が全次数 $N$ まで整なら、任意の $|\alpha|\le N$ に対し
+ある単元 $u_\alpha$ があって
+\begin{equation}\label{eq:ams-carry-compare}
+ [\mathbf y^\alpha]U_{s,w}^*
+      -u_\alpha [\mathbf y^\alpha]U_t\in\ell\mathbf Z_\ell
+\end{equation}
+となる。実際、各 $y_j\partial_{y_j}H$ は $h,E$ の対数微分の差だから
+その次数まで整である。従って $\beta\ne0$ に対して、
+$\ell^k$ が $\beta$ の全成分を割る最大の $\ell$ 冪なら
+$\ell^k[\mathbf y^\beta]H$ は整である。
+$\rho$ は式\eqref{eq:ams-carry-unit}により $\mathbf Z_\ell^I$ に
+連続に延びる。$\alpha$ から補助変数の成分を除いたものを
+$\alpha_0$ とし、$u_\alpha=\rho(L^{-1}\alpha_0)$ と取る。
+$\mathbf y^\alpha$ に寄与する $\beta=\alpha-L(b)\ne0$ ごとに
+$\rho(b)-u_\alpha$ は $\ell^{k+1}$ で割れるから、主張が従う。
+$\beta=0$ の項は $H$ の定数項が零なので現れない。
+
+必要性を示す。$E$ が整なら $W$ は整である。
+更新値 $a$ で到達した状態では $U_s\in\ell^{-a}R$ となることを
+道の長さで帰納的に示す。初期状態では明らかである。
+式\eqref{eq:ams-carry-rec}で辺ごとの指数が区別できるので
+$U_{s,w}^*\in\ell^{1-a-|\delta'|}R$ となる。
+$1-a-|\delta'|\le1$ だから式\eqref{eq:ams-carry-compare}により
+$U_t$ も同じ下界を満たす。これは更新後の主張を含み、
+特に $a=0$、$\delta'=0$ なら $U_t\in\ell R$ である。
+
+十分性を示す。$E$ が非整なら、$W$ の最初の非整次数を $N$ とする。
+定理\ref{thm:ams-ct-log}の最後の帰納法により、
+$E$ は次数 $N-1$ まで整であり、式\eqref{eq:ams-carry-compare}は
+その範囲で使える。
+式\eqref{eq:ams-carry-rec}を $s=o$ に適用する。
+$Q_o$ は整単元なので、右辺の和には次数 $N$ で付値が零以下の項がある。
+従ってある辺 $o\xrightarrow{w}t$ について、
+$U_{o,w}^*$ に次数 $N$ 未満で付値 $-|\delta'|$ 以下の係数があり、
+式\eqref{eq:ams-carry-compare}により $U_t$ も同じ性質を持つ。
+
+一般に更新値 $a$ の状態で $U_s$ に次数 $N$ 未満かつ
+付値 $-a-1$ 以下の係数があれば、同じ式の左辺の付値は
+$-a$ 以下である。この次数では $W$ は整なので、ある辺によって
+さらに低い次数で $U_t$ に付値 $-a-|\delta'|$ 以下の係数が得られる。
+初回も含め $a+|\delta'|-1\ge0$ ならこれは更新後の同じ性質を与える。
+$a=|\delta'|=0$ なら $U_t$ のある係数の付値が零以下であり、
+$t=o$ は不可能だから $t=(m,0)$、$m\in S_\ell$ で仮定に反する。
+正の次数は無限には減らせず $U_t$ は全て定数項零なので、矛盾する。
+
+最後に $m\in S_\ell$ なら任意の一変数 $y_j$ で $h=1-y_jx^{-m}$ とすれば、
+$P_m$ の定数項は零なので $[y_j]D_m=-1$ となる。これで普遍的な場合の逆も従う。
+\end{proof}
+
+\begin{corollary}[任意の素数での最初の非整次数]\label{cor:ams-carry-first}
+$D_m$ で付値が零以下となる係数の最低全次数を $d_\ell(m)$ とする。
+全ての係数が $\ell$ で割り切れるときは $+\infty$ とする。
+初期状態からの長さ $k\ge1$ の道で、最後の辺の直前の更新値が零、
+終点が $(m,0)$、$m\ne0$ となるもの全てにわたって
+\[
+ r_\ell=\min\left\{
+ \sum_{j=0}^{k-1}\ell^j |L(w_j)|+\ell^k d_\ell(m)
+ \right\}
+\]
+と置く。これが $E$ の最初の非整次数である。空集合の最小値は $+\infty$ とする。
+\end{corollary}
+\begin{proof}
+右辺の一つの有限値まで $E$ が整なら $W$ も同じ次数まで整である。
+必要性の帰納法の各段で上界 $N$ を
+$\lfloor(N-|L(w_j)|)/\ell\rfloor$ に下げれば、
+最後に $U_{(m,0)}$ が $d_\ell(m)$ 次まで $\ell$ で割れることになり矛盾する。
+逆に $E$ の最初の非整次数を $N<\infty$ とすると、
+$W$ の最初の非整次数も $N$ である。
+実際、整な切断の $\ell$ 乗と Frobenius 代入の比に対し対数を取る方向と、
+定理\ref{thm:ams-ct-log}末尾の帰納法はいずれも全次数の切断と両立する。
+十分性の証明で得た道に沿い、各段で選んだ係数の次数を $N_j$、
+$N_0=N$ とする。式\eqref{eq:ams-carry-rec}から
+$N_j=|L(w_j)|+\ell N_{j+1}$ である。
+最後の係数は $U_{(m,0)}$ の付値零以下の係数だから
+$d_\ell(m)\le N_k$ となる。従って逆の不等式も得た。
+\end{proof}
+
+\begin{corollary}[普遍的な整性が残る素数の有限決定]
+\label{cor:ams-carry-finite}
+定理\ref{thm:ams-moment}の配置が非 Fano なら、
+全ての $h$ に対する整性が残る素数の集合を有限回で決定できる。
+\end{corollary}
+\begin{proof}
+非零の $m\in S$ を一つ選び、定理\ref{thm:ams-moment}の証明の
+$\xi$ を有理数で取る。$V$ の整数右逆行列 $J_0$ を選び、
+$C$ を $J_0V$ の各行の絶対値和の最大値とする。
+\[
+ w=\lfloor\ell\xi\rfloor+
+          J_0(\ell m-V\lfloor\ell\xi\rfloor)
+\]
+とすれば補正の各成分の絶対値は $C$ 以下である。
+従って全ての $q,i$ について
+$\ell\xi_q>C$、$\ell(1-n_i(\xi))>|I_i|C$ なら、
+$V(w)=\ell m$、$w\ge0$、$n_i(w)<\ell$ であり、
+初期状態から一歩で $m\in S_\ell$ が分かる。
+残る有限個の素数についてはグラフを計算すればよい。
+\end{proof}
+
+一つの $h$ で $D_m$ の非零係数が既知なら、
+上の不等式を満たさない素数と、その係数の分子を割る素数を除き
+非整であることも従う。ただし残った素数について
+$D_m\in\ell R$ を常に有限回で判定できるとは主張しない。
+
+\begin{corollary}[任意に多くの例外素数]\label{cor:ams-many-exceptions}
+与えられた有限個の素数の全てで、任意の $h$ の対数平均の指数が整となる
+非 Fano の一ブロック配置が存在する。
+しかも負成分を含む場合と除く場合の双方について、
+ある固定した鏡写像の成分が十分大きい全素数で非整になる。
+\end{corollary}
+\begin{proof}
+$k\ge2$ とし $\mathbf Z^k$ の標準基底と
+$v=-e_1-\cdots-e_{k-1}-(k+1)e_k$ を一ブロックとする。
+関係の正の生成元は $(1,\ldots,1,k+1,1)$ である。
+内部格子点は $0,-e_k$ のみである。
+実際、内部格子点を列の非負結合で係数和一未満となるように表し、
+$v$ の係数を $\theta$ とすると、最初の $k-1$ 座標は絶対値一未満なので
+零であり、対応する基底の係数は全て $\theta$ である。
+最後の座標を $-j$ とすれば $j\ge0$ であり、
+$(k+1)\theta\ge j$、$(2k+1)\theta-j<1$ より $j\le1$ となる。
+$j=1$ は $\theta=1/(k+1)$ で実現する。
+
+$\ell\le k/2$ とする。グラフの任意の道で $m$ の最初の $k-1$ 座標は
+常に零であり、$w$ の対応する桁は $v$ の桁に等しい。
+従って $v$ の桁が正なら $n_1(w)\ge k$、$\delta'\ge2$ となり、
+更新後の値は一以上である。
+もし $-e_k\in S_\ell$ なら、その証明となる道で最後に $v$ の桁が
+正となった辺を取る。その後、$\delta'=0$ となる最初の辺までは
+更新値が下がらない。この辺が最後の辺なら直前の値が零でない。
+またこの辺の終点は $(0,0)$ または $(-e_k,0)$ だから、
+以後 $v$ の桁が零のままでは次の一歩で $(0,0)$ に戻り、
+そこを離れられない。いずれも矛盾する。
+よって $S_\ell=\varnothing$ であり、$k$ を十分大きくすればよい。
+
+一方、文字 $p$ を $e_k$ 以外に取った非負関係の補正では
+$[r_k]D_{-e_k}=1$ なので、定理\ref{thm:ams-moment}により
+十分大きい全ての素数で非整となる。
+関係格子の階数が一で正の関係があるため $K_p^-$ は空であり、
+真の補正因子も同じである。
+\end{proof}
+
+\begin{example}[例外素数がちょうど $2,3$ となる配置]
+\label{exa:ams-carry-235}
+三次元で一ブロックの列を
+\[
+ e_1,\quad e_2,\quad e_3,\quad -e_1-2e_2-5e_3
+\]
+とする。正の関係の生成元は $u=(1,2,5,1)$ である。
+全ての $h$ に対する整性が成り立つ素数の集合も、
+二つの鏡写像の各成分ごとに整性が成り立つ素数の集合も、
+正確に $\{2,3\}$ である。
+
+$\ell=2,3$ では次の表が有限な証明書を与える。
+状態の $m$ の第一成分は零である。
+表では残る二成分と $\delta$ を記し、更新値の下界を与える。
+\[
+\begin{array}{c|rrrrrrrrrrrrrr}
+ m_2&-1&-1&-1&-1&-1&-1&-1&0&0&0&0&0&0&0\\
+ m_3&-4&-4&-3&-3&-3&-2&-2&-2&-2&-1&-1&-1&0&0\\
+ \delta&2&3&1&2&3&1&2&1&2&0&1&2&0&1\\ \hline
+ \ell=2&1&3&0&1&3&0&1&1&4&0&0&2&0&0\\
+ \ell=3&2&3&2&1&3&2&2&1&2&1&1&1&0&1
+\end{array}
+\]
+検算には各列の $0\le b<\ell$ に対して
+$w=(b,(2b-m_2)\bmod\ell,(5b-m_3)\bmod\ell,b)$ のみを使う。
+辺の終点は表に含まれ、各下界に式\eqref{eq:ams-carry-cost}を
+適用した値は終点の下界以上である。
+さらに $(0,0,-1)$ と $\delta'=0$ に至る全ての辺の始点では
+下界が一以上である。これで $S_2=S_3=\varnothing$ が分かる。
+
+$\ell\ge5$ では $-e_3\in S_\ell$ である。
+$\ell/5\le b<2\ell/9$ なる整数があれば、
+初期状態から $w=(b,2b,5b-\ell,b)$ の一歩でよい。
+区間の長さは $\ell/45$ であり、$45$ 未満でこの方法が使えない素数も
+次の二歩でよい。
+\[
+\begin{array}{c|c|c}
+ \ell & w_0 & w_1\\\hline
+ 7 &(3,6,1,3)&(1,2,0,1)\\
+11 &(3,6,4,3)&(2,4,0,2)\\
+13 &(8,3,1,8)&(2,5,0,2)\\
+17 &(7,14,1,7)&(3,6,0,3)\\
+31 &(7,14,4,7)&(6,12,0,6)
+\end{array}
+\]
+$p\ne3$ の非負関係の補正では $[r_3]D_{-e_3}=1$ である。
+$p=3$ では $[r^{u+e_3}]D_{-e_3}=382$、
+$[r^{2u+e_3}]D_{-e_3}=6097956$ であり、最大公約数は二である。
+ここで指数側の $e_3$ は四文字の第三の単位ベクトルである。
+実際 $c_{j,b}=(9j+b)!/(j!^2(2j)!(5j+b)!)$、
+$H_{j,b}=\mathsf h_{9j+b}-\mathsf h_{5j+b}$ とすれば、
+$[r^{nu+e_3}]D_{-e_3}$ は
+$\sum_{j=0}^n c_{j,0}c_{n-j,1}(H_{n-j,1}-H_{j,0})$ である。
+従って定理\ref{thm:ams-carry-graph}が全ての成分に適用できる。
+この例でも $K_p^-$ は空である。
+\end{example}
+
+例\ref{exa:ams-carry-235}で元の $r$ による非負関係の補正を使う。
+内部格子点は $0,-e_3$ に尽きる。実際、四列の係数和を一未満とし
+第四列の係数を $\theta$ とすると、第一座標が零なので第一列の係数も
+$\theta$ となる。従って $2\theta<1$ より第二座標は零であり、
+第二列の係数は $2\theta$ である。$4\theta<1$ より第三座標は
+零か負一に限る。上で用いた最初の二係数から、
+$\ell=5,7,11,13,17,31$ に対する $d_\ell(-e_3)$ は第三成分で十、
+他では一となる。系\ref{cor:ams-carry-first}を用いると次を得る。
+\[
+\begin{array}{c|rrrrrr}
+\ell&5&7&11&13&17&31\\ \hline
+r_\ell\quad(p\ne3)&9&90&225&306&522&1737\\
+r_\ell\quad(p=3)&54&531&1314&1827&3123&10386
+\end{array}
+\]
+再現には \texttt{verify\_e12\_mirror\_carry.py} を使う。
+道の長さを固定し、同じ状態と更新値に達する道では
+$\sum_j\ell^j|w_j|$ の最小値だけを残す。
+既知の上界に $\ell^k d_\ell(-e_3)$ が達したら長さ $k$ 以上は不要である。
+また $r^u$ の一変数で直接指数化し、第三成分は五十九次、
+他は百九十三次まで照合した。表の次数はこの変数の次数の九倍である。

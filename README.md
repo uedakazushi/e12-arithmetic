@@ -1,10 +1,10 @@
 # E12の標識付き圏・K3モジュライと算術的鏡映対称性
 
-2026-12-13 / v0.42
+2026-12-13 / v0.43
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
-[主稿](papers/e12-arithmetic.tex) と独立短稿 [正規化した定数項と鏡写像の整性](papers/mirror-map-integrality.tex) は公開研究草稿で、いずれも未投稿。短稿は主稿 §§3.58–3.62 の [証明](papers/sections/ams-ct-integral.tex)、[§§3.78–3.79](papers/sections/ams-denominator.tex) と書誌を共有する。Bleau–Sheridan の予想 A(1)・B の証明を提示し、A(2) は一ブロックまたは反射的 Minkowski 和で証明、一般の Fano 配置には対数係数 −2 の反例を与える。さらに Adolphson–Sperber 予想6.3の証明と、非 Fano も含めた成分ごとの整性の有限判定を与える。特別な負指数を動かした逆と、十分大きい各素数での非整係数の最初の次数・分母の増大・収束半径を示す。独立査読と網羅的な先行性確認は未了。
+[主稿](papers/e12-arithmetic.tex) と独立短稿 [正規化した定数項と鏡写像の整性](papers/mirror-map-integrality.tex) は公開研究草稿で、いずれも未投稿。短稿は主稿 §§3.58–3.62 の [証明](papers/sections/ams-ct-integral.tex)、[§§3.78–3.79](papers/sections/ams-denominator.tex)、[§3.86](papers/sections/ams-carry-graph.tex) と書誌を共有する。Bleau–Sheridan の予想 A(1)・B の証明を提示し、A(2) は一ブロックまたは反射的 Minkowski 和で証明、一般の Fano 配置には対数係数 −2 の反例を与える。さらに Adolphson–Sperber 予想6.3の証明と、非 Fano も含めた成分ごとの整性の有限判定を与える。特別な負指数を動かした逆と、十分大きい各素数での非整係数の最初の次数・分母の増大・収束半径を示す。固定した素数でも全ての対数に対する整性を有限グラフで判定し、個別の対数では級数の合同条件を得る。例3.318では各成分が整となる素数がちょうど2と3である。独立査読と網羅的な先行性確認は未了。
 
 ## 研究目標と再開
 
@@ -30,7 +30,8 @@
 
 - **混合複体と因子作用**。[§3.64](papers/sections/ams-mixed-lift.tex) は指定した負巡回比較を誘導する導来圏での一意性と、全素数での水平な一次持上げを与える。[§3.66](papers/sections/ams-cap-test.tex) は一つの方向の二度の cap 作用に閉変数の同定を帰着。[§3.67](papers/sections/ams-morse-divisor.tex) の別証は通常の円板理論を入力として区間族の相対正則性と貼り合わせを扱う。[§3.77](papers/sections/ams-cardy-ordinary.tex) には通常の対を得る別の区間族を示した。解析入力の独立監査は継続。
 - **結晶 Frobenius**。[定理3.265](papers/sections/ams-crystalline-frobenius.tex) は十の反射と定数項から閉変数と指定鏡の p 進完備基底で、幾何側の原始行列 diag(p²,pI₁₀,1) を決定。系3.266 は持上げを変えた場合の式も与える。[§3.75](papers/sections/ams-nygaard.tex) で相対 Nygaard の各段を求めた。[§3.76](papers/sections/ams-cyclotomic.tex) で鏡を標数 p の完全環に引き戻した後の原始 TC⁻・TP の比較と絶対 THH の cyclotomic 加群としての分解を与えた。次数 −2 では整結晶作用、次数 0 の F/p には整除条件がある。
-- **接続と鎖**。[§3.72](papers/sections/ams-pd-words.tex) は十二対象の語に分割冪で平行移動を構成。[§3.73](papers/sections/ams-pd-crystal.tex) はコホモロジーと収縮した鎖代表の p 進収束を扱う。[定理3.299](papers/sections/ams-oc-obstruction.tex) は原始部分の負巡回 OC の水平性を一つの一次係数の消滅に帰着し、水平な補正を構成する。未補正の係数を円板から直接求める問題は残る。
+- **接続と鎖**。[§3.72](papers/sections/ams-pd-words.tex) は十二対象の語に分割冪で平行移動を構成。[§3.73](papers/sections/ams-pd-crystal.tex) はコホモロジーと収縮した鎖代表の p 進収束を扱う。[定理3.299](papers/sections/ams-oc-obstruction.tex) は原始部分の負巡回 OC の水平性を一つの一次係数の消滅に帰着し、水平な補正を構成する。[定理3.300](papers/sections/ams-oc-words.tex) は通常の OC・対・因子作用と十二標識を入力に、負巡回円板を使わず全二十四列で水平な比較を作る。未補正の計数との同定は [一点](papers/sections/ams-oc-scalar.tex) と [閉曲面](papers/sections/ams-oc-surface.tex) への出力の三族に関する追加仮定の下で得る。二節点の貼り合わせ・符号・継続と、[球面による別証](papers/sections/ams-oc-small.tex) の相対摂動を引き続き監査する。
+- **固定格子と交叉**。[§3.85](papers/sections/ams-cyclotomic-pairing.tex) は完全な標数 p の基底で射影直線により係数を規格化し、固定格子の対を求める。[§3.84](papers/sections/ams-supersingular-special.tex) は全係数側の非被約超特異部分で直線束の同時持上げを線型化し、球面加群の一次障害と Euler 数から次元・長さを求める。
 - **超特異層**。[定理3.276](papers/sections/ams-height-local.tex) は二十一係数側で全 p 倍係数のイデアルが六本で生成されることと完備局所形を与える。標数7の Artin 不変量5の例で横断長は16。
 - **境界と局所変形**。[§§3.68–3.69](papers/sections/ams-siegel.tex) で整 Siegel 作用素の像、判別式の指数30と31の Fourier–Jacobi 係数を決定。[§3.71](papers/sections/ams-special.tex) は直線束に対応する球面対象の持上げを加群演算で検出し、指定した局所枝の方程式を形式 Brauer 群の乗法で与える。
 - **十本の単純根**。[§3.63](papers/sections/ams-simple-walls.tex) で $K_+$ の自由基底を決めた。他の単純根変数を零にすると $x=t/(1+t)^2$、最低項で割った判別式は $1-4x$、正規化した重み252の形式は $1-t$ となる。全ての積指数の曲線計数による説明は残る。
@@ -174,7 +175,7 @@ Kは代数閉包後に長さ5の単一Jordan blockの線形α7商となる。ter
 
 鏡写像については mirror_cartier と mirror_integrality の二本を実行した。前者は六素数の Cartier 合同を次数55まで検算し、E12 の十三成分は変換後の次数8まで確認した。負指数を含む 1,161 項があり、非整な対数係数は88個、指数化後の非零・非定数係数は 1,155 個で全て整数。三ブロックの反例は次数14まで検算した。後者は二ブロックの定数項と階乗式を一変数の次数16まで照合し、Weyl ベクトルと単純根に沿う十通り各三点で、整数の終結式を用いて判別式の比を法101で確認した。既存の mirror_boundary も通過した。
 
-v0.42 で Python 26本と C++ 1本の有限検算が通過した。次の3本では標数7の四次小行列式 4、E8 正根120本・楕円周期の Wronskian と積入力を次数20まで、非整な例の分母を97以下の全25素数で検査した。
+v0.43 で Python 28本と C++ 1本の有限検算が通過した。次の3本では標数7の四次小行列式 4、E8 正根120本・楕円周期の Wronskian と積入力を次数20まで、非整な例の分母を97以下の全25素数で検査した。
 
 ```bash
 .venv/bin/python -B scripts/verify_e12_seven_artin.py
@@ -182,7 +183,7 @@ v0.42 で Python 26本と C++ 1本の有限検算が通過した。次の3本で
 .venv/bin/python -B scripts/verify_e12_mirror_defect.py
 ```
 
-さらに次の5本で、非分裂二次空間の極大全等方部分空間と横断長、2 から 19 までの素数で Nygaard の列・円周の骨格の長さ、22 変数の平行移動と対、非整係数の付値と特別な負指数を検算した。最後の二本は有理数の厳密計算で、それぞれ一変数の次数380と37まで。円板の計数やスペクトルの同値そのものを計算したものではない。
+さらに次の7本で、非分裂二次空間の極大全等方部分空間と横断長、2 から 19 までの素数で Nygaard の列・円周の骨格の長さ、22 変数の平行移動と対、非整係数の付値と特別な負指数を検算した。mirror_denominator と mirror_exponent は有理数の厳密計算で、それぞれ一変数の次数380と37まで。supersingular_special は標数3・5・7の交叉長を商環で照合。mirror_carry は例3.318の70遷移と係数を確認し、最初の非整次数を第三成分は一変数で59次、他は193次まで直接展開と照合。oc_obstruction は22成分の復元と三角行列の逆も検証する。円板の計数やスペクトルの同値そのものは検証範囲に含まない。
 
 ```bash
 .venv/bin/python -B scripts/verify_e12_supersingular.py
@@ -190,6 +191,8 @@ v0.42 で Python 26本と C++ 1本の有限検算が通過した。次の3本で
 .venv/bin/python -B scripts/verify_e12_oc_obstruction.py
 .venv/bin/python -B scripts/verify_e12_mirror_denominator.py
 .venv/bin/python -B scripts/verify_e12_mirror_exponent.py
+.venv/bin/python -B scripts/verify_e12_supersingular_special.py
+.venv/bin/python -B scripts/verify_e12_mirror_carry.py
 ```
 
 他は鏡写像の3本、次の13本、角領域・標数2の Python 検算、標数7の C++ 検算である。C++ は C++17、最適化 O3、assert 有効で行い、第六段の 16,428,883 項の和は法 117649 で零。角の六通りの順序の検算は摂動の存在証明を含まない。
@@ -256,7 +259,7 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 `python scripts/verify_e12_integral_mckay.py` には既存の実行PASSがある。n=2,3,7のtoric chart・単項式Hom、1772個の有限単項式Čech複体と30個の符号配置、全12 chartのcluster syzygy 24本、臨界代数の中心関係を整数演算で検算した。さらに独立21係数の方程式から偏微分を生成し、a61,a40,a30,a60のpivot −1,−1,+1,−1による三角消去と元の全四式への再代入を確認した。これは生成性・大域Morita同値・原始CY類保存・判別因子の全域同定の形式証明ではない。全次数の単項式計算、大域化、cyclic一意性は本文の構造証明による。旧大規模計算は今回は再実行していない。
 
-v0.42 は LuaLaTeX・latexmk で主稿419頁、短稿16頁と SyncTeX を生成。最終ログで警告・参照切れ・overfull/underfull・欠字なし。TeX ソース56個、label 784個、書誌キー112件を確認。主稿194–232頁と短稿全頁を縮小表示で点検した。PDF の SHA-256 は主稿 `79c88dd402ae9872050a773ae5c98c15bde3778d44abbfcbec6d0c3763852dca`、短稿 `1f2be87e5c60476e835d31ce140fbfaf8e73b410fddbdc5c6af86c2cf3f0bb7e`。作業用ディレクトリの日本語 TeX 環境で `bash scripts/setup_codex.sh --check` と VS Code 設定の確認、レシピ相当の `latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex` を実行した。VS Code UI と形式証明器は未使用。生成物は Git で追跡しない。
+v0.43 は LuaLaTeX・latexmk で主稿443頁、短稿20頁と SyncTeX を生成。最終ログで警告・参照切れ・overfull/underfull・欠字なし。TeX ソース63個、label 822個、書誌キー116件を確認。主稿224–255頁と短稿全頁を縮小表示で点検した。PDF の SHA-256 は主稿 `e90f4ffb7026640136818208b8ea74dfac2a1caa177eb7ced017b3005bf1bd66`、短稿 `077cf860bc05a7b3b97c78969226ed3d1aeff09a469d7957ca1915ba05fe3925`。作業用ディレクトリの日本語 TeX 環境で `bash scripts/setup_codex.sh --check` と VS Code 設定の確認、レシピ相当の `latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex` を実行した。VS Code UI と形式証明器は未使用。生成物は Git で追跡しない。
 
 
 ## 再現

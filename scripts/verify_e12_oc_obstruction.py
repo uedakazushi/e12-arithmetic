@@ -41,3 +41,35 @@ if __name__ == "__main__":
     assert (move * pt)[1:23, :] == c
     assert form.det() in (1, -1)
     print("rank 24: integral translation, pairing, inverse and (0,1) derivative OK")
+
+    # Model M=U+E8(-1) and its orthogonal complement in H^2 explicitly.
+    gram = diag(hyperbolic, roots[:8, :8], hyperbolic, roots)
+    assert gram.det() in (-1, 1) and gram[:10, :10].det() == -1
+    m, n = eye(22)[:, 0], eye(22)[:, 1]
+    shift = translation(gram, c)
+
+    def anomaly(direction):
+        mult = zeros(24)
+        mult[1:23, 0] = direction
+        mult[23, 1:23] = direction.T * gram
+        delta = mult * shift - shift * mult
+        assert delta[0, 0].expand() == -(direction.T * gram * c)[0].expand()
+        middle = delta[1:23, 1:23]
+        assert (middle.T * gram + gram * middle).expand() == zeros(22)
+        assert (middle - (direction*c.T - c*direction.T)*gram).expand() == zeros(22)
+        return middle
+
+    recovered = n*(n.T*gram*anomaly(m)*m)[0] - anomaly(n)*m
+    assert (recovered - c).expand() == zeros(22, 1)
+    print("reconstructed all 22 coefficients from a single HH input and two directions")
+
+    # General triangular correction, with no pairing hypothesis.
+    u, d = symbols("u d")
+    l1, l2 = zeros(24), zeros(24)
+    l1[0, 1:23] = Matrix(symbols("a0:22")).T
+    l1[1:23, 23] = c
+    l2[0, 23] = d
+    model = eye(24) + u*l1 + u**2*l2
+    inverse = eye(24) - u*l1 + u**2*(l1*l1-l2)
+    assert (model*inverse - eye(24)).expand() == zeros(24)
+    print("normalized horizontal lift: inverse over the integer polynomial ring OK")

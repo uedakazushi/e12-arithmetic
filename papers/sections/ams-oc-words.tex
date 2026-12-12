@@ -1,0 +1,155 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{通常の語からの水平な持上げと一次の検出}
+\label{subsec:ams-oc-words}
+
+定理\ref{thm:ams-monoid-hms}の指定部分圏を用いる。
+通常の $\mathrm{OC}$ の擬同型、対、因子作用を入力とする。
+命題\ref{prop:ams-cardy-primitive}、
+系\ref{cor:ams-cardy-pairing}、系\ref{cor:ams-morse-higgs}の
+通常の円板の方法でもよい。符号は前小節に合わせる。
+$C=C^{\mathrm{nu}}$ とし、$O:(C,b)\to H_A[2]$ を
+その通常の写像の鎖代表とする。通常の語だけで代表を与えた場合にも
+$C$ に延長できる。実際、通常の語による商は
+\S\ref{subsec:ams-integral-cyclic}で見たように非輪状で、
+長さ濾過により K 射影的だから可縮である。
+従って次数ごとの延長の障害をこの商の Hom 複体で消せる。
+
+$U_\gamma=O(\operatorname{ch}(S_\gamma))$ とし、
+$U$ をこの十二列の写像とする。以下の第一の構成では、
+巡回の円板計数もその対の定理も入力しない。
+\begin{theorem}[通常の比較の水平な持上げ]\label{thm:ams-horizontal-oc-words}
+$U$ は $A^+$ 上で定義され、定数項 $U^0$ は
+$(\Z^{12},-G)\to M_X^\perp$ の整等長同型となる。
+$H_A$ 上 $M_X^\perp$ にだけ $U^0 U^{-1}$ で作用し、
+他の成分で恒等である写像を $S$ とする。
+$SO$ を定数項とする濾過ホモトピー同値
+\[
+ Q_{\mathrm h}:(C[[u]],b+uB)\longrightarrow(H_A[[u]][2],0)
+\]
+で $T_\lambda$ と $uD_\lambda-N_\lambda$ を鎖ホモトピーまで絡め、
+$z\mapsto1$、$w_\gamma\mapsto U^0_\gamma$ を誘導するものがある。
+この条件で濾過ホモトピーまで一意であり、周期次数零で
+対角評価の負を $v\cdot v'-rt'-tr'$ に移す。
+$O$ 自身の水平な持上げがある必要十分条件は $U=U^0$ である。
+\end{theorem}
+\begin{proof}
+$z$ は $O(z\bmod u)=1$ で決める。
+補題\ref{lem:ams-hp-two-filtrations}から負巡回ホモロジーには
+$u$ 捩れがなく、次数 $-2$ では持上げは一意である。
+$V(l_\lambda)=-T_\lambda z$、$t=T_\alpha T_\beta z$ と書く。
+定理\ref{thm:ams-horizontal}、系\ref{cor:ams-intrinsic-frame}、
+および対象関手での自然性から、
+\begin{equation}\label{eq:ams-oc-words-frame}
+ T_\lambda z=-V(l_\lambda),\quad
+ T_\lambda V(m)=-(l_\lambda,m)t,\quad
+ T_\lambda t=T_\lambda w_\gamma=0 .
+\end{equation}
+ここで $m\in M_X$ は定数とする。
+指定した同値に沿う接続の比較は
+定理\ref{thm:ams-one-descendant}の証明冒頭と同様、
+\cite[Theorem~3.32, Corollary~4.13]{SheridanFormulae}でよい。
+幾何側での対と原始射影には定理\ref{thm:ams-hp-middle}を使う。
+
+通常の因子作用 $OP_\lambda=-N_\lambda O$ をホモロジー上で使うと、
+$z,V(m),t$ の還元の像は $1,m,\mathrm{pt}$ である。
+通常の対により $U$ は $M_X^\perp$ に入り、Gram 行列は $-G$ となる。
+式\eqref{eq:ams-twelve-k-window}によれば各列は指定 lift の単位の
+長さ零の像の整数和である。各単位は $A^+$ 上で取れる。
+実際、正の挿入後の自己 Hom は有限自由で、中央のコホモロジーは
+零次と二次に自由階数一ずつである。中央の収縮を各有限商で順に持ち上げると、
+奇数次がないためこの二つの生成元に移した微分は零である。
+積の単位となるよう零次生成元を調整するには
+中央で一となる乗法係数を逆転すればよい。
+通常の円板の各係数も正の挿入後 $A^+$ に属する。
+$A^+\to A$ が単射なので直交性と Gram 行列の等式に定数項を取れる。
+単模性と階数の一致で $U^0$ も $U$ も等長同型となる。
+ここで局所化後の環に増大写像を仮定しなかった。
+
+$p=SO$ と書く。$p$ のサイクルへの切断 $i$ を選び、
+$\ker p$ を縮めて $bh+hb=1-ip$、$hi=ph=0$ とする。
+これは $C$ の K 射影性と次数ごとの分裂で可能である。
+次の式は各 $u$ 次数で有限である。
+\[
+ p^-=\sum_{j\ge0}u^j p_j,\qquad p_0=p,\qquad p_{j+1}=-p_jBh .
+\]
+実際 $p_j B i=0$ は偶奇から従う。
+$p_jb=-p_{j-1}B$ と $B^2=0$ より $p_jBb=0$ なので
+$p_{j+1}b=-p_jB$ を得る。これで鎖写像となり、
+定数項の錐の縮約を幾何級数で延長すると濾過ホモトピー同値である。
+
+$H_A[[u]][2]$ の $1,m,\mathrm{pt},U^0_\gamma$ をこの順に
+$z,V(m),t,w_\gamma$ に送るホモロジーへの線型写像を $J$ とする。
+$L=H(p^-)J$ は定数項が恒等であり、次数から
+$L=1+u L_1+u^2L_2$、$(L-1)^3=0$ である。
+従って
+\[
+ Q_{\mathrm h}=\big(1-uL_1+u^2(L_1^2-L_2)\big)p^-
+\]
+が所要の写像となる。行列を求めるためには $u^3$ を法として
+$bz_j=-Bz_{j-1}$ を解き、式\eqref{eq:ams-oc-words-frame}の
+作用素と標識の Chern 類を使えば足りる。
+$H(Q_{\mathrm h})J=1$ であり、$J$ は還元で同型だから同型である。
+$uz,V(m),u^{-1}t$ の対と標識上の対から等長性も従う。
+
+接続との交換子は線型で、式\eqref{eq:ams-oc-words-frame}により
+ホモロジー上零だから零ホモトピックである。
+同じ式により水平性と $z,w_\gamma$ の値だけで全列が決まり、
+濾過ホモトピーまでの一意性を得る。
+$O$ 自身を持ち上げる場合、標識列の水平性の $u$ 一次を
+$M_X^\perp$ に射影すると $D_\lambda U=0$ が必要である。
+全ての $\lambda$ を取れば整数係数では $U=U^0$ であり、逆も示した。
+各 $u^n$ 商の導来基底変換後に逆極限を取れば構成とホモトピーは保たれる。
+微分の共通核による必要性の証明を標数 $p$ で反復するわけではない。
+\end{proof}
+
+\paragraph{通常のサイクルでの検出.}
+次に $Q'$ を定理\ref{thm:ams-one-descendant}の幾何的な写像とし、
+$O=Q'_0$、$q=Q'_1$ と置く。$q b=-OB$ である。
+通常の因子作用から $OP_\lambda+N_\lambda O=h_\lambda b$ となる
+線型写像 $h_\lambda$ を選べる。
+実際、左辺はサイクル上零なので先の収縮を右に合成すればよい。
+\begin{proposition}[一次の差の鎖式]\label{prop:ams-oc-defect}
+次の写像は $b$ に関するホモロジー上で定まり、$h_\lambda$ に依存しない。
+\[
+ Z_\lambda=O R_\lambda-D_\lambda O+qP_\lambda+N_\lambda q-h_\lambda B.
+\]
+$O$ によって源を $H_A[2]$ と同一視すると、$l=l_\lambda$ に対して
+\begin{align*}
+ Z_\lambda(1)&=-(l,c)1,\\
+ Z_\lambda(m)&=l(c,m)-c(l,m) &&(m\in M_X),\\
+ Z_\lambda(U_\gamma)&=l(c,U_\gamma)-D_\lambda U_\gamma .
+\end{align*}
+特に一つの通常のサイクルと二方向の値で $c$ を復元できる。
+また $U$ の定数性の検査には $q$ は不要である。
+\end{proposition}
+\begin{proof}
+$\Delta=Q'T_\lambda-(uD_\lambda-N_\lambda)Q'$ と置く。
+これは線型な鎖写像で、$\Delta_0=h_\lambda b$ である。
+従って $\Delta-h_\lambda(b+uB)$ は $u$ で割れ、
+商の定数項が $Z_\lambda$ である。
+任意の通常のサイクルを負巡回に持ち上げてこの等式を使うと、
+$Z_\lambda$ はホモロジー上の $\Delta$ を $u$ で割った写像の還元となる。
+式\eqref{eq:ams-oc-normal}と式\eqref{eq:ams-oc-words-frame}を
+代入して三式を得る。
+
+$M_X$ の双曲平面から等方対 $m,n$、$(m,n)=1$ を取り、
+$l_\lambda=m,\ l_\mu=n$ とする。$O$ で $m$ に写る通常の代表だけで
+\[
+ c=n\,(n,Z_\lambda(m))-Z_\mu(m)
+\]
+となる。標識に対しては $O(x)=U_\gamma$ なる通常のサイクルを取ると
+$P_\lambda x=by$ と書ける。$\pi_\perp$ を $M_X^\perp$ への射影とすると
+\[
+ -D_\lambda U_\gamma=
+ \pi_\perp\big(O R_\lambda x-D_\lambda(Ox)-OB y-h_\lambda Bx\big).
+\]
+実際、$\pi_\perp N_\lambda=0$ と $qb=-OB$ を用いればよい。
+従ってこの検査には通常の写像の延長、$b,B$ と構造定数の微分で足りる。
+\end{proof}
+
+特に $H^0$ での $Z_\lambda(1)$ と、全 $H^2$ での
+$\pi_\perp Z_\lambda$ が零なら、$c=0,\ U=U^0$ である。
+前者で $c\perp M_X$、後者で $(l,m)=1$ を使って $c=0$ となり、
+残りの十二列で全ての $D_\lambda U$ が消えるからである。
+従って $Q'$ は $Q_{\mathrm h}$ と濾過ホモトピックである。
+これは $M_X$ への出力に対する巡回の因子公式を検査から外す。

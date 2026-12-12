@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.42}
+\author{}\date{2026年12月13日\quad v0.43}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -284,7 +284,16 @@ Todd類の平方根を整係数で仮定しない。
 コホモロジー上の $p$ 進収束と結晶比較を得る。
 定理\ref{thm:ams-one-descendant}は巡回の対と通常の因子公式を使い、
 原始部分の水平性を隣接二根に対する一つの $u^1$ 係数に帰着する。
-その値を用いた補正は接続比較を仮定せず構成できる。
+定理\ref{thm:ams-horizontal-oc-words}は通常の語から出発して、
+十二標識の定数項を使い、巡回の円板計数に依存せず水平な比較を作る。
+定理\ref{thm:ams-oc-low}ではさらに、出力を一点と補助因子を避ける
+閉曲面に限り、三族に関する解析と向きの仮定の下で未補正の写像と同定する。
+\cite[\S7]{GSCyclic25}の全次数の角領域の代わりに、
+一次までの円板族と、この族の単模格子を使う。
+別に\S\ref{subsec:ams-oc-spheres}では、\cite{KwonOh00}の
+単純円板への帰着と\cite{IvashkovichShevchishin99,FrauenfelderZehmisch15}の
+局所コンパクト性・除去可能性を用い、埋込み球面への制限を
+有限範囲で小さい摂動に移せる場合に Chern 類の像を直接求める。
 
 形式群の超曲面公式と単位根の合同には\cite{VlasenkoHW,ZhangFormal}がある。
 定理\ref{thm:ams-brauer-period}は重み付き模型と境界解消で座標を合わせ、
@@ -314,6 +323,13 @@ Nygaard の各段と法 $p^n$ の出力を求める。
 また定理\ref{thm:ams-height-local}では
 \cite{OgusHeight}の高さ層の方程式から、超特異点での完備局所環と
 六本の式が定める重複度を求める。
+定理\ref{thm:ams-special-linear}と系\ref{cor:ams-special-length}は、
+この非被約な部分の上で複数の直線束を持ち上げる方程式と交叉の長さを与える。
+系\ref{cor:ams-special-module-length}により、その数値には
+指定した球面加群の一次障害と Euler 数で足りる。
+被約成分とその生成点の非被約構造で持ち上がる格子の指数の比は $p^2$ となる。
+定理\ref{thm:ams-cyclotomic-pairing}では射影直線で
+$TP$ の係数を規格化し、標数二を含めて固定格子の整交点対を決める。
 
 トーリック鏡の正実周期、$\Gamma$ 格子と消滅サイクル、熱帯的な体積漸近には
 \cite[Theorems~5.7, 6.9--6.10, \S6.6]{IritaniPeriods}、
@@ -356,7 +372,10 @@ Hochschild作用から標構と閉変数を同時に決める。
 または Minkowski 和が反射的な場合に、関係格子の階数を問わず非負性を示す。
 一方、命題\ref{prop:ams-bs-negative}は一般の Fano 配置で同予想の反例を与える。
 系\ref{cor:ams-as-maps}は\cite[Conjecture~6.3]{ASLog} の特別な変数も扱う。
-さらに定理\ref{thm:ams-denominator}は最初の非整次数と分母の増大を決定する。
+さらに定理\ref{thm:ams-denominator}は十分大きい素数で最初の非整次数と分母の増大を決定する。
+定理\ref{thm:ams-carry-graph}と系\ref{cor:ams-carry-first}では、
+\cite{RowlandYassawi}の有理関数の対角級数に対する桁の方法と関連して、
+対数の分母を許す有限グラフを作り、小さい素数でも最初の非整次数を求める。
 系\ref{cor:ams-as-exponents}は生成格子に関する Fano 条件と非自明なブロックの
 指数 $-1$ を特別な対数解の整性で特徴付ける。
 定理\ref{thm:ams-moment}では、自由な指数による階乗比の整性
@@ -3606,6 +3625,13 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-cardy-ordinary}
 \input{sections/ams-denominator}
 \input{sections/ams-oc-obstruction}
+\input{sections/ams-oc-words}
+\input{sections/ams-oc-scalar}
+\input{sections/ams-oc-surface}
+\input{sections/ams-supersingular-special}
+\input{sections/ams-cyclotomic-pairing}
+\input{sections/ams-carry-graph}
+\input{sections/ams-oc-small}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -16817,7 +16843,7 @@ Akhil Mathew,
 \emph{Kaledin's degeneration theorem and topological Hochschild homology},
 arXiv:1710.09045v3 (2019).
 \url{https://arxiv.org/abs/1710.09045v3}.
-確認箇所：\S4.1、Lemma~4.3、Corollaries~4.4--4.5。
+確認箇所：Constructions~2.3, 2.5、Definition~2.11、\S4.1、Lemma~4.3、Corollaries~4.4--4.5。
 標数零の局所 Artin 環上 smooth proper な圏の絶対周期ホモロジーと閉ファイバー。
 
 \bibitem[Hoy18]{HoyoisCyclic}
@@ -17498,7 +17524,7 @@ B.~Bhatt, M.~Morrow and P.~Scholze,
 Publ. Math. Inst. Hautes \'Etudes Sci. 129 (2019), 199--310,
 \url{https://arxiv.org/abs/1802.03261v2}.
 参照箇所は Theorem~1.12, Lemmas~4.28, 4.30, Proposition~4.31,
-Propositions~6.2--6.3, Theorem~7.2, \S8.3.
+Propositions~6.2--6.3, Theorem~7.2, Definition~8.9, Theorems~8.14, 8.17, \S8.3.
 \bibitem[BS22]{BSPrisms}
 B.~Bhatt and P.~Scholze,
 \emph{Prisms and prismatic cohomology},
@@ -17519,5 +17545,20 @@ Thomas Nikolaus and Peter Scholze,
 Benjamin Antieau and Daniel Bragg,
 \emph{Derived invariants from topological Hochschild homology},
 \url{https://arxiv.org/abs/1906.12267v1}.
+\bibitem[KO00]{KwonOh00}
+D. Kwon and Y.-G. Oh,
+\emph{Structure of the image of (pseudo)-holomorphic discs with totally real
+boundary condition}, with an appendix by J.-P. Rosay,
+Comm. Anal. Geom. \textbf{8} (2000), no.~1, 31--82,
+\href{https://doi.org/10.4310/CAG.2000.v8.n1.a2}{doi:10.4310/CAG.2000.v8.n1.a2}.
+\bibitem[IS99]{IvashkovichShevchishin99}
+S. Ivashkovich and V. Shevchishin,
+\emph{Gromov compactness theorem for stable curves},
+\href{https://arxiv.org/abs/math/9903047v1}{arXiv:math/9903047v1} (1999).
+\bibitem[FZ15]{FrauenfelderZehmisch15}
+U. Frauenfelder and K. Zehmisch,
+\emph{Gromov compactness for holomorphic discs with totally real boundary conditions},
+\href{https://arxiv.org/abs/1403.6139v2}{arXiv:1403.6139v2} (2015).
+
 \end{thebibliography}
 \end{document}

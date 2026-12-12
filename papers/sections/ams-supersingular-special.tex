@@ -1,0 +1,237 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{超特異部分での直線束の同時持上げ}
+\label{subsec:ams-supersingular-special}
+
+定理\ref{thm:ams-local-special}の枝を、定理\ref{thm:ams-height-local}の
+六方程式で定まる非被約な超特異部分へ制限する。
+後者の記号を使い、$C=R/I_6$、$N=\operatorname{Pic}(Y_0)\cap M^\perp$と書く。
+$\lambda\in N$の直線束に対応する持上げ障害を$b_\lambda$とする。
+$C$上では$[p]=0$なので、障害は$N/pN$を通じて決まる。
+
+\begin{theorem}[指定した枝の線型方程式]\label{thm:ams-special-linear}
+定理\ref{thm:ams-height-local}の座標に対応して等長同型
+\[
+ \nu:(N/pN)/\operatorname{rad}(N/pN)\xrightarrow{\sim}U
+\]
+がある。$\Lambda\subset N$を部分群とし、その$U$での像を$T$とする。
+$T$の次元によらず$C$上で
+\[
+ (b_\lambda:\lambda\in\Lambda)=(B(Y,v):v\in T)
+\]
+である。特に$T=0$なら全ての$b_\lambda$は非被約な$C$上で零である。
+\end{theorem}
+
+\begin{proof}
+定理\ref{thm:ams-height-local}の証明の$A,P,E_i,e,f,\eta$を使う。
+$C$上で$B(Y,\phi^j Y)=0$は全ての$j\ge0$で成立する。
+実際、同定理の最後の議論で$F_7=F_{11}$としたのと同様に、
+$\sigma=5$の開集合では$v_2=0$から全ての後続の式が消える。
+各成分でこの開集合は稠密で埋込素点もないから、
+任意の$i\ge7$で$F_i=F_7$である。従って後続の式を
+$C$の中心で選んだ座標で書けば上の等式となる。
+
+$C/(b_\lambda)$上で直線束を持ち上げ、そのde Rham Chern類を$c$とする。
+これはArtin商ごとに考えて極限を取ってもよい。
+$c$は$P$と$E_1$に直交し、両商での像が逆Cartier同型で対応する。
+実際、遷移関数の$d\log$は逆Cartierで対応する
+\cite[pp.~333--334, (1)--(2)]{OgusHeight}。
+従って$E_i$の定義から帰納的に$c\perp E_i$である。
+$A^\perp/A$で$c$を$ae+v$と書く。
+$\eta=e+Y$との直交性から$B(v,Y)=0$である。
+一方、$c$の$(A+P)^\perp/(A+P)$での像は$v$であり、
+$E_s^\perp/E_s$での像は$ae$を$a\eta$で消して$v-aY$となる。
+よって同定理の直交基底変換後の式は
+\[
+                 \phi(v)=v-aY
+\]
+となる。ここで$\phi$は選んだ基底で係数を$p$乗する。
+
+中心での$v$を$v_0$とすると$\phi(v_0)=v_0$である。
+中心での写像$\lambda\mapsto v_0$は交点形式を保つ。
+実際、$A$と$e$を法とする操作はいずれも全等方部分空間の直交補で行う。
+$N$は階数十二で判別群が$(\Z/p)^{2s}$だから
+（命題\ref{prop:ams-height-artin-three}の証明）、
+法$p$の交点形式の階数は$12-2s=\dim U$である。
+従ってこの写像は全射で、核は根基となり、所要の$\nu$を得る。
+上の式を反復し、極大イデアル進に極限を取ると
+\[
+ v=v_0+\sum_{j\ge0}a^{p^j}\phi^jY.
+\]
+従って$B(v_0,Y)=0$が$C/(b_\lambda)$上で成立する。
+$v_0\ne0$なら$B(v_0,Y)$の一次項は非零である。
+これが$b_\lambda$の倍数で、$b_\lambda$は極大イデアルに入るから、
+倍数は単元でなければならない。
+$T\ne0$なら像が零の元も像が非零の二元の差として書ける。
+形式群での加法性からイデアルの等式が従う。
+
+最後に$\nu(\lambda)=0$の場合も、非被約な$C$上で$b_\lambda=0$を示す。
+定理\ref{thm:ams-height-local}の証明で選んだ$p\nmid D^2$の偏極$D$だけを残し、
+その変形空間の$F_{11}$の完備局所環を$\widetilde C$とする。
+同定理の最後の議論により$\operatorname{Spf} C$はこの空間を経由する。
+
+$\widetilde C$でも$D^\perp\cap\operatorname{Pic}(Y_0)$の類に対し、
+像が非零のときの上記の線型方程式が成立することを確認する。
+持上げ障害は定理\ref{thm:ams-local-special}の単元の完全列で定まる。
+$F_s$は中心で滑らかであり、$E_i$は$i\le s$で部分束である
+\cite[Lemmas~5, 9, Theorem~15]{OgusHeight}。
+$D$の直交補の階数は二十一なので、定理\ref{thm:ams-height-local}の
+$A^\perp/A$から双曲平面を除くと$U_D$の次元は$21-2s$となる。
+同じKodaira--Spencer写像の計算で$Y_D$の成分は
+$F_s$の正則パラメータの一部であり、$F_{11}$の追加の式は
+全て二次以上である。逆Cartier同型の基底変換は次元の偶奇を問わず、
+\cite[Theorem~19]{OgusHeight}から$F_{11}=F_\infty$なので
+$B_D(Y_D,\phi^jY_D)=0$は全ての$j\ge0$で成立する。
+従って上の$c$と$v$の計算がそのまま適用できる。
+法$p$で$D$の直線を直交分離できるので、
+$D^\perp\cap\operatorname{Pic}(Y_0)$の形式の法$p$の階数も$21-2s$である。
+ゆえに中心での写像$\nu_D$の核はこの形式の根基であり、
+$\nu_D(\alpha)\ne0$なら$\widetilde C$上で
+$(b_\alpha)=(B_D(Y_D,\nu_D(\alpha)))$を得る。
+
+$\operatorname{Pic}(Y_0)=M\perp N$より、$\lambda$は全てのPicard類と
+法$p$で直交する。従って$\nu_D(\lambda)=0$である。
+一方、$M\cap D^\perp$は法$p$で非退化な階数九の格子なので、
+$p$が奇数であることから$p\nmid\mu^2$となる元$\mu$を選べる。
+すると$\nu_D(\mu+\lambda)=\nu_D(\mu)\ne0$であり、
+$\widetilde C$上で$(b_{\mu+\lambda})=(b_\mu)$である。
+$C$上では標識により$\mu$が持ち上がるから、$\mu+\lambda$も、
+従って$\lambda$も持ち上がる。
+\end{proof}
+
+\begin{corollary}[交叉の次元と重複度]\label{cor:ams-special-length}
+$T^\perp\subset U$の根基の次元を$\delta$、
+根基で割った二次空間のWitt指数を$w$、異方的部分の次元を
+$e'\in\{0,1,2\}$とする。$C$上で$\Lambda$の全ての類を持ち上げる
+閉部分は正則な周囲空間内で完全交叉であり、次元とHilbert--Samuel重複度は
+\[
+ s-1+\delta+w,\qquad \prod_{j=0}^{w+e'-1}(1+p^j)
+\]
+となる。被約な各成分は$T^\perp$の$\mathbf F_p$上の極大全等方部分空間に
+$z$方向を加えたもので、生成点での長さは
+$\prod_{j=0}^{e'-1}(1+p^j)$である。空積は一とする。
+\end{corollary}
+\begin{proof}
+前定理で$Y$を$T^\perp$に制限し、根基の$\delta$変数を分離する。
+残る$2w+e'$変数を$X$と書く。多項式環で
+$f_j=B(X,\phi^jX)$とし、最初の$w+e'$本で生成されるイデアルを$J$とする。
+
+まず$V(J)$の台を求める。$e'\ge1$の場合、
+$X,\ldots,\phi^{w+e'-1}X$の張る全等方空間の次元は
+$\lfloor(2w+e')/2\rfloor$以下で$w+e'$より小さいので途中で従属し、
+$\phi$で安定である。$e'=0$でも最初の$w$本のベクトルが従属なら同様である。
+独立なら張る空間$W$は極大全等方で、$\phi W$と少なくとも
+$w-1$次元で交わる。分裂形なので$W=\phi W$である。
+実際、$\mathbf F_p$上の固定した極大全等方空間を$W$へ移す等長写像の
+行列式は、安定化群の行列式が一なので一意で、$\phi W$でも変わらない。
+一方、交わりが余次元一なら、共通部分の直交商の双曲平面で二直線を
+交換する等長写像を直交分解により延長でき、行列式が負一となって矛盾する。
+零次元の場合は自明である。
+以上で台は有理極大全等方空間の合併となり、次元は$w$である。
+従って$J$は斉次な正則列で定まり、埋込素点がない。
+
+各成分の生成点で後続の式と長さを調べる。
+対応する極大全等方空間に沿うWitt分解で
+$X=(u,v,t)$、$Q(X)=u\cdot v+Q_0(t)$とする。
+$u,v$は各$w$成分、$t$は$e'$成分で、$v=t=0$がその成分である。
+$e'=0$なら最初の$w$式の$v$微分は、
+第一行の定数倍を除き、行が$u,\phi u,\ldots,\phi^{w-1}u$の行列である。
+行列式の各置換の単項式は異なるので生成点で可逆であり、$v=0$となる。
+
+$e'>0$なら$j=e',\ldots,e'+w-1$について
+\[
+ 0=f_j=(\phi^ju)\cdot v+u\cdot\phi^jv+B_0(t,\phi^jt).
+\]
+同じ行列式の議論と中山の補題から$(v)\subset(t)^{p^{e'}+1}$である。
+残る$j<e'$の式は$t$だけの式が$(t)^{p^{e'}+1}$に入ることを示す。
+$e'=1$ではこれから$t^2=0$となる。
+$e'=2$では異方的平面を$k$上で分解すると、$t$だけの二式は
+定理\ref{thm:ams-height-local}の末尾と同じ
+$xy,x^{p+1}+y^{p+1}$に規格化できる。
+従って$(t)^{p+2}\subset(t)^{p^2+1}$となり、$(t)^{p+2}=0$である。
+いずれも$v=0$となるから、生成点の環はこの$t$だけの式で定まり、
+長さは順に二、$2(p+1)$である。全ての後続の式も消える。
+
+以上より大域的にも全ての後続の式が$J$に入る。
+$w+e'\le r+1$なのでこれで必要な式を尽くした。
+斉次完全交叉のHilbert級数から重複度を得る。
+完備化しても各成分は線型であり、自由変数を加えても重複度は変わらない。
+\end{proof}
+
+例えば$\Lambda=\Z\lambda$で$\nu(\lambda)\ne0$なら、
+次元は四のままで、重複度は$2\prod_{j=1}^{r-1}(1+p^j)$となる。
+特に標数七の系\ref{cor:ams-height-artin-seven}の例では、
+超特異部分の横断長十六が一類の指定で二に、像が独立な二類で一になる。
+一方、指定した類を全て七倍すれば横断長は十六に戻る。
+
+\texttt{verify\_e12\_supersingular\_special.py}では小さい階数で
+有理成分の数と重複度を照合し、$w+e'\le2$の検算例では
+次の方程式が既出のイデアルに入ることを同次成分の行基本変形でも確かめる。
+
+\begin{corollary}[加群の一次障害から交叉長を求める]\label{cor:ams-special-module-length}
+$C$ を指定し、有限個の $\lambda_i$ が $\Lambda$ を生成するとする。
+対応する球面加群 $P_i$ の $C$ 上の一次持上げ障害と、
+これらおよび $\mathcal O$ に対応する対象の間の Euler 数だけから、
+系\ref{cor:ams-special-length}の次元、重複度、生成点での長さを求められる。
+$Y$ 座標の級数展開も各障害のスカラーの整合的な選択も必要ない。
+\end{corollary}
+\begin{proof}
+$\mathfrak n$ を $C$ の極大イデアルとし、
+$C/\mathfrak n^2\to k$ に命題\ref{prop:ams-module-obstruction}を適用する。
+各 $P_i$ の持ち上げた bar 微分の平方の類を、
+一次元の $\operatorname{Ext}^2(P_i,P_i)$ の任意の基底を使って
+$\mathfrak n/\mathfrak n^2$ の元 $o_i$ と読む。
+任意の双対数への引戻しでの持上げの判定から
+\[
+ k o_i=k[B(Y,\nu(\lambda_i))]\subset\mathfrak n/\mathfrak n^2
+\]
+である。実際、両辺の零化空間が一致する。従って零の場合も含めて
+$\dim_k\langle o_i\rangle=\dim_{\mathbf F_p}T$ となる。
+一方、$P_0$ を構造層に対応させれば Riemann--Roch により
+\[
+ B(\nu(\lambda_i),\nu(\lambda_j))=
+ \chi(P_i,P_0)+\chi(P_0,P_j)-\chi(P_i,P_j)-2\pmod p .
+\]
+右辺の行列の階数を $d$ とすれば $\delta=\dim T-d$ である。
+ここで $T\cap T^\perp$ は両方の根基である。
+行列の非退化商の行列式平方類を $D_T$ とすると、
+$T^\perp$ の非退化商の次元と行列式平方類は
+\[
+ 2r-\dim T-\delta,\qquad (-1)^\delta\det(B|_U)/D_T
+\]
+である。共通根基に双対な等方空間を補い、$\delta$ 個の
+双曲平面を分離すればよい。$\det(B|_U)$ は $(-1)^r$ に非平方元を
+掛けた平方類である。有限体上では奇数次元で $e'=1$、
+偶数次元 $2a$ では行列式が $(-1)^a$ と同じ平方類なら $e'=0$、
+他なら $e'=2$ である。実際、非退化な三変数以上の形式は
+等方ベクトルを持つ。三変数に対角化して第三変数を一に固定すると、
+残る二つの平方の定数倍の値域はそれぞれ $(p+1)/2$ 元であるから
+和は任意の値を取れる。双曲平面を順に分離すれば判定が従う。
+最後に $s$ は $C$ の接次元 $11-s$ から読み取れる。
+これは二十一係数側から標識付きモジュライへ降りた局所環での計算である。
+任意の語長での一様な打切りや、超特異点への Novikov 係数の
+特殊化を仮定していない。
+\end{proof}
+
+\begin{corollary}[成分での二つの持上げ格子]\label{cor:ams-special-lattices}
+$W\subset U$ を一つの有理極大全等方部分空間とする。
+対応する被約成分に沿って持ち上がる類と、同じ成分の生成点で
+非被約構造まで含めて持ち上がる類は、それぞれ
+\[
+ N_{\mathrm{red},W}=\nu^{-1}(W^\perp),\qquad
+ N_{\mathrm{thick},W}=\nu^{-1}(W)
+\]
+である。ここで $\nu$ は $N$ からの合成を表し、持上げは指定した枝の
+イデアルの消滅を指す。二格子の $N$ での指数は $p^{5-s},p^{7-s}$ である。
+\end{corollary}
+\begin{proof}
+被約成分での消滅は線型方程式に $Y\in W$ を代入すれば分かる。
+$T\subset W^\perp$ の場合、$W\subset T^\perp$ は依然として極大全等方である。
+$W^\perp/W$ は非分裂平面なので、この商への $T$ の像の次元を $j$ とすると、
+$T^\perp$ の非退化商の異方的部分は次元 $2-j$ である。
+実際、$T^\perp$ 内での $W$ の直交補を $W$ で割ると
+この平面内の像の直交補となる。系\ref{cor:ams-special-length}により
+生成点での長さは $j=0,1,2$ の順に $2(p+1),2,1$ である。
+最初の値だけが元の Artin 局所環の長さに等しい。
+従ってそこでイデアルが零であるのは $T\subset W$ の場合に限る。
+$\dim W=r-1$ だから指数の式も従う。
+\end{proof}

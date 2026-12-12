@@ -1,0 +1,204 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{cyclotomic 固定格子の対と積分の規格化}
+\label{subsec:ams-cyclotomic-pairing}
+
+\S\ref{subsec:ams-cyclotomic}の $R,W,\mathcal C,X$ を用いる。
+$TC^-$ の二つの元の次数の和が零のとき、
+第一の元を語の向きの反転で反対圏に移し、
+\[
+ \mathcal C^{\mathrm{op}}\otimes_R\mathcal C\longrightarrow\Perf R,
+ \qquad (A,B)\longmapsto\mathrm R\operatorname{Hom}_{\mathcal C}(A,B)
+\]
+の評価を施した値を $K(x,y)\in TC^-_0(R)=W$ と書く。
+$TP$ にも同じ記号を使う。
+具体的には cyclic nerve で合成の向きと単体の頂点順を反転する。
+これは面を逆順の面に、回転を逆回転に移すので、
+円周作用を反転で引き戻した反対圏の $\mathrm{THH}$ への同値を与える。
+ホモトピー固定点と Tate 構成では円周の自己同型で添字を変え、
+外積と上の関手を使う
+\cite[Constructions~2.3, 2.5, Definition~2.11]{MathewDegeneration}。
+これらは $\mathrm{can}$ と可換する。
+この定義では反転そのものを cyclotomic 加群の自己射として使う必要はない。
+
+$\mathcal C=\Perf(Y_R)$ では反転の後に完全双対を施した作用を $\rho$ と書く。
+$J_o$ を構造射による導来大域切断の誘導する写像とすれば
+\begin{equation}\label{eq:ams-tp-evaluation}
+ K(x,y)=J_o\bigl(\rho(x)y\bigr).
+\end{equation}
+実際、双対とテンソル積の後に大域切断を取れば上の評価関手になる。
+以下 $\operatorname{Fil}$ はスキーム上の BMS 濾過とする。
+
+\begin{lemma}[反転と第一 Chern 類]\label{lem:ams-tp-orientation}
+$TP$ の係数の生成元 $b$ は $\mathbf F_p$ 上で一意に次のように選べる。
+$\operatorname{ch}_T(A)$ を対象関手での $1$ の像とし、
+$\operatorname{gr}^1 TP_0(\mathbf P^1_{\mathbf F_p})$ を $b$ で自明化して
+結晶の $H^2$ と比較するとき、
+\[
+ [1-\operatorname{ch}_T(\mathcal O(-1))]_1
+      = c_1^{\mathrm{crys}}(\mathcal O(1)).
+\]
+この選択を $R$ に移すと、$Y_R$ の任意の直線束 $A$ に対し
+\[
+ [\operatorname{ch}_T(A)-1]_1=c_1^{\mathrm{crys}}(A).
+\]
+また $\rho$ は $\operatorname{gr}^i TP$ 上で $(-1)^i$ 倍である。
+\end{lemma}
+\begin{proof}
+まず $\mathbf F_p$ 上で任意の同時生成元 $u_T,v_T,b$ を取る。
+$\mathbf P^1$ で $1-\operatorname{ch}_T(\mathcal O(-1))$ は
+有理点の構造層の類であり、階数零なので第一段に入る。
+その大域切断の値は一である。第一段は階数一で第二段は零なので、
+この類は第一商の基底である。従って $c_1^{\mathrm{crys}}(\mathcal O(1))$
+との比は $z\in\Z_p^\times$ である。
+$b$ を $zb$、$u_T,v_T$ を $zu_T,z^{-1}v_T$ に替えれば
+係数の二つの射を保って指定した規格化となる。
+
+$\mathbf P^n_{\mathbf F_p}$ でも同じ等式を直線への制限で確かめられる。
+実際、射影空間の滑らかな持上げで Euler 列の外冪と
+$\mathcal O(-j)$ ($1\le j\le n$) のコホモロジーの消滅を用いると、
+$H^b(\Omega^a)$ は $a=b$ のときだけ階数一である。
+従って結晶コホモロジーは偶数次のみで、$H^2$ は直線上に同型に制限される。
+ここで一次の Euler 列の連結射は単位を
+$\mathcal O(1)$ の遷移関数の $d\log$ に符号を除き送る。
+従ってこの場合も $TP_0$ の第一商は結晶の $H^2$ である。
+$\operatorname{ch}_T$ はテンソル積を積に移すので、階数一の元から一を引いた
+第一成分は直線束の積に対し加法的である。
+生成された直線束は射影空間からの引戻しであり、
+相対豊富束の十分高い冪で捻ればこの場合に帰着する。
+実際、$Y_R$ はアフィン基底上射影的で、有限個の生成切断を取れる。
+ここでは基底を $\mathbf F_p$ に忘れた射
+$Y_R\to\mathbf P^n_{\mathbf F_p}$ に沿う引戻しを用いる。
+プリズムの比較の自然性で結晶側でも同じ第一 Chern 類を得る。
+
+次に反転を求める。可換環の一対象表示で $\rho$ は
+$\mathrm{THH}$ の円周を反転する環同値である。
+実際、自由加群一つの双対は自身で、自己射環では恒等写像となる。
+完全双対は制限と可換するので、これを降下に使える。
+完全環 $D$ では $\pi_0 TC^-(D)=W(D)$ 上の作用が恒等である。
+$\pi_0\mathrm{THH}(D)=D$ 上で恒等であり、
+完全環の全ての $p$ 冪根から Teichm\"uller 持上げの像が決まるからである。
+特に $\mathbf F_p$ で $\rho(b)=\epsilon b$ とすれば
+$\epsilon\in\Z_p^\times$ で、$\mathrm{can}(v_T)=b^{-1}$ より
+$\rho(v_T)=\epsilon^{-1}v_T$ となる。
+
+準正則半完全環 $E$ では
+\cite[Theorem~7.2, Definition~8.9, Theorems~8.14, 8.17]{BMSIntegral}により
+$\pi_0 TP(E)=\pi_0 TC^-(E)$ は $A_{\mathrm{crys}}(E)$ の
+Nygaard 完備化で $p$ 捩れを持たない。
+$E^\flat=\varprojlim_{x\mapsto x^p}E$ からの自然性により
+$W(E^\flat)$ の像は固定される。従ってその PD 包絡の像も固定される。
+実際、階乗倍を取れば通常の冪であり、無捩れ性から元が決まる。
+反転は $p$ 進で連続で、さらに $v_T^i TC^-_{2i}(E)$ を保つので
+Nygaard 連続でもある。これで $\pi_0 TP(E)$ 全体を固定し、
+$\pi_{2i}TP(E)$ 上では $\epsilon^i$ 倍と分かる。
+BMS 濾過はこの基底上の二倍速の Postnikov 濾過の降下なので、
+各商に同じ作用が降下する。
+
+最後に $\mathbf P^1$ の第一商で反転を計算する。
+対象関手の自然性から $\rho(\operatorname{ch}_T(A))=
+\operatorname{ch}_T(A^\vee)$ であり、直線束では第一成分の符号が変わる。
+上の基底に適用して $\epsilon=-1$ を得る。
+従って標数二でも整係数で符号が決まる。
+\end{proof}
+
+\begin{theorem}[固定格子の内在的な整交点対]\label{thm:ams-cyclotomic-pairing}
+$L_a$ は定理\ref{thm:ams-cyclotomic-split}の核とする。
+$x\in L_a$, $y\in L_c$ に対し、$TC^-$ への像で
+\[
+ (x,y)_{\mathrm{fix}}=
+ \begin{cases}
+ (-1)^a K(x,y)&a+c=2,\\
+ 0&a+c\ne2
+ \end{cases}
+\]
+と定める。この対は $W^{\sigma_W=1}=\pi_0 TC(R)$ に値を取る。
+$R\ne0$ が連結なら $\bigoplus_a L_a$ はこの対について
+$(U\oplus M_X)\otimes\Z_p$ に等長であり、前補題で規格化した
+$b$ を使う定理\ref{thm:ams-cyclotomic-split}の同型は
+結晶の交点対と両立する。
+\end{theorem}
+\begin{proof}
+まず $J_o$ の最高段での尺度を求める。
+横断する二つの隣接境界曲線を $C_1,C_2$ とすると
+\[
+ I_{p_0}(1)=
+ (1-\operatorname{ch}_T(\mathcal O(-C_1)))
+ (1-\operatorname{ch}_T(\mathcal O(-C_2)))\in\operatorname{Fil}^2 TP_0(Y_R).
+\]
+前補題と BMS 濾過の乗法性により、その第二成分は
+$c_1^{\mathrm{crys}}(C_1)c_1^{\mathrm{crys}}(C_2)$ である。
+二曲線は持ち上がるので、結晶と de Rham の比較でこの積の積分は一である。
+これは定理\ref{thm:ams-hp-middle}の証明と同じ交点での規格化で、
+$W$ への基底変更で保たれる。
+$J_o I_{p_0}=1$ であり最高段の階数は一だから、
+ここで $J_o$ はちょうど結晶の積分に一致する。
+
+$x,y$ を $\mathrm{can}$ で $TP$ に送り、$a+c=2$ とする。
+定理\ref{thm:ams-cyclotomic}の証明により、これらはそれぞれ
+第 $a$ 段、第 $c$ 段にあり、その逐次商での像 $x_a,y_c$ は
+結晶の $H_a,H_c$ に属する。
+式\eqref{eq:ams-tp-evaluation}の積は最高段にあり、前補題により
+\[
+ K(x,y)=(-1)^a\int_{Y_R}x_a\,y_c .
+\]
+$TC^-_0(R)\to TP_0(R)$ は恒等なので、これで最初の対を計算できた。
+$a+c\ne2$ なら表の成分は交点対で直交する。
+$x_a,y_c$ の座標は Witt Frobenius で固定され、交点行列は整数であるから、
+値は固定環に入る。連結なら固定環は $\Z_p$ であり、
+定理\ref{thm:ams-cyclotomic-split}により各成分の固定基底を全て得る。
+$b^{-a}$ 倍は第 $a$ 成分を $TP_{-2}$ の第零商に同じ座標で移すので、
+対応する対は $(e',f')=1$ と $M_X$ の交点対である。
+\end{proof}
+
+\begin{corollary}[階数二十四の整 Mukai 対]\label{cor:ams-tp-mukai}
+同じ規格化で $z\in TP_0(\mathcal C)$ に対し
+\[
+ r=J_{p_0}(z),\qquad h=[z-r\mathbf1]_1,\qquad t=J_o(z)-r
+\]
+と置く。ここで $\mathbf1=I_o(1)$ とし、$h$ を取るのに
+$\mathcal C\simeq\Perf(Y_R)$ の比較を使う。
+このとき
+\[
+ (TP_0(\mathcal C),-K)\ \simeq\
+ \bigl(W\oplus H^2_{\mathrm{crys}}(Y_R/W)\oplus W,\
+           h\cdot h'-rt'-r't\bigr).
+\]
+特に標識十二類とその直交補はそれぞれ $-G$ の格子と
+結晶の原始格子である。
+\end{corollary}
+\begin{proof}
+第一段は $J_{p_0}$ の核で、最高段で $J_o$ は積分であるから
+表示の三成分は整同型を与える。
+また $J_o(\mathbf1)=2$、$J_o\rho=J_o$ である。
+後者は相対 Serre 双対性で大域切断を取った双対が、基底での双対の
+$[-2]$ となることから従う。実際、二形式で標準束を自明化でき、
+trace によるこの比較は完全複体間の射で幾何学的ファイバーごとに同型である。
+偶数のシフトは加法性で作用せず、基底の $\rho$ は次数零で恒等である。
+従って $z-r\mathbf1$ と $z'-r'\mathbf1$ には最高段の計算を適用し、
+定数項を戻すと
+\[
+ K(z,z')=-h\cdot h'+rJ_o(z')+r'J_o(z)-2rr'
+\]
+となる。最後に対象関手の像との評価は $J_S$ の対応する成分そのものである。
+従って $J_S I=G$ と定理\ref{thm:ams-cyclotomic}から結論を得る。
+\end{proof}
+
+\begin{corollary}[全固定格子]\label{cor:ams-tc-total-mukai}
+$R\ne0$ が連結なら、$\bigoplus_{a=0}^2\pi_{2a-2}TC(\mathcal C)$ にも
+定理\ref{thm:ams-cyclotomic-pairing}と同じ式で対を入れられる。
+このとき整直交分解
+\[
+ \bigoplus_{a=0}^2\pi_{2a-2}TC(\mathcal C)
+ \simeq (\Z_p^{12},-G)\ \perp\ \bigoplus_{a=0}^2 L_a
+ \simeq (U^{\oplus4}\perp E_8(-1)^{\oplus2})\otimes\Z_p
+\]
+が成立する。第一因子は次数零の標識の像である。
+\end{corollary}
+\begin{proof}
+係数の式から $TC_{\pm2}(R)=0$、$TC_0(R)=\Z_p$ である。
+従って $J_S I=G$ の分裂で加わるのは次数零の十二元だけである。
+この次数の対は前系の $-K$ を制限したもので、標識に直交する条件は
+$J_S=0$ と一致する。他の二次数は定義から標識と直交する。
+命題\ref{prop:ams-primitive-k-classes}の $-G\simeq U\perp M$ と
+原始部分の等長同型を合わせれば結論を得る。
+\end{proof}
