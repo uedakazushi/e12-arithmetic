@@ -1,6 +1,6 @@
 # Cloud Codex で研究を再開する
 
-2026-12-12 / v0.36
+2026-12-12 / v0.37
 
 研究の正本は [e12-arithmetic の main](https://github.com/uedakazushi/e12-arithmetic/tree/main)。最初に [AGENTS.md](AGENTS.md) と [研究方針](00_research_plan.md) を読む。第一目標は整数上の標識付きモジュライ比較、第二目標は整数係数の族としての HMS。[研究ノート](01_research_notes.md) と [主原稿](papers/e12-arithmetic.tex) は着手課題の指定箇所から読む。
 
@@ -47,6 +47,7 @@ bash scripts/setup_codex.sh --check
 .venv/bin/python scripts/verify_e12_novikov.py
 .venv/bin/python scripts/verify_e12_novikov_leading.py
 .venv/bin/python scripts/verify_e12_continuation.py
+.venv/bin/python scripts/verify_e12_framed_hms.py
 latexmk -norc -r .latexmkrc papers/e12-arithmetic.tex
 ```
 
@@ -78,8 +79,10 @@ cor:marked-k3-integral-equivalence が正本です。quasi-elliptic除外、Tate
 ams-cone-descent.tex に継続の剛性と有限個の錐での同時構成があります。
 ams-geometric-transport.tex では共通の次数付き球面を使う場合に
 PSの二重化・相対Kähler形式の局所Moser移送で四十二ラベルの対応を検証しています。
-第一のliftの中央で積分traceの向きと代数的な生成元を比較し、相対符号と
-絶対符号を区別してください。独立に選んだ球面の完全同位の条件も点検してください。
+ams-framed-integral-hms.tex の定理3.192で原始標構付きの同値を得ています。
+中央のcapの正則性、Sheridan v1の空の木の扱い、向きの線の同定を監査し、
+補正前の絶対符号の数値と、共通の球面での相対符号の一致を区別してください。
+独立に選んだ球面の完全同位の条件も点検してください。
 
 第一目標の独立した公表監査・先行性調査も継続しますが、解決済みの点分類を
 再び未解決と扱わず、一般論の拡張を第二目標の不要な前提にしないでください。

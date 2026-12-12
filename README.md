@@ -1,6 +1,6 @@
 # E12の標識付き圏・K3モジュライと算術的鏡映対称性
 
-2026-12-12 / v0.36
+2026-12-12 / v0.37
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
@@ -12,13 +12,15 @@
 
 幾何側では、豊富標識が強制する十曲線と種数一束から、全幾何学的点を係数族へ復元した。quasi-ellipticをEuler数の矛盾で除外し、TateのII*正規形をO(4),O(2),O(6)の有限jetで大域化することで、全標数の係数次数(1,2,3,4,7)を得る。既存の全整数上の開埋込みと合わせて、`[S_sm/(G⋊Gm)]≃P_(M,H30)` とHodge標構版 `[S_sm/G]≃P_(M,H30)^ω` を証明した。従って十二B標識付きsmooth proper圏の内在的モジュライも、このK3モジュライ全体と同値となる。別chamber・nef標識・全非Noether基底への拡張は別問題である。証明は [marked-k3-essential-image.tex](papers/sections/marked-k3-essential-image.tex)、現在の達成基準と次の課題は [研究方針](00_research_plan.md) に置く。
 
-第二目標の主結果は [定理3.173](papers/sections/ams-novikov-period.tex#L197) である。正のbounding cochainを取った後、鏡写像による判別式の引戻しだけを逆転する。三頂点係数はここで全て単元になる。各素数の上に点があり、[定理3.170](papers/sections/ams-novikov.tex#L460) の一変数 Z((T)) と多変数の明示的な族は共通基底の上の同値から得られる。open–closed写像は全次数で擬同型であり、積分による原始CY標構は全体の符号を除き Ω/τ_GP に対応する。
+第二目標の主結果は [定理3.192](papers/sections/ams-framed-integral-hms.tex#L297) である。共通基底と相対生成性は [定理3.173](papers/sections/ams-novikov-period.tex#L202) で証明する。正のbounding cochainを取った後、鏡写像による判別式の引戻しだけを逆転する。三頂点係数はここで全て単元になる。各素数の上に点があり、[定理3.170](papers/sections/ams-novikov.tex#L460) の一変数 Z((T)) と多変数の明示的な族は共通基底の上の同値から得られる。open–closed写像は全次数で擬同型であり、積分traceを固定し、必要なら比較に楕円反転を一度合成することで原始CY標構は Ω/τ_GP に一致する。
+
+補正前の符号は、第一の次数付きliftの中央で [Tate生成元](papers/sections/ams-framed-integral-hms.tex#L63) の像を積分open–closedで評価した整数 s である。s が負の場合だけ楕円反転を使う。標数2へ移す前にこの選択を行う。[順序付き定数項](papers/sections/ams-novikov-period.tex#L34) から得た整数係数の周期汎関数は、規格化した二形式に値 −1 を取る。
 
 独立な二つの比較を同じ錐・次数の原点で比べる。[定理3.178](papers/sections/ams-marked-continuation.tex#L175) によれば、中央の第1〜21の次数付きliftを番号通りに保つ継続なら、局所化前から正規化した十係数が一致する。さらに第1〜42の全てを保てば、[定理3.181](papers/sections/ams-marked-continuation.tex#L339) により楕円反転の可能性も消え、標識を保つ一意な二同型で比較が一致する。[定理3.184と系3.185](papers/sections/ams-cone-descent.tex#L47) では、判別式の局所化を全単項式の局所化と同定し、有限個のMPCS細分で共通の整族比較を選んだ。
 
-[定理3.188](papers/sections/ams-geometric-transport.tex#L113) は、両端で同じ四十二の次数付き球面を使うなら、補助因子系や相対Kähler形式を変えても、二重化と局所Moser移送で各番号が保たれることを示す。相対Kählerポテンシャルの空間の凸性と、固定した終域での完全同位を用いる。
+[定理3.188](papers/sections/ams-geometric-transport.tex#L113) は、両端で同じ四十二の次数付き球面を使うなら、補助因子系や相対Kähler形式を変えても、二重化と局所Moser移送で各番号が保たれることを示す。相対Kählerポテンシャルの空間の凸性と、固定した終域での完全同位を用いる。[補題3.191](papers/sections/ams-framed-integral-hms.tex#L176) により同じ規約でこの継続は積分traceも保つ。
 
-対象は補集合で完全なコンパクトbraneを使う相対模型で、十二対象と矢をperfect包絡内に構成する。抽象的な番号のみを共有する別の被覆との比較、積分traceの向きの保存、規約を固定したときの絶対符号、形式中心への延長、全整数VSHS・Frobeniusは残る。解析的入力を含む公表前の証明監査と先行性調査も継続する。
+対象は補集合で完全なコンパクトbraneを使う相対模型で、十二対象と矢をperfect包絡内に構成する。抽象的な番号のみを共有する別の被覆との比較、任意の継続でのtrace保存、補正前の符号 s の数値評価、形式中心への延長、全整数VSHS・Frobeniusは残る。解析的入力を含む公表前の証明監査と先行性調査も継続する。
 
 ## Cloud Codexで始める
 
@@ -32,6 +34,7 @@ bash scripts/setup_codex.sh --check
 .venv/bin/python scripts/verify_e12_novikov.py
 .venv/bin/python scripts/verify_e12_novikov_leading.py
 .venv/bin/python scripts/verify_e12_continuation.py
+.venv/bin/python scripts/verify_e12_framed_hms.py
 latexmk
 ```
 
@@ -55,6 +58,8 @@ pure-gの六パラメータ環P=k[H1,…,H6]上の最小自由分解を決定し
 
 | 結果 | 状態・所在 |
 | --- | --- |
+| 原始標構を固定した整族HMS | 積分traceと Ω/τ_GP の対応。共通の次数付き球面を保つ指定の幾何的継続について補正の選択は共通。定理3.192、式 (3.66) |
+| 整数上の周期と符号 | 順序付き定数項の射が基本周期の直和因子を与える。原点安定化の最高外積係数 +1 の射は層の側で −ξ_F に移り、奇数シフトによりtraceは +1。中央の二入力の円板で相対符号を判定。§§3.42–3.43 |
 | 補助因子系とLiouville領域の変更 | 同じ対と錐での二重化と局所Moser移送は中央の対象の同型類上で経路によらない。共通の次数付き球面がある場合に四十二のliftの条件を検証。§3.41 |
 | 継続と標識の復元 | 中央の二十一のliftから普遍拡大と周期性で十二標識を復元。二つの比較の十三係数の比は一意な格子指標となる。比較の差は恒等か楕円反転で、共通の原始CY標構に揃えたときの二同型は三重交叉で整合する。§§3.37–3.38 |
 | 全四十二のliftを保つ継続 | 重み1,6,14,21の四次積から、第一対象の自己Homの次数二への作用が中央で恒等だと分かる。局所化前の整数環で反転を除外。独立に定義した積分traceの相対符号は中央の整数生成元一つで判定できる。§3.39 |
@@ -147,11 +152,15 @@ Kは代数閉包後に長さ5の単一Jordan blockの線形α7商となる。ter
 
 ## 現行原稿の論理・組版確認
 
+[Sheridan v1](https://arxiv.org/abs/2511.01656v1) の §4.6 で、Definition 4.11 直前の空の木の条件と同定義のbulk標点の扱いに食い違いがある。補題3.191では同定義と §5.5 に従い、中央で非定数bubbleが出ない理由を示した。基準概複素構造、端点を固定した摂動、出力半直線、Hochschild境界の符号を点検した。これは原稿での論証であり、引用する解析定理の独立した再証明や査読は未完である。
+
+`verify_e12_framed_hms.py` で順序付き汎関数の b に対する15625例、B と交換順序の恒等式の有限例、全十三係数を t にしたときの定数項 1+60t⁶+41580t¹²（次数十二まで）、普遍係数での16次Tate行列の恒等式と Čech の符号を検算した。有限計算は全て通過した。円板の符号付き計数を実行したものではない。
+
 幾何データの移送については、Perutz–Sheridan Proposition 1.5、§§5、7–9、Sheridan の相対Kählerポテンシャルの定義と Lemma 4.11、次数と向きの直線の定義、Sheridan–Smith Lemma 3.7 を点検した。補助因子の比較には同じ錐を使う。経路を比較するのは中央の同型類で、正の面積の円板の符号の比較には別の論証が必要である。
 
 継続と錐の比較では、GHHPS Lemma 3.4 の四次積、Perutz–Sheridan の Proposition 7.1 と §7.6 の二重化、Sheridan の Definition 3.39 の支持条件を確認した。指定した次数の原点と中央の番号の保存を仮定に明記した。`verify_e12_continuation.py` は既存の三角形分割とNovikov方向の検算を含み、四次積の24順序・隣接交換で相殺する36組・外積の平方で消える12項、反転の標数2への還元、壁の両側と中央の22,20,22個の最大錐と判別式の次数43438,43440,43442を検査する。これらの有限検算は全て通過した。
 
-第二目標では、GHHPS Proposition 3.5 と §3.4、Perutz–Sheridan の相対圏、Sheridan の Theorems 5.8, 5.10、Ganatra–Sheridan の Corollaries 6.2, 6.5 と Theorem 7.10、Sheridan の接続の自然性と Mukai 対の記述を一次資料で点検した。GHHPS Theorem C の体上の生成性や Sheridan Lemma 2.26 を整数環へそのまま適用しない。係数変更の際は幾何データを固定し、曲率を消す挿入の前の鎖ホモトピーを用いる。積分traceの全体符号は未計算であり、引用した解析的構成の全証明の独立検証や査読を終えたものではない。
+第二目標では、GHHPS Proposition 3.5 と §3.4、Perutz–Sheridan の相対圏、Sheridan の Theorems 5.8, 5.10、Ganatra–Sheridan の Corollaries 6.2, 6.5 と Theorem 7.10、Sheridan の接続の自然性と Mukai 対の記述を一次資料で点検した。GHHPS Theorem C の体上の生成性や Sheridan Lemma 2.26 を整数環へそのまま適用しない。係数変更の際は幾何データを固定し、曲率を消す挿入の前の鎖ホモトピーを用いる。補正前の絶対符号の数値は未計算であり、引用した解析的構成の全証明の独立検証や査読を終えたものではない。
 
 `verify_e12_novikov.py` で二十二錐の支持不等式・標数2,3の従属面・十列の行列式を検算した。`verify_e12_novikov_leading.py` では T=101 の十一例について整数Sylvester行列から終結式と判別式を計算し、初期項の指数十個と符号を確認した。初期項が単一の単項式となることは本文の付値による論証を用いる。両検算と `verify_e12_marked_reconstruction.py`、`verify_e12_integral_mckay.py` を再実行し全て通過した。大規模な既存の不変式窓は再実行していない。
 
@@ -203,7 +212,7 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 `python scripts/verify_e12_integral_mckay.py` には既存の実行PASSがある。n=2,3,7のtoric chart・単項式Hom、1772個の有限単項式Čech複体と30個の符号配置、全12 chartのcluster syzygy 24本、臨界代数の中心関係を整数演算で検算した。さらに独立21係数の方程式から偏微分を生成し、a61,a40,a30,a60のpivot −1,−1,+1,−1による三角消去と元の全四式への再代入を確認した。これは生成性・大域Morita同値・原始CY類保存・判別因子の全域同定の形式証明ではない。全次数の単項式計算、大域化、cyclic一意性は本文の構造証明による。旧大規模計算は今回は再実行していない。
 
-現行v0.36をLuaLaTeX・latexmkで組版し、324ページのPDFとSyncTeXを生成した。最終ログの警告・未定義参照・overfull/underfull・欠字は零で、全21 TeXソースの607個のlabelと76件の文献キーに重複・参照切れはない。第1ページと §3.41 の136–139ページを画像で確認した。§§3.37–3.40 は直前の組版で129–137ページを確認した。PDFのSHA-256は `0547ff42282dc0fdbe6a192f5c91f7e666546fe05e65254d286be906439ae869`。システムへのTeX導入ができなかったため、作業用ディレクトリで日本語TeX・LuaTeXのパッケージを展開した。`bash scripts/setup_codex.sh --check` を通し、VS Code設定を検査してレシピ相当の `latexmk -norc -r .latexmkrc papers/e12-arithmetic.tex` を実行した。VS Code UIと形式証明器は未使用。組版・有限検算・論理点検・保存を別々に扱い、build/のPDFとSyncTeXはGitで追跡しない。
+現行v0.37をLuaLaTeX・latexmkで組版し、329ページのPDFとSyncTeXを生成した。最終ログの警告・未定義参照・overfull/underfull・欠字は零で、全22 TeXソースの616個のlabelと76件の文献キーに重複・参照切れはない。第1ページと §3.35 の125–126ページ、§§3.42–3.43 を含む139–145ページを画像で確認した。PDFのSHA-256は `4c1be1eae294114c705fa5da196a48383dbc4230b9e0d1698589be5995db66eb`。システムへのTeX導入ができなかったため、作業用ディレクトリで日本語TeX・LuaTeXのパッケージを展開した。`bash scripts/setup_codex.sh --check` を通し、VS Code設定を検査してレシピ相当の `latexmk -norc -r .latexmkrc papers/e12-arithmetic.tex` を実行した。VS Code UIと形式証明器は未使用。組版・有限検算・論理点検・保存を別々に扱い、build/のPDFとSyncTeXはGitで追跡しない。
 
 
 ## 再現
@@ -416,4 +425,4 @@ LuaLaTeX・LuaTeX-ja・mathrsfs・latexmkを用意し、ルートで次を実行
 latexmk
 ```
 
-PDFとSyncTeXは build/ に出力する。現行v0.36の確認状態は上の「現行原稿の論理・組版確認」を参照する。通常の完全なTeX Live環境では同梱設定で再生成できる。Cloudでの環境導入は `CODEX.md` と `scripts/setup_codex.sh` を参照する。論証と一次文献の適用、厳密計算、組版・参照・表示確認、保存は別々に扱う。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。
+PDFとSyncTeXは build/ に出力する。現行v0.37の確認状態は上の「現行原稿の論理・組版確認」を参照する。通常の完全なTeX Live環境では同梱設定で再生成できる。Cloudでの環境導入は `CODEX.md` と `scripts/setup_codex.sh` を参照する。論証と一次文献の適用、厳密計算、組版・参照・表示確認、保存は別々に扱う。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。

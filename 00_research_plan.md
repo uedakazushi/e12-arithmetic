@@ -1,6 +1,6 @@
 # 現行研究方針
 
-2026-12-12 / v0.36
+2026-12-12 / v0.37
 
 ## 入口・正本・選択した目標
 
@@ -30,7 +30,7 @@
 
 ### 次の研究課題
 
-**現在の主課題は整数係数の族としての HMS。** [整族 HMS](papers/sections/ams-novikov.tex) と [周期規格化・共通基底](papers/sections/ams-novikov-period.tex) に加え、[中央の次数付き lift と比較の剛性](papers/sections/ams-marked-continuation.tex)、[錐をまたぐ同時構成](papers/sections/ams-cone-descent.tex)、[幾何データの移送](papers/sections/ams-geometric-transport.tex) を参照する。一次資料に基づく継続の仮定、向きと標識の比較、先行性を監査する。第一目標の公表前監査も継続する。
+**現在の主課題は整数係数の族としての HMS。** [整族 HMS](papers/sections/ams-novikov.tex) と [周期規格化・共通基底](papers/sections/ams-novikov-period.tex) に加え、[中央の次数付き lift と比較の剛性](papers/sections/ams-marked-continuation.tex)、[錐をまたぐ同時構成](papers/sections/ams-cone-descent.tex)、[幾何データの移送](papers/sections/ams-geometric-transport.tex)、[原始標構を保つ整族同値](papers/sections/ams-framed-integral-hms.tex#L297) を参照する。一次資料に基づく継続の仮定、向きと標識の比較、先行性を監査する。第一目標の公表前監査も継続する。
 
 | 課題 | 現在の到達点 | 残る終了条件 |
 | --- | --- | --- |
@@ -51,15 +51,19 @@
 | --- | --- | --- |
 | H1 | 一変数の高さ (11,7,11,8,2,1,1,2,4,7,6,6,9) と同錐内の多変数。Z[[q₁,…,qᵣ]] 上で非曲率化後に積を逆転。十方向の指数行列の行列式は1 | `ex:ams-ten-rays`, `prop:ams-novikov-subcategory` |
 | H2 | 両端の原始元で OC 単位を回収し、各 Yoneda 加群を有限 bar 加群の直和因子にする。OC は全次数で擬同型 | `prop:ams-novikov-unit`, `cor:ams-novikov-oc`, `lem:ams-integral-bar-generation` |
-| H3 | 指定した相対圏全体の perfect 包絡と Perf(Y) の族同値。右 CY は積分 OC の一意な円周不変 lift。Hodge 標構は ±Ω/τ_GP | `thm:ams-integral-family-hms`, `prop:ams-novikov-cy-normalization` |
+| H3 | 指定した相対圏全体の perfect 包絡と Perf(Y) の族同値。右 CY は積分 OC の一意な円周不変 lift。補正前の Hodge 標構は ±Ω/τ_GP | `thm:ams-integral-family-hms`, `prop:ams-novikov-cy-normalization` |
 | H4 | 同一領域で標数 2,3 も含む。F504 の初期形は十単項式の積の二乗。既存標識の導来基底変換と正の完備係数変更に両立 | `prop:ams-all-prime-smooth`, `cor:ams-novikov-leading` |
 | H5 | 固定した鏡写像と幾何データに対する完備モノイド環の平滑開集合全体。F504 の逆転が三頂点の逆転も与え、上の正の多変数族を共通の同値から得る | `thm:ams-monoid-hms` |
 | H6 | 中央で二十一の次数付き lift が対応すれば正規化十係数が一致し、十二標識を復元できる。関手は恒等または楕円反転に限られ、trace を揃えた同定は三重交叉でも整合する | `thm:ams-lift-rigidity`、`thm:ams-independent-comparisons`、`cor:ams-trace-cocycle` |
 | H7 | 四十二の中央ラベルを保つ継続では四次積から反転を排除。異なる積分 trace の相対符号を中央の第一対象で判定 | `lem:ams-quartic-orientation`、`thm:ams-full-lift-continuation`、`cor:ams-central-trace-test` |
 | H8 | 全単項式の局所化と判別式開集合の一致。有限個の MPCS 細分で一つの比較を選べる。二つの四角形を経る具体例 | `thm:ams-full-monomial-open`、`cor:ams-finite-cones`、`ex:ams-two-quadrilaterals` |
 | H9 | 固定した対・錐・次数での PS の二重化と局所 Moser 移送は中央の対象の同型類上で道に依存しない。両端で四十二の共通の次数付き球面を使えば補助因子や相対 Kähler 形式を変えても H7 が適用できる | `lem:ams-central-geometric-transport`、`thm:ams-common-spheres` |
+| H10 | 順序付き定数項が整数上で周期の直和因子を与える。完全 Tate 分解と Čech 連結写像で第一対象の符号を指定。共通の球面を使う幾何的継続は同じ規約で積分 trace を保つ | `prop:ams-integral-period-summand`、`lem:ams-tate-cech-sign`、`lem:ams-central-cap` |
+| H11 | 積分 trace を固定し、必要なときだけ楕円反転を後置して Ω/τ_GP に一致する原始標構付き同値。正の係数変更と標識付きの貼り合わせを含む | `thm:ams-framed-integral-hms`、式 (3.66) |
 
-**次の判定点**は、共通の球面を使う場合に中央の第一対象で積分 trace を同定することである。ゼロ面積の open–closed 写像、向きの直線、代数的な次数二の生成元の規約を照合し、相対符号と絶対符号を区別する。独立な被覆の選択が共通の次数付き球面まで完全同位で動くかも検討する。標数二では反転を trace の符号だけで検出できない。
+**到達判定**。指定した相対圏と全単項式の局所化上では、標識、相対生成性、原始 CY 類、基底変換を備えた整族 HMS の証明を原稿に統合した。補正の選択は整数上で行う。標数二では trace だけで反転を検出できない。
+
+**次の公表前監査**では、Sheridan v1 の Definition 4.11 と直前の記述の違い、相対類零での cap の端の符号と正則性を再点検する。補正前の関手における絶対符号の数値を得るには、四本の弦の向きと Tate 生成元の像の照合が必要である。独立な被覆が共通の次数付き球面に完全同位で移るかも検討する。
 
 GHHPS Theorem C は標数 7 を既に含む。今回の族比較に使うのは同論文の Proposition 3.5 と §3.4 の指定部分圏、PS の相対圏、Sheridan の整数 Cardy ホモトピーと Ganatra–Sheridan の対・接続である。全形式中心、非切断 derived moduli、拡大した絶対 Fukaya 圏、全整数 VSHS・Frobenius・Betti 格子を結論に含めない。
 

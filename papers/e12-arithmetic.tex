@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月12日\quad v0.36}
+\author{}\date{2026年12月12日\quad v0.37}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -78,7 +78,9 @@ Greene--Plesserの閉変形座標とWeierstrass係数をresidueを保って明�
 さらに一つのMPCS錐内で、$\Z[[q_1,\ldots,q_r]][(q_1\cdots q_r)^{-1}]$上の
 相対Fukaya圏のperfect包絡を、境界解消K3族のperfect圏と同定する。
 標数二・三を含めて平滑性を示し、open--closed単位を整係数で回収する。
-積分traceに対応する二形式は全体の符号を除き基本周期で割ったresidueである。
+積分traceの符号を第一対象の中央の円板計数で判定し、
+必要なら楕円反転を一度合成すると、対応する二形式は基本周期で割ったresidueである。
+順序付きの二つの対数微分により、周期の汎関数も整数上で構成する。
 固定した鏡写像については、通常の完備モノイド環で$F_{504}$を逆転した
 平滑開集合全体で一つの標識付き同値を構成する。
 さらに被覆の二十一の次数付きliftを中央で同定すると、独立な比較で
@@ -220,6 +222,13 @@ smallなHodge平坦座標との比較に必要な基礎論は
 定理\ref{thm:ams-common-spheres}は、共通の埋め込み球面を使う場合に、
 \cite[\S\S7--9]{PSrelative}の二重化と局所Moser移送の列で
 中央の対象の同型類を追跡し、全liftの条件を検証する。
+最後に定理\ref{thm:ams-framed-integral-hms}で、積分open--closedを固定し、
+原始標構$\Omega_W/\tau_{\mathrm{GP}}$を正確に保つ族同値を与える。
+式\eqref{eq:ams-ordered-period}は二で割らず周期を取り出す。
+補題\ref{lem:ams-tate-cech-sign}でTate分解の向きと層のtraceを照合し、
+補題\ref{lem:ams-central-cap}では相対類零の一入力と二入力の円板を用いて、
+共通の球面の移送における積分traceの符号を比較する。
+補正前の関手の一つの絶対符号については幾何的な数値評価を残す。
 補題\ref{lem:ams-gp-weierstrass-bridge}と
 系\ref{cor:ams-integral-modular-evaluation}は、閉変形座標の具体化を通じて
 この整Hodge環から既知の整mirror基礎環への評価準同型を構成する。
@@ -3435,6 +3444,7 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-marked-continuation}
 \input{sections/ams-cone-descent}
 \input{sections/ams-geometric-transport}
+\input{sections/ams-framed-integral-hms}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -16676,8 +16686,9 @@ T. Perutz and N. Sheridan,
 \emph{Constructing the relative Fukaya category},
 \url{https://arxiv.org/abs/2203.15482v2}.
 確認箇所：\S\S1.1--1.4, 1.6, Definitions~2.5--2.6, Theorem~2.12, Corollary~2.13,
-Lemma~2.19, Proposition~1.5, Definitions~5.4--5.5, Lemmas~5.6, 5.9,
-Corollary~5.10, Proposition~7.1, \S\S7.1, 7.6, 8--9.
+Lemma~2.19, Proposition~1.5, Lemmas~3.2, 3.4,
+Definitions~5.4--5.5, Lemmas~5.6--5.7, 5.9,
+Corollary~5.10, Proposition~7.1, Definition~7.11, Lemma~7.28, \S\S7.1, 7.6, 8--9.
 
 \bibitem[She20]{SheridanFormulae}
 N. Sheridan, \emph{Formulae in noncommutative Hodge theory},
@@ -16697,7 +16708,9 @@ Nick Sheridan,
 \emph{Constructing the big relative Fukaya category, and its open--closed maps},
 arXiv:2511.01656v1 (2025).
 \url{https://arxiv.org/abs/2511.01656}.
-確認箇所：\S\S1.1--1.5, 2.5--2.9, 4.3, 5.4--5.6, Definitions~1.4, 4.2, Theorems~1.12--1.14, 5.8, 5.10.
+確認箇所：\S\S1.1--1.5, 2.5--2.9, 4.1--4.4, 4.6--4.8, 5.4--5.6,
+Definitions~1.4, 4.2--4.4, Lemmas~4.12--4.13, 4.17--4.18,
+Theorems~1.12--1.14, 5.8--5.10, (7), (28), Appendix~C.5.
 
 \bibitem[Tu24]{TuBModel24}
 Junwu Tu,

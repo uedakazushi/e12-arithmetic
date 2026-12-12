@@ -1,14 +1,14 @@
 # 研究リポジトリの作業指示
 
-2026-12-12 / v0.36
+2026-12-12 / v0.37
 
 ## ユーザー指定の優先順位
 
 1. **第一目標：標識付き圏のモジュライと、標識付きK3曲面のモジュライを整数上で比較する。** 非形式の古典的モジュライについて、標識・射とその同一視・基底変換・降下を定義し、比較関手の充満忠実性と本質的全射性を証明する。
 2. **第二目標：整数係数の族としてのHMS。** 正確に指定したNovikov領域で、Fukaya側の相対生成性と原始CY構造を保つ全圏比較を証明する。
-3. 第一目標は、固定したH30豊富標識とNoether fppf siteについて比較同値を証明済みである。第二目標は固定した鏡写像について、完備モノイド環の平滑開集合上で全素数を残す族同値の証明がある。現在の主課題は整族HMS。中央の次数付きliftからの継続の剛性、有限個の細分での同時構成、共通の球面を使う継続の証明を監査し、第一の球面で積分traceの向きを調べる。Hodge実現、Frobenius、巨大な不変式表示、一般素数への拡張を、依存理由なく先行必須課題へ置き換えない。既存の有効な成果は保持する。
+3. 第一目標は、固定したH30豊富標識とNoether fppf siteについて比較同値を証明済みである。第二目標は固定した鏡写像について、完備モノイド環の平滑開集合上で全素数を残す族同値の証明がある。現在の主課題は整族HMS。原始標構を保つ同値を定理3.192にまとめた。公表前には共通の球面を使う継続、中央の積分traceと向きの証明を監査し、補正前の符号の数値を調べる。Hodge実現、Frobenius、巨大な不変式表示、一般素数への拡張を、依存理由なく先行必須課題へ置き換えない。既存の有効な成果は保持する。
 
-Cloud Codexでの環境設定・研究開始文は [CODEX.md](CODEX.md)。数学的な着手点と達成基準の正本は [研究方針](00_research_plan.md)。Noether基底の内在的な圏モジュライとH30豊富な標識付きK3の全整数上の同値を入力とする。quasi-elliptic除外と有限jetによる全標数のWeierstrass復元は `marked-k3-essential-image.tex` に証明がある。第二目標の再開先は `ams-novikov.tex` 、`ams-novikov-period.tex`、`ams-marked-continuation.tex`、`ams-cone-descent.tex`、`ams-geometric-transport.tex`。
+Cloud Codexでの環境設定・研究開始文は [CODEX.md](CODEX.md)。数学的な着手点と達成基準の正本は [研究方針](00_research_plan.md)。Noether基底の内在的な圏モジュライとH30豊富な標識付きK3の全整数上の同値を入力とする。quasi-elliptic除外と有限jetによる全標数のWeierstrass復元は `marked-k3-essential-image.tex` に証明がある。第二目標の再開先は `ams-novikov.tex` 、`ams-novikov-period.tex`、`ams-marked-continuation.tex`、`ams-cone-descent.tex`、`ams-geometric-transport.tex`、`ams-framed-integral-hms.tex`。
 
 ## 入口と正本
 
@@ -70,6 +70,6 @@ latexmk
 ```
 
 - セットアップshellのPATHが後続タスクに残るとは仮定せず、Python計算は `.venv/bin/python` を使う。依存・TeXの設定と不足時の手順はCODEX.md。
-- 今回の主張に必要な検証だけを選ぶ。四次積の次数・反転・二つの四角形は `verify_e12_continuation.py`、Novikov基底の支持不等式と指数行列は `verify_e12_novikov.py`、判別式の先頭項は `verify_e12_novikov_leading.py`。全平滑開集合の境界交点数・有限列・標数3の障害、Koszul立方体・Clifford演算・境界切断加群の整数入力は `verify_e12_marked_reconstruction.py`、形式同型復元の有限入力は `verify_e12_tangent_reconstruction.py`、中心慣性は `verify_e12_central_stabilizers.py`、境界解消は `verify_e12_integral_mckay.py`。全手順と実行範囲はREADMEにある。
+- 今回の主張に必要な検証だけを選ぶ。周期・Tate行列・Čech符号は `verify_e12_framed_hms.py`。四次積の次数・反転・二つの四角形は `verify_e12_continuation.py`、Novikov基底の支持不等式と指数行列は `verify_e12_novikov.py`、判別式の先頭項は `verify_e12_novikov_leading.py`。全平滑開集合の境界交点数・有限列・標数3の障害、Koszul立方体・Clifford演算・境界切断加群の整数入力は `verify_e12_marked_reconstruction.py`、形式同型復元の有限入力は `verify_e12_tangent_reconstruction.py`、中心慣性は `verify_e12_central_stabilizers.py`、境界解消は `verify_e12_integral_mckay.py`。全手順と実行範囲はREADMEにある。
 - 有限検算を全次数証明、モジュライ同値、形式証明器の検証としない。依存を変えていない旧大規模窓を定常的に再実行しない。
 - `.latexmkrc` と `.vscode/` を使い、PDFとSyncTeXはbuild/へ出力する。`.venv/`、PDF、組版中間物はGitで追跡しない。原稿・設定の変更では必要な組版と参照確認を行い、未実行・環境不足も明記する。

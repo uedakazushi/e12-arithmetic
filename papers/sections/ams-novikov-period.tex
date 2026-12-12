@@ -29,16 +29,20 @@ $f(x,y,Z)=0$を満たす$Z\in TA^+$が逐次一意に決まる。
 $\operatorname{Spec}A\to Y_Q$を得る。
 perfect複体を引き戻し、Morita同型により$HC^-(A)$に移す。
 
-可換代数$A$の通常の正規化Hochschild鎖上で、長さ二の成分に
+$D_x=x\partial_x,D_y=y\partial_y$は各$T$係数に作用させる。
+可換代数$A$の通常の正規化Hochschild鎖の長さ二の成分に
+\begin{equation}\label{eq:ams-ordered-period}
+ P_{xy}(a_0[a_1|a_2])=
+ \operatorname{CT}_{x,y}\bigl(a_0D_x(a_1)D_y(a_2)\bigr)
+\end{equation}
+を施し、他の長さでは零とする。Leibniz則により$P_{xy}b=0$である。
+また
 \[
- a_0[a_1|a_2]\longmapsto
- \operatorname{CT}_{x,y}\!\left(
- \frac{a_0\,da_1\wedge da_2}{2\,d\log x\wedge d\log y}\right)
+ P_{xy}B(a_0[a_1])=
+ \operatorname{CT}_{x,y}
+ \bigl(D_x(a_0D_y a_1)-D_y(a_0D_x a_1)\bigr)=0.
 \]
-を施し、他の長さでは零とする。ここで$d$は各$T$係数に施す$x,y$微分で、
-分数は指定した基底に関する係数を表す。
-Leibniz則により$b$の像は零になり、
-$B$の像は完全微分の定数項を取るので零になる。
+最後に使ったのは二つの導分が可換で、その像の定数項が零となることである。
 従って$u$の各係数に適用すれば所要の写像が定まる。
 補助単位を用いる複体からは補助単位を$1$へ送り正規化する。
 $A$に対するHKRの擬同型や有限型性は不要である。
@@ -78,7 +82,8 @@ $D$と$x,y$微分、定数項抽出は可換なので水平性が従う。
 下端の類について上の式はアフィンchartに制限した後の
 微分形式の引戻しと定数項抽出の合成である。
 実際、$1[x|y]-1[y|x]$は$dx\wedge dy$に対応し、
-ここで$2$の逆元は$Q$上だけで用いている。
+式\eqref{eq:ams-ordered-period}はこの交代和に対し行列式を一回だけ取る。
+この計算は$2$の逆元を使わない。
 $\Omega_W$は$dx\wedge dy/f_z(x,y,Z)$へ引き戻される。
 $f=(z-Z)U(z)$と分解すると$U\equiv-xy\pmod T$であるから、
 $T$進に展開して

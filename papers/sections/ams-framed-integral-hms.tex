@@ -1,0 +1,384 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{整数上の周期汎関数と第一対象の向き}
+\label{subsec:ams-integral-period-sign}
+
+本節では、積分traceを固定したまま、原始標構を保つ比較を指定する。
+$\tau=\tau_{\mathrm{GP}}$と略記する。まずB側の二形式の符号を固定し、
+次に次数二の自己射を一つ、単項式の局所化より前に指定する。
+ここでの中央は$\mathfrak m$を法とした積単項式のファイバーである。
+
+\begin{proposition}[周期による直和因子]\label{prop:ams-integral-period-summand}
+定理\ref{thm:ams-monoid-hms}の$A$上で、円周作用と両立する射
+\[
+ P_A: HH_A(\Perf Y_A)\longrightarrow A[2]
+\]
+があり、$\Omega_W$に値$-\tau$を取る。右辺の円周作用は自明とする。
+従って$\tau^{-1}\eta_W$が定める包含の左逆は$-P_A$であり、
+negative cyclic homologyでも$A[[u]][2]$を分裂させる。
+この分裂は標数二を含むNoether基底への導来引き戻しで保たれる。
+\end{proposition}
+\begin{proof}
+$\mathcal T^+=\varprojlim_n(A^+/\mathfrak m^n)[x^{\pm1},y^{\pm1}]$、
+$\mathcal T=\mathcal T^+[\Delta_A^{-1}]$とする。
+$A^+$はNoetherであり、Laurent多項式環のイデアル進完備化は平坦だから、
+$\mathcal T$は$A$上平坦である。
+式\eqref{eq:ams-gp-polynomial}で$w=1$とした式を$f$とする。
+$f_z\equiv-xy$は還元後に可逆なので、$\mathcal T^+$の中で
+$Z\equiv0\bmod\mathfrak m$、$f(x,y,Z)=0$を逐次一意に解ける。
+座標変換は$\mathcal T$上で使え、$w=1$の開部分への射
+$\operatorname{Spec}\mathcal T\to Y_A$を得る。
+
+この射で引き戻し、$\mathcal T$の正規化した相対Hochschild鎖上で
+式\eqref{eq:ams-ordered-period}を施す。二つの導分と定数項抽出は
+各有限商で定義して逆極限を取り、そこで得た$A^+$線型写像を
+$\Delta_A$で局所化する。各有限商で先に局所化すると零環になる。
+定数項抽出は単位の包含を分裂させるので、正規化鎖に使う
+$\mathcal T/A$も$A$上平坦である。
+同式の直後の二つの恒等式により、これはmixed複体の射である。
+特に標数二でもこの順序付きの式を使える。
+順序を逆にしたものとの関係も、長さ一で
+$H(a_0[a_1])=\operatorname{CT}_{x,y}(a_0D_xD_y a_1)$、
+他では零と置けば
+\[
+ Hb=-(P_{xy}+P_{yx}),\qquad HB=0
+\]
+となる。これは積の二階微分の交差項と
+$\operatorname{CT}_{x,y}D_xD_y=0$から従う。
+
+補題\ref{lem:ams-smooth-surface-hh-edges}のKoszul代表を使えば、
+$\Omega_W$の像は
+$\operatorname{CT}_{x,y}(xy/f_z(x,y,Z))$となる。
+実際、$f_z$を逆転した開部分で$x,y$はエタール座標であり、
+$dx\wedge dy$の代表$1[x|y]-1[y|x]$をそのまま引き戻せる。
+補題\ref{lem:ams-novikov-formal-period}と同じ$z^{-1}$の計算は
+$\mathfrak m^n$を法として有限和で成立し、極限で値は$-\tau$になる。
+定理\ref{thm:boundary-smooth-left-cy}の一意な持上げに対し、
+$-P_A$と$\tau^{-1}\eta_W$の合成は自明な円周対象$A[2]$の恒等である。
+実際、自己写像の空間は円周作用を忘れても離散である。
+円周のホモトピー固定点を取れば分裂を得る。
+基底変換はまず円周対象とその分裂に施し、その後に固定点を取る。
+無限積と非平坦な基底変換の交換を仮定しない。
+\end{proof}
+
+\begin{lemma}[原点安定化上の符号]\label{lem:ams-tate-cech-sign}
+$D=\Z[a,b,c,g_0,\ldots,g_6,d,e,h]$で式\eqref{eq:ams-gp-polynomial}の
+普遍多項式を$F$とする。変数の順を$v=(w,x,y,z)$とし、
+$K_1^F$を$D(1)$のTate安定化とする。
+$H^2\operatorname{End}(K_1^F)$には次の三条件で同じ生成元$h_F$が指定される。
+\begin{enumerate}
+\item 完全Tate複体で最高外積$e_w e_x e_y e_z$から
+最初のdivided power $u^{[1]}$への成分の原点での値が$1$である。
+ここでの$u^{[s]}$はTate分解の記号である。
+\item 相対windowの$\mathcal O(1)[1]$上で、
+$-\xi_F$を掛ける作用に対応する。$\xi_F$は
+補題\ref{lem:ams-projective-cech-duality}の連結写像で
+$[(wxyz)^{-1}]$に移る元である。
+\item この対象上の原始Serre traceが$1$である。
+\end{enumerate}
+これらは任意のNoether特殊化で保たれる。特に$A^+$で定義され、
+$A$へ移して正規化した後も$\theta_W(h_F)=1$である。
+\end{lemma}
+\begin{proof}
+まず$F$は$z$についてmonicとは限らないが、積の項の係数は$-1$である。
+従って各斉次成分で多項式環上の$F$倍は全ての剰余体上で単射であり、
+最大小行列式が単位イデアルを生成する。従って有限射影な余核を持つ
+分裂単射である。$R=D[v]/(F)$の各成分は有限射影で、
+補題\ref{lem:ams-projective-cech-duality}の証明はそのまま働く。
+
+ここで必要なwindowは$M_1=R(1)_{\ge0}$一つだけである。
+$R(1)/M_1=D(1)$で、変数のKoszul分解に$F$を殺すdivided powerを
+加えると$D(1)$の自由分解になる。これは
+定理\ref{thm:ams-relative-perfect-window}のTate分解と同じである。
+補題\ref{lem:ams-rigid-truncations}の作用差の双対計算と二段階の直交性は、
+この商が$D(1)$で$\deg F=42$であることしか使わない。
+従って$M_1$の導来自己Homは特異圏でも変わらない。
+同定理の層化の証明も、局所コホモロジーの負次数への支持から適用できる。
+よって$K_1^F\simeq M_1[1]$の自己Homは$\mathcal O(1)[1]$のものに対応し、
+次数二は$D\xi_F$である。$w$の非零因子性は不要である。
+分解の各項と剰余加群は基底上平坦であり、各シジジーも平坦だから
+これらの比較は特殊化に両立する。
+奇数shiftのsupertraceが負なので第二と第三の条件は一致する。
+
+$F=\sum_i v_i b_i$、$b_i=\sum_j c_{ij}v_j$と斉次に書く。
+積の項には$b_w$の項$-xyz$、$c_{wx}$の項$-yz$を使い、
+他の単項式には係数ごとに一つの分解を選ぶ。
+$e_Iu^{[s]}$のコホモロジー次数は$-|I|-2s$、内部重みは
+$\sum_{i\in I}\deg v_i+42s$とし、共通のtwist $(1)$を省く。
+左外積を$\varepsilon_i$、収縮を$\iota_i$、
+$u^{[s]}\mapsto u^{[s-1]}$を$T$とする。
+完全な周期複体では$s\in\Z$を許す。
+\[
+ \partial=\sum_i v_i\iota_i+\sum_i b_i\varepsilon_iT,\qquad
+ l_i=\iota_i-\sum_j c_{ij}\varepsilon_jT,\qquad
+ \alpha_F=T^{-1}l_zl_yl_xl_w .
+\]
+外積関係から$\partial^2=FT$、
+$\partial l_i+l_i\partial=0$である。従って$\alpha_F$は
+次数二、内部重み零の閉じた射である。
+第一の条件の成分には収縮だけを選んだ項が$+1$を与える。
+$\partial$は原点で消えるから、この成分は境界では零である。
+よって第一の条件の評価は自由階数一の加群から$D$への全射、従って同型である。
+$\alpha_F$と第二の条件の元の比は$D^\times=\{1,-1\}$に属する。
+
+そこで$F_0=-wxyz$で符号を計算する。通常のTate分解では$s\ge0$とし、
+$T$は$s=0$で零とする。次数零の項を商で除いた複体を$P$とする。
+$P$は$M_1[1]$を分解し、増大射は$e_i\mapsto v_i$である。
+完全複体の
+\[
+ \alpha_0=T^{-1}\iota_z\iota_y\iota_x(\iota_w+yz\varepsilon_x T)
+\]
+は$P$上の射を与える。実際、次数$-3$以下の項は完全複体と一致する。
+次数$-4$からの像は$u^{[1]}$の倍数だけで、
+そこからの微分も通常の分解と一致する。
+次数$-3$からの像は$e_w e_y e_z\mapsto yz e_w$だけであり、
+それより上からの射は切り捨てる。従って鎖写像になり、
+十分遠い尾部では元の射である。
+増大射との合成は$e_w e_y e_z\mapsto wyz$となる。
+
+順序$(w,x,y,z)$の標準被覆で、全微分を$\delta+(-1)^p\partial$
+（$p$は\v{C}ech次数）とする。
+増大射の局所的な逆を合わせたサイクルは
+\[
+ s_i=e_i/v_i,\qquad
+ s_{ij}=e_i e_j/(v_i v_j),\qquad
+ s_{ijk}=-e_i e_j e_k/(v_i v_j v_k)
+\]
+である。実際、$\partial s_{ij}=s_j-s_i$、
+$\partial s_{ijk}=-(\delta s)_{ijk}$で、四重交叉は空である。
+上の合成を作用させると、三重交叉$U_w\cap U_y\cap U_z$だけで
+$-1$となる二次のcochainを得る。
+これを周囲の重み付き射影空間に持ち上げると、$x$を落とす面の符号が
+$-1$なので微分は$+1$である。
+連結写像の値は$1/F_0=-1/(wxyz)$であり、従って類は$-\xi_{F_0}$である。
+これで普遍環上でも$\alpha_F=h_F$と決まる。
+
+最後に$F_W=\kappa F(Sv)$の対角変換では、
+連結写像の代表は$(\kappa\det S)^{-1}$倍される。
+実際、逆単項式に$\det S$の逆が掛かり、微分を新しい方程式で割ると
+さらに$\kappa^{-1}$が掛かる。
+補題\ref{lem:ams-gp-weierstrass-bridge}で$\kappa\det S=1$である。
+この比較は命題\ref{prop:ams-novikov-subcategory}の周期複体の比較と一致する。
+各次数$j$の項を$\kappa^{\lfloor j/2\rfloor}$倍する基底変更は、
+方程式の上で還元した分解の間の鎖同型であり、
+その共役が同命題の射の倍率だからである。
+従って局所化後も同じ規格化を得る。
+\end{proof}
+
+\subsection{中央の積分traceと標構を固定した整族同値}
+\label{subsec:ams-framed-integral-hms}
+
+積分traceの比較には、\cite[\S\S4.1, 4.3, 5.5, Appendix~C.5]{SheridanBig25}
+の同じ次数、向きの直線とopen--closedの規約を両端で用いる。
+$X$の向きは複素向きとする。$\mathfrak m$を法とした第一のliftでは、
+正のbounding cochainの挿入は消える。
+以下の比較は相対類零、境界入力が高々二つの円板だけを用いる。
+
+\begin{lemma}[中央の積分traceの自然性]\label{lem:ams-central-cap}
+補題\ref{lem:ams-central-geometric-transport}で指定した継続による
+中央の次数付きbraneの対応は、次数二の自己Hom上で
+$\int_X\mathrm{OC}\bmod\mathfrak m$を保つ。
+ここでは、上の規約で二重化または局所Moser埋込みに使う
+exact圏の対象を比較する。
+\end{lemma}
+\begin{proof}
+\paragraph{内部の出力.}
+\cite[\S\S4.1, 4.6, 5.5, (28), (58)--(59)]{SheridanBig25}に従う。
+ここで同文献v1の記述に関する注意がある。
+Definition~4.11直前の空のbubble treeを許す条件および
+Lemma~4.13の証明中の対応する条件は、内部標点全てに適用すると、
+$\tan(p)=0$かつ$\Gamma_p=\varnothing$を要求する同定義のbulk標点と矛盾する。
+本稿ではDefinition~4.11と\S5.5の演算に従い、
+交点を指定する安定化標点と、交点を指定しないbulk標点を区別し、
+後者で木が空であることを許す。今回の中央の計算では
+下記の面積の議論で非定数bubbleを独立に除外できる。
+長さ零で相対類零の円板には境界入力一つと内部の出力一点があり、
+安定化因子の標点はない。内部の点を残して出ていくMorse半直線だけを忘れた
+円板をここでcapと呼ぶ。領域の同型類は一点である。
+次数二の弦を入力とするとき、積分traceはこのcapの符号付き計数である。
+
+実際、円板の方程式は半直線上の解には依存しない。
+内部の評価点から出る常微分方程式の解は一意で、有限時間の後は
+正の勾配流となり、ある臨界点に収束する。
+半直線の始点の評価は、指数$k$の点について降下多様体を有限時間の流れで
+戻した次元$k$の部分多様体への同型である。
+従って自由な内部評価に対する余次元は$4-k$である。
+結合した問題の正則性は、線型化の標的から円板の方程式へ射影することで
+円板の正則性を含む。自由な問題の仮想次元は零なので、
+$k<4$の解は現れず、唯一の極大点に至る解が各capに一つ付く。
+極大点の向きの直線を$\sigma(TX)$で自明化すると、この評価は向きを保つ。
+有限時間の流れは恒等からの同位である。
+同文献(28)の$\sigma(TX)\sigma(p_{\max})^\vee$はこの自明化で相殺される。
+極大点と単位の対も同じ向きを与える。実際、負の時刻側の解は
+極大点で一定であり、一般の補間では正の時刻側で極小点へ至る。
+残る領域の向きは(58)--(59)で固定する。
+
+\paragraph{二つの境界入力.}
+同じ領域で中央の二つの対象$L_0,L_1$を考える。二つのコピーでもよい。
+両端の自己Homについて正則なcapのデータを一つずつ指定する。
+入力$f:L_0\to L_1$と$g:L_1\to L_0$を次数零と二の閉じた射とすると、
+\begin{equation}\label{eq:ams-central-cap-cyclic}
+ t_0([g]\circ[f])=t_1([f]\circ[g])
+\end{equation}
+が成り立つ。ここで$t_i$は上記のcapの計数である。
+用いるのは内部の一点と二つの順序付き境界入力を持つ円板である。
+内部点を中心に置き、一方の境界点を固定すれば、
+もう一方の偏角を動かす開区間が得られる。両端は順序を入れ替えた
+三角形と一入力のcapの貼り合わせである。
+
+この区間だけに必要な摂動とコンパクト性を確認する。
+帯と三角形には中央の積のデータをそのまま用い、
+両方の境界stratumに貼り合わせと両立するデータを指定する。
+帯状端を揃え、内部へ延長する。パラメータ区間の端点の近傍全体を
+固定する必要はなく、内部では端点のいくら近くでも摂動を許す。
+実際、\cite[Definitions~4.3--4.4, Lemma~4.12]{SheridanBig25}
+の$Y$の小さい球とHamiltonian一形式の条件は凸であり、
+内部では領域に依存する摂動を選べる。端と境界から離れ、像が
+Liouville領域の内部にある小開集合でHamiltonian一形式を変えれば、
+普遍線型化の余核はそこで消え、一意接続で消える。
+この小開集合は境界条件が領域の内部にあることから取れる。
+従って\cite[Lemma~5.9]{PSrelative}の正則性の議論が
+境界stratumのデータを固定して適用できる。
+二つのcapの自由な計数を比較するため、補助的に同じMorse関数で
+出力半直線を付けて極大点の係数を取る。
+端点の円板データを変えず、半直線のベクトル場を先に両端で、
+次に内部で一般に選べる。半直線の始点近くでの摂動により
+評価が横断的になるからである。前段により端点の値は変わらない。
+
+相対類零では退化の各成分の因子との交数も零である。
+実際、因子の近くでHamiltonian項は消え、各成分の交数は非負である。
+因子に含まれる球面には同じ類の横断的な他の因子を使う
+\cite[Lemmas~3.4, 5.7]{PSrelative}。
+因子の類は相対コホモロジーを張るから、各成分の相対面積は零である。
+非摂動の球面bubble、および一つの境界条件上の円板bubbleでは、
+後者で完全性も使って通常の面積が零になり、非定数のものはない。
+従って\cite[Lemmas~4.13, 4.17--4.18]{SheridanBig25}の
+一次元のコンパクト化と境界の議論では、上の二端、入力の帯の破断と
+出力半直線の破断だけが残る。最後の項はMorse微分の最高次への成分であり、
+極大点が一つで$H^4(X;\Z)=\Z$だから符号付きの和は零となる。
+同じ議論を一入力で行うと$t_i$は境界で消える。
+二入力では帯の項は閉じた入力上で消える。
+符号は同文献の(7)、Theorem~5.9とAppendix~C.5における
+長さ一のHochschild境界である。半直線を除くときに取り除いた向きの因子は
+偶数次で、両端に共通である。二つの偶数次の入力は懸垂後にともに奇数次なので、
+二つの積は逆符号で出る。これで式\eqref{eq:ams-central-cap-cyclic}を得る。
+
+\paragraph{領域内への制限と移送.}
+内部標点を持つ元の摂動には、同文献Definition~4.3の
+最大原理の条件が自動では課されない。
+同文献\S4.2で単純球面の正則性のために基準概複素構造を摂動するときは、
+領域とその小さい凸collar上で固定する。これは両者の和が完全で、
+非定数球面はその外に出て、因子系も外側に取れるためである。
+中央の比較に必要なのは内部のデータ、凸collarと外側でのtame性および
+因子の概複素性である。
+まず同じbraneの二つのコピーに同じ帯と三角形のデータを使い、
+片方のcapだけを、帯の端を固定して$Y\in Y^*_{\max}$で取り直す。
+後者でも領域内部の摂動で正則にできる。
+式\eqref{eq:ams-central-cap-cyclic}で$f$に単位を取れば値は変わらない。
+この新しいcapは\cite[Lemma~3.2]{PSrelative}の最大原理で領域内にある。
+実際、領域外ではHamiltonian項が消えるので、凸collarで切った外側に同補題の面積不等式を適用できる。
+
+従って二重化では両方のcapを領域内のものとしてよい。
+混合の帯と三角形には\cite[Definition~7.11, Lemma~7.28, \S7.6]{PSrelative}
+の相対類零のデータを使う。今度は区間の内部でも
+$Y\in Y^*_{\max}$で延長できる。
+式\eqref{eq:ams-central-cap-cyclic}で$[f]$を同型とし、
+$[g]=a\circ[f]^{-1}$とすれば、共役で$t_i$が保たれる。
+これは対象の同型の選び方にも依存しない。
+
+同文献Lemma~8.3の短いMoser埋込みでは、始域の小さい摂動を使う
+capを選び、流れの延長でそのデータを押し出す。
+Hamiltonian項は始域内に台を持つので、同補題の証明と同じ変数変換が
+全ての解を対応させる。因子は両領域の外に取り、相対類零の条件も保たれる。
+線型化と向きの直線は次数とspin構造の連続な移送で同定される。
+従って計数は一致し、恒等による拡大も同じである。
+以上の計数は中間のexact圏だけでも定義でき、各矢印の結果を合成できる。
+\end{proof}
+
+\begin{theorem}[原始標構を固定した整数係数の族としてのHMS]
+\label{thm:ams-framed-integral-hms}
+定理\ref{thm:ams-monoid-hms}のデータと
+\[
+ A^+=\Z[[\operatorname{NE}_A]],\qquad
+ A=A^+\bigl[(\textstyle\prod_{p\in P}r_p)^{-1}\bigr]
+\]
+を用いる。正のbounding cochainを局所化前に取った相対圏について、
+十二標識を保つ$A$線型Morita同値
+\[
+ \widehat\Phi:\Perf\mathcal F_A\xrightarrow{\sim}\Perf(Y_A),\qquad
+ \widehat\Phi_*(\theta_A)=\tau^{-1}\theta_W,\qquad
+ (-P_A)(\tau^{-1}\Omega_W)=1
+\]
+がある。ここで$\theta_A$は与えられた積分open--closedの
+proper/right cyclic liftである。対応するsmooth/left類は
+$\tau^{-1}\eta_W$である。全素数が残り、指定liftが相対圏をsplit生成する。
+同値、標識と両方の原始類はNoether基底への導来引き戻しと両立し、
+定理\ref{thm:ams-monoid-hms}の正の完備係数変更では新しい対象も生成する。
+
+補正前の比較を$\Phi$とし、逆方向の部分圏比較で$h_F$を第一のliftへ移した
+次数二の元を$x_F$とする。$\widehat\Phi$は次の整数一つで選べる。
+\begin{equation}\label{eq:ams-central-absolute-test}
+ s=\int_X\mathrm{OC}_0(\overline{x_F})\in\{1,-1\},\qquad
+ \widehat\Phi=(\iota^*)^{(1-s)/2}\Phi .
+\end{equation}
+ここで$\mathrm{OC}_0$は単項式次数零、上線は$\mathfrak m$による還元である。
+定理\ref{thm:ams-common-spheres}の両端で同じopen--closedの規約を使うと、
+$s$は共通であり、その継続$C_{ji}$自体について
+\[
+ (C_{ji})_*\theta_i=\theta_j,\qquad
+ \widehat\Phi_j C_{ji}\simeq\widehat\Phi_i
+\]
+となる。最後の二同型は標識を指定すると一意で、三重交叉で整合する。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:ams-full-monomial-open}により$A$は判別式の局所化であり、
+定理\ref{thm:ams-monoid-hms}が同値、生成性、基底変換と
+$\Phi_*\theta_A=\nu\theta_W$、$\nu\tau\in\{1,-1\}$を与える。
+補題\ref{lem:ams-tate-cech-sign}の$h_F$を鏡写像で$A^+$へ移し、
+命題\ref{prop:ams-novikov-subcategory}の局所化前の準完全忠実性で
+$x_F$を得る。ここで$K_1^F$には同補題の$D(1)$の安定化という
+次数原点を使い、追加の奇数shiftを入れない。
+次数二の閉じた自己射を長さ零の鎖として評価する。
+$x_F$は局所化後にtrace一の元に対応するから、
+\[
+ \tau\int_X\mathrm{OC}(x_F)=\nu\tau
+\]
+である。左辺は既に$A^+$にあり、$A^+\hookrightarrow A$は単射なので、
+この式は$A^+$における符号との等式である。
+$\tau\equiv1\bmod\mathfrak m$より$s=\nu\tau$となる。
+局所化した環から中央への特殊化を使っていない。
+
+補題\ref{lem:ams-gp-separated}の反転は標識を保ち、
+$\theta_W$と$\eta_W$をともに負にする。
+従って式\eqref{eq:ams-central-absolute-test}が所要の同値を与える。
+指数は二つの整数$0,1$のいずれかであり、係数環で二を割らない。
+定理\ref{thm:boundary-smooth-left-cy}と
+命題\ref{prop:ams-integral-period-summand}によりleft類と周期の式を得る。
+全ての補正を整数上で施してから引き戻す。
+
+共通の球面の場合、補題\ref{lem:ams-central-cap}と
+系\ref{cor:ams-central-trace-test}により$\epsilon_{ji}=1$である。
+定理\ref{thm:ams-common-spheres}により補正前の二つの比較も
+継続を介して一致するので、$\nu$と$\tau$がそれぞれ一致する。
+従って両端で同じ補正が使え、一意性と整合性は
+系\ref{cor:ams-trace-cocycle}から従う。
+\end{proof}
+
+\paragraph{到達範囲.}
+この定理で標構を固定するためには、符号の数値をあらかじめ知る必要はない。
+式\eqref{eq:ams-central-absolute-test}は、補正前の関手に対して残る
+一つの符号を、符号を確定したTate生成元の像の円板計数で表す。
+特定の幾何的な交点基底でこの数値を評価するには、
+被覆の四本の弦とその向きの直線を比較関手の一次成分と照合する必要がある。
+標数二でのtraceだけから二つの関手を区別することはできない。
+中央の二十一の条件だけなら系\ref{cor:ams-trace-cocycle}の補正を使い、
+有限個の細分には系\ref{cor:ams-finite-cones}の同時構成を使う。
+任意の被覆の再選択、全てのfiltered自己準同値、正次数を含む
+open--closed鎖写像そのものの自然性、絶対Fukaya圏や形式中心への延長は
+この定理の結論に含めない。
+
+有限検算として、十三係数を鏡写像の補正なしに全て$t$に置くと、
+$-xy/f_z(x,y,Z)$の定数項は式\eqref{eq:ams-ordered-period}で
+符号を反転した周期であり、次数十二まで$1+60t^6+41580t^{12}$となる。
+\texttt{scripts/verify\_e12\_framed\_hms.py}は陰関数の逐次解と階乗式を照合し、
+順序付き汎関数の恒等式の有限例、十六次のTate行列の恒等式、
+短い切断での成分と\v{C}echの符号を検査する。円板の計数は行わない。
