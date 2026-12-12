@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-12 / v0.21
+2026-12-12 / v0.23
 
 
 ## 研究上の価値と次に証明する命題
@@ -707,11 +707,34 @@ Weierstrassへの代入はA1=−x、A2=−E0、A3=H0、A4=D0、A6=x7−Σ(-1)^jG
 
 基本周期τ_GPの全十変数の階乗式は主稿§3。一次係数は[G6]=60、[G5]=27720、[E0]=360360。これは既知のGHHPS周期の書換えである。`prop:ams-period-normalized-evaluation` によりΩ̂=Ω/τ_GPのframeではf_kの係数はτ_GP^k θ(f_k)となる。τは整数級数の単元なので全素数で整、重み付き評価も単射。原始K3 cuspのframe・モノドロミー格子との一致はなお必要である。
 
-### 楕円境界と重み18の指数5
+### 普遍楕円境界の全整数像・最小表示・頂点の深さ
 
 G6=tのみを残すと、(ξ,η,ζ)=(r,r²Y,r³Z)のblow-up chartで Z²−YZ=Y³+r−t、例外曲線はE_t: Z²−YZ=Y³−t。c4=1、c6=−1+864t、Δ=t(1−432t)、Ω=dr/r∧dY/(2Z−Y)。このsliceは非RDP境界であり、滑らかなK3族ではない。基本周期はvarpi=Σ(6n)!/((3n)!(2n)!n!)t^n。PF方程式 t(1−432t)varpi″+(1−864t)varpi′−60varpi=0 からRamanujan系を導くと、整数尖点変数 q_E=t+312t²+107604t³+39073568t⁴+… に対して E4=varpi⁴、E6=(1−864t)varpi⁶、Δ=t(1−432t)varpi¹²を全係数で証明できる。q_Eと合成逆の整性はu(q)=Δ/E4³∈q+q²Z[[q]]の合成逆から従う。古典的微分関係はZagier, Elliptic Modular Forms and Their Applications (2008), Proposition15, equation(54), p49による（主稿書誌参照）。
 
-今回構成した境界評価bは U↦E4、I10↦−E4E6、K12↦−Δ、K16,K20↦0、K18↦5E6Δ。既存の完全整数基底(R_Z^W)_18=Z{U²I10,K18}と、M18=Z{E4³E6,E6Δ}から、M18/b((R_Z^W)_18)=Z/5。根拠は主稿 `thm:ams-elliptic-boundary-modular`、`cor:ams-lowweight-elliptic-boundary`、`cor:ams-boundary-weight18-index`。古典的hypergeometric恒等式自体を新規性とせず、この整不変式の規格化との比較を区別する。
+普遍slice A_i=a_i x^i (i=1,2,3,4), A6=x7+a6x6 は楕円Weierstrass座標群Hを保ち、res_ell:R_Z^W→E_Z=Z[u,v,δ]/(u³−v²−1728δ) を与える。u=c4,v=c6,δ=Δ、q評価では(u,v,δ)↦(E4,−E6,Δ)であり、一変数境界評価bはこの合成に等しい。全整数像は
+
+\[
+ A_{\mathrm{ell}}=B_0\oplus v(u,5\delta,\delta^2)B_0,
+ \qquad B_0=\mathbf Z[u,\delta].
+\]
+
+余核はZ{6}⊕(Z/5){18}のみ。D=Z[1/42]ではHU Cor3.2の既知の中心化係数から像D[u,v²,uv,5v³,v⁵]を計算できる。既存のU,I10,K12,K18がu,uv,−δ,−5vδへ写るので、δ²の局所化持上げの分母と5のBézoutで全Zへ降ろせる。重み30の明示持上げL30^ellも主稿にある。M=6048を用いる整数中心化不変式Q30はv⁵へ写り、5·597197−1728²=1でvδ²を持ち上げる。全係数の証明は `thm:ams-integral-elliptic-image`、持上げは `eq:ams-elliptic-weight30-lift`。
+
+正規化はE_Z、導手は(u,5δ,δ²)E_Z。Projは両環ともP¹_Zであり、十二次VeroneseがZ[u³,δ]となる。p≠5でA_ell/p→E_Z/pは単射、余核Fp{6}。p5では核F5{18}、余核F5{6}⊕F5{18}で、核は5vδ mod5A_ell、平方零かつ正次数idealで消える。2,3での格子余核にtorsionがないことと、特殊fiberの全形式・Hasse新生は別である。
+
+主稿 `prop:ams-elliptic-nine-relations` は最小5生成元・9定義関係を与える。h=u³−1728δ、α=uv、β=5vδ、γ=vδ²とすると、生成元(u,δ,α,β,γ)の重みは(4,12,10,18,30)。三つの線形関係は5δα=uβ、δ²α=uγ、δβ=5γ、六つの二次関係はα²=hu²、αβ=5huδ、αγ=huδ²、β²=25hδ²、βγ=5hδ³、γ²=hδ⁴である。最初の三つはJ=(u,5δ,δ²)の全syzygyを与え、後六つでv因子の個数を一以下に還元することで完全性が従う。正次数idealをaとすると
+
+\[
+ a/a^2\simeq\mathbf Z\{4\}\oplus\mathbf Z\{10\}
+ \oplus\mathbf Z\{12\}\oplus\mathbf Z\{18\}
+ \oplus(\mathbf Z/5)\{30\}.
+\]
+
+五生成元はgraded Z代数として最小であり、九関係も(5,u,δ,α,β,γ)で局所化して最小である。重み30の非分解Z/5は、重み18の正規化余核や特殊fiberのnilradicalとは別の対象である。
+
+主稿 `cor:ams-elliptic-local-cohomology` はconeの深さを完全に記述する。b=(u,δ)A_ellとすると√b=√a、H⁰_b(A_ell)=0、H¹_b(A_ell)=v(B0/J)、H²_b(A_ell)=H²_b(E_Z)、i>2でHⁱ_b=0である。H¹のgraded Z加群はZ{6}⊕(Z/5){18}だが、δ[v]=[vδ]、u[v]=5[vδ]=δ[vδ]=0なので、二次数をB0加群として直和分裂してはいけない。整数coneの頂点m_p=(p)+aは次元3、深さはp≠5で2、p5で1。頂点の一般点aは次元2・深さ1で、非CM locusは正確にV(a)=Spec Zとなる。特殊fiberの頂点は次元2で、深さはp≠5で1、p5で0。p5のH⁰はβ mod5で生成される平方零の埋込点、H¹はv F5[u,δ]/(u,δ²)である。証明は正規化との差の短完全列と局所コホモロジー・深さ補題により、巨大なGröbner計算を要しない。
+
+重み18のF=aE4³E6+bE6Δに対して像の条件はb≡0 mod5、同値に[q]F≡[q⁰]F mod5である。重み6と18以外は全ての古典整数格子へ全射。HU, arXiv1406.0332v2 Corollary3.2, eq.(3.8)の複素境界パラメータを新規性には数えず、全Z像・導手・持上げとの比較を区別する。全次数証明と今回の独立点検はあるが、網羅的な新規性確認は未完。
 
 K_+での単純な境界特殊化は存在しない。v=G5²/G4=a³b²g5²/g4∈K_g4、w=G4G6/G5²=g4g6/g5²∈K_g5は非零元でvw=G6。augmentation idealを(t)へ送りG6↦tとすれば、tは(t²)にも属することになり矛盾する。従ってbを全closed mirror mapの境界制限やK3 Siegel作用素と同定していない。次は別のtoric chart・必要な分岐・原始格子の幾何を比較する。
 
@@ -723,15 +746,61 @@ GHHPSの中心は積の単項式 −wxyz、LUのE12中心は z²−y³−x7 で�
 
 LU (4.12)直後（arXiv1806.04345v5, p32）はHochschild内部次数が幾何重みのn−1倍と明記する。E12ではn−1=2なので係数重みwは内部次数−2w。A_Zがcohomological degree0,2だけにあるため、非零なμ^dはd偶数、非零gauge f^dはd奇数であり、s·μ^d=s^((d−2)/2)μ^d、s·f^d=s^((d−1)/2)f^d が全Zで定義できる。LU(1.15)の作用はs=t²による引戻しであり、係数重みと換算せず比較した奇偶不一致は算術的障害ではない。標数2でも平方根の選択や2の逆転は不要。主稿 `lem:ams-effective-geometric-grading` を参照。
 
-整数HH cochainの重み1,2,3,6（内部−2,−4,−6,−12）を実計算し、全次数1,2に置いた[Z --2,3,2,7→ Z]へそれぞれ縮約した。Guccione–Guccione, Relative cyclic homology of square zero extensions, arXiv math/0408389, Theorem3.2とIntroduction p2の任意基礎環への拡張を用い、m=w+1個のDB因子を持つsectorをCone(1−(−1)^(m−1)ρ)[m−1]で記述する。path代数の短い対角分解から有限なgap複体を作り、整数±1の消去とcycleの復元・射影で巡回回転を計算する。C_mで平均化しない。
+整数Hochschild cochainの全負内部次数を主稿 `thm:ams-hh-all-negative-internal` で決定した。Guccione–Guccione, arXiv math/0408389 Theorem3.2とIntroduction p2の任意基礎環への拡張により、m=w+1個のDB因子を持つsectorをCone(1−(−1)^(m−1)ρ)[m−1]で記述する。C_mによる平均化はしない。有限gap複体の初期値n6,m1…6とn2,m1…2は整数±1消去で確定し、Groth–Šťovíček, [arXiv1409.5003v1](https://arxiv.org/abs/1409.5003) Cor5.20/Rem5.21、Thm7.7/Rem7.8の整数Serre周期 S^(n+1)=[n−1]を使って全mの自由homologyを得る。双加群同型にしてからtraceを取り、周期から回転の同変性を推定しない。
 
-特にm7ではA6側のgap homologyはZ^6[5]、A2側はZ[2]。回転ρの1−ρのSmith形は(1,1,1,1,1,7)で、6×6の回転はΦ7のcompanionと整数共役になる。従ってV=Z_(7)上HH¹=0、HH²=V/7、導来F7基底変換後はHH¹=HH²=F7である。重み1,3の2および重み2の3も同じ意味で係数側のブロックと一致する。再現資産は `scripts/verify_e12_hh_sectors.py`。
+p=3,7について h_p(m)=m−1−2 floor(m/p)+1_(p|m)、rankはp|mならp−1、他は1。全冪supertrace(ρ_m^k)=χ(D_(n,gcd(m,k)))を固定basisのKoszul符号から証明する。tensor後の回転characterはΦ_g、g=gcd(m,21)。q=h3+h7−m+1に対して、cochainは次数[q,q+1]でg1/m奇なら零微分、g1/m偶なら×2、g3または7/m奇なら×g、残りは可縮。素数または単元の行列式だけでSmith形が決まり、整数cyclotomic格子の共役分類は不要である。
 
-これは自由複体の抽象的同型型の一致であり、幾何的generatorに由来する自然な比較射は未構成。 HH¹=ker(d:C¹→C²)/dC⁰なので、homotopyを割る前のraw gauge groupoidのinfinitesimal stabilizer ker(d:C¹→C²)とは区別する。全重みのHH、Stasheff恒等式、高次bracket、gauge作用、全整数変形groupoid同値は未完成。classical二項接複体と全derived tangentを即同一視しない。HH³が非零でもKuranishi写像が零の場合がある。
+HH²の自由重みは4,10,12,16,18,22,24,28,30,36,42、2捩れは1,3,7,9,15,21、3捩れは2,8,14、7捩れは6。q≥m/21−1によりm≤63の式の検査で全HH²が尽くされる。HH¹_<0は整数上零。自由な十一重みにはHH³=Zもあり、他の負内部次数の整数HH³は零。任意基底環への二項模型の基底変換も有効だが、HH³そのものの単純tensorは全基底変換ではない。再現資産は `scripts/verify_e12_hh_sectors.py` と `certificates/ams_hh_sectors.json`。
+
+全係数接複体との一致はτ≤0(CC(A)_{<0}[2])の抽象的な整数同型型の一致である。具体的なKodaira–Spencer写像は次項で構成したが、その同型性は未証明。HH¹=ker(d:C¹→C²)/dC⁰なので、homotopyを割る前のraw gauge stabilizerとは区別する。HH³非零から障害写像非零は導かないが、CC[2]のH¹が非零なので、滑らかな古典的係数商の非切断導来変形問題との同値は成立しない。古典的切断の比較を先に行い、導来的比較には追加の幾何的構造を指定する。全座標群のdg持上げ・降下は構成済みであり、残るのは比較射の単元性、高次bracketの比較、固定最小模型への群作用のcoherentな移送、相対生成性・全整数族HMSである。
+
+### 整数matrix factorization・一次比較・全座標群のdg降下
+
+主稿 `subsec:ams-natural-integral-comparison` に全証明を置く。重み(1,6,14,21)の(x0,x,y,z)に対しW0=z²−y³−x7、普遍族をW=W0+x0Vと書く。全21係数の重みが正なのでVは整数多項式である。E_ij=K(x^i,−x^(7−i))⊗K(y^j,−y^(3−j))⊗K(z,z)（i1…6,j1…2）とS_ij=E_ij⊗K(x0,V)を構成し、Clifford関係からD²=W idを全Zで得る。各S_ijの全rankは16。
+
+中央ではHom(E,E)=B、Hom(E,E(1))=DB[−1]、B=Z[A6]⊗Z[A2]。一変数stable Homの指数区間とmodulo7,3,2の合同条件により、twist0では全指数0・cohomological degree0、twist1では全指数−1・degree1だけが残る。逆向き奇数cycleと自然な商写像のpairingが係数1であるため、双加群も通常のDBである。End(S0)=Cのcohomologyは積を含めてA=B⊕DB[−2]になる。
+
+補助重みaux(x0)=aux(ε0)=1、aux(ι0)=−1を固定すると、H^r(C_a)はr=−2a以外で零。C_pur=⊕a τ≤−2a C_aはstrict unitと標識冪等元を保つdg部分代数であり、C←C_pur→Aは整数dg擬同型のzigzagとなる。中央formalityの証明に平均化や分母は不要。
+
+係数変分φ=x0Vφにκ(φ)=ad(Vφ ε0)を対応させる。座標ベクトル場v=x0Σb_a∂aについてQ_v=Σb_a∂aD0、h_v=−Q_v ε0、γ(v)=−v−ad(h_v)とすると、dκ=0、dγ(v)=κ(vW0)。periodic gradingではh_vの(2,−42)を[2]=(42)で(0,0)と同定する。これは全Zの具体的なchain map [Lie G→L_W]→CC(C)[2]である。補助重み・冪等元を保つ強い収縮で一次摂動とgaugeを移すとCC(A)[2]への導来射を得る。κ/γをC_purへ単に制限するわけではない。固定重みwでは移送後のarityが2w+2/2w+1に限られる。
+
+主稿 `prop:ams-strict-integral-coordinate-lift` で全10次元座標群Gのstrict dg持上げを証明した。各対象についてa=(x^i,y^j,z)、b=(−x^(7−i),−y^(3−j),z)と書く。σ∈Gはx0を固定しmod x0で恒等なので、A_σ=(σa−a)/x0、B_σ=(σb−b)/x0は整数多項式である。Q_σ=Σ(A_σ,ν ι_ν+B_σ,ν ε_ν)、N_σ=Q_σ ε0、T_σ=1+N_σと置くと、N_σ²=0、T_σ⁻¹=1−N_σであり、
+
+\[
+ \sigma(D(W))=T_\sigma D(\sigma W)T_\sigma^{-1},\qquad
+ T_{\sigma\tau}=T_\sigma\sigma(T_\tau)
+               =\sigma(T_\tau)T_\sigma.
+\]
+
+従ってF_σ(f)=T_σ⁻¹σ(f)T_σは普遍21係数族の半線形dg同型で、積・単位・十二標識冪等元を保ち、F_σF_τ=F_(στ)が厳密に成り立つ。block diagonal行列でoff-diagonal Homも同時に扱うので、個々の対象の持上げに留まらない。二や階乗の除算はなく任意基底で成立し、dg模型の群降下を与える。σ=1+tv、t²=0ではT_σ=1−th_v、F_σ=id−tγ(v)となるので、一次座標比較を積分する。固定収縮で得た最小A∞模型上の全higher成分とcoherenceを明示・検証したこと、形式変形groupoidの同値、相対Orlov・生成性を証明したこととは区別する。
+
+重み6ではφ6=−x0^6x^6、v6=x0^6∂xでdγ(v6)=7κ(φ6)。次の具体的課題は、十二対象全体の循環traceと固定した強い収縮を用い、κ(φ6)を内部−12のgap証明書へ移してZ/7上の非零性・単元性を判定することである。この恒等式や全Gのstrict作用だけから非零性を推定しない。全整数の生成性、K3 perfect圏との同定、相対Orlov、最小模型でのcoherent transferは未証明である。
+
+`scripts/verify_e12_central_mf.py` はPython標準ライブラリと既存HH検証器のunit reductionを使い、十二対象間の144組・twist0,1の直接MF Hom行列を次数−1…2で生成する。twist0のH0合計rank63とH1零、twist1のH0零とH1合計rank63、最大chain rank50、係数絶対値≤1を厳密検算した。48個の16×16 Clifford恒等式も検算。全次数消滅と積・formality・κ/γの証明は本文による。独立再実行もPASSした。
+
+一次比較の全係数恒等式は `python scripts/verify_e12_ks_map.py` で再現する。十二対象のD²=W0 id、21係数方向×12対象の252恒等式、10座標方向×12対象の120恒等式をSymPyの整数多項式演算で検算する。有限座標変換についても独立な一般記号を使い、逆行列・共役・両順序のcocycleを普遍整数多項式恒等式として検算し、全てPASSした。基底環や座標変換を有限個選んだ標本計算ではない。κのHH類の非零性、transfer係数、最小模型のcoherenceはこの検算に含まれず、全群への適用は上のClifford恒等式・差分のcocycle・gradingの構造証明による。
+
+Koszul factorizationの外積・縮約表示と基本行操作はJacob Rasmussen, *Some differentials on Khovanov–Rozansky homology*, Geometry & Topology 19 (2015), 3031–3104, [doi:10.2140/gt.2015.19.3031](https://doi.org/10.2140/gt.2015.19.3031), §3.3, Definition3.7とp3050冒頭の番号のない基底変換の段落にある。一次本文を確認した。基本操作そのものを新規性とせず、本稿の全十次元群への適用、任意基底での周期的gradingと厳密cocycleを直接証明した。具体的な公式・応用の網羅的新規性確認は未完である。
+
+形式族の移送にはMarkl, [arXiv math/0401007v3](https://arxiv.org/abs/math/0401007v3), Introduction/Theorem5/§5–6を使える。同論文の一般transferはnon-unitalなので、pi=id、hi=ph=h²=0、h(e_i)=0を満たす強いE-relative収縮でunitを含むtreeが消えることを直接用いる。m進摂動は収束し、移ったμ1は零、μ2は中央の積、μdの係数重みは(d−2)/2となる。dg模型で得たstrict群作用を、選んだ最小A∞模型上でどのhigher成分とcoherenceによって表すかは未計算であり、dg降下の完成と区別する。
+
+Ueda, [Hyperplane sections and stable derived categories, arXiv1207.1167v2](https://arxiv.org/abs/1207.1167v2), Theorem1.1はW−W0∈(x0²)を仮定する。全21係数族には重み1のA1,1 x0xyzがあるため、そのまま適用しない。中央の直接Hom計算と形式摂動はこの制約を分けて扱う。相対Orlovの次の一次資料はBurke–Stevenson, [The derived category of a graded Gorenstein ring, arXiv1507.00830v1](https://arxiv.org/abs/1507.00830v1), Introduction/§6。degree-zero ringが一般noetherian・finite global dimensionの場合を扱うことを本文で確認した。weighted qgrと本稿のGm商stackの対応、Gorenstein/χ条件、Perf部分と生成性への適用は未点検であり、今回の定理の依存結果には含めない。
+
+### 重み六の検出を小さい部分圏へ移す際の障害
+
+主稿 `prop:ams-weight-six-rectangle-vanishing` により、空でない任意のI⊂{1,…,6}、J⊂{1,2}に対し、真の長方形I×Jのfull部分圏ではHH²内部−12が任意の可換基礎環上で零になる。I,Jが連続した区間である必要はない。incidence algebraのcornerはB_(r,s)=Z[A_r]⊗Z[A_s]、dualのcornerはD B_(r,s)なので、同じgap計算を使える。m=7でのD_(n,7)のhomology次数はn=1,…,6の順に(0,2,4,4,4,5)、階数は(1,1,1,1,1,6)。r<6では二項微分0、r=6では×7で、配置次数は[h_r+h_s−6,h_r+h_s−5]である。r3,4,5・s2では[0,1]、r6・s1では[−1,0]に置かれ、HH²へ達するのは全6×2の[1,2]だけである。
+
+小さい新初期値D3,3、D4,2、D5,1のchain rankは(3,18,24,8)、(4,12,7)、(5,4)、単位消去数は26,11,4。整数Serre周期でm7へ移し、階数一の七乗が恒等の整数回転は+1であることを使う。`python scripts/verify_e12_hh_sectors.py --rectangles` がこれらと既存R7のSmith形、全12種類の長方形を再検算する。有限入力の厳密計算と、Serre周期・部分圏への制限の構造証明を区別する。
+
+どちらかの軸の添字を丸ごと欠く任意のfull部分圏は真の長方形に含まれるので、κ(φ6)の制限も零になる。全てのx添字とy添字を含む非長方形部分集合については未判定。r3,4,5・s2ではHH¹内部−12がZなので、零制限を与える零ホモトピーの一意性も得られない。単一対象への縮約を全十二対象の比較の代替にしない。
+
+Jack Smith, *Superfiltered A∞-deformations of the exterior algebra, and local mirror symmetry*, J. London Math. Soc. 105 (2022), 2203–2248, [doi:10.1112/jlms.12559](https://doi.org/10.1112/jlms.12559), [arXiv:1910.01096v3](https://arxiv.org/html/1910.01096v3), Theorem5.4・Theorem5.9・Remark1.26は、任意可換基底環・孤立性仮定なしで、superfiltered exterior変形のcompleted Hochschild cohomologyをbounding cochain評価とKoszul模型へ同定する。一次本文を確認した。gradingを忘れたstabilized residue objectには有用だが、有限graded十二対象のHHへ戻る射や単射性は同定理の内容ではない。一般のdg functorにHochschild cohomologyの共変性を仮定してはいけない。全grading twist・orbitの復元を使うなら、自然な比較類と零ホモトピーを運ぶ具体的な構成が必要であり、42による平均化は標数7では使えない。
+
+もう一つの十分条件は、十二対象から生成されるperfect twisted complex Tでφ6 id_TがH² End(T)に非零と示すことである。κは符号を除いてこのnullary curvature類とHochschild同境界になる。ただしHH類が全対象への作用で検出されるとは仮定しない。単純tensor Koszul対象ではx-factorのx^min(i,7−i)が既にnullhomotopicなので、x6を含むφ6は零となる。x0-factorだけをK(x0^N,0)へ変更する方法も検出にならない。直接の十二対象の循環traceを第一候補とし、対象検出を試す場合は混合したtwisted complexとその生成性を明示する。
 
 ### wild降下と解消scheme
 
-C/Aは個々のK3圏のHochschild torsionではなく、Weierstrassモジュライ上のH¹(W,λ^k)[7]によるHodge切断の基底変換障害である。鏡側の候補は変形モジュライ上の線束とその導来大域切断の比較。重み6,34,38、T0加群構造、wild locus上の支持を再現するのが成功条件となる。β≠0のwild平面の慣性C7はétaleなので、Lie代数や接Hochschild群だけでは見えない。全gauge groupoidの降下が必要である。
+C/Aは個々のK3圏のHochschild torsionではなく、Weierstrassモジュライ上のH¹(W,λ^k)[7]によるHodge切断の基底変換障害である。鏡側の候補は変形モジュライ上の線束とその導来大域切断の比較。重み6,34,38、T0加群構造、wild locus上の支持を再現するのが成功条件となる。β≠0のwild平面の慣性C7はétaleなので、Lie代数や接Hochschild群だけでは見えない。全Gのdg降下は構成済みだが、それを最小A∞変形groupoid・Hodge線・導来大域切断の比較へ接続する課題が残る。
 
 標数7の境界A6点は、z/y=1の切片とy微分=1から [Spf k[[w,x]]/μ7]、作用は重み(1,6)となる。μ7は非被約だが対角化可能・線形簡約的であり、モジュライのC7/α7慣性とは区別する。Liedtke [arXiv:2207.06286v2](https://arxiv.org/abs/2207.06286) §7 Theorem7.1は有限線形簡約的群schemeの二次元商と最小解消の間の完全忠実関手・左随伴を与える。Introduction1.9(3)のequivalenceという記述だけから本質的全射性を引用せず、定理本文の射程を使う。局所核の大域貼合、全射性と族上の適合は未実施である。
 

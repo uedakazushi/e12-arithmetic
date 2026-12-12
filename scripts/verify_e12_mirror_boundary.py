@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Exact checks for the GP evaluation and the elliptic boundary.
 
-2026-12-12 / v0.21. Requires SymPy.
+2026-12-12 / v0.23. Requires SymPy.
 Run: python scripts/verify_e12_mirror_boundary.py
 
 The script checks the polynomial coordinate inverse over Z[1/42],
 the exact Picard--Fuchs-to-Ramanujan identities, the small coefficient
 certificate used for the complete weight-18 lattice, and its boundary
-matrix of index 5. Fourier series are checked only through degree 4;
+matrix of index 5. It also checks the universal centered boundary coefficients
+and an explicit integral lift of c6*Delta^2. Fourier series are checked only through degree 4;
 the all-degree statements and integrality proof are in the manuscript.
 No assertion about the full K3 cusp or a specialization of the closed
 mirror map is inferred from these finite series.
@@ -151,6 +152,67 @@ def check_weight18():
             "image_matrix": [[-1, 0], [0, 5]], "cokernel": "Z/5Z"}
 
 
+def check_universal_elliptic_image():
+    """Exact polynomial identities supporting the all-degree image theorem.
+
+    The all-degree equality and the descent from Z[1/42] are proved in the
+    manuscript. These checks verify their coefficients and an explicit lift,
+    without extrapolating a bounded list of weights.
+    """
+    aa, rr = sp.symbols("a r")
+    centered_f = sp.Poly(aa*(x+rr)**4, x)
+    centered_g = sp.Poly((x+rr)**7-7*rr*(x+rr)**6, x)
+    for j in range(5):
+        zero(centered_f.nth(j)-sp.binomial(4, j)*aa*rr**(4-j))
+    for j in range(6):
+        zero(centered_g.nth(j)+(6-j)*sp.binomial(7, j)*rr**(7-j))
+    zero(centered_g.nth(6))
+
+    # c6 has fixed leading coefficient -864. Its centered x^2 coefficient,
+    # after the displayed scaling, is integral and translation invariant.
+    cs = sp.symbols("c0:7")
+    displacement = sp.symbols("displacement")
+    c6 = sp.Poly(-864*x**7+sum(cs[j]*x**j for j in range(7)), x,
+                 domain=sp.QQ.poly_ring(*cs, displacement))
+    m, normalizer = 6048, 72576
+
+    def invariant_q30(poly):
+        return sp.expand(sp.Rational(m**5, normalizer)
+                         * poly.shift(poly.nth(6)/m).nth(2))
+
+    q30 = invariant_q30(c6)
+    d, e, tt, j24, k30 = cs[6], cs[5], cs[4], cs[3], cs[2]
+    expected = (d**5+5040*d**3*e+18289152*d**2*tt
+                +55306395648*d*j24+111497693626368*k30)
+    zero(q30-expected)
+    assert all(coefficient.q == 1 for coefficient in sp.Poly(q30, *cs).coeffs())
+    zero(invariant_q30(c6.shift(displacement))-q30)
+    zero(q30.subs({cs[j]: 0 for j in range(6)})-d**5)
+
+    u, v, delta = sp.symbols("u v delta")
+    # U -> u, I10 -> u*v, K12 -> -Delta, K18 -> -5*v*Delta.
+    boundary_l30 = v**5-u**5*(u*v)-3456*u**2*(-delta)*(u*v)
+    relation = sp.Poly(v**2-u**3+1728*delta, v)
+    n = 1728**2
+
+    def modulo_elliptic_relation(value):
+        return sp.Poly(value, v).rem(relation).as_expr()
+
+    zero(modulo_elliptic_relation(boundary_l30-n*v*delta**2))
+    bezout = (n+1)//5
+    assert 5*bezout-n == 1
+    boundary_lift = bezout*(-5*v*delta)*(-delta)-boundary_l30
+    zero(modulo_elliptic_relation(boundary_lift-v*delta**2))
+    return {
+        "universal_centered_coefficients": True,
+        "q30_integral_and_translation_invariant": True,
+        "explicit_c6_delta_squared_lift": True,
+        "bezout_identity": [5, bezout, -n],
+        "all_degree_image": "Z[u,Delta] + v*(u,5*Delta,Delta^2)*Z[u,Delta]",
+        "all_degree_proof_location": "manuscript",
+    }
+
+
 def truncate(expr, variable, order):
     return sp.series(expr, variable, 0, order).removeO().expand()
 
@@ -219,12 +281,55 @@ def check_monoid_witness():
     return {"v_in_K_g4": True, "w_in_K_g5": True, "v_times_w": "G6"}
 
 
+def check_boundary_presentation():
+    """Exact input for the integral presentation; completeness is proved in text."""
+    u, delta, v, alpha, beta, gamma = sp.symbols("u delta v alpha beta gamma")
+    h = u**3 - 1728*delta
+    relations = [
+        5*delta*alpha-u*beta, delta**2*alpha-u*gamma, delta*beta-5*gamma,
+        alpha**2-h*u**2, alpha*beta-5*h*u*delta,
+        alpha*gamma-h*u*delta**2, beta**2-25*h*delta**2,
+        beta*gamma-5*h*delta**3, gamma**2-h*delta**4,
+    ]
+    images = {alpha: u*v, beta: 5*v*delta, gamma: v*delta**2}
+    for relation in relations:
+        value = sp.Poly(sp.expand(relation.subs(images)), v)
+        assert value.rem(sp.Poly(v**2-h, v)).is_zero
+    syzygies = sp.Matrix([[5*delta, delta**2, 0], [-u, 0, delta], [0, -u, -5]])
+    assert sp.Matrix([[u, 5*delta, delta**2]])*syzygies == sp.zeros(1, 3)
+    assert syzygies*sp.Matrix([delta, -5, u]) == sp.zeros(3, 1)
+    # At M=(5,u,delta,alpha,beta,gamma), 5 has initial form pi.
+    # The nine quadratic initial forms have distinct coefficient-one pivots.
+    pi = sp.symbols("pi")
+    initials = [-u*beta, -u*gamma, delta*beta-pi*gamma,
+                alpha**2, alpha*beta, alpha*gamma,
+                beta**2, beta*gamma, gamma**2]
+    pivots = [u*beta, u*gamma, delta*beta, alpha**2, alpha*beta,
+              alpha*gamma, beta**2, beta*gamma, gamma**2]
+    variables = (pi, u, delta, alpha, beta, gamma)
+    minor = sp.Matrix([[sp.Poly(f, *variables).coeff_monomial(m)
+                        for m in pivots] for f in initials])
+    assert int(minor.det()) % 5 != 0
+    linear = [sp.expand(sum(
+        coefficient * sp.prod(var**exponent for var, exponent in
+                              zip((u, delta, alpha, beta, gamma), monomial))
+        for monomial, coefficient in sp.Poly(f, u, delta, alpha, beta, gamma).terms()
+        if sum(monomial) == 1)) for f in relations]
+    assert linear == [0, 0, -5*gamma, 0, 0, 0, 0, 0, 0]
+    return {"relation_identities": 9, "syzygy_generators": 3,
+            "quadratic_minimality_minor_mod5": int(minor.det()) % 5,
+            "indecomposable_relation": "5*gamma=0",
+            "complete_presentation_and_depth_proof": "manuscript"}
+
+
 def main():
     start = perf_counter()
     report = {
         "theta_inverse": check_theta_inverse(),
         "ramanujan": check_ramanujan(),
         "weight18": check_weight18(),
+        "universal_elliptic_image": check_universal_elliptic_image(),
+        "boundary_presentation": check_boundary_presentation(),
         "primitive_q": check_primitive_q(),
         "Kplus_witness": check_monoid_witness(),
     }

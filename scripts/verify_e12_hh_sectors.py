@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""Exact cyclic-gap complexes for T_2(Z[A6] tensor Z[A2]).
+"""Exact cyclic-gap complexes for T_2(Z[A6] tensor Z[A2]), v0.23.
 
-2026-12-12 / v0.21. Requires only the Python standard library.
+2026-12-12 / v0.23. Requires only the Python standard library.
 
 This only uses integer arithmetic and unit chain contractions.  The comparison
 with a split square-zero Hochschild sector is a separate mathematical input.
 For r dual factors, cochain internal degree is 2-2r.  Under the LU effective
 geometric action, the corresponding positive coefficient weight is r-1.
+
+Default: audit every finite initial value required by the integral Serre-period
+proof, preserve the earlier sectors 2,3,4,7, and check the complete HH^2/HH^3
+weight tables from the proved all-sector formula.  Sector 8 is an optional
+independent direct check (about 20 seconds and 650 MiB in the reference run).
+The all-sector theorem uses integral Serre periodicity and the fixed-basis
+Lefschetz formula; finite enumeration alone does not prove its unbounded scope.
 """
 from collections import defaultdict
 from heapq import heappush, heappop
@@ -282,6 +289,95 @@ def matrix_product(a, b):
             for row in a]
 
 
+def gap_homology_formula(n, m):
+    """The theorem's integral initial values + S^(n+1)=[n-1]."""
+    assert n in (2, 6) and m >= 1
+    p = n + 1
+    divisible = int(m % p == 0)
+    return m - 1 - 2 * (m // p) + divisible, n if divisible else 1
+
+
+def sector_formula(m):
+    """Proved all-sector model, not a substitute for its mathematical proof."""
+    assert m >= 1
+    h = sum(gap_homology_formula(n, m)[0] for n in (2, 6))
+    q = h - m + 1
+    g = gcd(m, 21)
+    if g == 1:
+        differential = 0 if m % 2 else 2
+    elif g in (3, 7) and m % 2:
+        differential = g
+    else:
+        differential = None
+    cohomology = {}
+    if differential == 0:
+        cohomology[q] = {"free_rank": 1, "cyclic_torsion": []}
+        cohomology[q + 1] = {"free_rank": 1, "cyclic_torsion": []}
+    elif differential is not None:
+        cohomology[q + 1] = {"free_rank": 0, "cyclic_torsion": [differential]}
+    return {
+        "dual_factors": m, "coefficient_weight": m - 1,
+        "internal_degree": 2 - 2*m, "q": q, "gcd_m_21": g,
+        "minimal_differential": differential,
+        "integral_cohomology": cohomology,
+    }
+
+
+def all_weights_certificate():
+    """Finite arithmetic consequences of the proved formula and q>=m/21-1."""
+    hh2 = {"free": [], "2_torsion": [], "3_torsion": [], "7_torsion": []}
+    hh3 = []
+    hh1 = []
+    for m in range(2, 85):
+        data = sector_formula(m)
+        q, groups = data["q"], data["integral_cohomology"]
+        assert 21 * (q + 1) >= m
+        assert q >= 1
+        if 1 in groups:
+            hh1.append(m-1)
+        if 2 in groups:
+            assert m <= 63
+            group = groups[2]
+            if group["free_rank"]:
+                hh2["free"].append(m-1)
+            for p in group["cyclic_torsion"]:
+                hh2[f"{p}_torsion"].append(m-1)
+        if 3 in groups:
+            assert groups[3] == {"free_rank": 1, "cyclic_torsion": []}
+            hh3.append(m-1)
+    expected = {
+        "free": [4, 10, 12, 16, 18, 22, 24, 28, 30, 36, 42],
+        "2_torsion": [1, 3, 7, 9, 15, 21],
+        "3_torsion": [2, 8, 14],
+        "7_torsion": [6],
+    }
+    assert hh2 == expected
+    assert hh3 == hh2["free"]
+    assert not hh1
+    for m in range(1, 43):
+        old, new = sector_formula(m), sector_formula(m + 42)
+        assert new["q"] == old["q"] + 2
+        assert new["minimal_differential"] == old["minimal_differential"]
+    return {
+        "proof_inputs": [
+            "Groth-Stovicek arXiv:1409.5003 Cor5.20, Rem5.21, Thm7.7, Rem7.8",
+            "Integral gap initial values n=6,m=1..6 and n=2,m=1..2",
+            "supertrace(rho_m^k)=Euler(D_n,gcd(m,k)); no cyclic averaging",
+            "tensor rotation characteristic polynomial Phi_gcd(m,21)",
+            "prime/unit determinants determine the integer Smith invariants",
+        ],
+        "odd_internal_cochain_complex_zero": True,
+        "HH2_search_bound_from_proved_inequality": 63,
+        "HH3_search_bound_from_proved_inequality": 84,
+        "HH1_all_negative_internal_over_Z": 0,
+        "HH2_weights_over_Z": hh2,
+        "HH3_free_rank_one_weights_over_Z": hh3,
+        "q_first_21_values": [sector_formula(m)["q"] for m in range(1, 22)],
+        "weight_period": 42,
+        "cohomological_degree_change_per_period": 2,
+    }
+
+
 def audit_factor(n, r, expected_degree, expected_rank, full_certificate=False):
     began = monotonic()
     bases, d, rotations = gap_complex(n, r)
@@ -343,12 +439,7 @@ def audit_factor(n, r, expected_degree, expected_rank, full_certificate=False):
 
 
 def audit_sector(r, full_certificate=False):
-    specifications = {
-        2: ((6, 1, 1), (2, 1, 1)),
-        3: ((6, 2, 1), (2, 1, 2)),
-        4: ((6, 3, 1), (2, 1, 1)),
-        7: ((6, 5, 6), (2, 2, 1)),
-    }[r]
+    specifications = [(n, *gap_homology_formula(n, r)) for n in (6, 2)]
     factors = [audit_factor(n, r, degree, rank, full_certificate)
                for n, degree, rank in specifications]
     homology_degree = sum(f["homology_degree"] for f in factors)
@@ -360,10 +451,24 @@ def audit_sector(r, full_certificate=False):
     cone_matrix = [[int(i == j) - (-1)**(r-1) * rho[i][j]
                     for j in range(rank)] for i in range(rank)]
     smith, divisors = smith_by_minors(cone_matrix)
-    expected_smith = {2: [2], 3: [1, 3], 4: [2], 7: [1, 1, 1, 1, 1, 7]}
-    assert smith == expected_smith[r]
+    predicted = sector_formula(r)
+    minimal_differential = predicted["minimal_differential"]
+    expected_smith = ([1] * rank if minimal_differential is None else
+                      [1] * (rank - 1) + [minimal_differential])
+    assert smith == expected_smith
     chain_low = homology_degree + r - 1
     internal = 2 - 2*r
+    assert chain_low + internal == predicted["q"]
+    groups = predicted["integral_cohomology"]
+    def group_label(degree):
+        group = groups.get(degree)
+        if group is None:
+            return 0
+        if group["free_rank"] == 1 and not group["cyclic_torsion"]:
+            return "Z"
+        assert group["free_rank"] == 0 and len(group["cyclic_torsion"]) == 1
+        return f"Z/{group['cyclic_torsion'][0]}"
+
     answer = {
         "A_grading": "B in degree0, DB in degree2",
         "LU_effective_geometric_weight": r-1,
@@ -380,8 +485,9 @@ def audit_sector(r, full_certificate=False):
         "chain_boundary": cone_matrix,
         "determinantal_divisors": divisors,
         "Smith_invariants": smith,
-        "HH_total1_over_Z": 0,
-        "HH_total2_over_Z": f"Z/{smith[-1]}",
+        "HH_total1_over_Z": group_label(1),
+        "HH_total2_over_Z": group_label(2),
+        "HH_total3_over_Z": group_label(3),
         "computation": "Exact integral unit chain contractions; no finite-field rank inference",
         "formal_proof_assistant_used": False,
     }
@@ -390,19 +496,87 @@ def audit_sector(r, full_certificate=False):
     return answer
 
 
+def audit_weight_six_rectangles():
+    """New compact initial values + proved integral Serre period.
+
+    This verifies the finite inputs, not the Serre-period theorem itself.
+    At m=7 a rank-one integral rotation satisfying rho^7=1 is +1.
+    The r=6 rotation and determinant use the direct existing m=7 certificate.
+    """
+    import contextlib
+    import io
+    initial_specs = [(1, 1, 0, 1), (2, 1, 0, 1),
+                     (3, 3, 2, 1), (4, 2, 1, 1),
+                     (5, 1, 0, 1), (6, 7, 5, 6)]
+    initial = []
+    for n, m, h, rank in initial_specs:
+        with contextlib.redirect_stdout(io.StringIO()):
+            initial.append(audit_factor(n, m, h, rank))
+    h_at_seven = {}
+    for n, m, h, rank in initial_specs:
+        assert (7 - m) % (n + 1) == 0
+        h_at_seven[n] = h + ((7 - m) // (n + 1)) * (n - 1)
+        assert rank == (6 if n == 6 else 1)
+    assert h_at_seven == {1: 0, 2: 2, 3: 4, 4: 4, 5: 4, 6: 5}
+    rho7 = initial[-1]['rotation_on_homology']
+    cone7 = [[int(i == j) - rho7[i][j] for j in range(6)] for i in range(6)]
+    smith, divisors = smith_by_minors(cone7)
+    assert smith == [1, 1, 1, 1, 1, 7]
+    rectangles = []
+    for r in range(1, 7):
+        for s in range(1, 3):
+            q = h_at_seven[r] + h_at_seven[s] - 6
+            scalar = 7 if r == 6 else 0
+            proper = (r, s) != (6, 2)
+            if proper:
+                assert q + 1 < 2  # Universal vanishing after any base change.
+            rectangles.append({
+                'r': r, 's': s, 'low_total_degree': q,
+                'high_total_degree': q + 1, 'minimal_differential': scalar,
+                'proper_rectangle': proper,
+                'HH2_zero_over_every_base_ring': proper,
+                'HH1_over_Z': 'Z' if scalar == 0 and q == 0 else 0,
+            })
+    return {
+        'research_version': 'v0.23',
+        'coefficient_ring': 'Z',
+        'internal_degree': -12,
+        'dual_factors': 7,
+        'proof_input': 'Integral Serre bimodule period D_(n,m+n+1)=D_(n,m)[n-1]',
+        'finite_initial_values': initial,
+        'homology_degrees_at_m7': h_at_seven,
+        'r6_cone_smith': smith,
+        'r6_cone_determinantal_divisors': divisors,
+        'rectangles': rectangles,
+        'scope': 'Full subcategories I x J only; no assertion for nonrectangular subsets.',
+        'formal_proof_assistant_used': False,
+    }
+
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--factors", type=int, choices=(2, 3, 4, 7), nargs="+",
-                        default=(2, 3, 4, 7))
-    parser.add_argument("--output", default="build/ams_hh_sectors.json")
-    parser.add_argument("--check", help="compare the exact regenerated JSON data")
+    parser.add_argument("--factors", type=int, choices=range(2, 9), nargs="+",
+                        default=(2, 3, 4, 5, 6, 7))
+    parser.add_argument("--output")
+    parser.add_argument("--rectangles", action="store_true",
+                        help="audit the weight-six restriction to every rectangular full subcategory")
+    parser.add_argument("--check", "--check-certificate", dest="check",
+                        help="compare the exact regenerated JSON data")
     parser.add_argument("--full-certificate", action="store_true",
                         help="also save every reproducible integer unit pivot")
     args = parser.parse_args()
-    answer = {
-        "certificate_version": 1,
+    if args.output is None:
+        args.output = ("build/ams_hh_rectangles.json" if args.rectangles
+                       else "build/ams_hh_sectors.json")
+    answer = audit_weight_six_rectangles() if args.rectangles else {
+        "certificate_version": 2,
+        "research_version": "v0.23",
         "coefficient_ring": "Z",
+        "m1_initial_factors": [audit_factor(n, 1, 0, 1, args.full_certificate)
+                               for n in (6, 2)],
         "sectors": [audit_sector(r, args.full_certificate) for r in args.factors],
+        "all_negative_internal_formula": all_weights_certificate(),
     }
     if args.check:
         with open(args.check) as source:

@@ -20,7 +20,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の整Hodge環と標数七の不変式}
-\author{}\date{2026年12月12日\quad v0.21}
+\author{}\date{2026年12月12日\quad v0.23}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -76,12 +76,27 @@ Greene--Plesserの閉変形座標とWeierstrass係数をresidueを保って明�
 非次数付き評価の核は$(C_4-1)$であり、その商は整数上平坦である。
 全係数商の$E_{12}$中心における接複体を計算し、
 最小$A_\infty$模型の幾何学的重みがHochschild内部次数の負の半分であることを明示する。
-重み$1,2,3,6$の整数Hochschild cochain複体を計算し、
-全次数一・二に置いた$2,3,2,7$倍写像の二項複体へ縮約する。
-これらは係数側の対応する接複体のブロックと同じ整数同型型を持つ。
+整数Serre周期と巡回作用の全冪のtraceにより、
+全負内部次数のHochschild cochain複体を整数二項模型へ縮約する。
+$HH^2$は十一自由方向、六つの二捩れ、三つの三捩れ、一つの七捩れを持ち、
+係数側の全接方向と同じ整数同型型になる。
+各自由方向には整数$HH^3$も伴うため、古典的比較と非切断の導来比較を区別する。
+さらに十二個の整数matrix factorizationを構成し、中央のendomorphismを
+$\mathbf Z[A_6]\otimes\mathbf Z[A_2]$のdegree two自明拡大と同定する。
+補助重みの純粋性から中央formalityを証明し、
+係数商の接複体からHochschild複体への整数chain mapを明示する。
+全十次元座標群をこのdg族へ整数多項式で厳密に持ち上げ、
+群法則に関するcocycle恒等式と、係数商へのdg族の降下を証明する。
+一方、比較写像の各接成分での同型性と、選んだ最小$A_\infty$模型での
+具体的なcoherent比較は未証明である。
 基本周期によるframe変更は全整数上で整であり、
-楕円境界では低重みの整形式を$E_4,E_6,\Delta$へ明示的に評価する。
-この境界評価の重み十八の像は、通常の整数楕円モジュラー格子に指数五で入る。
+楕円境界への自然な制限は全重みで古典的な整数モジュラー形式を与える。
+その像は$\mathbf Z[c_4,\Delta]\oplus
+c_6(c_4,5\Delta,\Delta^2)\mathbf Z[c_4,\Delta]$であり、
+余核は重み六の$\mathbf Z$と重み十八の$\mathbf Z/5$だけからなる。
+正規化と導手を決定し、coarseな射影境界は$\mathbf P^1_{\mathbf Z}$と同定する。
+この境界像の最小五生成元・九関係の完全表示と、全頂点の深さを求め、
+標数五の平方零成分が深さの追加低下を生むことを示す。
 
 本稿は証明と再現可能な計算資産を備えた研究草稿である。
 全混合環の最小表示、純七次式とその正規化の全関係係数・最小関係本数、
@@ -119,16 +134,41 @@ smallなHodge平坦座標との比較に必要な基礎論は
 命題\ref{prop:ams-weierstrass-centre-tangent}と
 補題\ref{lem:ams-effective-geometric-grading}は、
 全整数のモジュライ比較に必要な接複体と正しい重み換算を固定する。
-命題\ref{prop:ams-hh-lowweight-torsion}は、重み$1,2,3,6$のHochschild複体を
-整数単元消去と巡回作用の有限計算により決定する。
-Guccione--Guccioneの既知のsquare-zero縮約\cite[Theorem~3.2]{GuccioneSquareZero}を用い、
-自然な変形比較射や全族HMSは未構成として区別する。
+命題\ref{prop:ams-hh-lowweight-torsion}の有限整数縮約を初期値とし、
+定理\ref{thm:ams-hh-all-negative-internal}は全負内部次数の複体を決定する。
+Guccione--Guccioneのsquare-zero縮約\cite[Theorem~3.2]{GuccioneSquareZero}と、
+Groth--Šťovíčekの整数上のSerre周期\cite[Corollary~5.20, Remark~5.21]{GrothStovicekTypeA}
+を用い、巡回作用の全冪のtraceからSmith形を求める。
+系\ref{cor:ams-hh-all-tangent-weights}で係数側の全接方向を回収する一方、
+命題\ref{prop:ams-central-mf-formality}と
+補題\ref{lem:ams-explicit-integral-ks-map}は、整数matrix factorizationから
+中央formalityと具体的な一次比較射を与える。
+命題\ref{prop:ams-weight-six-rectangle-vanishing}は、重み六の類が
+全ての真の長方形部分圏への制限で消え、非零性の検出には
+両軸の全添字が必要なことを示す。
+命題\ref{prop:ams-strict-integral-coordinate-lift}は、全十次元座標群を
+普遍dg族へ整数上で厳密に持ち上げ、その係数商への降下データを与える。
+Koszul factorizationの基底変換は既知の手法
+\cite[\S3.3, Definition~3.7とp.~3050の行操作]{RasmussenKR}である。
+ここではこの手法を普遍十二対象族に適用し、任意基底環上の斉次性と
+全座標群に関する厳密なcocycleを具体的に確認する。
+各接成分での同型性、選んだ最小$A_\infty$模型でのcoherent比較、
+全族HMSは別の未解決問題である。
+$HH^3$が既に標数零でも非零となるため、比較するmoduli問題の切断を明示する。
 命題\ref{prop:ams-period-normalized-evaluation}は、周期によるframe変更後も
 整性と重み付き評価の単射性が保たれることを示す。
 定理\ref{thm:ams-elliptic-boundary-modular}と
 系\ref{cor:ams-lowweight-elliptic-boundary}は、楕円境界の尖点変数と
 低重み整不変式の古典的Eisenstein級数による表示を与える。
-系\ref{cor:ams-boundary-weight18-index}の指数五は、この明示的な境界評価の像についての主張である。
+定理\ref{thm:ams-integral-elliptic-image}は、普遍楕円Weierstrass族への
+自然な整数制限の像を全次数で決定する。
+系\ref{cor:ams-boundary-weight18-index}の指数五はその一部であり、
+他の不足は重み六の自由成分だけである。
+複素境界パラメータそのものは\cite[Corollary~3.2]{HU}の既知の式であり、
+本稿では整数像、明示的な持上げ、正規化・導手と基底変換を扱う。
+命題\ref{prop:ams-elliptic-nine-relations}と
+系\ref{cor:ams-elliptic-local-cohomology}は、この像について
+最小五生成元・九関係、非分解商と頂点の局所コホモロジーを完全に記述する。
 全K3 mirror mapの境界制限との同定は別途必要であり、
 注意\ref{rem:ams-boundary-not-Kplus-specialization}に、指定chartの単純な特殊化を妨げる関係を記す。
 
@@ -1148,6 +1188,569 @@ $B_+\to\mathbf Z[[t]]$は存在しない。
 それぞれ追加の幾何的比較が必要である。
 \end{remark}
 
+\subsection{普遍楕円境界への整制限とその像}
+\label{subsec:ams-universal-elliptic-restriction}
+
+前小節の一変数評価は、普遍楕円Weierstrass方程式への制限として
+全重みで記述できる。
+複素数上の非RDP境界の二変数パラメータは
+\cite[Corollary~3.2, equation~(3.8)]{HU}に既に現れる。
+ここでは一般Weierstrass方程式を用いてこの境界への整制限を構成し、
+像の整数格子を全次数で決定する。
+
+\paragraph{普遍境界slice.}
+$T_{\mathrm{ell}}=\mathbf Z[a_1,a_2,a_3,a_4,a_6]$とし、
+$\deg a_i=i$とする。係数代入
+\begin{equation}\label{eq:ams-universal-elliptic-slice}
+ A_i(x)=a_i x^i\quad(i=1,2,3,4),\qquad
+ A_6(x)=x^7+a_6x^6
+\end{equation}
+によって$S_{\mathbf Z}^{W}\to T_{\mathrm{ell}}$を定める。
+対応する曲面の原点を重み$(1,2,3)$でblow-upし、
+$x=r,y=r^2Y,z=r^3Z$と置くと、狭義変換は
+\[
+ Z^2+a_1YZ+a_3Z
+    =Y^3+a_2Y^2+a_4Y+a_6+r
+\]
+である。例外曲線は普遍楕円Weierstrass方程式
+\begin{equation}\label{eq:ams-universal-elliptic-curve}
+ Z^2+a_1YZ+a_3Z=Y^3+a_2Y^2+a_4Y+a_6
+\end{equation}
+で与えられ、判別式を逆転した基底上で滑らかである。
+その不変微分を$\omega_{\mathrm{ell}}$とすると
+\[
+ \Omega=\frac{dr}{r}\wedge\omega_{\mathrm{ell}},\qquad
+ \omega_{\mathrm{ell}}=\frac{dY}{2Z+a_1Y+a_3}
+\]
+である。これらは相対residueの式として整数上で解釈する。
+
+$\mathcal H$を、式\eqref{eq:ams-universal-elliptic-curve}の
+微分を保つ座標変換
+\[
+ Y\longmapsto Y+\rho,\qquad
+ Z\longmapsto Z+\sigma Y+\tau
+\]
+の群とし、$\mathcal E_{\mathbf Z}=T_{\mathrm{ell}}^{\mathcal H}$と置く。
+これは$\mathbb G_{\mathrm m}$による拡大縮小を割る前のgraded不変式環である。
+楕円不変量を
+\[
+ u=c_4,\qquad v=c_6,\qquad \delta=\Delta_{\mathrm{ell}},
+ \qquad (\deg u,\deg v,\deg\delta)=(4,6,12)
+\]
+と書く。
+
+\begin{lemma}[普遍楕円不変式と整数Fourier格子]
+\label{lem:ams-universal-elliptic-invariants}
+次の同型が成立する。
+\[
+ \mathcal E_{\mathbf Z}
+   =\mathbf Z[u,v,\delta]/(u^3-v^2-1728\delta).
+\]
+古典的な整数Fourier係数を持つ楕円モジュラー形式環を
+$M_{\mathrm{ell},\mathbf Z}$と書くと、
+\begin{equation}\label{eq:ams-elliptic-q-isomorphism}
+ q_{\mathrm{ell}}:\mathcal E_{\mathbf Z}
+       \xrightarrow{\sim}M_{\mathrm{ell},\mathbf Z},\qquad
+ (u,v,\delta)\longmapsto(E_4,-E_6,\Delta_{\mathrm{ell}})
+\end{equation}
+はgraded同型である。
+\end{lemma}
+\begin{proof}
+有理数上では平方完成と三次式の二次項の消去が一意的なsliceを与え、
+$\mathcal E_{\mathbf Q}=\mathbf Q[u,v]$となる。
+従って斉次不変式$F\in\mathcal E_{\mathbf Z,k}$は
+重み$k$の有理係数多項式$P(u,v)$である。
+ここで
+\[
+ (a_1,a_2,a_3,a_4,a_6)=(-1,0,0,0,-t)
+\]
+へ代入する。定理\ref{thm:ams-elliptic-boundary-modular}により、
+\[
+ \left.\varpi(t)^kF(-1,0,0,0,-t)\right|_{t=t(q)}
+       =P(E_4(q),-E_6(q))
+       \in\mathbf Z[[q]].
+\]
+左辺の整性は$F$の多項式性と$\varpi,t(q)$の整性から従う。
+右辺は古典的な重み$k$の正則モジュラー形式である。
+
+ここで通常の整数Fourier格子は
+$\mathbf Z[E_4,E_6,\Delta_{\mathrm{ell}}]$である。
+この標準事実は、複素環の表示
+\cite[Proposition~4]{ZagierElliptic}と
+$\Delta_{\mathrm{ell}}=q+O(q^2)$が上半平面に零点を持たないことから、
+重みに関する帰納法で証明できる。
+実際、偶数重み$k\ge4$に対し$4a+6b=k$となる$a,b\ge0$を選ぶ。
+整数Fourier係数の形式から、その整数定数項倍の$E_4^aE_6^b$を引いて
+$\Delta_{\mathrm{ell}}$で割ると、重み$k-12$の整数Fourier係数の形式になる。
+重み二および負重みには形式がなく、重み零は整数定数である。
+この帰納法と$E_4^3-E_6^2=1728\Delta_{\mathrm{ell}}$が主張を与える
+（同文献\textsection2.4も参照）。
+
+従って$P(E_4,-E_6)$はこれら三形式の整数係数多項式であり、
+$F$も$u,v,\delta$の整数係数多項式となる。
+逆包含は古典不変量の整性と不変性から明らかである。
+表示した関係以外に関係がないことは、有理化して$u,v$の代数的独立性を使えばよい。
+この際、関係は$v$についてmonicなので表示環は
+\begin{equation}\label{eq:ams-elliptic-free-rank-two}
+ \mathcal E_{\mathbf Z}
+   =B_0\oplus vB_0,\qquad B_0=\mathbf Z[u,\delta]
+\end{equation}
+という自由$B_0$加群であり、整数torsionはない。
+\end{proof}
+
+\begin{proposition}[全重みの整楕円制限]
+\label{prop:ams-universal-elliptic-restriction}
+式\eqref{eq:ams-universal-elliptic-slice}は自然なgraded環準同型
+\[
+ \operatorname{res}_{\mathrm{ell}}:
+    \mathcal R_{\mathbf Z}^{W}\longrightarrow\mathcal E_{\mathbf Z}
+\]
+を誘導する。前小節の周期正規化された境界評価は
+\begin{equation}\label{eq:ams-boundary-factorization-all-weights}
+ \mathfrak b=q_{\mathrm{ell}}\circ\operatorname{res}_{\mathrm{ell}}
+\end{equation}
+と因子化する。特に任意の斉次$f_k\in\mathcal R_{\mathbf Z,k}^{W}$について
+$\mathfrak b(f_k)$は古典的な重み$k$の整数係数モジュラー形式である。
+\end{proposition}
+\begin{proof}
+群$\mathcal H$は、本稿の座標群$\mathbf G$の部分群
+\[
+ x\longmapsto x,\qquad
+ y\longmapsto y+\rho x^2,\qquad
+ z\longmapsto z+\sigma xy+\tau x^3
+\]
+として作用する。この部分群は普遍境界sliceを保ち、
+blow-up後の例外曲線には上で指定した楕円座標変換を誘導する。
+従って$\mathbf G$不変式の制限は$\mathcal H$不変式である。
+代入された係数$a_i$のHodge重みは$i$なので写像はgradedである。
+
+さらに各斉次像を$P(u,v,\delta)$と書き、
+$(a_1,a_2,a_3,a_4,a_6)=(-1,0,0,0,-t)$へ代入する。
+定理\ref{thm:ams-elliptic-boundary-modular}の三恒等式と斉次性から
+$\varpi^k$による正規化後の値は
+$P(E_4,-E_6,\Delta_{\mathrm{ell}})$となる。
+これは式\eqref{eq:ams-boundary-factorization-all-weights}そのものである。
+\end{proof}
+
+\begin{theorem}[整楕円境界像の全次数表示]
+\label{thm:ams-integral-elliptic-image}
+$A_{\mathrm{ell}}=\operatorname{im}(\operatorname{res}_{\mathrm{ell}})$と置く。
+この像は全整数上で
+\begin{align}
+ A_{\mathrm{ell}}
+   &=\mathbf Z[u,\delta,uv,5v\delta,v\delta^2]\notag\\
+   &=B_0\oplus vJ,\qquad
+       J=(u,5\delta,\delta^2)B_0,\quad B_0=\mathbf Z[u,\delta]
+       \label{eq:ams-integral-elliptic-image}
+\end{align}
+である。従って次数付き$\mathbf Z$加群として
+\begin{equation}\label{eq:ams-integral-elliptic-cokernel}
+ \mathcal E_{\mathbf Z}/A_{\mathrm{ell}}
+    \simeq\mathbf Z\{6\}\oplus(\mathbf Z/5)\{18\}.
+\end{equation}
+二つの生成元はそれぞれ$v$と$v\delta$の剰余類である。
+$B_0$加群としては$v(B_0/J)$であり、
+$\delta[v]=[v\delta]\ne0$なので、この直和を$B_0$加群の直和とはしない。
+重み十八の楕円形式$F$については、像に入る条件は
+$[q]F\equiv[q^0]F\pmod5$とも書ける。
+実際、$F=aE_4^3E_6+bE_6\Delta_{\mathrm{ell}}$の初めの二係数は
+$a,216a+b$なので、この条件は$b\in5\mathbf Z$に等しい。
+特に重み六の自由な不足と重み十八の指数五以外には、
+どの重みにも整数格子の不足はない。
+\end{theorem}
+\begin{proof}
+まず$D=\mathbf Z[1/42]$へ局所化して像を求める。
+係数の平方完成・三次式の二次項の消去と$x^6$係数の中心化により、
+$\mathcal R_{\mathbf Z}^{W}\otimes D$は中心化した短いWeierstrass方程式の
+十一係数の多項式環である
+（命題\ref{prop:ams-evaluation-kernel-faithful}の証明）。
+普遍楕円境界を短くすると
+\[
+ f(x)=ax^4,\qquad g(x)=x^7+bx^6,\qquad
+ u=-48a,\quad v=-864b.
+\]
+$r=-b/7$で中心化した係数は
+\[
+ f_i^{\mathrm c}=\binom4i a r^{4-i}\quad(0\le i\le4),\qquad
+ g_j^{\mathrm c}=-(6-j)\binom7j r^{7-j}\quad(0\le j\le5)
+\]
+である。これは\cite[Corollary~3.2]{HU}の既知の境界表示を
+本稿の$g=x^7+bx^6$の規約で書いたものでもある。
+後者の六係数は順に
+\[
+ g_5^{\mathrm c}=-\frac37b^2,\quad
+ g_4^{\mathrm c}=\frac{10}{49}b^3,\quad
+ g_3^{\mathrm c}=-\frac{15}{343}b^4,\quad
+ g_2^{\mathrm c}=\frac{12}{2401}b^5,\quad
+ g_1^{\mathrm c}=-\frac5{16807}b^6,\quad
+ g_0^{\mathrm c}=\frac6{823543}b^7.
+\]
+$f_i^{\mathrm c}$の各数係数は$D$の単元である。
+従って
+\[
+ A_{\mathrm{ell}}\otimes D
+       =D[u,v^2,uv,5v^3,v^5].
+\]
+$z=v^2$と置くと、この環は
+$D[u,z]\oplus v(u,5z,z^2)D[u,z]$である。
+$z=u^3-1728\delta$と$1728\in D^\times$から、
+この表示は$D[u,\delta]\oplus v(u,5\delta,\delta^2)D[u,\delta]$に等しい。
+
+次に整数へ戻る。定理\ref{thm:integral-z-lowweight}の整元から
+\begin{equation}\label{eq:ams-elliptic-restriction-lowweight}
+ U\mapsto u,\qquad I_{10}\mapsto uv,\qquad
+ \mathsf K_{12}\mapsto-\delta,\qquad
+ \mathsf K_{18}\mapsto-5v\delta
+\end{equation}
+が得られる。従って$B_0\subset A_{\mathrm{ell}}$である。
+式\eqref{eq:ams-elliptic-free-rank-two}の前半は次数零mod四、後半は次数二mod四であり、
+$A_{\mathrm{ell}}$はgraded部分環なので、この分解は像についても分離する。
+従って一意的な斉次イデアル
+$J_{\mathbf Z}\subset B_0$を用いて
+$A_{\mathrm{ell}}=B_0\oplus vJ_{\mathbf Z}$と書け、
+$(u,5\delta)\subset J_{\mathbf Z}$となる。
+局所化した像の計算から、ある$N\ge0$について
+$42^N\delta^2\in J_{\mathbf Z}$である。
+一方$5\delta^2\in J_{\mathbf Z}$であり、
+$\gcd(42^N,5)=1$だから$\delta^2\in J_{\mathbf Z}$を得る。
+これで$J\subset J_{\mathbf Z}$である。
+
+逆に$B_0/J=\mathbf Z\oplus(\mathbf Z/5)\delta$は$42$-torsionを持たない。
+従って$JD[u,\delta]\cap B_0=J$である。
+$J_{\mathbf Z}D[u,\delta]=JD[u,\delta]$から$J_{\mathbf Z}\subset J$も従う。
+像の表示と余核の記述はこれで証明された。
+ここで二・三・七による分母を除去できる理由は、
+既知の$5v\delta$の持上げと、それらの素数が五と互いに素であることにある。
+\end{proof}
+
+\paragraph{重み三十の明示的な持上げ.}
+上の分母除去は、次の整数多項式によっても具体化できる。
+\[
+ c_6(x)=-864x^7+Dx^6+Ex^5+Tx^4+C_3x^3+C_2x^2+\cdots,\qquad M=6048
+\]
+と書き、
+\begin{equation}\label{eq:ams-elliptic-Q30}
+ \mathsf Q_{30}
+   =D^5+\frac{5M}{6}D^3E+\frac{M^2}{2}D^2T
+         +\frac{M^3}{4}DC_3+\frac{M^4}{12}C_2
+\end{equation}
+と置く。表示された数係数は全て整数であり、
+\[
+ \mathsf Q_{30}
+    =\frac{M^4}{12}[x^2]c_6(x+D/M)
+\]
+なので$x$の平行移動にも不変である。
+$y,z$の座標変換に対しては$c_6$自体が不変だから、
+$\mathsf Q_{30}\in\mathcal R_{\mathbf Z,30}^{W}$となる。
+境界では$\operatorname{res}_{\mathrm{ell}}(\mathsf Q_{30})=v^5$である。
+従って
+\begin{equation}\label{eq:ams-elliptic-weight30-lift}
+ \mathsf L_{30}^{\mathrm{ell}}
+    =597197\,\mathsf K_{18}\mathsf K_{12}
+       -\mathsf Q_{30}+U^5I_{10}
+       +3456\,U^2\mathsf K_{12}I_{10}
+\end{equation}
+は$v\delta^2$の整数持上げを与える。
+実際、$\mathsf Q_{30}-U^5I_{10}-3456U^2\mathsf K_{12}I_{10}$の像は
+$1728^2v\delta^2$であり、$5\cdot597197-1728^2=1$である。
+その通常の楕円Fourier展開は$-E_6\Delta_{\mathrm{ell}}^2$である。
+従って像の五生成元の全てに明示的な整保型形式の持上げが得られた。
+
+\begin{corollary}[正規化・導手とcoarse境界]
+\label{cor:ams-elliptic-image-normalization}
+$A_{\mathrm{ell}}$の正規化は$\mathcal E_{\mathbf Z}$であり、
+導手は
+\[
+ (A_{\mathrm{ell}}:\mathcal E_{\mathbf Z})
+       =J\mathcal E_{\mathbf Z}
+       =(u,5\delta,\delta^2)\mathcal E_{\mathbf Z}
+\]
+である。さらに自然な有限射は同型
+\[
+ \operatorname{Proj}\mathcal E_{\mathbf Z}
+      \xrightarrow{\sim}\operatorname{Proj}A_{\mathrm{ell}}
+      \simeq\mathbf P^1_{\mathbf Z}
+\]
+を誘導する。
+\end{corollary}
+\begin{proof}
+$\mathcal E_{\mathbf Z}$は整域のhypersurfaceなので$S_2$を満たす。
+六を逆転すると多項式環$\mathbf Z[1/6][u,v]$である。
+二または三を含む高さ一素イデアルはそれぞれ$(2)$または$(3)$だけである。
+実際、$\mathcal E_{\mathbf Z}/p$は$p=2,3$でも
+$\mathbf F_p[u,v,\delta]/(u^3-v^2)$という整域である。
+対応する高さ一局所環の極大イデアルは$p$で生成されるので正則である。
+よって$R_1$も満たし、$\mathcal E_{\mathbf Z}$は正規である。
+非正則な部分は$V(2,u,v)\cup V(3,u,v)$に含まれ、その余次元は二以上である。
+
+$v$は$A_{\mathrm{ell}}$上で
+$v^2=u^3-1728\delta$というmonic方程式を満たし、
+$\mathcal E_{\mathbf Z}=A_{\mathrm{ell}}+vA_{\mathrm{ell}}$である。
+また$v=(uv)/u$なので分数体は同じであり、正規化の主張を得る。
+$a+bv\in\mathcal E_{\mathbf Z}$について、この元とその$v$倍が
+ともに$A_{\mathrm{ell}}$に属す条件は$a,b\in J$である。
+これが導手の表示を与える。
+
+$u$を逆転すれば$uv$から$v$を回収でき、
+$\delta$を逆転すれば$v\delta^2$から$v$を回収できる。
+これら二つのchartは両方のProjを覆うので、自然な有限射は同型である。
+実際、十二次Veroneseは両環とも$\mathbf Z[u^3,\delta]$であり、
+二つの生成元を次数一へ取り直せば$\mathbf P^1_{\mathbf Z}$となる。
+\end{proof}
+
+\begin{corollary}[標数五のcone上の基底変換]
+\label{cor:ams-elliptic-image-basechange}
+任意の素数$p\ne5$について
+$A_{\mathrm{ell}}/p\to\mathcal E_{\mathbf Z}/p$は単射であり、
+その余核は$\mathbf F_p\{6\}$である。
+$p=5$では完全列
+\[
+ 0\longrightarrow\mathbf F_5\{18\}
+ \longrightarrow A_{\mathrm{ell}}/5
+ \longrightarrow\mathcal E_{\mathbf Z}/5
+ \longrightarrow\mathbf F_5\{6\}\oplus\mathbf F_5\{18\}
+ \longrightarrow0
+\]
+を得る。最初の核は$5v\delta\bmod5A_{\mathrm{ell}}$で生成され、
+平方零であり、正次数イデアル全体によって消える。
+\end{corollary}
+\begin{proof}
+式\eqref{eq:ams-integral-elliptic-cokernel}を用いた
+$\mathbf Z$上のTor完全列から従う。
+核の表示は$v\delta$の剰余類の五倍を取れば得られる。
+像の五生成元を掛けるといずれも$5A_{\mathrm{ell}}$に入り、
+その二乗も$5A_{\mathrm{ell}}$に入る。
+また$\mathcal E_{\mathbf Z}/5\simeq\mathbf F_5[u,v]$は整域なので、
+この核は$A_{\mathrm{ell}}/5$のnilradicalそのものでもある。
+\end{proof}
+
+\begin{proposition}[楕円境界像の最小五生成元と九関係]
+\label{prop:ams-elliptic-nine-relations}
+$B_0=\mathbf Z[u,\delta]$、$h=u^3-1728\delta$とし、
+\[
+ \alpha=uv,\qquad \beta=5v\delta,\qquad
+ \gamma=v\delta^2
+\]
+と置く。重みは順に
+$\deg(u,\delta,\alpha,\beta,\gamma)=(4,12,10,18,30)$である。
+$A_{\mathrm{ell}}$はこれら五元で生成され、定義イデアルは次の九式で生成される。
+\begin{align}
+ 5\delta\alpha-u\beta&=0,&
+ \delta^2\alpha-u\gamma&=0,&
+ \delta\beta-5\gamma&=0,\label{eq:ams-elliptic-linear-relations}\\
+ \alpha^2-hu^2&=0,&
+ \alpha\beta-5hu\delta&=0,&
+ \alpha\gamma-hu\delta^2&=0,\notag\\
+ \beta^2-25h\delta^2&=0,&
+ \beta\gamma-5h\delta^3&=0,&
+ \gamma^2-h\delta^4&=0.\label{eq:ams-elliptic-quadratic-relations}
+\end{align}
+この五元はgraded $\mathbf Z$代数の最小生成系であり、
+正次数イデアル$\mathfrak a=(A_{\mathrm{ell}})_{>0}$の非分解商は
+graded $\mathbf Z$加群として
+\begin{equation}\label{eq:ams-elliptic-indecomposables}
+ \mathfrak a/\mathfrak a^2
+  \simeq\mathbf Z\{4\}\oplus\mathbf Z\{10\}
+    \oplus\mathbf Z\{12\}\oplus\mathbf Z\{18\}
+    \oplus(\mathbf Z/5)\{30\}
+\end{equation}
+である。この五生成元に対する九関係は、
+多項式環の極大イデアル
+$\mathfrak M=(5,u,\delta,\alpha,\beta,\gamma)$で局所化した後も最小である。
+\end{proposition}
+\begin{proof}
+まず$J=(u,5\delta,\delta^2)\subset B_0$の関係加群を求める。
+三つの列
+\[
+ s_1=(5\delta,-u,0)^{\mathsf T},\qquad
+ s_2=(\delta^2,0,-u)^{\mathsf T},\qquad
+ s_3=(0,\delta,-5)^{\mathsf T}
+\]
+は$(u,5\delta,\delta^2)$の関係であり、全関係を生成する。
+実際、$au+5b\delta+c\delta^2=0$を$u$で還元すると
+$5\bar b+\delta\bar c=0$を得る。
+$\mathbf Z[\delta]$でこの式を五で還元すれば
+$\bar c$は五で割り切れ、ある$t\in\mathbf Z[\delta]$について
+$\bar b=\delta t$、$\bar c=-5t$となる。
+従って$B_0$では$b=\delta t+ub_1$、$c=-5t+uc_1$と書け、
+$a=-5\delta b_1-\delta^2c_1$である。
+よって$(a,b,c)^{\mathsf T}=-b_1s_1-c_1s_2+ts_3$となる。
+この議論は五を逆転せず、整数上で成立する。
+
+多項式環$P=B_0[\alpha,\beta,\gamma]$から
+$A_{\mathrm{ell}}\subset B_0\oplus vB_0$への表示写像を考える。
+九式が核に入ることは$v^2=h$から直ちに従う。
+後六式で任意の多項式を還元すれば、
+$b_0+b_1\alpha+b_2\beta+b_3\gamma$という形になる。
+その像が零なら、$B_0\oplus vB_0$の直和性から
+$b_0=0$および$ub_1+5\delta b_2+\delta^2b_3=0$である。
+今求めた関係加群を使えば残りは前三式に属する。
+従って九式は定義イデアル全体を生成する。
+
+最小代数生成系を調べる。
+$B_{0,+}=(u,\delta)$とすると、
+$A_{\mathrm{ell}}=B_0\oplus vJ$の前半の正次数は零mod四、
+後半の次数は二mod四である。
+$(vJ)^2=hJ^2\subset B_{0,+}^2$だから、
+非分解商の前半は$u,\delta$で自由に生成される。
+後半は$vJ/(vB_{0,+}J)$であり、上の三関係を
+$B_{0,+}$で還元すると唯一残る関係は$5\gamma=0$となる。
+これが式\eqref{eq:ams-elliptic-indecomposables}を与える。
+特に五で還元した非分解商は五次元なので、五生成元より少なくできない。
+
+定義イデアルを$I\subset P$と書く。
+九式は全て$\mathfrak M^2$に入る。
+正則局所環$P_{\mathfrak M}$の随伴次数環を
+\[
+ \operatorname{gr}_{\mathfrak M}(P_{\mathfrak M})
+   \simeq\mathbf F_5[\pi,u,\delta,\alpha,\beta,\gamma]
+\]
+と書く。ここで$\pi$は五の初期形である。
+九式の二次初期形は
+\[
+ -u\beta,\quad -u\gamma,\quad \delta\beta-\pi\gamma,
+ \quad\alpha^2,\quad\alpha\beta,\quad\alpha\gamma,
+ \quad\beta^2,\quad\beta\gamma,\quad\gamma^2
+\]
+であり、$\mathbf F_5$上線型独立である。
+$\mathfrak M I\subset\mathfrak M^3$だから、
+九式の像は$I_{\mathfrak M}/\mathfrak M I_{\mathfrak M}$でも独立である。
+既に生成性を示したので、この商の次元は九であり最小性を得る。
+\end{proof}
+
+\begin{corollary}[境界coneの局所コホモロジーと深さ]
+\label{cor:ams-elliptic-local-cohomology}
+$\mathfrak b=(u,\delta)A_{\mathrm{ell}}$と置くと
+$\sqrt{\mathfrak b}=\sqrt{\mathfrak a}$である。
+局所コホモロジーについて
+\begin{align}
+ H^0_{\mathfrak b}(A_{\mathrm{ell}})&=0,\notag\\
+ H^1_{\mathfrak b}(A_{\mathrm{ell}})
+   &\simeq v(B_0/J),\label{eq:ams-elliptic-local-cohomology}\\
+ H^2_{\mathfrak b}(A_{\mathrm{ell}})
+   &\simeq H^2_{(u,\delta)}(\mathcal E_{\mathbf Z}),\notag
+ \qquad H^i_{\mathfrak b}(A_{\mathrm{ell}})=0\quad(i>2)
+\end{align}
+が成立する。そのgraded $\mathbf Z$加群は
+$\mathbf Z\{6\}\oplus(\mathbf Z/5)\{18\}$だが、
+$B_0$作用は
+\[
+ u[v]=0,\qquad \delta[v]=[v\delta],\qquad
+ 5[v\delta]=\delta[v\delta]=0
+\]
+であり、二つの次数の直和は$B_0$加群の直和ではない。
+
+任意の素数$p$について
+$\mathfrak m_p=(p)+\mathfrak a$と置くと、
+$(A_{\mathrm{ell}})_{\mathfrak m_p}$の次元は三であり、
+\begin{equation}\label{eq:ams-elliptic-arithmetic-depth}
+ \operatorname{depth}(A_{\mathrm{ell}})_{\mathfrak m_p}
+   =\begin{cases}2,&p\ne5,\\1,&p=5.\end{cases}
+\end{equation}
+また頂点の一般点$\mathfrak a$では次元二・深さ一である。
+$\operatorname{Spec}A_{\mathrm{ell}}$の非Cohen--Macaulay locusは
+正確に$V(\mathfrak a)\simeq\operatorname{Spec}\mathbf Z$である。
+
+$A_p=A_{\mathrm{ell}}/p$、$E_p=\mathcal E_{\mathbf Z}/p$と書き、
+同じ記号$\mathfrak b$でその像を表す。
+$p\ne5$では
+\[
+ H^0_{\mathfrak b}(A_p)=0,\qquad
+ H^1_{\mathfrak b}(A_p)=\mathbf F_p\{6\},
+\]
+$p=5$では
+\[
+ H^0_{\mathfrak b}(A_5)=\mathbf F_5\{18\},\qquad
+ H^1_{\mathfrak b}(A_5)
+    \simeq v\,\mathbf F_5[u,\delta]/(u,\delta^2)
+\]
+となる。全ての$p$で$H^2_{\mathfrak b}(A_p)\simeq
+H^2_{(u,\delta)}(E_p)$である。
+特殊ファイバーの頂点局所環は次元二で、その深さは
+$p\ne5$で一、$p=5$で零である。
+後者の$H^0$は$\beta=5v\delta\bmod5A_{\mathrm{ell}}$で生成される
+平方零のnilradicalであり、頂点に埋め込まれた点を与える。
+\end{corollary}
+\begin{proof}
+$\mathcal E_{\mathbf Z}=B_0\oplus vB_0$は$B_0$上自由なので、
+$u,\delta$は$\mathcal E_{\mathbf Z}$上正則列である。
+従ってその$\mathfrak b$局所コホモロジーは次数二以外で消える。
+一方$Q=\mathcal E_{\mathbf Z}/A_{\mathrm{ell}}=v(B_0/J)$は
+$(u,\delta^2)$で消えるので、$H^0_{\mathfrak b}(Q)=Q$かつ
+$H^i_{\mathfrak b}(Q)=0$（$i>0$）である。
+完全列$0\to A_{\mathrm{ell}}\to\mathcal E_{\mathbf Z}\to Q\to0$の
+局所コホモロジー長完全列が
+式\eqref{eq:ams-elliptic-local-cohomology}を与える。
+また$\alpha^2,\beta^2,\gamma^2$は$(u,\delta)$に入るので、
+二つのイデアルの根基は同じである。
+
+$\mathcal E_{\mathbf Z}$は整数上のhypersurfaceであるから
+Cohen--Macaulayである。
+$\mathfrak m_p$の上には
+$\mathfrak n_p=(p,u,v,\delta)\subset\mathcal E_{\mathbf Z}$が一つだけあり、
+その局所環の次元・深さはともに三である。
+有限拡大の下で支持イデアルの根基は一致するので、
+$\mathcal E_{\mathbf Z}\otimes_{A_{\mathrm{ell}}}
+(A_{\mathrm{ell}})_{\mathfrak m_p}$の
+$(A_{\mathrm{ell}})_{\mathfrak m_p}$加群としての深さも三である。
+$p\ne5$では$Q_{\mathfrak m_p}$は$\mathbf Z_{(p)}\{6\}$であり、
+正次数は零として作用するので深さ一である。
+$p=5$では非零元$[v\delta]$が$\mathfrak m_5$全体で消えるので
+$Q_{\mathfrak m_5}$の深さは零である。
+同じ短完全列の深さ補題から
+式\eqref{eq:ams-elliptic-arithmetic-depth}が従う。
+五も含めて全整数を逆転すると、頂点の一般点では
+$\mathcal E_{\mathbf Q}$の深さが二、$Q\otimes\mathbf Q$の深さが零となり、
+$A_{\mathrm{ell},\mathfrak a}$の深さは一である。
+頂点の外では$u$または$\delta$が可逆であり
+$A_{\mathrm{ell}}=\mathcal E_{\mathbf Z}$となるから、
+これ以外に非Cohen--Macaulay点はない。
+
+特殊ファイバーでは
+系\ref{cor:ams-elliptic-image-basechange}の核を$N_p$、
+像を$D_p\subset E_p$、余核を$Q_p$と書く。
+$p\ne5$では$N_p=0$、$Q_p=\mathbf F_p\{6\}$であり、
+$p=5$では
+\[
+ N_5=\mathbf F_5\{18\},\qquad
+ Q_5=v\,\mathbf F_5[u,\delta]/(u,\delta^2).
+\]
+各$E_p$も$\mathbf F_p[u,\delta]$上自由なので、
+$H^0_{\mathfrak b}(E_p)=H^1_{\mathfrak b}(E_p)=0$である。
+$N_p,Q_p$は$\mathfrak b$-torsionであり、
+$D_p\subset E_p$は$\mathfrak b$-torsionを持たない。
+二つの短完全列
+$0\to N_p\to A_p\to D_p\to0$と
+$0\to D_p\to E_p\to Q_p\to0$に局所コホモロジーを適用すれば、
+表示した全ての同型と頂点の深さが得られる。
+$N_5$の生成元・平方零性・正次数による消滅は
+系\ref{cor:ams-elliptic-image-basechange}による。
+\end{proof}
+
+\begin{remark}[Siegel作用素との比較の範囲]
+\label{rem:ams-universal-restriction-siegel-scope}
+この節で得たのは、全整数上の自然なgraded制限と、その像の完全な記述である。
+余核の五torsionはgraded coneの頂点に支持され、
+coarseなProjの同型とは両立する。
+二・三で余核に余分なtorsionがないことから、
+特殊ファイバー上の全楕円モジュラー形式やHasse形式の持上げを結論してはいけない。
+ここで基底変換した環は、整数上で先に不変部分を取った$\mathcal E_{\mathbf Z}$である。
+
+\cite[Introduction, \S3]{HU}は複素粗モジュライの周期写像と
+Satake--Baily--Borelコンパクト化を比較し、
+上で用いた非RDP境界も明示する。
+しかし、本節の$\operatorname{res}_{\mathrm{ell}}$を
+指定した原始isotropic planeにおけるK3のSiegel作用素と同一視するには、
+境界を横切るK3の退化族に対して、
+その平面を定める原始モノドロミー格子、
+整周期写像の境界への延長、
+および拡張Hodge直線と上記のresidue直線との正規化を比較する必要がある。
+特に、複素粗境界の一致だけでは整数上のframeの倍率は決まらない。
+これらの比較は本節の定理の仮定にも結論にも含めていない。
+また注意\ref{rem:ams-boundary-not-Kplus-specialization}の
+$K_+$における単純な境界特殊化の障害はそのまま残る。
+\end{remark}
+
 \subsection{標数七の境界点と局所McKay比較}
 標数七で問題となる境界の$A_6$点は、$w=x=0$、$y,z\ne0$にある。
 $z/y$の重みは七なので、$z/y=1$という切片には$\mu_7$が残る。
@@ -1354,8 +1957,10 @@ $V=\mathbf Z_{(7)}$とおくと、二倍・三倍の成分は可縮なので
 系\ref{cor:ams-hh-weight-six-seven}は、固定した整数代数のHochschild複体にも
 $7$倍写像の同じ二項複体が現れることを示す。
 この整数複体の同型型の一致は、有理数上の次元比較より強い情報である。
-ただし、幾何的generatorに由来する自然な比較射はまだ構成していない。
-その構成と、残る重み・Stasheff恒等式・高次bracket・gaugeの比較が次の課題である。
+定理\ref{thm:ams-hh-all-negative-internal}で全負内部次数まで計算し、
+\S\ref{subsec:ams-natural-integral-comparison}で整数matrix factorizationに由来する
+一次比較射を構成する。
+その各ブロックでの同型性、高次bracketと全gaugeの比較は未解決である。
 $HH^1$とhomotopyを割る前のraw gauge stabilizerの区別も
 注意\ref{rem:ams-hh-weight-three-scope}に記す。
 
@@ -1667,13 +2272,909 @@ $\times2,\times3,\times2,\times7$を、固定した整数代数のHochschild複�
 係数側接複体の次数$[-1,0]$とHochschildの次数$[1,2]$は二だけずれている。
 この一致は全整数上の具体的な一次比較データであるが、
 幾何族から$A_\infty$変形groupoidへの整な射を構成したものではない。
-その射、高次の障害とgaugeの比較、残りの重み、および全族HMSは別の課題である。
+全重みの抽象的な複体は次小節で決定する。
+整数matrix factorizationからの一次比較射は
+\S\ref{subsec:ams-natural-integral-comparison}で構成する。
+その同型性、高次の障害とgaugeの比較、および全族HMSは別の課題である。
 特に、有限接データの同型から二つの形式moduli問題の同値を結論しない。
 また$HH^1$は$\ker(d:CC^1\to CC^2)$を$d(CC^0)$で割ったものである。
 従って、$A_\infty$ homotopyを割る前のraw gauge groupoidの
 infinitesimal stabilizerそのものとは同一視しない。
 $CC^\bullet[2]$の$H^{-1}$と、strict gaugeの自己同型Lie代数を区別する。
 
+\end{remark}
+
+\subsection{全負内部次数の整数Hochschild複体}
+\label{subsec:ams-hh-all-negative-weights}
+
+有限gap計算と整数上のSerre周期を組み合わせると、
+前節の四つの重みに限らず、全ての負内部次数を決定できる。
+ここで得るのは自由整数複体の同型型であり、
+幾何学的generatorからの自然な比較射や高次bracketの同定ではない。
+
+\begin{lemma}[整数Serre周期と有限な初期値]
+\label{lem:ams-gap-integral-period}
+$p\in\{3,7\}$、$m\ge1$に対して
+\[
+ h_p(m)=m-1-2\left\lfloor\frac mp\right\rfloor
+                 +\mathbf1_{p\mid m},\qquad
+ r_p(m)=\begin{cases}p-1&p\mid m,\\1&p\nmid m\end{cases}
+\]
+と置く。整数chain homotopy同値
+\[
+ D_{p-1,m}\simeq \mathbf Z^{r_p(m)}[h_p(m)]
+\]
+が存在する。ただしこの式だけでは巡回作用を同定していない。
+\end{lemma}
+\begin{proof}
+$B_n=\mathbf Z[A_n]$のrelative Serre functorは
+$DB_n\otimes^{\mathbf L}_{B_n}-$であり、
+\[
+ (DB_n)^{\otimes^{\mathbf L}_{B_n}(n+1)}\simeq B_n[n-1]
+\]
+という整数双加群の同型がある。
+任意のstable derivatorに対するSerre周期は
+\cite[Corollary~5.20]{GrothStovicekTypeA}で証明され、
+同論文Remark~5.21は可換環上のrelative Serre functorへの適用を明記している。
+Nakayama tensor functorとの同定は同論文Theorem~7.7とRemark~7.8による。
+右$B_n$作用を記録するため、$A_n^{\mathrm{op}}$でshiftした
+整数derived derivatorへ同じ自然同型を適用し、
+regular双加群で評価すれば、上の双加群としての同型が得られる。
+従ってderived traceを取ると
+\begin{equation}\label{eq:ams-gap-serre-period}
+ D_{n,m+n+1}\simeq D_{n,m}[n-1]
+\end{equation}
+となる。この等式から巡回作用の周期を無条件には推定しない。
+
+$m=0$のtraceは$HH_\bullet(B_n)$であり、
+対角resolutionをtraceに通せばarrow項は零になるので
+$\mathbf Z^n[0]$である。
+残る有限な初期値は、式\eqref{eq:ams-gap-basis}と
+式\eqref{eq:ams-gap-differential}の整数単位消去により次のように確定する。
+\[
+\begin{array}{c|c|c|c}
+n&a&D_{n,a}&\text{単位消去数}\\\hline
+6&1&\mathbf Z[0]&5\\
+6&2&\mathbf Z[1]&19\\
+6&3&\mathbf Z[2]&83\\
+6&4&\mathbf Z[3]&383\\
+6&5&\mathbf Z[4]&1825\\
+6&6&\mathbf Z[5]&8875\\\hline
+2&1&\mathbf Z[0]&1\\
+2&2&\mathbf Z[1]&3
+\end{array}
+\]
+この表の全消去は$\pm1$をpivotとし、
+残存複体には表示した単一の自由生成元だけがある。
+生成、$d^2=0$、整数縮約、残存cycleの持上げ・射影を
+\texttt{scripts/verify\_e12\_hh\_sectors.py}で再現し、
+\texttt{certificates/ams\_hh\_sectors.json}と照合する。
+既存の低重み証明書の初期値と、新しい$a=1,5,6$の有限計算だけを用い、
+大きな$m$を直接列挙したと主張するものではない。
+
+$m=qp+a$、$0\le a<p$と書く。
+$a=0$なら式\eqref{eq:ams-gap-serre-period}により
+$\mathbf Z^{p-1}[q(p-2)]$、$a>0$なら
+$\mathbf Z[q(p-2)+a-1]$となり、これが表示した$h_p,r_p$である。
+\end{proof}
+
+\begin{lemma}[巡回作用の全冪のtrace]
+\label{lem:ams-gap-all-power-trace}
+$k\ge0$、$d=\gcd(m,k)$とし、$k=0$のときは$d=m$と約束する。
+式\eqref{eq:ams-gap-basis}の巡回作用について
+\begin{equation}\label{eq:ams-gap-power-lefschetz}
+ \sum_j(-1)^j\operatorname{Tr}
+     (\rho_{n,m}^{k}\mid D_{n,m,j})
+       =\chi(D_{n,d})
+\end{equation}
+が成立する。
+\end{lemma}
+\begin{proof}
+$0\le k<m$としてよい。
+$\rho^k$に固定される基底は、長さ$d$の許容列を
+$\ell=m/d$回繰り返したものであり、$D_{n,d}$の基底と全単射をなす。
+短い列のgap次数の和を$s$とすると、長い列の次数は$\ell s$である。
+$k=dc$と書けば巡回置換のKoszul符号は
+\[
+ (-1)^{(cs)((\ell-c)s)}=(-1)^{c(\ell-c)s}.
+\]
+$\gcd(c,\ell)=1$より
+$c(\ell-c)\equiv\ell-1\pmod2$である。
+従ってEuler符号との積は
+\[
+ (-1)^{\ell s}(-1)^{(\ell-1)s}=(-1)^s
+\]
+となり、短いgap複体のEuler符号に等しい。
+$k=0$でも$\ell=1,c=0$として同じ計算が成り立つ。
+固定されない基底のtrace寄与は零なので結論を得る。
+\end{proof}
+
+\begin{lemma}[Hochschild計算に必要な有理character]
+\label{lem:ams-gap-cyclotomic-character}
+$\sigma_m=(-1)^{m-1}$とする。
+$D_{p-1,m}$の唯一のhomology上の巡回作用は、$\mathbf Q$上では
+\[
+ \sigma_m V_p(m),\qquad
+ V_p(m)=
+ \begin{cases}
+ \text{自明な一次元表現}&p\nmid m,\\
+ \mathbf Q(\zeta_p)\text{上の$\zeta_p$倍}&p\mid m
+ \end{cases}
+\]
+と同じcharacterを持つ。
+特に$\mathcal B=B_6\otimes B_2$のgap homology上の回転の
+特性多項式は
+\begin{equation}\label{eq:ams-total-cyclotomic-character}
+ \Phi_{g}(T),\qquad g=\gcd(m,21),\quad \Phi_1(T)=T-1
+\end{equation}
+である。
+\end{lemma}
+\begin{proof}
+整数homologyが単独次数に自由であることと
+式\eqref{eq:ams-gap-power-lefschetz}から、$d=\gcd(m,k)$に対し
+\[
+ \operatorname{Tr}(\rho_{p-1,m}^{k}\mid H)
+      =(-1)^{h_p(m)+h_p(d)}r_p(d)
+\]
+を得る。$p\nmid m$ならこれは$\sigma_m^k$である。
+$p\mid m$なら
+\[
+ \sigma_m^k
+ \begin{cases}p-1&p\mid k,\\-1&p\nmid k\end{cases}
+\]
+となる。実際、$m$が奇数なら$d$も奇数であり、
+$m$が偶数なら$d\equiv k\pmod2$を使えば両式は直ちに一致する。
+これは表示した表現の全冪のtraceである。
+$\rho^m=1$なので有理characterから特性多項式が決まる。
+
+二つのfactorをtensorすると共通の符号$\sigma_m$は二乗されて消える。
+両方が非自明な場合には、固有値は
+$\zeta_7^a\zeta_3^b$、$1\le a\le6,1\le b\le2$であり、
+primitiveな21乗根をちょうど一度ずつ与える。
+その他の場合も同様に式\eqref{eq:ams-total-cyclotomic-character}を得る。
+ここで整数格子の共役や群位数による平均化は用いていない。
+\end{proof}
+
+\begin{theorem}[全負内部次数の整数二項模型]
+\label{thm:ams-hh-all-negative-internal}
+$\mathcal A=(B_6\otimes B_2)\oplus D(B_6\otimes B_2)[-2]$とする。
+負の奇数内部次数のHochschild cochain複体は零である。
+偶数内部次数$-2w<0$について$m=w+1$、$g=\gcd(m,21)$および
+\begin{equation}\label{eq:ams-hh-all-q}
+ q(m)=h_3(m)+h_7(m)-m+1
+ =m-1-2\left\lfloor\frac m3\right\rfloor
+       -2\left\lfloor\frac m7\right\rfloor
+       +\mathbf1_{3\mid m}+\mathbf1_{7\mid m}
+\end{equation}
+と置く。
+整数相対normalized cochain複体$CC^\bullet(\mathcal A)_{-2w}$は
+次の複体とchain homotopy同値である。
+二項複体の配置次数は$[q(m),q(m)+1]$とする。
+\[
+\begin{array}{c|c|c}
+ g&m\text{の奇偶}&\text{整数二項模型}\\\hline
+1&\text{奇}&[\mathbf Z\xrightarrow{0}\mathbf Z]\\
+1&\text{偶}&[\mathbf Z\xrightarrow{2}\mathbf Z]\\
+3\text{ または }7&\text{奇}&[\mathbf Z\xrightarrow{g}\mathbf Z]\\
+3\text{ または }7&\text{偶}&0\\
+21&\text{任意}&0
+\end{array}
+\]
+全ての型は任意の可換環への導来基底変換後も有効である。
+\end{theorem}
+\begin{proof}
+$\mathcal A$は偶数次数だけに集中するので、奇数内部次数のcochainは零である。
+式\eqref{eq:ams-hh-cyclic-cone}、trace双対性
+\eqref{eq:ams-hh-trace-degree}、補題\ref{lem:ams-gap-integral-period}により、
+求める複体は自由整数加群上の
+$1-\sigma_m\rho_m$のtransposeからなる二項複体へ縮約される。
+chain側の低い次数は$h_3+h_7+m-1$であるため、
+cochainの低い全次数は$h_3+h_7+m-1+(2-2m)=q(m)$である。
+
+$g=1$ならhomologyはrank一で、回転は$1$である。
+従って微分は$m$が奇数なら$0$、偶数なら$2$である。
+$g=p\in\{3,7\}$なら
+\[
+ \det(1-\sigma_m\rho_m)=\Phi_p(\sigma_m)
+ =\begin{cases}p&m\text{が奇数},\\1&m\text{が偶数}.
+ \end{cases}
+\]
+整数行列の行列式が素数$p$であればSmith不変量は
+$(1,\ldots,1,p)$であり、行列式が$1$なら可逆である。
+$g=21$の場合は$\Phi_{21}(1)=\Phi_{21}(-1)=1$なのでやはり可縮となる。
+これで全場合を得る。
+有理characterは行列式を計算するためだけに使い、
+Smith縮約とchain homotopy同値は整数上で行っている。
+有界自由複体の同値なので基底変換とも両立する。
+\end{proof}
+
+\begin{corollary}[全係数接方向と高次Hochschild群]
+\label{cor:ams-hh-all-tangent-weights}
+$HH^1(\mathcal A)_{<0}=0$であり、$HH^2$の負内部次数は次の表で尽くされる。
+\[
+\begin{array}{c|l}
+ HH^2(\mathcal A)_{-2w}&w\\\hline
+ \mathbf Z&4,10,12,16,18,22,24,28,30,36,42\\
+ \mathbf Z/2&1,3,7,9,15,21\\
+ \mathbf Z/3&2,8,14\\
+ \mathbf Z/7&6
+\end{array}
+\]
+また$HH^3(\mathcal A)_{-2w}=\mathbf Z$となる重みは
+第一行の十一個と正確に一致し、それ以外の負内部次数の$HH^3$は零である。
+従って整数$HH^2$の全接方向は、十一自由方向、六つの$\times2$、
+三つの$\times3$、一つの$\times7$という係数側の接複体と一致する。
+正確には、係数側接複体と
+$\tau_{\le0}(CC^\bullet(\mathcal A)_{<0}[2])$の抽象的同型型が一致する。
+ここでは自然な比較射が同型になるとは主張しない。
+\end{corollary}
+\begin{proof}
+式\eqref{eq:ams-hh-all-q}から
+\[
+ q(m)\ge \frac m{21}-1
+\]
+である。従って$HH^2$への寄与を求めるには$m\le63$だけを調べればよい。
+この有限な整数式に定理の表を代入すると表示した重みを得る。
+さらに$q(m+21)=q(m)+1$であり、$1\le m\le21$での$q(m)$は順に
+\[
+0,1,1,1,2,2,1,1,1,1,2,2,2,2,1,1,2,2,2,3,2
+\]
+となる。従って$m\ge2$で$q(m)\ge1$である。
+自由二項模型では$q(m)$は偶数なので、その範囲では$q(m)\ge2$である。
+torsion二項模型の低い次数$q(m)$は奇数であり、
+その整数cohomologyは偶数次数$q(m)+1$にだけ現れる。
+これにより$HH^1$の消滅と、$HH^3$が自由二項模型の$q(m)=2$の
+同じ十一個だけから生じることが分かる。
+\end{proof}
+
+\begin{remark}[古典的比較と導来比較の射程]
+\label{rem:ams-hh-high-obstruction-scope}
+最初の自由方向$w=4$では
+$CC^\bullet(\mathcal A)_{-8}\simeq
+[\mathbf Z\xrightarrow0\mathbf Z]$が全次数$[2,3]$に置かれる。
+従って$HH^3\ne0$であるが、これは実際の障害写像が非零であることを意味しない。
+古典的なA$_\infty$構造のモジュライが滑らかであることとも矛盾しない。
+
+一方、接複体を$CC^\bullet(\mathcal A)_{<0}[2]$とする
+導来A$_\infty$変形問題には、既に重み4で接複体の次数$1$に
+$\mathbf Z$がある。
+滑らかな一般Weierstrass係数空間を滑らかな座標変換群で割った
+古典的商stackの接複体は$[-1,0]$に集中する。
+従ってこの古典的商stackの形式近傍を、そのまま
+上の非切断の導来変形問題と同値にはできない。
+比較対象は古典的切断か、追加の導来構造を備えた幾何側でなければならない。
+これはLUの古典的比較や滑らかなK3のHMSを否定するものではない。
+\end{remark}
+
+\subsection{標識matrix factorizationと整数上の一次比較射}
+\label{subsec:ams-natural-integral-comparison}
+
+以下では、全係数商と圏の変形を直ちに同一視せず、
+具体的な整数matrix factorizationとそのendomorphism dg algebraを構成する。
+この構成と中央fiberのHom計算は、整数上のOrlov同値やfull generationを前提としない。
+
+\paragraph{普遍方程式と十二個の対象.}
+重み$(1,6,14,21)$の変数を$(x_0,x,y,z)$とし、
+一般Weierstrass方程式を斉次化した多項式を
+\[
+ W=W_0+x_0V,\qquad W_0=z^2-y^3-x^7,\qquad \deg W=42
+\]
+と書く。係数環は$S=S_{\mathbf Z}^{W}$である。
+二十一次元の係数方向は
+\[
+ \begin{array}{c|c|c}
+ \text{方向}&W-W_0\text{の単項式}&\text{係数重み}\\\hline
+ A_{1,j}&x_0^{7-6j}x^jyz&7-6j\quad(0\le j\le1)\\
+ A_{2,j}&-x_0^{14-6j}x^jy^2&14-6j\quad(0\le j\le2)\\
+ A_{3,j}&x_0^{21-6j}x^jz&21-6j\quad(0\le j\le3)\\
+ A_{4,j}&-x_0^{28-6j}x^jy&28-6j\quad(0\le j\le4)\\
+ A_{6,j}&-x_0^{42-6j}x^j&42-6j\quad(0\le j\le6).
+ \end{array}
+\]
+全ての重みが正なので、$V=(W-W_0)/x_0$は整数多項式である。
+
+$a,b$を$\deg a+\deg b=42$の斉次式とするとき、
+$K(a,b)$をrank oneのgraded matrix factorizationとする。
+次数の規約は
+\[
+ K^{-1}=P(-\deg a),\quad K^0=P,\quad
+ d^{-1}=a,\quad d^0=b,\quad K^{r+2}=K^r(42)
+\]
+である。ここで$P$は該当する多項式環である。
+$1\le i\le6,\ 1\le j\le2$に対して
+\begin{align*}
+ E_{ij}&=
+ K(x^i,-x^{7-i})\otimes K(y^j,-y^{3-j})\otimes K(z,z),\\
+ \mathcal S_{ij}&=E_{ij}\otimes K(x_0,V)
+\end{align*}
+と置く。tensorには通常のKoszul符号を付ける。
+$E_{ij}$の全rankは八、$\mathcal S_{ij}$の全rankは十六であり、
+それぞれ$W_0$と$W$のmatrix factorizationである。
+実際、四つのexterior generatorのwedge・contractionを
+$\epsilon_a,\iota_a$と書くと、後者の微分は
+\[
+ D_{ij}
+ =x^i\iota_x-x^{7-i}\epsilon_x
+  +y^j\iota_y-y^{3-j}\epsilon_y
+  +z\iota_z+z\epsilon_z
+  +x_0\iota_0+V\epsilon_0 .
+\]
+Clifford関係
+$\{\iota_a,\epsilon_b\}=\delta_{ab}$、
+$\{\iota_a,\iota_b\}=\{\epsilon_a,\epsilon_b\}=0$から
+$D_{ij}^2=W\,\mathrm{id}$を整数上で直接得る。
+この表示は任意の係数環への基底変換と両立する。
+
+\begin{lemma}[中央Homの整数格子]
+\label{lem:ams-central-mf-hom-lattices}
+$E=\bigoplus_{i,j}E_{ij}$とする。
+graded matrix factorizationのHom複体について
+\[
+ H^\bullet\operatorname{Hom}(E,E)=\mathcal B,\qquad
+ H^\bullet\operatorname{Hom}(E,E(1))=D\mathcal B[-1]
+\]
+が整数上で成立する。ここで
+$\mathcal B=\mathbf Z[A_6]\otimes\mathbf Z[A_2]$は次数零にあり、
+$D=\operatorname{Hom}_{\mathbf Z}(-,\mathbf Z)$である。
+二番目の同型は$\mathcal B$双加群としての同型である。
+この計算は任意の可換環への基底変換後も成立する。
+\end{lemma}
+\begin{proof}
+一変数の場合を先に計算する。
+$\deg t=1$、$R_n=\mathbf Z[t]/(t^n)$、
+$M_i=R_n/(t^i)$ $(1\le i<n)$とする。
+$M(q)_d=M_{q+d}$の規約で、stable graded Homは
+\[
+ \underline{\operatorname{Hom}}^0(M_i,M_j(q))
+ =
+ \begin{cases}
+ \mathbf Z,&\max(0,j-i)\le q\le\min(j,n-i)-1,\\
+ 0,&\text{その他},
+ \end{cases}
+\]
+\[
+ \underline{\operatorname{Hom}}^1(M_i,M_j(q))
+ =
+ \begin{cases}
+ \mathbf Z,&\max(-i,j-n)\le q\le\min(0,j-i)-1,\\
+ 0,&\text{その他}.
+ \end{cases}
+\]
+前者では$1$の像$t^q$に$t^i$で殺される条件を課し、
+free moduleを経由する像$t^{n-i}\mathbf Z[t]$を割ればよい。
+後者は$\Omega M_i=M_{n-i}(-i)$から同じ計算で従う。
+また$\Omega^2M_i=M_i(-n)$なので、安定圏で$[2]=(n)$である。
+これらのkernelとimageは単項式部分加群であり、
+表示した商は自由整数加群である。
+Hom複体の単項式基底について同じ除法を行うと、
+これらの自由なcohomologyと係数$\pm1$の可縮対への収縮が得られる。
+従ってtensorを取った際にもtorsionやTor項を生じない。
+potentialを$-t^n$としても、この結論は変わらない。
+
+三因子の計算では、各因子の偶・奇cohomologyから選んだ指数を
+$a,b,c$、偶奇を$\varepsilon_x,\varepsilon_y,\varepsilon_z$とする。
+上の区間とperiodicityにより、twist $t$、全cohomological degree $r$に
+寄与する条件は、ある$\ell\in\mathbf Z$に対し
+\begin{equation}\label{eq:ams-central-mf-degree-test}
+ 6a+14b+21c=t+42\ell,\qquad
+ r=2\ell+\varepsilon_x+\varepsilon_y+\varepsilon_z
+\end{equation}
+である。これは三つのperiodicityを同じ$[2]=(42)$へ合わせた
+tensor Hom複体の次数条件である。
+
+$t=0$の場合、順にmodulo $7,3,2$を取ると$a=b=c=0$を得る。
+実際、各指数の絶対値は対応する指数$7,3,2$未満であり、
+偶数部分の指数は非負、奇数部分の指数は負である。
+従って$\varepsilon_x=\varepsilon_y=\varepsilon_z=0$、
+$\ell=r=0$である。
+$(i,j)$から$(i',j')$へのHomが非零となる条件は
+$i\ge i',j\ge j'$であり、その生成元は二つの自然な商写像のtensorである。
+これらの合成は係数一なので、頂点順序を逆に付け直せば
+$\mathbf Z[A_6]\otimes\mathbf Z[A_2]$を得る。
+
+$t=1$の場合は同じ合同条件から$a=b=c=-1$となる。
+この場合$\varepsilon_x=\varepsilon_y=\varepsilon_z=1$であり、
+$-6-14-21=-41=1-42$から$\ell=-1,\ r=1$を得る。
+非零となる条件は$i\le i',j\le j'$であり、前の場合と逆向きである。
+他の全cohomological degreeには寄与がない。
+
+双加群の規格化も整数上で確認できる。
+一変数potential $\sigma t^n$ $(\sigma=\pm1)$について、
+$i\ge j$の偶数写像は
+$\operatorname{diag}(1,t^{i-j})$で表せる。
+逆向きの$q=-1$の奇数cycleは、sourceを$j$、targetを$i$とすると
+\[
+ \begin{pmatrix}
+ 0&t^{j-1}\\
+ -\sigma t^{n-i-1}&0
+ \end{pmatrix}
+\]
+で表せる。この二つをいずれの順序で合成しても、
+対応する対角対象の奇数cycleを係数一で得る。
+三因子へtensorしても、偶数の商写像との合成に追加符号は生じない。
+従って逆向きの階数一格子は、通常の$\mathcal B$双加群$D\mathcal B$そのものである。
+以上の単項式による収縮は整数上にあるため、最後の基底変換の主張も従う。
+\end{proof}
+
+\paragraph{有限検算の範囲.}
+付属の\texttt{verify\_e12\_central\_mf.py}は、
+十二対象間の全百四十四組について、twist零・一のHom複体を
+cochain次数$-1,0,1,2$で行列として生成し、
+次数零・一のcohomologyを整数単位消去で確認する。
+twist零では$H^0$の合計rankが六十三で$H^1=0$、
+twist一では$H^0=0$で$H^1$の合計rankが六十三となる。
+この窓内の最大chain rankは五十、途中の係数の絶対値は高々一である。
+全次数の消滅は窓計算から推測せず、
+式\eqref{eq:ams-central-mf-degree-test}の区間と合同条件によって証明した。
+
+\begin{proposition}[中央endomorphismと整数formality]
+\label{prop:ams-central-mf-formality}
+$\mathcal S_0=\bigoplus_{i,j}(E_{ij}\otimes K(x_0,0))$とし、
+そのendomorphism dg algebraを$\mathcal C$と書く。
+すると整数graded algebraとして
+\[
+ H^\bullet(\mathcal C)
+ \simeq \mathcal A=\mathcal B\oplus D\mathcal B[-2]
+\]
+であり、積はdegree twoのtrivial extensionの積である。
+さらに$\mathcal C$は、十二個の冪等元を保つ整数dg algebraの擬同型のzigzagによってformalである。
+\end{proposition}
+\begin{proof}
+$K(x_0,0)$のendomorphism複体は、単項式$x_0^r$の基底で
+$x_0$による可縮対を消去すると、恒等写像と$\iota_0$で生成される二項へ縮約する。
+$\iota_0$のcohomological degreeは一、grading twistは$-1$である。
+従って中央Hom複体は
+\[
+ \operatorname{Hom}(E,E)
+ \oplus\operatorname{Hom}(E,E(1))[-1]
+\]
+へ整数chain homotopyで縮約する。
+補題\ref{lem:ams-central-mf-hom-lattices}により、
+cohomologyは$\mathcal B$と$D\mathcal B[-2]$である。
+前補題の係数一のpairingが左右の$\mathcal B$作用を固定し、
+degree fourのcohomologyが零なので二つの$D\mathcal B$の積は零となる。
+これがtrivial extensionの積である。
+
+補助トーラスを$x_0\mapsto t x_0$、
+$x,y,z$を固定する作用とし、第四exterior generatorの重みを一とする。
+従って$\epsilon_0$の重みは一、$\iota_0$の重みは$-1$である。
+中央微分はこの作用と可換であり、
+$H^0(\mathcal C)$の重みは零、$H^2(\mathcal C)$の重みは$-1$である。
+補助重み$a$の部分を$\mathcal C_a$と書き、良い切断
+\[
+ \mathcal C_{\mathrm{pur}}
+   :=\bigoplus_{a\in\mathbf Z}\tau_{\le-2a}\mathcal C_a
+\]
+を取る。ここでtop degreeにはcycleを置き、それより下は元の複体、上は零とする。
+cutoff $-2a$の加法性により、これは冪等元とstrict unitを含むdg部分代数である。
+実際、積の次数が二つのcutoffの和に等しい場合は両因子がcycleであり、
+それ以外は積もcutoffより下にある。
+cohomologyの純粋性から、包含とtop cycleからcohomologyへの射影は
+\[
+ \mathcal C\longleftarrow\mathcal C_{\mathrm{pur}}\longrightarrow\mathcal A
+\]
+という整数dg algebraの擬同型のzigzagを与える。
+従ってcentral formalityは、平均化やhomotopy transferを用いずに従う。
+\end{proof}
+
+\begin{lemma}[係数商の接複体からの明示的な整数chain map]
+\label{lem:ams-explicit-integral-ks-map}
+$L_W$を二十一個の係数変分$\varphi$の自由整数加群とし、
+$\mathfrak g$を座標群$\mathbf G$のLie代数とする。
+$D_0$を$\mathcal S_0$のblock diagonal微分とする。
+Hochschild cochainのunary部分の微分を$[d_{\mathcal C},-]$とする規約で、
+\[
+ [\mathfrak g\xrightarrow{\,v\mapsto v(W_0)\,}L_W]
+   \longrightarrow CC^\bullet(\mathcal C)[2]
+\]
+という整数chain mapを次の式で構成できる。
+左辺は次数$[-1,0]$に置く。
+
+$\varphi=x_0V_\varphi$に対して
+\[
+ P_\varphi=V_\varphi\epsilon_0,\qquad
+ \kappa(\varphi)=\operatorname{ad}(P_\varphi)
+\]
+とする。一方、
+$v=x_0\sum_{a=x,y,z}b_a\partial_a$に対して
+\[
+ Q_v=\sum_{a=x,y,z}b_a\partial_aD_0,\qquad
+ h_v=-Q_v\epsilon_0,\qquad
+ \gamma(v)=-v-\operatorname{ad}(h_v)
+\]
+とする。すると
+\[
+ d_{\mathrm{Hoch}}\kappa(\varphi)=0,\qquad
+ d_{\mathrm{Hoch}}\gamma(v)=\kappa(v(W_0)).
+\]
+ここで$v$は$\mathcal C$の行列係数への微分作用として用いる。
+Clifford式はperiodic basisで書いている。degreeとtwistの組は
+$\epsilon_0$が$(1,-41)$、$Q_v$が$(1,-1)$であり、
+$h_v$は$(2,-42)\simeq(0,0)$となる。従って$\gamma(v)$はdegree zero、
+$P_\varphi$は$(1,0)$である。
+重み$w$の変分に対する$\kappa,\gamma$の補助重みは$w$である。
+このchain mapは十二個の標識冪等元を保ち、
+任意の可換環への基底変換と両立する。
+\end{lemma}
+\begin{proof}
+冒頭の表から全係数変分$\varphi$は$x_0$で割れる。
+斉次化した座標群のLie代数は
+\[
+ \begin{gathered}
+ x_0^6\partial_x,\qquad
+ x_0^{14-6j}x^j\partial_y\quad(0\le j\le2),\\
+ x_0^{7-6j}x^jy\partial_z\quad(0\le j\le1),\qquad
+ x_0^{21-6j}x^j\partial_z\quad(0\le j\le3)
+ \end{gathered}
+\]
+で生成され、これらも全て$x_0$で割れる。
+
+$d_{\mathcal C}=[D_0,-]$と書く。
+Clifford関係から
+\[
+ \{D_0,\epsilon_0\}=x_0,\qquad
+ \{D_0,P_\varphi\}=\varphi\,\mathrm{id}
+\]
+である。従って$\kappa(\varphi)$はdegree oneのderivationであり、
+\[
+ [d_{\mathcal C},\operatorname{ad}(P_\varphi)]
+  =\operatorname{ad}(\varphi\,\mathrm{id})=0.
+\]
+derivationなので積に由来するHochschild微分も零である。
+arity一と内部degree一を合わせた全degreeは二となる。
+
+また$D_0^2=W_0\,\mathrm{id}$を微分すると
+\[
+ \{D_0,Q_v\}=\sum_a b_a\partial_aW_0,\qquad
+ x_0Q_v=v(D_0).
+\]
+従って
+\begin{align*}
+ [D_0,h_v]
+ &=-\{D_0,Q_v\}\epsilon_0+Q_v\{D_0,\epsilon_0\}\\
+ &=v(D_0)-P_{v(W_0)}.
+\end{align*}
+$v$と$\operatorname{ad}(h_v)$はいずれもdegree zeroのderivationなので、
+\[
+ [d_{\mathcal C},-v-\operatorname{ad}(h_v)]
+ =\operatorname{ad}(v(D_0))
+  -\operatorname{ad}([D_0,h_v])
+ =\operatorname{ad}(P_{v(W_0)}).
+\]
+これは求めるchain-map恒等式である。
+全式は整数多項式とgraded commutatorだけからなり、
+$h_v$は十二対象に関してblock diagonalなので、冪等元と基底変換の主張も従う。
+\end{proof}
+
+\begin{proposition}[全座標群の整数dg持上げ]
+\label{prop:ams-strict-integral-coordinate-lift}
+任意の可換環$R$上で、十次元座標群$\mathbf G(R)$の作用は、
+普遍matrix factorization族$\mathcal S=\bigoplus_{i,j}\mathcal S_{ij}$と
+そのendomorphism dg代数へ、十二個の標識冪等元を保って厳密に持ち上がる。
+この持上げは整数多項式で与えられ、基底変換と両立する。
+特に、dg模型上の群法則には追加のhomotopyを必要としない。
+\end{proposition}
+\begin{proof}
+まず一つの対象$(i,j)$を固定し、
+\[
+ (a_x,a_y,a_z)=(x^i,y^j,z),\qquad
+ (b_x,b_y,b_z)=(-x^{7-i},-y^{3-j},z)
+\]
+とおく。従って$W_0=\sum_\nu a_\nu b_\nu$であり、
+\[
+ D(W)=\sum_{\nu=x,y,z}(a_\nu\iota_\nu+b_\nu\epsilon_\nu)
+       +x_0\iota_0+V\epsilon_0,\qquad W=W_0+x_0V.
+\]
+座標変換$\sigma\in\mathbf G(R)$は$x_0$を固定し、
+$R[x_0,x,y,z]/(x_0)$上で恒等となる。
+実際、斉次化した$x$の平行移動は$x_0^6$を因子に持ち、
+$y,z$の各加法的変換項も正の$x_0$冪を因子に持つ。
+したがって
+\[
+ A_{\sigma,\nu}=\frac{\sigma(a_\nu)-a_\nu}{x_0},\qquad
+ B_{\sigma,\nu}=\frac{\sigma(b_\nu)-b_\nu}{x_0}
+\]
+は$R[x_0,x,y,z]$の元である。これは$x_0$の逆転を意味せず、
+分子が$x_0$で割り切れる整数多項式を用いた記法である。
+\[
+ Q_\sigma=\sum_\nu
+       (A_{\sigma,\nu}\iota_\nu+B_{\sigma,\nu}\epsilon_\nu),
+ \qquad N_\sigma=Q_\sigma\epsilon_0,\qquad
+ T_\sigma=1+N_\sigma
+\]
+とおく。Clifford関係から
+\[
+ N_\sigma^2=0,\qquad
+ T_\sigma^{-1}=1-N_\sigma,\qquad
+ Q_\sigma^2=\sum_\nu A_{\sigma,\nu}B_{\sigma,\nu}.
+\]
+$Q_\sigma$のdegreeとtwistは$(1,-1)$であり、
+$N_\sigma$は$(2,-42)\simeq(0,0)$となるので、$T_\sigma$は
+graded matrix factorizationのdegree零の可逆行列である。
+
+$\sigma W=W_0+x_0V'$と書くと、
+\[
+ V'=\sigma V+\sum_\nu
+   (a_\nu B_{\sigma,\nu}+b_\nu A_{\sigma,\nu}
+                      +x_0A_{\sigma,\nu}B_{\sigma,\nu}).
+\]
+$D'=D(\sigma W)$について、$\{\epsilon_0,D'\}=x_0$より
+\[
+ [N_\sigma,D']=x_0Q_\sigma-\{Q_\sigma,D'\}\epsilon_0,
+ \qquad
+ N_\sigma D'N_\sigma
+    =x_0\Bigl(\sum_\nu A_{\sigma,\nu}B_{\sigma,\nu}\Bigr)\epsilon_0.
+\]
+ここで$\{Q_\sigma,D'\}=\sum_\nu
+(a_\nu B_{\sigma,\nu}+b_\nu A_{\sigma,\nu})$である。
+これらを展開すると
+\begin{equation}\label{eq:ams-coordinate-lift-conjugacy}
+ \sigma(D(W))=T_\sigma D(\sigma W)T_\sigma^{-1}
+\end{equation}
+を得る。二次項$N_\sigma D'N_\sigma$も含めた恒等式であり、
+二や階乗による除算は用いていない。
+
+次に$\sigma\tau=\sigma\circ\tau$の規約を用いる。
+差分の定義から
+\[
+ Q_{\sigma\tau}=Q_\sigma+\sigma(Q_\tau).
+\]
+全ての$Q$は奇数で$\epsilon_0$と反可換なので、
+$N_\sigma\sigma(N_\tau)=\sigma(N_\tau)N_\sigma=0$である。
+したがって
+\begin{equation}\label{eq:ams-coordinate-lift-strict-cocycle}
+ T_{\sigma\tau}=T_\sigma\sigma(T_\tau)
+                =\sigma(T_\tau)T_\sigma,\qquad T_1=1.
+\end{equation}
+十二対象についてこれらの行列をblock diagonalに並べ、同じ記号で表す。
+全endomorphism dg代数には
+\[
+ F_\sigma:\mathcal C(W)\longrightarrow\mathcal C(\sigma W),
+ \qquad f\longmapsto T_\sigma^{-1}\sigma(f)T_\sigma
+\]
+を定める。式\eqref{eq:ams-coordinate-lift-conjugacy}により
+これは半線形なdg代数同型であり、積・単位・各標識冪等元を保つ。
+式\eqref{eq:ams-coordinate-lift-strict-cocycle}の二つの順序が一致することから
+\[
+ F_\sigma F_\tau=F_{\sigma\tau}
+\]
+が厳密に成り立つ。具体的に、対象$i$から対象$j$への写像$f_{ji}$には
+$F_\sigma(f_{ji})=T_{\sigma,j}^{-1}\sigma(f_{ji})T_{\sigma,i}$を用いる。
+従って非対角のHomとその合成にも両立する。
+全ての式は整数多項式恒等式であり、任意の基底変換後にも成立する。
+係数の作用も明記すれば、合成式は
+$F_\sigma(\tau W)\circ F_\tau(W)=F_{\sigma\tau}(W)$である。
+従ってこれらはaction groupoidに対する厳密な降下データを与え、
+標識endomorphism dg族は
+$[\operatorname{Spec}S^W_{\mathbf Z}/\mathbf G]$上に降下する。
+\end{proof}
+
+\begin{corollary}[一次比較射との整合性]
+\label{cor:ams-strict-lift-infinitesimal}
+中心$W_0$で$\sigma=1+t v$、$t^2=0$とすると、上の同型は
+\[
+ T_\sigma=1-t h_v,\qquad
+ F_\sigma=\mathrm{id}-t\gamma(v)
+\]
+を満たす。従って命題\ref{prop:ams-strict-integral-coordinate-lift}は
+補題\ref{lem:ams-explicit-integral-ks-map}の一次座標比較を積分する。
+\end{corollary}
+\begin{proof}
+$Q_\sigma=t x_0^{-1}v(D_0)=tQ_v$より第一式が従う。
+第二式は
+$T_\sigma^{-1}(f+t v(f))T_\sigma
+ =f+t(v(f)+[h_v,f])=f-t\gamma(v)(f)$である。
+\end{proof}
+
+\begin{remark}[dg降下と最小模型での比較の範囲]
+この命題は全二十一係数族に対する標識dg模型の厳密な群作用・降下を与える。
+ここでの群は十次元群$\mathbf G$であり、別の拡大縮小トーラスは含めない。
+異なる係数の全てを同一視する自明化ではなく、座標変換で結ばれた二つの族を比較している。
+最小$A_\infty$模型へ固定した収縮で移した写像について、
+具体的なhigher成分とcoherenceを記述・検証したこととは区別する。
+また、重み六の$\kappa(\varphi_6)$の$\mathbf Z/7$上の非零性、
+他の接成分の単元性、形式変形groupoidの同値、
+相対生成性や全整数族HMSは、この厳密な群作用だけからは従わない。
+\end{remark}
+
+\paragraph{整数行列恒等式の再現.}
+付属の\texttt{verify\_e12\_ks\_map.py}は、十二対象の$D_0^2=W_0$、
+二十一係数方向それぞれの$\{D_0,P_\varphi\}=\varphi$、
+十座標方向それぞれの$[D_0,h_v]=v(D_0)-P_{v(W_0)}$を
+整数多項式行列として確認する。さらに独立な一般記号$a,b,A,B,C,E,x_0,V$を使い、
+上の逆行列、共役、両順序のcocycle式を普遍多項式恒等式として検算する。
+特定の有限個の座標変換だけを代入した検算ではない。
+一方、Hochschild類の非零性と最小模型でのtransfer係数は、この検算の対象外である。
+
+\paragraph{固定した最小模型への一次移送.}
+補助重みと標識冪等元を保つ強い収縮を固定し、
+前補題の一次摂動と一次gaugeをhomological perturbationで移すと、
+$CC^\bullet(\mathcal A)[2]$への導来圏内の射を得る。
+ここで$\kappa,\gamma$を$\mathcal C_{\mathrm{pur}}$へ単に制限するわけではない。
+これらは補助重みを増やすため、同部分代数を保つとは限らないからである。
+移送後は補助重み$w$が内部次数$-2w$に対応する。
+従って全次数二の$\kappa$のarityは$2w+2$、
+全次数一の$\gamma$のarityは$2w+1$に限られる。
+各固定重みでは無限arityの和は生じず、一次のchain-map恒等式は移送後も成り立つ。
+以下で用いるのは、この選んだ収縮による一次比較である。
+命題\ref{prop:ams-strict-integral-coordinate-lift}で構成した厳密なdg群作用を、
+この固定した最小模型へ移す際のhigher成分とcoherenceは別途記述する必要がある。
+
+\paragraph{重み六の七倍写像.}
+$\varphi_6=-x_0^6x^6$、$v_6=x_0^6\partial_x$とすると
+$v_6(W_0)=7\varphi_6$である。
+前補題は
+\[
+ d_{\mathrm{Hoch}}\gamma(v_6)=7\kappa(\varphi_6)
+\]
+を整数cochain上の恒等式として与える。
+中央formalityを通じて、これは
+$[\mathbf Z\{6\}\xrightarrow7\mathbf Z\{6\}]$から
+$CC^\bullet(\mathcal A)_{-12}[2]$への導来圏内の射を与える。
+ただし、その$\mathbf Z/7$上の作用が単元倍であることは、
+この恒等式だけからは従わない。
+その非零性・単元性は、既知の循環gap証明書とこの明示的な射を照合する次の計算である。
+
+\begin{proposition}[重み六は真の長方形部分圏では検出できない]
+\label{prop:ams-weight-six-rectangle-vanishing}
+十二個の標識冪等元を
+$\{1,\ldots,6\}\times\{1,2\}$で添字付ける。
+空でない部分集合$I\subset\{1,\ldots,6\}$、$J\subset\{1,2\}$に対し、
+$e_{I,J}=\sum_{(i,j)\in I\times J}e_{ij}$、
+$\mathcal A_{I,J}=e_{I,J}\mathcal A e_{I,J}$と置く。
+$r=|I|$、$s=|J|$とすると、内部次数$-12$の相対normalized
+Hochschild cochain複体は次表の整数二項複体へchain homotopy同値である。
+表中$[d;a,b]$は、全cohomological degree$a,b$に置いた
+$[\mathbf Z\xrightarrow{d}\mathbf Z]$を意味する。
+\[
+\begin{array}{c|c|c}
+ r & s=1 & s=2\\\hline
+ 1 &[0;-6,-5]&[0;-4,-3]\\
+ 2 &[0;-4,-3]&[0;-2,-1]\\
+ 3 &[0;-2,-1]&[0;0,1]\\
+ 4 &[0;-2,-1]&[0;0,1]\\
+ 5 &[0;-2,-1]&[0;0,1]\\
+ 6 &[7;-1,0]&[7;1,2]
+\end{array}
+\]
+従って$I\times J$が全十二頂点でない場合、任意の可換環$D$について
+\[
+ HH^2((\mathcal A_{I,J})_D)_{-12}=0.
+\]
+特に、重み六の自然な比較類$\kappa(\varphi_6)$は、
+全ての真の長方形部分圏への制限で零となる。
+この主張は、元の十二対象の圏で同類が非零であることを意味しない。
+\end{proposition}
+\begin{proof}
+$\mathbf Z[A_6]\otimes\mathbf Z[A_2]$は二つの有限全順序の積の
+incidence algebraである。
+選んだ頂点をそれぞれ順番に付け直せば、$I,J$が連続した区間でなくても
+\[
+ e_{I,J}\mathcal B e_{I,J}
+ \simeq\mathbf Z[A_r]\otimes\mathbf Z[A_s]=:\mathcal B_{r,s}.
+\]
+実際、比較可能な二頂点間の唯一の経路を、選んだ頂点列の対応する経路へ送ると、
+合成の係数一を保つ代数同型を得る。
+また双対双加群のcornerは、経路基底の双対から
+\[
+ e_{I,J}D\mathcal B e_{I,J}
+ \simeq D(e_{I,J}\mathcal B e_{I,J})
+\]
+と同型である。従って
+$\mathcal A_{I,J}\simeq\mathcal B_{r,s}\oplus D\mathcal B_{r,s}[-2]$
+であり、同じcyclic-gap縮約を適用できる。
+
+内部次数$-12$には$m=7$個の双対因子を用いる。
+$1\le n\le6$について、$D_{n,7}$のhomology次数と階数は
+\[
+\begin{array}{c|rrrrrr}
+ n&1&2&3&4&5&6\\\hline
+ h_n&0&2&4&4&4&5\\
+ r_n&1&1&1&1&1&6
+\end{array}
+\]
+である。
+$n=1$では$D_{1,m}=\mathbf Z[0]$であり、
+$n=2,6$は既存の整数初期値とSerre周期から従う。
+残る三つは、同じ整数双加群のSerre周期を用いた
+\[
+ D_{3,7}\simeq D_{3,3}[2],\qquad
+ D_{4,7}\simeq D_{4,2}[3],\qquad
+ D_{5,7}\simeq D_{5,1}[4]
+\]
+に帰着する。必要な小さい初期値は次のとおりである。
+\[
+\begin{array}{c|c|r|c}
+ (n,m)&(\operatorname{rank}D_{n,m,q})_{q=0}^m
+       &\text{単位消去数}&\text{残存複体}\\\hline
+ (3,3)&(3,18,24,8)&26&\mathbf Z[2]\\
+ (4,2)&(4,12,7)&11&\mathbf Z[1]\\
+ (5,1)&(5,4)&4&\mathbf Z[0]
+\end{array}
+\]
+式\eqref{eq:ams-gap-basis}--\eqref{eq:ams-gap-differential}を
+$\pm1$のpivotで消去すると表示した複体が残り、
+途中の係数の絶対値も高々一である。
+付属の有限検証器はこの三初期値、$d^2=0$、
+残存cycleの持上げと射影を厳密に検算する。
+Serre周期は巡回作用の周期性まで主張するものではない。
+ここでは$n<6$の$D_{n,7}$のhomologyが整数上階数一であり、
+誘導回転の七乗が恒等であるため、その回転は$+1$に限られる。
+$n=6$の回転は既存の$R_7$であり、
+$I-R_7$のSmith対角は$(1,1,1,1,1,7)$である。
+
+二factorをtensorすると、gap homologyの次数は$h_r+h_s$である。
+coneのshiftとtrace双対性から、cochainの二項は
+\[
+ [q,q+1],\qquad q=h_r+h_s-6
+\]
+に置かれる。
+$r<6$では回転が恒等なので微分は零、$r=6$では微分を$\times7$へ縮約できる。
+これが表を与える。
+全て整数chain homotopy同値であるため任意の基底変換後も成立し、
+真の長方形では表の最高次数が高々一なので$HH^2$が消える。
+
+全標識冪等元に相対的なHochschild cochainを、
+全ての入力対象が$I\times J$に属する部分へ制限すれば、
+full部分圏へのHochschild制限chain mapを得る。
+中央formalityは標識冪等元を保つので、
+自然な比較類についても、この制限と上の消滅を適用できる。
+\end{proof}
+
+\begin{remark}[検出できない範囲と零ホモトピー]
+\label{rem:ams-rectangle-detection-scope}
+前命題は、単一対象や片方の軸を短くした長方形部分圏への縮約だけでは、
+重み六の比較射の非零性を証明できないという具体的な障害である。
+六つ全ての$x$添字と二つ全ての$y$添字を含まない部分圏は、
+真の長方形部分圏に含まれるため、そのような制限でも同類は零になる。
+両軸の全添字を含む非長方形部分集合については、前命題から結論しない。
+また零制限は零ホモトピーの一意性を意味しない。
+例えば$r=3,4,5$、$s=2$では、同じ内部次数の$HH^1$は
+整数上$\mathbf Z$、基底変換後は$D$である。
+十二対象全体の場合の$HH^1$は整数上零だが、
+標数七では$HH^1$と$HH^2$がともに一次元になる。
+\end{remark}
+
+\begin{remark}[形式族への拡張と残る比較]
+\label{rem:ams-central-mf-comparison-scope}
+以上は、中央の標識対象、全次数のHom格子、その積とformality、
+係数商の接複体からの整数chain map、および全座標群による厳密なdg降下を構成したものである。
+標識対象が整数上の全圏を生成すること、
+相対Orlov同値、K3族のperfect圏との同定は使っていない。
+dg模型上の群作用は構成済みであるが、選択した最小$A_\infty$模型で
+その具体的なhigher成分とcoherenceを計算したとはしていない。
+
+形式族を作るためには、中央の冪等元・補助重み・単位を保つcontraction
+$(i,p,h)$を固定して、係数ideal $\mathfrak m$による完備化上で
+$d_{\mathcal C}+\delta$をhomological perturbationで移せばよい。
+各補助重み成分の複体とそのcohomologyは自由整数加群なので、PID上の分裂から
+$pi=\mathrm{id}$、$hi=ph=h^2=0$、$h(e_i)=0$を満たす収縮を選べる。
+\cite[Theorem~5]{MarklTransfer}の一般transfer自体はnon-unitalだが、
+この強い収縮ではunitを含むhigher binary treeが$hi,h^2,ph$により零となるため、
+ここではstrict unitと標識冪等元を保てる。
+ここでは$\delta=\operatorname{ad}(V\epsilon_0)$が$\mathfrak m$の次数を上げるので、
+$(1-h\delta)^{-1}$などの級数は$\mathfrak m$進に収束する。
+移ったunary微分はdegree一であり、模型がdegree零・二しか持たないため零となる。
+係数変数の正のweighted degreeを$w$とすると、補助作用ではその重みを$-w$とする。
+これにより全微分は補助重み零を保つ。移ったbinary積は中央の積のままであり、
+$d$項演算の係数重みは$(d-2)/2$となる。
+この構成の具体的なtree係数と、構成済みの厳密なdg降下データを
+選んだ最小模型へ移した際のcoherenceは別の検証事項である。
+この段落を、比較射の微分が同型であることや全形式moduli問題の同値の主張としない。
+
+なお\cite[Theorem~1.1]{UedaHyperplane}の仮定は
+$W=W_0+x_0g$かつ$g\in x_0P$である。
+二十一係数族では重み一の項$A_{1,1}x_0xyz$があるため、
+$W-W_0$が$x_0^2$で割れるとは限らない。
+したがって同定理をそのまま全整数族へ適用してcohomology algebraの一様性を結論しない。
+中央の直接計算と形式的perturbationは、この適用範囲の問題を分けて扱う方法である。
+
+最後に、raw strict gaugeのstabilizerと、
+homotopyを割ったHochschild接cohomologyを区別する。
+また自由変形重みでは$HH^3$も現れるので、滑らかな通常の二項係数stackと
+$CC^\bullet(\mathcal A)[2]$全体の導来同値を目標にしない。
+classicalまたは切断した変形問題の比較と、
+導来幾何側を指定した上での比較は別の問題である。
 \end{remark}
 
 \section{整保型形式環の定義と比較問題}
@@ -15179,6 +16680,15 @@ in \emph{The 1-2-3 of Modular Forms}, Universitext, Springer, 2008, pp.~1--103.
 確認箇所：Proposition~4と直後のCorollary（p.~15）、
 Proposition~15とequation~(54)（p.~49）。
 
+\bibitem[GŠ16]{GrothStovicekTypeA}
+Moritz Groth and Jan Šťovíček,
+\emph{Abstract representation theory of Dynkin quivers of type A},
+Adv. Math. \textbf{293} (2016), 856--941.
+\href{https://doi.org/10.1016/j.aim.2016.02.018}{doi:10.1016/j.aim.2016.02.018};
+\href{https://arxiv.org/abs/1409.5003}{arXiv:1409.5003v1}.
+整数上のSerre周期はarXiv版Corollary~5.20とRemark~5.21、
+Nakayama tensorとの同定はTheorem~7.7とRemark~7.8を使用する。
+
 \bibitem[GG06]{GuccioneSquareZero}
 Jorge A. Guccione and Juan J. Guccione,
 \emph{Relative cyclic homology of square zero extensions},
@@ -15186,6 +16696,32 @@ arXiv:math/0408389v4, 2006.
 \url{https://arxiv.org/abs/math/0408389v4}.
 確認箇所：Theorem~3.2とAppendix~A、Introduction第二頁の
 一般可換基底環・相対部分代数への拡張と適用除外の一覧。
+
+
+\bibitem[Ras15]{RasmussenKR}
+Jacob Rasmussen,
+\emph{Some differentials on Khovanov--Rozansky homology},
+Geometry \& Topology \textbf{19} (2015), 3031--3104.
+\url{https://doi.org/10.2140/gt.2015.19.3031}.
+\url{https://msp.org/gt/2015/19-6/gt-v19-n6-p01-s.pdf}.
+確認箇所：\S3.3, Definition~3.7 (p.~3049)、
+p.~3050冒頭の番号のない基底変換・行操作の段落。
+本稿の全座標群への適用と厳密なcocycleは本文で直接証明する。
+
+\bibitem[Ued12]{UedaHyperplane}
+Kazushi Ueda,
+\emph{Hyperplane sections and stable derived categories},
+arXiv:1207.1167v2.
+\url{https://arxiv.org/abs/1207.1167v2}.
+確認箇所：Theorem~1.1と、その直前の$g\in wS$という仮定。
+
+\bibitem[Mar09]{MarklTransfer}
+Martin Markl,
+\emph{Transferring $A_\infty$ (strongly homotopy associative) structures},
+arXiv:math/0401007v3 (2009).
+\url{https://arxiv.org/abs/math/0401007v3}.
+確認箇所：Introduction, Theorem~5, \S5のnon-unital規約、\S6。
+strict unitの保持は本文の強い収縮による直接確認を併用する。
 
 \end{thebibliography}
 \end{document}
