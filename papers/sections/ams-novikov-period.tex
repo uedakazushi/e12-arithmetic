@@ -1,0 +1,265 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{形式トーラス上の周期によるCY標構の決定}
+\label{subsec:ams-novikov-period}
+
+まず$q_i=T^{n_i}$、$n_i>0$で特殊化し、$Q=\C((T))$、$D=T\partial_T$とおく。
+ここでは$\tau_{\mathrm{GP}}$を、上の鏡写像の十三係数を
+基本周期の階乗式へ代入した級数とする。
+$\Omega_W$は補題\ref{lem:ams-gp-weierstrass-bridge}のresidueを
+解消へ移した二形式である。
+$\Phi_*\theta_A=\nu\theta_W$の倍率を決めるため、
+まず$Q$上でnegative cyclic homologyの一つの周期を計算する。
+
+\begin{lemma}[形式トーラスの水平な汎関数]\label{lem:ams-novikov-formal-period}
+$Y_Q$のnegative cyclic homologyに$Q[[u]]$線型な汎関数$P$があり、
+\[
+ P(u\nabla^{\mathrm{GGM}}_D s)=uD P(s).
+\]
+値域は$Q[[u]]$の生成元を次数$-2$に置く。
+$u=0$での鎖写像は、補題\ref{lem:ams-smooth-surface-hh-edges}の
+$H^{-2}HH_Q(\Perf Y_Q)=H^0(Y_Q,\omega_{Y_Q/Q})$の同定の下で、
+$\Omega_W$を$-\tau_{\mathrm{GP}}$に送る。
+\end{lemma}
+\begin{proof}
+$A^+=\C[x^{\pm1},y^{\pm1}][[T]]$、$A=A^+[T^{-1}]$とする。
+$w=1$で式\eqref{eq:ams-gp-polynomial}を$f=-xyz+g$と書けば
+$g\in T A^+[z]$である。$-xy$が単元なので
+$f(x,y,Z)=0$を満たす$Z\in TA^+$が逐次一意に決まる。
+解消はこのchartで恒等であり、$z=Z$により
+$\operatorname{Spec}A\to Y_Q$を得る。
+perfect複体を引き戻し、Morita同型により$HC^-(A)$に移す。
+
+可換代数$A$の通常の正規化Hochschild鎖上で、長さ二の成分に
+\[
+ a_0[a_1|a_2]\longmapsto
+ \operatorname{CT}_{x,y}\!\left(
+ \frac{a_0\,da_1\wedge da_2}{2\,d\log x\wedge d\log y}\right)
+\]
+を施し、他の長さでは零とする。ここで$d$は各$T$係数に施す$x,y$微分で、
+分数は指定した基底に関する係数を表す。
+Leibniz則により$b$の像は零になり、
+$B$の像は完全微分の定数項を取るので零になる。
+従って$u$の各係数に適用すれば所要の写像が定まる。
+補助単位を用いる複体からは補助単位を$1$へ送り正規化する。
+$A$に対するHKRの擬同型や有限型性は不要である。
+
+Getzler接続は関手に自然でMorita不変である
+\cite[Theorem~3.32, Corollary~4.13]{SheridanFormulae}。
+$A$上では各$T$冪を微分する$D$自身を接続に選ぶ。
+ここで、一般の接続による式\cite[\S2.6]{GSCyclic25}と
+基底による微分の関係を確認する。
+各射空間に次数零の$D$接続$\widetilde\nabla$を置き、
+テンソル積には和接続を、補助単位には水平な接続を用いる。
+多重線型写像$h$の微分を
+\[
+ \dot h=\widetilde\nabla_{\mathrm{out}} h
+                  -h\widetilde\nabla_{\mathrm{in}}
+\]
+とすれば$\dot h$は$Q$多重線型である。
+挿入積の微分では内部辺に沿う二つの接続項が逆符号で消える。
+従って$A_\infty$関手$F$の式$F\mu_1=\mu_2F$
+（bar余代数上の記法）を微分しても
+$\dot F\mu_1+F\dot\mu_1=\dot\mu_2F+\mu_2\dot F$
+を得る。同様に$\widetilde\nabla F_*-F_*\widetilde\nabla$は
+$F_*$の式中の一つの$F$を$\dot F$へ置換した和である。
+これらが\cite[Appendix~B, (72)--(75)]{SheridanFormulae}の
+ホモトピーで用いる微分の恒等式であり、同所の$H_1,H_2,H_3$に
+$\dot\mu,\dot F$を用いれば
+\[
+ F_*u\nabla_1-u\nabla_2 F_*=
+ (b+uB)H^u+H^u(b+uB),\qquad H^u=H_2-H_1+uH_3
+\]
+となる。各鎖長で有限和である。特に異なる接続を置いた恒等関手に適用して、
+基底による微分を上の接続に変更できる。
+$A$では$D$が積の導分なので$\dot\mu=0$であり、
+$u\nabla^{\mathrm{GGM}}_D$は各因子への$uD$の和になる。
+$D$と$x,y$微分、定数項抽出は可換なので水平性が従う。
+
+下端の類について上の式はアフィンchartに制限した後の
+微分形式の引戻しと定数項抽出の合成である。
+実際、$1[x|y]-1[y|x]$は$dx\wedge dy$に対応し、
+ここで$2$の逆元は$Q$上だけで用いている。
+$\Omega_W$は$dx\wedge dy/f_z(x,y,Z)$へ引き戻される。
+$f=(z-Z)U(z)$と分解すると$U\equiv-xy\pmod T$であるから、
+$T$進に展開して
+\[
+ [z^{-1}]\frac1f
+ =\left.\frac1{U(z)}\right|_{z=Z}
+ =\frac1{f_z(x,y,Z)}.
+\]
+実際、$(z-Z)^{-1}=\sum_{j\ge0}Z^jz^{-1-j}$を掛ければよい。
+従って求める値は
+\[
+ \operatorname{CT}_{x,y,z}\frac{xyz}f
+ =-\operatorname{CT}_{x,y,z}\sum_{m\ge0}
+       \left(\frac{g}{xyz}\right)^m
+ =-\tau_{\mathrm{GP}}.
+\]
+最後の等号は指数和零という三つの条件を解いた基本周期の階乗式である。
+\end{proof}
+
+\begin{proposition}[CY標構の周期規格化]\label{prop:ams-novikov-cy-normalization}
+式\eqref{eq:ams-novikov-base}の$R$上で、比較によるproper traceの倍率は
+$\nu=\pm\tau_{\mathrm{GP}}^{-1}$である。
+従って全体の符号を一度合わせれば、対応するHodge標構は
+$\Omega_W/\tau_{\mathrm{GP}}$である。
+\end{proposition}
+\begin{proof}
+各正の特殊化を固定する。
+$Q$上で指定部分圏$\mathcal L_Q$のsmall negative cyclic
+open--closed写像の逆を$\Phi$でB側へ移したものを$J$とする。
+実際にこの逆が存在することは
+\cite[Corollary~5.3, Lemma~1.14]{GSCyclic25}の鎖写像と
+系\ref{cor:ams-novikov-oc}による。すなわち指定部分圏で
+$u$を法とした写像が擬同型だから、$u$の各冪を法としても擬同型であり、
+完備な逆極限を取ればよい。ここでは整数上でnegative cyclic複体全体を
+基底変換する必要はない。
+
+幾何データを固定したまま接続を引き戻す点を明記する。
+$\kappa'=\sum_i n_i\lambda^{(i)}=\sum_j c_j\,\operatorname{PD}(V_j)$と書く。
+$V_j$は補助因子であり、その類は$\mathcal N$を張る。
+$\kappa'$の絶対コホモロジーへの像を$A'$とする。
+\cite[Lemmas~2.11--2.14, Theorem~7.10, (35)]{GSCyclic25}で
+$r^v\mapsto T^{\langle\kappa',v\rangle}$、
+$d\log r_j\mapsto c_j\,d\log T$とし、bulkとその微分を零にする。
+ここで$r_j$は同文献の補助因子方向の対数記号である。
+単項式上のLeibniz則を確かめれば導分を保つ。
+従って同所の鎖ホモトピーを引き戻し、正のbounding cochainを
+挿入してから$T$を逆転すれば、$D$方向の接続と可換する。
+これは幾何データを選び直した場合のopen--closedとの一致を仮定しない。
+同文献v1の(3)と\S2.5の表示で量子積の符号が逆なので、
+以下では一貫した符号を$\epsilon\in\{1,-1\}$と書く。結論はどちらでも変わらない。
+
+従って$L=P\circ J$は$T$に依存しない$a\in H^*(X;\C)$に対して
+\[
+ uD L(a)=\epsilon L(A'\star a)
+\]
+を満たす。$c_1(X)=0$なので量子積は通常の次数を保つ。
+単位とFrobenius対、$\int_X\mathrm{pt}=1$より
+\[
+ A'\star1=A',\qquad
+ A'\star A'=\left(\int_X (A')^2\right)\mathrm{pt},
+ \qquad A'\star\mathrm{pt}=0.
+\]
+従って$u^3D^3L(1)=0$である。$Q[[u]]$には$u$捩れがなく、
+Laurent級数上の$D^3$の核は定数だけなので$L(1)\in\C[[u]]$となる。
+
+$\alpha=J(1)\bmod u$を下端で$h\Omega_W$と書く。
+$\beta\in H^2HH_Q(\Perf Y_Q)$を$\theta_W(\beta)=1$で規格化する。
+$\mathrm{OC}$を$\Phi$に沿ってB側へ移して書けば、
+式\eqref{eq:ams-novikov-pair}により
+\[
+ \nu=\langle\mathrm{OC}(\beta),1\rangle
+   =-\langle\beta,\alpha\rangle_{\mathrm{Muk}}=\pm h .
+\]
+最後の等号は定理\ref{thm:boundary-smooth-left-cy}の評価による
+left類からright traceへの比較である。
+実際、\cite[Definition~5.19, Propositions~5.20--5.21]{SheridanFormulae}の
+Mukai対は一方の鎖をoppositeへ移して対角双加群で評価する対である。
+下端の二形式に対する鎖の反転はKoszulの最高外積で符号しか生まず、
+$\Omega_W$の評価は同定理により$\theta_W$になる。
+
+前補題より$L(1)\bmod u=-h\tau_{\mathrm{GP}}$である。
+よって$\nu\tau_{\mathrm{GP}}$は定数である。
+両因子が$\Z[[T]][T^{-1}]$の単元であることから、
+この定数とその逆数はともに整数である。
+これが全ての正の特殊化で成り立つから、
+補題\ref{lem:ams-novikov-detect}により元の環でも$\nu\tau_{\mathrm{GP}}=\pm1$となる。
+符号は$\int_X\mathrm{OC}$と代数的traceの規約に関する一つの符号であり、
+特定の向きの規約でどちらになるかの円板計算は行っていない。
+\end{proof}
+
+\subsection{完備モノイド環の平滑開集合上の整族比較}
+\label{subsec:ams-monoid-hms}
+
+高さを選ぶ前の環で比較を構成する。
+幾何データ、$\mathcal N$、$\Psi^*$および部分圏の関手は一度固定する。
+体積形式の次数に移し、指数が零でない単項式のイデアル$\mathfrak m$で
+通常の可換環として完備化したものを
+\[
+ A^+=\Z[[\operatorname{NE}_A]],\qquad b_p=r_p\psi_p\in A^+
+\]
+と書く。元の次数別完備化からは各有限商で次数を忘れ、逆極限を取る。
+$\operatorname{NE}_A$は強凸な有理多面体錐の格子点モノイドであるから
+有限生成であり、$A^+$はNoether環である。
+$b_p$を補題\ref{lem:ams-gp-weierstrass-bridge}の多項式に代入した
+二十一係数を$W$として
+\[
+ \Delta_A=F_{504}(W),\qquad A=A^+[\Delta_A^{-1}]
+\]
+と置く。ここでは座標の逆変換をまだ用いない。
+$\mathcal F_A$は$A^+$上で$\mathfrak m$に属する全ての正の
+bounding cochainを取ってから$A$へ移した圏とする。
+
+\begin{theorem}[鏡写像を固定した共通の整族]\label{thm:ams-monoid-hms}
+$\operatorname{Spec}A$は正規化された境界解消族の平滑開集合全体であり、
+全素数の上に点を持つ。この上で十二標識と原始CY類を伴う同値
+\[
+ \Perf\mathcal F_A\simeq\Perf(Y_A),\qquad
+ \theta_A\longleftrightarrow\pm\tau_{\mathrm{GP}}^{-1}\theta_W
+\]
+があり、open--closed写像は全次数で擬同型である。
+式\eqref{eq:ams-novikov-map}から得る全ての比較をこの一つの同値の
+基底変換として取れる。符号も全域で共通である。
+\end{theorem}
+\begin{proof}
+まず$\Delta_A$は$abc$の倍数である。実際、鏡写像を施す前の
+十三係数の多項式で、$a=0$または$b=0$では十単項式は全て消え、
+$c=0$でも残るのは$G_6$だけである。いずれも正規化した
+式\eqref{eq:ams-gp-normalized-weierstrass}の$w=1$で原点が特異である。
+従って系\ref{cor:critical-discriminant-504}により各超平面で
+$F_{504}(W)$は恒等的に零である。三変数の積での整除は代入後も保たれる。
+よって平滑開集合では三頂点の逆転が自動的に許され、座標同型が使える。
+
+次に$\lambda$の十分近くの正の有理方向から一次独立な十三本を選び、
+分母を払う。例えば標準基底を$e_i$とし、十分大きい整数$N$に対して
+$N\lambda+e_i$を取れる。行列式は$1+N\sum_i\lambda_i$である。
+対応する式\eqref{eq:ams-novikov-map}は
+\[
+ A^+\hookrightarrow R^+,\qquad A\hookrightarrow R
+\]
+という単射を与える。実際、指数が零でない単項式は全ての指数が正の単項式に移り、
+異なる指数ベクトルの像は異なる。$\mathfrak m$の各冪を法として残る
+単項式は有限個であり、各単項式の$\mathfrak m$進位数は一つの正の整高さで
+上から抑えられるので、係数表示は一意である。第二の単射には
+命題\ref{prop:ams-all-prime-smooth}も用いた。$R/pR\ne0$なので
+全素数$p$に対し$A/pA\ne0$である。
+
+命題\ref{prop:ams-novikov-subcategory}の構成を$A^+$と$A$で行う。
+実際、関手の定数成分は$\mathfrak m$に入り、収縮の持上げは
+$\mathfrak m$進完備性で行え、座標変換以降には$abc$の可逆性と
+Noether性があればよい。こうして指定部分圏と$\Perf(Y_A)$の比較が得られる。
+両端の基底で定まるopen--closedの二係数$a_0,\nu$は$A$に属し、
+上の単射で命題\ref{prop:ams-novikov-unit}の二係数に移る。
+これは、元の対象に挿入した級数が連続な係数変更で保たれ、
+指定部分圏の比較も同じ関手とその基底変換を使うからである。
+基本周期も$A^+$で定数項一の単元である。従って単射と
+命題\ref{prop:ams-novikov-cy-normalization}により既に$A$で
+\[
+ a_0\nu=\pm1,\qquad \nu\tau_{\mathrm{GP}}=\pm1
+\]
+である。単射で検出したのはこの二つの等式だけである。
+
+従って$A$上で単位の原像を取り、補題\ref{lem:ams-integral-bar-generation}の
+有限bar分解を各対象に適用できる。定理\ref{thm:ams-integral-family-hms}の
+CY類の議論も同様である。全次数の擬同型については
+系\ref{cor:ams-novikov-oc}の証明を$A$の各剰余体で行う。
+対のホモトピーは$\mathfrak m$進挿入の後で$A$上にある。
+以上では$R$の$A$上の忠実平坦性を仮定していない。
+
+最後に任意の連続な正の係数変更$A^+\to S^+$について、
+$\mathfrak m$が完備分離な$S^+$の完備化イデアルに入り、
+$S=S^+[\Delta_A^{-1}]$が非零Noether環なら、
+同じ単位の原像で新しいbounding cochainを持つ対象も生成される。
+これは定理\ref{thm:ams-integral-family-hms}直後の証明である。
+式\eqref{eq:ams-novikov-map}の場合には
+$R^+[\Delta_A^{-1}]=R$である。実際、$\Delta_A$は$R$の単元であり、
+逆に$abc$は各$q_i$で割れる。
+従って全ての比較は共通の対象・矢・関手・原始類の基底変換として取れる。
+共通の係数環への写像が$A^+$上で一致する場合、その上での同定は
+基底変換の結合律により三重の合成とも両立する。
+\end{proof}
+
+この共通基底は通常の$\operatorname{Spec}$の開集合である。
+$\mathfrak m$での形式中心は含まれず、独立な摂動や異なる鏡写像から
+得た標識の一致も上の基底変換だけでは従わない。

@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の整Hodge環と標数七の不変式}
-\author{}\date{2026年12月12日\quad v0.33}
+\author{}\date{2026年12月12日\quad v0.34}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -75,6 +75,12 @@ $H^*(BPU(7);B)$、$H^*(BPU(7);\mathbf F_7)$の
 Greene--Plesserの閉変形座標とWeierstrass係数をresidueを保って明示的に比較する。
 これにより、重みを記録した整保型形式から整mirror級数への単射を得る。
 非次数付き評価の核は$(C_4-1)$であり、その商は整数上平坦である。
+さらに一つのMPCS錐内で、$\Z[[q_1,\ldots,q_r]][(q_1\cdots q_r)^{-1}]$上の
+相対Fukaya圏のperfect包絡を、境界解消K3族のperfect圏と同定する。
+標数二・三を含めて平滑性を示し、open--closed単位を整係数で回収する。
+積分traceに対応する二形式は全体の符号を除き基本周期で割ったresidueである。
+固定した鏡写像については、通常の完備モノイド環で$F_{504}$を逆転した
+平滑開集合全体で一つの標識付き同値を構成する。
 全係数商の$E_{12}$中心における接複体を計算し、
 最小$A_\infty$模型の幾何学的重みがHochschild内部次数の負の半分であることを明示する。
 整数Serre周期と巡回作用の全冪のtraceにより、
@@ -152,7 +158,7 @@ c_6(c_4,5\Delta,\Delta^2)\mathbf Z[c_4,\Delta]$であり、
 全混合環の最小表示、純七次式とその正規化の全関係係数・最小関係本数、
 SOの重み二百五十二での整数格子欠損の有無、
 Shimura特殊ファイバーの全Hodge切断との比較、
-標数二・三の全K3 locusと全境界のモジュライ解釈、全整数族のHMSは未完成であり、
+標数二・三の全K3 locusと全境界のモジュライ解釈、独立に選んだ鏡写像に沿う同値の貼り合わせは未完成であり、
 網羅的な先行性確認も残る。
 \end{abstract}
 
@@ -177,14 +183,24 @@ Lekili--Ueda \cite[\S1.6, \S3.5, Theorem 1.6]{LU}
 後述の全Artin比較は特異な $E_{12}$ 中心の形式近傍についての結果であり、
 その形式比較だけで非形式のモジュライ比較を結論することはできない。
 本稿ではさらに、非冪零係数での転送とarity帰納により圏側の本質的全射性を証明し、
-標識付きK3の開部分との全整数上の比較まで進める。
+全ての$H_{30}$豊富な標識付きK3との全整数上の比較を得る。
 Lekili--Perutz \cite[Introduction, \S5, \S9]{LP} のTate曲線に対する
 $\Z[[q]]$上の比較へ拡張するには、整係数の変形理論と生成性を別々に扱う必要がある。
 算術的HMSとの接続は\S\ref{sec:arithmetic-hms-scope}で扱う。
 Greene--Plesser族の整mirror mapと良標数の体上HMSは\cite{GHHPS}の既知結果であり、
 smallなHodge平坦座標との比較に必要な基礎論は
 \cite{GSCyclic25,SheridanBig25,TuBModel24}により利用可能になっている。
-本稿の整Hodge環はそのB側の比較対象を与えるが、全整数族のHMSを与えるものではない。
+本稿では、さらに定理\ref{thm:ams-integral-family-hms}で
+一つの領域における全素数を含む相対圏の族同値を構成する。
+既知の体上の自動生成定理との相違は、原始元の対を先に整数上に取り、
+そのopen--closed像の積を正の特殊化で決めてから、整数環上で
+各Yoneda加群の有限分解を与える点にある。
+命題\ref{prop:ams-all-prime-smooth}で使うのは超曲面上の非特異性であり、
+最大錐の正規化体積を逆転しない。
+命題\ref{prop:ams-novikov-cy-normalization}は形式トーラスに制限した
+水平な汎関数により、原始類と基本周期による標構の関係を与える。
+最後に定理\ref{thm:ams-monoid-hms}では、独立な十三方向による係数の単射を使い、
+これらの同値を完備モノイド環の平滑開集合上の共通の比較から得る。
 補題\ref{lem:ams-gp-weierstrass-bridge}と
 系\ref{cor:ams-integral-modular-evaluation}は、閉変形座標の具体化を通じて
 この整Hodge環から既知の整mirror基礎環への評価準同型を構成する。
@@ -331,7 +347,7 @@ Tate算法・一般Weierstrass構成・極小正則模型の一意性は既知�
 その具体化と既存の開埋込みを組み合わせて、非被約・混標数基底にも同値を得る。
 別のchamberやnefにとどまる標識、非Noether基底への内在的定義の拡張は含めない。
 strictly cyclicな整数最小模型、非切断のderived moduli、
-全整数族HMS、Hodge filtration・Gauss--Manin接続・原始Betti格子・Frobeniusの比較は未解決である。
+異なる錐をまたぐHMS、Hodge filtration・Gauss--Manin接続・原始Betti格子・Frobeniusの比較は未解決である。
 整数上の一般手法は既知のものを使っており、
 この具体的な全係数比較と判別因子の記述についての網羅的な先行性確認は残る。
 $HH^3$が既に標数零でも非零となるため、比較するmoduli問題の切断を明示する。
@@ -431,9 +447,9 @@ $BPGL_7$のChow環と$BPU(7)$のコホモロジーの
 全混合環の留数生成族、飽和停止上界、関係加群の算術的torsionを本文に保持する。
 全混合環の最小生成族と全関係係数、純七次式の全関係係数と最小本数、
 小標数の全K3 locus・全正規化差、
-全整数での最小生成系・全関係係数、全整数族HMSは未完成である。
-算術HMSの既存定理への適用は動機と射程を説明するものであり、
-普遍的な整族上の全圏同値を主張するものではない。
+全整数での最小生成系・全関係係数、異なる錐の間のHMSの貼り合わせは未完成である。
+定理\ref{thm:ams-integral-family-hms}の整族比較は指定した局所化上であり、
+積単項式の形式中心を含む全係数基底への延長は扱わない。
 根次数百十は関係イデアルの最適な生成次数上界であり、
 Gr\"obner基底の次数上界ではない。
 計算の完全性を保証する構造証明と、有限な厳密演算、
@@ -679,8 +695,8 @@ $\lambda_p$の有理数分母の最小公倍数ではない。
 標数$2,3$が全chamberで不可避であるとは主張しない。
 境界解消schemeとの全係数・全整数のperfect圏の同値は
 定理\ref{thm:ams-boundary-resolution-morita}で証明する。
-これを既知の体上HMSと合成できるが、整数係数の族としての
-Fukaya側の相対生成性は別の未解決課題である。
+整数係数の族としてのFukaya側の相対生成性は、
+補題\ref{lem:ams-integral-bar-generation}で別に証明する。
 
 \subsection{Greene--Plesser族から一般Weierstrass族への明示的な比較}
 \label{subsec:ams-gp-weierstrass-bridge}
@@ -3395,6 +3411,8 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/marked-arity-normal-form}
 \input{sections/marked-intrinsic-essential}
 \input{sections/marked-k3-essential-image}
+\input{sections/ams-novikov}
+\input{sections/ams-novikov-period}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -16618,21 +16636,39 @@ arXiv:2312.01949v3 (2024).
 \url{https://arxiv.org/abs/2312.01949}.
 定理番号と確認箇所はarXiv v3：
 Theorems B,C, Definitions 1.7,1.10, Proposition 3.5, \S1.1, \S1.4,
-\S3.5, Appendix A冒頭およびRemark A.7.
+\S\S2.4, 3.1, 3.3--3.5, Appendix A冒頭およびRemark A.7.
+
+\bibitem[SS21]{SSgp}
+N. Sheridan and I. Smith,
+\emph{Homological mirror symmetry for generalized Greene--Plesser mirrors},
+\url{https://arxiv.org/abs/1709.08937v2}.
+確認箇所：Lemma~2.1, Remark~2.2, \S\S2.3, 4.4.
+
+\bibitem[PS23]{PSrelative}
+T. Perutz and N. Sheridan,
+\emph{Constructing the relative Fukaya category},
+\url{https://arxiv.org/abs/2203.15482v2}.
+確認箇所：\S\S1.1--1.4, Definitions~2.5--2.6, Theorem~2.12, Corollary~2.13.
+
+\bibitem[She20]{SheridanFormulae}
+N. Sheridan, \emph{Formulae in noncommutative Hodge theory},
+\url{https://arxiv.org/abs/1510.03795v3}.
+確認箇所：Theorem~3.32, Corollary~4.13, Definitions~5.1, 5.19,
+Propositions~5.20--5.22, Appendix~B.
 
 \bibitem[GS25]{GSCyclic25}
 Sheel Ganatra and Nick Sheridan,
 \emph{The cyclic open--closed map and variations of Hodge structures},
 arXiv:2511.04498v1 (2025).
 \url{https://arxiv.org/abs/2511.04498}.
-確認箇所：Introduction, Theorems~1.13, 1.15--1.17, Remark~1.18, \S1.5.
+確認箇所：\S\S1.2, 1.5, 2.4, 2.6, 4, 6--7, Theorems~1.9--1.16, Remark~1.18.
 
 \bibitem[She25]{SheridanBig25}
 Nick Sheridan,
 \emph{Constructing the big relative Fukaya category, and its open--closed maps},
 arXiv:2511.01656v1 (2025).
 \url{https://arxiv.org/abs/2511.01656}.
-確認箇所：Abstractおよび\cite{GSCyclic25}のIntroductionにおける使用。
+確認箇所：\S\S1.1--1.5, 2.5--2.9, 5.4--5.6, Theorems~1.12--1.14, 5.8, 5.10.
 
 \bibitem[Tu24]{TuBModel24}
 Junwu Tu,

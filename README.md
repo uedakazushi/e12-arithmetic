@@ -1,18 +1,20 @@
 # E12の標識付き圏・K3モジュライと算術的鏡映対称性
 
-2026-12-12 / v0.33
+2026-12-12 / v0.34
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
 ## 研究目標と再開
 
-**第一目標は、標識付き圏のモジュライと標識付きK3曲面のモジュライを整数上で比較すること。第二目標は、整数係数の族としてのHMSである。** 第一目標は、Noether fppf site上で内在的な平滑圏モジュライとH30豊富な原始M標識付きK3の全体との同値として証明した。標数2・3を含む全整数、非被約・混標数基底を扱う。次は第二目標の明示的Novikov基底と相対生成性であり、整族HMSは未完である。
+**第一目標は、標識付き圏のモジュライと標識付きK3曲面のモジュライを整数上で比較すること。第二目標は、整数係数の族としてのHMSである。** 第一目標は、Noether fppf site上で内在的な平滑圏モジュライとH30豊富な原始M標識付きK3の全体との同値として証明した。標数2・3を含む全整数、非被約・混標数基底を扱う。第二目標では、鏡写像と幾何データを固定し、通常の完備モノイド環の平滑開集合上で、相対Fukaya圏と境界解消K3族の標識付き整族HMSの証明を得た。
 
 圏側では十二生成対象、次数零の道代数B、次数0・2の有限射影Hom、非退化なproper/right CY類を指定し、独立に定義した全対象を全21係数族で実現した。各cohomological degreeの有限補助重みが実MF複体への移送を有限和にし、arityごとの正規化が非冪零係数にも適用できる。十二B標識付き全Morita射の座標復元と合わせ、Noether fppf site上でCY標構版は `[S/G]`、直線版は `[S/(G⋊Gm)]` と同値となる。圏のsmoothnessはちょうど `F504` の可逆性であり、平滑部分は `S_sm=D(F504)` への制限である。原始CY類全体を保存し、基底変換と降下にも両立する。
 
 幾何側では、豊富標識が強制する十曲線と種数一束から、全幾何学的点を係数族へ復元した。quasi-ellipticをEuler数の矛盾で除外し、TateのII*正規形をO(4),O(2),O(6)の有限jetで大域化することで、全標数の係数次数(1,2,3,4,7)を得る。既存の全整数上の開埋込みと合わせて、`[S_sm/(G⋊Gm)]≃P_(M,H30)` とHodge標構版 `[S_sm/G]≃P_(M,H30)^ω` を証明した。従って十二B標識付きsmooth proper圏の内在的モジュライも、このK3モジュライ全体と同値となる。別chamber・nef標識・全非Noether基底への拡張は別問題である。証明は [marked-k3-essential-image.tex](papers/sections/marked-k3-essential-image.tex)、現在の達成基準と次の課題は [研究方針](00_research_plan.md) に置く。
 
-第二目標では、三頂点係数の可逆化を明示した一つのNovikov領域から、整数係数のFukaya圏の相対生成性と原始CY保存を示す。最初の `Z[1/6]` 上の段階と、標数2・3を含む段階、領域の貼り合わせを分ける。整Hodge・周期・Frobeniusはこの二目標を支える比較として進める。
+第二目標の主結果は [定理3.173](papers/sections/ams-novikov-period.tex#L194) である。正のbounding cochainを取った後、鏡写像による判別式の引戻しだけを逆転する。三頂点係数はここで全て単元になる。各素数の上に点があり、[定理3.170](papers/sections/ams-novikov.tex#L455) の一変数 Z((T)) と多変数の明示的な族は共通基底の上の同値から得られる。open–closed写像は全次数で擬同型であり、積分による原始CY標構は全体の符号を除き Ω/τ_GP に対応する。
+
+対象は補集合で完全なコンパクトbraneを使う相対模型で、十二対象と矢をperfect包絡内に構成する。独立に選んだ鏡写像・摂動の間の貼り合わせ、向きの規約を固定した符号の計算、形式中心への延長、全整数VSHS・Frobeniusは残る。解析的入力を含む公表前の証明監査と先行性調査も継続する。
 
 ## Cloud Codexで始める
 
@@ -23,6 +25,8 @@ bash scripts/setup_codex.sh
 bash scripts/setup_codex.sh --check
 .venv/bin/python scripts/verify_e12_weighted_trace.py
 .venv/bin/python scripts/verify_e12_marked_reconstruction.py
+.venv/bin/python scripts/verify_e12_novikov.py
+.venv/bin/python scripts/verify_e12_novikov_leading.py
 latexmk
 ```
 
@@ -30,7 +34,7 @@ latexmk
 
 ## 既存成果の位置付け
 
-全21係数・任意Noether基底の十二MF、weighted Proj stack、境界解消Yのperfect圏の比較と、原始proper/right CY類の保存を現行原稿で証明している。固定したYの最大平滑開集合は `D(F504)` で、その上では原始smooth/left CY類も構成済み。全Artinの形式groupoid比較、整数Hochschild接複体、中心慣性を第一目標の入力とする。これらは非形式のモジュライ分類やFukaya側の全整数族HMSの証明ではない。
+全21係数・任意Noether基底の十二MF、weighted Proj stack、境界解消Yのperfect圏の比較と、原始proper/right CY類の保存を現行原稿で証明している。固定したYの最大平滑開集合は `D(F504)` で、その上では原始smooth/left CY類も構成済み。全Artinの形式groupoid比較、整数Hochschild接複体、中心慣性を第一目標の入力とする。非形式のモジュライ分類と、Fukaya側の相対生成性にはそれぞれ別の論証を用いる。
 
 全Z整Hodge/Fourier環・原始determinant形式・SOの法4記述、標数7の正規化差と導手、楕円境界像、A6不変式とBPGL7/BPU(7)への応用は、公表価値のある現行成果として保持する。詳細は以下の結果表と原稿を参照する。巨大な全混合環最小表示・一般素数への拡張を、第一目標の必要条件にはしない。
 
@@ -42,10 +46,13 @@ latexmk
 
 pure-gの六パラメータ環P=k[H1,…,H6]上の最小自由分解を決定した。A_gのBetti数は **(170,42,22,7,1)**、正規化C_gでは **(166,32,12,2)**。七局所の整環R^g_Vも同じBetti数・次数分布の最小P_V自由分解を持つ。第一P関係は最小42本・最高根次数68であり、全次数付きBetti多項式とreg(A_g)=reg(C_g)=−21を証明した。判別式切断のBuchsbaum構造による証明に加え、A_gの全四微分を係数付きで計算し、全代入・合成・最小性・核のHilbert級数を検査した。整パラメータ商はZ_(7)^144⊕(Z/7)^26で、全26因子の指数は1。正の整Koszul homologyの次元は16,6,1となる。 整分解の最後の微分は、適切な次数付き基底で(H5,H4,H3,H2,H1,7,0)ᵀと明示できる。整分解の他の微分係数は未計算である。
 
-全混合環の群コホモロジーは十二周期で、ρ_j=j mod6、𝓑=A/f=T/τを用いるとH^(2j−1)=M(-42ρ_(j−1))、H^(2j)=𝓑(-42ρ_j)（ρ_j≠0）、H^(12j)=Tとなる。shiftは保型重みで、Δ-torsionは12の倍数にだけ残る。Zの全点でh=dim O_(Z,z)とすると、(dim,depth)はRが(10+h,2+h)、Aが(9+h,1+h)、正規化Cが(9+h,2+h)。三環の非Cohen–Macaulay部分は正確にZで、閉点の深さはR,Cが4、Aが3である。導手f⊂Aと逆像J⊂Rの最小生成数は、e=dim_F7 Q(A)≥222に対してμ_A(f)=e−1、μ_R(J)=e。pure-gの同じ導手はA_g上104元、C_g上64元で最小生成される。全Rの最小生成元数、全関係の係数・最小本数、最小停止段数、全整数族HMSは未決定である。
+全混合環の群コホモロジーは十二周期で、ρ_j=j mod6、𝓑=A/f=T/τを用いるとH^(2j−1)=M(-42ρ_(j−1))、H^(2j)=𝓑(-42ρ_j)（ρ_j≠0）、H^(12j)=Tとなる。shiftは保型重みで、Δ-torsionは12の倍数にだけ残る。Zの全点でh=dim O_(Z,z)とすると、(dim,depth)はRが(10+h,2+h)、Aが(9+h,1+h)、正規化Cが(9+h,2+h)。三環の非Cohen–Macaulay部分は正確にZで、閉点の深さはR,Cが4、Aが3である。導手f⊂Aと逆像J⊂Rの最小生成数は、e=dim_F7 Q(A)≥222に対してμ_A(f)=e−1、μ_R(J)=e。pure-gの同じ導手はA_g上104元、C_g上64元で最小生成される。全Rの最小生成元数、全関係の係数・最小本数、最小停止段数は未決定である。
 
 | 結果 | 状態・所在 |
 | --- | --- |
+| 完備モノイド環上の整族HMS | 鏡写像と幾何データを固定し、A⁺=Z[[NE_A]] の D(F504(W)) 上で Perf 𝓕_A ≃ Perf(Y_A)。十三方向の係数の単射で二つのスカラー等式を検出し、共通基底上で生成性を証明。全素数を残し、正の係数変更で増える対象にも適用。thm:ams-monoid-hms、§3.36 |
+| 明示的Novikov基底・全標数の平滑性 | 同一MPCS錐内の一変数および多変数。混標数の付値でも積の項を検出して特異点を除外。F504 の初期項は (G₀⋯G₆D₀E₀H₀)²、例の一変数では次数4346・係数1。十方向の対数微分の行列式は単元。§§3.32–3.33 |
+| 相対生成性とCY標構 | GHHPSの指定部分圏から、Mukai対と整数Cardyホモトピー、有限bar分解を通じて全相対圏を生成。形式トーラス上の水平な周期で積分traceの倍率を ±1/τ_GP と決定。thm:ams-integral-family-hms、prop:ams-novikov-cy-normalization、§§3.34–3.35 |
 | 全平滑開集合のM標識と相対豊富類 | D(F504)上の任意Noether基底で境界十曲線が原始M=U⊥E8(-1)標識を与える。H_n=nO+(2n+1)F−ρ（n≥30）は原始相対豊富、H_n²=2n(n+1)−620。境界曲線と種数一ファイブレーションはPicard標識から復元できる。thm:marked-boundary-ample / cor:marked-boundary-recovery。追加内部RDP解消には同じ豊富性を主張しない。 |
 | 幾何側の非形式・全整数の同値 | Noether fppf site上で [D(F504)/(G⋊Gm)]≃P_(M,H30)、Hodge標構付きでは [D(F504)/G]≃P_(M,H30)^ω。既存の開埋込みに全標数の幾何学的点の実現を加え、非被約・混標数基底も含む同値を得る。cor:marked-k3-integral-equivalence。標構忘却は2-cartesian。 |
 | 豊富標識からの全標数の係数復元 | 十境界曲線・唯一の可約II*ファイバーからquasi-ellipticを除外。一般Weierstrass係数の局所Tate形を有限jetで大域化し、次数(1,2,3,4,7)と七次先頭係数非零を得る。根抽出なしで21係数族へ移し、全幾何学的点を実現。lem:marked-no-quasi-elliptic / lem:marked-global-tate-normal-form / thm:marked-k3-geometric-surjectivity。 |
@@ -102,13 +109,13 @@ pure-gの六パラメータ環P=k[H1,…,H6]上の最小自由分解を決定し
 | 一根被覆・conductor・高次コホモロジー | 全H¹=M、7H^i=0（1≤i≤7）、一様conductorと全Wの385指標障害を保持、§7,10 |
 | 標数2,3のHasseとordinary係数商 | Ha2=u、Ha3=u²+v。C4逆転後はHa3が整持上げを持つ一方、Ha2には奇重み障害が残る。Hasse非零のG商はp3で十一変数Laurent slice、p2で同様のslice×BC2。Gm商はA10×Bμ2／A10×BC2で、p2のみwild慣性を持つ。係数商の完全な証明であり、全偏極K3 stackの同定ではない、§9 |
 | 標数2,3の非空ordinary K3開集合 | 一様Disc14開集合の特殊化は13I1+II*、wild指数1、U⊥E8(-1)は原始。一般境界チャートで族の同時解消・整Hodge比較まで構成。全K3 locus・全特殊ファイバー切断環は未決定、§9,11 |
-| 算術HMSの既知定理とsmall Hodge比較 | GHHPSの整形式mirror mapと、lcm=6による標数≠2,3（7を含む）のNovikov体上stack版HMS。GS25・Tu24でsmall Hodge平坦座標との比較の旧基礎論条件は充足。本稿のweighted Proj stack上の相対生成性は別途証明した。境界解消schemeとの全族比較は別途証明した。全整数VSHS・全整数族HMSは未完、§3 |
+| 算術HMSの既知定理とsmall Hodge比較 | GHHPSの整形式mirror mapと、lcm=6による標数≠2,3（7を含む）のNovikov体上stack版HMS。GS25・Tu24でsmall Hodge平坦座標との比較の旧基礎論条件は充足。本稿のweighted Proj stack上の相対生成性は別途証明した。境界解消schemeとの全族比較は別途証明した。相対圏の整族HMSは上記の範囲で証明。全整数VSHSは未完、§3 |
 | 整保型形式の忠実なmirror評価 | 非次数付き核(C4−1)、商はZ平坦。重み付き評価は全Zで単射、Ω/τ_GPへの変更後も整かつ単射。Z[1/42]では商が十変数多項式環。任意の基底変換後の単射性・像の全表示・原始K3 Fourierとの一致は未証明、§3 |
 | 普遍楕円境界の全整数像 | 自然なres_ellの像はB0⊕c6(c4,5Δ,Δ²)B0、B0=Z[c4,Δ]。余核はgraded Z加群としてZ{6}⊕(Z/5){18}で、Δ[c6]=[c6Δ]は非零。全5生成元に明示的持上げ。正規化は全楕円整数環、導手(c4,5Δ,Δ²)、Proj=P¹_Z。K3 Siegel作用素との同定は未証明、§3 |
 | 楕円境界像の最小完全表示と深さ | 五生成元c4,Δ,c4c6,5c6Δ,c6Δ²・九関係を決定。九関係は標数5の算術的頂点で最小。非分解商はZ{4,10,12,18}⊕(Z/5){30}。非CM locusは頂点Spec Z。次元3の算術的閉頂点の深さはp≠5で2、p5で1。次元2の特殊ファイバー頂点では1／0で、p5に平方零の埋め込まれた点がある。全Rの完全表示とは別の境界像の定理、§3 |
 | E12中心の全負内部次数Hochschild複体 | 幾何重みwは内部−2w。整Serre周期・全冪trace・Smith形により全負内部次数を決定。HH²は自由11方向と2/3/7捩れ6/3/1方向で、係数側の全接方向と抽象的に一致。自由11重みにはHH³も存在。自然な接比較は全Zで同型（別の切断加群による証明）、古典的形式gauge比較は別の定理で証明、§3 |
 | 標識MF族と整数上の一次比較射 | 普遍21係数族上の十二個のrank16対象、中央Homと積、strict dg formality、係数接複体からHochschild複体への明示的chain mapを構成。重み6ではdγ=7κ。全自由・捩れ接成分の単元性を証明済み、§3 |
-| 全座標群のstrictなdg持上げ・降下 | Tσ=1+Qσε0による全Gの持上げ、両順序のcocycleと一次化id−tγを保持。x0↦s x0と第四exterior generatorのs倍によるS_sを加え、全係数族のdg模型はG⋊Gmに厳密降下する。最小模型上ではhomotopy類上の同変比較関手を得る。raw gauge上のstrict群作用や全族HMSとは区別する、§3 |
+| 全座標群のstrictなdg持上げ・降下 | Tσ=1+Qσε0による全Gの持上げ、両順序のcocycleと一次化id−tγを保持。x0↦s x0と第四exterior generatorのs倍によるS_sを加え、全係数族のdg模型はG⋊Gmに厳密降下する。最小模型上ではhomotopy類上の同変比較関手を得る。raw gauge上のstrict群作用や独立な鏡写像の貼り合わせは別問題である、§3 |
 | 重み6の長方形部分圏での検出障害 | 十二頂点の真の長方形I×Jでは、内部−12のHH²は任意の可換基底環で零。整数Serre周期と有限初期値から全二項模型を決定した。全十二対象でのκは非零と証明、両軸の全添字を含む非長方形への制限は未決定、§3 |
 | 自然な接比較と全Artin形式groupoid | 全42 twist・切断加群の全Hom・graded/filtered環復元から、自然整数接擬同型と全Artin局所Z基底でのhomotopy gauge groupoid同値を証明。正係数s作用でr_sはB上1・DB[-2]上s⁻¹。全単元sを許すf1=r_sのscaled groupoidとも同値であり、復元のx0固定スカラーはt=s⁻¹。thm:ams-artin-groupoid-equivalence / thm:ams-scaled-artin-groupoid。非形式A∞分類・非切断derived moduliは未完。 |
 | 中心慣性と有限arity | 中心の標数2/3/7の慣性群の長さは512/81/7、高さは2/2/1。標数2・3では非可換だがLie代数は可換、標数7はα7。他の標数は自明。m^N=0のArtin基底ではarity≤84(N−1)+2の代表を選べる。prop:ams-central-wild-stabilizers / cor:ams-finite-arity-artin。上界の最適性は未主張。 |
@@ -131,7 +138,11 @@ Kは代数閉包後に長さ5の単一Jordan blockの線形α7商となる。ter
 
 ## 現行原稿の論理・組版確認
 
-現行版では、全標数の幾何的復元と `cor:marked-k3-integral-equivalence` の証明を本文へ統合した。quasi-ellipticのEuler公式はRams–Schütt §5 (5.7)、全域一般Weierstrass模型はSchütt–Shioda §12.7、Tateの変換は§2 (2.2)と§8 pp.51–52 Steps 8–10を一次資料で確認した。Tateの原典画像で小標数の分岐を確認し、既存の参照頁も訂正した。担当を分けて、豊富境界と幾何的開埋込みの入力、切断の法線束からの一般Weierstrass構成、有限jetの相対変換の交差項、五次先頭係数の保存、有限部分の同型と全標識の一致を点検した。新しい幾何的同値と、既存の内在的圏分類との合成を区別する。全既存数学的証明の再監査・非切断の導来比較・全非Noether基底への拡張・整数族HMSの完成を報告するものではない。
+第二目標では、GHHPS Proposition 3.5 と §3.4、Perutz–Sheridan の相対圏、Sheridan の Theorems 5.8, 5.10、Ganatra–Sheridan の Corollaries 6.2, 6.5 と Theorem 7.10、Sheridan の接続の自然性と Mukai 対の記述を一次資料で点検した。GHHPS Theorem C の体上の生成性や Sheridan Lemma 2.26 を整数環へそのまま適用しない。係数変更の際は幾何データを固定し、曲率を消す挿入の前の鎖ホモトピーを用いる。積分traceの全体符号は未計算であり、引用した解析的構成の全証明の独立検証や査読を終えたものではない。
+
+`verify_e12_novikov.py` で二十二錐の支持不等式・標数2,3の従属面・十列の行列式を検算した。`verify_e12_novikov_leading.py` では T=101 の十一例について整数Sylvester行列から終結式と判別式を計算し、初期項の指数十個と符号を確認した。初期項が単一の単項式となることは本文の付値による論証を用いる。両検算と `verify_e12_marked_reconstruction.py`、`verify_e12_integral_mckay.py` を再実行し全て通過した。大規模な既存の不変式窓は再実行していない。
+
+第一目標では、全標数の幾何的復元と `cor:marked-k3-integral-equivalence` の証明を本文へ統合した。quasi-ellipticのEuler公式はRams–Schütt §5 (5.7)、全域一般Weierstrass模型はSchütt–Shioda §12.7、Tateの変換は§2 (2.2)と§8 pp.51–52 Steps 8–10を一次資料で確認した。Tateの原典画像で小標数の分岐を確認し、既存の参照頁も訂正した。担当を分けて、豊富境界と幾何的開埋込みの入力、切断の法線束からの一般Weierstrass構成、有限jetの相対変換の交差項、五次先頭係数の保存、有限部分の同型と全標識の一致を点検した。新しい幾何的同値と、既存の内在的圏分類との合成を区別する。全既存数学的証明の再監査・非切断の導来比較・全非Noether基底への拡張・独立な整族HMSの貼り合わせを報告するものではない。
 
 全係数の実MF移送、arity正規形、内在的proper/smooth圏の分類には、固定cohomological degreeの有限性・arity帰納・単位を保つ最小模型・全CY類の補正・Orlov Proposition 3.31の適用について既存の独立点検がある。十二標識の全正列、Koszul立方体、導来局所化と二同型の一意性の証明も入力として保持する。今回の幾何的同値では、これらの全体を再証明してはいない。
 
@@ -155,7 +166,7 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 普遍楕円制限の全Z像・導手・正規化・Proj・p5の基底変換には本文の証明と独立点検がある。楕円側はHU Cor3.2の既知の複素境界からD=Z[1/42]上の像を求め、整数の低重み持上げとBézoutで全Zへ降ろす。重み30の明示持上げも多項式恒等式で検算した。五生成元・九関係の完全表示、両者の最小性、局所コホモロジーと深さにも既存の独立点検がある。関係の完全性は整数上のsyz(u,5δ,δ²)の計算、九関係の最小性は(5,u,δ,α,β,γ)での二次初期形の独立性、深さは短完全列と正規化のCohen–Macaulay性による。余核の二次数の分解はgraded Z加群の分解であり、B0加群の直和ではない。
 
-全負内部次数の整数HH模型は、Guccione–Guccione Theorem3.2とGroth–Šťovíček Cor5.20/Rem5.21/Thm7.7/Rem7.8を一次本文で照合し、整Serre周期・全冪trace・Smith形で証明した。有限窓の外挿や巡回群の平均化は用いない。真の長方形部分圏の内部−12二項模型にも本文の構造証明と有限初期値の厳密検算がある。これらの消滅を、十二対象全体での比較類の非零性の証明とはしない。全族HMSは未証明であり、網羅的新規性調査も残る。古典的形式gauge比較は下記の独立した証明による。自然な接比較の同型性は新しい切断加群の論証による。
+全負内部次数の整数HH模型は、Guccione–Guccione Theorem3.2とGroth–Šťovíček Cor5.20/Rem5.21/Thm7.7/Rem7.8を一次本文で照合し、整Serre周期・全冪trace・Smith形で証明した。有限窓の外挿や巡回群の平均化は用いない。真の長方形部分圏の内部−12二項模型にも本文の構造証明と有限初期値の厳密検算がある。これらの消滅を、十二対象全体での比較類の非零性の証明とはしない。独立な局所比較の貼り合わせと網羅的新規性調査は残る。古典的形式gauge比較は下記の独立した証明による。自然な接比較の同型性は新しい切断加群の論証による。
 
 中央MFのHom・積・formalityとκ/γのchain-map恒等式には本文の証明と独立点検がある。全144対象対・二twistの有限Hom窓と48個のClifford恒等式も厳密検算した。全次数のHom消滅は単項式区間と合同条件、formalityは補助重みの純粋切断による。Ueda Hyperplane Theorem1.1のx0²仮定、Markl Theorem5とnon-unital規約を一次本文で照合した。中央formalityはstrict dg zigzag、形式族transferは強い収縮による単位保持を用いる。weighted Proj stackに対する相対perfect windowと十二対象の生成性は独立した定理で証明した。全特異圏・未解消coarse schemeとの同定ではない。全係数の境界解消との比較は別に構成した。比較射の各成分の単元性は切断加群の論証によって別途証明した。
 
@@ -179,7 +190,7 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 `python scripts/verify_e12_integral_mckay.py` には既存の実行PASSがある。n=2,3,7のtoric chart・単項式Hom、1772個の有限単項式Čech複体と30個の符号配置、全12 chartのcluster syzygy 24本、臨界代数の中心関係を整数演算で検算した。さらに独立21係数の方程式から偏微分を生成し、a61,a40,a30,a60のpivot −1,−1,+1,−1による三角消去と元の全四式への再代入を確認した。これは生成性・大域Morita同値・原始CY類保存・判別因子の全域同定の形式証明ではない。全次数の単項式計算、大域化、cyclic一意性は本文の構造証明による。旧大規模計算は今回は再実行していない。
 
-現行v0.33をLuaLaTeX・latexmkで組版し、302ページのPDFとSyncTeXを生成した。最終ログの警告・未定義参照・overfull/underfull・欠字は零で、全16 TeXソースの566個のlabelと72件の文献キーに重複・参照切れはない。新しい全標数の幾何的復元とモジュライ同値の四ページを目視確認した。PDFのSHA-256は `c018c7b7965185c64762c8efe73305dca783a3483f11cfab3d0528a904761daa`。組版・有限検算・論理点検・保存は別々の状態として確認する。PDFとSyncTeXの出力先はbuild/で、生成物はGitで追跡しない。通常の再生成にはLuaLaTeX・latexmk・日本語TeX/font環境を用い、標準lualatex formatが未生成の実行環境では利用可能なTeX runtimeを使用する。
+現行v0.34をLuaLaTeX・latexmkで組版し、313ページのPDFとSyncTeXを生成した。最終ログの警告・未定義参照・overfull/underfull・欠字は零で、全18 TeXソースの587個のlabelと75件の文献キーに重複・参照切れはない。新しい §§3.32–3.36 の118–128ページを画像で確認した。PDFのSHA-256は `a202a6976841da74c568fdbe669eaa02238b3801963f4d22a1c35b3749663e90`。システムへのTeX導入ができなかったため、作業用ディレクトリで日本語TeX・LuaTeXのパッケージを展開した。`bash scripts/setup_codex.sh --check` を通し、VS Code設定を検査してレシピ相当の `latexmk -norc -r .latexmkrc papers/e12-arithmetic.tex` を実行した。VS Code UIと形式証明器は未使用。組版・有限検算・論理点検・保存を別々に扱い、build/のPDFとSyncTeXはGitで追跡しない。
 
 
 ## 再現
@@ -392,4 +403,4 @@ LuaLaTeX・LuaTeX-ja・mathrsfs・latexmkを用意し、ルートで次を実行
 latexmk
 ```
 
-PDFとSyncTeXは build/ に出力する。現行v0.33の確認状態は上の「現行原稿の論理・組版確認」を参照する。通常の完全なTeX Live環境では同梱設定で再生成できる。Cloudでの環境導入は `CODEX.md` と `scripts/setup_codex.sh` を参照する。論証と一次文献の適用、厳密計算、組版・参照・表示確認、保存は別々に扱う。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。
+PDFとSyncTeXは build/ に出力する。現行v0.34の確認状態は上の「現行原稿の論理・組版確認」を参照する。通常の完全なTeX Live環境では同梱設定で再生成できる。Cloudでの環境導入は `CODEX.md` と `scripts/setup_codex.sh` を参照する。論証と一次文献の適用、厳密計算、組版・参照・表示確認、保存は別々に扱う。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。

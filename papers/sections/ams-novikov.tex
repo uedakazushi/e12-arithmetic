@@ -1,0 +1,498 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{整数係数のNovikov領域と相対Fukaya圏}
+\label{subsec:ams-novikov}
+
+ここからは式\eqref{eq:ams-gp-polynomial}の側で完備化する。
+一つの錐の内部にある整K\"ahler類の組に対し、全素数を残して
+相対Fukaya圏と解消K3族を比較する。
+解析的入力は\cite{PSrelative,GHHPS,SheridanBig25,GSCyclic25}の
+相対圏、部分圏比較、open--closed写像とそのホモトピーである。
+最小付値の単項式だけで特異性を判定できない標数では、
+元のfacetの項を消す微分で積の項を検出する。
+生成性は、整数上のMukai対と長さ有限のbar複体から示す。
+
+\paragraph{基底.}
+$P$の順序を$(a,b,c,g_0,\ldots,g_6,d,e,h)$とし、
+式\eqref{eq:ams-gp-polynomial}に従って点と係数を対応させる。
+次の正の高さを取る。
+\begin{equation}\label{eq:ams-novikov-height}
+ \lambda=(11,7,11,\ 8,2,1,1,2,4,7,\ 6,6,9).
+\end{equation}
+これは上のMPCS細分と同じ開錐にある。
+実際、既に被覆を確かめた二十二の三角形の各々について、三頂点で
+$\lambda$と一致する線型形式を$\ell$とすると、残る点での
+$\lambda_p-\ell(p)$の最小値は全体で$1/3$である。
+有理数での検算は\texttt{scripts/verify\_e12\_novikov.py}を参照されたい。
+
+この細分に付随する複素K3とトーリック境界を$(X,D_X)$と書く。
+非自明に分割する辺は$AB,AC,AD$で、その双対辺は全て原始的である。
+従って辺の内点数と双対辺の内点数の積の和は零であり、
+\cite[Remark~2.2, \S2.3]{SSgp}により境界の各成分の添字はちょうど$P$となる。
+ambientと通常の相対係数の区別はここでは消える。
+同文献のLemma~2.1と\S2.3に従い、$\lambda$を内部に含む有理多面体的な
+amb-nice錐$\mathcal N$を固定する。これは有効で原点以外で豊富な因子からなり、
+$0$が反標準類の持上げになる。従って
+\cite[\S\S1.1--1.3]{PSrelative}と\cite[Remark~1.3]{SheridanBig25}の
+仮定を満たす。$\operatorname{NE}_A=\mathcal N^\vee\cap\Z^P$と置く。
+
+$\lambda^{(1)},\ldots,\lambda^{(r)}$を$\mathcal N$の内部かつ上記の同じ
+MPCS開錐にある正の整ベクトルとする。一変数の例は$r=1$、
+$\lambda^{(1)}=\lambda$である。以下の環と準同型を使う。
+\begin{align}
+ R^+&=\Z[[q_1,\ldots,q_r]],\quad I=(q_1,\ldots,q_r),\qquad
+ R=R^+[(q_1\cdots q_r)^{-1}],\label{eq:ams-novikov-base}\\
+ R_B&\xrightarrow{\Psi^*}R_A\xrightarrow{\delta}R^+\longrightarrow R,
+ \qquad\delta(r^v)=\prod_iq_i^{\langle\lambda^{(i)},v\rangle}.
+ \label{eq:ams-novikov-map}
+\end{align}
+各指数は$v\in\operatorname{NE}_A\setminus\{0\}$で正であり、
+各高さの有界な部分にある格子点は有限である。従って$\delta$は連続である。
+先に$I$進完備環で和を取り、その後で局所化する。
+$R$の級数の支持は$\mathbb N^r$の一つの平行移動に含まれる。
+$r=1$では$\Z((q_1))$そのものであり、多変数ではこの支持条件を保つ。
+$IR=R$なので局所化後に$I$進完備化はしない。両環ともNoether環である。
+
+\begin{example}[十方向を保つ選択]\label{ex:ams-ten-rays}
+最後の十座標$g_0,\ldots,g_6,d,e,h$の単位ベクトルを
+順に$f_0,\ldots,f_9$と書く。列として
+\[
+ \lambda,\quad N\lambda-170f_0-143f_1,\quad
+ N\lambda+f_2,\ldots,N\lambda+f_9
+\]
+を取れる。例えば$N\ge20000$で各列が$\mathcal N$の内部に入る最初の整数を取る。
+存在は開性から従い、MPCSの厳密不等式は$N=20000$の有限検算と
+$\lambda$の厳密不等式から従う。
+補題\ref{lem:ams-gp-weierstrass-bridge}の十単項式に対する
+$\lambda$の次数列は
+\[
+ (403,339,280,222,165,109,54,267,133,201).
+\]
+他の列から第一列の$N$倍を引くと、
+$403(-143)-339(-170)=1$なので指数行列はユニモジュラーである。
+$\Psi^*$による補正は各単項式に$R^+$の単元を掛ける。
+従って十単項式の対数微分の行列式も$I$を法として$1$であり、
+十方向は小標数でも保たれる。これは係数トーラスでの主張である。
+\end{example}
+
+\paragraph{曲率と対象.}
+$R_A$上で\cite[\S2.4, Proposition~3.5, \S3.4]{GHHPS}の模型を用い、
+正則体積形式による$\Z$次数を取る。対象は補集合のLiouville領域内の
+コンパクトな完全Lagrangian brane（向き、次数、spin構造付き）とする。
+\cite[Definitions~2.5--2.6]{PSrelative}および
+\cite[Example~1.11, \S2.5]{SheridanBig25}の順に従って
+\[
+ \mathcal F^+=
+   \bigl(\mathcal F(X,D_X)\widehat\otimes_{R_A,\delta} R^+\bigr)^{\mathrm{bc}},
+ \qquad
+ \mathcal F_R=\mathcal F^+\otimes_{R^+}R
+\]
+と定める。すなわち$b_L\in I\,CF^1(L,L;R^+)$で
+$\sum_{j\ge0}\mu^j(b_L,\ldots,b_L)=0$を満たす全ての
+c-unitalなbounding cochainを取る。弱い曲率を残さない。
+各演算における挿入和は$I$進収束し、以後は自明な濾過で通常の非曲率圏として扱う。
+各Homは有界有限自由複体である。$\Perf$は有限twisted complexと
+冪等完備化による包絡を表す。
+
+open--closedには\cite{SheridanBig25}のbig模型の全ての正のbulk divided powerを
+零にし、small係数を$\delta$で送る。HH単位とそのbounding cochainへの制限には
+同文献のTheorem~5.8、Lemmas~2.19, 2.22を使う。
+特に単位の長さ零成分は$I$を法としても単位を表す。
+従ってこの模型では正のMaurer--Cartan解は上のc-unital条件を満たす。
+摂動データが異なる場合は\cite[\S1.2, Theorem~2.12, Corollary~2.13]{PSrelative}
+の同値の列を固定し、指定部分圏をsmall模型へ移す。
+実際、零次のHomの擬同型は有界有限自由$\Z$複体間なので
+coneの収縮があり、係数変更後もassociated gradedで擬同型である。
+零次の対象の同型も保たれるので、完備化後に同定理を使える。
+次数は体積形式の次数で全ての比較データを取る。
+big模型に被覆群同変な摂動を課す必要はない。
+この選択の下でopen--closed写像と標識を固定する。
+
+\subsection{積の項による全標数の平滑性}
+\label{subsec:ams-all-prime-smooth}
+$b_p=\delta(r_p\psi_p)$と書く。各$b_p$は
+$\prod_iq_i^{\lambda_p^{(i)}}$に定数項$\pm1$の級数を掛けたものである。
+従って三頂点$a,b,c$は$R$上で単元であり、初めてここで
+補題\ref{lem:ams-gp-weierstrass-bridge}の族同型を使う。
+正規化した二十一係数の式を$W$、境界解消を$Y$と書く。
+
+\begin{proposition}[全素数を残す平滑性]\label{prop:ams-all-prime-smooth}
+各$b_p$の単元因子を任意の$R^+$の単元に置き換えても、
+$F_{504}(W)\in R^\times$である。従って$Y/R$は$H_{30}$豊富な
+$M$標識付きK3族である。さらに、係数環$\Z$をLaurent多項式環
+$\Z[t_1^{\pm1},\ldots,t_s^{\pm1}]$に替えても成立する。
+\end{proposition}
+\begin{proof}
+系\ref{cor:critical-discriminant-504}と境界の構成により、
+$w=1$で超曲面の幾何学的特異点がないことを示せばよい。
+幾何学的点の核を$R^+$へ縮約して$\mathfrak p$とする。
+$I$はJacobson根基に含まれるので、$\mathfrak p+I$を含む極大イデアルがある。
+そこでの$R^+/\mathfrak p$の局所環を支配する付値環を取り、
+必要なら点の定義体へ付値を延長する。
+従って$v(q_i)>0$、単元因子の値は零、整数の付値は非負である。
+付値群は実数の部分群と仮定せず、比較にはその可除包を使う。
+
+$w=1$での三変数を$X_1=x,X_2=y,X_3=z$とし、
+$f=\mathcal F(1,x,y,z)$の指数から$\mathbf 1=(1,1,1)$を引く。
+得られる点は原点と、自己双対行列$T$で移した$P'=TP$である。
+原点の係数は$-1$である。各点$p$に対し係数の付値を$h_p$とし、
+\[
+ L_p=h_p+\langle p,s\rangle,\qquad
+ s_i=v(X_i),\qquad m=\min_p L_p,\qquad J=\{p:L_p=m\}
+\]
+と置く。零の座標には暫定的に十分大きな有限値を入れる。
+定数項$g_0$があるため、零の座標を含む全ての項を最小から外せる。
+
+任意の$s$で$J$は一つの星形細分の四面体に入る。
+実際、各高さの厳密な支持不等式は$v(q_i)$を係数とする正の和でも成り立つ。
+$J$の重心を含む四面体を選び、その上の線型支持函数を使う。
+重心での支持函数に$\langle -,s\rangle$を加えた値は、
+四面体の頂点の値の有理凸結合だから$m$以上であり、
+$J$上の平均から$m$以下でもある。従って全ての$p\in J$が
+支持等号を満たす。これは付値群の階数によらない。
+
+特異点なら$f=X_1 f_{X_1}=X_2 f_{X_2}=X_3 f_{X_3}=0$である。
+最小項一つで各式を割り剰余を取ると、列$(1,p)$、$p\in J$の間に
+係数が全て非零の一次関係が生じる。
+四面体の境界側の三頂点を含む元のfacetを$H$とし、その方程式を
+$\ell(p)=1$とする。$\ell$は$-p_1,-p_2,-p_3,6p_1+14p_2+21p_3$
+のいずれかである。関係に$1-\ell$を施すと原点は$J$に入れず、$m<0$である。
+また元の辺に含まれる場合、$J$は一点または連続する二格子点からなる。
+差が原始的なのでどの標数でも関係は生じない。従って$J$を含む元のfacetは
+$H$だけである。
+
+ここで$H$外の原点以外の項は、積の項よりも真に高いことを示す。
+$s$を$s+t\ell$へ動かし、$J$の値$m+t$に$H$外の点が初めて並ぶ値
+\[
+ t_0=\min_{p\notin H}\frac{L_p-m}{1-\ell(p)}
+\]
+を取る。原点により$0<t_0\le-m$である。
+新しい最小集合も一つの四面体に入り、その境界三角形は
+$J$を含むので$H$にある。従って並ぶ点は原点のみであり、$t_0=-m$である。
+$p\ne0$が$H$外なら$\ell(p)\le0$は整数性から従うので
+\[
+ L_p>t_0(-\ell(p))\ge0.
+\]
+
+三座標が非零なら$g=f/(xyz)$に
+$1-\ell(X_1\partial_{X_1},X_2\partial_{X_2},X_3\partial_{X_3})$
+を施す。$H$の全項が消え、定数$-1$だけが最小である。これは特異性に反する。
+零の座標があれば$J$はその各々に対応するfacetに含まれるので、零は一座標
+$X_i$だけである。$f_{X_i}$に残る項は$X_i$の指数一の項だけである。
+積の項の微分と他の項の微分の付値差はまさに上の$L_p>0$であり、
+暫定値に依存しない。従ってこの微分も零にならない。
+これで全ての幾何学的点が処理され、標識と豊富性は
+定理\ref{thm:marked-boundary-ample}による。
+\end{proof}
+
+この証明では超曲面上の特異点だけを扱った。
+$42$を割る標数で方程式を落として偏微分イデアルだけを調べることや、
+\cite[Lemma~3.6]{GHHPS}の仮定を外して適用することはしていない。
+
+\begin{corollary}[判別式の先頭項]\label{cor:ams-novikov-leading}
+$U=(G_0,\ldots,G_6,D_0,E_0,H_0)$とする。
+上記開錐での$F_{504}$の初期形は$(\prod_j U_j)^2$である。
+従って鏡写像を代入した後も
+\[
+ F_{504}(W)=(G_0\cdots G_6D_0E_0H_0)^2(1+I)
+\]
+（右辺の$1+I$はその一元を表す）となり、高さ\eqref{eq:ams-novikov-height}では
+$q_1^{4346}$の係数が$1$である。
+\end{corollary}
+\begin{proof}
+まず一つの整高さで三頂点の単元因子を$1$とし、残る十の単元因子を
+独立なLaurent変数にする。前命題の平滑性の証明は支持不等式だけを用い、
+$\mathcal N$とは無関係にこの開錐で成り立つ。
+整域上の一変数Laurent級数が単元なら先頭係数は単元であり、
+今の係数環の単元は符号付き単項式だけである。
+従って多項式$F_{504}(U)$の最低次数に現れる項は一つで係数は$\pm1$となる。
+どの有理高さも正の整数倍で検査できる。二つの高さで最低項が異なれば
+線分上の有理点で同点になるので、最低項は錐内で一定である。
+
+符号と指数を決めるための有限計算を記す。
+例\ref{ex:ams-ten-rays}の第一列の十次数を$d_j$とする。
+$U_j=t^{d_j}u_j$とし、全ての$u_j$が$1$の場合および一つだけ$2$に替えた十例で、
+$t=101$を多項式に代入する。
+定理\ref{thm:all-integer-determinant-generator}の証明の式
+$F_{504}=2^{36}3^{18}\mathscr D/\mathscr R^3$を用いる。
+$A'_i(X)=t^{-58i}A_i(t^{58}X)$で計算量を減らすと、
+判別式と終結式の斉次性から
+\[
+ \mathscr D=t^{58\cdot130}\mathscr D',\qquad
+ \mathscr R=t^{58\cdot24}\mathscr R'
+\]
+となる。Sylvester行列の整数消去の結果は全十一例で
+$(v_{101}(\mathscr D'),v_{101}(\mathscr R'))=(1612,210)$、
+従って$F_{504}$の付値は$4346$となる。
+$101^{4346}$で割った剰余は全て$1$の例で$1$、他で$4$である
+（\texttt{verify\_e12\_novikov\_leading.py}）。
+各単元因子は$101$進単元で、既に最低項が一つと分かっているため、
+この付値と剰余は最低項の次数と評価値を与える。
+各指数は$4346/54$以下、従って$100$未満であり、$2$の法$101$の位数は$100$なので
+符号は正、全指数は$2$である。他の項は全列に関して次数が真に大きい。
+\end{proof}
+
+\subsection{部分圏の整数比較とopen--closed単位}
+\label{subsec:ams-novikov-generation}
+\begin{proposition}[指定部分圏の識別]\label{prop:ams-novikov-subcategory}
+\cite[\S3.4]{GHHPS}の指定liftとshiftの像がなす充満部分圏を
+$\mathcal L\subset\mathcal F_R$とする。$R$線型Morita同値
+\[
+ \Phi:\Perf\mathcal L\xrightarrow{\sim}\Perf(Y)
+\]
+がある。$\Perf\mathcal L$にはこの構成から十二$B$標識が入る。
+\end{proposition}
+\begin{proof}
+\cite[Proposition~3.5]{GHHPS}で得るcurved filtered関手の向きはBからAである。
+同文献\S3.4の次数変更後、B側の原点安定化$\mathcal O_0$の全shiftには
+零bounding cochainを取れる。その像は関手の定数成分であり、
+$I$に入ってMaurer--Cartan式を満たす。twist後の一次成分のconeは
+$I$を法として可縮である。実際、有限自由の移送模型上で零次の比較は
+有界有限自由$\Z$複体の擬同型である。収縮を$h$に持ち上げると
+$dh+hd\equiv1\bmod I$は$d$と可換な可逆写像なので、
+$h(dh+hd)^{-1}$が収縮になる。よって局所化前から像上で擬完全忠実である。
+
+B側の像を整数上で確認する。$Q_0=(1,6,14,21)$、$L$を
+$\iota(\Z\oplus M_{\mathrm{tor}})$と書く。ここで$M_{\mathrm{tor}}$は単体の階数三の格子である。
+自己双対と追加商の自明性から
+$L=\{v\in\Z^4:Q_0v\in42\Z\}$である。
+従って\cite[\S4.4, (4--21)--(4--34)]{SSgp}の次数群は
+\[
+ \frac{\Z\oplus\Z^4}{\langle(2Q_0v/42,-v):v\in L\rangle}
+ \ \xrightarrow[\ (k,v)\mapsto(k,Q_0v)\ ]{\sim}\
+ \frac{\Z\oplus\Z}{\langle(2,-42)\rangle}.
+\]
+同所の(4--32)の余核は零である。実際、
+$\Z^4/\langle\mathbf1\rangle\to\Z^4/L$の核は
+$L/\langle\mathbf1\rangle$である。従ってHomは通常のgraded MFの
+各次数の全成分である。shiftも$(k,v)\mapsto(k+2\sum v_i,-v)$の全射性から
+全て現れ、翻訳を除いて四十二の内部twistを扱う。
+これは各斉次成分の添字の同定であり、群の位数で割る操作はない。
+
+\cite[\S3.1, Lemmas~3.2--3.4]{GHHPS}のKoszul収縮は整係数である。
+摂動を入れた収縮も、変数倍のcontractionを微分の初項とすると、
+残りのwedge項との交換子は正規順序でcontractionの個数を減らし、
+元の収縮はこれを増やさない。従って摂動逆元は有限和であり、
+各arityで通常のMFへ比較できる。各固定したcohomological degreeでは
+重みの正値性により二周期自由項間の斉次単項式は有限個である。
+以上から形式係数を変更した後も、通常の多項式環上での
+$\mathcal O_0$の全twistの充満部分圏を計算している。
+
+座標変換に伴う方程式の単元倍$\kappa$は、展開した二周期複体上の
+次数$n$の写像の第$j$成分を
+$\kappa^{\lfloor(j+n)/2\rfloor-\lfloor j/2\rfloor}$倍することで扱う。
+微分にも$n=1$で同じ操作を行えば、その平方は$\kappa$倍になり、
+合成とHom微分は指数の加法性により保たれる。原点のKoszul安定化は
+変換後も原点の安定化である。実際、変数の正則列は単元倍だけ変わり、
+方程式の分解の違いはKoszul関係であり、いずれも同じ剰余加群の
+Tate分解の末尾を与える。
+補題\ref{lem:ams-all-residue-twists}と
+定理\ref{thm:ams-relative-perfect-window}の証明によれば、
+全twistの厚い閉包は十二$\mathcal S_{ij}$の厚い閉包に等しい。
+逆方向には$R[x_0,x,y,z]/(x_0,x^i,y^j,z)$の単項式次数濾過を使う。
+これを定理\ref{thm:ams-relative-perfect-window}、
+\ref{thm:ams-boundary-resolution-morita}と合成して$\Phi$を得る。
+
+具体的に、全twistと$\mathcal L$の間の比較で
+$\mathcal S_{ij}$およびその次数零の矢を移したものを標識とする。
+各対象は上の有限濾過の拡大を順に取って作れる。従って十二対象は
+perfect包絡内にある。個々の対象を単独の埋込みLagrangianと同定する
+主張は含めない。全MFの生成定理も用いていない。
+\end{proof}
+
+\paragraph{Hochschild鎖の次数と特殊化.}
+以下$C(\mathcal T)=HH_R(\mathcal T)$と書き、
+$H^j C$のopen--closed像は$H^{j+2}(X;R)$にある。
+$QH$の加群と対はそれぞれ通常のコホモロジーと積分対である。
+$\mathrm{OC}$は\cite[Theorem~1.13, Lemma~2.23, \S5.5]{SheridanBig25}
+の鎖写像にbounding cochainを挿入した後、$R$へ局所化したものとする。
+非曲率化後には通常の直和bar鎖を使う。各Homは有界有限自由なので
+長さ濾過の逐次商は$K$-flatである。有限長部分からの順極限により
+通常の鎖は導来Hochschild鎖を計算し、導来基底変換と両立する。
+各鎖に現れる有限個の演算の内部では、既に正の濾過に属する元の挿入和を取ってある。
+従ってこれらの鎖写像の評価も完備係数の連続な変更と両立する。
+Hochschild cochainの無限積を局所化と交換する必要はない。
+
+\begin{lemma}[正の一変数特殊化による検出]\label{lem:ams-novikov-detect}
+$R$から$\C((T))$への全ての$q_i\mapsto T^{n_i}$、$n_i\in\Z_{>0}$は
+合わせて忠実に元を検出する。像が各々定数なら元は整数である。
+\end{lemma}
+\begin{proof}
+元に単項式を掛けて負の指数を払う。非零級数の全次数最低部分の
+有限個の指数を分離するよう、$(1,\ldots,1)$の近くで有理正重みを取る。
+十分近ければ全次数が大きい全ての項の重みはこの部分の最小値より大きい。
+分母を払うと打消しのない最低項を得る。
+定数の主張には各$q_i\partial_{q_i}$を直接特殊化する代わりに、
+非定数指数の最低項を上と同様に一意にし、その重みも零でないように取る。
+実際、元の定数項を除き、負の指数を払う前の非零指数に対する
+一つの超平面をさらに避ければよい。
+\end{proof}
+
+\begin{proposition}[open--closed単位の整係数での回収]
+\label{prop:ams-novikov-unit}
+$\Phi$で移した両端の原始元を
+$\alpha\in H^{-2}C(\mathcal L)$、$\beta\in H^2C(\mathcal L)$とする。
+それぞれ$\Omega_W$、$\theta_W(\beta)=1$で指定する。
+このとき
+\[
+ \mathrm{OC}(\alpha)=a_0\,1,\qquad
+ \mathrm{OC}(\beta)=\nu\,\mathrm{pt},\qquad
+ a_0\nu=\pm1,\quad a_0,\nu\in R^\times .
+\]
+ここで$\int_X\mathrm{pt}=1$である。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:ams-smooth-surface-hh-edges}と相対Serre双対性により
+両端の加群は自由階数一で、指定元は基底変換後も基底である。
+$X$は連結なK3なので次数により二つの係数が$R$に定まる。
+
+対の比較では、係数の高さを動かす際にも幾何データを固定する。
+\cite[Corollaries~6.2, 6.5, (21), (28)]{GSCyclic25}の
+二つの鎖ホモトピーを加え、$u=0$の通常の鎖を取る。
+両式はbig係数環上で書かれている。
+bulkを零にし、$\delta$で送り、同文献のLemmas~2.5--2.6で
+bounding cochainを挿入する。各挿入和は$I$の各冪を法として有限であり、
+これらの操作は鎖ホモトピーを保つ。最後に局所化する。
+これにより$R$上で、また鎖を任意の体へ移してからも、
+同文献のTheorem~1.9と同じ
+\begin{equation}\label{eq:ams-novikov-pair}
+  \langle\mathrm{OC}(b),\mathrm{OC}(a)\rangle
+       =-\langle b,a\rangle_{\mathrm{Muk}}
+\end{equation}
+を得る。符号は$(-1)^{2(2+1)/2}$である。
+ここで右辺は同文献の(9)の鎖レベルの対を指す。
+単なるコホモロジー上の等式を非平坦な基底へ移していない。
+
+正の特殊化$\C((T))$で$b=\beta,\ a=\alpha$とする。
+右辺の対は充満部分圏の対そのものである。
+同文献の(9)のsupertraceは入力対象間のHomだけを使う。
+\cite[Definitions~5.1, 5.19, Propositions~5.20--5.22]{SheridanFormulae}
+によりこの対はMorita不変で、oppositeへの鎖反転を入れた対角評価である。
+定理\ref{thm:boundary-smooth-left-cy}の評価による比較から、
+$\Omega_W$に対するこの評価は符号を除き$\theta_W$となる。
+鎖反転の下端への作用は局所代表$1[x|y]-1[y|x]$上で符号だけである。
+従って右辺は$\pm1$である。ここで二つの原始元を
+先に$R$上で固定したことが重要である。
+
+以上から$(a_0\nu)^2-1$の全ての正の特殊化が零である。
+補題\ref{lem:ams-novikov-detect}と$R$が整域であることから結論を得る。
+これは二つのスカラーに関する恒等式の検出であり、
+特殊化した圏から生成性を降下させる操作ではない。
+\end{proof}
+
+\begin{corollary}[相対open--closedの全次数比較]\label{cor:ams-novikov-oc}
+$\mathcal L$上の$\mathrm{OC}:C(\mathcal L)[-2]\to QC^*(X;R)$は擬同型である。
+\end{corollary}
+\begin{proof}
+左辺は$\Perf(Y)$のHochschild複体のshiftなのでperfectである。
+実際、相対対角は正則埋込みであり、smooth properな射による
+perfect複体の導来順像はperfectである。右辺は有限Morse複体である。
+任意の剰余体$k$へ移すと、$\Perf(Y_k)$はsmooth properである。
+\cite[Propositions~5.22, 5.24]{SheridanFormulae}により
+式\eqref{eq:ams-novikov-pair}の右辺は非退化である。
+従って$\mathrm{OC}_k$はコホモロジー上単射となる。
+
+左辺のEuler数は対角のKoszul分解により
+$\chi(\mathcal O)-\chi(\Omega^1)+\chi(\omega)=24$である。
+実際、K3の$\chi(\mathcal O)=2$、$c_1=0$から
+Noether公式で$\deg c_2=24$、曲面のRiemann--Rochで
+$\chi(\Omega^1)=2\chi(\mathcal O)-\deg c_2=-20$となる。
+右辺の全次元は複素K3の整数コホモロジーが捩れなしであるため
+全標数で$24$である。従って単射は同型である。
+coneがperfectなので全剰余体での消滅から結論を得る。
+この証明は各剰余体で新たにFukaya圏を作ることも、
+小標数でのHKR分解も使わない。
+\end{proof}
+
+\begin{lemma}[整数上の有限bar分解]\label{lem:ams-integral-bar-generation}
+$\mathcal L$は$\mathcal F_R$をsplit-generateする。
+\end{lemma}
+\begin{proof}
+前命題の$a_0^{-1}\alpha$を表す通常のHochschild鎖$z$を取る。
+\cite[Theorems~1.12--1.14, 5.8, 5.10, (41)--(42)]{SheridanBig25}
+の単位とCardyホモトピーを用いる。具体的には$R^+$上でbulkを零にし、
+同文献のLemmas~2.21--2.23, 2.27でbounding cochainを挿入する。
+その後各成分を$R$へ移すことで
+\[
+ [\,\bar\mu\,\mathrm{CY}_*(z)\,]
+     =\pm[\,\mathrm{CO}(\mathrm{OC}(z))\,]
+     =\pm[\,\mathrm{CO}(1)\,]
+\]
+を得る。右端の長さ零成分は各対象のc-unitである。
+符号は以下で合わせる。同文献のLemma~2.26には体の仮定があるため、
+必要な因子化をここで証明する。
+
+$K\in\mathcal F_R$を固定する。$z$の対象を含む有限充満部分圏を
+$\mathcal B\subset\mathcal L$とする。
+$\mathrm{CY}_*$は係数双加群だけを変更するので、入力にない対象を
+barの語に追加しない。逆双対化双加群の成分$\phi$を、
+$K$で空の入力に評価する。同文献の(10)--(12)では空の語に対して
+中央の項は消え、左右の項は両端のYoneda作用になる。
+従ってこの評価は鎖写像であり、$\mathrm{CY}_*(z)$から次の直和に
+次数零の有限なサイクルを得る（$\mathcal F=\mathcal F_R$）。
+\[
+ \bigoplus_{s\ge0,\ B_i\in\mathcal B}
+ \mathcal F(B_s,K)\otimes
+ \mathcal B(B_{s-1},B_s)[1]\otimes\cdots\otimes
+ \mathcal B(B_0,B_1)[1]\otimes\mathcal F(K,B_0).
+\]
+$s=0$では中央の因子はない。(13)で外部入力の長さを零にすると、
+このサイクルを全入力の積で$\mathcal F(K,K)$へ送った類が
+$1_K$になる。ここでは係数双加群側の無限積から一成分だけを取った。
+
+最後の因子を$\mathcal F(-,B_0)$で置き換えた右加群のうち、
+サイクルの最大長以下の部分を$P$とする。bar微分も右作用も
+内部の長さを増やさない。長さ濾過の商は表現可能加群に
+有界有限自由$R$複体を掛けたものの有限直和なので、
+$P$は$\mathcal B$の表現可能加群の厚い閉包に入る。
+積によるaugmentation $P\to\mathcal F(-,K)$の下で、
+上の$P(K)$のサイクルは恒等射を与える。詳しくは、サイクルを
+右加群の演算の加群入力に置いて$\mathcal F(-,K)\to P$を作る。
+加群方程式でこれは閉じており、augmentationとの合成はコホモロジー上で
+$1_K$との合成である。従って各対象で擬同型であり、導来加群圏で逆を取ると
+$\mathcal F(-,K)$は$P$の直和因子である。これで主張を得る。
+\end{proof}
+
+\begin{theorem}[指定Novikov領域での標識付き整族HMS]\label{thm:ams-integral-family-hms}
+式\eqref{eq:ams-novikov-base}の全整数係数の基底で、
+$R$線型Morita同値
+\[
+ \Phi:\Perf\mathcal F_R\simeq\Perf(Y)
+\]
+がある。左辺に指定部分圏の比較で構成した十二$B$標識を入れると、
+系\ref{cor:marked-k3-integral-equivalence}による対応先は
+$Y$の境界から得る$M$標識である。さらに
+$\theta_A=\int_X\mathrm{OC}$には一意なproper/right cyclic liftがあり、
+これは原始的である。対応するHodge標構は$\nu\Omega_W$である。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:ams-novikov-subcategory}と補題\ref{lem:ams-integral-bar-generation}
+を合成する。標識は同じ$W$の十二対象を経由するので、標識付き比較の
+構成と一致する。$\theta_A$をHochschild複体から$R[-2]$への射とみる。
+命題\ref{prop:ams-proper-surface-cyclic-uniqueness}から円周不変な
+持上げは一意であり、命題\ref{prop:ams-novikov-unit}から
+$\Phi_*\theta_A=\nu\theta_W$である。従って完全なSerre対を与える。
+この汎関数は\cite[Theorem~4.1, Lemma~4.2]{GSCyclic25}の
+weak proper構造の式とも合う。smooth/left類については
+定理\ref{thm:boundary-smooth-left-cy}の$\nu\Omega_W$の一意な持上げを
+同値で引き戻せば、評価により同じright類を与える。
+係数の標準frameを使う場合は、系\ref{cor:marked-morita-cy-scalar}により
+正の係数作用$s=\nu^{-1}$を合成すればよい。
+\end{proof}
+
+\paragraph{基底変換と対象の追加.}
+得られた同値は任意のNoether $R$代数への導来基底変換で保たれる。
+さらに、$R^+\to S^+$が完備分離な可換環への連続準同型で$I$を
+完備化イデアル$J$に送り、$S$を$S^+$で$q_1\cdots q_r$の像を逆転した
+非零Noether環とする。$S^+$には$J$進濾過を用いる。このとき同じsmall模型で$J$内の全ての
+bounding cochainを新しく取ってから$S$へ移しても、perfect包絡は
+$\Perf(Y_S)$である。実際、旧対象の間では有限自由なHomと挿入和の
+基底変換により充満忠実であり、指定部分圏のサイクル$z$は
+$\mathrm{OC}(z)=1$を保つ。新対象についても鎖レベルの単位と
+Cardyホモトピーを$S^+$で挿入した後、同じ有限bar分解が使える。
+従って新対象も生成される。標識と原始類は旧対象上で決まり、同じ基底変換を受ける。
+特に$S^+=k[[T]]$、$q_i\mapsto T^{n_i}$、$n_i>0$なら
+標数$2,3$も含む任意の体$k$に対してこの相対圏を扱える。
+複数回のこの種の変更では元の対象と鎖をそのまま送るため、比較は合成と両立する。
+局所化後の任意の環に新たなエネルギー濾過を仮定すること、
+異なる細分や独立に選んだ鏡写像の間の貼り合わせ、
+補集合で完全とは限らない全Lagrangianへの拡張は含めない。
