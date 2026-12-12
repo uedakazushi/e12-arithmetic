@@ -1,5 +1,5 @@
 % !TeX root = ../e12-arithmetic.tex
-\subsection{Artin基底上の切断加群と自然な接比較}
+\subsection{切断加群と自然な接比較}
 \label{subsec:ams-tangent-reconstruction}
 
 循環gap複体への個々のtree係数の移送を行わずに、
@@ -130,9 +130,9 @@ $\bigwedge^q P^4$に$u^{[r]}$を付けた項 ($q+2r=m$)は
 従って周期部分は$\mathcal S_{11}$の$W$を法とした複体である。
 \end{proof}
 
-\begin{lemma}[非GorensteinなArtin基底上の切断加群]
+\begin{lemma}[一般のNoether基底上の切断加群]
 \label{lem:ams-rigid-truncations}
-$D$を任意のArtin局所可換環とし、$W=W_0+x_0V$を
+$D$を任意のNoether可換環とし、$W=W_0+x_0V$を
 二十一係数族の$D$上の特殊化とする。
 $P=D[x_0,x,y,z]$、$R=P/(W)$、
 $\mathcal T=\mathrm D^b(\mathrm{gr}R)/\mathrm{Perf}^{\mathrm{gr}}R$とおく。
@@ -149,7 +149,7 @@ $M_j$は$\mathcal T$において十二個のmatrix factorizationの三角閉包�
 \]
 である。負次数の$R$は零とする。
 次数零の同定は乗法の制限によって与えられ、合成と任意の
-Artin局所基底の変更に両立する。
+Noether基底の変更に両立する。
 \end{lemma}
 \begin{proof}
 $W$は$z$についてmonicなので$R$は$D[x_0,x,y]$上で基底$1,z$を持つ。
@@ -552,6 +552,10 @@ weighted degree $(d-2)/2$の斉次整数多項式である。
 有効な切断加群と、その通常のHom・合成から環を復元する。
 完全分解やKoszul安定化、整数上のhomological perturbationの一般手法は既知である。
 本例の全整数接比較と形式的分類の網羅的新規性確認は未完である。
-自由方向の$HH^3$、全整数族の相対生成・Orlov・HMS、
-Hodge線・Frobeniusとの比較は引き続き別の問題である。
+全Noether基底上のweighted projective stackに対する相対perfect windowと、
+原始adjunction直線・形式族のSerre traceの比較は、後の
+定理\ref{thm:ams-relative-perfect-window}と
+命題\ref{prop:ams-primitive-serre-trace}で証明する。
+自由方向の$HH^3$、全整数族HMS、coarse scheme・K3解消の圏との比較、
+原始Betti格子・Frobeniusとの比較は引き続き別の問題である。
 \end{remark}

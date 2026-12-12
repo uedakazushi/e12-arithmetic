@@ -1,6 +1,6 @@
 # 研究リポジトリの作業指示
 
-2026-12-12 / v0.25
+2026-12-12 / v0.26
 
 ## 入口と正本
 
@@ -58,8 +58,10 @@
 - GHHPSの形式的部分圏比較、体上の生成性、全整数族のHMSを区別する。GS25・Tu24によりsmallなHodge平坦座標との比較の旧基礎論条件は満たされている。全整数VSHS・原始格子・Frobeniusの比較を既知としない。標数7のB側stackと解消scheme、局所McKayの完全忠実性と大域同値を区別する。
 - GHHPSの積の単項式の形式中心とLUのE12中心は異なる。十三係数・十次元トーラス商・十一変数Hodge coneを次元だけで同定しない。三頂点係数の局所化でのWeierstrass変換、基礎環準同型の延長、族同型の延長、原始cusp frameとの一致を分ける。
 - E12中心の全係数商の接複体には×2六方向・×3三方向・×7一方向がある。LU (4.12)直後により幾何重みwはHochschild内部次数−2w。非零最小演算にはs^((d−2)/2)、gaugeにはs^((d−1)/2)が全Zで作用する。偶数cohomological gradingから標数2の奇偶障害を推定しない。全負内部次数の整数HH cochainは整Serre周期・全冪trace・Smith形で決定済み。HH²は自由11方向と2/3/7捩れ6/3/1方向で全係数接方向を回収する。標識MF族・中央formality・明示的な一次比較射は構成済み。剛直な切断加群から座標環を復元して自然な接比較の全整数擬同型と全接成分の単元性を証明し、古典的versalityと全Artin局所Z代数上のhomotopy gauge groupoidの同値も得た。各自由方向のHH³を保持し、古典的係数商と非切断の導来変形問題を同一視しない。C/Aを一つのK3圏のHH torsionと同一視しない。
-- 十次元座標群Gはx0を固定しmodulo x0で恒等となる。Tσ=1+Qσε0による全Gのstrictな持上げと普遍endomorphism dg族の降下は整数上で構成済み。両順序のcocycle、degree/twist、非対角Homのsource/target、一次化id−tγを保つ。最小模型への移送はhomotopy類上の基底変換と両立する関手として構成済み。raw gauge上のstrict作用、全生成性・相対Orlov・全整数族HMSは区別し、自動的に完了扱いにしない。
-- 重み6の比較類κのZ/7上の非零性・単元性は切断加群による構造証明で確定した。具体的gap基底に対するscalarは未計算。任意Artin局所基底でgraded/filtered座標環復元とhomotopy gauge groupoid比較を証明済み。復元だけで残る対角スカラーを1と断定しない。次は重み作用・cyclic traceとHodge線の比較。真の長方形部分圏I×Jでは内部−12のHH²が任意基底で零になるため、この制限だけでは検出できない。両軸の全添字を含む非長方形部分集合への制限まで消滅としない。有限初期値は `verify_e12_hh_sectors.py --rectangles`、一次比較・有限座標変換の普遍行列恒等式は `verify_e12_ks_map.py` で再現し、全次数証明や比較類の非零性と区別する。
+- 十次元座標群Gはx0を固定しmodulo x0で恒等となる。Tσ=1+Qσε0による全Gのstrictな持上げと普遍endomorphism dg族の降下は整数上で構成済み。両順序のcocycle、degree/twist、非対角Homのsource/target、一次化id−tγを保つ。x0↦s x0と第四exterior generatorの作用S_sを加え、普遍dg族はG⋊Gmに厳密降下する。最小模型への移送はhomotopy類上でGm同変かつ基底変換と両立する。f1=r_s（B上1、DB[-2]上s⁻¹）を許すscaled formal groupoidまで比較済み。raw gauge上のstrict作用、非形式A∞分類、coarse/K3解消・全整数族HMSは別の課題として保持する。
+- 重み6の比較類κのZ/7上の非零性・単元性は切断加群による構造証明で確定した。具体的gap基底に対するscalarは未計算。任意Artin局所基底でgraded/filtered座標環復元とhomotopy gauge groupoid比較を証明済み。復元だけで残る対角スカラーを1と断定しない。正係数作用のsに対し復元のx0固定スカラーはt=s⁻¹。原始binary traceの標構を固定したときに限りs=1となり、標数2でもμ2は残らない。次は全族proper S¹-equivariant cyclic functionalとstrict cyclic模型、HMS・原始Betti格子・Frobeniusとの比較。真の長方形部分圏I×Jでは内部−12のHH²が任意基底で零になるため、この制限だけでは検出できない。両軸の全添字を含む非長方形部分集合への制限まで消滅としない。有限初期値は `verify_e12_hh_sectors.py --rectangles`、一次比較・有限座標変換の普遍行列恒等式は `verify_e12_ks_map.py` で再現し、全次数証明や比較類の非零性と区別する。
 - 整mirror評価は非次数付き核(C4−1)、Z平坦な商、重み付き単射を持つ。Ω/τでの係数はτの正の重み乗。G6=tの楕円境界評価とK_+上のmirror mapの特殊化を区別し、G6=vwというaugmentationの障害を保持する。普遍楕円制限の全Z像はB0⊕c6(c4,5Δ,Δ²)B0。余核Z{6}⊕(Z/5){18}はgraded Z加群の分解で、Δ[c6]=[c6Δ]は非零。正規化・導手・coarse Proj=P¹_Z、最小五生成元・九関係の完全表示と局所コホモロジーを決定した。非CM locusは頂点Spec Zで、算術的閉頂点の深さはp≠5で2、p5で1、特殊ファイバーの頂点では1／0である。これは境界像の結果であり、全Rの完全表示ではない。K3 Siegel作用素との同定は未証明。p5のconeの平方零核と、特殊ファイバーの全モジュラー形式・Hasseの新生を区別する。
+- 任意Noether可換基底・全21係数でPerf C(W)≃Perf X_Wを証明した。X_Wはweighted Proj stackであり、O(1),…,O(42)の生成、切断加群のperfect windowと有限Čech計算を用いる。全graded特異圏、全MF圏、Dbcoh、coarse scheme、K3最小解消への同値と取り違えない。導来基底変換は有限D-Tor振幅と有界D-flat Čech模型で確認し、非有界MF Homの項別自由性だけからK-flat性を推定しない。
+- 原始adjunction生成元とH²(O)のČech生成元の対を一で固定し、relative Serre traceを構成した。中央のbinary trace τ(b,f)=f(1)はunimodularで、trace直線はZ(B)=Dにより自由階数一。homogeneousな転送で選ぶ形式的最小模型ではSerre trace=u(c)τの係数がGm不変・重み零なので、中央の共通符号を合わせればu(c)=1。これは全整数の原始adjunction/binary traceの比較であり、全族proper S¹-equivariant cyclic functional、negative cyclic lift、strictly cyclic模型、原始Betti格子・Frobeniusまで構成したとはしない。
 - 形式groupoid比較では中央への還元、十二冪等元・単位・binary積・f1=idを固定し、m値homotopyのzigzagで射を割る。全非形式基底や非切断derived moduliとの同値に拡張しない。中心慣性のp2/3は長さ512/81・高さ2の非可換群であり、表示された座標環をα群の群直積と取り違えない。Lie代数は可換。p7はα7。他標数は自明。有限arity≤84(N−1)+2はm^N=0の下で選べる代表の上界であり、任意のraw gaugeに対する打切りではない。
-- 厳密計算は `scripts/` の既存資産を使用する。python-flint 0.9.0、NumPy、SymPy 1.14.0の依存を保つ。像の切断GB・核の全GB、有限窓・全次数証明、生成側と独立検算を区別する。新しい方針・文献確認だけで旧大窓を再実行済みとしない。
+- 厳密計算は `scripts/` の既存資産を使用する。python-flint 0.9.0、NumPy、SymPy 1.14.0の依存を保つ。像の切断GB・核の全GB、有限窓・全次数証明、生成側と独立検算を区別する。新しい方針・文献確認だけで旧大窓を再実行済みとしない。`verify_e12_weighted_trace.py` は21係数・10群重み、十二MFのトーラス共役、63pathの原始trace pairingとcharacterの有限検算であり、windowの生成・dg同値・全cyclic構造の形式検証ではない。

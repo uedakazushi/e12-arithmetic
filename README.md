@@ -1,6 +1,6 @@
 # E12 K3の整Hodge環・Fourier整数格子とwildな基底変換
 
-2026-12-12 / v0.25
+2026-12-12 / v0.26
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
@@ -8,7 +8,7 @@
 
 中心は **全整数上の整Hodge環と特殊ファイバーでの基底変換**、および **A6不変式とBPGL7/BPU(7)への応用**。全Zで一般Weierstrass不変式環との比較・有限生成・determinantの原始正規化を証明し、十一個の整数不変式の42飽和と停止する有限表示算法を得た。標数2,3でも一様判別式開集合のK3族と整周期写像を構成し、全垂直一般点を検出する。原始cusp・指数格子・Hodge frameを固定したFourier整数格子との一致も全素数で確定し、τ252を先頭係数一のBorcherds積に同定した。SOの全整数環は二character環の有限正規化であり、差は法4の合同式で決まる。
 
-次の研究固有の主課題は **arithmetic mirror symmetryとHodge理論の比較**。全Zの自然接比較に加え、中央形式近傍で、全Artin局所Z代数上の係数・座標変換groupoidと、標識・積・f1=idを固定した最小A∞構造のhomotopy gauge groupoidの同値を証明した。非Gorensteinな基底でも剛直な切断加群から次数付き座標環を復元し、射の一意性を得る。中心慣性は標数2で長さ512、標数3で長さ81の高さ2の非可換有限群（Lie代数は可換）、標数7でα7、その他で自明。次は重み作用・cyclic traceと実際のHodge線の比較を進める。相対Orlov・全整数族HMS、全非形式基底への比較は未完。重み6は全十二対象で検出されるが真の長方形部分圏では消える。
+次の研究固有の主課題は **arithmetic mirror symmetryとHodge理論の比較**。任意のNoether可換基底・全21係数で、十二MFのperfect圏とweighted Proj **stack**のperfect圏を同定した。42個の直線束と相対perfect window、次数付きČech計算により生成性と任意の導来基底変換を証明する。全Artin形式groupoidの比較はGm同変であり、f1=r_sを許すscaled groupoidへ拡張した。原始adjunction線とrelative Serre traceを構成し、中央の符号を固定したhomogeneousな最小模型のcohomology上ではSerre traceが正確にτ(b,f)=f(1)となる。binary traceの標構はトーラスを標数2でも完全に除く。中心慣性のp2/3での長さ512/81・非可換性、p7のα7も保持する。次は全族のproper S¹-equivariant cyclic functionalとstrictly cyclicな模型、HMS側・原始Betti格子・Frobeniusとの比較を進める。coarse scheme・K3解消の圏との同定、全整数族HMS、非形式A∞分類は未完である。
 
 楕円境界像は全整数上で最小五生成元・九関係の完全表示を持ち、正規化・導手・局所コホモロジー・算術的頂点と特殊ファイバーの深さまで決定した。K3 Siegel作用素との同定は未完である。公表監査、重み252のSO欠損、小標数の全特殊ファイバー切断環も有効な課題として保持する。代数側の最小105/65元、正規化・導手、最高次数55/110は独立した公表の核として保持する。全混合環の最小表示は、具体的な応用が必要とする範囲で進める。
 
@@ -74,16 +74,18 @@ pure-gの六パラメータ環P=k[H1,…,H6]上の最小自由分解を決定し
 | 一根被覆・conductor・高次コホモロジー | 全H¹=M、7H^i=0（1≤i≤7）、一様conductorと全Wの385指標障害を保持、§7,10 |
 | 標数2,3のHasseとordinary係数商 | Ha2=u、Ha3=u²+v。C4逆転後はHa3が整持上げを持つ一方、Ha2には奇重み障害が残る。Hasse非零のG商はp3で十一変数Laurent slice、p2で同様のslice×BC2。Gm商はA10×Bμ2／A10×BC2で、p2のみwild慣性を持つ。係数商の完全な証明であり、全偏極K3 stackの同定ではない、§9 |
 | 標数2,3の非空ordinary K3開集合 | 一様Disc14開集合の特殊化は13I1+II*、wild指数1、U⊥E8(-1)は原始。一般境界チャートで族の同時解消・整Hodge比較まで構成。全K3 locus・全特殊ファイバー切断環は未決定、§9,11 |
-| 算術HMSの既知定理とsmall Hodge比較 | GHHPSの整形式mirror mapと、lcm=6による標数≠2,3（7を含む）のNovikov体上stack版HMS。GS25・Tu24でsmall Hodge平坦座標との比較の旧基礎論条件は充足。全整数VSHS・相対生成性・解消schemeの全族比較は未完、§3 |
+| 算術HMSの既知定理とsmall Hodge比較 | GHHPSの整形式mirror mapと、lcm=6による標数≠2,3（7を含む）のNovikov体上stack版HMS。GS25・Tu24でsmall Hodge平坦座標との比較の旧基礎論条件は充足。本稿のweighted Proj stack上の相対生成性は別途証明した。全整数VSHS・解消schemeの全族比較・全整数族HMSは未完、§3 |
 | 整保型形式の忠実なmirror評価 | 非次数付き核(C4−1)、商はZ平坦。重み付き評価は全Zで単射、Ω/τ_GPへの変更後も整かつ単射。Z[1/42]では商が十変数多項式環。任意の基底変換後の単射性・像の全表示・原始K3 Fourierとの一致は未証明、§3 |
 | 普遍楕円境界の全整数像 | 自然なres_ellの像はB0⊕c6(c4,5Δ,Δ²)B0、B0=Z[c4,Δ]。余核はgraded Z加群としてZ{6}⊕(Z/5){18}で、Δ[c6]=[c6Δ]は非零。全5生成元に明示的持上げ。正規化は全楕円整数環、導手(c4,5Δ,Δ²)、Proj=P¹_Z。K3 Siegel作用素との同定は未証明、§3 |
 | 楕円境界像の最小完全表示と深さ | 五生成元c4,Δ,c4c6,5c6Δ,c6Δ²・九関係を決定。九関係は標数5の算術的頂点で最小。非分解商はZ{4,10,12,18}⊕(Z/5){30}。非CM locusは頂点Spec Z。次元3の算術的閉頂点の深さはp≠5で2、p5で1。次元2の特殊ファイバー頂点では1／0で、p5に平方零の埋め込まれた点がある。全Rの完全表示とは別の境界像の定理、§3 |
 | E12中心の全負内部次数Hochschild複体 | 幾何重みwは内部−2w。整Serre周期・全冪trace・Smith形により全負内部次数を決定。HH²は自由11方向と2/3/7捩れ6/3/1方向で、係数側の全接方向と抽象的に一致。自由11重みにはHH³も存在。自然な接比較は全Zで同型（別の切断加群による証明）、古典的形式gauge比較は別の定理で証明、§3 |
 | 標識MF族と整数上の一次比較射 | 普遍21係数族上の十二個のrank16対象、中央Homと積、strict dg formality、係数接複体からHochschild複体への明示的chain mapを構成。重み6ではdγ=7κ。全自由・捩れ接成分の単元性を証明済み、§3 |
-| 全座標群のstrictなdg持上げ・降下 | x0を固定する斉次座標変換σに対し、Tσ=1+Qσε0を整数上で構成。σD(W)=TσD(σW)Tσ⁻¹と両順序のcocycleを証明し、全Gの作用は標識冪等元・合成・基底変換を保つ。一次化はid−tγ。最小模型へのhomotopy類上の比較は別の命題で構成。全生成性、全族HMSとは区別する、§3 |
+| 全座標群のstrictなdg持上げ・降下 | Tσ=1+Qσε0による全Gの持上げ、両順序のcocycleと一次化id−tγを保持。x0↦s x0と第四exterior generatorのs倍によるS_sを加え、全係数族のdg模型はG⋊Gmに厳密降下する。最小模型上ではhomotopy類上の同変比較関手を得る。raw gauge上のstrict群作用や全族HMSとは区別する、§3 |
 | 重み6の長方形部分圏での検出障害 | 十二頂点の真の長方形I×Jでは、内部−12のHH²は任意の可換基底環で零。整数Serre周期と有限初期値から全二項模型を決定した。全十二対象でのκは非零と証明、両軸の全添字を含む非長方形への制限は未決定、§3 |
-| 自然な接比較と全Artin形式groupoid | 全42次数シフトの剰余体安定化と、任意Artin局所基底上の切断加群の全Homを計算。x0を固定するgraded環とfiltered affine環を復元し、座標変換を忠実に検出する。全Zの自然接擬同型とsmall extensionでの射の持上げから、係数・座標群とhomotopy gaugeのgroupoid同値を証明。混標数を含む。主稿§3、thm:ams-artin-groupoid-equivalence。全非形式族・相対Orlovは未完。 |
+| 自然な接比較と全Artin形式groupoid | 全42 twist・切断加群の全Hom・graded/filtered環復元から、自然整数接擬同型と全Artin局所Z基底でのhomotopy gauge groupoid同値を証明。正係数s作用でr_sはB上1・DB[-2]上s⁻¹。全単元sを許すf1=r_sのscaled groupoidとも同値であり、復元のx0固定スカラーはt=s⁻¹。thm:ams-artin-groupoid-equivalence / thm:ams-scaled-artin-groupoid。非形式A∞分類・非切断derived moduliは未完。 |
 | 中心慣性と有限arity | 中心の標数2/3/7の慣性群の長さは512/81/7、高さは2/2/1。標数2・3では非可換だがLie代数は可換、標数7はα7。他の標数は自明。m^N=0のArtin基底ではarity≤84(N−1)+2の代表を選べる。prop:ams-central-wild-stabilizers / cor:ams-finite-arity-artin。上界の最適性は未主張。 |
+| 全係数族の相対perfect window | 任意Noether可換基底と任意21係数についてPerf C(W)≃Perf X_W、X_Wはweighted Proj stack。O(1),…,O(42)が生成し、切断加群windowと有限Čech模型によってdg Morita同値・任意の導来基底変換を証明。thm:ams-relative-perfect-window。全Dsg・coarse・解消の圏への拡張ではない。 |
+| 原始adjunction・Serre trace・標構 | Čech逆単項式の係数一の対から原始生成元ξ_Wと∫ξ_W=1を得る。binary trace τの対はunimodular。形式的最小模型の幾何Serre traceはu(c)τで、完全性・Gm同変性・正重みから中央符号を合わせてu(c)=1。共変trace直線のcharacterは+1、標構付きscaled groupoidは元のG-only groupoidに戻る。prop:ams-primitive-serre-trace / cor:ams-binary-trace-framing。全族proper S¹-cyclic functional・strict cyclic模型は未構成。 |
 
 全混合環の生成定理は、巨大な標数7の関係核I7を計算する前に得られる。30868は添字付き候補族の個数であり、最小生成元数ではない。重み608とA83=Rは上界である。trace源による30926候補・644/88も独立な方法として保持する。K/Tの437/467関係は完全な入力表示であり、その最小化が328/358関係である。pure-gの211局所関係は根次数24以下の完全窓である。全関係次数110は構造証明による最適上界であり、全係数の計算ではない。正規化65元とその全係数は指定済みだが、R^g・C_g双方の全関係係数と最小関係本数は未計算。pure-gの24式は一根係数環のHilbertイデアルであってR^gの定義関係ではない。315加群生成元、313有限候補、最小105代数生成元も区別する。
 
@@ -111,7 +113,7 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 全負内部次数の整数HH模型は、Guccione–Guccione Theorem3.2とGroth–Šťovíček Cor5.20/Rem5.21/Thm7.7/Rem7.8を一次本文で照合し、整Serre周期・全冪trace・Smith形で証明した。有限窓の外挿や巡回群の平均化は用いない。真の長方形部分圏の内部−12二項模型にも本文の構造証明と有限初期値の厳密検算がある。これらの消滅を、十二対象全体での比較類の非零性の証明とはしない。全族HMSは未証明であり、網羅的新規性調査も残る。古典的形式gauge比較は下記の独立した証明による。自然な接比較の同型性は新しい切断加群の論証による。
 
-中央MFのHom・積・formalityとκ/γのchain-map恒等式には本文の証明と独立点検がある。全144対象対・二twistの有限Hom窓と48個のClifford恒等式も厳密検算した。全次数のHom消滅は単項式区間と合同条件、formalityは補助重みの純粋切断による。Ueda Hyperplane Theorem1.1のx0²仮定、Markl Theorem5とnon-unital規約を一次本文で照合した。中央formalityはstrict dg zigzag、形式族transferは強い収縮による単位保持を用いる。相対Orlov・全生成性は未証明。比較射の各成分の単元性は切断加群の論証によって別途証明した。
+中央MFのHom・積・formalityとκ/γのchain-map恒等式には本文の証明と独立点検がある。全144対象対・二twistの有限Hom窓と48個のClifford恒等式も厳密検算した。全次数のHom消滅は単項式区間と合同条件、formalityは補助重みの純粋切断による。Ueda Hyperplane Theorem1.1のx0²仮定、Markl Theorem5とnon-unital規約を一次本文で照合した。中央formalityはstrict dg zigzag、形式族transferは強い収縮による単位保持を用いる。weighted Proj stackに対する相対perfect windowと十二対象の生成性は独立した定理で証明した。全特異圏・coarse scheme・K3解消との同定ではない。比較射の各成分の単元性は切断加群の論証によって別途証明した。
 
 全Gの有限座標変換の持上げはClifford関係から直接証明した。Koszul factorizationの基本操作はRasmussen §3.3の既知手法を背景とし、本稿の任意基底への適用・周期的grading・厳密cocycleは本文で証明する。具体的応用の網羅的新規性確認は未完である。Nσ²=0と、異なる変換に対するNσ·σ(Nτ)=σ(Nτ)·Nσ=0を用い、共役式の二次項の相殺とcocycleを整数上で確認する。degree/twist、変換の合成順序、非対角Homのsource/target、一次化の符号を独立点検した。この構造証明は任意の可換基底に有効であり、基底変換後の有限例の検算だけを根拠としない。普遍dg族の降下と、選んだ最小模型へのhomotopy類上の比較関手を構成済み。後者をhomotopyで割る前のstrictな群作用と混同しない。
 
@@ -119,9 +121,11 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 現行の自然接比較・全Artin切断加群・graded環復元・形式groupoid同値は、証明を本文へ統合し、担当を分けた独立の論理点検を行った。coneのgrading、非正則基底でのMF完全忠実性、作用差Koszul分解、二段階Verdier直交性、剛直対象の持上げ、復元写像の選択非依存性、bar homotopy端点持上げの両向きの符号、small extensionでのHH²/HH¹補正を確認した。一般手法の一次資料としてBergh–Jorgensen Theorem3.4、Chen Theorem2.1、Markl Remark4/Theorem5、Polishchuk §4.1/Lemma4.5.2を照合した。第三者査読、形式証明器、網羅的新規性確認は未実施。
 
-`verify_e12_tangent_reconstruction.py` の18符号付きcone・CRTの42残余・Q/F2/F3/F5/F7/F11のTjurina単項式比較は独立再実行でPASS。新しい `verify_e12_central_stabilizers.py` は変換後方程式の全21係数idealを独立に生成し、p2/3/7の提示idealとの両包含とreduced Gröbner基底の一致を確認した。p5/11の自明性、長さ・接次元・Frobenius高さ、非可換なD値点と可換Lie bracketもPASS。これは有限多項式検算であり、圏論的証明・無限arityの恒等式の形式検証ではない。既存の不変式・大規模格子計算は今回再実行していない。
+`verify_e12_tangent_reconstruction.py` の18符号付きcone・CRTの42残余・Q/F2/F3/F5/F7/F11のTjurina単項式比較と、`verify_e12_central_stabilizers.py` の全21係数ideal・p2/3/7のGröbner基底・長さ・高さ・非可換性には既存の独立PASSがある。今回の新検算 `verify_e12_weighted_trace.py` は21係数方向・10群パラメータの重み、十二MFのトーラス共役、63本のpathと双対の係数一pairing、原始traceとcharacterを厳密に確認しPASSした。これは有限の行列・多項式検算であり、相対windowの生成性・dg Morita同値・Serre双対・全族cyclic enhancementの形式検証ではない。既存の不変式・大規模格子計算は今回再実行していない。
 
-現行v0.25は利用可能なTeX runtime上のLuaLaTeX・latexmkで237ページへ組版し、終了コード0を確認した。警告、未定義参照、overfull/underfullは各0。452 labelと59文献キーに重複・未解決参照はなく、全input先も存在する。表紙と形式groupoid・中心慣性の本文（PDF pp.1,51,52,54）を表示確認した。PDFとSyncTeXはbuild/へ生成し、PDFのSHA-256は `26f88fbb35515d76d3e84070bcf66d63cf58944d4cea3e4af968e13a0df4a4b9`。標準lualatex formatが未生成の環境では利用可能なTeX runtimeを用い、通常の再生成にはLuaLaTeX・latexmk・日本語TeX/font環境を用いる。
+相対perfect windowは、局所コホモロジーの負次数性、四十二直線束の生成、Tate安定化、dg singularity quotientへの周期tailと有限Čech模型による導来基底変換を本文で証明した。Hall–Rydhのcompact/perfect・生成性の一次資料と、Bergh–Jorgensen/Chenの完全忠実性を照合した。MF cokernelの直接sheafificationや、非有界Hom複体の項別自由性だけに基づくK-flat性は使わない。重み作用とSerre traceの符号・characterも担当を分けて点検した。原始adjunction・binary Serre traceの比較と、原始Betti格子・Frobenius・proper S¹-equivariant cyclic functionalの構成を区別する。
+
+現行v0.26をLuaLaTeX・latexmkで再組版し、246頁のPDFとSyncTeXを生成した。最終ログでは警告・未解決参照・overfull・underfullは各0件。全465 labelと62文献の参照に欠落・重複はなく、表紙・新しい相対perfect window定理・Serre traceの証明を表示確認した。PDFのSHA-256は `761cf3dbefc94d680b41a5fa3df06d55a0c90e1659442319fbfee9172a849066`。PDFとSyncTeXはbuild/へ生成する。通常の再生成にはLuaLaTeX・latexmk・日本語TeX/font環境を用い、標準lualatex formatが未生成の実行環境では利用可能なTeX runtimeを使用する。
 
 
 ## 再現
@@ -136,6 +140,7 @@ python scripts/verify_e12_central_mf.py
 python scripts/verify_e12_ks_map.py
 python scripts/verify_e12_tangent_reconstruction.py
 python scripts/verify_e12_central_stabilizers.py
+python scripts/verify_e12_weighted_trace.py
 ```
 
 境界検算はSymPyを使い、短いWeierstrass係数変換の両方向、PF–Ramanujanの記号恒等式、重み18の飽和係数と指数5、普遍境界の中心化係数、Q30の整数係数・平行移動不変性とc6Δ²の明示持上げ、q_Eと逆級数の4次まで、K_+の障害、九関係の代入・三syzygy・最小性を支える二次初期形を確認する。全次数像と九関係の完全性、最小性、深さは本文の構造証明による。境界検算には既存の独立再実行のPASSがあり、今回このスクリプト全体を再実行していない。
@@ -331,4 +336,4 @@ LuaLaTeX・LuaTeX-ja・mathrsfs・latexmkを用意し、ルートで次を実行
 latexmk
 ```
 
-PDFとSyncTeXは build/ に出力する。現行v0.25の組版・表示の確認状態は上の「現行原稿の論理・組版確認」を参照する。通常の完全なTeX Live環境では同梱設定で再生成できる。この実行環境では不足するTeX資産・formatを補う必要がある。論証と一次文献の適用、厳密計算、組版・参照・表示確認、保存は別々に扱う。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。
+PDFとSyncTeXは build/ に出力する。現行v0.26の組版・表示の確認状態は上の「現行原稿の論理・組版確認」を参照する。通常の完全なTeX Live環境では同梱設定で再生成できる。この実行環境では不足するTeX資産・formatを補う必要がある。論証と一次文献の適用、厳密計算、組版・参照・表示確認、保存は別々に扱う。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。

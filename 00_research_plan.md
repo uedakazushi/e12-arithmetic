@@ -1,6 +1,6 @@
 # 現行研究方針
 
-2026-12-12 / v0.25
+2026-12-12 / v0.26
 
 ## 研究固有の目標と達成基準
 
@@ -12,14 +12,14 @@
 
 | 公表の核 | 現行の到達点 | 証明・限界 |
 | --- | --- | --- |
-| 算術的HMSの現在の射程 | GHHPSの整数形式mirror mapと、MPCSのlcm=6から得る標数≠2,3のNovikov体上stack版HMS。GS25・Tu24によりsmallなHodge平坦座標との比較の旧基礎論条件も充足 | 主稿§3。既知定理の適用であり新HMS定理ではない。全整数VSHS・相対生成性・解消schemeの全族比較は未完 |
+| 算術的HMSの現在の射程 | GHHPSの整数形式mirror mapと、MPCSのlcm=6から得る標数≠2,3のNovikov体上stack版HMS。GS25・Tu24によりsmallなHodge平坦座標との比較の旧基礎論条件も充足 | 主稿§3。既知定理の適用であり新HMS定理ではない。B側のweighted stackの相対Perf生成は下記で確定したが、Fukaya側の相対生成性・全整数VSHS・解消schemeとの全族比較は未完 |
 | 整保型形式の忠実なmirror評価 | GP閉座標でK≥0≅N10。非次数付き評価の核は(C4−1)、商はZ平坦。重み付き評価は全Zで単射、周期τの正冪による正規化後も整かつ単射 | 主稿§3。Z[1/42]ではR/(C4−1)が十変数多項式環。像の全表示・任意の基底変換後の単射性・原始K3 Fourierとの一致は未証明 |
 | 普遍楕円境界の全整数像と最小表示 | 像は B0⊕c6(c4,5Δ,Δ²)B0、B0=Z[c4,Δ]。最小5生成元・9定義関係を決定。余核は重み6のZと重み18のZ/5で、非分解商には重み30のZ/5も現れる | 主稿§3、prop:ams-elliptic-nine-relations。正規化・導手・Proj=P¹_Z、頂点の局所コホモロジーと深さも決定。整数coneの閉頂点の深さはp≠5で2、p5で1、特殊fiberでは1/0。HUの複素境界は既知、網羅的新規性確認とK3 Siegel作用素との同定は未完 |
 | E12中心の全負内部次数Hochschild複体 | 整Serre周期と巡回作用の全冪traceから全負内部次数の二項模型を決定。HH²は自由11、2捩れ6、3捩れ3、7捩れ1方向で係数側の全接方向と一致。各自由方向に整数HH³も伴う | 主稿§3。有限初期値の整数単位消去＋全次数の構造証明。自然な切断接複体の同型を証明。homotopy gauge groupoidの全Artin比較も証明。古典的係数商を非切断の導来変形問題と同一視できない |
-| 整数matrix factorizationと全座標群のdg降下 | 十二個のrank16対象、中央Hom・積・strict dg formality、係数接複体からの整数chain mapを構成。さらに全10次元座標群の整数多項式によるstrict dg持上げ・群法則・降下を証明 | 主稿§3、prop:ams-strict-integral-coordinate-lift。重み6を含む全接方向の単元性を証明。真の長方形部分圏では任意基底上HH²内部−12が零となり、検出できない。最小模型のhomotopy類への移送と群法則は確定。全higher係数の列挙、非形式のalgebraization、相対生成性・Orlov・全族HMSは未完 |
-| 自然な接比較と全Artin変形groupoid | 自然な整数切断接比較は擬同型。任意のArtin局所Z代数上、中央形式係数groupoidと、固定積・十二標識・f1=idの正重み最小A∞構造を相対normalized homotopyで割ったgroupoidは同値 | 主稿§3、thm:ams-artin-groupoid-equivalence。small extensionのHH²/HH¹比較とhomotopy持上げによる完全忠実性を証明。m^N=0ならarity≤84(N−1)+2の係数族代表を選べる。raw gauge、Gmを含む比較、非切断derived moduliとは区別 |
-| 全Artin基底の剛直列と座標環復元 | M_j=R(j)≥0は非Gorenstein基底も含む全Artin環で十二対象から生成され、Homはq=0にR_(j−i)、q=2にdual R_(i−j)、他は零。x0を固定するgraded Rとfiltered affine環を選択に依存せず復元 | 主稿§3。Chenの完全忠実性と相対Koszul双対性を適用。復元はhomotopy類と合成に両立し、座標作用の忠実性を与える。一般の復元で残る対角スカラーtとHodge線・cyclic traceの同定は次課題 |
-| 中心のwild有限慣性 | E12中心のG-stabilizerはp2で長さ512・Lie次元6、p3で長さ81・Lie次元3。両者は高さ2の非可換群schemeだがLie代数は可換。p7ではα7、その他は自明 | 主稿§3、prop:ams-central-wild-stabilizers。全係数idealと群法から決定。schemeとしての切断多項式環表示を群の直積と同一視しない。大域wild locusのétale C7やHodge基底変換差C/Aは別の対象 |
+| 整数matrix factorizationと全座標群のdg降下 | 十二個のrank16対象、中央Hom・積・strict dg formality、整数接chain map、全10次元座標群と係数重みGmの普遍strict dg半直積作用を構成 | 主稿§3、prop:ams-strict-integral-coordinate-lift / prop:ams-full-weight-dg-action。全接方向の単元性、最小模型のhomotopy類への同変移送を証明。真の長方形部分圏ではHH²内部−12が零。非形式のA∞分類、全higher係数展開、全族HMSは未完 |
+| 自然な接比較と全Artin変形groupoid | 自然な整数切断接比較は擬同型。任意のArtin局所Z代数上、中央形式係数groupoidと固定積・十二標識の正重み最小A∞変形のhomotopy groupoidはGm同変に同値。scale sを含む射にも拡張 | 主稿§3、thm:ams-artin-groupoid-equivalence / thm:ams-scaled-artin-groupoid。圏側のlinear partはB上1・DB[-2]上s⁻¹。m^N=0ならarity≤84(N−1)+2の代表。raw gauge、非形式族、非切断derived moduliとは区別 |
+| 全Noether基底のPerf windowとArtin復元 | 任意のNoether可換Dと全21係数でPerf C(W)≃Perf X_W、X_Wはweighted Proj stack。M_j=R(j)≥0のwindowをO(j)へ送り、O(1),…,O(42)が生成する。中央Artin近傍ではgraded Rとfiltered affine環を選択に依存せず復元 | 主稿§3、thm:ams-relative-perfect-window。非Gorenstein・混標数・非形式係数を含み、基底変換に両立。全DsgとDbcohの同値、coarse scheme・K3解消のPerfとの同値ではない |
+| 原始dualizing/Serre直線と中心慣性 | Čech生成元[(x0xyz)⁻¹]への値1の原始Serre traceを全Noether基底で構成し、relative Serre functorは[2]。原始residueとtrace直線の順方向Gm characterは+1、Gはframeを保存。中心G慣性はp2/3で長さ512/81の高さ2・非可換群、p7はα7 | 主稿§3、prop:ams-projective-primitive-trace / prop:ams-central-wild-stabilizers。形式最小模型のbinary traceは中央の符号を一度固定してτ(b,f)=f(1)と一致。S¹-compatibleなproper/right cyclic functionalとstrict cyclic模型は未構成。中心群のLie代数は可換、大域étale C7・C/Aとは別 |
 | 幾何的整保型環 | 全Z・full O⁺の自明characterで R_Z^W=S_Z^G。有限生成・有限表示・正規・平坦。両character直和は R_Z^W[τ252]/(τ252²−F504)、τ252=s252/(4·3²⁰)、F504=−Δ504/(16·3³⁹) | 主稿§9,11。一様Disc14開集合の整数上のK3族、修正済みKM、HMP有限射、全垂直一般点、Clifford/Hodgeによる有限生成。原始cusp・指数格子・(2πi)vのframeを固定し、通常のFourier整数格子とも一致。p2のSO全切断は下記の正規化で扱う |
 | 全整数上の有効記述 | 十一個の明示的な整数seedの42飽和。各重みの整数基底・乗法を有限計算でき、全有限表示を求める飽和算法も停止。重み20の非分解元はZ/(2¹²3⁵7²) | 主稿§9,11。重み≤20の完全格子と分母なし恒等式を確定。古典c4,c6,Δ係数不変式は重み12で指数6だけ不足。最小生成系・全関係係数・具体的停止上界は未計算 |
 | Fourier整数格子と規格化Borcherds積 | 両character・全素数で幾何的整数格子＝通常のFourier整数格子。一つの原始cuspで全level成分を検出し、min Fourier付値＝係数Gauss付値。先頭係数一のΦ252は符号を選べばτ252 | 主稿§11。HMPの既知の整q展開原理、全成分の一致、Betti–de Rham正規化を具体化。有限係数だけの判定上界や十一不変式の展開表は未計算 |
@@ -63,13 +63,17 @@
 
 **全Artinの復元と有限慣性：** R=D[x0,x,y,z]/(W)、M_j=R(j)≥0に対し、非GorensteinなDも含め、全Homはq=0のR_(j−i)とq=2のHom_D(R_(i−j),D)だけである。x0矢を保存するように対象同型を調整すると、その選択に依存しないgraded Rの復元を得る。局所化後のアフィン環の重みfiltrationも保ち、strict座標作用からは元の座標変換を回収する。中心のstabilizerは標数2で長さ512、標数3で長さ81の高さ2・非可換有限群schemeであり、Lie代数は可換である。標数7ではα7、その他の標数では自明。接Lie代数の計算だけでは高さ・群法・非可換性は分からず、全係数idealと合成式の確認が必要である。
 
-**次の核心はGm作用とHodge線：** 一般のgraded復元はx,y,zの先頭係数a,b,cにa^7=b^3=c^2を課し、t=c/(ab)によって(a,b,c)=(t^6,t^14,t^21)となる。従って三角群Gと対角Gmを区別できる。次はこのt、最小演算の有効なgeometric grading、双加群DB[-2]のcyclic trace、幾何的dualizing/Hodge線のcharacterを比較する。具体的には、residue生成元の座標変換と中央の係数一pairingを照合し、全Artin比較がどのHodge frameを運ぶかを証明する。既存のG-only groupoid同値からGm同変性・原始整数Hodge格子の一致を自動推論しない。全higher transfer係数の列挙はこの比較に必要な範囲を選ぶ。
+**全係数族のPerf windowと原始直線：** 任意のNoether可換基底Dと全21係数に対し、十二MFのPerf圏はweighted Proj stack X_WのPerf圏と同値である。M_j=R(j)≥0の局所コホモロジーが負内部次数だけにあることからsheafificationの全Homが同型になり、T_jの次数filtrationとTate安定化でMF側を、四座標Koszul複体とČech計算でstack側を生成する。H²(O)の生成元を[(x0xyz)⁻¹]へ送る連結写像で固定し、その値を1とする原始traceを得る。Serre双対の対は全Noether基底で完全で、[2]がrelative Serre functorとなる。これは全Dsg/Dbcohやcoarse・K3解消の圏を同定する定理ではない。
 
-**比較対象の精密化：** 十一自由方向はHH³にも現れるため、古典的な滑らかな係数商stackとCC[2]を接複体とする非切断の導来変形問題は同値にならない。HH³非零だけで実際の障害写像が非零とは結論しない。形式完備化の全Artin同値から、非形式のalgebraization、相対生成・Orlov、全整数族HMS・Frobenius比較はまだ得ていない。全整数族HMSという元の目標は未完成の長期課題として保持する。
+**Gm同変比較と尺度：** 正係数作用sはW_sc=W_c(sx0,x,y,z)で、圏側ではr_sがB上1・DB[-2]上s⁻¹として作用する。全Artinのhomotopy groupoid同値はこの作用と両立し、任意のs∈D×と中央恒等のσ∈G(D)による射(σ,s)にも拡張する。x0固定のgraded復元で(a,b,c)=(t⁶,t¹⁴,t²¹)と書く場合、同じ正係数作用にはt=s⁻¹が対応する。幾何的引戻しφ_s*Ω_sc=s⁻¹Ω_cに対し、直線の順方向の作用はsである。trace functionalの共変移送もsであり、このprimitiveな代数的直線を同定した。形式最小模型でのbinary traceは中央の符号を一度固定するとτ(b,f)=f(1)に厳密に一致する。比較の比u(c)は単元かつ重み零で、全係数の正重みからu(c)=u(0)=1となる。
+
+**次の核心：** 第一に、このproper Serre traceをS¹-compatibleなright cyclic functionalへ持ち上げる。中央の評価traceを起点とし、normalized cyclic複体の係数・重みごとの障害を、2,3,7で割らずに調べる。ordinaryなSerre双対、S¹不変性、strictly cyclicな最小A∞模型を分ける。第二に、境界μ2/μ3/μ7を持つweighted stackからcoarse/RDP解消のK3圏へ移す核を、既知の局所McKayの完全忠実性から大域化し、本質的全射性と族上の適合を証明する。第三に、形式A∞分類の非形式化ではRees族と正重み帰納を用い、非冪零係数上の転送写像・homotopyの有限性を明示する。普遍dg族のPerf同値だけから非形式最小A∞分類や原始Betti格子・Gauss–Manin・Frobeniusの一致を推論しない。
+
+**比較対象の精密化：** 十一自由方向はHH³にも現れるため、古典的な滑らかな係数商stackとCC[2]を接複体とする非切断の導来変形問題は同値にならない。HH³非零だけで実際の障害写像が非零とは結論しない。普遍係数族でのweighted stackのPerf同値と、全ArtinのGm同変形式分類は確定した。非形式最小A∞分類、全Dsg/Dbcoh比較、解消側の圏、全整数族HMS・Frobenius比較はまだ得ていない。全整数族HMSという元の目標は未完成の長期課題として保持する。
 
 LU (4.12)直後の尺度はinternal=2×geometricである。最小演算にはs^((d−2)/2)、gaugeにはs^((d−1)/2)が全Zで作用し、奇偶だけから標数2の障害は得られない。Hasse形式の奇重みの非持上げという大域的現象はこれとは別である。C/Aの鏡側対応は、変形モジュライ上のHodge線と導来大域切断の比較として定式化する。局所HH²のZ/7、E12中心のα7慣性、大域wild平面のétale C7慣性、大域H¹(W,λ*)[7]を同一視しない。
 
-この課題への再開は主稿§3とノート「HMSとの比較」、特に全Artin groupoid・剛直列の復元・中心慣性から行う。自然接比較、全Gのdg降下、Marklの整数transfer、Chenの相対特異圏への完全忠実性が入力である。既知の完全分解・perturbation・変形帰納の方法と、本稿のE12での自然比較・整数分類・wild群schemeの具体的成果を分け、網羅的新規性確認は未完とする。切断加群、graded復元、homotopy持上げの論証を独立に論理点検したことと、有限検算・全組版・形式証明を区別する。
+この課題への再開は主稿§3とノート「HMSとの比較」、特に普遍Perf window・原始Serre直線・Gm同変形式groupoidから行う。自然接比較、全半直積群のdg作用、Marklの整数transfer、Chenの相対特異圏への完全忠実性、Hall–Rydhのcompact/perfect一般論と明示Čech計算が入力である。既知の完全分解・perturbation・変形帰納の方法と、本稿のE12での自然比較・整数分類・wild群schemeの具体的成果を分け、網羅的新規性確認は未完とする。切断加群、graded復元、homotopy持上げ、普遍window・生成・Serre trace・尺度の論証を独立に論理点検したことと、有限検算・全組版・形式証明を区別する。
 
 再現入口は `verify_e12_ks_map.py`（一次比較と全群の普遍行列恒等式）、`verify_e12_hh_sectors.py --rectangles`（真の長方形での検出不能性の有限入力）、`verify_e12_tangent_reconstruction.py`（cone・42残余・Tjurinaの有限入力）、`verify_e12_central_stabilizers.py`（中心群の係数ideal・群法・長さ）である。実行状態と組版・反映の状態はREADMEを正本とする。これらの計算をgroupoid比較の形式証明としない。全Rの巨大な最小表示やcyclic open–closedの一般基礎論の再構築は前提にしない。
 
@@ -107,7 +111,7 @@ wild平面f=u、g=t7+βtのweighted曲線上で、formal Brauerの高さとsuper
 
 - 全R/R^g/C_gの全関係係数・最小本数、全Rの最小生成数、最小飽和停止段数。pure-gの最小170源と42関係、作用次数93・代数関係次数110は有効な再開入力として保存する。
 - 標数2,3の全K3 locus・準楕円部分・全特殊ファイバーの正規化差。全Zの整切断環・有限生成は証明済みであり、残るのはこれらの幾何と基底変換の構造である。
-- 全整数族HMSの完成。上の具体的比較とは別に、局所McKay核の大域貼合、relative generation、族上の本質的全射性を構成する。小Hodge比較の既知基礎論は利用し、全整数格子・Frobenius・big B-modelの未完の比較を混同しない。
+- 全整数族HMSの完成。B側weighted stackのPerf生成は確定したが、局所McKay核の大域貼合、Fukaya側のrelative generation、解消側との族上の本質的全射性を構成する。小Hodge比較の既知基礎論は利用し、全整数格子・Frobenius・big B-modelの未完の比較を混同しない。
 
 ## 公表単位と再開方法
 

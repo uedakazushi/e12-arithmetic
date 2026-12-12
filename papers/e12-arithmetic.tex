@@ -20,7 +20,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の整Hodge環と標数七の不変式}
-\author{}\date{2026年12月12日\quad v0.25}
+\author{}\date{2026年12月12日\quad v0.26}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -95,6 +95,13 @@ $\mathbf Z[A_6]\otimes\mathbf Z[A_2]$のdegree two自明拡大と同定する。
 高さ二の非可換有限群schemeであり、そのLie代数は可換である。
 極大idealの$N$乗が零であるArtin基底では、
 arityが$84(N-1)+2$以下の最小模型を選べる。
+さらに任意のNoether可換基底上の全二十一係数族について、
+十二対象の生成するperfect圏をweighted Proj stackのperfect圏と同定する。
+四十二個の直線束による生成と次数付き局所コホモロジーを用い、
+相対Serre双対のtraceを係数一で規格化する。
+全重みトーラスを含む形式比較は同変であり、
+原始dualizing直線と最小模型のbinary trace直線は整数上で一致する。
+この結論は円周作用と両立するCalabi--Yau構造や、K3解消の圏との同値とは区別する。
 基本周期によるframe変更は全整数上で整であり、
 楕円境界への自然な制限は全重みで古典的な整数モジュラー形式を与える。
 その像は$\mathbf Z[c_4,\Delta]\oplus
@@ -162,7 +169,7 @@ Koszul factorizationの基底変換は既知の手法
 系\ref{cor:ams-formal-versality}で古典的な正重み最小変形のversalityを得る。
 補題\ref{lem:ams-rigid-truncations}は、Bergh--Jorgensenの完全分解への埋込みと
 Chenの相対特異圏への完全忠実性\cite{BerghJorgensenMF,ChenRelativeSingularity}を用い、
-非GorensteinなArtin基底を含む切断加群の全Homを計算する。
+非GorensteinなNoether基底を含む切断加群の全Homを計算する。
 命題\ref{prop:ams-artin-graded-reconstruction}で復元する次数付き環写像は
 同値の自然同型類だけに依存し、座標群の作用を忠実に検出する。
 定理\ref{thm:ams-artin-groupoid-equivalence}はこの復元とsmall extension帰納を組み合わせ、
@@ -175,7 +182,21 @@ Hochschild cohomologyによる変形・同値の逐次比較も既知の方法
 命題\ref{prop:ams-central-wild-stabilizers}と
 系\ref{cor:ams-central-categorical-inertia}は、この比較で得る中心慣性を
 群schemeとして具体的に記述する。
-全非形式基底、相対Orlov、全整数族HMS、Hodge線の比較は未解決である。
+定理\ref{thm:ams-scaled-artin-groupoid}は重みトーラスを含む形式比較を与える。
+定理\ref{thm:ams-relative-perfect-window}では、任意のNoether可換基底と全二十一係数に対し、
+十二matrix factorizationが生成する圏とweighted Proj stackのperfect圏との
+Morita同値を構成する。これは\cite[Theorem~4.1]{LU}の標数零の生成論を背景とし、
+切断加群のwindowと有限\v{C}ech模型で、基底の正則性を使わずに比較するものである。
+Orlov型の一般化\cite{BurkeStevensonGraded}にはdegree zero環の有限大域次元という仮定がある。
+本稿は全特異圏・全有界導来圏の同値を主張せず、指定したrelative perfect部分に限定する。
+weighted stackのcompact性は\cite[Lemma~4.4, Remark~4.6]{HallRydhPerfect}を用い、
+生成元と相対Serre対は整数上の明示的\v{C}ech計算で決定する。
+命題\ref{prop:ams-primitive-serre-trace}により、正重み形式族の幾何的Serre traceは、
+中央の符号を一度合わせれば最小模型の係数一のbinary traceと厳密に一致する。
+properな圏の円周不変traceとsmoothな圏のnegative cyclic類は異なる追加構造である
+\cite[Definitions~1.2, 1.5]{BravDyckerhoffRelative}。
+全族の円周不変な持上げ、非形式の最小模型モジュライ分類、
+coarse模型・K3解消の圏への比較、全整数族HMS・原始Betti格子・Frobeniusは未解決である。
 $HH^3$が既に標数零でも非零となるため、比較するmoduli問題の切断を明示する。
 命題\ref{prop:ams-period-normalized-evaluation}は、周期によるframe変更後も
 整性と重み付き評価の単射性が保たれることを示す。
@@ -2994,13 +3015,15 @@ $T_\sigma^{-1}(f+t v(f))T_\sigma
 
 \begin{remark}[dg降下と最小模型での比較の範囲]
 この命題は全二十一係数族に対する標識dg模型の厳密な群作用・降下を与える。
-ここでの群は十次元群$\mathbf G$であり、別の拡大縮小トーラスは含めない。
+ここでの群は十次元群$\mathbf G$である。重みトーラスを含む拡張は
+命題\ref{prop:ams-full-weight-dg-action}で構成する。
 異なる係数の全てを同一視する自明化ではなく、座標変換で結ばれた二つの族を比較している。
 最小$A_\infty$模型へ固定した収縮で移した写像について、
 具体的なhigher成分とcoherenceを記述・検証したこととは区別する。
 また、重み六の$\kappa(\varphi_6)$の$\mathbf Z/7$上の非零性、
 他の接成分の単元性、形式変形groupoidの同値、
-相対生成性や全整数族HMSは、この厳密な群作用だけからは従わない。
+weighted stackの相対perfect生成は定理\ref{thm:ams-relative-perfect-window}で別途示す。
+全整数族HMSは、この厳密な群作用だけからは従わない。
 \end{remark}
 
 \paragraph{整数行列恒等式の再現.}
@@ -3168,8 +3191,9 @@ full部分圏へのHochschild制限chain mapを得る。
 \label{rem:ams-central-mf-comparison-scope}
 以上は、中央の標識対象、全次数のHom格子、その積とformality、
 係数商の接複体からの整数chain map、および全座標群による厳密なdg降下を構成したものである。
-標識対象が整数上の全圏を生成すること、
-相対Orlov同値、K3族のperfect圏との同定は使っていない。
+この構成の段階では生成性を使っていない。十二対象の生成部分とweighted Proj stackの
+perfect圏との同値は定理\ref{thm:ams-relative-perfect-window}で証明する。
+coarse模型やK3解消のperfect圏との同定は別の課題である。
 dg模型上の群作用は構成済みであるが、選択した最小$A_\infty$模型で
 その具体的なhigher成分とcoherenceを計算したとはしていない。
 
@@ -3211,6 +3235,8 @@ classicalまたは切断した変形問題の比較と、
 
 \input{sections/ams-tangent}
 \input{sections/ams-formal-groupoid}
+\input{sections/ams-equivariant}
+\input{sections/ams-perfect-window}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -16785,6 +16811,30 @@ arXiv:math/0401007v3 (2009).
 \url{https://arxiv.org/abs/math/0401007v3}.
 確認箇所：Introduction, Theorem~5, \S5のnon-unital規約、\S6。
 strict unitの保持は本文の強い収縮による直接確認を併用する。
+
+\bibitem[HR17]{HallRydhPerfect}
+Jack Hall and David Rydh,
+\emph{Perfect complexes on algebraic stacks},
+Compositio Mathematica \textbf{153} (2017), 2318--2367.
+\url{https://doi.org/10.1112/S0010437X17007394}.
+\url{https://arxiv.org/abs/1405.1887v3}.
+確認箇所：Lemma~4.4, Remark~4.6。有限\v{C}ech計算でconcentrated性を確認して用いる。
+
+\bibitem[BS15]{BurkeStevensonGraded}
+Jesse Burke and Greg Stevenson,
+\emph{The derived category of a graded Gorenstein ring},
+arXiv:1507.00830v1 (2015).
+\url{https://arxiv.org/abs/1507.00830}.
+確認箇所：AbstractとIntroductionのdegree zero環の有限大域次元の仮定。
+本稿の非正則基底上のperfect-window比較は本文で直接証明する。
+
+\bibitem[BD16]{BravDyckerhoffRelative}
+Christopher Brav and Tobias Dyckerhoff,
+\emph{Relative Calabi--Yau structures},
+arXiv:1606.00619v1 (2016).
+\url{https://arxiv.org/abs/1606.00619}.
+確認箇所：Definitions~1.2, 1.5と\S\S3.1--3.2。
+同論文の一般理論は体上であり、本稿の整数Serre対の証明へ無条件に適用しない。
 
 \end{thebibliography}
 \end{document}

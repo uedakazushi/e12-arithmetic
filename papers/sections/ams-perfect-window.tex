@@ -1,0 +1,414 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{相対perfect windowと原始Serre直線}
+\label{subsec:ams-relative-perfect-window}
+
+ここでは中央の形式近傍に限定せず、任意のNoether可換基底と
+二十一係数族の全ての特殊化を扱う。
+比較対象はweighted projective stackのperfect圏であり、
+全特異圏、coarse scheme、または最小解消の導来圏ではない。
+
+\begin{lemma}[次数付き\v{C}ech計算と原始な積分]
+\label{lem:ams-projective-cech-duality}
+$D$をNoether可換環、$P=D[x_0,x,y,z]$、$R=P/(W)$とし、
+重みを$(1,6,14,21)$、$\deg W=42$とする。
+ここで$W$は本稿の二十一係数族の任意の特殊化である。
+$\mathfrak n=(x_0,x,y,z)$および
+\[
+ \mathcal X_W=[(\operatorname{Spec}R\setminus V(\mathfrak n))/\mathbb G_{\mathrm m}]
+\]
+とおく。この商に用いる$\mathbb G_{\mathrm m}$は斉次環のgrading torusであり、
+係数の重み作用とは区別する。
+任意の整数$n$に対して
+\[
+ H^q(\mathcal X_W,\mathcal O(n))=
+ \begin{cases}
+ R_n&q=0,\\
+ \operatorname{Hom}_D(R_{-n},D)&q=2,\\
+ 0&q\ne0,2
+ \end{cases}
+\]
+となる。これらの同定は積と任意のNoether基底変換に両立する。
+特に$H^2(\mathcal X_W,\mathcal O)$は原始な生成元$\xi_W$を持ち、
+\[
+ \int_W:H^2(\mathcal X_W,\mathcal O)\longrightarrow D,
+ \qquad \int_W\xi_W=1
+\]
+と規格化できる。この規格化に$2,3,7,42$による除算はない。
+\end{lemma}
+\begin{proof}
+四つの標準開部分およびそれらの交叉は
+$[\operatorname{Spec}R[x_I^{-1}]/\mathbb G_{\mathrm m}]$である。
+その準連接層の切断を取る操作はgraded加群の次数零成分への射影なので完全である。
+従って通常の四変数の\v{C}ech複体の斉次成分が上記コホモロジーを計算する。
+
+$P$の局所コホモロジーは次数四だけにあり、
+$H^4_{\mathfrak n}(P)$は全指数が厳密に負の逆単項式を$D$基底に持つ。
+積の中の$(x_0xyz)^{-1}$の係数を取る写像は完全な対
+\[
+ P_l\otimes_DH^4_{\mathfrak n}(P)_{-42-l}\longrightarrow D
+\]
+を与える。
+$W$は$z$についてmonicなので、各$R_l$は有限自由な$D$加群である。
+従って
+\[
+ 0\longrightarrow P(-42)\xrightarrow{W}P\longrightarrow R\longrightarrow0
+\]
+は各次数で$D$加群として分裂する。
+上の係数対に関して双対化し、局所コホモロジーの長完全列と比較すると
+\[
+ H^q_{\mathfrak n}(R)=0\quad(q\ne3),\qquad
+ H^3_{\mathfrak n}(R)_d=\operatorname{Hom}_D(R_{-d},D)
+\]
+をgraded $R$加群として得る。
+\v{C}echの局所化三角から主張した層コホモロジーが従う。
+$\xi_W$は連結写像により
+$H^4_{\mathfrak n}(P(-42))_0$の
+$[(x_0xyz)^{-1}]$へ移る元とする。
+全ての同定は有限自由加群の分裂完全列と係数一の対から得られるため、
+任意の基底変換と両立する。
+\end{proof}
+
+\begin{lemma}[四十二個の直線束による生成]
+\label{lem:ams-projective-line-generation}
+前補題の$\mathcal X_W$について
+\[
+ \operatorname{Perf}(\mathcal X_W)
+  =\operatorname{thick}\{\mathcal O(1),\ldots,\mathcal O(42)\}
+\]
+である。これは標数二・三・七でも成立する。
+\end{lemma}
+\begin{proof}
+同じ有限\v{C}ech被覆から、$\mathrm R\Gamma(\mathcal X_W,-)$は直和と可換し、
+準連接層上で有限コホモロジー次元を持つ。
+従って全てのperfect対象はcompactである
+\cite[Lemma~4.4, Remark~4.6]{HallRydhPerfect}。
+
+$U=\operatorname{Spec}R\setminus V(\mathfrak n)$、
+$p:U\to\mathcal X_W$をgrading torusのtorsorとする。
+全ての$n\in\mathbf Z$について
+$\mathrm R\operatorname{Hom}(\mathcal O(n),F)=0$ならば、
+$p_*\mathcal O_U=\bigoplus_n\mathcal O(n)$と射影公式により
+$\mathrm R\Gamma(U,p^*F)=0$である。
+準アフィン$U$では導来大域切断は保守的である。
+実際、$U\hookrightarrow\operatorname{Spec}R$への導来順像を取り、
+アフィン上での消滅を確認した後、$U$へ制限すればよい。
+従って$p^*F=0$、さらに忠実平坦降下から$F=0$であり、全twistはcompact生成系をなす。
+
+四座標は$\mathcal X_W$上で共通零点を持たないので、
+そのKoszul複体
+\[
+ 0\longrightarrow\mathcal O(n-42)\longrightarrow
+ \bigoplus_\nu\mathcal O(n-42+w_\nu)\longrightarrow\cdots
+ \longrightarrow\bigoplus_\nu\mathcal O(n-w_\nu)
+ \longrightarrow\mathcal O(n)\longrightarrow0
+\]
+は完全である。
+これを上向き・下向きに帰納して、全twistが
+$\mathcal O(1),\ldots,\mathcal O(42)$のthick閉包に入ることを得る。
+compact生成系のthick閉包はcompact対象全体なので結論が従う。
+この議論は$\mu_p$の\'etale性を仮定せず、coarse schemeのtwistも使用しない。
+\end{proof}
+
+\begin{theorem}[全係数族の相対perfect window]
+\label{thm:ams-relative-perfect-window}
+$D$を任意のNoether可換環とし、二十一係数を任意に取る。
+十二個のmatrix factorizationのendomorphism dg algebra
+$\mathcal C(W)$について、$D$線型Morita同値
+\[
+ \operatorname{Perf}\mathcal C(W)\simeq
+ \operatorname{Perf}(\mathcal X_W)
+\]
+がある。この同値は剛直列$M_j=R(j)_{\ge0}$を
+$\mathcal O_{\mathcal X_W}(j)$へ対応させ、
+Noether基底間の任意の導来基底変換と両立する。
+\end{theorem}
+\begin{proof}
+$\mathcal W_D$を$\mathrm D^b(\mathrm{gr}R)$の中で
+$M_j$ ($j>0$)が生成する厚い部分圏とする。
+補題\ref{lem:ams-rigid-truncations}の二段階Verdier直交性により、
+局所化$\mathcal W_D\to\mathrm D_{\mathrm{sg}}^{\mathrm{gr}}(R)$は完全忠実である。
+この主張は$D$のGorenstein性を使わず、全graded perfect対象を割る操作と
+二つの直交部分圏への局所化による。
+
+一方、$T_j=R(j)/M_j$に対し、
+補題\ref{lem:ams-projective-cech-duality}と局所コホモロジーの長完全列から
+\[
+ H^q_{\mathfrak n}(M_j)=
+ \begin{cases}
+ T_j&q=1,\\
+ H^3_{\mathfrak n}(R)(j)&q=3,\\
+ 0&q\ne1,3
+ \end{cases}
+\]
+となる。$j>0$なので、両方の非零加群は負の内部次数だけに支持される。
+$M_i$は、各項が有限自由で非負内部次数の生成元だけを持つ
+graded自由分解を持つ。この分解の有限長性は要求しない。
+実際、各syzygyはNoether性により有限生成で、非負次数で生成される自由加群の
+部分加群として負次数成分を持たないため、同じ性質の自由加群で順に被覆できる。
+従って負次数に支持された加群$N$には
+$\mathrm R\operatorname{Hom}_{\mathrm{gr}R}(M_i,N)=0$である。
+上の局所コホモロジーの有限Postnikov列に適用して
+\[
+ \mathrm R\operatorname{Hom}_{\mathrm{gr}R}
+       (M_i,\mathrm R\Gamma_{\mathfrak n}M_j)=0
+\]
+を得る。
+\v{C}ech局所化三角とsheafificationの導来随伴により、自然な射
+\[
+ \mathrm R\operatorname{Hom}_{\mathrm{gr}R}(M_i,M_j)
+ \longrightarrow
+ \mathrm R\operatorname{Hom}_{\mathcal X_W}(\mathcal O(i),\mathcal O(j))
+\]
+は擬同型である。
+従ってsheafificationは$\mathcal W_D$上で完全忠実であり、
+補題\ref{lem:ams-projective-line-generation}により
+$\operatorname{Perf}(\mathcal X_W)$へ本質的全射でもある。
+
+次に特異圏内で$\mathcal W_D$と十二対象の像を比較する。
+$M_j\simeq T_j[-1]$であり、$T_1=D(1)$である。
+$T_j$の部分加群$(T_j)_{\ge-j+1}$は、$1\le r<j$の$D(r)$の有限直和を
+逐次商に持ち、その商$T_j/(T_j)_{\ge-j+1}$は$D(j)$である。
+従って帰納的に全ての$D(j)$ ($j>0$)が$\mathcal W_D$の像に入る。
+剰余体ではなく基底加群$D$自身のTate安定化に対しても
+$[2]=(42)$が成り立つので、全ての整数$r$について$D(r)$が像に入る。
+
+各$\mathcal S_{ij}$は、有限$D$自由加群
+\[
+ Q_{ij}=P/(x_0,x^i,y^j,z)
+       =D[x,y]/(x^i,y^j)
+\]
+の安定化である。ただし全体のcohomological shiftは許す。
+この同定は補題\ref{lem:ams-all-residue-twists}のTate構成と同じである。
+実際、$(x^i,y^j,z,x_0)$は$P$上の正則列であり、
+$W=\sum_\nu a_\nu b_\nu$と書ける。
+そのKoszul分解を$R$へ移した複体のhomologyは
+次数零・一の$Q_{ij}$だけである。
+cycle $\sum_\nu b_\nu e_\nu$はchange of ringsの連結写像で
+$1\in Q_{ij}$へ移るため、次数一の係数一の生成元である。
+divided-power変数を加えてこれを消すと自由Tate分解を得て、
+その二周期部分が$\mathcal S_{ij}$になる。
+$Q_{ij}$の次数filtrationは$D(r)$を逐次商に持つので、
+各$\mathcal S_{ij}$は$\mathcal W_D$の像に属する。
+逆に補題\ref{lem:ams-all-residue-twists}から、全ての$D(r)$の安定化、
+従って全ての$M_j$は十二対象の厚い閉包に属する。
+これで二つの像が一致した。
+
+この議論をdg enhancementにおいて読む。
+matrix factorizationは完全な周期自由分解を与える。
+projective resolutionの十分遠いtail上の写像を用いる特異圏のdg模型では、
+周期分解からtailへの自然な関手がMFからdg特異圏への関手を与える。
+Bergh--Jorgensenの完全忠実性とChenの相対特異圏への完全忠実性
+\cite[Theorem~3.4]{BerghJorgensenMF}\cite[Theorem~2.1]{ChenRelativeSingularity}
+は、全cohomological degreeにおけるHomの同型を与えるので、
+このdg関手はquasi-fully-faithfulである。
+同じく上で使った局所化とsheafificationはdg関手であり、
+全次数で確認した同型はHom複体の擬同型である。
+有限coneと直和因子を閉じると、上記の像の一致から
+\[
+ \operatorname{Perf}\mathcal C(W)
+ \simeq\mathcal W_D
+ \simeq\operatorname{Perf}(\mathcal X_W)
+\]
+というMorita同値のzigzagを得る。
+ここでMFのcokernelを直接sheafifyしているのではなく、
+特異圏内の同じ対象を$\mathcal W_D$へ戻してからsheafifyする。
+
+基底変換については、$\mathrm D^b(\mathrm{gr}R)$全体に任意の
+導来tensorが有界な関手を与えるとは仮定しない。
+使用したwindowは$D$上有限Tor振幅の部分圏に含まれる。
+実際、各$M_j$は$D$-flatであり、MFのcokernelも
+補題\ref{lem:ams-rigid-truncations}のmonic性の議論により$D$-flatである。
+有限cone・shift・直和因子は有限Tor振幅を保つ。
+従って任意のNoether環準同型$D\to D'$に対し、この部分圏では
+導来基底変換を取れ、$M_j$と$\mathcal S_{ij}$は
+$D'$上の同じ式で定義した対象へ移る。
+
+Homの導来基底変換は、直線束間のHomを計算する有限\v{C}ech模型で確認する。
+その各項は$R$の斉次局所化の固定次数成分である。
+$R$は$D$-flatであり、局所化は$D$-flat、固定次数成分はその直和因子なので、
+これは有界な$D$-flat複体である。
+従って通常のtensorが導来tensorを計算し、任意の基底変換後の
+同じ\v{C}ech複体と一致する。
+既に構成した実際のdg同値を通じてこの模型をwindowへ移し、
+四十二生成元から有限coneと直和因子について延長することで、
+両perfect圏のMorita基底変換が一致する。
+MFの非有界Hom複体が項ごとに$D$-freeであるという理由だけで
+$K$-flatとする推論は用いない。
+局所化、sheafification、Koszul・Tate構成はいずれも同じ基底変換と自然に両立するので、
+zigzagの各関手の自然同型として所要の両立性を得る。
+\end{proof}
+
+\begin{remark}[相対windowの射程]
+この定理は普遍係数環$\mathbf Z[c_w]$を含み、係数の冪零性を必要としない。
+一方、全graded特異圏や全matrix factorization圏を
+$\operatorname{Perf}(\mathcal X_W)$と同定するものではない。
+また$\mathcal X_W$が特異なときの$\mathrm D^b\operatorname{Coh}(\mathcal X_W)$、
+coarse schemeおよび最小解消の圏との比較は含まない。
+全非形式係数空間上で任意の最小$A_\infty$構造を分類する定理や、
+全整数族HMSもこのwindow同値だけからは従わない。
+\end{remark}
+
+\begin{proposition}[原始adjunction直線とrelative Serre trace]
+\label{prop:ams-projective-primitive-trace}
+相対adjunction加群
+\[
+ \underline{\operatorname{Ext}}^1_P(R,P(-42))=R
+\]
+の生成元を$\Omega_W$とする。
+その次数零部分は、$\int_W\xi_W=1$の規格化によって
+$H^2(\mathcal X_W,\mathcal O)^\vee$と同定される。
+この同定は整数上原始的で、任意の基底変換と両立する。
+さらに$\operatorname{Perf}(\mathcal X_W)$上で$[2]$はrelative Serre functorとなり、
+そのtraceは$\Omega_W$によって規格化される。
+\end{proposition}
+\begin{proof}
+adjunction加群の表示は、$R$の二項$P$自由分解と
+$\sum w_\nu=42$による。
+前補題の係数対はこのadjunctionを双対化したものであり、
+$\Omega_W$と$\xi_W$の対は一である。
+
+perfect複体のendomorphismのtraceと$\int_W$を合成して、自然な対
+\[
+ \mathrm R\operatorname{Hom}(E,F)\otimes_D^{\mathrm L}
+ \mathrm R\operatorname{Hom}(F,E[2])\longrightarrow D
+\]
+を作る。
+$E=\mathcal O(i),F=\mathcal O(j)$では、これは
+$R_{j-i}$とその$D$双対の係数一の評価対であり、完全である。
+有限cone・shift・直和因子を取る操作に関して完全性は保たれるので、
+前補題の生成性により全てのperfect対象の対について完全である。
+同時に全Hom複体が$D$上perfectであることも得る。
+従って$[2]$が主張したrelative Serre functorを与える。
+この議論は、negative cyclic liftやstrictly cyclicな最小模型を構成したという主張ではない。
+\end{proof}
+
+\begin{proposition}[原始直線の座標character]
+\label{prop:ams-dualizing-coordinate-character}
+正重みの係数作用を$(s\cdot c)_w=s^wc_w$とする。
+対応する同型$\phi_s:\mathcal X_W\to\mathcal X_{s\cdot W}$は
+$(x,y,z)\mapsto(s^6x,s^{14}y,s^{21}z)$であり、
+\[
+ \phi_s^*\Omega_{s\cdot W}=s^{-1}\Omega_W.
+\]
+従って引戻しの逆による直線の順方向の同変ファイバー作用はcharacter $s$である。
+三角群$\mathbf G$はこの原始直線のframeを保存する。
+
+より一般に、$x_0$を固定する復元された多項式同型$\gamma$が
+$\gamma(W)=t^{42}W'$、先頭係数$(t^6,t^{14},t^{21})$を持つならば、
+対応する$\psi_\gamma:\mathcal X_{W'}\to\mathcal X_W$は
+\[
+ \psi_\gamma^*\Omega_W=t^{-1}\Omega_{W'}
+\]
+を満たす。
+\end{proposition}
+\begin{proof}
+各係数の重みは$x_0$の指数なので
+\[
+ W_{s\cdot c}(x_0,x,y,z)
+  =W_c(sx_0,x,y,z)
+  =s^{42}W_c(x_0,s^{-6}x,s^{-14}y,s^{-21}z)
+\]
+である。
+$x_0=1$上のadjunction frameは
+$\operatorname{Res}(dx\wedge dy\wedge dz/f_W)$であり、
+$\phi_s$のJacobianは$s^{41}$、方程式の倍率は$s^{42}$である。
+従って比は$s^{-1}$となる。
+一般の$\gamma$も三角形なのでJacobianは$t^{41}$であり、同じ計算を適用できる。
+$\mathbf G$では両倍率が一なのでframeは保存される。
+$x_0$は非零因子であり、adjunction直線は自由なので、
+この等式は$x_0=1$のchartから全体へ延長する。
+小標数では分母の可逆性を仮定した微分形式だけでなく、
+adjunction直線としてこの等式を解釈する。
+\end{proof}
+
+\begin{proposition}[原始binary traceと形式族のSerre規格化]
+\label{prop:ams-primitive-serre-trace}
+$\mathcal A_D=\mathcal B_D\oplus D\mathcal B_D[-2]$に対し
+\[
+ \tau:\mathcal A_D\longrightarrow D[-2],\qquad
+ \tau(b,f)=f(1)
+\]
+とおく。このtraceによる対は整数上unimodularであり、
+degree $-2$の対称なassociative trace全体は自由階数一の$D$加群$D\tau$である。
+補助重み作用$r_s$を$\mathcal B$上恒等、$D\mathcal B[-2]$上$s^{-1}$倍とすると
+\[
+ \tau\circ r_s=s^{-1}\tau.
+\]
+
+定理\ref{thm:ams-relative-perfect-window}に沿って幾何的Serre traceを移す。
+中央の整数同定の共通符号を一度合わせれば、
+homogeneousな整数転送で選んだ形式族の最小模型について、
+そのcohomology上のSerre traceは全てのArtin基底で正確に$\tau$である。
+従って原始adjunction直線とこのbinary trace直線の比較には、
+二・三・七での格子指数は生じない。
+\end{proposition}
+\begin{proof}
+$\mathcal B$のpath基底とその双対基底を使うと、
+$\tau(uv)$の行列は
+\[
+ \begin{pmatrix}0&I_{63}\\I_{63}&0\end{pmatrix}
+\]
+であり、行列式は単元である。
+特に各標識冪等元$e_i$の双対元$e_i^*$について$\tau(e_i^*)=1$となる。
+degree $-2$の線型traceは$D\mathcal B$上の線型写像なので、
+ある$z\in\mathcal B_D$により$\tau_z(f)=f(z)$と書ける。
+対称性$\tau_z(bf)=\tau_z(fb)$は$z\in Z(\mathcal B_D)$と同値である。
+冪等元との可換性から$z=\sum_i z_i e_i$であり、
+各arrowとの可換性から隣接する$z_i$は等しい。
+十二頂点のgridは連結なので$Z(\mathcal B_D)=D\cdot1$となり、
+traceの階数一の主張を得る。$r_s$の公式は定義から従う。
+
+中央の幾何的Serre traceは$u_0\tau$と書ける。
+命題\ref{prop:ams-projective-primitive-trace}の完全性と
+上のunimodularな対から$u_0\in\mathbf Z^\times=\{1,-1\}$である。
+中央の$D\mathcal B$成分の同定の共通符号を、
+Koszul・\v{C}echのorientationと合わせて$u_0=1$に固定する。
+
+普遍的な冪零係数環
+\[
+ S_N=\mathbf Z[c_w]/(c_w)^N
+\]
+上で中央の整数収縮を転送する。
+$S_N$はArtin局所環でなくても係数idealが冪零なので、
+同じhomological perturbationの有限式を使える。
+最小模型のunary積は零、binary積は指定したtrivial extensionの積である。
+幾何的Serre traceをそのcohomologyへ移したものは、
+既に示した階数一の主張により$u(c)\tau$であり、完全性から$u(c)$は単元である。
+
+係数作用$s\cdot c_w=s^wc_w$を$x_0\mapsto sx_0$によって表す。
+windowの関手はこの次数付き環同型と可換し、
+補助重みを保つ収縮からの転送写像の一次成分は$r_s$である。
+対応する幾何的同型を$\psi_s:\mathcal X_{s\cdot W}\to\mathcal X_W$とすると、
+命題\ref{prop:ams-dualizing-coordinate-character}の逆写像の式は
+$\psi_s^*\Omega_W=s\Omega_{s\cdot W}$となる。
+Serre traceの自然性と$\Omega$に関する線型性により
+\[
+ \tau_{s\cdot c}(r_s a)=s^{-1}\tau_c(a)
+\]
+である。$a\in\mathcal A^2$に対して$r_s a=s^{-1}a$なので、
+$\tau_c=u(c)\tau$を代入すると$u(s\cdot c)=u(c)$を得る。
+全ての$c_w$の重みは正であり、$S_N$の重み零部分は$\mathbf Z$だけだから、
+$u(c)=u(0)=1$である。
+$N$と基底変換を動かすことで、全ての形式係数族に対する主張が従う。
+\end{proof}
+
+\begin{remark}[Serre traceとcyclic enhancementの区別]
+上の構成は、perfect圏の導来自然なcomposition・evaluationと
+\v{C}ech積分によるrelative Serre構造を与える。
+従って単なるcharacterの一致に加え、原始な二つの直線と
+形式最小模型のcohomology上のtraceを比較した。
+共変なtrace直線の作用は$\tau\mapsto\tau\circ r_s^{-1}$でcharacter $s$となり、
+adjunction直線の順方向の作用と一致する。
+
+中央の代数では$\tau$をbar length零へ、他のlengthへ零と拡張すれば、
+Hochschild境界のtraceはcommutatorの相殺で零となり、
+Connes作用素はlengthを増やすのでそのtraceも零となる。
+この中央のstrictなcyclic traceは整数上で直接定義できる。
+一方、一般の転送された$\mu^d$が同じbinary pairingに対して
+strictly cyclicであることは示していない。
+移したSerre構造にはhigher bimodule成分が現れ得る。
+proper/right Calabi--Yau構造の$S^1$不変なcyclic functionalと、
+smooth/left Calabi--Yau構造のnegative cyclic classも区別する。
+全係数族のこれらのenhancementや、原始Betti・de Rham整数格子、
+Frobeniusとの比較は本命題の結論に含めない。
+\end{remark}

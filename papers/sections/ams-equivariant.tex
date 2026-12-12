@@ -1,0 +1,189 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{重みトーラスを含む形式比較}
+\label{subsec:ams-equivariant-formal-comparison}
+
+正の係数重みの作用を$s\star c_w=s^w c_w$と書く。
+環自己同型$a_s$を$x_0\mapsto sx_0$、$x,y,z$を固定するものとすると、
+\[
+ a_sW(c)=W(s\star c),\qquad
+ \alpha_s(\sigma)=a_s\sigma a_s^{-1}
+\]
+である。後者は十次元群$\mathbf G$の自己同型であり、
+その十個の座標もそれぞれの正の幾何重みで変換する。
+以下で$s$は任意の基底環の単元であり、平方根を選ばない。
+
+\begin{proposition}[全重み群の厳密なdg作用]
+\label{prop:ams-full-weight-dg-action}
+普遍二十一係数族の標識endomorphism dg代数は、
+$\mathbf G\rtimes_\alpha\mathbb G_{\mathrm m}$に関する厳密な降下データを持つ。
+全ての写像は整数上で定義され、任意の基底変換と両立する。
+トーラスの中央cohomology上の作用は
+\[
+ r_s|_{\mathcal B}=1,\qquad
+ r_s|_{D\mathcal B[-2]}=s^{-1}
+\]
+である。
+\end{proposition}
+\begin{proof}
+各matrix factorizationの第四exterior generatorを$s$倍する
+degree zeroの可逆写像を$U_s$とする。
+従って$U_s\epsilon_0U_s^{-1}=s\epsilon_0$、
+$U_s\iota_0U_s^{-1}=s^{-1}\iota_0$であり、他の三組は変わらない。
+十二対象についてblock diagonalに並べ、
+\[
+ S_s(f)=U_s a_s(f)U_s^{-1}
+\]
+とおく。$W=W_0+x_0V$に対して
+$W(s\star c)=W_0+x_0\,s a_s(V)$であるから、
+\[
+ S_s(D(W))=D(W(s\star c)).
+\]
+従って$S_s:\mathcal C(W)\to\mathcal C(s\star W)$はstrict dg同型であり、
+$S_tS_s=S_{ts}$である。
+
+命題\ref{prop:ams-strict-integral-coordinate-lift}の記法では
+\[
+ Q_{\alpha_s(\sigma)}=s\,a_s(Q_\sigma),\qquad
+ S_s(T_\sigma)=T_{\alpha_s(\sigma)}.
+\]
+よって、係数点も明記して合成すれば
+\[
+ S_sF_\sigma S_s^{-1}=F_{\alpha_s(\sigma)}.
+\]
+これが半直積の群法則を厳密に与える。
+各写像は標識冪等元を保ち、用いた式は$s,s^{-1}$と整数多項式だけからなる。
+中央では$S_s$は補助重み$a$に$s^a$を掛ける作用である。
+命題\ref{prop:ams-central-mf-formality}の純粋性より、
+cohomological degree $q$では$s^{-q/2}$となり、表示した$r_s$を得る。
+\end{proof}
+
+\begin{proposition}[最小模型の比較関手の同変性]
+\label{prop:ams-equivariant-minimal-comparison}
+前小節の強い整数収縮を補助重みごとに選ぶと、
+任意のArtin局所可換$\mathbf Z$代数$D$について$\Theta_D$は
+$\mathbb G_{\mathrm m}(D)$作用と両立する。
+具体的には、$r_s$による共役は
+\[
+ \mu^d\longmapsto s^{(d-2)/2}\mu^d,\qquad
+ f^d\longmapsto s^{(d-1)/2}f^d,\qquad
+ h^d\longmapsto s^{d/2}h^d
+\]
+を与える。最後の式はbar homotopyのTaylor成分である。
+非零となり得る成分では全ての指数が整数であり、
+射のhomotopy zigzag商も保存される。
+\end{proposition}
+\begin{proof}
+中央収縮の$i,p,h$は補助重みを保つので、
+$S_si=ir_s$、$pS_s=r_sp$、$S_sh=hS_s$を満たす。
+摂動、積、写像、homotopyのtransfer式はこの収縮から作られるため、
+$I_W,P_W$と合成比較のhomotopyも同じ意味で同変となる。
+係数idealが冪零なので各arityの式は有限であり、
+この議論は整数上の有限和と合成だけによる。
+$P_WI_W$をarity逆写像で正規化する場合も、逆写像の逐次式は同変性を保つ。
+従って
+\[
+ \mu(s\star W)=r_s\mu(W)(r_s^{-1})^{\otimes\bullet},\qquad
+ \Theta_D(\alpha_s(\sigma))
+   =r_s\Theta_D(\sigma)r_s^{-1}
+\]
+を得る。後式は対応する始点・終点の間の射のhomotopy類の等式である。
+
+次数$q$の元上で$r_s=s^{-q/2}$であるから、degree $k$のTaylor写像を
+共役すると$s^{-k/2}$が掛かる。
+積、写像、bar homotopyのTaylor成分のdegreeはそれぞれ
+$2-d,1-d,-d$なので、表示した三つの式を得る。
+$\mathcal A$は偶数次数に集中するため、積とhomotopyは偶数arity、
+射は奇数arityだけが非零となり得る。
+\end{proof}
+
+\begin{theorem}[スカラーを含む全Artin形式groupoid]
+\label{thm:ams-scaled-artin-groupoid}
+$D$をArtin局所可換$\mathbf Z$代数とする。
+$\mathcal F_W(D)$の射を、
+\[
+ (\sigma,s),\qquad s\in D^\times,\quad
+ \sigma\in\mathbf G(D),\quad \sigma\bmod\mathfrak m_D=1,
+ \qquad W'=\sigma(s\star W)
+\]
+へ拡張する。
+圏側では、同じ対象に対し、linear partがある$r_s$で、higher成分が
+$\mathfrak m_D$値であるstrictly unitalな同型を、
+同じ$\mathfrak m_D$値のnormalized bar homotopy zigzagで割る。
+これら二つのgroupoidは
+\[
+ (\sigma,s)\longmapsto\Theta_D(\sigma)\circ r_s
+\]
+により同値であり、基底変換と両立する。
+左辺の合成は
+\[
+ (\tau,t)\circ(\sigma,s)=(\tau\alpha_t(\sigma),ts)
+\]
+である。
+\end{theorem}
+\begin{proof}
+前命題の同変性によって、表示した対応は合成と両立する。
+本質的全射性は定理\ref{thm:ams-artin-groupoid-equivalence}から従う。
+任意の圏側の射$F$では、そのlinear partから$s$が一意に決まる。
+実際、$D\mathcal B$は正の階数の自由加群なので、$r_s=r_t$なら$s=t$である。
+$F\circ r_s^{-1}$はlinear partが恒等の射となるから、同定理の完全忠実性により
+一意の座標変換$\sigma$のhomotopy類で表される。
+bar homotopyのarity one成分は零であり、homotopyによって$s$は変わらない。
+これで完全忠実性が従う。
+\end{proof}
+
+\begin{remark}[復元されるスカラーとの逆数関係]
+正の係数作用の$s$と、系\ref{cor:ams-reconstructed-triangular-change}の$t$は
+同じ規約ではなく、$t=s^{-1}$である。
+実際、$a_s$による次数付き環写像を$x_0$矢を保存するように標準化すると、
+重み$n$の元$f$は$s^{-n}a_s(f)$へ移る。
+従って$x,y,z$の先頭係数は$s^{-6},s^{-14},s^{-21}$となる。
+幾何的な点の作用では$x_0\mapsto s^{-1}x_0$である。
+\cite[Theorem~4.2の証明]{LU}が$x_0\mapsto\alpha x_0$に対して
+$\operatorname{End}^2$の重みを一と記す規約とは$\alpha=s^{-1}$で対応する。
+またLUのcohomological scalingは$s=u^2$による引戻しであり、
+本定理には$u$や平方根の選択は不要である。
+\end{remark}
+
+\begin{corollary}[重みを含む中心慣性]
+\label{cor:ams-weighted-central-inertia}
+体$k$上の中央最小構造の、前定理で拡張した形式的慣性は
+$H_k\rtimes\mathbb G_{\mathrm m}$である。
+標数二の$H_k$の残存座標
+$(\sigma_0,\sigma_1,\tau_0,\tau_1,\tau_2,\tau_3)$の重みは
+$(7,1,21,15,9,3)$、標数三の$(\rho_0,\rho_1,\rho_2)$の重みは
+$(14,8,2)$、標数七の$r$の重みは六である。
+\end{corollary}
+\begin{proof}
+中央係数点は全トーラスで固定される。
+定理\ref{thm:ams-scaled-artin-groupoid}と
+命題\ref{prop:ams-central-wild-stabilizers}を適用し、
+各群パラメータの$x_0$冪を読めばよい。
+消去式も斉次であり、例えば標数二の$r=\tau_3^2$は重み六、
+標数三の$r=-\rho_2^3$も重み六である。
+\end{proof}
+
+\begin{corollary}[binary traceの標構によるトーラスの除去]
+\label{cor:ams-binary-trace-framing}
+前定理の圏側で、固定した整数trace
+$\operatorname{tr}(b,f)=f(1)$をlinear partが保存するという条件を追加すると、
+定理\ref{thm:ams-artin-groupoid-equivalence}の$\mathbf G$だけのgroupoidを得る。
+trace直線を共変に運ぶ規約では、その$\mathbb G_{\mathrm m}$-characterは一である。
+この主張は標数二も含み、余分な$\mu_2$を残さない。
+\end{corollary}
+\begin{proof}
+拡大した射のlinear partは$r_s$であり、
+$\operatorname{tr}\circ r_s=s^{-1}\operatorname{tr}$である。
+traceは各頂点の双対基底元に一を取るので、保存条件は$s=1$と同値である。
+共変な直線の移送は
+$\operatorname{tr}\mapsto\operatorname{tr}\circ r_s^{-1}
+ =s\operatorname{tr}$である。
+これはbinary pairingの標構についての主張であり、
+全higher演算のcyclic性やnegative cyclic classの選択を仮定していない。
+\end{proof}
+
+\begin{remark}[ここでの同変比較の射程]
+普遍dg族の厳密な半直積作用と、中央形式近傍の最小模型の同変比較を得た。
+これだけから、非形式係数族全体の最小模型モジュライ同値、
+cyclicなhigher構造、negative cyclic Calabi--Yau class、
+原始整数Hodge格子やFrobeniusとの比較は従わない。
+\end{remark}
