@@ -45,7 +45,9 @@ Novikov 基底では全単項式を逆転しているので、任意の有限体
 | D | 乗法座標と四十三項の合成による六条件。[§3.53](papers/sections/ams-height-exceptional.tex) で標数2の無限高さを除外、標数7で実現、標数3・5の二例で Artin 不変量3。 | 標数7の例の Artin 不変量と超特異層の局所方程式、可換環復元を経由しない鎖演算。 |
 | E | 形式群の共変結晶は階数一。[命題3.208](papers/sections/ams-categorical-arithmetic.tex) はモノイド Frobenius 上で条件付きの水平な候補を分類。 | まず原始部分の cyclotomic 実現と単位根の規格化を証明し、残る十定数を決める。 |
 | F | [§§3.54–3.57](papers/sections/ams-flat-fourier.tex) で実周期、積分定数、十変数の整 Fourier 展開と CY 規格化を同定。GHHPS v3 (1–3) は逆に用い $q_p=\psi_p(0)r_p$ とする。 | 定理3.224 の通常の語に対する (29),(30) の監査。楕円境界と Siegel 作用素の幾何的比較。 |
-| G | 系3.229 は復元判別式の先頭から Weyl ベクトルと既知の積の指数を取り出す。 | 重複度の独立説明と球面対象の実現。単純根を一つ固定し、壁での退化と反射を比べる。 |
+| G | [§3.62](papers/sections/ams-simple-walls.tex) は $K_+$ の単純根基底と十壁での $1-4x,\ 1-t$ を与える。単純根の重複度は反射と支持で独立に決まる。 | 壁での対象の変形と反射の対応、非単純な積指数の計数、special cycles を調べる。 |
+
+**公表単位を分ける。** 主稿の比較と並行して [独立短稿](papers/mirror-map-integrality.tex) で [§§3.58–3.61](papers/sections/ams-ct-integral.tex) の整数性を扱う。Bleau–Sheridan arXiv:2409.07601v3 の A(1)・B に対する全ブロック証明、A(2) の一ブロック・反射的な場合の証明と一般の反例を先行して監査する。短稿は HMS や GS の入力に依存しない。標数2での打切りと成分ごとの完備環、Fano と反射性の区別が要点である。A–G の達成基準は維持する。
 
 ## 第一目標：整数上の標識付きモジュライ比較
 
@@ -95,7 +97,7 @@ Novikov 基底では全単項式を逆転しているので、任意の有限体
 
 **次の公表前監査**では、上記 A に加え、Sheridan v1 の Definition 4.11 と直前の記述の違い、相対類零での cap の端の符号と正則性を再点検する。補正前の関手における絶対符号の数値を得るには、四本の弦の向きと Tate 生成元の像の照合が必要である。独立な被覆が共通の次数付き球面に完全同位で移るかも検討する。
 
-GHHPS Theorem C は標数 7 を既に含む。今回の族比較に使うのは同論文の Proposition 3.5 と §3.4 の指定部分圏、PS の相対圏、Sheridan の整数 Cardy ホモトピーと Ganatra–Sheridan の対・接続である。全形式中心、非切断 derived moduli、拡大した絶対 Fukaya 圏、全整数 VSHS・Frobenius・Betti 格子を結論に含めない。
+GHHPS Theorem C は標数 7 を既に含む。今回の族比較に使うのは同論文の Proposition 3.5 と §3.4 の指定部分圏、PS の相対圏、Sheridan の整数 Cardy ホモトピーと Ganatra–Sheridan の対・接続である。全形式中心、非切断 derived moduli、拡大した絶対 Fukaya 圏、大域的な全整数 VSHS・cyclotomic Frobenius を結論に含めない。原始 Betti 格子の比較は定理3.221 の領域で得た。
 
 ## 利用する現行成果と証明の所在
 

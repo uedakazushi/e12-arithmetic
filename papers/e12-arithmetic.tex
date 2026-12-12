@@ -97,6 +97,9 @@ Greene--Plesserの閉変形座標とWeierstrass係数をresidueを保って明�
 正実球面と留数トーラスで原始cuspを定め、対数周期を求める。
 Hochschild上の因子作用から閉鏡写像の方向を決め、
 周期で規格化した整評価が通常のFourier展開となることを示す。
+また、正規化した定数項とCartier作用素により、Fano配置での
+二種類の鏡写像の各成分の整性を証明する。負成分を除いた対数級数の非負性を
+一ブロックまたは反射的な場合に示し、一般のFano配置には反例を与える。
 さらにこの鏡の形式Brauer群に基本周期で規格化された整乗法座標を与える。
 二十一係数の平滑開集合では、各正標数で高さの判定を六つの係数に帰着する。
 全係数商の$E_{12}$中心における接複体を計算し、
@@ -285,6 +288,22 @@ Todd類の平方根を整係数で仮定しない。
 Hochschild作用から標構と閉変数を同時に決める。
 定理\ref{thm:ams-flat-fourier}と系\ref{cor:ams-weyl-product}で
 整Fourier展開を得る。後者の積公式自体は既知である。
+命題\ref{prop:ams-wall-polynomial}は十本の単純根への制限を
+判別式の支持と鏡映から独立に決める。
+
+鏡写像の整性については、階乗比の判定
+\cite[Theorem~2(i)]{DelaygueCriterion}、幾何的な $K$ 理論を使う
+\cite[Theorem~6.0.1]{SchugMirror}、一変数の
+\cite[Corollary~7.11]{BVDworkIII}などがある。
+\S\ref{subsec:ams-ct-integral}では
+\cite[Propositions~3.3, 3.6]{BVDworkI}の Cartier 計算を用い、
+正規化した逆数と任意の形式単元の対数を掛けた定数項の指数を扱う。
+これにより \cite[Conjectures~A(1), B]{BleauSheridan}の
+両方を全ブロック数で導く。同文献の Conjecture~A(2) は、
+同文献 Theorem~1.14 では関係格子の階数一で示されている。
+命題\ref{prop:ams-bs-a2}と定理\ref{thm:ams-bs-nef}はブロックが一つ、
+または Minkowski 和が反射的な場合に、関係格子の階数を問わず非負性を示す。
+一方、命題\ref{prop:ams-bs-negative}は一般の Fano 配置で同予想の反例を与える。
 
 補題\ref{lem:ams-gp-weierstrass-bridge}と
 系\ref{cor:ams-integral-modular-evaluation}は、閉変形座標の具体化を通じて
@@ -3518,6 +3537,8 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-direct-tube}
 \input{sections/ams-actual-gkz}
 \input{sections/ams-flat-fourier}
+\input{sections/ams-ct-integral}
+\input{sections/ams-simple-walls}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -16663,6 +16684,7 @@ $B_{\mathrm{SO}}/C_{\mathrm{char}}$の非零性を推定したりはしない。
 \end{remark}
 
 \begin{thebibliography}{GHHPS}
+\input{sections/ams-mirror-refs}
 \bibitem[Iri11]{IritaniPeriods}
 Hiroshi Iritani,
 \emph{Quantum cohomology and periods},
@@ -16689,16 +16711,6 @@ arXiv:2205.00814v2 (2025).
 確認箇所：\S1.1、Theorems~1.1.2--1.1.3 とその直後の比較。
 球面とトーラスの周期漸近を扱うが、同文献では unimodular な三角形分割を仮定する。
 
-\bibitem[BS26]{BleauSheridan}
-Sophie Bleau and Nick Sheridan,
-\emph{On the positivity and integrality of coefficients of mirror maps},
-arXiv:2409.07601v3 (2026).
-\url{https://arxiv.org/abs/2409.07601v3}.
-確認箇所：pp.~1--2 の $g(q)=f(Q(q))$ と式 (1--1)--(1--3)、
-p.~5 の Conjecture~B 直前の符号付き補正、Theorems~1.10, 1.17、
-Lemma~2.1 と Proposition~3.2。
-B 側係数から A 側平坦座標を作る方向と、負成分を持つ関係の寄与を確認した。
-
 \bibitem[GPS15]{GPSCurveCounts}
 Sheel Ganatra, Timothy Perutz and Nick Sheridan,
 \emph{Mirror symmetry: from categories to curve counts},
@@ -16716,24 +16728,6 @@ arXiv:1907.03794v1 (2019).
 \url{https://arxiv.org/abs/1907.03794v1}.
 確認箇所：Theorem~1.7、式 (1.9) と直後の注意。
 壁構造に付随する tropical 一サイクルでの指数化周期の公式。
-
-\bibitem[Del11]{DelaygueCriterion}
-\'Eric Delaygue,
-\emph{Criterion for the integrality of the Taylor coefficients of mirror maps in several variables},
-arXiv:1108.4352v1 (2011).
-\url{https://arxiv.org/abs/1108.4352v1}.
-確認箇所：式 (1.3)--(1.4) と Theorem~2(i)。
-階乗比と調和数から作る指数級数の整性判定。
-
-\bibitem[Sch23]{SchugMirror}
-Jorin Schug,
-\emph{The Limit of the Small I-function for Calabi--Yau GIT Targets
-and an Application to the Integrality of the Mirror Map},
-Ph.D. thesis, University of Minnesota, 2023.
-\url{https://hdl.handle.net/11299/253716}.
-確認箇所：Theorems~1.2.2, 6.0.1 と \S6.1。
-$K^0$ が直線束で生成される Calabi--Yau GIT 標的に対する
-$H^2$ の基底に沿った鏡写像の整性を扱う。
 
 \bibitem[Kal07]{KaledinCoefficients}
 Dmitry Kaledin,
@@ -16850,18 +16844,6 @@ C. Dieckmann, A. Krieg and M. Woitalla,
 arXiv:1707.05029v4 (2017).
 \url{https://arxiv.org/abs/1707.05029}.
 確認箇所：Theorems~3.1, 4.3, Corollary~5.3, Remark~5.4, \S5.
-\bibitem[GHHPS]{GHHPS}
-S. Ganatra, A. Hanlon, J. Hicks, D. Pomerleano and N. Sheridan,
-\emph{Integrality of mirror maps and arithmetic homological mirror symmetry
-for Greene--Plesser mirrors},
-Advances in Mathematics \textbf{481} (2025), 110535;
-arXiv:2312.01949v3 (2024).
-\url{https://doi.org/10.1016/j.aim.2025.110535}.
-\url{https://arxiv.org/abs/2312.01949}.
-定理番号と確認箇所はarXiv v3：
-Theorems B,C, Definitions 1.7,1.10, Proposition 3.5, \S1.1, \S1.4,
-\S\S2.1--2.4, 3.1, 3.3--3.5, Appendix A冒頭およびRemark A.7.
-
 \bibitem[She19]{SheridanVersality}
 Nick Sheridan, \emph{Versality of the relative Fukaya category},
 \url{https://arxiv.org/abs/1709.07874v2}.

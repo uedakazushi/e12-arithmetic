@@ -1,0 +1,367 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{定数項の対数平均と鏡写像の各成分の整性}
+\label{subsec:ams-ct-integral}
+
+ここで \cite[Conjectures~A(1), B]{BleauSheridan} を一般のブロック数で扱う。
+\cite[Propositions~3.3, 3.6]{BVDworkI} の Cartier 展開を変数イデアルで
+打ち切り、定数項が一となるように正規化した逆数に適用する。
+この正規化で生じる差と対数の積の定数項を調べる。
+これにより $2$ を含む全素数を同じ論法で扱う。
+
+有限個の変数 $\mathbf y$ の生成するイデアルを $J$ とし、
+$A=\mathbf Z[x_1^{\pm1},\ldots,x_d^{\pm1}][[\mathbf y]]$ と置く。
+$\operatorname{CT}$ は $x$ についての定数項である。
+各 $\mathbf y$ 単項式の係数は Laurent 多項式であり、
+以下の対数と指数は有理係数の変数進完備化で取る。
+
+\begin{theorem}[正規化した定数項と対数]\label{thm:ams-ct-log}
+$\Delta\subset\mathbf R^d$ を内部格子点が原点だけの格子多面体とし、
+$F\in 1+JA$ の $x$ についての台が $\Delta$ に含まれるとする。
+このとき任意の $h\in 1+JA$ に対して
+\[
+ \omega=\frac{F^{-1}}{\operatorname{CT}(F^{-1})},\qquad
+ \exp\bigl(\operatorname{CT}(\omega\log h)\bigr)
+   \in 1+J\mathbf Z[[\mathbf y]].
+\]
+\end{theorem}
+\begin{proof}
+素数 $\ell$ を固定する。$\sigma$ は係数環 $\mathbf Z_\ell[[\mathbf y]]$ 上で
+各変数を $\ell$ 乗に送り、$\mathbf Z_\ell$ を固定する。
+Laurent 級数の係数にのみこれを施したものを上添字 $\sigma$ で表す。
+$C$ は $[x^v] Cg=[x^{\ell v}]g$ で定まる係数環上線型な Cartier 作用素とする。
+まず
+\begin{equation}\label{eq:ams-ct-cartier}
+ [x^{\ell^k v}](C\omega-\omega^\sigma)
+    \in\ell^{k+1}\mathbf Z_\ell[[\mathbf y]]
+      \qquad(k\ge0,\ v\in\mathbf Z^d)
+\end{equation}
+を示す。
+
+任意の $N\ge1$ で $J^N$ を法とし、
+$R=\mathbf Z_\ell[[\mathbf y]]/J^N$ と置く。
+$R[x^{\pm1}]$ 内の $R$ 加群 $M_F$ を
+\[
+ (m-1)!\frac{P}{F^m},\qquad
+ m\ge1,\quad P\in R[x^{\pm1}],\quad
+ \operatorname{supp} P\subset\operatorname{int}(m\Delta)
+\]
+で生成し、定数項零の部分を $M_F^0$ と書く。
+$F$ の逆はこの環で有限和である。
+$s=\lceil m/\ell\rceil$、
+$W=(F^\sigma(x^\ell)-F(x)^\ell)/\ell$ と置く。
+$W$ は $\ell$ での合同により整数係数で、$J$ に属し、
+台は $\ell\Delta$ に含まれる。
+$C(a(x^\ell)b(x))=a(x)C(b(x))$ を使うと
+\[
+ C\!\left((m-1)!\frac{P}{F^m}\right)
+ =
+ \sum_{j=0}^{N-1}
+ \frac{(m-1)!}{(s-1)!}\frac{\ell^j}{j!}
+ (s+j-1)!\,
+ \frac{C(P F^{\ell s-m}W^j)}{(F^\sigma)^{s+j}}.
+\]
+実際 $F^{-m}=F^{\ell s-m}(F^\sigma(x^\ell)-\ell W)^{-s}$ を展開した。
+分子の台は $C$ の前で $\operatorname{int}(\ell(s+j)\Delta)$ に含まれる。
+また $s-1=\lfloor(m-1)/\ell\rfloor$ より
+\[
+ \operatorname{ord}_\ell\!\left(
+ \frac{(m-1)!}{(s-1)!}\frac{\ell^j}{j!}\right)
+ =s-1+j-\operatorname{ord}_\ell(j!).
+\]
+従って $s+j=1$ の場合以外は $\ell M_{F^\sigma}$ に入る。
+例外の場合、$C$ を施した分子は $\Delta$ の内部に台を持つので定数である。
+この計算では $\ell^j/j!$ の付値が無限大に向かうことを使わない。
+特に $\ell=2$ でも $W^N=0$ で十分である。
+
+$\omega^\sigma$ は $1/F^\sigma$ の単元倍で定数項一であり、
+$C$ は定数項を変えない。従って $g\in M_F$ に対し
+\[
+ Cg-(\operatorname{CT} g)\,\omega^\sigma\in\ell M_{F^\sigma}^0 .
+\]
+実際、$Cg=a\omega^\sigma+\ell b$ と書いて定数項を除くと
+$\ell(b-(\operatorname{CT} b)\omega^\sigma)$ が残る。
+$\omega\in M_F$ に適用し、以後は定数項零の元に対し
+$F$ を $F^\sigma,F^{\sigma^2},\ldots$ と取り替えて繰り返す。
+すると $C^k(C\omega-\omega^\sigma)$ は $\ell^{k+1}$ で割れる。
+$N$ は任意なので式\eqref{eq:ams-ct-cartier}を得る。
+
+$L=\operatorname{CT}(\omega\log h)$ とする。
+定数項で $C$ を移すと
+\[
+\begin{aligned}
+ L-\ell^{-1}L^\sigma
+ &=\operatorname{CT}\!\left(
+ \omega\left(\log h-\ell^{-1}\log h^\sigma(x^\ell)\right)\right)\\
+ &\quad+\ell^{-1}\operatorname{CT}\!\left(
+ (C\omega-\omega^\sigma)\log h^\sigma(x)\right).
+\end{aligned}
+\]
+第一項は $h^\ell/h^\sigma(x^\ell)\in1+\ell J\mathbf Z_\ell[x^{\pm1}][[\mathbf y]]$
+より $\ell$ 進整数係数である。
+第二項の $x^0$ 同士の積は零である。
+$v\ne0$ に対し $k$ を $v\in\ell^k\mathbf Z^d$ となる最大の整数とすると、
+$\ell^k[x^{-v}]\log h^\sigma$ は $\ell$ 進整数係数である。
+実際、$\ell$ 進付値 $k$ の成分 $v_i$ に対し
+$x_i\partial_{x_i}\log h^\sigma$ は $\ell$ 進整数係数である。
+従って式\eqref{eq:ams-ct-cartier}から第二項も $\ell$ 進整数係数となる。
+各 $\mathbf y$ 次数での和は有限である。
+
+最後に $E=\exp L$ と置く。
+$E^\ell=U E^\sigma$、$U=\exp(\ell L-L^\sigma)\in1+\ell J\mathbf Z_\ell[[\mathbf y]]$
+である。$E_n$ を全次数 $n$ の成分とする。全次数 $n$ 未満の切断 $E_{<n}$ が $\ell$ 進整数係数なら、
+$U E_{<n}^\sigma-E_{<n}^\ell$ は $\ell$ で割れ、その $n$ 次部分は
+$\ell E_n$ である。従って $n=1$ からの帰納法で全係数が $\ell$ 進整数である。
+全素数について示したので有理係数は整数となる。
+\end{proof}
+
+\subsection{二つの鏡写像とブロックごとの変数変換}
+\label{subsec:ams-ct-mirror}
+\begin{theorem}[多ブロックの鏡写像]\label{thm:ams-bs-b}
+\cite[Assumption~1.1, Conjecture~B]{BleauSheridan} の Fano 配置に対し、
+負の成分を持つ項を含めた真の鏡写像の全ての補正因子は整数係数を持つ。
+\end{theorem}
+\begin{proof}
+記号を明記する。有限個の添字の集合を非空なブロック $I_a$ の直和
+$I=\coprod_a I_a$ に分け、各 $q\in I$ に格子ベクトル
+$v_q\in\mathbf Z^d$ と変数 $r_q$ を対応させる。
+$\Delta=\sum_a\operatorname{conv}(\{0\}\cup\{v_q:q\in I_a\})$
+の内部格子点が原点だけであるとする。
+$u\in\mathbf Z^I$ に対し $n_a(u)=\sum_{q\in I_a}u_q$ と置き、
+$K=\{u:\sum_q u_qv_q=0\}$、$K_{\ge0}=K\cap\mathbf N^I$ とする。
+一つの $p\in I_b$ を固定する。同文献では $v_p\ne0$ を仮定する。以下の証明は零でも成立する。
+$u\in K_{\ge0}$ について
+\[
+ c(u)=\frac{\prod_a n_a(u)!}{\prod_q u_q!},\qquad
+ \tau=\sum_{u\in K_{\ge0}} c(u)r^u,\qquad
+ \tau_p=\sum_{u\in K_{\ge0}} c(u)
+     (\mathsf h_{n_b(u)}-\mathsf h_{u_p})r^u
+\]
+と書き、$\mathsf h_n=\sum_{k=1}^n k^{-1}$ とする。
+さらに $K_p^- =\{u\in K:u_p<0,\ u_q\ge0\ (q\ne p),\ n_b(u)\ge0\}$ とし、
+\[
+ \gamma_p=\sum_{u\in K_p^-}
+    (-1)^{-u_p-1}\frac{(-u_p-1)!\prod_a n_a(u)!}{\prod_{q\ne p}u_q!}\,r^u
+\]
+と置く。同文献の $\phi_0,\phi_{ij},\tau_{ij}$ は順に $\tau,\tau_p,\gamma_p$ である。
+主張は $\exp((\tau_p+\gamma_p)/\tau)$ の整性である。
+
+$F=\prod_a(1-f_a)$、$f_a=\sum_{q\in I_a}r_q x^{v_q}$ とすると、
+$\operatorname{CT}(F^{-1})=\tau$ である。
+$B=r_p x^{v_p}$ として $h=f_b/B$ を使いたい。
+そのため
+\[
+ r_p=t,\qquad r_q=t z_q\quad(q\in I_b\setminus\{p\})
+\]
+と置き、ほかのブロックの変数はそのままとする。
+このとき $h=1+\sum_{q\in I_b\setminus\{p\}}z_q x^{v_q-v_p}$ である。
+$F,h$ は変数 $t,z_q,r_{q'}$ ($q'\notin I_b$) について
+定理\ref{thm:ams-ct-log}の仮定を満たす。
+置換後の $r^u$ は $t$ の指数が $n_b(u)$、ほかの変数の指数は
+$u_q$ ($q\ne p$) のままであり、これらの情報から $u$ が一意に復元できる。
+とくに $K_{\ge0}$ と $K_p^-$ が生成するモノイドは非負整数格子に単射し、
+完備級数環でも各係数を読み戻せる。
+実際このモノイドは $u\in K$、$n_b(u)\ge0$、$u_q\ge0$ ($q\ne p$)
+を満たす格子点全体であり、有理多面錐の格子点として有限生成である。
+非零の有限生成元の全次数は一以上で有界なので、全次数と単項式イデアルの冪は同じ位相を与える。
+
+この変数で
+\begin{equation}\label{eq:ams-log-ct-identity}
+ \operatorname{CT}(F^{-1}\log h)=\tau_p+\gamma_p
+\end{equation}
+を示す。$F^{-1}$ の展開でブロック $b$ の次数を $n\ge0$ に固定すると、
+$f_b^n\log h$ は $B^n h^{n+\alpha}$ を $\alpha=0$ で微分したものである。
+$h-1$ の次数 $s$ の係数には
+\[
+ \left.\frac{d}{d\alpha}\binom{n+\alpha}{s}\right|_{\alpha=0}
+ =
+ \begin{cases}
+ \binom ns(\mathsf h_n-\mathsf h_{n-s}) & s\le n,\\[2pt]
+ (-1)^{s-n-1} n!(s-n-1)!/s! & s>n
+ \end{cases}
+\]
+が現れる。後者は分子の零になる唯一の因子を微分した値である。
+$(h-1)^s$ の多項係数 $s!/\prod_{q\in I_b\setminus\{p\}}u_q!$ を掛けると、
+$u_p=n-s$ の符号に応じて上の二種類の係数になる。
+ほかのブロックは通常の多項係数であり、定数項を取る条件は $u\in K$ である。
+これで式\eqref{eq:ams-log-ct-identity}が従う。
+定理\ref{thm:ams-ct-log}を適用し、各係数を読み戻せばよい。
+\end{proof}
+
+
+\begin{remark}
+\cite[Theorem~1.10]{BleauSheridan} は
+$K_{\ge0}\simeq\mathbf N^r$ のとき、負成分による項を除いた
+$\exp(\tau_p/\tau)$ の整性を示している。
+また \cite[Corollary~7.11, Proposition~9.1]{BVDworkIII} は
+対称性などの仮定の下で一変数の標準座標の $\ell$ 進整性と、
+負成分を含む対数解の表示を与える。
+\cite[Theorem~B]{GHHPS}、\cite[Theorem~1.17]{BleauSheridan}
+の整性は反射的単体と所定の細分に対する関係格子に沿った積についての主張である。
+上の定理は各成分に対し、鏡対称性や接続比較を仮定せずに適用できる。
+負成分を除いた級数の整性と、非負性の成り立つ範囲も次のように得られる。
+\end{remark}
+
+\begin{corollary}[負成分を除く場合の整性]\label{cor:ams-bs-a1}
+同じ Fano 配置で $\exp(\tau_p/\tau)$ も整数係数を持つ。
+すなわち \cite[Conjecture~A(1)]{BleauSheridan} が成り立つ。
+\end{corollary}
+\begin{proof}
+記号を前定理の証明から引き継ぎ、今度は元の $r_q$ を用いる。
+$g=f_b-B$ として $h=(1-g)^{-1}$ を使うと
+\begin{equation}\label{eq:ams-naive-log}
+ \operatorname{CT}\left(\frac{-\log(1-g)}{F}\right)=\tau_p .
+\end{equation}
+実際、$B$ を独立な記号として $B^j$ の係数を取ると
+$(1-g)^{-j-1}(-\log(1-g))$ となる。
+その $g^s$ の係数は
+$\binom{j+s}{s}(\mathsf h_{j+s}-\mathsf h_j)$ である。
+$(1-g)^{-j-1-\alpha}$ を $\alpha=0$ で微分すればよい。
+多項係数を掛け、$x$ の定数項を取ると式\eqref{eq:ams-naive-log}を得る。
+定理\ref{thm:ams-ct-log}により主張が従う。
+特に $K_{\ge0}$ の自由性を仮定する必要がない。
+\end{proof}
+
+\subsection{対数係数の非負性とその限界}
+\label{subsec:ams-ct-sign}
+\begin{proposition}[一ブロックの非負性]\label{prop:ams-bs-a2}
+ブロックが一つなら、Fano 条件を外しても $\tau_p/\tau$ の全係数は非負である。
+従って本稿の十三点を含む一ブロックの Fano 配置で
+\cite[Conjecture~A(2)]{BleauSheridan} が成り立ち、
+$\exp(\tau_p/\tau)$ は非負整数係数を持つ。
+\end{proposition}
+\begin{proof}
+$(1-f_b)^{-1}$ は文字 $q$ の重みを $r_q x^{v_q}$ とした有限語の和である。
+格子の原点を出発して文字の順に $v_q$ だけ進む。
+各語は、原点に最後にいた時刻までの閉じた語と、
+その後の原点に戻らない語に一意に分かれる。両方とも空語を許す。
+従って $(1-f_b)^{-1}/\tau$ は後者の語の母関数であり、全係数が非負である。
+式\eqref{eq:ams-naive-log}を $\tau$ で割り、
+$-\log(1-g)=\sum_{s\ge1}g^s/s$ を使えばよい。
+複数ブロックでは各語の切断位置の組が半順序をなし、
+この最後の時刻の一意性はそのままでは使えない。
+\end{proof}
+
+\begin{theorem}[反射的な Minkowski 和に対する非負性]\label{thm:ams-bs-nef}
+定理\ref{thm:ams-bs-b}で $\Delta$ が反射的なら、ブロック数を問わず
+$\tau_p/\tau$ は非負の係数を持つ。
+特に \cite[Remark~1.3]{BleauSheridan} の nef partition の場合、
+Conjecture~A の両主張が成り立つ。
+\end{theorem}
+\begin{proof}
+まず互いに素な二つのブロック集合があるとき、各集合の列の張る二つの
+非負実錐の共通部分は原点のみである。
+実際、共通の非零ベクトル $w$ があれば、
+$\Delta$ の極多面体の頂点 $\lambda$ で $\lambda(w)>0$ となるものがある。
+極多面体は $\max_{x\in\Delta}\lambda(x)\le1$ の規約で取る。
+反射性により $\lambda$ は整数線型形式であるから、
+\[
+ 1=\max_{x\in\Delta}\lambda(x)
+   =\sum_a\max\bigl(\{0\}\cup\{\lambda(v_q):q\in I_a\}\bigr)
+\]
+の各項は非負整数である。ところが $w$ の二つの非負結合表示の
+それぞれに、$\lambda$ の値が正となる列が必要なので矛盾する。
+
+各ブロックでその文字からなる語を一つ取り、全ての語の変位の和を考える。
+式\eqref{eq:ams-naive-log}の定数項表示から $\tau$ は総変位零の語の組を数える。
+$\tau_p$ ではさらにブロック $b$ の語の先頭 $j\ge1$ 文字が
+$p$ を含まないように $j$ を指定し、重みを $1/j$ 倍する。
+各語の先頭から長さ $k_a$ の部分を取り、その総変位が零で
+$k_b\ge j$ となる切断位置の組 $k=(k_a)$ を考える。
+全長の組もこの条件を満たす。
+
+このような二つの組 $k,l$ に対し、成分ごとの最小値 $m=\min(k,l)$ も
+条件を満たす。実際、$m$ から $k$ までと $m$ から $l$ までに
+追加する文字の変位の和は互いに等しく、
+そのブロック集合は互いに素である。従って最初に示したことから
+この和は零であり、$m$ の総変位も零である。
+切断位置は有限個なので、一意な最小の組がある。
+この位置で切れば、前半には指定した $j$ が含まれ、後半は
+総変位零の任意の語の組である。逆にそのような前半に任意の後半を
+付けても最小の切断位置は変わらない。実際、付けた後の最小位置は
+元の切断位置以下であり、従って前半だけでも許される。
+これで $\tau_p/\tau$ が最小位置で終わる前半の重みの和となる。
+\end{proof}
+
+
+\begin{proposition}[三ブロックの反例]\label{prop:ams-bs-negative}
+\cite[Conjecture~A(2)]{BleauSheridan} は、重複しない七点からなる
+四次元の Fano 配置ですでに成り立たない。
+\end{proposition}
+\begin{proof}
+$\mathbf Z^4$ の標準基底 $e_1,\ldots,e_4$ と $w=e_1+e_2$ に対し、
+三ブロックを順に
+\[
+ (e_1,e_2),\qquad (e_3,w-e_3),\qquad (-w,e_4,-e_4)
+\]
+とする。列は格子を張り、係数 $(1,1,1,1,2,1,1)$ の正の関係があるので、
+原点は $\Delta$ の内部にある。
+任意の $x\in\Delta$ について
+\[
+ |x_3|\le1,\qquad |x_4|\le1,\qquad
+ |x_1-x_2|\le1,\qquad |x_1+x_2|\le2 .
+\]
+実際、各ブロックの凸包における線型形式の最大・最小を足せばよい。
+内部格子点では不等号が全て狭義になり、
+$x_3=x_4=x_1-x_2=0$、従って $x_1=x_2=0$ である。
+なお $x_1+x_2+x_3=2$ は $\Delta$ の facet を切り出す。
+実際、各ブロックの最大面は順に
+$[e_1,e_2]$、$[e_3,w-e_3]$、$[-e_4,e_4]$ で、
+その方向は独立である。従って $\Delta$ は反射的ではなく、
+上の反射的な場合の定理と両立する。
+
+$p$ は第三ブロックの $e_4$ とする。
+負成分のない級数で $r_6=r_7=0$ とすると、
+残る関係は $(a,a,b,b,a+b,0,0)$ ($a,b\ge0$) のみである。
+$X=r_1r_2r_5$、$Y=r_3r_4r_5$ と置けば、
+\[
+ \tau=\sum_{a,b\ge0}\binom{2a}a\binom{2b}b X^aY^b,
+ \qquad
+ \tau_p=\sum_{a,b\ge0}\binom{2a}a\binom{2b}b
+               \mathsf h_{a+b}X^aY^b .
+\]
+従って $[XY](\tau_p/\tau)=4\cdot(3/2)-2\cdot2-2\cdot2=-2$ である。
+これは元の級数の $r_1r_2r_3r_4r_5^2$ の係数そのものである。
+\end{proof}
+
+\subsection{定数項による判定の逆}
+\label{subsec:ams-ct-converse}
+\begin{example}[内部格子点の条件]
+一次元で $F=1-tx^2$、$h=1-yx^{-1}$ とすると、
+$\operatorname{CT}(F^{-1})=1$ であり、
+$\exp(\operatorname{CT}(F^{-1}\log h))=(1-ty^2)^{1/2}$ である。
+台を含み原点を内部に持つ格子区間は $1$ も内部に持つ。
+従って定理\ref{thm:ams-ct-log}の内部格子点の条件を単に除くことはできない。
+\end{example}
+
+\begin{proposition}[普遍的な整性の必要条件]\label{prop:ams-ct-sharp}
+原点を内部に持つ格子多面体 $\Delta$ に対し、
+任意の有限個の変数と任意の $F,h$ に定理\ref{thm:ams-ct-log}の
+整性が成り立つなら、内部格子点は原点だけである。
+\end{proposition}
+\begin{proof}
+非零の内部格子点 $m$ を取る。半直線 $\mathbf R_{\ge0}m$ と境界との
+交点をその面の頂点の有理凸結合で表し、分母を払うと、
+重複を許した頂点 $w_i$ について $am=\sum_{i=1}^b w_i$、$a>b\ge1$ となる。
+支持形式は全ての $w_i$ と $m$ 上で正に取れる。
+\[
+ F=1-sx^m-\sum_{i=1}^b y_i x^{w_i},\qquad h=1-zx^{-m}
+\]
+と置くと $\operatorname{CT}(F^{-1})=1$ である。
+素数 $\ell>a$ を任意に取り、$N=b+\ell-a<\ell$ とする。
+$L=\operatorname{CT}(F^{-1}\log h)$ の
+$z^\ell s^{\ell-a}y_1\cdots y_b$ の係数は
+$-N!/(\ell(\ell-a)!)$ で、付値は $-1$ である。
+$L^k/k!$ ($k\ge2$) からの寄与は各因子の $z$ 次数も $(s,\mathbf y)$ 次数も
+正なので、$k\le N$ で各 $z$ 次数は $\ell$ 未満である。
+従ってこれらの寄与は $\ell$ 進整数となり、$\exp L$ の同じ係数の
+付値は $-1$ のままである。
+\end{proof}
+
+さらに固定した $F$ については、一つの補助変数 $z$ を許して
+$h=1-zx^{-v}$ だけで整性を検査できる。
+実際、そのとき $L=-\sum_{n\ge1}[x^{nv}]\omega\,z^n/n$ である。
+$E=\exp L$ が整なら $E^\ell/E^\sigma$ は法 $\ell$ で一なので、
+対数を取ると $L-L^\sigma/\ell$ は $\ell$ 進整数係数になる。
+$z^{\ell^{k+1}}$ を読むと、ちょうど式\eqref{eq:ams-ct-cartier}となる。
+逆は同式以降の証明による。この必要条件は任意の $h$ を許す場合のもので、
+個別の鏡写像に対する Fano 条件の必要性は主張しない。

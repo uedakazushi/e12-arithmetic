@@ -85,7 +85,7 @@ assert L == 58
 
 # Substitute x=T^L X, then scale A_i by T^(-iL) before evaluation.
 # This shortens the integers in the Sylvester matrices.
-def scaled_resultants(T, units):
+def scaled_resultants(T, units, heights=heights, L=L):
     shifts = [6-j for j in range(7)] + [4, 2, 3]
     *G, D, E, H = [u*T**(w-i*L) for u, w, i in zip(units, heights, shifts)]
     A6 = [(-1)**(j+1)*v for j, v in enumerate(G)] + [T**L]
@@ -108,23 +108,24 @@ def scaled_resultants(T, units):
 d_shift = (12*26 - 14*13)*L
 r_shift = (4*7 + 6*4 - 4*7)*L
 assert d_shift - 3*r_shift == 58*L
-p = 101
-powers = [pow(2, j, p) for j in range(100)]
-assert len(set(powers)) == 100
-exponents = []
-for i in range(-1, 10):
-    units = [2 if j == i else 1 for j in range(10)]
-    disc, res = scaled_resultants(p, units)
-    dv, du = valuation(disc, p)
-    rv, ru = valuation(res, p)
-    order = d_shift + dv - 3*(r_shift + rv)
-    initial = 2**36 * 3**18 * du * pow(ru, -3, p) % p
-    assert (dv, rv, order) == (1612, 210, 4346)
-    assert initial == (1 if i == -1 else 4)
-    assert order < 100*min(heights)
-    if i >= 0:
-        exponents.append(powers.index(initial))
-assert exponents == [2]*10 and sum(e*w for e, w in zip(exponents, heights)) == order
-print("Heights of G_0,...,G_6,D_0,E_0,H_0:", heights)
-print("11 exact discriminant and resultant evaluations at T = 101 passed")
-print("Initial monomial of F_504: order", order, "sign +, exponents", exponents)
+if __name__ == "__main__":
+    p = 101
+    powers = [pow(2, j, p) for j in range(100)]
+    assert len(set(powers)) == 100
+    exponents = []
+    for i in range(-1, 10):
+        units = [2 if j == i else 1 for j in range(10)]
+        disc, res = scaled_resultants(p, units)
+        dv, du = valuation(disc, p)
+        rv, ru = valuation(res, p)
+        order = d_shift + dv - 3*(r_shift + rv)
+        initial = 2**36 * 3**18 * du * pow(ru, -3, p) % p
+        assert (dv, rv, order) == (1612, 210, 4346)
+        assert initial == (1 if i == -1 else 4)
+        assert order < 100*min(heights)
+        if i >= 0:
+            exponents.append(powers.index(initial))
+    assert exponents == [2]*10 and sum(e*w for e, w in zip(exponents, heights)) == order
+    print("Heights of G_0,...,G_6,D_0,E_0,H_0:", heights)
+    print("11 exact discriminant and resultant evaluations at T = 101 passed")
+    print("Initial monomial of F_504: order", order, "sign +, exponents", exponents)

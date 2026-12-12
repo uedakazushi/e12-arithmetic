@@ -1,0 +1,80 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\newtheorem{example}[theorem]{例}
+\renewcommand{\proofname}{証明}
+\title{正規化した定数項と鏡写像の整性}
+\author{}
+\date{2026年12月13日\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+格子多面体の内部格子点が原点だけであることを、Laurent 多項式の
+逆数で重み付けした対数の定数項の指数が普遍的に整数係数を持つことで特徴付ける。
+二つの対数の選択により、Bleau--Sheridan の Fano 配置の鏡写像について、
+負成分を含む場合と除く場合の整性を任意のブロック数で導く。
+後者の対数の非負性は一ブロックおよび反射的な Minkowski 和で成立する。
+三ブロックの四次元の例では係数 $-2$ が現れる。
+\end{abstract}
+
+\section{鏡写像の二つの補正}
+格子ベクトルをブロックに分け、ブロックごとに多項係数を取り、
+格子の関係で添字付けた級数を考える。
+Bleau--Sheridan \cite[pp.~3--5]{BleauSheridan} は二つの鏡写像を区別している。
+一つは非負の関係に調和数の差を掛けて作るもの
+（\emph{naive mirror map}）、もう一つは特定の成分が負となる関係も
+取り入れたもの（\emph{true mirror map}）である。
+本稿で扱うのは個々の変数を掛ける前の、定数項一の補正因子である。
+
+整性の既知の結果には、階乗比の判定
+\cite[Theorem~2(i)]{DelaygueCriterion}、一変数の標準座標
+\cite[Corollary~7.11]{BVDworkIII}、反射的単体の関係格子に沿う積
+\cite[Theorem~B]{GHHPS}、直線束による生成を仮定した
+幾何的比較\cite[Theorem~6.0.1]{SchugMirror}がある。
+定理\ref{thm:ams-bs-b}と系\ref{cor:ams-bs-a1}は、
+\cite[Conjectures~B, A(1)]{BleauSheridan}の整性を
+関係モノイドの自由性や細分の存在を仮定せずに示す。
+決め手は、分母の逆数をその定数項で割り、
+Cartier 作用素の反復で定数項零の成分に付値を一つずつ得ることである。
+素数二では変数のイデアルで先に打ち切る。
+
+対数の非負性について、\cite[Theorem~1.14]{BleauSheridan}は
+関係格子の階数一を扱う。
+本稿では格子歩道の切断位置を調べ、命題\ref{prop:ams-bs-a2}と
+定理\ref{thm:ams-bs-nef}で関係格子の階数を制限せずに
+非負性の十分条件を与える。命題\ref{prop:ams-bs-negative}から、
+同文献の Conjecture~A(2) には Fano 条件だけでは足りないことが分かる。
+
+\let\subsection\section
+\input{sections/ams-ct-integral}
+
+\section{一つの辺での補正}
+$E_{12}$ の一ブロックの例は $(j-1,-1,-1)$ ($0\le j\le7$)、
+$(-1,j-1,-1)$ ($1\le j\le3$)、$(-1,-1,j-1)$ ($1\le j\le2$)
+の十三点である。凸包は $x_i\ge-1$ と
+$6x_1+14x_2+21x_3\le1$ で定まり、内部格子点は原点だけである。
+最初の三点の変数を $g_0,g_1,g_2$ として
+$z=g_0g_2/g_1^2$ と書く。$p$ を二番目の点とする。
+定理\ref{thm:ams-bs-b}の変数変換の後で $t=0$ とし、
+この三点以外の変数も零とすると、残るのはこの関係の非負整数倍だけである。
+対数とその指数はそれぞれ
+\[
+ -\sum_{n\ge1}\frac{1}{2n}\binom{2n}{n}z^n,\qquad
+ \frac{1+\sqrt{1-4z}}{2}
+    =1-z-z^2-2z^3-5z^4+\cdots
+\]
+となる。実際、左の級数の微分は
+$(1-(1-4z)^{-1/2})/(2z)$ であり、右の対数微分と等しい。
+対数で $z^2$ の係数が $-3/2$ となることは、整性を指数化後に問う理由の一例である。
+
+\begin{thebibliography}{GHHPS}
+\input{sections/ams-mirror-refs}
+\end{thebibliography}
+\end{document}

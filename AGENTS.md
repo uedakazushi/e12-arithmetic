@@ -59,7 +59,7 @@ Cloud Codexでの環境設定・研究開始文は [CODEX.md](CODEX.md)。数学
 - proper/right CY functional、smooth/left negative-cyclic class、strict cyclic最小模型を区別する。指定CY類の基底変換はnegative-cyclic複体全体の基底変換同型ではない。
 - GHHPS Proposition 3.5の整数形式部分圏比較とTheorem Cの体上生成性を区別する。本例のlcmは6で標数7は既知HMSの射程に入る。GPの積単項式中心とE12中心は異なり、三頂点係数の可逆化を明示する。指定した局所化上の整族比較では、Cardyと有限bar分解から相対生成性を得た。二十一の中央ラベルでの反転を除く一致、四十二ラベルでの反転の排除、有限個の錐での同時構成と、任意の継続でのtraceの保存を区別する。
 - 整Hodge環の同定と特殊ファイバーの全切断環比較は別。C/Aを一つのK3圏のHH torsionと同一視しない。
-- §§3.44–3.57では、負巡回複体の整比較、原始階数12の濾過と対、形式Brauer群と高さを扱う。GS の接続入力と定理3.213の独立な水平性、水平な半線型写像とcyclotomic Frobenius、判別式からの積指数の抽出と曲線計数を区別する。閉鏡写像は定理3.224の逆代入と先頭符号を使う。
+- §§3.44–3.62では、負巡回複体の整比較、原始階数12の濾過と対、形式Brauer群と高さを扱う。GS の接続入力と定理3.213の独立な水平性、水平な半線型写像とcyclotomic Frobenius、判別式からの積指数の抽出と曲線計数を区別する。閉鏡写像は定理3.224の逆代入と先頭符号を使う。
 
 ## 環境と検証の入口
 
@@ -73,6 +73,6 @@ latexmk
 ```
 
 - セットアップshellのPATHが後続タスクに残るとは仮定せず、Python計算は `.venv/bin/python` を使う。依存・TeXの設定と不足時の手順はCODEX.md。
-- 今回の主張に必要な検証だけを選ぶ。周期・Tate行列・Čech符号は `verify_e12_framed_hms.py`。四次積の次数・反転・二つの四角形は `verify_e12_continuation.py`、Novikov基底の支持不等式と指数行列は `verify_e12_novikov.py`、判別式の先頭項は `verify_e12_novikov_leading.py`。全平滑開集合の境界交点数・有限列・標数3の障害、Koszul立方体・Clifford演算・境界切断加群の整数入力は `verify_e12_marked_reconstruction.py`、形式同型復元の有限入力は `verify_e12_tangent_reconstruction.py`、中心慣性は `verify_e12_central_stabilizers.py`、境界解消は `verify_e12_integral_mckay.py`。原始格子、接続、形式群、高さはそれぞれ `verify_e12_primitive.py`、`verify_e12_log_connection.py`、`verify_e12_formal_brauer.py`、`verify_e12_height_strata.py`。GS 角領域は `verify_e12_angular_faces.py`、標数2・7は `verify_e12_binary_height.py` と `verify_e12_seven_height.cpp`。全手順と実行範囲はREADMEにある。
+- 今回の主張に必要な検証だけを選ぶ。周期・Tate行列・Čech符号は `verify_e12_framed_hms.py`。四次積の次数・反転・二つの四角形は `verify_e12_continuation.py`、Novikov基底の支持不等式と指数行列は `verify_e12_novikov.py`、判別式の先頭項は `verify_e12_novikov_leading.py`。全平滑開集合の境界交点数・有限列・標数3の障害、Koszul立方体・Clifford演算・境界切断加群の整数入力は `verify_e12_marked_reconstruction.py`、形式同型復元の有限入力は `verify_e12_tangent_reconstruction.py`、中心慣性は `verify_e12_central_stabilizers.py`、境界解消は `verify_e12_integral_mckay.py`。原始格子、接続、形式群、高さはそれぞれ `verify_e12_primitive.py`、`verify_e12_log_connection.py`、`verify_e12_formal_brauer.py`、`verify_e12_height_strata.py`。GS 角領域は `verify_e12_angular_faces.py`、標数2・7は `verify_e12_binary_height.py` と `verify_e12_seven_height.cpp`。鏡写像は `verify_e12_mirror_cartier.py` と `verify_e12_mirror_integrality.py`。全手順と実行範囲はREADMEにある。
 - 有限検算を全次数証明、モジュライ同値、形式証明器の検証としない。依存を変えていない旧大規模窓を定常的に再実行しない。
 - `.latexmkrc` と `.vscode/` を使い、PDFとSyncTeXはbuild/へ出力する。`.venv/`、PDF、組版中間物はGitで追跡しない。原稿・設定の変更では必要な組版と参照確認を行い、未実行・環境不足も明記する。

@@ -48,7 +48,7 @@ bash scripts/setup_codex.sh --check
 .venv/bin/python scripts/verify_e12_novikov_leading.py
 .venv/bin/python scripts/verify_e12_continuation.py
 .venv/bin/python scripts/verify_e12_framed_hms.py
-latexmk -norc -r .latexmkrc papers/e12-arithmetic.tex
+latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex
 ```
 
 これらの有限検算はモジュライ同値の証明ではない。出力 PDF と SyncTeX は `build/`。セットアップの入力検査と実際の原稿組版も別の確認として報告する。
@@ -95,9 +95,10 @@ ams-cone-descent.tex に継続の剛性と有限個の錐での同時構成が�
 ams-geometric-transport.tex では共通の次数付き球面を使う場合に
 PSの二重化・相対Kähler形式の局所Moser移送で四十二ラベルの対応を検証しています。
 ams-framed-integral-hms.tex の定理3.192で原始標構付きの同値を得ています。
-主稿 §§3.44–3.57 に負巡回比較と標識の格子、原始 de Rham 濾過と対、
+主稿 §§3.44–3.62 に負巡回比較と標識の格子、原始 de Rham 濾過と対、
 形式 Brauer 群と高さの判定を統合しました。A は Ganatra–Sheridan v1 の
 角領域の閉包と貼り合わせを優先します。B は定理3.213・系3.214で幾何側との水平性と共通模型を得ました。
+主稿 §§3.58–3.61 と証明を共有する独立短稿 mirror-map-integrality.tex は Bleau–Sheridan の整性と非負性を扱います。
 定理3.224・3.228 で閉鏡写像の向きと Fourier 座標を決めました。高次の GS 接続入力の監査と TC^-・TP の Frobenius は未完成です。
 中央のcapの正則性、Sheridan v1の空の木の扱い、向きの線の同定を監査し、
 補正前の絶対符号の数値と、共通の球面での相対符号の一致を区別してください。

@@ -9,7 +9,7 @@
 
 [GS v1](https://arxiv.org/abs/2511.04498v1) §2.3 の補助単位だけの語は曲率のある退化部分に加えられない。しかも曲率零でも正の定数成分を持つ関手では、単位だけの語から挿入項が出る。内側の退化だけを割り、補助単位への射影の核を使う。[§3.44](papers/sections/ams-integral-cyclic.tex) は通常の鎖との比較で、コホモロジーの平坦性を使わず bar の端の単位挿入との交換子を利用する。局所化前に正の挿入を行い、局所化後は各 $u$ 係数で有限長の語を使う。$u$ 完備化は最後であり、$\mathfrak m A=A$ での再完備化は零環を与える。
 
-GS (32) の $k-1$ は (31) に戻すと $u$ を生む。Definition 7.1 と §2.5 の符号、Example 2.7 と Lemma 7.2 の証明の違いも要注意。主稿は Theorem 7.10 の主張と Definition 7.1 に依存する。独立監査では $H_{12},H_{23},H_{34}$ の共有面と外側の $B^{1|1}$ 項の次数を別々に突き合わせる。通常の OC 単位・有限 bar 生成と、接続を使う標構決定の依存範囲を分ける。脆弱なところは単なる符号全体の反転より、同じホモトピー内の相対符号である。
+GS (32) の $k-1$ は (31) に戻すと $u$ を生む。Definition 7.1 と §2.5 の符号、Example 2.7 と Lemma 7.2 の証明の違いも要注意。具体的な負巡回 OC の水平性は Theorem 7.10 の主張と Definition 7.1 に依存する。独立監査では $H_{12},H_{23},H_{34}$ の共有面と外側の $B^{1|1}$ 項の次数を別々に突き合わせる。通常の OC 単位・有限 bar 生成と、接続を使う標構決定の依存範囲を分ける。脆弱なところは単なる符号全体の反転より、同じホモトピー内の相対符号である。
 
 ### 接続と原始部分
 
@@ -18,6 +18,16 @@ GS (32) の $k-1$ は (31) に戻すと $u$ を生む。Definition 7.1 と §2.5
 [§§3.51–3.52](papers/sections/ams-horizontal.tex) で一次判定を解決した。$R=\mathbf C[\varepsilon]/\varepsilon^2$ の一次係数は剰余体に値を取る。絶対圏の文字への作用 $E(x+\varepsilon y)=y$ は二乗零で、$1-TE$ による体上の基底変更から積と語の微分を同時に得る。Mathew 4.4 の入力は相対 smooth proper 性。絶対 HKR は擬同型を要さず、三形式を残して $d\varepsilon$ の項で幾何的微分を読む。標数零の分母は普遍族の有限射影加群上の等式を検出する。Rees 模型の矢は非標準で、全高次整合性の一括の構成は含まない。
 
 [角領域の監査](papers/sections/ams-angular-faces.tex) では、GS v1 §7.2 で角を落とす閉包だと $k=0,t=0$ で必要な一辺が点になる。角を保持するグラフ、$k-1$ へのシフト、共有面の向きを揃えたときの形式的な二重境界の条件を記した。有限検算は実パラメータの符号に限る。具体的な負巡回 OC 全体の水平性とその帰結にはなお GS の接続定理を使う。命題3.172 と定理3.192 の標構には [定理3.224](papers/sections/ams-flat-fourier.tex) の別証があり、対と (29),(30) の通常の語での零次の式だけで足りる。
+
+### 鏡写像の二つの対数と十壁
+
+[短稿](papers/mirror-map-integrality.tex) の中心は [定理3.230](papers/sections/ams-ct-integral.tex) である。$\omega=F^{-1}/\operatorname{CT}(F^{-1})$ の正規化を落とせない。実際、$F=1-t(X+X^{-1}),h=1-z$ のとき未規格化では $(1-z)^{(1-4t^2)^{-1/2}}$ の $t^2z^3$ 係数が $-2/3$。内部格子点が原点だけという条件は任意の対数を許す普遍命題では必要十分である。有限次数で打ち切って Cartier を反復し、二進でも $j-v_2(j!)$ の発散を使わない。これは Laurent 係数の作用であり、TC や TP の Frobenius の構成ではない。
+
+[Bleau–Sheridan v3](https://arxiv.org/abs/2409.07601v3) pp.3–5 の二つの級数は、$B=r_px^{v_p}$ として $h=(1-f_b+B)^{-1}$ と $h=f_b/B$ を選ぶことで得る。後者では成分ごとに異なるモノイドを使う。一般に全ての負成分を同時に完備化できるとは仮定しない。対数の非負性は、異なるブロックをまとめた互いに素な二群の列の錐に共通の非零ベクトルがなければ、切断の成分ごとの最小値を取る方法で示せる。反射的な和ならこの条件が成り立つ。命題3.236 の非反射的反例は $[XY](\tau_p/\tau)=6-4-4=-2$。負なのは対数の係数である。
+
+先行性調査では [Beukers–Vlasenko I](https://arxiv.org/abs/1903.11155v4) §§3–4 の階乗付き展開と [III](https://arxiv.org/abs/2105.14841v3) §§7,9、Delaygue と Schug の適用条件を区別した。[Adolphson–Sperber](https://arxiv.org/abs/2410.04293v1) は基本解一の場合を扱う。主稿の短稿部分は基本解が非定数の場合を含む。arXiv の題名・要旨による追加探索を行ったが、優先権の確定には至らない。
+
+[§3.62](papers/sections/ams-simple-walls.tex) の $K_+$ は十本の単純根の自由モノイド。$K_{\ge0}$ の自由基底とは異なる。各単純根で $t=x/\phi_i^2,\ \phi_i=(1+\sqrt{1-4x})/2$。正規化した判別式の $1-4x$ と重み252の $1-t$ を混同しない。標数2の判別式から積の係数は復元できない。単純根壁は係数の形式的な制限で、K3 の滑らかな全単項式局所化に零を代入していない。
 
 ### 高さと Frobenius の範囲
 
@@ -164,7 +174,7 @@ $m_D^N=0$ で選べる arity 上界 $84(N-1)+2$ は、非冪零基底の一様�
 - **補正と絶対符号**。A 側の積分 trace の定義を保つ。第一の lift の中央で上の生成元の像を評価した符号 s が負のときのみ、B 側で楕円反転を後置する。すると原始標構は Ω/τ_GP であり、同じ四十二球面の指定された継続では補正も共通となる。s 自身の数値には交点基底における向きの照合を要する。
 - **細分の壁**。[Sheridan Definition 3.39](https://arxiv.org/abs/1709.07874v2) の面の条件により、元の辺の十五の隣接対は同時に厳密支持される。最大錐が非単体的でも判別式の初期単項式が保たれる。高さ 10(λ−fₑ)+sfₑ（s=−1,0,1）で最大錐は 22,20,22 個。中央の四角形は {b,e,g₂,g₃} と {a,d,e,h}。有限個の錐の和で同時に比較を選ぶ [§3.40](papers/sections/ams-cone-descent.tex) と、独立な継続が中央ラベルを保つという条件は別である。
 
-Hodge 理論は第一・第二目標の標識と規格化を精密化する入力として用いる。$M$ は階数10、原始 $T=M^\perp\subset H^2$ と mirror 側の $U\oplus M$ は階数12、全 Mukai 実現は階数24である。十二対象の個数や numerical $K_0$ と全 Mukai 格子を同一視せず、原始部分は指定 $K$ 類の実現の直交補として扱う。CY 類だけでこの部分は選べない。原始 Betti 格子、全整数 VSHS、Frobenius は未完であり、抽象的 Morita 不変性だけから原始規格化を保存する具体的比較が済んだとしない。
+Hodge 理論は第一・第二目標の標識と規格化を精密化する入力として用いる。$M$ は階数10、原始 $T=M^\perp\subset H^2$ と mirror 側の $U\oplus M$ は階数12、全 Mukai 実現は階数24である。十二対象の個数や numerical $K_0$ と全 Mukai 格子を同一視せず、原始部分は指定 $K$ 類の実現の直交補として扱う。CY 類だけでこの部分は選べない。原始 Betti 格子は指定した多重円板上で得た。全整数 VSHS の大域的比較と Frobenius は未完であり、抽象的 Morita 不変性だけから原始規格化を保存する具体的比較が済んだとしない。
 
 ### 補助課題の再開先
 
@@ -871,7 +881,7 @@ Lekili–Ueda, [arXiv:1806.04345v5](https://arxiv.org/abs/1806.04345), Theorem 1
 GHHPS, [arXiv:2312.01949v3](https://arxiv.org/abs/2312.01949), Advances in Mathematics 481 (2025),110535, DOI [10.1016/j.aim.2025.110535](https://doi.org/10.1016/j.aim.2025.110535)：
 Proposition 3.5はR_B=Z[[N^P]]からR_A=Z[[NE_A]]への整形式mirror mapと指定curved filtered部分圏の比較を与える。Theorem Cの全圏生成性はNovikov体への特殊化後の結果。E12の既存MPCS証明書は22錐、体積分布1が8、2が8、3が6で、lcm=6。従って標数7を含む標数≠2,3のstack版HMSが既知定理から従う。このlcmは正規化体積のものであり、有理heightの分母ではない。選んだchamberの条件であり、2,3が全chamberで除外されるとは主張しない。
 
-Theorem Bの旧基礎論条件は現在も未解決として残さない。Ganatra–Sheridan, [The cyclic open–closed map and variations of Hodge structures, arXiv:2511.04498v1](https://arxiv.org/abs/2511.04498), Introduction・Theorems 1.13,1.15–1.17・Remark 1.18・§1.5、およびSheridan, [arXiv:2511.01656v1](https://arxiv.org/abs/2511.01656)がFukaya側の入力を与え、Tu, [A remark on the B-model Comparison of Hodge structures, arXiv:2404.13805v1](https://arxiv.org/abs/2404.13805), Theorem 0.1・Remark 0.3がB側の比較を与える。E12は通常のGreene–Plesserデータでembeddednessを満たし、MPCSは計算証明書で確認、複素K3はc1=0でsemipositive。smallなHodge鏡写像とhypergeometric平坦座標の同定を利用できる。Tuが保つのはrational structureで、全整数の原始格子ではない。big B-modelとの全比較はGS25 §1.5末尾の未完部分を保つ。これらの定理記述・適用条件を一次資料で確認したが、新論文全証明の独立再構成ではない。
+Theorem B の引用は定理の主張と v3 の座標代入を分け、GS の接続について上記の監査を参照する。Ganatra–Sheridan, [The cyclic open–closed map and variations of Hodge structures, arXiv:2511.04498v1](https://arxiv.org/abs/2511.04498), Introduction・Theorems 1.13,1.15–1.17・Remark 1.18・§1.5、およびSheridan, [arXiv:2511.01656v1](https://arxiv.org/abs/2511.01656)がFukaya側の入力を与え、Tu, [A remark on the B-model Comparison of Hodge structures, arXiv:2404.13805v1](https://arxiv.org/abs/2404.13805), Theorem 0.1・Remark 0.3がB側の比較を与える。E12は通常のGreene–Plesserデータでembeddednessを満たし、MPCSは計算証明書で確認、複素K3はc1=0でsemipositive。smallなHodge鏡写像とhypergeometric平坦座標の同定を利用できる。Tuが保つのはrational structureで、全整数の原始格子ではない。big B-modelとの全比較はGS25 §1.5末尾の未完部分を保つ。これらの定理記述・適用条件を一次資料で確認したが、新論文全証明の独立再構成ではない。
 
 K=ker(Z^P→Z³) は階数10。$K_+=\sum_p K_p$。GHHPS arXiv v3 §3.5 末尾の代入の向きには注意が要る。$q^u=b^u\prod\phi_p(b)^{u_p}$ は B 係数から平坦座標を作る。HMS の $\Psi^*$ はこの逆であり、$q_p=\psi_p(0)r_p$ とする。旧稿の同一変数での積の等式は撤回した。$g_0g_2/g_1^2$ では $G_1$ の補正項は順に −1 と +1 である。v3 §1.1 の符号を使い、付録 C の Lemma C.2 の重複符号、Corollary C.5 で落ちた負成分の項を [§3.56](papers/sections/ams-actual-gkz.tex) で直接処理した。個別の超幾何補正の整性と十三個の HMS 係数の一意性は別問題である。Appendix A・Remark A.7 は同変版の整数 versality を証明していない。
 
