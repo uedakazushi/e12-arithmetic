@@ -1,12 +1,12 @@
 # 現行研究方針
 
-2026-12-12 / v0.37
+2026-12-13 / v0.38（方針改訂、数学的成果は v0.37 の範囲）
 
 ## 入口・正本・選択した目標
 
 最初に本方針と [AGENTS.md](AGENTS.md) を読む。正本は [uedakazushi/e12-arithmetic](https://github.com/uedakazushi/e12-arithmetic) の main、主原稿は [papers/e12-arithmetic.tex](papers/e12-arithmetic.tex)。詳細は [研究ノート](01_research_notes.md) の「標識付きモジュライ比較の定式化と着手点」と、そこが指定する本文を必要な範囲で読む。Cloud Codex の環境・起動手順は [CODEX.md](CODEX.md)。公開研究草稿・未投稿であり、網羅的新規性確認は未完である。
 
-**第一目標は、標識付き圏のモジュライと、標識付き K3 曲面のモジュライを整数上で比較すること。第二目標は、整数係数の族としての HMS を構成すること。** 第一目標の古典的比較を基に、現在は整数係数の族としての HMS を主課題とする。Hodge 実現の一般論、Frobenius、巨大な不変式表示を第一目標の先行必須課題へ置き換えない。
+**第一目標は、標識付き圏のモジュライと、標識付き K3 曲面のモジュライを整数上で比較すること。第二目標は、整数係数の族としての HMS を構成すること。** **第三目標は、全素数における算術的 Hodge 理論としての鏡映対称性。第四目標は、整保型形式論の圏論的・シンプレクティックな構成。** 四目標を以下の A–G に具体化する。既存二目標の公表前監査 A と新研究 B を最優先とし、独立に進められる C・D・F の限定問題も並行して進める。新目標を既存定理の不要な先行条件にしない。
 
 十二生成対象・次数零の矩形道代数 $B$・次数0,2の有限射影 Hom・非退化な proper/right CY 類で内在的に定義した圏を、全21係数族の商スタックで分類した。CY 標構版は $[S/G]$、直線版は $[S/(G\rtimes\mathbf G_m)]$ と同値であり、圏が smooth である条件はちょうど $F_{504}$ の可逆性である。さらに任意の $H_{30}$ 豊富な原始 $M$ 標識付き K3 を全標数でこの係数族から復元した。従って Noether fppf site 上で
 \[
@@ -16,6 +16,24 @@
 を得た。比較は全整数上で対象・全 Morita 射・基底変換・降下・原始 CY/Hodge 標構を含み、非被約基底と混標数基底も対象とする。第一目標はこの正確な対象と site について到達基準を満たした。第二目標についても、鏡写像を固定した完備モノイド環の平滑開集合全体で、全素数を残す整族 HMS の証明を本文に加えた。
 
 元の整 Hodge 環、wild 基底変換、A6 不変式の有効な成果・証明・計算資産は現行原稿とノートに保持する。全混合環の最小表示、全特殊ファイバー切断環、原始整数 Hodge 実現も残る。今回の同値は $H_{30}$ が豊富な固定標識についてのものであり、任意の chamber、nef にとどまる追加 RDP 解消、全非 Noether 基底の内在的定義への拡張を含めない。
+
+## 統合長期計画 A–G（ユーザー指定）
+
+最終目標は $M=U\oplus E_8(-1)$ 標識付き K3 の自己鏡映的な族を原型として、Hodge 理論・算術幾何・整保型形式論の圏論的起源を明らかにすること。A は既存成果の監査と公表準備、B–G は新しい研究目標であり、未証明である。単に既存の Morita 不変性を適用した比較と、A-model 内在的な構成・計算を区別する。
+
+| 課題 | 達成基準と最初の着手点 |
+| --- | --- |
+| A. 既存の整数 HMS・モジュライ同値の監査と公表 | 第一・第二目標の仮定・全射性・全 Morita 射・arity 正規形・整数相対生成性・Cardy・cap の正則性と符号・原始 CY 類・基底変換を一次資料と独立論証で監査する。誤りなら依存先も修正。既存の整 Hodge/Fourier 環の成果も公表単位として維持し、最小表示の完成を公表の条件にしない。 |
+| B. 整数 cyclic homology と Gauss–Manin 接続 | 指定相対圏の Hochschild/negative/periodic cyclic 複体、Getzler 接続、対、Hodge filtration と幾何側の de Rham 比較を鎖レベルで定式化する。十二対象模型・順序付き周期汎関数から具体的な係数を計算し、整数性・完備化・分母・小標数の障害を特定。まず証明可能な局所化や各素数での比較を確立し、全整数への拡張の必要条件を明示する。 |
+| C. 原始階数12の Hodge 実現 | 全 Mukai 実現（階数24）から、標識の $U$ と $M$ に対応する代数的部分の直交補を、十二対象・CY 類・対から内在的に復元する。階数12の格子・対・Hodge filtration・接続・monodromy を比較する。半直交分解を仮定せず、Betti・de Rham・crystalline 格子と積分構造の相違を管理する。 |
+| D. 全素数の Hasse 不変量・形式 Brauer 群 | 明示的 K3 模型の定数項・形式群対数係数・Hasse–Witt をまず計算し、A-infinity 演算から直接得られる公式との一致を証明する。p=2,3,7 を別々に扱い、p-typical 形式群・Dwork 型合同式・高さ層（有限高さは M 標識により高々6）を調べる。超特異性・Artin invariant は追加の格子情報を含む別段階。 |
+| E. TC^-・TP による Frobenius 比較 | 相対 topological Hochschild/cyclotomic 実現と p 完備化、Nygaard filtration、Frobenius、必要なら Breuil–Kisin/prismatic 比較を定式化する。適切な基底・特殊化・比較定理の仮定を明記し、鏡側の演算から Frobenius を直接記述する。有限体模型を構成できる場合はゼータ関数も比較する。 |
+| F. 整数周期展開と保型 Fourier 展開 | CY 直線とその次数付き切断環を圏のモジュライから構成し、既存の整 Hodge/Fourier 環との同定を検証する。原始 cusp・指数格子・frame・鏡写像・周期規格化を揃え、Fukaya 側の展開と Fourier 展開の一致を証明する。SO の法4問題、楕円境界制限と Siegel 作用素、wild p=7 は有力な限定課題。Novikov 変数と Fourier 変数を無条件に同一視しない。 |
+| G. Borcherds 積・special cycles の圏論的説明 | まず重み252の原始 Borcherds 形式と圏の smoothness 判別式の既存比較を出発点に、積の因子・指数・反射・monodromy を球面対象や壁越えから説明する。指定された Mukai 類の対象の実現・安定性・変形と Noether–Lefschetz/special cycles を比較し、可能なら整 cycle の生成級数の保型性や reduced K3/BPS 理論へ進む。単なる根の存在や形式的積表示だけを達成としない。 |
+
+研究順序は A と B を優先し、C・D・F の独立な部分を並行可能とする。E は B–D で得た実現と適切な p-adic 基底を使い、G は C・F の標識と周期比較を使う。これは公表を遅らせる直列の必須条件ではない。毎回、最も価値の高い証明可能な限定命題、再現可能な計算、または本質的な反例・障害を一つ以上得る。形式的な計画の反復や巨大な計算の無目的な実行で終えない。
+
+Novikov 基底では全単項式を逆転しているので、任意の有限体点や q=0 への特殊化を仮定しない。算術特殊化・整数格子・Frobenius の定義域を最初に確認する。既存の Hodge 実現・Frobenius 未完成という状態を、新計画の採用だけで変更しない。大域的自己鏡映、非切断 derived moduli、Kuga–Satake、K3 のスペクトル理論は A–G を基盤とする探索的な将来課題であり、当面の必須条件ではない。
 
 ## 第一目標：整数上の標識付きモジュライ比較
 
@@ -30,7 +48,7 @@
 
 ### 次の研究課題
 
-**現在の主課題は整数係数の族としての HMS。** [整族 HMS](papers/sections/ams-novikov.tex) と [周期規格化・共通基底](papers/sections/ams-novikov-period.tex) に加え、[中央の次数付き lift と比較の剛性](papers/sections/ams-marked-continuation.tex)、[錐をまたぐ同時構成](papers/sections/ams-cone-descent.tex)、[幾何データの移送](papers/sections/ams-geometric-transport.tex)、[原始標構を保つ整族同値](papers/sections/ams-framed-integral-hms.tex#L297) を参照する。一次資料に基づく継続の仮定、向きと標識の比較、先行性を監査する。第一目標の公表前監査も継続する。
+**現在は A の整族 HMS 公表前監査と B の整数 Hodge 実現を優先する。** [整族 HMS](papers/sections/ams-novikov.tex) と [周期規格化・共通基底](papers/sections/ams-novikov-period.tex) に加え、[中央の次数付き lift と比較の剛性](papers/sections/ams-marked-continuation.tex)、[錐をまたぐ同時構成](papers/sections/ams-cone-descent.tex)、[幾何データの移送](papers/sections/ams-geometric-transport.tex)、[原始標構を保つ整族同値](papers/sections/ams-framed-integral-hms.tex#L297) を参照する。一次資料に基づく継続の仮定、向きと標識の比較、先行性を監査する。第一目標の公表前監査も継続する。
 
 | 課題 | 現在の到達点 | 残る終了条件 |
 | --- | --- | --- |
