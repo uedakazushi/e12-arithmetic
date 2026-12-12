@@ -28,7 +28,7 @@ Adolphson--Sperber の完全交叉に対する予想も得る。
 整にする最小の正整数冪を有限決定できる。
 負の閉路がある場合、素数を固定しても、切断ごとの最小冪の付値の桁数に対する
 増大率として零と一の間の任意の有理数を実現する。
-二つの一文字ブロックについては負の閉路を許して整冪を有限判定する。
+一次元では任意のブロック分けで負の閉路を許して有理関数の整冪を有限判定する。
 十分大きい素数では以後の分母の増大も決定する。
 特別な変数すべての整性から、生成格子での Fano 条件と
 非零の列を持つブロックの指数 $-1$ が従う。
@@ -77,6 +77,10 @@ Cartier 作用素の反復で定数項零の成分に付値を一つずつ得る
 零と一の間の全ての有理数を傾きとして実現する。
 定理\ref{thm:ams-singleton-decision}では二つの一文字ブロックについて
 指定した有理関数の整冪の有無と最小冪を有限判定する。
+定理\ref{thm:ams-line-power}ではこれを一次元の任意のブロック分けへ拡張する。
+\cite[Lemma~2.3]{XinGessel}の形式的因数分解を用い、
+両端の有限自由環で法素数の冪がスカラーになるかを調べる。
+この場合に切断の傾きは零か一に限られる。
 系\ref{cor:ams-slope-strict}は閉路からの上界と実際の傾きの差を示す。
 \cite[Theorems~2--3]{DelaygueLucas}の階乗比の Lucas 合同との関係は
 系\ref{cor:ams-carry-family}の例で調べる。
@@ -106,6 +110,7 @@ Cartier 作用素の反復で定数項零の成分に付値を一つずつ得る
 \input{sections/ams-carry-half}
 \input{sections/ams-rational-slopes}
 \input{sections/ams-singleton-decision}
+\input{sections/ams-line-power}
 
 \section{一つの辺での補正}
 $E_{12}$ の一ブロックの例は $(j-1,-1,-1)$ ($0\le j\le7$)、
@@ -138,5 +143,11 @@ arXiv:math/0409190v2 (2005).
 確認箇所：Theorem~3.7、\S4。
 形式的留数の変数変換と多変数 Lagrange 反転。
 
+\bibitem[Xin04]{XinGessel}
+Guoce Xin,
+\emph{Counting lattice paths by Gessel pairs},
+arXiv:math/0409238v1 (2004).
+\url{https://arxiv.org/abs/math/0409238v1}.
+確認箇所：\S2, Lemma~2.3。形式的 Laurent 級数の因数分解。
 \end{thebibliography}
 \end{document}

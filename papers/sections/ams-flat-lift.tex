@@ -1,0 +1,118 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{負巡回の語で一次項を固定した平坦な超接続}
+\label{subsec:ams-flat-lift}
+
+平坦性を全てのホモトピーを込めて扱う問題には先行研究がある。
+\cite[\S5, Proposition~2]{DTTGM}は代数の族で周期巡回鎖に
+$L_\infty$ 作用から平坦な超接続を与える。
+\cite[Remark~3.6, Theorem~3.7]{AntieauGM}は一般の線形圏について
+絶対周期巡回の濾過からこの問題を扱う。
+ここでは強い収縮を使える場合に限り、負巡回鎖のまま
+与えられた全ての $T_i$ と辺の $K_i$ を保つ式を作る。
+階乗の逆元も、$u$ の逆元も使わない。
+
+次数零の環 $S$ 上、可換な有限個の導分 $D_i$ を取り、
+\[
+ \mathcal R=S[[u]]\otimes\bigwedge(\theta_1,\ldots,\theta_m),
+ \quad |\theta_i|=-1,\quad
+ \delta a=u\sum_i\theta_i D_i a,\quad \delta u=\delta\theta_i=0
+\]
+とする。外積の次数を形式次数と呼び、$J=(\theta_1,\ldots,\theta_m)$ とする。
+全次数で符号を付ける。$\mathcal R$ 上の平坦な超接続とは
+$\delta$ に関する Leibniz 則を満たし、二乗が零の次数一の作用素をいう。
+
+\begin{theorem}\label{thm:ams-flat-lift}
+$S[[u]]$ 上の複体 $(C,d)$ が偶数次のコホモロジー $H$ への
+強い収縮 $(i,p,h)$ を持つとする。$T_i$ は次数二、$d$ と可換で、
+係数について $uD_i$ の Leibniz 則を満たすとする。
+$H$ 上ではこれらが可換とする。このとき $C$ の $\mathcal R$ への
+拡大上に平坦な超接続
+\[
+             \mathcal D=d+T\bmod J^2,\qquad T=\sum_i\theta_i T_i
+\]
+を作れ、$(H,pTi)$ への強い収縮も同時に延ばせる。
+
+このような複体の間の鎖写像 $f$ で、
+$\partial K_i=fT_i-T'_i f$ を満たす次数一の $K_i$ が与えられていれば、
+\[
+             U_f=f-\sum_i\theta_i K_i\bmod J^2
+\]
+となる超接続間の鎖写像に延ばせる。$f$ が鎖ホモトピー同値なら
+$U_f$ もそうである。通常の圏の図式で各辺にこのデータを与え、
+恒等では $K_i=0$ とすれば、全ての合成の高次ホモトピーも取れる。
+入力が連続で係数と $u$ の濾過を保つ場合、出力も同様である。
+\end{theorem}
+\begin{proof}
+$e=ip,\ a=dh,\ b=hd$ は和が一の直交冪等元である。
+$\mathcal R$ への拡大では $T$ 自身が $\delta$ に関する微分作用素である。
+\[
+       S_1=eTe+aTa+bTb,\qquad Q=T-S_1,\qquad L=hQ-eQh
+\]
+と置く。$S_1$ の Leibniz 項は $T$ と同じなので $Q,L$ は係数線形である。
+$da=bd=0,\ db=ad=d$ より $dS_1+S_1d=0$ であり、
+$hS_1+S_1h=0$ でもある。実際、$d$ は $b$ の像から $a$ の像への
+同型で、$h$ はその逆であり、残りで零である。
+$eQe=0$ だから $[d,L]=(1-e)Q+eQ(1-e)=Q$ である。
+
+$S_1^2$ は係数線形で、$H$ 上の平坦性より $eS_1^2=0$ である。従って
+\[
+      \mathcal D_0=d+S_1-hS_1^2,\qquad
+      G=1+L,\qquad \mathcal D=G^{-1}\mathcal D_0G
+\]
+が求める式である。実際、$\mathcal D_0^2$ の形式次数二は
+$S_1^2-(1-e)S_1^2$ で、三は $h$ と $S_1$ の反可換性により、
+四は $h^2=0$ により消える。
+$\mathcal D_0 h+h\mathcal D_0=1-e$ であり、$i,p$ は $pTi$ と絡む。
+$L$ は形式次数一なので逆行列は有限和であり、共役後の一次項は
+$S_1+[d,L]=T$ となる。新しい収縮は
+$(G^{-1}i,pG,G^{-1}hG)$ である。
+
+以下では新しい収縮を再び $i,p,h$ と書く。
+$V=f-\sum_i\theta_i K_i$、$\bar f=H(f)$ とし、
+対象を区別するため終点にプライムを付ける。超接続による Hom の微分を
+$\partial_{\mathcal D}$ と書く。
+\[
+       F_f=i'\bar f p,\qquad Z_f=h'V+i'p'Vh,\qquad
+       U_f=F_f+\partial_{\mathcal D} Z_f .
+\]
+$\bar f$ は水平なので $F_f$ は閉じている。仮定から
+$\partial_{\mathcal D} V=0\bmod J^2$ であり、
+$p'Vi=\bar f\bmod J^2$ は形式次数一の係数が奇写像だから従う。
+従って上式で $U_f=V\bmod J^2$ である。
+$U_f$ は $F_f$ とホモトピックだから同値も保つ。
+
+$Z_f$ について $h'Z_f=0,\ p'Z_f i=p'Z_f h=0$ が成立する。
+従って $h'U_f+i'p'U_fh=Z_f$ である。恒等なら $Z_1=h$ である。
+命題\ref{prop:ams-pd-word-homotopies}の bar 公式に
+$F_f,Z_f,U_f$ を代入すれば、$F_g F_f=F_{gf}$ より、
+単位を保つ高次の合成公式を得る。特に二次項は
+$F_g Z_f+Z_g U_f-Z_{gf}$ である。
+構成は各形式次数、各語長で有限である。
+\end{proof}
+
+\begin{corollary}\label{cor:ams-flat-fukaya}
+普遍十二対象では係数の全偏微分について、また
+定理\ref{thm:ams-horizontal-oc-words}の仮定では福谷側の全対数微分について、
+負巡回鎖に上の平坦な超接続を取れる。
+後者では通常の比較から作った $Q_{\mathrm h}$ を形式次数零とする
+$(H_A[[u]][2],\sum_\lambda\theta_\lambda(uD_\lambda-N_\lambda))$
+への鎖ホモトピー同値を取れる。ここで $\lambda$ は導分の基底を走る。
+どちらでも原始射影を全形式次数で閉じた冪等元に持ち上げられる。
+\end{corollary}
+\begin{proof}
+普遍の場合は命題\ref{prop:ams-pd-word-homotopies}の収縮を使う。
+平坦性は定理\ref{thm:ams-horizontal}から $u$ を逆転して得られ、
+$H$ 上で $u$ が単射なので十分である。
+福谷側では同定理の代わりに式\eqref{eq:ams-oc-words-frame}と
+定理\ref{thm:ams-horizontal-oc-words}を使う。
+同所の収縮は $uB$ による摂動後に有限自由な偶数次の部分への収縮を与える。
+射影を $Q_{\mathrm h}$ とするには標的の基底を同所の行列で変えればよい。
+$N_\lambda$ の可換性は積の対称性による。
+それぞれ、新しい収縮で $H$ 上の水平な原始射影 $\Pi$ を
+$i\Pi p$ に移せばよい。
+\end{proof}
+
+ここで一次項を保つのは各辺までである。三角形のホモトピーも
+定理\ref{thm:ams-mixed-simplices}の指定値に固定できるとはしていない。
+また可換な導分を選んだ環上の構成であり、任意の基底変更で
+それらの導分が降下するとは仮定しない。

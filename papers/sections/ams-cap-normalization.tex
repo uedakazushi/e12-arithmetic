@@ -1,0 +1,137 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{埋込み球面上の標準弦でのcapの符号}
+\label{subsec:ams-cap-normalization}
+
+ここでは、第一のliftそのもののMorse型の弦で積分traceの値を定める。
+はめ込みを退化させた模型のMorse生成元との比較は後で区別する。
+
+\paragraph{長さ零の規約.}
+\cite[\S\S2.2, 2.8, (7), (30), (58)--(59)]{SheridanBig25}の
+$\sigma(g)$の自明化を使い、長さ零の鎖$x[]$は
+\begin{equation}\label{eq:ams-cap-coordinate}
+ 1_{\mathrm{CC}}\otimes 1_{\mathcal C}^{\vee}\otimes x
+ \ \in\ \sigma(CC_*)\sigma(\mathcal C)^\vee
+                   \operatorname{hom}_{\mathcal C}(L,L)
+\end{equation}
+と書く。二つの次数線の正の基底とその双対をこの順で置いた座標である。
+同文献10頁の双対の規約では、評価の順序は$\sigma^\vee\sigma$である。
+従って、$\sigma(CC_*)$と$\sigma(\mathcal C)$を同定してから
+この二因子を交換して評価すると、式\eqref{eq:ams-cap-coordinate}は
+$-x$に移る。この交換評価の逆を長さ零の挿入とする場合には
+以下の長さ零の値が全て逆符号となる。
+
+\begin{proposition}[最高点での一枚の円板]\label{prop:ams-cap-maximum}
+$L$を中央の次数付き埋込みLagrangian二次元球面とする。
+$L$に沿うWeinstein座標$(q,p)$で
+$\omega=\sum_i dq_i\wedge dp_i$、
+$\iota_{X_H}\omega=-dH$と書く。
+$L$上の最高点$P$と最低点だけを持つMorse関数$h$を
+$h\le0$、$h(P)=0$とし、最高点近傍で
+$h=-|q|^2/2$となる座標を取る。
+$H=\lambda h(q)$を零切断の近くで使い、外では非負のcutoffを掛けて
+$W$の内部に台を持たせる。$\lambda>0$は十分小さく取る。
+Hamiltonianベクトル場の逆の記法を使う場合は関数の符号を取り替える。
+
+自己Floer複体の次数二の弦は$P$での定数弦一つである。
+出力側の向き作用素の核を、下記の境界評価で$T_PL$に同定し、
+braneの向きを与える生成元を$x_P$とする。
+式\eqref{eq:ams-cap-coordinate}では
+\[
+                    \int_X\mathrm{OC}_0(x_P[])=-1 .
+\]
+\end{proposition}
+\begin{proof}
+\paragraph{面積.}
+小さい$\lambda$で零切断の像は$d(\lambda h)$のグラフなので
+弦は両臨界点での二本だけである。
+\cite[\S5.2, (18)]{PSrelative}、
+\cite[\S\S4.3--4.4]{SheridanBig25}の入力端は$s\to+\infty$である。
+帯状端を少し広げ、厚い部分で零から一へ増加し薄い部分で一になる
+$\chi(s)$を使って$K=\chi(s)H\,dt$とし、帯の外で零とする。
+この形は境界に沿って零であり、端のデータを変えない。
+内部の出力の近傍で$K=0$となるようにする。
+補題\ref{lem:ams-central-cap}の通り、まず出力の半直線を外す。
+
+相対類零で$P$を漸近とする解の面積$\int u^*\omega$は零である。
+実際、境界は同じ完全な$L$上にあり弦は定数である。
+最大原理を課すデータに取ってもよい。
+帯上の方程式は$u_t-\chi X_H=Ju_s$だから
+\[
+ 0\le E=\int\omega(u_s,Ju_s)\,ds\,dt
+ =\int u^*\omega-H(P)+\int\chi'(s)H(u(s,t))\,ds\,dt\le0 .
+\]
+最初の積分は帯外でも共形座標で読む。
+最後の不等式には$H\le0$しか使わない。
+従って解は帯外で定数、帯上で$s$に依存せず、結局$P$に一定である。
+
+\paragraph{線形化と向き作用素.}
+入力の線形化を$D_+$とする。対応する出力付きの円板に同じ線形化を置き、
+$s\to-\infty$で一、厚い部分で零のcutoffを使ったものを$D_-$と書く。
+後者は\cite[Appendix~B.2--B.3, (B--11)]{SheridanVersality}の
+向き作用素に使える。実際、Hamiltonian流の微分で戻すと、
+端の境界条件は$\mathbb R^2$と$\operatorname{graph}(\lambda I)$、
+両者を結ぶ道は定数弦に沿う$T_PL$の像
+$\operatorname{graph}(t\lambda I)$である。
+この道は零切断の次数の持ち上げを用い、spin構造は定数のものである。
+従ってここで次数変更を入れない。
+
+まず$P$の接空間で標準複素構造を使って線形化を計算する。
+帯での両作用素の核の方程式は、それぞれのcutoffを$\chi$と書けば
+\[
+ q_s-p_t-\lambda\chi q=0,\qquad p_s+q_t=0,\qquad
+ p|_{\partial}=0 .
+\]
+従って$\Delta p-\lambda\chi p_s=0$となる。
+帯外では$p$は調和し、端では零に収束するから最大原理で$p=0$である。
+$q$は帯外で一定、帯では$q_t=0,\ q_s=\lambda\chi q$を満たす。
+よって$\ker D_+=0$で、$\ker D_-$は厚い部分の境界での評価により
+$T_PL$と同型である。
+
+両端を長い帯で貼ると、同じ計算で核が二次元の円板作用素を得る。
+その指数は自明な円板の指数二である。
+非退化な端に対する指数の加法性により、$D_+,D_-$はともに全射である。
+これは入力弦の次数が二であることも示す。
+最低点については$\lambda$を$-\lambda$に取り替えた計算で
+$D_-$の指数が零になる。よって二本の間に微分はない。
+貼った作用素では、零次項を零に縮める間も
+$D_-$側の境界評価が核の同型を与え続ける。
+また貼り合わせ前の$\ker D_-$のベクトルの延長は、同じ初期値から
+$q_s=\lambda\chi q$を解いたものを使える。
+長い帯の終わりでは指数的に小さく、
+切断して貼る標準の核の同定と同じ向きを与える。
+従って\cite[Lemma~B.7, Definition~B.8, (28)--(29)]{SheridanBig25}の
+自明な円板への貼り合わせは、$x_P$に対し正の向きを与える。
+
+実際のデータでの$J$はtameでよい。
+$D_+$の核には先の面積の等式を線形空間でそのまま使える。
+二次Hamiltonianは$-\lambda |q|^2/2$で、境界は$T_PL$だから、
+核は全てのtameな$J$で零である。
+端の非退化性は$J$によらず、標準複素構造からの変形で
+指数零と向きの同定を運べる。
+従って特別な$J$を全ての帯の摂動に強制する必要はない。
+この零次元の問題は既に正則であり、最高点の係数は小さい一般摂動で不変である。
+実際、同じ端で$K$が上記の形に収束する解のエネルギーは零に収束する。
+最高点入力からの非定数の帯の破断も正のエネルギーを必要とし、
+極限では起こらない。
+補題\ref{lem:ams-central-cap}によりこのデータで積分traceを測れる。
+
+\paragraph{懸垂の符号.}
+同補題により内部の出力半直線の因子は複素向きで相殺される。
+領域は一点であり、(14)の$\sigma(B)^\vee$を用いると、
+同文献(30), (58)--(59)の入力に残る線は
+\[
+ \sigma(2n)\sigma(B)^\vee\,
+ \sigma(p^\partial_0)\,
+ \sigma(p^\partial_0)^\vee\,\sigma(x_P),\qquad n=2 .
+\]
+境界成分の因子と弦の因子は偶数次で、
+上で調べた向き付き評価により相殺する。
+標点の二本だけが奇数次である。
+この二本を双対、元の順に直す一回の交換が負号を与える。
+\end{proof}
+
+この結果は、既存の同じ次数付き球面の比較において、
+最高点の弦を幾何的に規格化できることを意味する。
+特に式\eqref{eq:ams-sign-eight}をこの摂動のコピーへ移せば、
+式\eqref{eq:ams-cap-coordinate}の規約で$s=L(x_P)$となる。
+はめ込みの退化の解析を使わずに、最後の一入力の計数を外せる。

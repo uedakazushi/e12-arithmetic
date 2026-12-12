@@ -1,0 +1,198 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{接続ホモトピーの合成と全ての単体}
+\label{subsec:ams-mixed-simplices}
+
+命題\ref{prop:ams-mixed-higher}の $K_F$ は一つの関手を選んだときの
+\cite[Appendix~B, (72)]{SheridanFormulae}のホモトピーを
+曲率と補助単位を含む語で与える。ここでは合成関手に対するこの処方と、
+二つのホモトピーをつないだ処方の差を計算する。
+同じ係数環上の曲率付き濾過圏と濾過関手を考え、
+微分 $D$、基底、完備化は命題\ref{prop:ams-mixed-higher}と同じにする。
+各頂点で使う基底はそこを端とする全ての辺に共通とする。
+合成の順序を
+\[
+  (\mathcal A,\mu)\xrightarrow{F}(\mathcal B,\nu)
+    \xrightarrow{G}(\mathcal C,\lambda)\xrightarrow{H}(\mathcal D,\kappa)
+\]
+と書く。鎖の間の次数 $j$ の写像 $X$ には
+$\partial X=d_{\mathrm{out}}X-(-1)^j Xd_{\mathrm{in}}$ を使う。
+
+\paragraph{二段の分割.}
+$s$ は $F$ と同じ型の斉次写像の列で、補助単位のある入力で消えるものとする。
+$P_{G,F}(s)$ を次の和とする。
+\begin{enumerate}
+\item $F_*$ の巡回分割で、元の先頭の印を含むブロックを頭とする。
+頭と異なる一ブロックで $F$ を $s$ に替える。
+\item 次に $G_*$ の巡回分割を行う。
+頭の出力を含む $G$ のブロックの中で、その出力より真に前に
+$s$ の出力がある項だけを残す。先頭はこの $G$ の出力である。
+\end{enumerate}
+すなわち二つの指定出力がこの順で初めて同じブロックに入る。
+そのブロックの始点まで元の列を回す巡回符号に、
+始点から $s$ の直前までの元の列の懸垂次数を $r$ として
+$(-1)^{r|s|}$ を掛ける。空のブロックは位置と順序を区別する。
+$s^0$ も許し、空であっても一つの出力を持つ。
+入力の先頭が $e^+$ ならこの和は零である。
+実際、$G$ が $e^+$ と他の出力を同時に消費する必要がある。
+恒等関手を $\mathrm{id}$ と書けば
+$P_{G,\mathrm{id}}(s)=R_G(s)$ である。
+
+\begin{theorem}[接続の二次ホモトピー]\label{thm:ams-mixed-simplices}
+$K_F=U_F(DF)-R_F(D\mu)$ とし、
+$P_{G,F}=P_{G,F}(DF)$ と略記する。このとき
+\begin{align}
+ \partial P_{G,F}
+     &=G_*K_F-K_{GF}+K_G F_* ,\label{eq:ams-mixed-simplex-two}\\
+ H_*P_{G,F}-P_{HG,F}+P_{H,GF}-P_{H,G}F_*&=0 .
+       \label{eq:ams-mixed-simplex-three}
+\end{align}
+$P_{G,F}$ は次数零、係数線形で、係数と $u$ の濾過を保つ。
+$u$ を含む補正項は要らず、通常の語を通常の語に送る。
+一方の関手が恒等なら零である。
+これで関手の通常の合成の神経上、接続の整合性は全単体で得られる。
+三次以上のホモトピーは全て零に取れる。
+\end{theorem}
+
+\begin{proof}
+$p=DF,\ q=DG,\ \delta=D\mu,\ \eta=D\nu$ と書く。
+$\nu\{p\}_F$ と同様に $G\{p\}_F$ は $G\circ F$ の中の一つの
+$F$ を $p$ に替えた和とする。まず
+\begin{align}
+ \partial P_{G,F}(p)
+   &=G_*U_F(p)-U_{GF}(G\{p\}_F)
+        +P_{G,F}\bigl(\nu\{p\}_F-p\{\mu\}\bigr)
+        \label{eq:ams-mixed-relative-P}
+\end{align}
+を示す。この段階では $p$ は偶であることだけを使う。
+
+\emph{定数項.}
+$b_\lambda P_{G,F}(p)$ のうち、積 $\lambda$ が先頭を含む項に
+$M_{GF}(G\{p\}_F)$ を足す。積の内部で $p$ と頭が
+同じ $G$ のブロックに入れば前者、異なるブロックに入れば後者である。
+この二つを合わせれば、$p$ と頭をこの順に含む列の全ての $G$ 分割が揃い、
+そこで $\lambda\circ G=G\{\nu\}$ と置き換えられる。
+右辺の $\nu$ の位置で分ける。
+\begin{itemize}
+\item $p$ と頭の両方を消費すれば $G_*M_F(p)$ となる。
+$\nu$ は頭より前にある $p$ を含み、その出力が次の分割で頭になる。
+\item $p$ を消費し頭を消費しなければ
+$P_{G,F}(\nu\{p\}_F)$ となる。
+\item $p$ を消費しなければ、頭の有無によらず
+$\nu\circ F=F\{\mu\}$ を使う。
+これらは $P_{G,F}(p)b_\mu$ で $\mu$ が $p$ 以外に入り、
+最終の頭の中にある項である。
+\end{itemize}
+$b_\lambda P_{G,F}(p)$ で積が先頭を含まない項も二つの関手方程式で
+$P_{G,F}(p)b_\mu$ の最終の頭の外の項になる。
+従って $P_{G,F}(p)b_\mu$ を引くと、$p$ の内部に $\mu$ を入れる
+$-P_{G,F}(p\{\mu\})$ が残る。
+
+ここで $F,G,p$ は偶なので、内側の積の符号はその左の列の懸垂次数であり、
+二番目の場合はこれが奇な $\nu\{p\}_F$ の位置の符号になる。
+最後の負項でも $p\{\mu\}$ を置く位置の符号と内部の挿入符号の積が
+$\mu$ の位置の符号である。先に積を取ってから回す場合は、
+奇な積が越える列の次数だけ巡回符号と位置の符号がともに変わる。
+空の積は隙間を指定して同じ分割を使い、特に $p^0$ の直前と直後を区別する。
+補助単位のある入力にも厳密単位を加えた二つの関手方程式を使った。
+この場合、左の $b_\lambda P_{G,F}(p)$ は零だが、
+$P_{G,F}(p)b_\mu$ の単位との二つの積は消していない。
+これらは上の三番目の場合に入り、
+初めの二場合のうち両方を消費する場合には $\nu^2(p(\ldots),e^+)$ が残る。
+
+\emph{$u$ の一次.}
+$P_{G,F}(p)B=0$ である。$G_*N_F(p)$ の切れ目から始めて
+全ての $G$ ブロックを読む。$p$ と頭が同じブロックなら、
+そこを先頭として $P_{G,F}(p)$ を取り、最後に $B$ で切った項である。
+別なら $G\{p\}_F$ と合成関手の頭を含む
+$N_{GF}(G\{p\}_F)$ の項である。
+空ブロックの列の途中で切る場合も、そこを指定すれば一対一である。
+全てのブロックが偶で、補助単位の挿入は選んだ切れ目の直前だから、
+どちらも元の列をその位置まで回した符号を持つ。
+よって
+\[
+ B P_{G,F}(p)=G_*N_F(p)-N_{GF}(G\{p\}_F).
+\]
+これで式\eqref{eq:ams-mixed-relative-P}を得る。
+
+\emph{係数微分.}
+関手方程式を微分すると
+$\nu\{p\}_F-p\{\mu\}=F\{\delta\}-\eta\circ F$ である。
+また分割から
+\begin{align*}
+ R_{GF}(\delta)&=G_*R_F(\delta)+P_{G,F}(F\{\delta\}),\\
+ R_G(\eta)F_*&=P_{G,F}(\eta\circ F),\\
+ U_G(q)F_*&=U_{GF}(q\circ F).
+\end{align*}
+第一式は $\delta$ の出力と元の印とが一段目で既に同じブロックに入るか、
+二段目で初めて同じブロックに入るかで分ける。
+第二式では $\eta$ が消費する $F$ ブロックの列をまとめて一ブロックとする。
+零入力の $\eta$ はその位置に新しい出力を置く。
+これらの式で奇な演算は $\delta$ または $\eta$ の一つだけであり、
+二段目の始点からその位置までの次数が共通の符号の指数に加わる。
+第三式では、頭以外で $q$ に入る列を一ブロックとする。
+これらを式\eqref{eq:ams-mixed-relative-P}に入れ、
+$D(GF)=q\circ F+G\{p\}_F$ を使うと
+式\eqref{eq:ams-mixed-simplex-two}を得る。
+
+\emph{三段の分割.}
+同じ二分法で
+\begin{align*}
+ P_{HG,F}(p)&=H_*P_{G,F}(p)+P_{H,GF}(G\{p\}_F),\\
+ P_{H,G}(q)F_*&=P_{H,GF}(q\circ F).
+\end{align*}
+第一式では $p$ と頭が $G$ の段で既に同じブロックに入るか、
+$H$ の段で初めて入るかを分ける。全ての演算が偶なので
+三段の巡回符号は元の列を最終の始点まで回す符号に等しい。
+二式と合成の微分で式\eqref{eq:ams-mixed-simplex-three}を得る。
+$F$ が恒等なら $p=0$、$G$ が恒等なら二つのブロックが合流しない。
+完備化では $I^r$ で割ると $F^0,G^0,H^0$ とそれらの微分は
+合わせて $r$ 個未満しか現れないから、全ての計算は有限和である。
+
+\emph{単体の符号.}
+$n$ 個の関手に値を持つ演算 $X$ の単体方向の微分を
+\begin{align*}
+ (\Delta X)(F_{n+1},\ldots,F_1)
+   &=(F_{n+1})_*X(F_n,\ldots,F_1)\\
+   &\quad+\sum_{j=1}^n(-1)^j
+      X(F_{n+1},\ldots,F_{n+2-j}F_{n+1-j},\ldots,F_1)\\
+   &\quad+(-1)^{n+1}X(F_{n+1},\ldots,F_2)(F_1)_*
+\end{align*}
+とする。$n=0$ の左端の $X$ は始点、右端の $X$ は終点の値である。
+関手の合成を鎖の上で保つから $\Delta^2=0$ であり、
+$\partial$ と $\Delta$ は可換である。従って全微分
+$\Delta+(-1)^n\partial$ に対し、単体次数 $0,1,2$ の成分を
+\[
+                    (T,\ K,\ -P)
+\]
+とし、三次以上を零とした全次数二の列は閉じている。
+実際、必要な四つの式は
+$\partial T=0,\ \Delta T=\partial K,\ \Delta K=\partial P,\ \Delta P=0$
+で尽きる。$T$ は Leibniz 則を満たす微分作用素なので
+全体はまず加法写像の複体で読み、$\Delta T$ から先は係数線形である。
+\end{proof}
+
+\paragraph{正の挿入と二重化.}
+系\ref{cor:ams-mixed-higher-bc}の関手の等式
+$F\iota_{\mathfrak b}=\iota_{\mathfrak c}\widehat F$ を用いる。
+これは語への作用の前に、零入力では $\mathfrak c$ の定義、
+正の入力数では $\widehat F$ の定義から成立する。
+そこで式\eqref{eq:ams-mixed-simplex-two}の二つの三角形の差を取ると
+\begin{align*}
+ &F_*K_{\iota_{\mathfrak b}}+K_F(\iota_{\mathfrak b})_*
+   -(\iota_{\mathfrak c})_*K_{\widehat F}
+   -K_{\iota_{\mathfrak c}}\widehat F_*\\
+ &\hspace{25mm}=\partial\bigl(P_{F,\iota_{\mathfrak b}}
+                            -P_{\iota_{\mathfrak c},\widehat F}\bigr)
+              =\partial P_{F,\iota_{\mathfrak b}} .
+\end{align*}
+最後の等号では、正の挿入の正入力成分が恒等な一次だけであり、
+二つの出力を同時に消費できないことを使った。
+変形後の零次成分のない関手だけを合成すれば、
+局所化後の語の直和でも各 $u$ 次で有限和となる。
+二重化の圏への厳密な充満包含で基底を制限するときは、
+その包含が前の辺なら係数微分が零、後の辺なら合流がないので
+$P$ はどちらでも零である。
+
+ここで扱う単体は実際に合成できる関手の列である。
+鎖ホモトピー逆を個別に選んだ列、自明化していない関手間の自然変換、
+異なる円板データをまたぐ幾何的な高次継続にはこの結論をそのまま適用しない。

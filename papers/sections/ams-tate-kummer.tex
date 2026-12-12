@@ -1,0 +1,241 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{Kummer 類による第一拡大の表示}
+\label{subsec:ams-tate-kummer}
+
+\S\ref{subsec:ams-tate-descent}の $B,B_0,R,Z,T,M,\alpha$ を用いる。
+$\mathcal F^r$ は BMS 濾過、群についてはその像とし、
+$S_r(A)=R\Gamma_{\mathrm{qsyn}}(A,\Z_p(r))$ と書く。
+単元 $t\in A^\times$ に対して
+\[
+ \kappa_T(t)=\mathrm{tr}_{\mathrm{cyc}}([t])\in\pi_1TC(A)
+\]
+は階数一自由加群の自己同型の cyclotomic trace とする。
+特にこれは $t$ について乗法から加法への準同型である。
+
+\begin{theorem}[第一拡大の基底の選択]\label{thm:ams-tate-kummer}
+$I=\mathcal F^1\pi_0TC(B_0)$ と置く。$I^2=0$ である。
+定理\ref{thm:ams-tate-descent}の第一列の商 $T^{10}$ の基底を
+$1+\operatorname{Mat}_{10}(I)$ で変更すると、
+全ての $l\in M_X$ について実際の連結射が
+\[
+ c(l)=\epsilon\,\kappa_T(q^l)\quad\text{in }\pi_1 TC(B_0)
+\]
+となる。$\epsilon=\pm1$ は連結射と遷移関数の向きによる共通符号である。
+この変更は $R$ の固定基底を変えない。
+変更前にも $\operatorname{gr}^1$ で同じ等式が成立し、
+この商での右辺は同じ符号で単元の Kummer 類である。
+\end{theorem}
+
+\paragraph{単元の二つの像.}
+まず $\pi_1 TC(A)$ から $H^1S_1(A)$ への射を確認する。
+ここでは $A$ を quasisyntomic な $\mathbf F_p$ 代数とする。
+第零商 $S_0(A)$ は正のホモトピー群を持たず、負の商も零だから
+第一段からの持上げはこの次数で一意である。
+\cite[Theorem~7.15, Proposition~7.17]{BMSIntegral}の同定で
+$\kappa_T(t)$ の第一商への像は
+$H^1_{\mathrm{qsyn}}(A,T_p\mathbf G_m)$ での Kummer 類となる。
+ここで $T_p\mathbf G_m=\varprojlim_n\mu_{p^n}$ である。
+
+実際、この同定を与える射を確認する。
+connective $K$ 理論の $\tau_{\ge1}K$ から
+$K$ と $(H\mathbf G_m)[1]$ にそれぞれ包含と
+第一ホモトピー群の行列式で写し、対象ごとに $p$ 完備化して層化する。
+$K$ 側ではさらに cyclotomic trace を取る。
+第二ホモトピー層では両射は同型で、
+第一ホモトピー層は零である。
+これは同文献の証明の、単元群が $p$ 可除で Zariski 被覆が分裂する
+準正則半完全環上で確かめられる。
+そこでは $K_0$ が無捩れ、$K_1$ は行列式で単元群に同型、
+$K_2$ は $p$ 可除であり、$K$ から $TC$ への比較は
+\cite[Corollary~6.9]{CMMHenselian}でも確認できる。
+従って $\tau_{\ge1}K$ の完備化から第二層だけに写す二つの射を
+この同型で比較できる。
+一方 $(H\mathbf G_m)[1]$ の導来 $p$ 完備化の層は
+$(HT_p\mathbf G_m)[2]$ であり、射は $p^n$ 乗による連結射の逆極限である。
+ここで各単元の根は忠実平坦なモニック方程式で添加でき、
+両立する根の塔も quasisyntomic 被覆で取れる。
+従って自己同型 $t$ の像は上記の類になる。
+第一商への射がこの第二層への射であることは
+式\eqref{eq:ams-tate-syn-surj}の証明で見た層の Postnikov 濾過による。
+
+次に $A=\mathbf F_p[t^{\pm1}]$ で、
+$\kappa_T(t)$ の $TP$ の第一商への像は
+\begin{equation}\label{eq:ams-tate-kummer-trace}
+ \pm[d\log t]\in H^1\bigl((\Omega^\bullet_{\Z_p[t^{\pm1}]/\Z_p})^\wedge_p\bigr)
+\end{equation}
+である。実際、冪写像 $t\mapsto t^m$ はこの像を $m$ 倍する。
+$p$ と互いに素な任意の正整数 $m$ を使うと、
+非零指数 $k$ での $d\log t$ の係数は $\Z_p/k\Z_p$ で零になる。
+指数 $k$ を割らない $m$ を使えばよい。
+これだけで全ての非定数項が完全形式であるとするには
+原始関数の収束を確かめる必要がある。
+一つの $m>1$ を固定し、原始関数の非定数係数を $a_k\in\Z_p$ とすると
+$m a_{mk}-a_k$ と $m\nmid k$ での $m a_k$ は
+$|k|\to\infty$ で零に収束する。
+さらに $mk$ と同じ列を $m^r k$ に沿って見ると、
+原形式の係数 $m^rk a_{m^rk}$ が零に収束するので $a_{m^rk}\to0$ となる。
+従って望遠和と $m$ の可逆性から $a_k\to0$ である。
+
+定数項は $\mathbf P^1$ の二つの標準開で規格化できる。
+重なりの自己同型 $t$ のループに対する Mayer--Vietoris 連結射の値は
+符号を除いて $\operatorname{ch}_T(\mathcal O(1))-1$ である。
+実際、乗法的な trace は単位を保ち、対象を指定する完全関手と
+その自己同型に自然である
+\cite[Theorem~7.4]{BGTTrace}。従ってこの貼合せは
+補題\ref{lem:ams-tp-orientation}の対象関手によるものに等しい。
+第一商では $d\log t$ の連結像も符号を除いて $c_1(\mathcal O(1))$ だから
+式\eqref{eq:ams-tate-kummer-trace}が従う。
+自然性により $t=q^l$ への置換でも同じ式が成立する。
+
+\paragraph{絶対複体での連結射.}
+$C_*=R\Gamma_{\mathrm{crys}}(B_0/\Z_p)$,
+$K_* = R\!\varprojlim_n K_n$ と書き、\S\ref{subsec:ams-tate-descent}での絶対 de Rham 模型を使う。
+$K$ は点切断による $TP$ のファイバーである。
+$P=TP(B_0)$ とし、$\alpha$ の与える $P$ 加群の射
+$\Sigma^{-2}P\to K$ を取る。
+その係数は $\pi_{-2}\mathcal F^0 K$ に持ち上がり、
+第零商は $e'\in H^2 K_*$ である。
+実際、式\eqref{eq:ams-tate-k-edge}による次数の下界と
+$R$ への制限の単射性から従う。
+この持上げによる乗法で
+\[
+ \Sigma^{-2}\mathcal F^1P\longrightarrow \mathcal F^1 K
+\]
+を作り、その余ファイバーを $V$ とする。
+
+第一列に $TP$ を施し、$TP(M)\to K$ を使えば、
+$l$ に対応する商の次数零の列は
+$\operatorname{cofib}(\Sigma^{-2}P\to K)$ の次数零に写る。
+これは $V$ の次数零に一意に持ち上がる。
+実際、$\mathcal F^1$ より下の $K$ の商はホモトピー次数 $-2$ 以下、
+同じく $P$ の商は零以下なので、比較射の余ファイバーは
+$-1$ 以下である。さらに第一商へ写すと
+\[
+ y_l\in H^0\operatorname{cofib}(C_*\xrightarrow{e'}K_*[2])
+\]
+を得る。この連結像は $H^1 C_*$ において $c(l)$ の $TP$ の第一商での像である。
+実際、各段階で余ファイバー列の間の写像を取り、
+$\pi_1\mathcal F^1P\to\pi_1P$ は同型だからである。
+$R$ に移せば $y_l$ の値は $v'(l)$ の $e'$ を法とする類である。
+これは $R$ 上では列が分裂し、商の生成元を
+指定した中間列に持ち上げられることによる。
+
+この連結像を絶対複体で計算する。
+$C_*$ は $B$ の $p$ 進完備な微分形式の複体で表す。
+$K_*$ では点切断による核を取り、$e'$ をその全複体の
+次数二の閉元 $e_*$ で表せば、$e'$ 倍は $e_*$ と基底の形式の積で表せる。
+例えば絶対 de Rham の有限アフィン被覆で切断の引戻しにも
+誘導被覆を使い、基底からの引戻しによる分裂を使えばよい。
+$y_l$ を写像錐の閉元 $(x,\omega)$ で表す。
+ここで $x$ は $K_*$ の二次、$\omega$ は $C_*$ の一次の閉形式で、
+\[
+ dx=\pm e_*\omega .
+\]
+右辺は基底方向の次数一以上なので、
+$x$ の相対成分は $H^2_{\mathrm{dR}}(Y_B/B)$ の元 $\bar x$ を定める。
+$B\to W(R)$ の単射性と $y_l$ の制限から
+$\bar x=v'(l)+h e'$ となる $h\in B$ がある。
+基底方向の一次でこの式を読むと
+\[
+ e'\otimes (d\log q^l+dh)=\nabla \bar x=\pm e'\otimes\omega .
+\]
+従って $H^1 C_*$ における連結像は符号を除き $[d\log q^l]$ である。
+
+\paragraph{第一商と残る自由度.}
+$H^1S_1(B_0)\to H^1 C_*$ は単射である。
+実際、$N^1$ を $C_*$ の Nygaard 第一段とする。
+$H^0 N^1\to H^0 C_*$ の $\varphi_1-\mathrm{can}$ は
+定数 $p\Z_p\to\Z_p$ だけで全射なので、
+$H^1 S_1$ は $H^1N^1$ に入る。
+$\mathrm{can}$ で零になる元は
+$C_*/N^1=B_0$ のある $x$ の連結像である。
+$\varphi_1$ でのその値は、$x^p\in H^0(C_*/p)$ の
+$p$ 倍の列による連結像である。これは $N^1\to C_*$ に $\varphi_1$、
+$C_*\to C_*$ に Frobenius を使って $p$ 倍の列に写せば分かる。
+商での射は共役濾過の第零段の包含である。
+従ってこれも零なら $x^p$ は $H^0C_*=\Z_p$ から来る。
+$B_0$ は被約なので $x$ は定数で、元の連結像は零である。
+以上より $c(l)$ と $\epsilon\kappa_T(q^l)$ の差は
+$\mathcal F^2\pi_1 TC(B_0)$ に入る。
+
+最後にその差が基底変更で除けることを示す。添字の環 $B_0$ を略す。
+式\eqref{eq:ams-tate-syn-bound}と濾過の完備性から
+\[
+ \mathcal F^2\pi_0 TC=0,\quad \mathcal F^3\pi_1 TC=0,\qquad
+ \pi_0\mathcal F^1 TC\twoheadrightarrow H^2S_1 .
+\]
+実際、最後の持上げの障害は $r\ge2$ で $H^{2r+1}S_r$ にある。
+同様に $\pi_1\mathcal F^2TC$ は $H^3 S_2$ と同型である。
+特に $I^2=0$ である。
+$l_1,\ldots,l_{10}$ を整基底とすると、積
+\[
+ \bigoplus_{a=1}^{10} H^2 S_1\longrightarrow H^3 S_2,\qquad
+ (x_a)_a\longmapsto\sum_a [c(l_a)]_1 x_a
+\]
+は全射である。法 $p$ の複体で確認すればよい。
+実際、対応する $\bigoplus S_1[-1]\to S_2$ の余ファイバーは
+導来 $p$ 完備で三次以下にあり、法 $p$ で三次が消えれば
+各 $p^n$ でも消え、二次の還元は全射になる。
+
+法 $p$ では $r=1,2$ について
+\[
+ H^r(C_*/p)\longrightarrow H^{r+1}(S_r/p)
+\]
+が全射である。実際、$\varphi_r$ は $G_r=N^r/N^{r+1}$ を経由し、
+$C_*/N^r$ は $r-1$ 次以下なので、
+$r+1$ 次で $\varphi_r-\mathrm{can}$ は同型である。
+これらの連結射は $[c(l_a)]_1$ の作用と符号を除いて可換である。
+両射 $\varphi,\mathrm{can}$ の上で $TC$ の作用が指定された
+ホモトピーで一致するため、濾過付きファイバー列は
+濾過付き $TC$ 加群の列だからである。
+従って $H^1(C_*/p)$ に $d\log q^{l_a}$ を掛けて
+$H^2(C_*/p)$ を張ることを見ればよい。
+これは $Q_i$ の指数の剰余分解による Cartier の計算で、
+非零剰余の複体はある一方向で可縮、零剰余では
+$B_0^p$ 上の $d\log Q_i$ の外積代数である。
+
+従って $\mathcal F^2\pi_1TC=\sum_a c(l_a)I$ であり、
+各列の差に対応する行列を $I$ に成分を持つように取って
+恒等行列に加えれば主張の基底変更を得る。
+$R$ では $\mathcal F^1\pi_0 TC(R)=0$ である。
+これで定理\ref{thm:ams-tate-kummer}が従う。
+
+\begin{corollary}[基底変更が動かす部分]\label{cor:ams-tate-kummer-ambiguity}
+$J=\mathcal F^2\pi_1TC(B_0)$ とする。
+$R$ 上の基底を固定しても、定理\ref{thm:ams-tate-kummer}の
+基底変更により十成分を独立に $J$ の任意の元だけ変えられる。
+しかも次の全射がある。
+\[
+ J/pJ\twoheadrightarrow\bigwedge\nolimits^2(M_X/p M_X).
+\]
+従って第一拡大のどの表示も最初から Kummer 類そのものになるとは言えない。
+\end{corollary}
+\begin{proof}
+第一の主張は $J=\sum_a c(l_a)I$ による。
+また $J=H^3S_2(B_0)$ である。
+実際、第二段より下からの関係を与え得る
+$\pi_2(TC/\mathcal F^2)$ は零である。
+第零商にこの次数はなく、第一商では
+$H^0S_1(B_0)=T_p(B_0^\times)=0$ となる。
+最後は $B_0$ が被約だからである。
+従って $J/pJ=H^3(S_2(B_0)/p)$ となる。
+
+前証明の全射 $H^2(C_*/p)\to J/pJ$ を使う。
+$H^2(C_*/p)$ の閉形式を $d\log Q_i$ で表示し、
+定数係数を取ると、完全形式は消え、外積の全ての基底を得る。
+この操作が $\varphi_2-\mathrm{can}$ の像を消すことを確認する。
+滑らかな $\mathbf F_p$ 代数で
+$H^2(N^2/p)$ の元を de Rham--Witt 複体で計算し、
+次数二の代表元を第一 Witt 成分に射影した形式を $\omega$ とする。
+次数二で $\mathrm{can}$ は包含、$\varphi_2$ は Witt の $F$ であるから、
+両射の像は順に $[\omega]$ と $C^{-1}(\omega)$ である。
+ここで $\omega$ は閉形式で、$C^{-1}$ は逆 Cartier 写像である
+\cite[\S8.1]{BMSIntegral}、\cite[Definition~2.24, (9)]{CMMHenselian}。
+この計算は $B_0$ にも使える。
+実際、法 $p$ の絶対複体と $N^2/p$ は濾過順極限と可換する。
+後者には $G_0,G_1$ との三角を使えばよく、
+正則な $B_0$ には\S\ref{subsec:ams-tate-descent}と同じく Popescu の定理を適用する。
+ここで逆 Cartier は $d\log Q_i$ の外積を保ち、
+係数を $p$ 乗するから定数係数を変えない。
+従って所要の全射が得られる。
+\end{proof}

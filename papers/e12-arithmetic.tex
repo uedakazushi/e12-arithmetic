@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.46}
+\author{}\date{2026年12月13日\quad v0.47}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -89,7 +89,11 @@ Greene--Plesserの閉変形座標とWeierstrass係数をresidueを保って明�
 系\ref{cor:ams-twenty-two-lifts}では八つの対象で四次積の
 二十四項を組み合わせ、この十分条件を連続二十二個に下げる。
 定理\ref{thm:ams-sign-window-all}は中央の原点安定化の連続二十一個で
-全入力の反転を構成し、部分圏のこの情報だけでは一つも減らせないことを示す。
+全入力の反転を構成し、連続窓としてはこれ以上減らせないことを示す。
+一方、連続性を外すと、系\ref{cor:ams-lift-tree-comparison}の十四個で足りる。
+球面対象を矩形に並べた別の標識でも整数上のモジュライ同値を得て、
+全係数族での標構付き Hasse 不変量に必要な最大入力数を決定する。
+標数二では一つの正方形の四入力積で計算できる。
 命題\ref{prop:ams-one-quartic}では被覆と両立する場合の測定を簡約する。
 両端で同じ次数付き球面を使うとき、補助因子の変更と
 相対Kähler形式の局所Moser移送はこの条件を満たす。
@@ -263,6 +267,22 @@ smallなHodge平坦座標との比較に必要な基礎論は
 全圏の生成を用いず通常の open--closed の原始性を調べる。
 補正前の関手の一つの絶対符号については幾何的な数値評価を残す。
 
+関手一つに対する\cite[Appendix~B]{SheridanFormulae}の公式から出発し、
+定理\ref{thm:ams-mixed-simplices}と定理\ref{thm:ams-mixed-cylinder}では
+一つの導分に沿う合成と逆向きの継続を高次ホモトピー付きで扱う。
+解析側では\cite{PSrelative,SheridanBig25}の通常の帯と円板の条件に加えて、
+内部節点の制御を\S\ref{subsec:ams-oc-neck}で具体化する。
+命題\ref{prop:ams-cap-maximum}は固定した長さ零の挿入で中央の cap を計算する。
+はめ込み模型からの向きの比較は別の入力である。
+
+全方向の平坦性については\cite[\S5]{DTTGM}の周期巡回鎖での超接続と
+\cite[Remark~3.6]{AntieauGM}の一般論がある。
+定理\ref{thm:ams-flat-lift}では強い収縮を用い、
+負巡回で各方向の Getzler 作用素と比較の一次項を固定する。
+定理\ref{thm:ams-absolute-rees}では普遍平滑開集合の点切断を使って、
+二つ以上の基底形式を残した絶対 de Rham 複体へ比較を延長する。
+この延長にも階乗による除算は要らない。
+
 \paragraph{整数係数の算術的実現.}
 \cite[\S\S5--7]{GSCyclic25}の鎖とホモトピーを出発点とし、
 定理\ref{thm:ams-integral-negative}では正の挿入・局所化・完備化を区別して
@@ -389,6 +409,13 @@ Tate 対角と制限を使い、固定類の像を構造定数の微分から計
 標識付き模型からこの加群を構成する。系\ref{cor:ams-three-contacts}は
 標数三で六つの切断から二十八次までの接触を区別する。
 
+さらに\cite{BGTTrace,CMMHenselian}の trace と比較を用い、
+定理\ref{thm:ams-tate-kummer}では標数 $p$ の非完全基底に降ろす際の
+第一拡大を、中間基底の変更後に単元の Kummer 類で記述する。
+定理\ref{thm:ams-tate-finite-image}では完全化への偶数次の制限像を
+$TP,TC^-$ について全ての法 $p^n$ で求める。
+混標数への同じ分裂は仮定しない。
+
 トーリック鏡の正実周期、$\Gamma$ 格子と消滅サイクル、熱帯的な体積漸近には
 \cite[Theorems~5.7, 6.9--6.10, \S6.6]{IritaniPeriods}、
 \cite[Theorems~B, C]{AGISTropical}、
@@ -445,6 +472,10 @@ Hochschild作用から標構と閉変数を同時に決める。
 零と一の間の全ての有理数を傾きとして実現する。
 定理\ref{thm:ams-singleton-decision}では二つの一文字ブロックについて
 指定した有理関数の整冪の有無と最小冪を有限判定する。
+定理\ref{thm:ams-line-power}ではこれを一次元の任意のブロック分けへ拡張する。
+\cite[Lemma~2.3]{XinGessel}の形式的因数分解を用い、
+両端の有限自由環で法素数の冪がスカラーになるかを調べる。
+この場合に切断の傾きは零か一に限られる。
 系\ref{cor:ams-slope-strict}は閉路からの上界と実際の傾きの差を示す。
 \cite[Theorems~2--3]{DelaygueLucas}の階乗比の Lucas 合同との関係は
 系\ref{cor:ams-carry-family}の例で調べる。
@@ -3742,6 +3773,22 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-three-sections}
 \input{sections/ams-rational-slopes}
 \input{sections/ams-singleton-decision}
+\input{sections/ams-lift-tree}
+\input{sections/ams-spherical-grid}
+\input{sections/ams-hasse-arity}
+\input{sections/ams-hasse-square}
+\input{sections/ams-cap-normalization}
+\input{sections/ams-cap-mixed}
+\input{sections/ams-mixed-simplices}
+\input{sections/ams-mixed-cylinder}
+\input{sections/ams-oc-neck}
+\input{sections/ams-oc-flags}
+\input{sections/ams-tate-kummer}
+\input{sections/ams-tate-finite-image}
+\input{sections/ams-section-mf}
+\input{sections/ams-line-power}
+\input{sections/ams-flat-lift}
+\input{sections/ams-absolute-rees}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -17308,6 +17355,7 @@ The Stacks Project Authors,
 Section~39.23, Finite flat groupoids, affine case;
 Section~49.12, A formula for the different;
 Section~10.134, The naive cotangent complex.
+深さの補題は \url{https://stacks.math.columbia.edu/tag/00LX}。
 \url{https://stacks.math.columbia.edu/tag/03BE}.
 局所化完全列、Grothendieckの存在定理、Cohenの構造定理には順に次の箇所を用いる。
 \url{https://stacks.math.columbia.edu/tag/02RX},
@@ -17677,7 +17725,8 @@ Publ. Math. Inst. Hautes \'Etudes Sci. 129 (2019), 199--310,
 参照箇所は Theorems~1.12, 1.17, Lemmas~4.28, 4.30, Proposition~4.31,
 Propositions~5.15, 6.2--6.3, Theorem~7.2, Definition~8.9, Proposition~8.12,
 Theorems~8.14, 8.17, Remark~8.15, \S8.3, Variants~4.33, 4.35,
-Propositions~7.16, 8.7, 8.20, \S8.2 (4)--(5), Lemma~8.19.
+Propositions~7.16, 8.7, 8.20, \S8.2 (4)--(5), Lemma~8.19, Theorem~7.15,
+Proposition~7.17, \S8.1.
 \bibitem[BS22]{BSPrisms}
 B.~Bhatt and P.~Scholze,
 \emph{Prisms and prismatic cohomology},
@@ -17764,5 +17813,26 @@ D. Huybrechts, E. Macrì and P. Stellari,
 P. Seidel and R. Thomas, \emph{Braid group actions on derived categories},
 \url{https://arxiv.org/abs/math/0001043v2}. 確認箇所：Theorem~1.2, Proposition~2.10.
 
+\bibitem[BGT15]{BGTTrace}
+Andrew J. Blumberg, David Gepner and Gon\c{c}alo Tabuada,
+\emph{Uniqueness of the multiplicative cyclotomic trace},
+\url{https://arxiv.org/abs/1103.3923v3}.
+参照箇所は Theorem~7.4。
+\bibitem[CMM20]{CMMHenselian}
+Dustin Clausen, Akhil Mathew and Matthew Morrow,
+\emph{$K$-theory and topological cyclic homology of henselian pairs},
+\url{https://arxiv.org/abs/1803.10897v2}.
+参照箇所は Definition~2.24、(9)、Corollary~6.9。
+\bibitem[Xin04]{XinGessel}
+Guoce Xin,
+\emph{Counting lattice paths by Gessel pairs},
+arXiv:math/0409238v1 (2004).
+\url{https://arxiv.org/abs/math/0409238v1}.
+確認箇所：\S2, Lemma~2.3。形式的 Laurent 級数の因数分解。
+\bibitem[DTT11]{DTTGM}
+V.~A. Dolgushev, D.~E. Tamarkin and B.~L. Tsygan,
+\emph{Noncommutative calculus and the Gauss--Manin connection},
+\url{https://arxiv.org/abs/0902.2202v2}.
+参照箇所は \S5, Proposition~2。
 \end{thebibliography}
 \end{document}

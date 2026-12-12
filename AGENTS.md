@@ -1,6 +1,6 @@
 # 研究リポジトリの作業指示
 
-2026-12-13 / v0.46
+2026-12-13 / v0.47
 
 ## ユーザー指定の優先順位
 
@@ -59,9 +59,10 @@ Cloud Codexでの環境設定・研究開始文は [CODEX.md](CODEX.md)。数学
 - proper/right CY functional、smooth/left negative-cyclic class、strict cyclic最小模型を区別する。指定CY類の基底変換はnegative-cyclic複体全体の基底変換同型ではない。
 - GHHPS Proposition 3.5の整数形式部分圏比較とTheorem Cの体上生成性を区別する。本例のlcmは6で標数7は既知HMSの射程に入る。GPの積単項式中心とE12中心は異なり、三頂点係数の可逆化を明示する。指定した局所化上の整族比較では、Cardyと有限bar分解から相対生成性を得た。二十一の中央ラベルでの反転を除く一致、四十二ラベルでの反転の排除（§3.99 では連続二十二で十分）、有限個の錐での同時構成と、任意の継続でのtraceの保存を区別する。
 - 整Hodge環の同定と特殊ファイバーの全切断環比較は別。C/Aを一つのK3圏のHH torsionと同一視しない。
-- §§3.44–3.120では、負巡回複体の整比較、原始階数12の濾過と対、形式Brauer群と高さを扱う。GS の接続入力と定理3.213の独立な水平性、水平な半線型写像とcyclotomic Frobenius、判別式からの積指数の抽出と曲線計数を区別する。閉鏡写像は定理3.224の逆代入と先頭符号を使う。定理3.265は幾何側の結晶作用を決定した。§3.67 と §3.77 は通常の円板理論を使う別証で追加の区間族を監査する。§§3.80–83 は通常の語から水平な負巡回比較を構成し、三族の追加の解析と向きを仮定して既存の OC と同定する。§3.82 で正の微小角を使い、先頭を含む子を除外。§3.87 は有限範囲の相対小摂動、§3.88 は準位集合に適合する Morse 出力を使う。通常の円板の解析・向きと巡回の対は入力。§3.84 の超特異部分への制限は全係数側に限る。§3.75 の相対 Nygaard と §3.76 の完全な標数 p の基底上の絶対 TC⁻・TP の比較を区別する。
+- §§3.44–3.136では、負巡回複体の整比較、原始階数12の濾過と対、形式Brauer群と高さを扱う。GS の接続入力と定理3.213の独立な水平性、水平な半線型写像とcyclotomic Frobenius、判別式からの積指数の抽出と曲線計数を区別する。閉鏡写像は定理3.224の逆代入と先頭符号を使う。定理3.265は幾何側の結晶作用を決定した。§3.67 と §3.77 は通常の円板理論を使う別証で追加の区間族を監査する。§§3.80–83 は通常の語から水平な負巡回比較を構成し、三族の追加の解析と向きを仮定して既存の OC と同定する。§3.82 で正の微小角を使い、先頭を含む子を除外。§3.87 は有限範囲の相対小摂動、§3.88 は準位集合に適合する Morse 出力を使う。通常の円板の解析・向きと巡回の対は入力。§3.84 の超特異部分への制限は全係数側に限る。§3.75 の相対 Nygaard と §3.76 の完全な標数 p の基底上の絶対 TC⁻・TP の比較を区別する。
 - §§3.95–98 の五族の方法では通常の円板・向きと通常の OC の擬同型・対を使い、巡回の対も結論にする。同じ積の §3.96 と積も変える §3.111 の仮定を区別する。§3.99 の二十一個での四入力の検算は §3.108 の全入力の反転とは独立。§§3.100–101 の尺度は全素数、二つの自然比較との照合は奇素数の完全体での指定 K3。§§3.102–105 の超特異性の検査では球面加群模型の指定が必要。§§3.106–107 の分数の傾きは切断を整にする最小冪の付値についてのもの。
 - §§3.108–114 では中央反転の連続22個と巡回作用の10個を区別する。後者の下界は単位類だけの判定。自己同値の像の直交群は B の標識が張る部分で作用する。§3.115 の TC の十成分は微分までの同定。§§3.116–118 の入力数86は方程式を経由する場合。§§3.119–120 の固定幅検査が全精度で不十分となる例を保持する。
+- §§3.121–126 の十四個は非連続。入力数の下界は全係数側の標構付き問題。最高点の cap と混合模型の向きを区別する。§§3.127–130 の一導分の指定ホモトピーと §3.135 の全方向で各辺の一次項を固定した構成を区別する。§3.136 の右辺は絶対 de Rham。§§3.131–132 は標数 p の中間基底変更後の TC₁ と有限係数の偶数次の像。§3.133 の障害の数値は一対象、§3.134 の有限判定は独立な変数での一次元。
 
 ## 環境と検証の入口
 
@@ -75,6 +76,6 @@ latexmk
 ```
 
 - セットアップshellのPATHが後続タスクに残るとは仮定せず、Python計算は `.venv/bin/python` を使う。依存・TeXの設定と不足時の手順はCODEX.md。
-- 今回の主張に必要な検証だけを選ぶ。周期・Tate行列・Čech符号は `verify_e12_framed_hms.py`。四次積の次数・反転・二つの四角形は `verify_e12_continuation.py`、Novikov基底の支持不等式と指数行列は `verify_e12_novikov.py`、判別式の先頭項は `verify_e12_novikov_leading.py`。全平滑開集合の境界交点数・有限列・標数3の障害、Koszul立方体・Clifford演算・境界切断加群の整数入力は `verify_e12_marked_reconstruction.py`、形式同型復元の有限入力は `verify_e12_tangent_reconstruction.py`、中心慣性は `verify_e12_central_stabilizers.py`、境界解消は `verify_e12_integral_mckay.py`。原始格子、接続、形式群、高さはそれぞれ `verify_e12_primitive.py`、`verify_e12_log_connection.py`、`verify_e12_formal_brauer.py`、`verify_e12_height_strata.py`。GS 角領域は `verify_e12_angular_faces.py`、標数2・7は `verify_e12_binary_height.py` と `verify_e12_seven_height.cpp`。鏡写像は `verify_e12_mirror_cartier.py` と `verify_e12_mirror_integrality.py`。標数7の微分、アフィン境界、非整性は seven_artin、affine、mirror_defect。超特異層・Nygaard・OC・分母と指数の検算は supersingular、cyclotomic、oc_obstruction、mirror_denominator、mirror_exponent。固定素数での桁上がりは mirror_carry、指定した対数の検査は carry_finite、超特異部分の交叉は supersingular_special、special_excess、artin_fitting。五族の演算は oc_cartan、oc_apex、中央の積は sign_eight、sign_window、超特異部分は module_jets、branch_rank、負の閉路は carry_slope。符号の窓は sign_all_orders と sign_proper、巡回作用は root_twists、切断は section_modules、傾きは rational_slopes。全手順と実行範囲はREADMEにある。
+- 今回の主張に必要な検証だけを選ぶ。周期・Tate行列・Čech符号は `verify_e12_framed_hms.py`。四次積の次数・反転・二つの四角形は `verify_e12_continuation.py`、Novikov基底の支持不等式と指数行列は `verify_e12_novikov.py`、判別式の先頭項は `verify_e12_novikov_leading.py`。全平滑開集合の境界交点数・有限列・標数3の障害、Koszul立方体・Clifford演算・境界切断加群の整数入力は `verify_e12_marked_reconstruction.py`、形式同型復元の有限入力は `verify_e12_tangent_reconstruction.py`、中心慣性は `verify_e12_central_stabilizers.py`、境界解消は `verify_e12_integral_mckay.py`。原始格子、接続、形式群、高さはそれぞれ `verify_e12_primitive.py`、`verify_e12_log_connection.py`、`verify_e12_formal_brauer.py`、`verify_e12_height_strata.py`。GS 角領域は `verify_e12_angular_faces.py`、標数2・7は `verify_e12_binary_height.py` と `verify_e12_seven_height.cpp`。鏡写像は `verify_e12_mirror_cartier.py` と `verify_e12_mirror_integrality.py`。標数7の微分、アフィン境界、非整性は seven_artin、affine、mirror_defect。超特異層・Nygaard・OC・分母と指数の検算は supersingular、cyclotomic、oc_obstruction、mirror_denominator、mirror_exponent。固定素数での桁上がりは mirror_carry、指定した対数の検査は carry_finite、超特異部分の交叉は supersingular_special、special_excess、artin_fitting。五族の演算は oc_cartan、oc_apex、中央の積は sign_eight、sign_window、超特異部分は module_jets、branch_rank、負の閉路は carry_slope。符号の窓は sign_all_orders と sign_proper、巡回作用は root_twists、切断は section_modules、傾きは rational_slopes。球面標識と Hasse は spherical_grid、cap は cap_normalization、合成と超接続は mixed_simplices と flat_lift、行列は section_mf、一次元は line_power。全手順と実行範囲はREADMEにある。
 - 有限検算を全次数証明、モジュライ同値、形式証明器の検証としない。依存を変えていない旧大規模窓を定常的に再実行しない。
 - `.latexmkrc` と `.vscode/` を使い、PDFとSyncTeXはbuild/へ出力する。`.venv/`、PDF、組版中間物はGitで追跡しない。原稿・設定の変更では必要な組版と参照確認を行い、未実行・環境不足も明記する。

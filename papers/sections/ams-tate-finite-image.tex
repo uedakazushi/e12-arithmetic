@@ -1,0 +1,169 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{完全化への制限像の全有限精度での計算}
+\label{subsec:ams-tate-finite-image}
+
+$B_n=B/p^n$ を補題\ref{lem:ams-witt-closed}で $W_n(R)$ の部分環とする。
+$h\in B_n$ に対し
+\[
+ \partial h=\sum_{u\in M_X} u h_u q^u,\qquad
+ \partial^2 h=\sum_{u\in M_X} (u\otimes u) h_u q^u
+ \qquad\bigl(h=\sum_u h_u q^u\bigr)
+\]
+と書く。後者は対数導分を二回施したテンソルである。
+
+\begin{theorem}\label{thm:ams-tate-finite-image}
+$n\ge1$, $j\in\Z$ とする。
+$TP$ と $TC^-$ のそれぞれを $p^n$ 倍の余ファイバーに替え、
+次数 $2j$ で $X_{B_0}$ から $X_R$ への制限を取る。
+標的では式\eqref{eq:ams-cyclo}の各格子の基底を還元して
+$(e',v',f')$ の順で座標を読む。
+次の表で $\nu,\mu$ を定める。
+\[
+\begin{array}{c|cc}
+ &\nu&\mu\\\hline
+ TP&0&0\\
+ TC^-&\mathbf 1_{\{j\ge0\}}&\mathbf 1_{\{j\ge1\}}
+\end{array}
+\]
+このとき全ての素数について制限像は
+\begin{equation}\label{eq:ams-tate-finite-image}
+ \left\{(h,-p^\nu\partial h,0)\ \middle|\
+      h\in B_n,\quad p^{\nu+\mu}\partial^2 h=0\right\}
+\end{equation}
+である。例えば法 $p^2$ の $TP$ では
+$h=Q_i^p$ に対して第二成分 $-p Q_i^p\delta_i$ が現れる。
+\end{theorem}
+
+\begin{proof}
+\paragraph{上界.}
+まず $TP$ では定理\ref{thm:ams-tate-descent}の証明により
+原始水平切断だけが現れる。
+指数 $u$ での係数を $(a,w,z)$ とすれば、
+任意の $l\in M_X$ に対し
+\[
+ (l,u)a=-(l,w),\qquad (l,u)w=zl,\qquad (l,u)z=0 .
+\]
+第一式から $w=-ua$ である。第二式で $u$ に直交する
+原始的な $l$ を一つ取れば $z=0$ となり、
+従って $a(u\otimes u)=0$ である。
+特に $u\notin p M_X$ の項は全て消える。
+
+$TC^-$ では $i=j+1\le0$ なら $\mathrm{can}$ で同じ上界を得る。
+$i\ge1$ では $a=2$ の列は $i\le2$ なら $\mathrm{can}$、
+$i\ge2$ なら $\varphi$ で検出されるから零である。
+残る二列を $(h,w)$ と書くと、$\varphi$ では
+$(\sigma_W h,\sigma_W w)$ となる。上の $TP$ の上界から
+両成分は $B_n$ に入り、指数は全て $p M_X$ に属する。
+すなわち両成分は $\sigma_Q(B_n)$ にあり、
+$\sigma_W$ の可逆性から $h,w$ は $B_n$ 上である。
+$\partial\sigma_Q=p\sigma_Q\partial$ より
+\[
+ w=-p\partial h,\qquad p^2\partial^2h=0 .
+\]
+さらに $i=1$ では $\mathrm{can}$ が $(ph,w)$ を与えるので
+$p\partial^2 h=0$ となる。これで上界を得た。
+
+\paragraph{一変数での持上げ.}
+以下、$P$ は $TP$ または $TC^-$、$P_m^{(n)}$ はその
+$p^n$ 倍の余ファイバーの第 $m$ ホモトピー群とする。
+$TC^-$ の係数の次数 $2s$ の基底記号を
+$u_T^{(s)_+}v_T^{(-s)_+}$ とし、$TP$ では $b^s$ とする。
+\[
+ \epsilon_s=
+ \begin{cases}
+  1 & (P=TC^-,\ s>0),\\
+  0 & \text{その他}
+ \end{cases}
+\]
+と置くと $\nu=\epsilon_{j+1}$, $\mu=\epsilon_j$ である。
+$A=\mathbf F_p[t]$ または $\mathbf F_p[t^{\pm1}]$ とし、
+$A_n$ は同じ変数で係数を $\Z/p^n$ に替えたものとする。
+\cite[Theorems~1.12, 8.17, Proposition~8.7]{BMSIntegral}を
+$t\mapsto t^p$ の持上げで使えば、基底記号を除いて
+\begin{align*}
+ P_{2s}^{(n)}(A)&=\ker\left(p^{\epsilon_s}d:
+            A_n\longrightarrow \Omega^1_{A_n/(\Z/p^n)}\right),\\
+ P_{2s-1}^{(n)}(A)&=\operatorname{coker}\left(p^{\epsilon_s}d:
+            A_n\longrightarrow \Omega^1_{A_n/(\Z/p^n)}\right).
+\end{align*}
+実際、各商は形式次数零と一だけで、次数の重なりがない。
+$TC^-$ の第 $s$ 段に現れる関数と一次形式は
+それぞれ $p^{(s)_+}$ 倍、$p^{(s-1)_+}$ 倍の格子なのでこの微分を得る。
+関数の類を $t\mapsto x$ で完全環 $R$ に移した値は
+$t\mapsto [x]$ による代入である。
+
+Laurent の場合、$\kappa_T(t)$ の作用
+$P_{2j}^{(n)}(A)\to P_{2j+1}^{(n)}(A)$ は
+符号を除き $d\log t$ 倍となる。
+$TP$ では式\eqref{eq:ams-tate-kummer-trace}と積の比較による。
+$TC^-$ でも $\kappa_T(t)$ 自身の第一商は同じ一次形式で表せる。
+実際、$H^1 N^1$ から絶対複体への射の核は
+$A$ の連結像であるが、
+$\varphi_1$ での値も指定すれば
+前節の単射性の証明により曖昧さは消える。
+$d\log t$ は持ち上げた Frobenius で $p$ 倍になるのでこの指定を満たす。
+ここで \cite[Proposition~8.7]{BMSIntegral}の射は
+Frobenius を保つ Witt への環写像から作られ、関数とその微分で
+Frobenius と両立し、外積も保つ。
+従って一次形式の積には $p^{(j)_+}$ 倍が現れ、
+これがちょうど第 $j+1$ 段の一次形式の基底となる。
+
+以下では有限係数での係数作用も使う。
+\cite[Corollary~IV.4.10]{NSCyclotomic}から
+円周同変に $H\Z_p\to\mathrm{THH}(\mathbf F_p)$ があるので、
+$P$ の環と加群および加群間の射を $H\Z_p$ 上で取り、
+$H(\Z/p^n)$ に係数拡大してよい。
+法 $p^n$ の Moore スペクトルの積を仮定しない。
+
+\paragraph{第二成分が零の場合.}
+$h\in B_n$ が $p^\nu\partial h=0$ を満たせば、
+$(h,0,0)$ は第一列の下の $\Sigma^{-2}T$ から持ち上がる。
+実際 $d=\max(0,n-\nu)$ とすると、法 $p$ で
+$h$ の指数は $p^d M_X$ に属するから
+$h\bmod p=x^{p^d}$ と書ける。
+$x$ の任意の持上げ $\tilde x\in B_n$ に対し
+$\tilde x^{p^d}$ は法 $p^n$ で持上げに依らず、
+$W_n(R)$ では $[x]^{p^d}$ となる。
+ここで $d+1\ge n$ を使った。
+従って一変数の $t^{p^d}$ を次数 $2(j+1)$ に取り
+$t\mapsto x$ で代入すればよい。
+残りは $p$ 倍であり、$p$ を除いて $n-1$ で繰り返す。
+有限係数間の $p$ 倍の射は
+$H(\Z/p^{n-1})\to H(\Z/p^n)$ を使う。
+同じ議論で、任意の $g\in B_n$ で $\partial g=0$ なら
+$P_0^{(n)}(B_0)$ から係数 $g$ が得られる。
+
+\paragraph{第二成分を指定する場合.}
+$h$ を式\eqref{eq:ams-tate-finite-image}の条件を満たす元とする。
+$B_n$ の級数を $p^n M_X$ を法とする指数の剰余で分ける。
+各剰余の部分は
+\[
+ p^k q^u g,\qquad
+ g\in B_n,\quad \partial g=0,\qquad
+ k+\nu+\mu+2r\ge n,\quad r=\max\{s:u\in p^sM_X\}
+\]
+と書ける。零剰余はすでに扱った。
+実際、非零剰余の代表 $u$ は $r<n$ であり、
+$u\otimes u$ の成分の最小付値は $2r$ なので
+係数は全て $p^{\max(0,n-\nu-\mu-2r)}$ で割れる。
+この冪と $q^u$ を除いた後、指数が $p^nM_X$ にあるように
+係数を持ち上げればよい。
+上で得た次数零の係数を掛けられるので $g=1$ として十分である。
+
+$u=p^r l$ と置く。第一列の商の $l$ に対応する列に
+一変数の次数 $2j$ の元
+\[
+ -p^{k+\nu+r}t^{p^r},\qquad t=q^l
+\]
+を置く。微分に $p^\mu$ を掛けると零になるので
+この元は確かに存在する。
+定理\ref{thm:ams-tate-kummer}の基底を取れば、
+連結像は符号を除き上の元に $d\log t$ を掛けたものの像である。
+ところがこれは既に一変数で
+$p^\nu d(-p^k t^{p^r})$ の類なので零である。
+従って $P_{2j}^{(n)}(M)$ に持ち上がる。
+$X_{B_0}$ に送ってから $R$ で読むと第二成分は所要の値である。
+第一成分との差は上界から $p^\nu\partial$ で消えるため、
+第二成分が零の場合の構成で補正できる。
+有限個の剰余を足して下界が従う。
+\end{proof}

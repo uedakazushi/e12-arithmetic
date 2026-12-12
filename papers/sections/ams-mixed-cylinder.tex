@@ -1,0 +1,238 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{共通の比較先を持つ同値の逆と多重の継続}
+\label{subsec:ams-mixed-cylinder}
+
+一つの圏に入る複数の関手を通じて比較するときは、
+矢印を逆にも通る。ここでは接続と整合する逆を同時に選び、
+反復する添字も含めて全ての高次合成を構成する。
+入力は \S\ref{subsec:ams-mixed-higher} の鎖ホモトピー同値とその接続比較である。
+まず一つの導分 $D$ で書く。
+
+\paragraph{平方零の変数.}
+負巡回複体を $(C,d)$、接続を $T$ と書く。
+係数環を $S$ とし、次数 $-1$ の奇な変数 $\epsilon$ を左に置いて
+\[
+ \mathcal R=S[[u]][\epsilon]/(\epsilon^2),\qquad
+ d_{\mathcal R}(a)=\epsilon uD(a),\quad d_{\mathcal R}(\epsilon)=0,\qquad
+ \widetilde d=d+\epsilon T
+\]
+とする。$D(u)=0$ とする。$\partial T=0$ と Leibniz 則により
+$\widetilde d$ は $\mathcal R$ 上の微分加群の微分である。
+次数 $j$ の写像は $\epsilon$ を通すとき $(-1)^j$ を掛ける。
+以下 $\widetilde\partial$ は $\widetilde d$ から定める写像複体の微分である。
+命題\ref{prop:ams-mixed-higher}の式を言い換えると
+\[
+           \Phi_F=F_*-\epsilon K_F,\qquad
+           \widetilde\partial\Phi_F=0
+\]
+である。定理\ref{thm:ams-mixed-simplices}で選んだ三角形の向きでは
+\[
+       \widetilde\partial(-\epsilon P_{G,F})
+                   =\Phi_{GF}-\Phi_G\Phi_F .
+\]
+従って $\epsilon$ 一次の式を取るだけで、通常の写像の式と区別して
+接続の式を読める。
+
+\begin{theorem}[共通の比較先による継続]\label{thm:ams-mixed-cylinder}
+$C_i$ から $C_0$ への有限個の比較を
+$\Phi_i=f_i-\epsilon K_i$ とする。各 $f_i$ は係数と $u$ の
+濾過を保つ鎖ホモトピー同値、$\partial K_i=f_i T_i-T_0f_i$ とする。
+錐の縮約と $K_i$ も両濾過を保つと仮定する。
+このとき $0$ を含む任意の添字列について次数 $1-n$ の
+$\mathcal R$ 線形写像
+\[
+   L_{i_n\ldots i_0}\colon \widetilde C_{i_0}\longrightarrow
+                   \widetilde C_{i_n}\qquad(n\ge1)
+\]
+を同時に選べる。$L_{0i}=\Phi_i$、$L_{i0}$ はその鎖ホモトピー逆であり、
+$L_{ii}=1$ とする。$n\ge2$ で隣接する二添字が同じなら零である。
+すべての $n\ge1$ について
+\begin{equation}\label{eq:ams-cylinder-simplex}
+ \widetilde\partial L_{i_n\ldots i_0}
+   =\sum_{j=1}^{n-1}(-1)^{n-1-j}
+       \bigl(L_{i_n\ldots\widehat{i_j}\ldots i_0}
+              -L_{i_n\ldots i_j}L_{i_j\ldots i_0}\bigr).
+\end{equation}
+結論の全ての写像も両濾過を保つ。
+入力の縮約と写像が法 $u$ で通常の語を保てば、結論の写像も
+法 $u$ で通常の語を保つ。
+同じ構成で $\epsilon$ の定数項を導分によらずに取れ、
+一次の項は $D$ と $K_i$ について加法的である。
+\end{theorem}
+
+\begin{proof}
+\emph{錐の縮約の持上げ.}
+一つの $f=f_i$ について、$d_{\mathrm{c}}$ をその錐の微分とする。
+錐を $C_0\oplus C_i[1]$ の順に書く。
+次数 $-1$ の縮約 $h$ は $h d_{\mathrm{c}}h$ に取り直して $h^2=0$ とできる。
+$\Phi_i$ の錐の微分は
+\[
+ d_{\mathrm{c}}+\epsilon V,\qquad
+ d_{\mathrm{c}}=\begin{pmatrix}d_0& f\\ 0&-d_i\end{pmatrix},\qquad
+ V=\begin{pmatrix} T_0&-K_i\\ 0&T_i\end{pmatrix}
+\]
+となる。右下では移動の線を $\epsilon$ が越えるため $T_i$ は正である。
+$d_{\mathrm{c}}V=Vd_{\mathrm{c}}$ に注意する。
+\[
+                  \widetilde h=h+\epsilon hVh
+\]
+と置く。$V$ の Leibniz 項は $h^2=0$ で消え、$\widetilde h$ は
+$\mathcal R$ 線形で二乗零である。
+$d_{\mathrm{c}}hVh-hVh d_{\mathrm{c}}=Vh-hV$ を使うと
+\[
+ (d_{\mathrm{c}}+\epsilon V)\widetilde h+
+             \widetilde h(d_{\mathrm{c}}+\epsilon V)=1 .
+\]
+これは係数環を局所化した後でも、もとの有限長の語に作用する縮約があれば
+同じ有限式で使える。$-\Phi_i$ の錐へは第二成分の符号を変えて移す。
+恒等の錐には第一成分を第二成分へ移す標準の縮約を使う。
+
+\emph{同時の分裂.}
+次の微分加群を使う。
+\[
+ Z=\widetilde C_0\oplus\bigoplus_{i\ne0}
+                 \operatorname{Cone}(1_{\widetilde C_i}).
+\]
+$j_0$ は第一成分への包含とする。$i\ne0$ では
+$j_i(a)$ は第一成分が $\Phi_i(a)$、第 $i$ の錐の成分が $(a,0)$、
+残りが零である。いずれも鎖写像で、次数付き加群として分裂する。
+$j_i$ の余核 $Q_i$ は $i\ne0$ では
+\[
+    \operatorname{Cone}(-\Phi_i)
+       \oplus\bigoplus_{k\ne 0,i}\operatorname{Cone}(1_{\widetilde C_k})
+\]
+である。実際、第一成分と第 $i$ の錐に限れば商写像は
+$(b;a,a')\mapsto (b-\Phi_i(a),a')$ であり、
+逆像の代表として $(b;0,a')$ を取る。
+$Q_0$ は恒等の錐だけの直和である。
+商写像を $\pi_i$、指定した次数付き切断を $\ell_i$、
+上の二乗零の縮約の直和を $h_i'$ とし、
+\[
+ S_i=\ell_i h_i'\pi_i,\qquad
+ j_i g_i=1-\widetilde\partial S_i
+\]
+と置く。第二式の右辺は商で零だから $g_i$ は一意に定まる。
+$g_i$ は鎖写像であり、
+\[
+ g_i j_i=1,\qquad S_i j_i=0,\qquad S_i^2=0,\qquad g_i S_i=0 .
+\]
+最後の式には $(1-\widetilde\partial S_i)S_i=0$ を使う。
+$g_0$ は第一成分への射影なので $g_0j_i=\Phi_i$ である。
+
+\emph{全ての合成.}
+\[
+      L_{i_n\ldots i_0}=g_{i_n}S_{i_{n-1}}\cdots S_{i_1}j_{i_0}
+\]
+と置く。微分が $S_{i_j}$ に達するまでに $n-1-j$ 本の奇な写像を越える。
+$\widetilde\partial S_{i_j}=1-j_{i_j}g_{i_j}$ を代入すれば
+式\eqref{eq:ams-cylinder-simplex}となる。
+隣接する添字が一致する場合は四つの分裂の式を使う。
+特に $(i,0,i)$ と $(0,i,0)$ は逆の両側のホモトピーを与える。
+係数と $u$ の濾過については有限和と合成しか行っていない。
+法 $u$ で通常の語を保つことも各因子で成立する。
+$\epsilon$ を含む因子を二つ使う項は零であり、
+一次の項を作るのはちょうど一つの $T$ または $K$ のみである。
+\end{proof}
+
+例えば $L_{ji}=a_{ji}-\epsilon k_{ji}$、
+$L_{kji}=b_{kji}+\epsilon c_{kji}$ と展開すると
+\begin{align*}
+ \partial k_{ji}&=a_{ji}T_i-T_j a_{ji},\\
+ \partial b_{kji}&=a_{ki}-a_{kj}a_{ji},\\
+ T_k b_{kji}-b_{kji}T_i-\partial c_{kji}
+   &=-k_{ki}+k_{kj}a_{ji}+a_{kj}k_{ji}.
+\end{align*}
+第三式で $b_{kji}$ に接続を施す二項は、
+一段の比較が鎖の上で厳密に合成されないことに由来する。
+次数 $j$ の $a+\epsilon b$ に対する
+$\widetilde\partial$ の一次の項は一般に
+$T_{\mathrm{out}}a-aT_{\mathrm{in}}-\partial b$ である。
+このため符号は高次でも同じ規則で読める。
+
+\begin{corollary}[一つの出力との整合性]\label{cor:ams-cylinder-output}
+$\widetilde Q_0\colon\widetilde C_0\to\widetilde E$ を次数零の
+$\mathcal R$ 線形鎖写像とする。$\widetilde E$ も一つの接続から上と同様に作る。
+各 $i$ の出力を $\widetilde Q_0\Phi_i$ とする。
+ここで $\Phi_0=1$ とする。次数 $-n$ の写像
+\[
+ Y_{i_n\ldots i_0}=\widetilde Q_0g_0S_{i_n}\cdots S_{i_1}j_{i_0}
+       \qquad(n\ge0)
+\]
+は $Y_i=\widetilde Q_0\Phi_i$ を満たし、
+\[
+ \widetilde\partial Y_{i_n\ldots i_0}
+  =\sum_{j=1}^{n}(-1)^{n-j}
+     \bigl(Y_{i_n\ldots\widehat{i_j}\ldots i_0}
+           -Y_{i_n\ldots i_j} L_{i_j\ldots i_0}\bigr).
+\]
+\end{corollary}
+\begin{proof}
+最初の $S_{i_n}$ も含めて微分し、
+$\widetilde\partial S_i=1-j_i g_i$ を使う。
+\end{proof}
+
+特に一つの混合圏への充満包含で基底を制限するとき、
+$K_i=0$ である。一つの出力が鎖の上で制限され、
+その接続比較を一つ選んであるなら、制限した各出力について
+上の全ての式が使える。出力の通常の鎖写像だけが与えられる場合にも
+$\epsilon=0$ の各式は成立する。
+この結論は同時に使える一つの比較先を仮定する。
+別々の二重化を任意に貼り合わせる幾何的主張や、
+独立に選んだ円板計数の接続ホモトピーの一致は仮定からは出ない。
+
+\begin{corollary}[指定した出力代表への変更]\label{cor:ams-cylinder-changed-output}
+系\ref{cor:ams-cylinder-output}で $\epsilon=0$ の出力を $Q_i$ とする。
+別の出力代表 $Q_i'$ と次数 $-1$ の $S[[u]]$ 線形濾過写像 $A_i$ が
+$Q_i'-Q_i=\partial A_i$ を満たすとする。
+このとき $Q_i'$ を定数項とする接続比較を選び直し、
+同じ $L$ に対して系の全ての式を保てる。
+\end{corollary}
+\begin{proof}
+$A_i$ を $\mathcal R$ 線形に延長する。$Y$ に加える補正を
+\[
+ Z_i=\widetilde\partial A_i,\qquad
+ Z_{ji}=A_i-A_jL_{ji},\qquad
+ Z_{i_n\ldots i_0}=-A_{i_n}L_{i_n\ldots i_0}\quad(n\ge2)
+\]
+とする。$n=1$ は $\widetilde\partial L_{ji}=0$ による。
+$n\ge2$ では補正に対する系の右辺のうち、$j=n$ で最後の添字を
+消した項と $j=n-1$ で $Z_{i_n i_{n-1}}$ の $A_{i_{n-1}}$ を使う項の
+$A_{i_{n-1}}$ 部分が相殺する。
+$n=2$ では二つの一辺の $A_{i_0}$ も相殺する。
+残る項は式\eqref{eq:ams-cylinder-simplex}により
+\[
+ -(\widetilde\partial A_{i_n})L_{i_n\ldots i_0}
+     +A_{i_n}\widetilde\partial L_{i_n\ldots i_0}
+      =\widetilde\partial Z_{i_n\ldots i_0}
+\]
+である。従って $Y+Z$ が求める列である。
+特に $Z_i$ の $\epsilon$ 係数は
+$T_E A_i-A_iT_i$ である。ここで新しい接続ホモトピーを指定したのであり、
+既に選んだ別のホモトピーまで固定する主張は含めていない。
+\end{proof}
+
+\begin{corollary}[有限個の混合ラベルへの適用]\label{cor:ams-cylinder-labels}
+命題\ref{prop:ams-oc-doubling}の有限個のコピーの条件を満たし、
+共通部分のデータが一致するとする。正の挿入後の指定対象と
+その混合圏について系\ref{cor:ams-mixed-higher-ps}の条件を課す。
+共通の出力を同じ縮約でコホモロジーへ送り、それぞれの負巡回鎖写像を取る。
+このとき定理\ref{thm:ams-mixed-cylinder}の継続が得られる。
+さらに、ある一つのラベルで接続比較の鎖ホモトピーがあれば、
+同じ係数領域で全てのラベルの実際の出力に
+系\ref{cor:ams-cylinder-output}の高次比較を与えられる。
+\end{corollary}
+\begin{proof}
+混合圏の複体を $C_0$ とし、各コピーには零と異なる添字を振り直す。
+包含の誘導写像 $f_i$ は命題\ref{prop:ams-mixed-higher-morita}により
+鎖ホモトピー同値である。接続との可換性は厳密であり、
+$Q_0 f_i=Q_i$ は式\eqref{eq:ams-oc-doubling}に正の挿入を施して従う。
+$Q_0$ に対し $\Xi=Q_0T_0-T_EQ_0$ と置くと、これは係数線形な閉写像である。
+一つの $i$ で $\Xi f_i=\partial J_i$ が分かっているとする。
+$1-f_i g=\partial s$ と取れば
+\[
+             \Xi=\partial(J_i g+\Xi s)
+\]
+だから、$\widetilde Q_0=Q_0-\epsilon(J_i g+\Xi s)$ を使える。
+接続比較を局所化後でのみ知っているときには、
+この最後の比較も局所化後に限る。
+\end{proof}

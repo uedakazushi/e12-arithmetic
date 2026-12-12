@@ -1,0 +1,94 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{標数二の Hasse 不変量を一つの正方形で読む}
+\label{subsec:ams-hasse-square}
+
+標数二では、方程式を復元する手順も矩形全体も計算には要らない。
+定理\ref{thm:ams-spherical-grid}の任意の小正方形を取り、
+\S\ref{subsec:ams-sign-eight}の入力順の規約に移る。
+$X_{ij}=E_{a+1-i,1-j}$、$i,j=0,1$ と置く。
+$X_{00}$ から右と上へ進む矢を $x,y$ と書き、
+上辺の $x$ と右辺の $y$ も含めて $xy=yx$ となるよう局所基底を選ぶ。
+$\bar x,\bar y$ は最初の二辺の trace 双対、
+$d$ は $xy$ の trace 双対、$h$ は $X_{00}$ の trace 一の最高元とする。
+閉じた四文字の語 $u$ に対して
+\[
+         C(u)=\sum_{r=0}^3\operatorname{tr}\mu^4(\rho^r u)
+\]
+と書く。$\rho$ は一文字の巡回移動で、trace は移動後の始点で取る。
+
+\begin{theorem}\label{thm:ams-hasse-square}
+標構付きの平滑な族の Hasse 係数は
+\[
+      H_2=C(y,\bar y,x,\bar x)+C(y,x,d,h)+C(x,y,d,h)
+\]
+である。これは標数二の任意の Noether 基底で成立し、
+最小模型の高次積に巡回性を課さない。
+\end{theorem}
+\begin{proof}
+各語で基底の単元倍は双対の逆数と相殺する。
+線型成分を揃えた模型の比較で、二入力の関手成分は
+高さの差と次数の偶奇が違うため零である。
+よって四入力の差は三入力の成分 $f$ の Hochschild 余境界である。
+外側の二つの積は trace の巡回性により、隣の巡回移動と相殺する。
+内側の積は円周上の一つの辺を縮めてから
+三文字の全巡回移動について $\operatorname{tr} f$ を足すことになる。
+零でない縮約を、巡回を除いて書くと順に
+\[
+\begin{array}{c|cc}
+ y,\bar y,x,\bar x &(h,x,\bar x)&(y,\bar y,h)\\
+ y,x,d,h &(xy,d,h)&(y,\bar y,h)\\
+ x,y,d,h &(xy,d,h)&(x,\bar x,h)
+\end{array}
+\]
+であり、全て二回ずつ現れる。従って和は模型の選択によらない。
+
+係数族で計算する。命題\ref{prop:ams-sign-window-equivalence}の
+順序付き基底と Koszul 収縮を使い、$x,y$ には同名の文字を用いる。
+$\bar x,\bar y,d,h$ は順に $wyz,wxz,wz,wxyz$ に $T^{-1}$ を掛けたものとなる。
+実際、最高外積に $T^{-1}$ を掛けた基底の trace は
+整数上の普遍係数環の単元なので $\pm1$ である。
+標数二では両者は等しい。
+
+$c=[wxyz]W$ と置く。次の二つの補助次数で必要な項だけに絞る。
+まず $w,\varepsilon_w$ に一、$\iota_w$ に負一、
+各単項式の係数にその $w$ 指数の負を付け、他を零とする。
+全ての語に $w$ が二文字あり、出力には一文字あるので、
+係数は $w$ 指数一の $c$ を一つだけ含む。
+次に各変数と各 $\varepsilon_i$ に一、$\iota_i$ に負一、
+$T$ に負二、通常次数 $m$ の単項式の係数に $2-m$ を付ける。
+両次数について収縮、積、持上げは斉次である。
+後者で基底の次数は通常のコホモロジー次数の負だから、
+四入力の構造定数は次数負二である。ここでは $x^7,y^3$ の係数も
+独立にして計算した。$c$ だけで負二になるのでこれらは現れない。
+
+従って $W=z^2+c wxyz$ としてよい。
+$l_w=\iota_w+c yz\varepsilon_xT,\ l_z=\iota_z+z\varepsilon_zT$ とし、
+残りは収縮とする。$J$ を $w,x,y,z$ 順の持上げとすると、
+$l_z^2=T$ は厳密で、積のずれは $x,w$ の交換の $c yzT$ だけである。
+$D_i$ を文字の微分とする。標数二では $D_z$ も $l_z^2=T$ と両立する。
+式\eqref{eq:ams-tate-mu-four}の計算で $y,z$ の順に収縮を取り、
+$\mathfrak n=(w,x,y,z)$ と書くと
+\[
+ \begin{aligned}
+ U^2(A,B)&=c zT J(D_x A\,D_w B)\varepsilon_y,\\
+ U^3(A,B,C)&\equiv cT J(D_x A\,D_w B\,D_y C)\varepsilon_z
+                   \pmod{\mathfrak n}.
+ \end{aligned}
+\]
+実際、三入力の式で $\varepsilon_y$ を残す一次項は
+Leibniz 則で相殺し、$J(C)$ との交換子だけが残る。
+四入力で原点へ射影すると $U^2$ は消え、
+$\varepsilon_z$ と最後の持上げとの交換子だけが残る。よって
+\[
+ \mu^4(A,B,C,D)=cT(D_x A)(D_w B)(D_y C)(D_z D).
+\]
+十二項のうち $(x,\bar x,y,\bar y)$ だけが寄与する。
+微分後の文字は順に $1,yz,1,wx$ で、周期を戻せば $c h$ となる。
+これは式\eqref{eq:ams-hasse-products}の $H_2=c$ である。
+局所的な基底を変えても同じ式なので主張を得る。
+\end{proof}
+
+この式は球面標識と trace を備えた福谷側の最小模型にも使える。
+幾何的な Hasse 不変量との比較には、その標識と標構の同定を使う。
+個々の円板を数えたことや、四対象だけで大域的な圏が決まることは
+主張していない。
