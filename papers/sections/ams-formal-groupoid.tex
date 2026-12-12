@@ -1,0 +1,403 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{全Artin基底上の座標変換とhomotopy gaugeの比較}
+\label{subsec:ams-artin-groupoid}
+
+この小節では中央の形式近傍を扱い、重みの$\mathbb G_{\mathrm m}$は割らない。
+係数側の座標同型と、固定された最小模型の$A_\infty$写像を
+homotopyで割ったものを比較する。
+raw gaugeの自己同型をHochschild cohomologyと同一視しない。
+
+\paragraph{二つのgroupoid.}
+$D$をArtin局所可換$\mathbf Z$代数、$\mathfrak m$をその極大ideal、
+$k=D/\mathfrak m$とする。
+$\mathcal F_W(D)$の対象は全二十一係数が$\mathfrak m$に属する方程式$W$、
+射$W\to W'$は$\sigma W=W'$を満たす
+$\sigma\in\mathbf G(D)$で$\sigma\bmod\mathfrak m=1$となるものとする。
+
+$\mathcal M_{\mathcal A}(D)$の対象は、
+固定した$\mathcal A_D$、十二冪等元、strict unit、binary productを保つ
+正重みの最小$A_\infty$構造で、剰余体上で中央構造へ戻るものとする。
+射の代表はlinear partが恒等で、higher成分が$\mathfrak m$値となる
+strictly unitalかつ冪等元相対の$A_\infty$同型である。
+射は、同じ始点・終点を持つ代表の間のnormalized bar homotopyの
+有限zigzagで割る。homotopyのTaylor成分にも$\mathfrak m$値の条件を課す。
+この同値関係は合成と両立するのでgroupoidを得る。
+ここでは直接のbar homotopy自体が推移的であることは使わない。
+
+bar表示には全tensor coalgebra
+$T^c_{D^{12}}(\mathcal A_D[1])$を用いる。
+単位を含む入力でhigher Taylor成分が零となるnormalized条件を課し、
+$\mathcal A_D/D^{12}$へのaugmentationは仮定しない。
+始点・終点のcoderifferentialを$b,c$、二つの射を$F,G$とすると、
+bar homotopyはdegree $-1$の$(F,G)$-coderivation $H$で
+\begin{equation}\label{eq:ams-relative-bar-homotopy}
+ \Delta H=(F\otimes H+H\otimes G)\Delta,\qquad
+ F-G=cH+Hb
+\end{equation}
+を満たすものである。arity zeroのTaylor成分は零とする。
+$\mathcal A$が偶数次数に集中するため、arity oneの成分も零である。
+以下のcoalgebra式は常にKoszul符号を含むtensor積の規約で読む。
+
+\begin{lemma}[homotopyの端点を伴う持上げ]
+\label{lem:ams-bar-endpoint-lifting}
+$D\twoheadrightarrow D_0$をArtin局所環の全射とし、
+$F:(\mathcal A_D,b)\to(\mathcal A_D,c)$を上の射の代表とする。
+$D_0$上で$\overline F$とある射$G_0$の間にnormalized bar homotopyがあれば、
+$F$とhomotopicな射$G$で、$\overline G=G_0$となるものが存在する。
+同じ主張は向きを逆にしたhomotopyにも成立する。
+従って還元後のhomotopy zigzagは一辺ずつ持ち上げられる。
+\end{lemma}
+\begin{proof}
+まず式\eqref{eq:ams-relative-bar-homotopy}の向きで考える。
+$D_0$上のhomotopyのTaylor成分$h_n$を、
+$D$上のnormalizedかつ相対な$\mathfrak m$値成分へ持ち上げる。
+固定したTaylor写像の加群は自由であり、
+$\mathfrak m_D\to\mathfrak m_{D_0}$は全射なので、この持上げができる。
+
+$G$と、その指定したTaylor成分を持つ$(F,G)$-coderivation $H$を、
+$F-G=cH+Hb$のcogenerator成分からarityについて逐次構成する。
+$b_1=c_1=0$および$h_0=h_1=0$により、arity $n$で$G_n$を定める右辺には
+$G$のarity $n$未満の成分しか現れない。
+従ってこの構成には可除性や方程式の解を選ぶ操作が不要である。
+特に$G_1=\mathrm{id}$であり、arity filtrationにより$G$は可逆である。
+
+構成した写像について
+\[
+ E=F-G-cH-Hb,\qquad K=cG-Gb
+\]
+と置く。$F$がchain mapであり$b^2=c^2=0$なので
+\[
+ K=-cE+Eb,
+ \qquad
+ \Delta E=(F\otimes E+E\otimes G+H\otimes K)\Delta
+\]
+となる。$E$のcogenerator成分は構成により零である。
+小さいarityで$E=0$を仮定すると、そのarity以下の$K$も零となり、
+次のarityの$E$はprimitiveでcogenerator成分が零となる。
+tensor coalgebraのprimitive部分はcogeneratorなので、帰納的に$E=0$である。
+従って$K=0$でもあり、$G$は$A_\infty$写像となる。
+還元後は同じ逐次式と同じTaylor成分を持つので$\overline G=G_0$である。
+
+固定する端点が$G$である場合も同様に$F_n$を逐次解く。
+この場合は$L=cF-Fb$を用いて
+\[
+ L=cE-Eb,
+ \qquad
+ \Delta E=(F\otimes E+E\otimes G-L\otimes H)\Delta
+\]
+となり、同じprimitiveによる帰納を適用できる。
+したがってzigzagの辺の向きによらず持上げが可能である。
+
+全ての式は相対Taylor成分を保つ。
+unitを含む入力では、higher積のunit消滅とbinary積の隣接する二項の相殺により
+normalized条件も保たれる。
+各arityの式は有限和であり、指数写像や階乗による除算は使わない。
+\end{proof}
+
+\begin{proposition}[homotopy類上の比較関手]
+\label{prop:ams-minimal-groupoid-functor}
+中央の整数収縮を一つ固定すると、全Artin局所可換$\mathbf Z$代数$D$について、
+基底変換と両立する関手
+\[
+ \Theta_D:\mathcal F_W(D)\longrightarrow\mathcal M_{\mathcal A}(D)
+\]
+が得られる。その一次化は
+定理\ref{thm:ams-natural-tangent-isomorphism}の自然な接比較である。
+具体的なarrowの一次化の符号は
+$F_{1+tv}=\mathrm{id}-t\gamma(v)$の規約による。
+\end{proposition}
+\begin{proof}
+中央の収縮と係数idealに関する整数perturbationから、
+移した最小模型とstrictly unitalな$A_\infty$写像
+\[
+ I_W:(\mathcal A_D,\mu(W))\longrightarrow\mathcal C(W),\qquad
+ P_W:\mathcal C(W)\longrightarrow(\mathcal A_D,\mu(W))
+\]
+を取る。strong contractionのtensor構成とperturbationにより
+$P_WI_W=\mathrm{id}$および$I_WP_W\simeq\mathrm{id}$を取れる。
+これは整数上のtransferの写像・homotopyの部分である
+\cite[Remark~4, Theorem~5]{MarklTransfer}。
+一般のtransferで$K=P_WI_W$にhigher成分が残る場合にも、
+そのlinear成分は恒等なのでarityについて逆写像を作り、
+$P_W$を$K^{-1}P_W$で置き換えればよい。
+$I_WP_W\simeq\mathrm{id}$から$K^2\simeq K$、従って$K\simeq\mathrm{id}$となるため、
+この置換は$I_WP_W\simeq\mathrm{id}$を保つ。
+単位と冪等元については、中央収縮の$hi=ph=h^2=0$、$h(e_i)=0$により、
+unitを含むhigher treeが消える。
+係数idealは冪零であり、各arityのtreeとperturbationの式は有限になる。
+
+座標変換のstrict dg持上げを$F_\sigma$とし、
+\[
+ \Theta_D(\sigma)
+   :=[P_{\sigma W}F_\sigma I_W]
+\]
+と定める。
+普遍係数と群パラメータの正重みを含めた補助gradingを保つので、
+この合成のlinear成分の係数重みは零である。
+従ってlinear成分は中央の恒等写像であり、higher成分は$\mathfrak m$値である。
+同じgradingにより、合成比較に現れる最小模型間のhomotopyも
+中央では零となる。
+
+$I_WP_W\simeq\mathrm{id}$を間に挿入し、strict dg cocycleを使うと
+\[
+ [P_{\tau\sigma W}F_\tau I_{\sigma W}P_{\sigma W}F_\sigma I_W]
+ = [P_{\tau\sigma W}F_{\tau\sigma}I_W]
+\]
+を得る。これはhomotopy zigzag商での等式であり、
+chosen minimal模型上でstrictな群作用を主張するものではない。
+単位は$P_WI_W=\mathrm{id}$から従う。
+全式は同じ整数収縮から構成されるので基底変換と両立する。
+一次化の一致は系\ref{cor:ams-strict-lift-infinitesimal}と
+中央のhomological perturbationによる。
+\end{proof}
+
+\begin{theorem}[全Artin基底上の古典的形式groupoid比較]
+\label{thm:ams-artin-groupoid-equivalence}
+任意のArtin局所可換$\mathbf Z$代数$D$について、
+$\Theta_D$はgroupoidの同値である。
+従って正重み最小$A_\infty$変形のgauge同値類だけでなく、
+homotopyを割った全ての標識gauge同型が十次元座標群によって一意に表される。
+\end{theorem}
+\begin{proof}
+本質的全射は系\ref{cor:ams-formal-versality}である。
+そこで得るgaugeは、剰余体上で恒等から開始するsmall extension帰納により
+higher成分を$\mathfrak m$値に取れる。
+
+完全性を$D$の長さについて帰納して示す。
+剰余体上では両groupoidとも標識された中央対象と恒等射だけを持つ。
+small extension
+\[
+ 0\longrightarrow J\longrightarrow D\longrightarrow D_0\longrightarrow0,
+ \qquad \mathfrak mJ=0
+\]
+を取り、$D_0$で完全性を仮定する。
+$F:\mu(W)\to\mu(W')$を射の代表とする。
+帰納法により、その還元のhomotopy類はある座標変換$\overline\sigma$の像である。
+$\mathbf G$の十個の座標を持ち上げ、
+$\overline\sigma$の持上げ$\sigma_0\in\mathbf G(D)$を選ぶ。
+$W''=\sigma_0W$とすると$W''\bmod J=W'\bmod J$である。
+
+$F$に$\Theta_D(\sigma_0)$の代表の逆を合成する。
+還元後は恒等射へのhomotopy zigzagを持つので、
+補題\ref{lem:ams-bar-endpoint-lifting}をその辺ごとに適用すると、
+残った射を$\mathrm{id}\bmod J$となる代表に置き換えられる。
+この代表を$F_0=\mathrm{id}+f$と書く。
+元の$F$も、$F_0$に$\Theta_D(\sigma_0)$の先に選んだ代表を合成したものへ
+置き換え、以後この同じhomotopy類の代表を$F$と書く。
+係数差を$\varphi=W'-W''\in L_W\otimes J$とする。
+$\mathfrak mJ=0$により、二つの移した構造の差は
+中央の一次比較$\kappa(\varphi)$であり、
+写像方程式はこれが中央Hochschild微分に関する境界であることを示す。
+定理\ref{thm:ams-natural-tangent-isomorphism}の$HH^2$上の単射性から
+\[
+ \varphi=v(W_0)\qquad(v\in\mathfrak g_k\otimes_k J)
+\]
+を得る。座標変換$1+v$は$J^2=0$のためそのまま定義でき、
+$\sigma_1=(1+v)\sigma_0$とすれば$\sigma_1W=W'$である。
+
+$\Theta_D(\sigma_1)$と与えられた射との差を再び取ると、
+$\mathrm{id}+u$という$J$値のgauge自己同型になる。
+$u$は中央の$HH^1(\mathcal A_k)_{<0}\otimes_k J$のcycleを表す。
+同じ自然接比較の$HH^1$上の全射性により、
+$\ker(\mathfrak g_k\to L_{W,k})\otimes_k J$の元を選び、
+対応する座標stabilizerでこの類を消せる。
+残る差は$J$値のHochschild境界であり、
+式\eqref{eq:ams-relative-bar-homotopy}の$J$値のhomotopyで消える。
+実際、$\mathfrak mJ=J^2=0$によりその式は中央Hochschild微分そのものである。
+従って任意の射のhomotopy類は座標変換から来る。
+
+忠実性には系\ref{cor:ams-coordinate-faithfulness}を用いる。
+二つの座標変換の像がhomotopy zigzagで結ばれれば、
+各辺はperfect圏上の自然同型を与え、剛直な切断加群から復元する
+次数付き環写像を変えない。
+この復元写像は元の座標変換そのものであるため、二つの座標変換は一致する。
+これで完全忠実性と本質的全射を得る。
+
+この帰納は$J$が剰余体上のvector spaceであることだけを使い、
+$D$が剰余体を部分環として含むことも、Gorensteinであることも仮定しない。
+従って混標数のArtin環も含む。
+\end{proof}
+
+\begin{remark}[形式比較の射程]
+ここで得たのは、中央の形式近傍と、標識・積・linear partを固定した
+古典的なhomotopy gauge groupoidの同値である。
+raw gauge groupoid、全非形式係数空間、非切断の導来変形問題との同値は主張しない。
+自由十一重みの$HH^3$は引き続き存在する。
+相対Orlov同値、全整数族HMS、Hodge線・Frobeniusの比較は別の課題である。
+また、選んだ最小模型の全higher係数を展開した計算や、
+homotopyで割る前のstrictな群作用を構成したという主張でもない。
+\end{remark}
+
+\subsection{中心の小標数慣性と非可換な高次自己同型}
+\label{subsec:ams-central-categorical-inertia}
+
+\begin{proposition}[中心におけるwildな有限慣性群]
+\label{prop:ams-central-wild-stabilizers}
+$k$を体とし、十次元座標群$\mathbf G_k$の
+$f=z^2-y^3-x^7$におけるstabilizerを$H_k$とする。
+群の元を、任意の可換$k$代数上の環自己同型
+\[
+ x\longmapsto x+r,\qquad
+ y\longmapsto y+\rho(x),\qquad
+ z\longmapsto z+\sigma(x)y+\tau(x),
+\]
+\[
+ \rho=\rho_0+\rho_1x+\rho_2x^2,\quad
+ \sigma=\sigma_0+\sigma_1x,\quad
+ \tau=\tau_0+\tau_1x+\tau_2x^2+\tau_3x^3
+\]
+として表示する。$H_k$は恒等元だけを台に持つ有限群schemeであり、
+次の記述を持つ。
+\begin{enumerate}
+\item $\operatorname{char}k\notin\{2,3,7\}$なら$H_k=1$。
+\item $\operatorname{char}k=7$なら$\rho=\sigma=\tau=0$、$r^7=0$で、
+群schemeとして$H_k\simeq\alpha_7$。
+\item $\operatorname{char}k=3$なら$\sigma=\tau=0$、$r=-\rho_2^3$であり、
+\[
+ \mathcal O(H_k)=
+ k[\rho_0,\rho_1,\rho_2]/(\rho_0^3,\rho_1^3,\rho_2^9).
+\]
+従って長さは$81$、接空間の次元は$3$である。
+\item $\operatorname{char}k=2$なら
+\[
+ \rho_0=\sigma_0^2,\quad\rho_1=0,\quad
+ \rho_2=\sigma_1^2,\quad r=\tau_3^2,
+\]
+\[
+ \mathcal O(H_k)=
+ \frac{k[\sigma_0,\sigma_1,\tau_0,\tau_1,\tau_2,\tau_3]}
+ {(\sigma_0^4,\sigma_1^4,\tau_0^2,\tau_1^2,\tau_2^2,\tau_3^4)}.
+\]
+従って長さは$512$、接空間の次元は$6$である。
+\end{enumerate}
+標数二・三の群はともにFrobeniusの高さ二の非可換群schemeであり、
+そのLie代数は可換である。
+上の座標環の表示はschemeの表示であって、
+$\alpha_4^3\times\alpha_2^3$または$\alpha_9\times\alpha_3^2$という
+群の直積表示を与えるものではない。
+\end{proposition}
+\begin{proof}
+任意の係数環上で、変換後の方程式と元の方程式の差は
+\begin{align*}
+ g(f)-f={}&2z(\sigma y+\tau)+(\sigma^2-3\rho)y^2
+ +(2\sigma\tau-3\rho^2)y\\
+ &+\tau^2-\rho^3-\bigl((x+r)^7-x^7\bigr)
+\end{align*}
+である。以下はこの多項式の全係数を零とするidealの変形であり、
+幾何学的点だけの計算ではない。
+
+二が可逆なら$z$の係数から$\sigma=\tau=0$となる。
+三も可逆なら$y^2$の係数から$\rho=0$となる。
+七も可逆なら定数部分の$x^6$係数$-7r$から$r=0$を得る。
+標数七なら残る関係は$r^7=0$だけであり、$r$の群法は加法なので
+$\alpha_7$となる。
+
+標数三では$\sigma=\tau=0$を得た後、残る係数idealは
+\[
+ (r+\rho_2^3,\ 2r^3,\ \rho_1^3+2r^4,\ r^6,
+       \rho_0^3+r^7).
+\]
+$r=-\rho_2^3$と$r^3=0$を使えば、これは
+\[
+ (r+\rho_2^3,\rho_0^3,\rho_1^3,\rho_2^9)
+\]
+と一致する。逆包含も同じ代入から直ちに従う。
+従って残った三変数の標準単項式数は$3\cdot3\cdot9=81$である。
+
+標数二では$y^2$の係数から$\rho=\sigma^2$、
+$y$の係数から$\rho^2=0$を得る。
+これは
+\[
+ \rho_0=\sigma_0^2,\quad\rho_1=0,\quad\rho_2=\sigma_1^2,
+ \qquad\sigma_0^4=\sigma_1^4=0
+\]
+と同値であり、特に$\rho^3=0$である。
+定数部分の係数idealは、このidealを法として
+\[
+ (r+\tau_3^2,\ r^2,\ r^3+\tau_2^2,\ r^4,
+     r^5+\tau_1^2,\ r^6,\ r^7+\tau_0^2).
+\]
+従って$r=\tau_3^2$を消去すれば、残る関係は
+$\tau_3^4=0$と$\tau_0^2=\tau_1^2=\tau_2^2=0$で尽くされる。
+逆向きの代入でも全係数は零になる。
+標準単項式数は$4^3\cdot2^3=512$である。
+全ての残存変数は冪零であり、恒等元以外の台はない。
+また関係に一次項はないので、表示した接空間次元も従う。
+
+群法を明確にする。環自己同型の合成を
+$(g\circ h)(q)=g(h(q))$と定めると、$\mathbf G$の群法は
+\begin{align*}
+ r_{g\circ h}&=r_g+r_h,\\
+ \rho_{g\circ h}(x)&=\rho_g(x)+\rho_h(x+r_g),\\
+ \sigma_{g\circ h}(x)&=\sigma_g(x)+\sigma_h(x+r_g),\\
+ \tau_{g\circ h}(x)&=\tau_g(x)+\tau_h(x+r_g)
+                         +\sigma_h(x+r_g)\rho_g(x)
+\end{align*}
+である。$H_k$の群法はこの式の上記閉部分schemeへの制限である。
+
+標数二で$D=k[u,v]/(u^4,v^4)$とし、
+\[
+ g_u:(x,y,z)\longmapsto(x,y+u^2,z+uy),\qquad
+ g_v:(x,y,z)\longmapsto(x,y+v^2,z+vy)
+\]
+を取る。両者は$H_k(D)$に属するが、合成の$z$の定数項は
+$g_u\circ g_v$で$vu^2$、逆順で$uv^2$である。
+差$u^2v-uv^2$は$D$で非零なので、群は非可換である。
+
+標数三では$D=k[u,v]/(u^9,v^9)$上で
+\[
+ g_u:(x,y,z)\longmapsto(x-u^3,y+ux^2,z),\qquad
+ g_v:(x,y,z)\longmapsto(x-v^3,y+vx^2,z)
+\]
+を取る。合成の$y$の$x$係数はそれぞれ$-2vu^3$と$-2uv^3$であり、
+その差は$D$で非零である。従ってこの群も非可換である。
+
+一方、標数二のLie代数は
+\[
+ \bigl((\sigma_0+\sigma_1x)y+
+       \tau_0+\tau_1x+\tau_2x^2+\tau_3x^3\bigr)\partial_z,
+\]
+標数三のLie代数は
+$(\rho_0+\rho_1x+\rho_2x^2)\partial_y$である。
+係数はそれぞれ$z,y$に依存しないので全てのbracketは零である。
+最後に、標数二では全増大idealの生成元の四乗が零だが
+$\sigma_0^2$は非零であり、標数三では全生成元の九乗が零だが
+$\rho_2^3$は非零である。従って相対Frobeniusは零でなく、
+その二回反復が零となる。これが高さ二を意味する。
+\end{proof}
+
+\paragraph{有限検算の範囲.}
+付属の\texttt{verify\_e12\_central\_stabilizers.py}は、
+$g(f)-f$の二十一個の係数からidealを独立に生成し、
+標数二・三・七で上記idealとの両包含とreduced Gröbner基底の一致を検算する。
+標数五・十一でも自明群を確認するが、それ以外の全標数での自明性は
+上の二・三・七の可逆性による証明を用いる。
+標準単項式からの長さ、接行列の階数、Frobeniusの高さ、
+二つの非可換な$D$値点およびLie bracketの零も検算する。
+この有限計算は$A_\infty$変形groupoidとの同値の検証とは別である。
+
+\begin{corollary}[中央最小構造のcategorical慣性]
+\label{cor:ams-central-categorical-inertia}
+$k$を体、$D$をArtin局所可換$k$代数とする。
+固定した標識・binary product・linear partを保ち、
+剰余体上で恒等となるgaugeをhomotopy zigzagで割った中央構造の自己同型群は
+\[
+ \operatorname{Aut}_{\mathcal M_{\mathcal A}(D)}(\mu^2)
+       \simeq H_k(D)
+\]
+であり、この同型は$D$の基底変換と両立する。
+従って中央の形式的なcategorical慣性は、標数二では長さ$512$、
+標数三では長さ$81$の高さ二の非可換有限群scheme、
+標数七では$\alpha_7$、その他の標数では自明群によって記述される。
+特に標数二・三の可換な接Lie代数だけでは、その非可換な高次自己同型を復元できない。
+\end{corollary}
+\begin{proof}
+中央係数点$W_0$を移した最小構造は$\mu^2$である。
+定理\ref{thm:ams-artin-groupoid-equivalence}の完全忠実性を
+この対象の自己同型へ適用すると、右辺は
+$H_k(D)$のうち剰余体上恒等となる元の群である。
+命題\ref{prop:ams-central-wild-stabilizers}により、$H_k$は恒等元だけを台に持つ。
+従って任意の剰余体への点は恒等点であり、$H_k(D)$の全ての元がこの還元条件を満たす。
+これで表示した同型を得る。
+群schemeの長さ・高さ・非可換性とLie代数の可換性は同命題による。
+\end{proof}

@@ -1,14 +1,56 @@
 % !TeX root = ../e12-arithmetic.tex
-\subsection{切断加群による自然な接比較の全整数同型}
+\subsection{Artin基底上の切断加群と自然な接比較}
 \label{subsec:ams-tangent-reconstruction}
 
 循環gap複体への個々のtree係数の移送を行わずに、
 自然な比較射の全接成分を判定する。
 鍵は、十二対象の生成する圏の内部に剰余体の全次数シフトと
 剛直な切断加群を構成し、それらの通常のHomと合成から
-$x_0\ne0$の座標環を復元することである。
+$x_0$を固定した次数付き座標環を復元することである。
 相対Orlov同値や、孤立臨界点を仮定した非次数付きJacobian公式は必要ない。
 以下では$\mathcal C(W)=\operatorname{End}(\bigoplus\mathcal S_{ij})$とする。
+
+\begin{lemma}[整数転送族の斉次多項式性]
+\label{lem:ams-transfer-polynomial-weight}
+中央endomorphism dg algebraの、十二冪等元・strict unit・補助重みを保つ
+強い収縮を固定する。
+二十一係数変数を$c_\alpha$、その正の幾何重みを$w_\alpha$とする。
+この収縮による最小$A_\infty$族は$\mathcal A$の固定した整数基底について
+\[
+ \mu^1=0,\qquad \mu^2=\mu^2_{\mathcal A}
+\]
+を満たし、$d\ge3$に対する$\mu^d$の各行列係数は
+\[
+ \sum_\alpha w_\alpha n_\alpha=(d-2)/2
+\]
+を満たす単項式$\prod_\alpha c_\alpha^{n_\alpha}$の
+有限な整数線型結合である。特に奇数$d$の演算は零である。
+\end{lemma}
+\begin{proof}
+中央cohomologyのcohomological degree $r$の補助重みは$-r/2$である。
+各補助重み成分の複体・cycle・boundaryは自由整数加群であり、
+cohomologyも自由なので、整数上で分裂を選んで収縮を構成できる。
+十二冪等元をdegree zeroの指定代表に含めることで
+$h(e_i)=0$とし、$pi=\mathrm{id}$、$hi=ph=h^2=0$を満たすように取る。
+これにより転送は十二冪等元相対かつstrictly unitalとなる。
+
+$c_\alpha$に補助重み$-w_\alpha$を付けると、
+摂動$\operatorname{ad}(V\epsilon_0)$、積、収縮の全てが補助重み零を保つ。
+従って転送された演算も、係数を含めた補助重みが零である。
+$\mu^d$のcohomological degreeは$2-d$なので、
+入力と出力の補助重みの差は$(d-2)/2$である。
+これが表示した係数の重み条件を与える。
+中央係数を零にしたとき、$d>2$ではこの重み条件を満たす定数項はない。
+また$d=2$では係数変数の正重みから定数項だけが残る。
+$\mathcal A$がdegree zeroとtwoだけにあるため、奇数$d$は零である。
+
+固定した$d$では、全ての$w_\alpha$が正なので
+表示した重みを持つ係数単項式は有限個しかない。
+homological perturbationの各項で、摂動の出現回数は
+係数変数の通常次数に等しいため、固定した重みではその回数も有界である。
+従って固定arityの係数は整数多項式である。
+使った収縮・積・摂動の式は整数線型であり、素数や階乗の除算を含まない。
+\end{proof}
 
 \begin{lemma}[剰余体安定化の全次数シフト]
 \label{lem:ams-all-residue-twists}
@@ -37,8 +79,17 @@ $1\le i<n$に対しそのconeの二つの微分は、適切な斉次基底で
 $\operatorname{diag}(1,\sigma t^{n-1})$を得る。
 第二行列も同時に
 $\operatorname{diag}(\sigma t^n,t)$となる。
-残る二項のgradingは$K_1(-id)[1]$のそれであり、
-両微分の符号は一方の自由項を$-1$倍して合わせられる。
+このconeのdegree $-1,0$の自由項は、それぞれ
+\[
+ P(-id)\oplus P,\qquad P\oplus P((n-i-1)d)
+\]
+と取れる。単位による可縮部分を除くと
+$P(-id)$から$P((n-i-1)d)$への微分が
+$\sigma t^{n-1}$、次の微分が$t$となる。
+これは$K_1(-id)[1]$の自由項と一致し、
+shiftに伴う両微分の負符号は一方の自由項を$-1$倍して除ける。
+これらの写像・基底変更は全多項式環上の線型写像であるため、
+他の因子をtensorする際に$V$が$t$に依存していても議論は変わらない。
 従って三角
 \[
  K_1(-id)\longrightarrow K_{i+1}\longrightarrow K_i
@@ -79,108 +130,247 @@ $\bigwedge^q P^4$に$u^{[r]}$を付けた項 ($q+2r=m$)は
 従って周期部分は$\mathcal S_{11}$の$W$を法とした複体である。
 \end{proof}
 
-\begin{lemma}[剛直な切断加群とそのHom]
+\begin{lemma}[非GorensteinなArtin基底上の切断加群]
 \label{lem:ams-rigid-truncations}
-$D$を体、または体$k$上のdual number環$k[\eta]/(\eta^2)$とする。
-$R=P/(W)$、$\mathcal T=\mathrm D^b(\mathrm{gr}R)/
-\mathrm{Perf}^{\mathrm{gr}}R$とおく。
-整数$j>0$に対し
+$D$を任意のArtin局所可換環とし、$W=W_0+x_0V$を
+二十一係数族の$D$上の特殊化とする。
+$P=D[x_0,x,y,z]$、$R=P/(W)$、
+$\mathcal T=\mathrm D^b(\mathrm{gr}R)/\mathrm{Perf}^{\mathrm{gr}}R$とおく。
+$j>0$に対して$M_j=R(j)_{\ge0}$、$T_j=R(j)/M_j$とおくと、
+$M_j$は$\mathcal T$において十二個のmatrix factorizationの三角閉包に属する。
+任意の$i,j>0$に対し
 \[
- M_j=R(j)_{\ge0},\qquad T_j=R(j)/M_j
+ \operatorname{Hom}_{\mathcal T}(M_i,M_j[q])=
+ \begin{cases}
+ R_{j-i}&q=0,\\
+ \operatorname{Hom}_D(R_{i-j},D)&q=2,\\
+ 0&q\ne0,2
+ \end{cases}
 \]
-とする。$\mathcal T$の中で$M_j$は十二対象の三角閉包の像に属する。
-さらに
-\[
- \operatorname{Hom}_{\mathcal T}(M_i,M_j)=R_{j-i},\qquad
- \operatorname{Hom}_{\mathcal T}(M_i,M_j[1])=0
- \quad(i,j>0)
-\]
-が成立し、前者の合成は斉次多項式の通常の積である。
-これらの同定はdual number環から剰余体への還元と両立する。
+である。負次数の$R$は零とする。
+次数零の同定は乗法の制限によって与えられ、合成と任意の
+Artin局所基底の変更に両立する。
 \end{lemma}
 \begin{proof}
-$W$は$z$についてmonicなので非零因子であり、
-$R$は各次数で有限自由な$D$加群である。
-ここで使うmatrix factorizationから特異圏への関手は
-cokernelを取る完全忠実な三角関手である。
-正則でない$D$上でも全特異圏との同値を仮定する必要はない。
-実際、factorizationを$W$で還元すると両側完全な周期自由複体を得る。
-完全性は、例えば$\bar d_1\bar v=0$なら
-$d_1v=Ww=d_1d_0w$として$d_1$の単射性を使えばよい。
-双対複体にも同じ議論を適用できる。
-cokernel間の加群写像は斉次な二項$P$-自由分解への持上げにより
-factorization間の写像へ持ち上がる。
-一方、自由$R$加群を経由する写像はhomotopyと一致する。
-例えば自由加群への写像の持上げ$g$が$g d_1=W h$を満たすとき、
-$d_0$を掛けて$W$を消去すれば$g=h d_0$を得る。
-これがhomotopyの自由加群を経由する部分であり、
-cokernelで零となる残差は$d_1$を経由する。
-これは一般の非零因子に対する既知の完全忠実性
-\cite[Theorem~3.4]{BerghJorgensenMF}の次数付きの議論でもある。
-$D$はGorenstein、従って$R$も有限次元のGorenstein環である。
-Buchweitzの完全分解による特異圏の記述
-\cite[Theorem~4.4.1]{BuchweitzTate}により、
-このstable Homは特異圏のHomである。
-次数付きの場合は全分解・持上げを斉次に取り、
-projectiveの代わりに全次数シフトのgraded projectiveを用いる。
+$W$は$z$についてmonicなので$R$は$D[x_0,x,y]$上で基底$1,z$を持つ。
+従って各$R_d$は有限自由な$D$加群であり、$x_0$は非零因子である。
 
-$T_j$は有限個の負次数に支持を持ち、
-次数filtrationの各商は$D(r)$の有限直和である。
-$R(j)$は自由なので$\mathcal T$で$M_j\simeq T_j[-1]$となる。
-補題\ref{lem:ams-all-residue-twists}と完全忠実な関手の三角性から、
-$M_j$の主張が従う。ここでは全圏の生成性は主張しない。
+matrix factorizationを$W$で還元した周期自由複体とその双対は完全である。
+これは任意の係数環で成り立つ非零因子の議論であり、
+\cite[Theorem~3.4]{BerghJorgensenMF}の完全忠実性を与える。
+この完全複体のcokernelは、全graded projectiveを相対射影対象とする
+Gorenstein-projective対象である。
+\cite[Theorem~2.1]{ChenRelativeSingularity}を
+アーベル圏$\mathrm{gr}R$とそのgraded projective部分圏に適用すると、
+そのstable圏から$\mathcal T$への自然な関手は完全忠実である。
+ここでは$D$または$R$がGorensteinである必要はなく、
+全特異圏への本質的全射性も主張しない。
 
-Homの計算には次の直交性を用いる。
-$T$を有限個の次数に支持を持つ次数ごとに$D$-自由な加群とすると
+またfactorizationのcokernelは$D$-flatである。
+実際、二項$P$-自由分解を任意の$D$加群$N$とtensorしても、
+二つの微分の合成がmonicな$W$であるため、各微分は単射のままである。
+従って全ての$N$に対する$\operatorname{Tor}_1^D$が零となる。
+$T_j$は次数filtrationによって$D(r)$の有限直和を逐次商に持つ。
+補題\ref{lem:ams-all-residue-twists}と完全忠実な三角関手により、
+$T_j$は十二対象の像の三角閉包に属する。
+$R(j)$がperfectなので$M_j\simeq T_j[-1]$も同じ閉包に属する。
+
+有限個の次数に支持を持ち、各次数が$D$-自由な$R$加群$T$について、
+四つの作用差$x_\nu\otimes1-1\otimes x_\nu$のKoszul複体は
+$T$の有限$P$-自由分解である。
+逐次monicな作用差による消去で完全性が分かり、
+双対複体についても同じ議論が成り立つ。
+$\deg W=\sum\deg x_\nu=42$を用いたchange of ringsにより
 \[
- \underline{\operatorname{Ext}}^q_R(T,R)=
- \begin{cases}T^\vee&q=3,\\0&q\ne3,\end{cases}
- \quad (T^\vee)_d=\operatorname{Hom}_D(T_{-d},D).
+ \mathrm R\underline{\operatorname{Hom}}_R(T,R)=T^\vee[-3],
+ \qquad (T^\vee)_d=\operatorname{Hom}_D(T_{-d},D)
 \]
-証明は$P\otimes_D T$上の四つの作用差
-$x_\nu\otimes1-1\otimes x_\nu$のKoszul分解による。
-逐次monicな作用差を用いるのでこれは自由分解であり、
-双対Koszul複体も同じ作用差（双対作用）によりtopだけに
-$T^\vee(42)$を持つ。
-$\deg W=\sum\deg x_\nu=42$であるため、
-$\mathrm{R}\underline{\operatorname{Hom}}_P(R,P(-42))=R[-1]$
-とchange of ringsを使えば上の式を得る。
-$T_j^\vee$は正次数にのみ支持を持つので、
-$0\to M_j\to R(j)\to T_j\to0$から
-$\operatorname{RHom}_{\mathrm{gr}R}(M_j,R(-a))=0$ ($a\ge0$)。
-また$M_j$は非負次数なので
-$\operatorname{RHom}_{\mathrm{gr}R}(R(b),M_j)=0$ ($b>0$)。
+を得る。この計算では$D$のGorenstein性を用いていない。
+従って$M_j$は、$R(b)$ ($b>0$)の生成するperfect部分圏の右直交、
+および$R(-a)$ ($a\ge0$)の生成するperfect部分圏の左直交にある。
+前者で先に商を取り、次に後者の像で商を取ると、
+$M_i,M_j$間の全Homは変化しない。
+二つのperfect部分圏は全$\mathrm{Perf}^{\mathrm{gr}}R$を生成する。
 
-ここで$\mathcal P_-$を$R(b)$ ($b>0$)がthick生成する部分圏、
-$\mathcal P_+$を$R(-a)$ ($a\ge0$)がthick生成する部分圏とする。
-$\operatorname{Hom}(\mathcal P_-,\mathcal P_+[*])=0$である。
-先に$\mathcal P_-$でVerdier商を取ると、
-右直交にある$M_j$と$\mathcal P_+$をtargetとするHomは変化しない。
-次に$\mathcal P_+$の像で商を取ると、
-左直交にある$M_i$をsourceとするHomは変化しない。
-二つが全graded perfectを生成するため、これで$\mathcal T$への
-局所化が$M_i,M_j$間の全Homを保つことが分かる。
-
-$M_i$は非負次数の自由分解を持つため
+$M_i$には非負次数の斉次生成元だけからなる自由分解がある。
+$T_j$は負次数に支持を持つので
 $\operatorname{RHom}_{\mathrm{gr}R}(M_i,T_j)=0$である。
-従って$M_j\to R(j)$が
-$\operatorname{RHom}(M_i,M_j)\simeq\operatorname{RHom}(M_i,R(j))$
-を誘導する。さらに$R(i)$と$T_i$の三角と上のExt公式より、
-degree zeroは$R_{j-i}$、degree oneは零である。
-このdegree zeroの同型は$R(i)\to R(j)$の乗法の$M_i$への制限で与えられる。
-従って合成は積である。
+従って$M_j\to R(j)$は$M_i$からの導来Homの同型を誘導する。
+さらに$M_i\to R(i)\to T_i$の三角と上の双対計算を用いると、
+次数零に$R_{j-i}$、次数二に$(T_i^\vee)_j=
+\operatorname{Hom}_D(R_{i-j},D)$を得て、他の次数は零となる。
+次数零の写像は$R(i)\to R(j)$の乗法を$M_i$へ制限したものである。
 
-還元に関しては$M_j,T_j$の各次数が$D$-自由である。
-factorizationのcokernelも$D$-flatである。
-実際、$0\to P^{-1}\to P^0\to\operatorname{coker}d^{-1}\to0$
-を還元しても$W_0$が非零因子なので左の単射性が保たれ、
-各次数の$\operatorname{Tor}_1^D(k,-)$が零になる。
-$D$に関して有限Tor振幅を持つ複体上で導来基底変換を行うと、
-graded perfectはgraded perfectへ移るので特異圏への局所化に両立する。
-この部分圏に属する対象間のroofは、そのconeがperfectであるため
-roofの中間対象も同じ有限Tor振幅を持つ。
-従って上の完全忠実な関手と$M_j$の表示を基底変換できる。
-degree zeroの同定は乗法によるので、還元後も同じ同定である。
+基底変更については$M_j,T_j$とMFのcokernelが$D$-flatであり、
+$D$上有限Tor振幅を持つ複体の部分圏で導来基底変更を行えばよい。
+perfectなconeを持つroofの中間対象も有限Tor振幅を持つため、
+この部分圏の特異圏への局所化と両立する。
+乗法による同定は基底変更後も同じである。
+\end{proof}
+
+\begin{proposition}[剛直な対象列からの次数付き座標環復元]
+\label{prop:ams-artin-graded-reconstruction}
+$D$を剰余体$k$を持つArtin局所可換環とし、
+$W,W'$を剰余体上$W_0$となる二十一係数族の二つの特殊化とする。
+中央の恒等関手へ還元される$D$線形同値
+\[
+ \operatorname{Perf}\mathcal C(W)\simeq
+ \operatorname{Perf}\mathcal C(W')
+\]
+があるとする。特に、中央恒等へ還元される最小模型間の
+$A_\infty$ gauge同値があればよい。
+このとき$x_0$を固定し剰余体上恒等となる次数付き$D$代数同型
+\[
+ D[x_0,x,y,z]/(W)\simeq D[x_0,x,y,z]/(W')
+\]
+が存在する。
+従って$x_0=1$としたアフィン環も、重み付き多項式次数のfiltrationを
+保存して同型である。
+\end{proposition}
+\begin{proof}
+前補題で表した$M_j$の像を$W'$側の標準的な$M'_j$と比較する。
+それらの中央の還元は同型であり、自己$\operatorname{Ext}^1$は零である。
+Artin環のsmall extensionによる帰納で、中央の指定された同型を
+$D$上の同型へ持ち上げられる。
+詳しくは、kernel $I$が極大idealで消える段階の持上げ障害は
+$\operatorname{Ext}^1(M_{j,k},M_{j,k})\otimes_k I=0$にある。
+perfect moduleの導来Homの基底変更は有限coneと直和因子で従う。
+持ち上げた写像のconeは剰余体への還元で零となり、
+極大idealの冪零性から零である。
+
+従って、正整数を対象とし$\operatorname{Hom}(i,j)=R_{j-i}$、
+合成を通常の積とする$D$線形圏と、$R'=P/(W')$による同様の圏との間に、
+対象を固定し中央で恒等となる同型$F$を得る。
+$R_1=D x_0$なので、各$s_i=x_0:i\to i+1$は単元倍の$s'_i$へ移る。
+各対象の同型を順に単元倍することで$F(s_i)=s'_i$とできる。
+
+$f\in R_n$を$i\to i+n$の射と見たときの像を$F_{i,n}(f)$とする。
+$x_0$との可換平方に$F$を作用させると
+\[
+ x_0 F_{i,n}(f)=F_{i+1,n}(f)x_0.
+\]
+$R'$上で$x_0$は非零因子なので$F_{i,n}$は$i$に依存しない。
+これを$\theta_n:R_n\to R'_n$と書く。
+始点と終点を合わせて射を合成すると
+$\theta_{n+m}(fg)=\theta_n(f)\theta_m(g)$となる。
+各$\theta_n$は同型であり$\theta_0=\mathrm{id}_D$、
+$\theta_1(x_0)=x_0$なので、これらは主張した次数付き環同型をなす。
+逆圏同型からその逆が得られる。
+
+最後に$x_0$を逆転して次数零部分を取る。
+アフィン環のfiltrationを
+$F_n=\{f/x_0^n:f\in R_n\}$と定めると、
+$x_0=1$の重み付き多項式次数filtrationと一致する。
+$\theta$はこのfiltrationを保存する。
+\end{proof}
+
+\begin{corollary}[復元された座標変換の三角形と残る一スカラー]
+\label{cor:ams-reconstructed-triangular-change}
+前命題の次数付き環同型は、$x_0$を固定する$P$の三角多項式自己同型に
+一意に持ち上がる。その$x,y,z$の先頭係数を$a,b,c$とすると
+\[
+ a^7=b^3=c^2,\qquad
+ t=\frac{c}{ab},\qquad (a,b,c)=(t^6,t^{14},t^{21}).
+\]
+従ってこの自己同型は、$x,y,z$をそれぞれ$t^6,t^{14},t^{21}$倍する
+対角変換と、十次元群$G(D)$の元との積である。
+この復元だけから$t=1$は従わない。
+\end{corollary}
+\begin{proof}
+$6,14,21<42$なので、環同型による$x,y,z$の像には
+それぞれの次数の$P$内で一意な代表がある。
+重みから、その代表は
+\[
+ ax+u x_0^6,\qquad
+ by+x_0 p_{13}(x_0,x),\qquad
+ cz+x_0 p_{20}(x_0,x,y)
+\]
+という三角形になる。
+$a,b,c$は剰余体で$1$に還元されるので単元であり、
+この多項式代入は自己同型である。
+$W$の像は$(W')$内の重み$42$の元なので$\lambda W'$となる。
+$x_0=0$で比較すると$a^7=b^3=c^2=\lambda$を得る。
+$t=c/(ab)$に対して
+\[
+ t^6=\frac{c^6}{a^6b^6}=a,\quad
+ t^{14}=\frac{c^{14}}{a^{14}b^{14}}=b,\quad
+ t^{21}=\frac{c^{21}}{a^{21}b^{21}}=c
+\]
+が整数指数の計算だけで従う。
+対応する対角変換を除くと$x_0$を固定しmodulo $x_0$で恒等となるので、
+残りは$G(D)$の元である。
+\end{proof}
+
+
+\begin{lemma}[復元写像の選択独立性と自然同型不変性]
+\label{lem:ams-reconstruction-functorial}
+命題\ref{prop:ams-artin-graded-reconstruction}の次数付き環同型
+$\theta_F:R\to R'$は、各剛直対象の同型とその単元による再標準化の
+選択によらず、同値$F$の自然同型類だけに依存する。
+同値の合成に対して$\theta_{F'F}=\theta_{F'}\theta_F$である。
+\end{lemma}
+\begin{proof}
+$F(M_j)$から$M'_j$への二つの同型の差は
+$\operatorname{Aut}(M'_j)=D^\times$の元$u_j$である。
+対応する通常の圏同型は、$i\to j$の射の像に
+$u_j u_i^{-1}$を掛けるだけ異なる。
+両方が$x_0:j\to j+1$を保存するように標準化されているなら、
+$(u_{j+1}u_j^{-1}-1)x_0=0$である。
+$x_0$が非零因子なので$u_{j+1}=u_j$となり、全Hom上で二つの写像は一致する。
+自然同型$F\Rightarrow G$がある場合は、$G(M_j)\simeq M'_j$と
+この自然同型の$M_j$成分を合成すれば$F$についての対象同型を選べる。
+自然性により全Hom上の写像が一致し、選択独立性から
+$\theta_F=\theta_G$となる。
+合成については対象同型を合成して選べば同じ議論が適用できる。
+\end{proof}
+
+\begin{lemma}[座標作用と復元の一致]
+\label{lem:ams-coordinate-reconstruction}
+$\sigma\in G(D)$を剰余体上恒等となる座標変換とする。
+命題\ref{prop:ams-strict-integral-coordinate-lift}のdg同型から誘導される
+perfect圏の同値の復元写像は、$\sigma$が誘導する
+$P/(W)\to P/(\sigma W)$そのものである。
+\end{lemma}
+\begin{proof}
+多項式の係数へ$\sigma$を作用させると、MF圏の関手
+$\sigma_*:\operatorname{MF}(P,W)\to\operatorname{MF}(P,\sigma W)$を得る。
+式$\sigma(D(W))=T_\sigma D(\sigma W)T_\sigma^{-1}$により、
+$T_\sigma$は標準的な十二対象と$\sigma_*$で移した十二対象との同型である。
+従って$T_{\sigma,j}^{-1}\sigma(f)T_{\sigma,i}$というendomorphism代数の写像は、
+このMF関手を標準的な生成対象で表示したものである。
+
+cokernel関手と$\sigma_*$は自然に可換であり、
+次数付き環同型$R\to R'=P/(\sigma W)$に沿う加群の移送に一致する。
+$\sigma$は次数を保つので$R(j)_{\ge0}$は$R'(j)_{\ge0}$へ移る。
+この標準的な同定で乗法による射$f:i\to j$は$\sigma(f)$へ移り、
+$x_0$も固定される。
+従って復元写像は$\sigma$である。
+$T_\sigma$による対象の表示変更や最小模型への移送は
+自然同型を変えるだけなので、前補題によりこの結論を変えない。
+\end{proof}
+
+\begin{corollary}[座標作用のhomotopy類上の忠実性]
+\label{cor:ams-coordinate-faithfulness}
+中央恒等へ還元される二つの$G(D)$の元$\sigma,\tau$が
+同じ二つの係数点の間の座標同型を与えるとする。
+誘導される最小$A_\infty$模型間の写像が、
+strictly unitalなbar homotopyのzigzagで結ばれるなら$\sigma=\tau$である。
+\end{corollary}
+\begin{proof}
+一つのbar homotopyは、perfect module圏へ延長した関手間の
+可逆な自然変換を誘導する。
+具体的には、homotopyのTaylor成分に零番成分として単位を加え、
+suspensionに対応する符号を取ると、
+そのhomotopy方程式が$A_\infty$自然変換の閉性方程式になる。
+標識された生成対象上で零番成分は恒等である。
+有限cone・shift・直和因子による延長を取れば、
+この自然変換は全perfect対象上で同型となる。
+従ってhomotopyの対称性や推移性を仮定せずとも、
+各zigzagの辺について復元写像が一致する。
+前補題により$\sigma|_R=\tau|_R$である。
+$x,y,z$の重みは全て$42$未満なので、$P\to P/(W')$はその各重みで単射である。
+従って$x,y,z$の像は$P$内でも一致し、両変換とも$x_0$を固定するため
+$\sigma=\tau$となる。
 \end{proof}
 
 \begin{proposition}[圏の一次自明性からアフィン方程式の一次自明性]
@@ -210,37 +400,13 @@ $\mathcal A_k\otimes_k D$上の最小$A_\infty$構造へ移す。
 十二対象の三角閉包はdg Yonedaにより
 $\mathcal C(W_\eta)$のperfect module圏に入る。
 
-補題\ref{lem:ams-rigid-truncations}の$M_j$をこの同値で移した対象と、
-定数族の$M_j$を比較する。中央で両者は同型であり、
-自己$\operatorname{Ext}^1$は零である。
-従って定数族の$M_j$と同型である。
-実際、perfect module間の導来Homは基底変換と両立し、
-$0\to k\to D\to k\to0$の長完全列から、
-中央の同型はdegree zeroの写像に持ち上がる。
-そのconeは還元して零なので、$\eta$の冪零性により零である。
-この議論に使うperfect moduleのHomの基底変換は
-自由moduleから有限coneと直和因子を取ることで従う。
-
-同値とこの同型を用いて、$j=1,2,\ldots$を対象とし
-$\operatorname{Hom}(i,j)=R_{j-i}$とする通常の$D$線形圏同士の
-同型を得る。中央では恒等とできる。
-$R_1=D x_0$であるから、
-各矢$s_j=x_0:j\to j+1$は単元倍の$s_j$へ移る。
-各対象の同型を順に単元倍することで、全ての$s_j$を保存できる。
-
-この通常の圏で全$s_j$を逆転する。
-全対象は対象$1$と同型になり、そのendomorphism環は
-$(R[x_0^{-1}])_0$である。
-具体的には$f:i\to j$を$f/x_0^{j-i}$へ移す。
-同じ斉次多項式を一段ずらした矢と$x_0$との可換平方により
-開始点$i$に依存せず、積は分数の積になる。
-逆に任意の分数$f/x_0^r$ ($f\in R_r$)は
-$1\to1+r$の$f$と$s_1,\ldots,s_r$の逆によって表せる。
-これらは互いに逆な同定である。
-$W$の$z$に関するmonic性により$x_0$は非零因子であるが、
-局所化の記述自体にはこの仮定も不要である。
-最後に重みが$(1,6,14,21)$なので$x_0=1$のアフィン式と同定できる。
-従って主張した$D$代数同型が得られる。
+命題\ref{prop:ams-artin-graded-reconstruction}をこの同値へ適用すると、
+$x_0$を固定し中央で恒等となる次数付き環同型
+$P/(W_\eta)\simeq P/(W_0)$を得る。
+$x_0$を逆転して次数零部分を取れば、
+重み$(1,6,14,21)$によるdehomogenizationから主張した
+アフィン環の$D$代数同型が得られる。
+この同型は重み付き次数のfiltrationも保存する。
 \end{proof}
 
 \begin{theorem}[自然な接比較の全整数同型]
@@ -310,6 +476,17 @@ $HH^2$の体への基底変換には追加のTor項がない。
 $HH^3_{<0}$が自由であり$\mathbf Z$の大域次元が一なので、
 次数$-1,0$には高次からの追加Torが入らない。
 これが最後の主張である。
+この基底変換の議論は、まず各固定重みで行う。
+相対normalized cochainで内部次数を固定すると、
+$D\mathcal B$から取る入力の数は固定される。
+さらに$\mathcal B$は有限有向quiverのpath algebraのtensorなので、
+その非単位射だけからなる合成可能な入力列の長さは有界である。
+従って固定重みのcochain複体は有限自由整数複体であり、
+定理\ref{thm:ams-hh-all-negative-internal}のchain homotopy同値を
+任意の基礎環へそのままtensorできる。
+接cohomologyに寄与する重みは
+系\ref{cor:ams-hh-all-tangent-weights}の有限集合で尽くされる。
+したがって無限arity完備化と任意のtensor積との交換を仮定する必要はない。
 \end{proof}
 
 \begin{corollary}[古典的な正重み最小変形の形式的versality]
@@ -340,20 +517,41 @@ $HH^2_{<0}$のcycleを与える。積$ I^2=0$に加え、
 これで帰納が閉じる。
 \end{proof}
 
-\begin{remark}[結論の範囲]
-このversalityは古典的な変形の存在（gauge同値類への全射）である。
-全座標群のdg降下は既に構成済みだが、
-固定した最小模型上のcoherentなgauge groupoid比較、
-座標変換で尽くされることの証明、全整数族の相対生成・Orlov同値、
-Hodge線・Frobeniusの比較は別途必要である。
-特に自由重みの$HH^3$を消去したのではない。
+\begin{corollary}[Artin基底上の有限arity模型]
+\label{cor:ams-finite-arity-artin}
+系\ref{cor:ams-formal-versality}のArtin局所環$D$の極大idealを
+$\mathfrak m$とし、$\mathfrak m^N=0$とする。
+任意の正重み最小変形は、
+\[
+ \mu^d=0\qquad(d>84(N-1)+2)
+\]
+を満たす最小模型とgauge同値である。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:ams-transfer-polynomial-weight}により、
+転送された係数族の$\mu^d$の各係数は、二十一変数について
+weighted degree $(d-2)/2$の斉次整数多項式である。
+各係数変数の重みは高々$42$である。
+係数値は$\mathfrak m$に属するので、通常の多項式次数が$N$以上の単項式は消える。
+従って非零係数の重みは高々$42(N-1)$であり、表示した消滅を得る。
+系\ref{cor:ams-formal-versality}のversalityを適用すればよい。
+この上界の最適性や、同値を与えるgauge自体の有限arity性は主張しない。
+\end{proof}
+
+\begin{remark}[接比較と後続の形式比較]
+系\ref{cor:ams-formal-versality}は古典的変形の存在、すなわちgauge同値類への全射を与える。
+全Artin基底における射の完全忠実性は、次小節の
+定理\ref{thm:ams-artin-groupoid-equivalence}で証明する。
+剛直対象列からの次数付き環の復元はその忠実性にも用いる。
 真の長方形部分圏では重み六が消えるという
 命題\ref{prop:ams-weight-six-rectangle-vanishing}も保持される。
-本節では全十二対象の三角閉包を利用し、単一対象の制限ではなく
-剛直な対象列からの座標環復元を行った。
+本節の議論は全十二対象の三角閉包を用いる。
+
 既知のLUの標数零での生成・Orlovによる議論
-\cite[Theorem~4.1]{LU}と区別して、
-非正則dual number基底でも使える上記の切断加群と局所化を用いた。
-完全分解やKoszul安定化の一般手法は既知であり、
-この全整数の自然な接比較とversalityの網羅的新規性確認は未完である。
+\cite[Theorem~4.1]{LU}と区別し、ここでは非GorensteinなArtin基底でも
+有効な切断加群と、その通常のHom・合成から環を復元する。
+完全分解やKoszul安定化、整数上のhomological perturbationの一般手法は既知である。
+本例の全整数接比較と形式的分類の網羅的新規性確認は未完である。
+自由方向の$HH^3$、全整数族の相対生成・Orlov・HMS、
+Hodge線・Frobeniusとの比較は引き続き別の問題である。
 \end{remark}
