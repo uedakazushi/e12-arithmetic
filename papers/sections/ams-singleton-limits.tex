@@ -1,0 +1,164 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{一文字ブロックの全対数に対する傾きの二分法}
+\label{subsec:ams-singleton-limits}
+
+引き続き全ブロックを一文字とするが、
+系\ref{cor:ams-singleton-universal}の三条件は仮定しない。
+格子点の母関数に二項式を掛ける方法は
+\cite[Theorem~7 と Lemma~8 の証明]{BeckHaaseSottile}、
+有理多面体の後退錐による分母の記述は
+\cite[Lemma~2.6]{DuprazMonin}を参照。
+ここでは符号の混じる整数関係による差分も許すことで、
+すべての定数項のずれに対し同一の多項式を掛けた後の
+台の位置と係数の周期を同時に制御する。
+
+\begin{theorem}[傾きの二分法と整冪の判定条件]
+\label{thm:ams-singleton-limits}
+配置と素数 $\ell$ から非負整数 $K$ が計算でき、任意の $h\in1+JA$ について
+次のいずれかが成立する。
+\begin{enumerate}
+\item $E^{\ell^K}$ が整となる。従って $e_n$ はやがて定数である。
+\item 正の整冪は存在せず、$e_n$ はやがて $n$ と整数値の周期関数の和となる。
+\end{enumerate}
+第一の場合の必要十分条件は、以下の式\eqref{eq:ams-ray-limits}の
+$\ell$ 進極限の全てが零になることである。
+有理関数 $h$ ではどちらの場合でも、場合が分かれば
+最小冪または最終的な周期表示を有限計算できる。
+極限の一斉消滅そのものを常に有限決定できるとは主張しない。
+\end{theorem}
+
+\begin{proof}
+\emph{共通の差分。}
+列が線型従属となる各部分集合について、その中に台を持つ
+非零の整数関係 $u$ を一つ選び、その有限集合を $\mathcal D$ とする。
+全ての成分が正の一般の整数重みを一つ固定し、
+$u$ の重みが正になるよう符号を選ぶ。
+$u=u^+-u^-$ を正負部分への分解とし
+\[
+ D(r)=\prod_{u\in\mathcal D}(r^{u^-}-r^{u^+}),\qquad
+ P_\beta(r)=\sum_{a\ge0,\ V(a)=-\beta}r^a
+\]
+と置く。$D$ は最低重みの項がただ一つで係数一である。
+このため任意の有理係数の冪級数 $Z$ に対し、
+$DZ$ の全係数の付値が $c$ 以上なら $Z$ もそうである。
+実際、最低重みの項による寄与を取り出し、重みによる帰納法で分かる。
+同じことが $D^\sigma$ にも成り立つ。
+
+$H$ を $D$ の展開中のどの単項式のどの指数よりも大きな正整数とする。
+$[r^a]DP_\beta\ne0$ なら $V(a)=-\beta$ であり、
+$B=\{i:a_i\ge H\}$ の列は線型独立である。
+実際、従属なら $B$ に台を持つ $u\in\mathcal D$ があり、
+対応する因子の二項の選択を入れ替えても、
+残る指数の非負性も $V$ による像も変わらず、寄与は相殺する。
+さらに $V(a)=-\beta$ の下で係数は $B$ と
+$d=(a_i)_{i\notin B}$ だけで定まる。
+従って各 $DP_\beta$ は多項式である。
+
+\emph{拡大する台。}
+$M$ を $V$ の非零な最大小行列式の絶対値の最小公倍数とする。
+$B$ と $d$ を固定し、$[r^a]DP_{q\beta}$ の候補を考える。
+$B$ を列の基底に延長した正方行列の逆を使って
+$V_B a_B=-q\beta-V_{I\setminus B}d$ を解く。
+このとき $B$ の成分は $M a_i=q w_i(\beta)+b_i$ の形となり、
+追加した基底の成分については $0=q w_i(\beta)+b_i$ が必要である。
+ここで $w_i$ は整数線型、$b_i$ は $\beta,q$ に依存しない整数である。
+基底を延長した分の条件を別に課し、元の添字 $i\notin B$ については
+$w_i=0$、$b_i=M d_i$ とすればよい。
+
+$q$ が十分大きければ、追加成分の等式は両項が零と同値であり、
+$B$ の成分で $a_i\ge H$ となる条件は
+$w_i(\beta)>0$ または $w_i(\beta)=0,\ b_i\ge MH$ となる。
+例えば $q>MH+\max_i|b_i|$ でよく、全候補に共通に取れる。
+整除条件は $q\bmod M$ だけに依存する。
+従って $q=\ell^k$ とすると、計算可能なある段以降は、
+$DP_{q\beta}(r^M)$ の各項の指数が
+\[
+                       b+q w(\beta),\qquad w(\beta)\ge0
+\]
+と表される。ここで $r^M$ は各変数の $M$ 乗への置換を意味する。
+$b$ は固定の有限集合を動き、候補を採用するかどうかと係数は、
+$\beta$ を固定すれば $k$ の剰余類だけで決まる。
+周期 $f$ は $\ell^k\bmod M$ の最終周期に取れる。
+
+\emph{級数の分解。}
+補助変数も含めて $\mathbf y$ と書く。
+$T=T_0$ とし、$\Phi,\Phi_k$ は前節と同じものを使うと、
+$DT$ は $\ell^{-k}D\operatorname{CT}(\Phi_k/F)$ の和である。
+$\Phi$ の $x^\beta\mathbf y^\gamma$ の項に対しては、
+$\gamma\ne0$ であり、$\mathbf y\mapsto\mathbf y^M$ の後の指数は
+$b+\ell^k(w(\beta)+M\gamma)$ の形となる。
+ここで $b,w$ の補助変数の成分は零とした。
+$N=DP$ は多項式であるから
+\[
+ Z=(N^\sigma DT-\ell^{-1}N(DT)^\sigma)(\mathbf y^M)
+    =(DD^\sigma PP^\sigma W)(\mathbf y^M)
+\]
+に対し、第二項で添字を一つずらし、有限個の多項式の項を配れば
+\begin{equation}\label{eq:ams-ray-expansion}
+ Z=Z_0+\sum_{b\in\mathcal B}\mathbf y^b
+       \sum_{k\ge K}\ell^{-k} S_{b,k}(\mathbf y^{\ell^k})
+\end{equation}
+と書ける。$\mathcal B$ は有限な整数ベクトルの集合、
+$S_{b,k}$ は定数項零の整級数で $S_{b,k+f}=S_{b,k}$ である。
+実際、$w(\beta)+M\gamma$ は非負で零でなく、
+この指数を決めると $\gamma$ の候補は有限であり、
+各 $\gamma$ で $\Phi$ は Laurent 多項式係数を持つ。
+以後 $S_{b,k}$ は全ての整数 $k$ に周期的に延長する。
+$Z_0$ は $k<K$ の寄与なので $\ell^K Z_0$ は整である。
+$K\ge1$ は十分大きく取ってよく、
+異なる $b$ が法 $\ell^K$ で異なるようにする。
+$b$ の成分が負でも、実際に現れる各項の指数は非負である。
+これらの選択は $h$ に依存しない。
+
+\emph{極限。}
+$\nu\in\mathbf N^{\#\mathbf y}\setminus\ell\mathbf N^{\#\mathbf y}$、
+$r\in\mathbf Z/f\mathbf Z$、$b\in\mathcal B$ について
+\begin{equation}\label{eq:ams-ray-limits}
+ L_{b,r,\nu}=\sum_{j\ge0}\ell^j
+            [\mathbf y^{\ell^j\nu}]S_{b,r-j}\in\mathbf Z_\ell
+\end{equation}
+を考える。$n\ge K$、$n\equiv r\pmod f$ のとき
+\[
+ \ell^n[\mathbf y^{b+\ell^n\nu}](Z-Z_0)=
+    \sum_{j=0}^{n-K}\ell^j[\mathbf y^{\ell^j\nu}]S_{b,r-j}.
+\]
+これは異なる $b$ の寄与が重ならないことから従い、
+右辺は法 $\ell^{n-K+1}$ で $L_{b,r,\nu}$ に等しい。
+
+全極限が零なら $\ell^K Z$ は整となる。
+実際 $Z-Z_0$ の全ての項の指数は上式の形をしている。
+$D,D^\sigma$ についての先の観察と $P,P^\sigma$ の可逆性から
+$\ell^K W$ も整である。
+逆に一つでも付値 $t<\infty$ の極限があれば、
+その剰余類の十分大きい $n$ で該当する $Z$ の係数の付値は $t-n$ となる。
+指数の大きさは $O(\ell^n)$ なので、固定整数 $A_0$ について
+$e_{n+A_0}\ge n-t$ である。実際、整係数の積や
+$\mathbf y\mapsto\mathbf y^M$ は指数を下げない。
+この $n$ の間隔は有界だから、全ての大きい $n$ で $e_n\ge n-O(1)$ となる。
+有理関数なら定理\ref{thm:ams-carry-slope}により
+$\lambda=1$ で固定精度の検査がやがて成功する。
+一般の $h$ にも定理\ref{thm:ams-line-power}の証明末尾の
+高い次数での多項式切断の議論がそのまま使える。
+
+\emph{第一の場合の最小冪の計算。}
+全極限が零であることが分かっていて、$h$ は指定した有理関数とする。
+$\ell^K Z_0$ は所定の精度で有理式の定数項により計算できる。
+残る項では、式\eqref{eq:ams-ray-limits}の残りの和を使うと
+$0\ne\alpha\ge0$ に対し
+\[
+ [\mathbf y^{b+\ell^K\alpha}]\ell^K(Z-Z_0)
+     =-\sum_{j\ge1}\ell^j[\mathbf y^{\ell^j\alpha}]S_{b,K-j}
+\]
+である。実際、$\alpha=\ell^{n-K}\nu$ として先の式から従う。
+法 $\ell^K$ では $j<K$ だけでよい。
+各 $S_{b,r}$ の係数は同じ精度の有限オートマトンで計算できる。
+実際、$k\ge K$、$k\equiv r\pmod f$ を一つ固定し、
+$Z$ のうちこの段の寄与だけに $\ell^k$ を掛けると
+有理式の定数項の有限和で計算できる。
+その指数 $b+\ell^k\gamma$ の係数が $[\mathbf y^\gamma]S_{b,r}$ である。
+定数ベクトルの加減と $\ell$ 冪倍は、桁上がりと借りを有界に保って
+下位から処理できるから、定理\ref{thm:ams-carry-finite-rational}の
+桁抽出が適用できる。負の指数の係数は零としてよい。
+従って $\ell^K Z$ の係数の法 $\ell^K$ での整除性が判定でき、
+先と同様に $\ell^K W$ に戻して最小冪が得られる。
+\end{proof}

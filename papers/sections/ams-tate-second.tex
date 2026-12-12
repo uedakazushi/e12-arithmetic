@@ -1,0 +1,168 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{二つの連結射の同時表示}
+\label{subsec:ams-tate-second}
+
+定理\ref{thm:ams-tate-descent}の二つの余ファイバー列を
+\[
+ L=\Sigma^{-2}T\longrightarrow M\longrightarrow D=T^{10}
+        \xrightarrow{c}\Sigma L,\qquad
+ M\longrightarrow X_{B_0}\xrightarrow{\beta}Q=\Sigma^2T
+        \xrightarrow{d}\Sigma M
+\]
+と書く。$c$ は $E_1$ の十成分の行、$d$ を $\Sigma D$ に射影した
+$b$ は $E_1$ の十成分の列である。
+$G_X=((\delta_i,\delta_j))_{ij}$ は $M_X$ の交点行列とし、
+$k=(k_1,\ldots,k_{10})$ には前節の単元の trace を並べる。
+
+\begin{theorem}[第二拡大の決定]\label{thm:ams-tate-second}
+全ての素数について、次が成り立つ。
+\begin{enumerate}
+\item $R$ 上の中間基底を $v'(\delta_i)$ とした任意の持上げにおいて
+\[
+ b=-g^{-1}c^t .
+\]
+ここで $g$ は、積に $J_o$ を施した対が中間商 $D$ に誘導する
+$\pi_0TC(B_0)$ 上の対であり、$g\equiv G_X\bmod I$ である。
+\item $R$ 上の基底を保つ選択により同時に
+\begin{equation}\label{eq:ams-tate-second}
+ c=\epsilon k,\qquad b=-\epsilon G_X^{-1}k^t
+\end{equation}
+とできる。$\epsilon$ は定理\ref{thm:ams-tate-kummer}と同じ共通符号である。
+\item $b$ は $d$ のホモトピー類を一意に決める。
+従って式\eqref{eq:ams-tate-second}からまず $c$ のファイバーを作り、
+次に $b$ の唯一の持上げのファイバーを作ると、
+$X_{B_0}$ が濾過付き cyclotomic $T$ 加群として復元される。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\paragraph{対の連結射.}
+以下 $\otimes$ は cyclotomic 加群の $T$ 上のテンソル積とする。
+$X=X_{B_0}$ とし、二つの元を全体に入れて
+$Z$ 上の積に $J_o$ を施した対 $P:X\otimes X\to T$ を使う。
+これは対称であり、$\beta$ は $L\otimes X$ 上での $P$ の随伴である。
+ここでは語の反転を入れない。
+$L\otimes M$ と $M\otimes L$ 上で $P$ は
+ファイバーの定義と対称性により零へのホモトピーを持つ。
+両ホモトピーの $L\otimes L$ への制限を一致させられる。
+実際、障害は $E_{-3}=0$ にあり、貼合せの選択の差も
+$E_{-2}=0$ によりホモトピーで消える。
+従って $M\otimes M$ での対は
+\[
+ (M\otimes M)/
+ ((L\otimes M)\amalg_{L\otimes L}(M\otimes L))
+ \simeq D\otimes D
+\]
+に降り、対称な行列 $g$ を定める。分母はホモトピー押出し、
+商は余ファイバーを表す。
+$R$ に移して中間列で計算すると、この対は
+定理\ref{thm:ams-cyclotomic-pairing}の最高段の積分である。
+反転がないので $v'(\delta_i),v'(\delta_j)$ での値は
+$(\delta_i,\delta_j)$ である。
+$E_0\to\pi_0TC(R)=\Z_p$ の核は $I=U_1$ だから
+$g\equiv G_X\bmod I$ となり、$I^2=0$ より $g$ は可逆である。
+
+連結射の符号を確認する。$M\otimes X$ の二段
+\[
+ F_1=L\otimes M,\qquad
+ F_2=(L\otimes X)\amalg_{L\otimes M}(M\otimes M)
+\]
+を取ると、$F_2/F_1=(L\otimes Q)\oplus(D\otimes M)$、
+$(M\otimes X)/F_2=D\otimes Q$ である。
+$P$ は $(M\otimes X)/F_1$ に降りるので、
+$D\otimes Q$ から $\Sigma(F_2/F_1)$ への連結射に
+対の懸垂を施したものは零である。
+二成分は順に $c\otimes1_Q$ と $1_D\otimes d$ となる。
+実際、第一の射は $M\otimes M$ を、第二の射は $L\otimes X$ を
+先に割って連結射の自然性を使えばよい。
+第二成分では懸垂を $D$ の前に移すが、その基底は次数零である。
+対は第一成分で $L\otimes Q\simeq T$、第二成分で
+$D\otimes M\to D\otimes D$ に $g$ を施す射だから
+$c^t+gb=0$ となる。
+
+\paragraph{持上げの一意性.}
+ここで $[\, ,\,]_T$ は cyclotomic $T$ 加群のホモトピー類である。
+第一列から完全列
+\begin{equation}\label{eq:ams-tate-second-les}
+ E_2^{10}\xrightarrow{c} E_3
+ \longrightarrow[Q,\Sigma M]_T
+ \longrightarrow E_1^{10}\xrightarrow{c} E_2
+\end{equation}
+を得る。実際、$[Q,\Sigma L]_T=E_3$,
+$[Q,\Sigma D]_T=E_1^{10}$ である。
+最初の射の全射性は定理\ref{thm:ams-tate-kummer}で基底を選んで
+系\ref{cor:ams-tate-kummer-generators}を使えば分かる。
+従って $d$ は射影 $b$ で決まる。
+これはホモトピー類についての単射性であり、持上げの空間の可縮性は要らない。
+
+\paragraph{二つの列を同時に揃える基底.}
+まず $c=\epsilon k$ としておく。$b_0=-G_X^{-1}c^t$ とすると、
+\[
+ c b_0=0,\qquad \xi=b-b_0\in U_2^{10},\qquad c\xi=0 .
+\]
+第一式では次数一の積の反可換性と
+$G_X^{-1}$ の対称性、対角の偶数性を使う。
+第二式は $g\equiv G_X\bmod I$ と $I E_1\subset U_2$ による。
+第三式は式\eqref{eq:ams-tate-second-les}による。
+これを解くには
+\begin{equation}\label{eq:ams-tate-second-relations}
+ \ker(c:U_2^{10}\to U_3)=
+     \sum_i k_i\ker(c:U_1^{10}\to U_2)
+\end{equation}
+で十分である。
+両方の $c$ は系\ref{cor:ams-tate-kummer-generators}で全射、
+標的は無捩れだから核の法 $p$ 還元は法 $p$ での核になる。
+核は $p$ 進完備であり、式も法 $p$ で示せばよい。
+
+式\eqref{eq:ams-tate-laurent-high}の各成分で $W=\bar V$ または
+$W=\bar V/\mathbf F_p\bar u$ とすると、必要なのは
+\[
+ \ker\left(\bar V\otimes\bigwedge^2 W\to\bigwedge^3 W\right)
+ =
+ \ker\left(\bar V\otimes W\to\bigwedge^2 W\right)\wedge W
+\]
+である。$\bar V\to W$ を分裂させれば、核の直和因子から来る部分は明らかで、
+残りは $W\otimes\bigwedge^2 W$ で最初の二因子にも
+$x\otimes x=0$ と $x\otimes y+y\otimes x=0$ を課すと
+ちょうど第三外冪となることによる。
+この議論は標数二を含む。
+各成分で $\bar\delta_i$ の像を使って表示すれば、
+もとの支持の下界を保ってまとめられる。
+以上で式\eqref{eq:ams-tate-second-relations}を得る。
+
+$b_0$ の各行はユニモジュラーな変換を除けば $k_i$ である。
+従って $A\in\operatorname{Mat}_{10}(I)$ で
+$cA=0$, $A b_0=\xi$ を満たすものがある。
+基底を右から $1+A$ で変えれば
+\[
+ c(1+A)=c,\qquad (1-A)b=b_0
+\]
+となる。ここでは $I^2=0$ と $I U_2=0$ を用いた。
+いずれも BMS 濾過の積と式\eqref{eq:ams-tate-coeff-ses}から従う。
+これで同時表示を得る。逆にこの二列から作る場合にも
+$c b_0=0$ と式\eqref{eq:ams-tate-second-les}で
+持上げが存在してホモトピー類が決まる。
+\end{proof}
+
+\begin{corollary}[中間の対を同時に保つ条件]\label{cor:ams-tate-second-pairing}
+式\eqref{eq:ams-tate-second}を保ったまま、
+奇素数ではさらに $g=G_X$ とできる。
+全素数で $A^\dagger=G_X^{-1} A^t G_X$、
+\[
+ \mathcal H=\{A\in\operatorname{Mat}_{10}(I): A b=0,\ A^\dagger b=0\}
+\]
+と置く。$R$ 上の基底と式\eqref{eq:ams-tate-second}を保つ
+基底変更で $g$ を $G_X$ にできる必要十分条件は
+\[
+ [G_X^{-1}(g-G_X)]=0\quad\text{in}\quad
+ \mathcal H^{\dagger=1}/(1+\dagger)\mathcal H
+\]
+である。
+\end{corollary}
+\begin{proof}
+$H=G_X^{-1}(g-G_X)$ は自己随伴であり、
+$gb=-c^t=G_X b$ より $H b=0$ である。
+許される基底変更は $1+A$ で $A b=0$ と $cA=0$ を満たすもの、
+すなわち $A\in\mathcal H$ である。
+$H$ はこの変更で $H+A+A^\dagger$ となる。
+従って条件は必要十分であり、奇素数では $A=-H/2$ を使える。
+\end{proof}

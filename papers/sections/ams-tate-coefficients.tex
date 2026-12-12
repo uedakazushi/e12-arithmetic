@@ -1,0 +1,174 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{閉変数の係数環の TC と負の指数}
+\label{subsec:ams-tate-coefficients}
+
+定理\ref{thm:ams-tate-descent}の第二列の連結射を計算するため、
+$B_0=S/p$ 上の係数を調べる。$V=M_X\otimes\Z_p$、
+$\bar V=V/pV$ とし、$\delta_i$ を基底、$Q_i=q^{\delta_i}$ とする。
+\S\ref{subsec:ams-tate-kummer}の記号で
+\[
+ E_j=\pi_jTC(B_0),\qquad S_r=S_r(B_0),\qquad
+ A_r=H^r S_r,\qquad U_r=H^{r+1} S_r
+\]
+と書く。$r<0$ では $S_r=0$ である。
+$k_i=\kappa_T(Q_i)\in E_1$ とし、$A_\bullet,U_\bullet$ にも
+その第一商による作用を使う。
+
+指数は上の基底で $\Z^{10}$ の元とする。
+$p$ で割り切れない指数 $u$ のうち、全座標が非負のものの集合を
+$\mathcal P$、少なくとも一座標が負のものの集合を $\mathcal N$ とする。
+$\bar u$ は法 $p$ の像である。以下 $\prod^{\mathrm{bd}}_{u\in\mathcal N}$
+は、零でない成分の全ての指数の各座標に共通の下界がある族を表す。
+無限個の成分を許す。
+
+\begin{proposition}[二つの商の Laurent 表示]\label{prop:ams-tate-laurent}
+$A_r,U_r$ は $p$ 進完備かつ無捩れで、$r\ge0$ で
+\begin{align}
+ A_r/pA_r
+ &\simeq \bigwedge^r\bar V
+  \ \oplus\!
+   \prod_{u\in\mathcal P}
+        \left(\bar u\wedge\bigwedge^{r-1}\bar V\right),
+       \label{eq:ams-tate-laurent-low}\\
+ U_r/pU_r
+ &\simeq \bigwedge^r\bar V
+  \ \oplus\!
+   \prod_{u\in\mathcal N}^{\mathrm{bd}}
+          \bigwedge^r(\bar V/\mathbf F_p\bar u).
+       \label{eq:ams-tate-laurent-high}
+\end{align}
+負の外冪は零とする。
+$k_i$ の作用は各表示で $\bar\delta_i$ の外積である
+（作用の共通符号は各次数の同定に吸収する）。
+全ての $j$ で短完全列
+\begin{equation}\label{eq:ams-tate-coeff-ses}
+ 0\longrightarrow U_{j+1}\longrightarrow E_j
+   \longrightarrow A_j\longrightarrow0
+\end{equation}
+があり、左辺は BMS 第 $j+1$ 段である。
+特に系\ref{cor:ams-tate-kummer-ambiguity}の $J/pJ$ は
+式\eqref{eq:ams-tate-laurent-high}の $r=2$ の群全体である。
+\end{proposition}
+\begin{proof}
+$\Omega^r=\Omega^r_{B_0/\mathbf F_p}$、
+$C^{-1}$ を逆 Cartier 写像とする。まず
+$S_r/p$ のコホモロジーは次数 $r,r+1$ 以外零であり、
+この二つは順に
+\begin{equation}\label{eq:ams-tate-cartier-map}
+ \Omega^r\xrightarrow{C^{-1}-1}\Omega^r/d\Omega^{r-1}
+\end{equation}
+の核と余核である。
+比較の射も確認する。
+滑らかなアフィン環では
+\cite[Proposition~8.4 の証明、Theorem~8.17]{BMSIntegral}により、
+Nygaard 第 $r$ 段から de Rham--Witt 複体への
+$\varphi_r-\mathrm{can}$ は形式次数 $r$ 以外で項ごとに同型である。
+実際、$a>r$ では $p^{a-r}F-1$、
+$a<r$ では定義域を $p^{r-1-a}V_{\mathrm W}$ によって表示して
+$1-p^{r-1-a}V_{\mathrm W}$ である。$V_{\mathrm W}$ は Verschiebung である。
+従って両複体を形式次数で切り、法 $p$ のファイバーを取ると、
+残るのは次数 $r$ の $F-1:W\Omega^r/p\to W\Omega^r/p$ だけである。
+ここでは de Rham--Witt 各項の無捩れ性を使った。
+\cite[Proposition~2.26 の証明、図式 (12)]{CMMHenselian}により、
+第一 Witt 成分への射影と標的での完全形式による商は
+この射の核と余核を式\eqref{eq:ams-tate-cartier-map}のものに同型に写す。
+
+左の核の元 $\omega$ の絶対 de Rham への像は $[\omega]$ である。
+実際、$F$ 固定の代表 $x\in W\Omega^r/p$ は
+$dF=pFd$ より閉じており、$\mathrm{can}$ がそのまま $x$ を与える。
+右の余核へは絶対 de Rham の次数 $r$ の類からの連結射があり、
+閉形式の類をそのまま商に写す。
+これらの比較は $B_0$ にも成立する。
+系\ref{cor:ams-tate-kummer-ambiguity}の証明と同じく、
+法 $p$ の絶対複体と Nygaard の各段は濾過順極限と可換し、
+正則な $B_0$ は滑らかな代数の濾過順極限である。
+$W\Omega^r/p$ 自体の順極限との交換は要らない。
+
+左の核から $H^r(\Omega^\bullet)$ への射は
+$[\omega]=C^{-1}(\omega)$ により単射である。
+右の余核への上記の射は全射である。
+実際、形式の類を $C^{-1}$ による閉じた代表に替えられる。
+従って $k_i$ の作用は両方で、共通符号を除き
+$d\log Q_i$ との外積となる。
+前者では積の比較、後者では連結射との両立性を使う
+（定理\ref{thm:ams-tate-kummer}の証明）。
+同じく任意の単元の trace は第一商を法 $p$ に移せば
+同じ符号でその対数微分となる。
+
+$\Omega^r=B_0\otimes_{\mathbf F_p}\bigwedge^r\bar V$ とし、
+$\bar\delta_i$ を $d\log Q_i$ に対応させる。
+指数 $u$ で $d$ は $\bar u$ との外積、
+$C^{-1}$ は完全形式を法として $u\mapsto pu$ である。
+従って左の核の条件は
+\[
+ \omega_{pu}=\omega_u,\qquad
+ \omega_u\in\bar u\wedge\bigwedge^{r-1}\bar V\quad (u\notin p M_X)
+\]
+である。負の座標があればその $p$ 冪倍の列は支持の下界に反する。
+これで式\eqref{eq:ams-tate-laurent-low}の右辺を得る。
+
+一方、式\eqref{eq:ams-tate-cartier-map}の余核では
+$\mathcal P$ に属する指数から始まる列の成分は全て除ける。
+実際、正の全次数で $p$ 倍を繰り返す幾何級数は
+$(Q_1,\ldots,Q_{10})$ 進で収束する。
+$u\in\mathcal N$ に対しては列の有限和
+\[
+ \sum_{a\ge0}\omega_{p^a u}
+       \pmod{\bar u\wedge\bigwedge^{r-1}\bar V}
+\]
+を取る。この操作は商で定まり、$u$ の所だけに代表を置けば全射となる。
+和が零なら、$p^a u$ の係数を $p^{a-1}u$ に順次移し、
+残る完全形式を除けばよい。負の座標の下界により必要な移動回数には
+全ての $u$ に共通の上界があり、移動後も Laurent 級数である。
+定数項には関係がない。これで式\eqref{eq:ams-tate-laurent-high}の
+右辺を得る。
+
+次に左の核は全て整係数に持ち上がることを示す。
+$r=0$ は定数である。$r\ge1$ のとき、
+左の核は $r-1$ 個の $d\log Q_i$ と一つの $d\log f$
+（$f\in B_0^\times$）の外積の有限和で書ける。
+実際、定数項は明らかで、残りは $\mathcal P$ の各 $u$ の係数を
+$\bar u$ と $r-1$ 個の基底の外積の線型結合に書けば、
+有限個の基底の組ごとに一次形式の場合に帰着する。
+その一次形式に対しては、$u\in\mathcal P$ を全次数の小さい順に取り、
+$1+a_u q^u$ の対数微分を引いて $u$ の係数を消す。
+この対数微分の先頭は $a_u\bar u q^u$ で、
+他の項はより高い全次数である。$p$ 倍の指数の係数も
+$\omega_{pu}=\omega_u$ により決まる。
+無限積 $\prod(1+a_u q^u)$ は一つの単元に収束し、
+対数微分も係数ごとに収束する。従って有限個の単元の
+$\kappa_T$ の第一商の積を取れば整持上げが得られる。
+
+以上から $S_r$ の導来 $p$ 完備性により主張の二次数だけが残る。
+詳しくは法 $p$ から法 $p^n$ への帰納で範囲が保たれ、
+下の次数は上の整持上げにより、上の次数は次の次数の消滅により、
+各還元が全射となる。従って逆極限の一次導来は零である。
+下の次数の一つ下の法 $p$ の消滅と整持上げから
+両群とも $p$ 捩れがなく、各 $p^n$ を法とする商の逆極限に等しい。
+最後に BMS 第 $r$ 商 $S_r[2r]$ がホモトピー次数 $r,r-1$ にだけ
+値を持つため、完備な濾過の長完全列から
+式\eqref{eq:ams-tate-coeff-ses}を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:ams-tate-kummer-generators}
+$E_j$ は $-1\le j\le10$ 以外零であり、
+\[
+ U_{r+1}=\sum_i k_i U_r\quad(r\ge0),\qquad
+ E_j=\sum_i k_i E_{j-1}\quad(j\ge2).
+\]
+さらに $-1\le j\le7$ で
+$E_j\to E_{j+1}^{10}$, $z\mapsto(k_i z)_i$ は単射である。
+\end{corollary}
+\begin{proof}
+上の二つの表示で、$U_{r+1}/p$ は $U_r/p$ の
+各基底との外積で生成される。
+$A_j/p$ でも $j\ge2$ のとき
+$\bar u\wedge\bigwedge^{j-1}\bar V$ に同じ議論を使える。
+有限個の方向で生成するので、積表示でも各成分で選んだ係数を
+同じ方向ごとにまとめられる。$p$ 進完備性から
+全射は整係数に上がり、短完全列を使えば $E_j$ の式を得る。
+外積の共通核は外積代数の最上次数より下では零である。
+$A_j/p$ は階数十、$U_{j+1}/p$ は階数十または九の空間の
+外積で判定するから、指定した範囲で両方の共通核が零である。
+無捩れ性と分離性、短完全列から単射性が従う。
+\end{proof}

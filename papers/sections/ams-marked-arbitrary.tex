@@ -1,0 +1,255 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{普遍係数上の局所化と任意の可換環への標識比較}
+\label{subsec:ams-marked-arbitrary}
+
+この節から基底の Noether 性を外す。
+圏側ではアフィン基底で前と同じ内在的な対象と射を定義し、
+古典的な亜群を fppf スタック化する。
+特に標識の比較同型と可換する二同型による商を取る。
+幾何側の $H=H_{30}$ は引き続き豊富とする。
+ここで必要なのは、全係数族での\emph{任意の標識付き射}の復元である。
+特異な圏の間の同値を表す双加群が積圏上で完全とは限らないため、
+その有限表示性を使って射を Noether 部分環へ降ろすことはしない。
+代わりに、次数付き加群からの局所化を普遍係数上で一度だけ作り、
+その随伴を双加群のまま基底変更する。
+
+$\Lambda=\Z[c_\alpha]$ を二十一係数の普遍環とし、
+$R_\Lambda$ を普遍斉次環とする。
+任意の $\Lambda$ 代数 $D$ に対し
+\[
+ R_D=R_\Lambda\otimes_\Lambda D,\qquad
+ \mathcal P_D=\Perf\bigl(\mathcal C(W_\Lambda)
+                        \otimes_\Lambda^{\mathrm L} D\bigr)
+\]
+と置く。係数写像を変えるときは $W$ を添字に書く。
+補題\ref{lem:marked-degreewise-polynomial-transfer}により、
+$\mathcal P_D$ は実際の転送模型 $\Perf(\mathcal A_D,\mu(c))$
+および $\Perf\mathcal C(W(c))$ と同値である。
+これは全ての非有界自由複体が $K$-平坦であることを必要としない。
+転送の一次成分が与える強い収縮を基底変更しても同じ収縮になるからである。
+$L_n\in\mathcal P_D$ は普遍環で
+定理\ref{thm:ams-relative-perfect-window}の $\mathcal O(n)$ に
+対応する対象の導来基底変更とする。
+
+\begin{lemma}[全捻りを与える局所化の基底変更]\label{lem:ams-arbitrary-localization}
+$\mathrm D(\operatorname{Gr}R_D)$ は全次数付き加群の非有界導来圏とする。
+直和を保つ $D$ 線型の随伴
+\[
+ q_D:\mathrm D(\operatorname{Gr}R_D)
+       \ \rightleftarrows\ \operatorname{Ind}(\mathcal P_D):J_D,
+ \qquad q_D\dashv J_D,\qquad q_D J_D\simeq\mathrm{id}
+\]
+があり、$q_D(R_D(n))=L_n$ である。
+$L_n$ はコンパクトで、
+\[
+ \operatorname{Hom}^i(L_n,L_m)=
+ \begin{cases}
+ (R_D)_{m-n}&i=0,\\
+ (R_D)_{n-m}^\vee&i=2,\\
+ 0&\text{その他}
+ \end{cases}
+\]
+であり、次数零の合成は積である。
+これらの結論と標準の四座標の Koszul 立方体の完全性は
+任意の基底変更と両立する。
+\end{lemma}
+
+\begin{proof}
+$\mathcal A$ を $R_\Lambda(n)$ からなる次数零の圏、
+$\mathcal B$ を $\mathcal C(W_\Lambda)$ の基礎環上平坦な dg 置換とする。
+$\mathcal A$ の Hom は有限自由である。
+両者の右加群の導来圏の間に、
+定理\ref{thm:ams-relative-perfect-window}と
+補題\ref{lem:marked-graded-derived-localization}から
+$q_\Lambda\dashv J_\Lambda$ がある。
+ここで $\mathrm D(\mathcal A)$ と次数付き加群の導来圏は、
+各次数への評価で同一視した。
+標的は補題\ref{lem:ams-projective-line-generation}の
+コンパクト生成により $\mathrm D(\mathcal B)$ と同一視できる。
+$q_\Lambda$ は自由生成対象をコンパクトな対象へ送る。
+従って $J_\Lambda$ も直和を保つ。
+実際、直和の比較を全ての自由生成対象からの全次数の
+Hom で検査すれば、これは各 $L_n$ のコンパクト性に帰着する。
+
+\cite[Theorem~7.2(1)]{ToenMorita}と
+\cite[\S2.1, Theorems~4.5--4.6]{KellerDGCategories}により、
+両関手を双加群 $Q,J$ で表し、単位と余単位を双加群の射
+\[
+  \Delta_{\mathcal A}\longrightarrow Q\otimes_{\mathcal B}^{\mathrm L}J,
+  \qquad
+  J\otimes_{\mathcal A}^{\mathrm L}Q
+       \xrightarrow{\ \sim\ }\Delta_{\mathcal B}
+\]
+として読める。右加群に左から順に関手を施す順で記した。
+合成が相対導来テンソル積になることは、表現可能加群で計算し、
+一般の加群をその bar 分解の実現として書けばよい。
+特に二つの三角恒等式も、これらの射についての恒等式である。
+
+$\Lambda\to D$ による導来テンソル積は対角双加群、
+相対導来テンソル積と合成を保つ。
+例えば二側 bar 分解の各段を導来テンソル積で作り、
+その直和と幾何学的実現が基底変更と可換なことを使えばよい。
+従って基底変更後も単位と同型な余単位による随伴があり、
+右随伴は完全忠実である。ここで $J_D$ は移した双加群による
+関手である。個々の非コンパクトな対象に対する
+内部 Hom の基底変更同型を仮定していない。
+$\mathcal A\otimes_\Lambda^{\mathrm L}D$ は $R_D(n)$ の通常の圏で、
+$\mathcal B\otimes_\Lambda^{\mathrm L}D$ の加群圏は所定の標的である。
+自由加群での $Q$ の値を移すと $L_n$ となる。
+コンパクトな対象間の Hom は表現可能加群から有限個の錐と
+直和因子により導来基底変更に両立する。
+普遍環上の補題\ref{lem:ams-projective-cech-duality}の二つの
+コホモロジー群は有限自由なので、これで表示した式を得る。
+補題\ref{lem:marked-koszul-cube}の全余ファイバーも
+普遍環で零であり、有限余極限を取るだけなので
+基底変更後にも零である。
+\end{proof}
+
+\begin{proposition}[全可換基底上の標識付き射]\label{prop:ams-arbitrary-arrows}
+任意の可換環 $D$ 上で、二つの係数模型の間の
+十二 $B$ 標識付き Morita 同値の二同型類は
+$w$ 固定の斉次環同型と自然に一対一に対応する。
+同じ座標同型に対応する標識付き射の間の二同型は一意である。
+両圏の原始 right CY 類を保つ条件は、復元したスカラーが
+$t=1$ であることである。
+\end{proposition}
+
+\begin{proof}
+\emph{任意に与えられた射の検出.}
+十二対象の次数零の Hom とその単位、合成は
+普遍環から基底変更される。
+補題\ref{lem:marked-binary-induction}の構成は
+負次数の消滅と次数零の射影性により $D$ でも成立する。
+従って定理\ref{thm:marked-twelve-flag-reconstruction}の
+固定 perfect $B_\Z$ 加群の像、導来 Hom、評価、ファイバーの
+有限操作も $D$ 上で定義される。普遍環での列の同定を移すと
+これは正の $L_n$ と $w$ の列である。
+特に与えられた同値はこの列を保つ。
+定理\ref{thm:marked-finite-graded-reconstruction}を
+最初の四十三項に適用して $w$ 固定の斉次環同型 $\theta$ を得る。
+
+\emph{座標による射の存在.}
+$\theta$ は同定理により十個の加法項と可逆なスカラーで決まる。
+その係数、逆スカラーと二つの方程式の係数を含む
+$D$ の有限生成 $\Z$ 部分環 $D_0$ を取る。
+斉次多項式の同一式 $\theta(W)=t^{42}W'$ は
+この部分環でも成立する。
+定理\ref{thm:marked-twelve-morita-full-faithfulness}で
+$D_0$ 上の標識付き射を取り、$D$ へ移せば、
+最初の四十三項に所定の作用を持つ同値 $F_\theta$ を得る。
+ここで降ろしたのは座標の有限個の係数である。
+
+\emph{全関手の一致.}
+同じ $\theta$ を持つ二つの同値の比較は、
+まず $1\le n\le43$ の通常の Hom 圏上で得られる。
+命題\ref{prop:marked-window-twist-extension}の帰納を
+前補題の Koszul 立方体で行う。終点または始点を除いた
+立方体の全ての頂点で負次数の Hom は零なので、
+通常の比較から有限極限・余極限を取ることができる。
+各斉次元は単項式の線型結合であり、延長は全ての通常の射と可換する。
+これにより $n\in\Z$ の比較を得る。
+次に両同値を Ind 完備化し、$q_D$ で前合成する。
+補題\ref{lem:marked-negative-hom-coherence}の bar 分解は
+自由な斉次成分と負次数の消滅だけを使うので $D$ 上でも
+指定された比較を一意に持ち上げる。
+導来加群圏への延長は上記の導来 Morita 理論により一意であり、
+$q_DJ_D\simeq\mathrm{id}$ と随伴の単位に対する自然性により
+$q_D$ による前合成は自然変換の空間を保つ。
+従って指定した通常の比較の持上げは可縮な空間をなす。
+自然自己同型は各 $L_n$ 上で単元であり、
+$w$ との可換性から共通のスカラーとなる。
+十二対象上の比較のずれも $B$ の連結性から共通のスカラーなので、
+これを補正すれば所定の二同型を一意に得る。
+これで $D_0$ の変更、合成および任意の基底変更に対する整合性も従う。
+
+\emph{CY 類.}
+$C_\Lambda=\operatorname{HH}_\Lambda(\mathcal P_\Lambda)$ と置く。
+命題\ref{prop:ams-proper-surface-cyclic-uniqueness}と
+系\ref{cor:ams-mckay-cyclic-preservation}を
+普遍係数環で用いると、
+$C_\Lambda\in\mathrm D^{\le2}(\Lambda)$、
+$H^2(C_\Lambda)\simeq\Lambda$ である。
+導来 Hochschild 複体は cyclic bar の基底変更により
+$C_D=C_\Lambda\otimes_\Lambda^{\mathrm L}D$ となる。
+次数一以下の切断を導来テンソルしても次数一以下であるから
+\[
+          C_D\in\mathrm D^{\le2}(D),\qquad H^2(C_D)=D .
+\]
+補題\ref{lem:ams-top-cyclic-uniqueness}により円周不変な
+二次元の汎関数の類も自由階数一であり、普遍原始類の像が基底である。
+実際、その像は $S_{11}$ の次数二の双対元に一を与える。
+この基底の単元倍がちょうど非退化な類である。
+生成対象間での完全な対は基底変更と有限錐・直和因子で保たれるからである。
+$F_\theta$ の作用は系\ref{cor:marked-morita-cy-scalar}を
+$D_0$ で用いて移せばよい。
+負巡回複体全体の導来基底変更同型は使っていない。
+\end{proof}
+
+\begin{theorem}[任意の基底と二項トレース]\label{thm:ams-arbitrary-marked}
+全スキームの fppf site 上で
+\[
+ \mathscr D_B^{\mathrm{fr}}\simeq[S/\mathbf G],\qquad
+ \mathscr D_B^{\mathrm{line}}\simeq[S/(\mathbf G\rtimes\mathbf G_m)]
+\]
+である。平滑性を課すと $S$ は $S_{\mathrm{sm}}$ となり、それぞれ
+$\mathscr P_{M,H}^{\omega}$ と $\mathscr P_{M,H}$ を得る。
+ここで標構として right CY 類の代わりに、
+十二対象のコホモロジー圏上の次数二の巡回トレースで
+二項積による対が完全なものだけを指定してもよい。
+このトレースを誘導する right CY 類は一意に存在する。
+\end{theorem}
+
+\begin{proof}
+まず $D$ を任意の可換環とする。
+補題\ref{lem:marked-intrinsic-binary-algebra}の同定に必要なのは
+記した二項積とトレースの条件だけである。
+補題\ref{lem:marked-intrinsic-minimal-model}の証明で、
+相対 semi-free 置換の自由生成元の個数には制限がなく、
+コホモロジーの射影性と単位の分裂により収縮を作る部分、
+さらに整数係数の木による移送にも Noether 性は不要である。
+定理\ref{thm:marked-global-minimal-normal-form}を適用して
+$\mathcal P_{W(c)}$ への同値を得る。
+命題\ref{prop:marked-intrinsic-proper-realization}冒頭の
+普遍係数上での符号の規格化により、
+この同値で原始類を引き戻すと指定したトレースになる。
+一意性は命題\ref{prop:ams-arbitrary-arrows}の最後の計算による。
+
+座標変換による射は、変換の普遍環上で選んだ射を基底変更する。
+合成との整合性、全ての射の復元は命題\ref{prop:ams-arbitrary-arrows}
+による。従ってスタック化により二つの同値を得る。
+圏の平滑性は対角双加群の完全性なので導来基底変更で保たれる。
+平滑なら全剰余体で補題\ref{lem:marked-categorical-smooth-discriminant}
+を使い $F_{504}(c)\in D^\times$ を得る。
+逆は同補題を $\Lambda[1/F_{504}]$ に使って基底変更すればよい。
+
+幾何側の拡張も確認する。
+まず偏極 K3 はエタール局所でスキームとなる K3 空間を許し、
+偏極は相対 Picard の切断とする。
+\cite[Notations, Definition~1.1.5, Theorems~3.1.1, 4.3.3]{RizovK3Stacks}
+では全スキームを基底とし、偏極 K3 の代数スタックと相対 Picard 空間は
+それぞれ $\Z$ 上、基底上で局所有限表示である。
+原始ベクトル $H$ を基底に延長し、次数 $1240$ の原始偏極に
+九つの Picard 切断を追加して交点行列を指定する。
+補題\ref{lem:marked-k3-stack-smooth}での交点数の局所定数性は
+局所有限型のアトラスで確認すればその全ての引戻しに成立し、
+原始性は行列の単模性から従う。従ってこれは $\Z$ 上局所有限表示の
+代数スタックである。Hodge 標構も同様である。
+実際、アトラス上の相対双対化層の導来順像は完全で、
+K3 の相対双対性とコホモロジーの基底変更によりコホモロジーは
+次数零と二の直線である。従って次数零の直線は任意の基底変更と可換する。
+
+$\Z$ 上局所有限表示の代数スタックの同値は
+Noether 基底での同値から延びる。
+実際、有限型アフィンの非交和による滑らかなアトラスを取る。
+関係とその反復ファイバー積も局所有限型の代数空間であり、
+有限型アフィンによるエタール被覆を取れる。
+関手を与える対象、関係上の比較、コサイクル条件は
+これらの被覆と重なりで既に与えられているので、
+降下により全基底での関手が得られる。
+自然変換にも同じ議論を使い、逆関手と両合成の比較を延ばせる。
+従って系\ref{cor:marked-k3-integral-equivalence}と標構忘却の比較が
+全基底に延びる。なお係数アトラス上の境界曲線は座標変換で保たれるので、
+その整数係数の結合としての $H_{30}$ は実際の相対豊富な直線束に降りる
+（定理\ref{thm:marked-boundary-ample}）。
+従って比較先の族も基底上でスキームになる。
+\end{proof}

@@ -1,0 +1,35 @@
+% !TeX root = ../e12-arithmetic.tex
+\begin{proposition}[二における対の障害群の定数項]
+\label{prop:ams-tate-second-obstruction}
+$p=2$ とする。系\ref{cor:ams-tate-second-pairing}の障害群には自然な全射
+\[
+ \mathcal H^{\dagger=1}/(1+\dagger)\mathcal H
+       \longrightarrow (\bar V^{\otimes3})^{\mathfrak S_3}
+\]
+がある。従って障害を受ける群には次元 $220$ の商がある。
+これは本例の対の障害類が非零であるという主張ではない。
+\end{proposition}
+\begin{proof}
+$A\in\mathcal H$ に対し、行列 $A G_X^{-1}$ を
+$V\otimes V\otimes U_1$ の元とみなし、
+第三因子を法二に移して式\eqref{eq:ams-tate-laurent-high}の定数項を取る。
+得られるテンソルは、$A b=0$ によって第二、第三因子に関して対称である。
+実際、この条件は第二、第三因子の外積が零であることを定数項で与え、
+二つのテンソル因子から第二外冪への射の核は標数二でも
+互換で固定される部分に等しい。
+$A^\dagger$ は第一、第二因子を交換するので、
+$A^\dagger b=0$ から第一、第三因子に関しても対称になる。
+従って像は三因子の置換で固定され、$1+\dagger$ の像は零に写る。
+
+逆に、$\bar V^{\otimes3}$ の対称なテンソルは
+$V^{\otimes3}$ の対称なテンソルに持ち上がる。
+実際、基底の三つ組の各軌道で係数を揃えればよい。
+$\eta\in U_0$ を法二で定数項 $1$ のみに対応する元の持上げとし、
+この整テンソルの第三因子に $\delta_i\mapsto k_i\eta\in U_1$
+を施して $A G_X^{-1}$ を定める。
+$k_i k_j=-k_j k_i$ であり、$E_2$ は無捩れなので
+$k_i^2=0$ も成立する。
+よって整係数で $A b=A^\dagger b=0$ となり、$A=A^\dagger$ である。
+これで全射を得た。標的の次元は重複を許す三つ組の個数
+$\binom{12}{3}=220$ である。
+\end{proof}

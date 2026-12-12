@@ -1,0 +1,153 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{完全化前の原始 TC の全次数}
+\label{subsec:ams-tate-primitive-tc}
+
+ここでは制限像を取る前の群を調べる。
+$Z_j^{\mathrm{prim}}=\pi_jTC(X_{B_0})$ と書く。
+前節の $c,b$ を式\eqref{eq:ams-tate-second}で取り、
+$E_j=\pi_jTC(B_0)$ に対して
+\[
+ b_j:E_{j-1}\longrightarrow E_j^{10},\ x\longmapsto bx,
+ \qquad
+ c_j:E_j^{10}\longrightarrow E_{j+1},\ y\longmapsto cy,
+ \qquad
+ D_j=\ker c_j/\operatorname{im} b_j
+\]
+と置く。$D_j$ はここでの群の記号である。
+
+\begin{theorem}\label{thm:ams-tate-primitive-tc}
+全素数で $Z_j^{\mathrm{prim}}$ は $p$ 進完備かつ無捩れであり、
+$-2\le j\le12$ の外で零である。非負次数では短完全列
+\begin{equation}\label{eq:ams-tate-primitive-tc}
+ 0\longrightarrow D_j\longrightarrow Z_j^{\mathrm{prim}}
+      \longrightarrow\ker b_{j-1}\longrightarrow0
+ \qquad (j\ge0)
+\end{equation}
+を得る。特に
+\[
+ Z_j^{\mathrm{prim}}\simeq D_j\ (0\le j\le9),\qquad
+ Z_{11}^{\mathrm{prim}}\simeq\Z_p,\qquad Z_{12}^{\mathrm{prim}}\simeq A_{10}.
+\]
+負次数は
+\[
+ Z_{-2}^{\mathrm{prim}}\xrightarrow{\ \sim\ }\pi_{-2}TC(X_R)=\Z_p e',
+\]
+\[
+ 0\longrightarrow A_1/\textstyle\sum_i\Z_p[k_i]_1
+ \longrightarrow Z_{-1}^{\mathrm{prim}}
+ \longrightarrow \ker(U_0^{10}\xrightarrow{c}U_1)\longrightarrow0
+\]
+である。従って $\alpha$ は $e'$ の持上げとしてホモトピー類が一意である。
+さらに全ての $n\ge1$ に対して
+\[
+ \pi_j(TC(X_{B_0})/p^n)=Z_j^{\mathrm{prim}}/p^n Z_j^{\mathrm{prim}}
+\]
+となる。
+\end{theorem}
+\begin{proof}
+第一列から
+\[
+ 0\longrightarrow E_{j+2}/c E_{j+1}^{10}
+ \longrightarrow \pi_jTC(M)
+ \longrightarrow\ker c_j\longrightarrow0
+\]
+を得る。系\ref{cor:ams-tate-kummer-generators}から $j\ge0$ で左端は零、
+$j=-2$ で $E_0/U_1=\Z_p$、
+$j=-1$ で $A_1/\sum_i\Z_p[k_i]_1$ である。
+最後の二つには $U_1=\sum_i k_i U_0$,
+$U_2=\sum_i k_i U_1$ を使った。
+第二列では $Q$ からの連結射を $\pi_jTC(M)$ に取って
+$\ker c_j$ に射影すると $b_j$ である。
+$E_{-2}=0$ と合わせて短完全列と負次数の式を得る。
+特に次数 $-2$ の生成元は $\alpha$ の像だから
+$R$ への制限も主張の同型である。
+
+$0\le j\le9$ なら同じ系で $b_{j-1}$ は単射となる。
+上端について $E_{10}=A_{10}$,
+$\ker b_{10}=U_{10}$ である。実際、$A_9\to A_{10}^{10}$
+は法 $p$ で単射である。これは
+式\eqref{eq:ams-tate-laurent-low}の各成分で
+第九外冪の元が全ての基底との外積で検出されるためである。
+また式\eqref{eq:ams-tate-laurent-high}より
+$U_{10}/p=\bigwedge^{10}\bar V$ で、
+$U_{10}$ は完備で無捩れだから $\Z_p$ に同型である。
+これで $j=11,12$ の式を得る。
+
+無捩れ性には $b_j$ の像が $E_j^{10}$ で飽和していることを示す。
+$j\le8$ では系\ref{cor:ams-tate-kummer-generators}の証明が
+法 $p$ の単射性も与えるのでよい。$j=10$ では
+$A_9\to A_{10}^{10}$ の法 $p$ の単射性による。
+$j=9$ では $A_8\to A_9^{10}$ は同様に法 $p$ で単射であり、
+$U_9\to U_{10}^{10}$ は全射である。
+後者は法 $p$ で定数項に制限すると
+$\bigwedge^9\bar V\to(\bigwedge^{10}\bar V)^{10}$
+の外積による同型を含むので、完備性から従う。
+これでこの場合も飽和性を得る。$j>10$ は標的が零である。
+負次数の表示でも $A_1$ の十類は法 $p$ で独立である。
+従って全ての $Z_j^{\mathrm{prim}}$ が無捩れとなる。
+$TC$ は導来 $p$ 完備だから、有限係数の余ファイバー列から
+最後の等式と通常の $p$ 進完備性を得る。
+\end{proof}
+
+\paragraph{法 $p$ の各成分.}
+$\bar V$ の商 $W$ に対し、射影を $\rho$ と書き、外積で作る二射の中間群を
+\[
+ \mathcal D_r(W)=
+ \frac{\ker\left(\bar V\otimes\bigwedge^r W
+                 \longrightarrow\bigwedge^{r+1}W\right)}
+ {\operatorname{im}\left(\bigwedge^{r-1}W
+                 \longrightarrow\bar V\otimes\bigwedge^r W\right)}
+\]
+とする。分子の射は $v\otimes z\mapsto \rho(v)\wedge z$、
+分母の射は $z\mapsto
+\sum_i\bar\delta_i^\vee\otimes(\rho(\bar\delta_i)\wedge z)$ である。
+$\delta_i^\vee$ は交点対に関する双対基底である。
+合成は対称な逆行列の外積による縮約なので零である。
+$w=\dim W$ とし、$0\le r\le w$ では
+\[
+ \dim\mathcal D_r(W)
+ =10\binom wr-\binom w{r-1}-\binom w{r+1},
+ \qquad
+ \mathcal D_r(W)=0\quad(r<0\text{ または }r>w).
+\]
+実際、指定した範囲では分子の射が全射、分母の射が単射である。
+
+\begin{corollary}\label{cor:ams-tate-primitive-tc-modes}
+$W_u=\bar V/\mathbf F_p\bar u$ とする。
+$0\le j\le10$ に対し $D_j/pD_j$ は二段の濾過を持ち、
+部分群と商は順に
+\begin{align*}
+ &\mathcal D_{j+1}(\bar V)
+       \ \oplus\!\prod_{u\in\mathcal N}^{\mathrm{bd}}\mathcal D_{j+1}(W_u),\\
+ &\mathcal D_j(\bar V)
+       \ \oplus\!\prod_{u\in\mathcal P}\mathcal D_{j-1}(W_u)
+\end{align*}
+に同型である。特に
+\[
+ \pi_0(TC(X_{B_0})/p)\simeq
+  \mathcal D_1(\bar V)\ \oplus\!
+  \prod_{u\in\mathcal N}^{\mathrm{bd}}\mathcal D_1(W_u).
+\]
+従って次数零の定数項の次元は $54$、
+各 $u\in\mathcal N$ の成分の次元は $53$ である。
+\end{corollary}
+\begin{proof}
+$E_{j-1}\to E_j^{10}\to E_{j+1}$ に
+式\eqref{eq:ams-tate-coeff-ses}の二段を入れる。
+部分複体の右の射 $U_{j+1}^{10}\to U_{j+2}$ は全射で、
+商複体の左の射 $A_{j-1}\to A_j^{10}$ は単射だから、
+中間のコホモロジーを取っても短完全列となる。
+商複体の左の射は法 $p$ でも単射なので、その中間群は無捩れである。
+右の射についても、商複体では $j\ge1$ で全射、
+$j=0$ では $A_0^{10}\to A_1$ が法 $p$ で単射である。
+従ってそれぞれの中間群の法 $p$ 還元は
+還元後の複体の中間群に等しい。
+
+ここで式\eqref{eq:ams-tate-laurent-low}と
+式\eqref{eq:ams-tate-laurent-high}を使う。
+前者の非定数部分は $\bar u$ との外積で
+$\bigwedge^{j-1}W_u$ と同一視されるので添字が一つ下がる。
+各成分での射は符号を除いて $\mathcal D_r$ を定義する二射である。
+核も像も同じ支持の下界を保って各成分で計算できる。
+最後は $\mathcal D_0(\bar V)=0$ と次元公式による。
+\end{proof}

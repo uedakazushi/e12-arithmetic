@@ -1,0 +1,126 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{任意次元の一文字ブロックと関係錐}
+\label{subsec:ams-singleton-rays}
+
+今度は Laurent 変数の個数を制限せず、全てのブロックを一文字とする。
+定理\ref{thm:ams-moment}の格子生成性と原点の内部性を仮定し、元の変数で
+\[
+ F=\prod_{i\in I}(1-r_i x^{v_i}),\qquad
+ C=\{a\in\mathbf R_{\ge0}^I:V(a)=0\},\qquad
+ L=C\cap\mathbf Z^I,\qquad P=P_0=\sum_{a\in L}r^a
+\]
+と書く。$C$ は全座標が正の点を含む。
+各端射線の原始整数生成元全体を $\mathcal U$ とする。
+$h_i=1-r_ix^{v_i}$ に対する特別な変数の補正を $E_i$ とする。
+
+\begin{theorem}[特別な変数の完全判定]\label{thm:ams-singleton-rays}
+素数 $\ell$ と一文字 $i$ を固定する。
+$E_i$ を $\ell$ 進整にする正整数冪が存在する必要十分条件は、
+$u_i>0$ なる $u\in\mathcal U$ がただ一つで、
+その $u_i$ が $\ell$ の冪（$1$ を含む）となることである。
+最小の正整数冪はこの $u_i$ である。
+条件が満たされなければ、十分大きい $n$ で
+$e_n=n+c(n)$ となり、整数値の周期関数 $c$ も計算できる。
+\end{theorem}
+
+\begin{proof}
+$P_j=\sum_{a\in L,\ a_i\ge j} r^a$ とこの証明内だけ書く。
+調和数を $\mathsf h_n$ とすれば
+\[
+ B_i=\log E_i=-\frac1P\sum_{a\in L}\mathsf h_{a_i}r^a
+             =-\sum_{j\ge1}\frac{P_j}{jP}.
+\]
+$W_i=B_i-\ell^{-1}B_i^\sigma$ の分母を調べる。
+
+$u_i>0$ の射線がただ一つなら、任意の $a\in C$ で
+$a_i\ge t u_i$ と $a-tu\in C$ が同値となる。
+実際、端射線の非負結合における $u$ の係数は $a_i/u_i$ である。
+従って正整数 $t$ なら $P_{tu_i}/P=r^{tu}$ である。
+$u_i=\ell^b$ のとき、$j$ が $\ell^{b+1}$ の倍数なら、
+$W_i$ において $P_j/P$ と $(P_{j/\ell}/P)^\sigma$ が打ち消し合う。
+従って $\ell^bW_i$ は整である。
+$u$ は端射線の原始生成元だから、$L$ の非零元二つの和ではなく、
+全成分が $\ell$ で割れることもない。
+よって $[r^u]W_i=-\mathsf h_{\ell^b}$ の付値は $-b$ である。
+これで最小性を得た。
+
+逆に $u_i>0$ の射線の一つで $u_i$ が $\ell$ 冪でないとする。
+その射線上の指数を作るには同じ射線上の項しか使えないので、
+$[r^{nu}]B_i=-(\mathsf h_{nu_i}-\mathsf h_{(n-1)u_i})$ となる。
+$q=\ell^k$、$n_k=\lceil q/u_i\rceil$ とし $q>u_i$ とする。
+$(n_k-1)u_i<j\le n_k u_i$ には $q$ の倍数が $q$ 一つだけある。
+さらに $\ell\nmid n_k$ なら $[r^{n_k u}]W_i$ の付値は $-k$ である。
+このような $k$ は無限にある。実際、$\ell\mid n_k$ なら
+$n_k/\ell=n_{k-1}$ であり、これが以後ずっと続けば
+$n_k/\ell^k$ が一定となるが、その極限 $1/u_i$ にはなり得ない。
+
+残るのは $u_i>0$ の端射線が二つ以上あり、
+その成分が全て $\ell$ 冪の場合である。
+この中から二次元の面を張る $u,v$ を取れる。
+実際、$C$ を $\sum_j a_j=1$ で切り、座標 $a_i$ に十分小さな
+一般の線型摂動を加える。最大の頂点と二番目の頂点では $a_i>0$ で、
+両頂点は隣接する。二番目の頂点から出る辺に沿って
+線型関数が一度も増えなければ、接錐を考えてそこが最大となるためである。
+
+$u_i v-v_i u$ と同方向の原始整数ベクトルを $w$ と置く。
+$w_i=0$ で、十分大きい $q=\ell^k$ について
+\[
+                  a=(q/u_i)u+w\in L,\qquad a_i=q,
+               \qquad a\notin\ell\mathbf Z^I
+\]
+となる。この $a$ は二次元の面にあるので、$L$ の元の和に分解したとき
+全ての項は同じ面に属し、非零の項は全て第 $i$ 座標が正である。
+従って $[r^a]B_i$ のうち $-\mathsf h_q$ 以外の寄与は
+添字が $q$ より小さい調和数の整数線型結合となる。
+よって $[r^a]W_i$ の付値は $-k$ である。
+
+いずれの反例でも指数の各成分は $O(\ell^k)$ である。
+従って固定した $D$ に対し無限個の $k$ で $e_{k+D}\ge k$ であり、
+定理\ref{thm:ams-carry-slope}の上界から $\lambda=1$、
+かつ同定理の固定精度の検査がある精度で成功する。
+\end{proof}
+
+\begin{corollary}[普遍的な整冪と個別の有限決定]
+\label{cor:ams-singleton-universal}
+同じ配置で次の三条件は同値である。
+\begin{enumerate}
+\item 全ての特別な変数の補正がそれぞれ正の整冪を持つ。
+\item 任意の $h\in1+JA$ に共通の正の整冪が存在する。
+\item $\mathcal U$ の元の台は $I$ の分割をなし、正の成分は全て $\ell$ 冪である。
+\end{enumerate}
+成立するとき、前二条件の共通の最小冪はいずれも
+$\ell^b=\max_{u\in\mathcal U,\,i\in I}u_i$ である。
+この場合、定理\ref{thm:ams-carry-finite-rational}と同じ有理関数 $h$
+に対し、負の閉路があっても個別の最小冪が有限決定できる。
+\end{corollary}
+\begin{proof}
+前定理より、第三条件から第二条件を示せばよい。
+全成分正の関係があるので $C$ は $\ker V$ を実線型に張る。
+台が互いに素で各 $u$ は原始的だから、$\mathcal U$ は
+整数関係格子の基底にもなる。
+$\gamma\in\mathbf Z^d$ に対して $V(a)=-\gamma$ なる整数ベクトルを選び、
+\[
+ c(\gamma)=a-\sum_{u\in\mathcal U}
+       \left\lfloor\min_{i:u_i>0} a_i/u_i\right\rfloor u
+\]
+と置く。これは $a$ の選び方に依存せず、
+$V^{-1}(-\gamma)\cap\mathbf N^I=c(\gamma)+L$ となる。
+よって $\Lambda(X)=P^{-1}\operatorname{CT}(X/F)$ は
+$\Lambda(x^\gamma)=r^{c(\gamma)}$ を満たす。
+$k>b$ なら $c(\ell^k\gamma)=\ell c(\ell^{k-1}\gamma)$ である。
+
+$\Phi=\log h-\ell^{-1}\log h^\sigma(x^\ell)$、
+$\Phi_k=\Phi(x^{\ell^k},\mathbf y^{\ell^k})$ とする。
+上の等式で高い段の寄与が厳密に相殺し、
+\[
+ W=\log E-\ell^{-1}(\log E)^\sigma
+    =\Lambda(\Phi)+\sum_{k=1}^b\ell^{-k}
+             \bigl(\Lambda(\Phi_k)-\Lambda(\Phi_{k-1})^\sigma\bigr)
+\]
+となる。従って $\ell^bW$ は整である。
+有理関数 $h$ の場合、法 $\ell^b$ では各 $\Phi_k$ は有理式で計算できる。
+$PP^\sigma$ を掛けると有限個の有理式の定数項の計算なので、
+定理\ref{thm:ams-carry-finite-rational}の桁抽出で
+$\ell^b PP^\sigma W$ の全係数の整除性を検査できる。
+$b=0$ なら検査は不要である。
+\end{proof}

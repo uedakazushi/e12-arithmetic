@@ -1,0 +1,152 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{積と対の指定した鎖代表の高次整合性}
+\label{subsec:ams-flat-pair-bar}
+
+前小節で選んだ単位的な積と対を $m_0,B_0$ とする。
+別の鎖代表を使うとき、各写像を別々に微分と可換にするだけでは
+結合性や対との関係が残る。ここではそれらの関係を全入力数で与える。
+係数環は微分 $\delta$ を持つ $\mathcal R$ とし、
+負巡回の語の微分は定理\ref{thm:ams-flat-lift}の $\mathcal D$ とする。
+
+\begin{theorem}\label{thm:ams-flat-pair-bar}
+補題\ref{lem:ams-flat-pair-lift}で得た次数零の積と対を
+\[
+        m=m_0+\partial Z,\qquad B=B_0+\partial W
+\]
+とする。次の構造を、全て係数と $u,J$ の濾過を保って取れる。
+\begin{enumerate}
+\item 一入力が $\mathcal D$、二入力が $m$ である
+$A_\infty$ 代数と、$m_0$ の代数への一次成分が恒等の
+$A_\infty$ 同型がある。
+\item 反転を表す $A_\infty$ 射
+$\varrho\colon\overline C\to C$ を $\varrho_1=\varrho_0$ と取れる。
+ここで右辺は定理\ref{thm:ams-flat-pair}の鎖写像である。
+$B$ はこの射に沿う対であり、次の関係と
+その全ての高次の整合性を二側 bar 複体の一つの閉写像で実現できる。
+\[
+       B(\overline m(\overline x,\overline y),z)
+       \ \simeq\ B(\overline x,m(\varrho_0(\overline y),z)).
+\]
+\item $B$ とその共役転置は、二で割らずに
+位数二の巡回群の作用に関する高次ホモトピーを込めて一致する。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{積.}
+$s\colon C\to C[1]$ を次数 $-1$ の移動とする。
+微分付き係数環上なので、移動後の微分は $-s\mathcal D s^{-1}$ である。
+テンソル余代数の微分 $b^0$ を
+\[
+ b^0_1=-s\mathcal D s^{-1},\qquad
+ b^0_2=s m_0(s^{-1}\otimes s^{-1})
+\]
+から作る。一入力の演算は各テンソル冪の微分として用いる。
+これが二乗零であることは $\mathcal D^2=0$、Leibniz 則と結合則から従う。
+非空ブロックを使う余代数の自己同型 $G$ を
+\[
+ G_1=1,\qquad G_2=-s Z(s^{-1}\otimes s^{-1}),\qquad G_j=0\quad(j>2)
+\]
+で定める。$G-1$ は長さを真に下げるから逆は各長さで有限和である。
+$b=G^{-1}b^0G$ と置くと二入力成分は
+\[
+ b_2=b^0_2+\partial G_2=s(m_0+\partial Z)(s^{-1}\otimes s^{-1}).
+\]
+実際 $s$ は奇で $\partial s=0$ なので、
+$\partial$ が $Z$ に達すると一度符号が変わる。
+$b^2=0$ が全入力数の結合の公式である。
+例えば通常の三入力で
+\[
+ \partial\bigl(
+  Z(m\otimes1)+m_0(Z\otimes1)-Z(1\otimes m)-m_0(1\otimes Z)
+          \bigr)=m(m\otimes1)-m(1\otimes m)
+\]
+となる。次数付き可換性についても、交換を $\gamma$ とすれば
+$m-m\gamma=\partial(Z-Z\gamma)$ である。
+
+単位について補足する。指定した $V$ が法 $J^2$ で
+単位 $\mathbf e=i\mathbf1$ に関し $m_0$ と一致するときは、
+$Z$ を単位のある入力で零に取れる。
+実際、$\eta=1-\mathbf e\alpha p$ と置き、前補題の $Z$ に
+$\eta\otimes\eta$ を前合成してから $m$ を定めればよい。
+$\eta$ が鎖写像なので法 $J^2$ の指定値は変わらない。
+この場合 $G$ は単位を保ち、移した積も厳密単位的である。
+これには $b^0G=Gb$ を入力数順に使う。
+三入力以上で単位の両隣と掛ける二項は内部では反対符号で消え、
+端では出力と単位を掛ける項に一致する。他の項では高次の成分が
+単位を含んで消える。単位の指定がない場合にも
+$G$ を経由したコホモロジー単位は残る。
+
+\emph{対の bar 複体.}
+$\varrho=G^{-1}\varrho_0\overline G$ と置く。
+ここでは $\varrho_0$ を一次だけの厳密な射として余代数へ延長した。
+従って $G\varrho=\varrho_0\overline G$ が成立する。
+入力の一番左と一番右を残した次の複体を使う。
+\[
+ \mathcal L=\bigoplus_{r\ge0}
+              (s\overline C)^{\otimes(r+1)}\otimes sC .
+\]
+各和の項のテンソル積は先に $u$ 進に完備化する。
+微分 $d_{\mathcal L}$ の規則を与える。左の列に $\overline b$ を施す。
+右の端では左の列の末尾から零個以上を取り、
+最初の一文字は残す。取った列を非空ブロックに分けて
+各々に $\varrho$ を施し、その出力の列と最後の $sC$ に
+一度 $b$ の一出力成分を施す。零個の場合は最後の $b_1$ である。
+左右の一入力は合わせてテンソル積の微分であり、他の項は
+$\mathcal R$ 線形である。途中から作用するときは左の懸垂次数の符号を入れる。
+
+$d_{\mathcal L}^2=0$ を確かめる。左の演算だけの二回は
+$\overline b^2=0$ で消え、区間の離れた二つの演算は奇交換で消える。
+左の演算が右に取り込まれる列の中にある場合、
+$\varrho\overline b=b\varrho$ により
+$\varrho$ の出力を並べた列で最後の文字に触れない内側の $b$ となる。
+右の演算を二回行う場合は最後の文字を含む内側の $b$ となる。
+両方を合わせて $b^2=0$ である。ブロックを作る射は全次数零なので、
+符号は合併した列で内側の $b$ の左にある次数である。
+
+$m_0,\varrho_0$ に対する同じ複体を $\mathcal L_0$ と書く。
+$\Gamma\colon\mathcal L\to\mathcal L_0$ を次のように作る。
+左の列を非空の前半と空でもよい後半に分け、
+前半に余代数写像 $\overline G$、後半に余代数写像 $\varrho$ を使う。
+後半の全出力を最後の $sC$ と一緒に $G$ の一出力成分に入れ、前半の後に置く。
+全ての切り方で足すと鎖写像になる。
+実際、微分を前半から通すには $\overline G\overline b=\overline b^0\overline G$、
+後半へ入った部分には $\varrho\overline b=b\varrho$ を使う。
+最後の文字を含む作用と合わせると $Gb=b^0G$ が使え、
+右で最後の文字に先行する $G\varrho$ の列は
+$\varrho_0\overline G$ となる。これが標的の右端の規則である。
+全ての列で最初の一文字が残るため、端の余分な項はない。
+
+$\mathcal L_0$ 上、$r=0$ だけに
+$\beta_0=B_0(s^{-1}\otimes s^{-1})$ を置く。これは次数二の閉写像である。
+$r=0$ では対の閉性である。$r=1$ では $x,y$ の移動前の次数を
+$i,j$ とすると、左の積を先に行う項の符号は
+$(-1)^{i-1+i+j-1}=(-1)^j$、右の積の項では
+$(-1)^{i-1+j-1+i-1}=-(-1)^j$ である。
+従って二項は定理\ref{thm:ams-flat-pair}の対の式で消える。
+より長い列では一度の微分で $r=0$ に届かない。
+最後に $\mathcal L$ 上の次数一の写像 $\omega$ を
+$r=0$ で $W(s^{-1}\otimes s^{-1})$、他で零とし、
+\[
+            \beta=\beta_0\Gamma+
+                        \delta\omega+\omega d_{\mathcal L}
+\]
+と置く。これは閉じており、$r=0$ で $B(s^{-1}\otimes s^{-1})$ に一致する。
+$r=1$ での閉性が主張した二つの三入力の写像のホモトピーであり、
+$r\ge2$ がその高次の式である。
+
+\emph{共役転置.}
+二入力の写像の複体上で、共役を取り入力を Koszul 符号で交換する作用を
+$\dagger$ と書く。係数上の $\sigma$ が $\delta$ と可換だから
+$\dagger$ は $\partial$ と可換であり、$\dagger^2=1$ である。
+$\tau\rho=\overline\tau$ と次数付き可換性から $B_0^\dagger=B_0$ となる。
+従って
+\[
+ B^\dagger-B=\partial(W^\dagger-W),\qquad
+ (1+\dagger)(W^\dagger-W)=0 .
+\]
+位数二の群の自由分解で $1-\dagger$ と $1+\dagger$ が交互に現れる。
+この二式はその後の成分を零に取れることを示す。
+ここで主張する対称性は対の二入力でのものであり、
+上の全ての bar 成分に同時に指定した反転を保つという主張は含めない。
+全ての式は与えられた入力数ごとに有限和であり、各濾過を保つ。
+\end{proof}

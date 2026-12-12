@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.47}
+\author{}\date{2026年12月13日\quad v0.48}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -93,7 +93,8 @@ Greene--Plesserの閉変形座標とWeierstrass係数をresidueを保って明�
 一方、連続性を外すと、系\ref{cor:ams-lift-tree-comparison}の十四個で足りる。
 球面対象を矩形に並べた別の標識でも整数上のモジュライ同値を得て、
 全係数族での標構付き Hasse 不変量に必要な最大入力数を決定する。
-標数二では一つの正方形の四入力積で計算できる。
+標数二と三では四入力と六入力までの演算から直接計算し、
+必要な球面の最小数がそれぞれ四と六であることを示す。
 命題\ref{prop:ams-one-quartic}では被覆と両立する場合の測定を簡約する。
 両端で同じ次数付き球面を使うとき、補助因子の変更と
 相対Kähler形式の局所Moser移送はこの条件を満たす。
@@ -183,6 +184,8 @@ smoothnessは正確に$F_{504}$の可逆性に対応する。
 従って十二標識付きsmooth proper圏のモジュライは、
 $H_{30}$が豊富な$M$標識付きK3のモジュライ全体と、
 全整数上のNoether fppf siteで同値になる。
+普遍的な局所化の基底変更により、この古典的スタックの同値を
+非Noether基底を含む全スキームへ延長する。
 幾何側の開性には、unimodularな格子標識の十個の独立な延長条件を用いる。
 豊富標識からquasi-ellipticをEuler数で除外し、Tateの局所正規形を
 基本線束の有限jetで大域化することで、全標数の幾何学的点の実現を証明する。
@@ -282,6 +285,12 @@ smallなHodge平坦座標との比較に必要な基礎論は
 定理\ref{thm:ams-absolute-rees}では普遍平滑開集合の点切断を使って、
 二つ以上の基底形式を残した絶対 de Rham 複体へ比較を延長する。
 この延長にも階乗による除算は要らない。
+定理\ref{thm:ams-flat-diagrams}では終対象への射が擬同型である有限半順序集合で、
+関手の二段の巡回分割も同時に指定する。
+定理\ref{thm:ams-flat-pair-bar}で積と対の鎖代表を扱う。
+絶対 de Rham の実際の杯積との二入力の差は原始部分に限られ、
+定理\ref{thm:ams-absolute-cup}により二で消える。
+系\ref{cor:ams-absolute-cup-class}ではこの差を原始三重テンソルの二形式に帰着する。
 
 \paragraph{整数係数の算術的実現.}
 \cite[\S\S5--7]{GSCyclic25}の鎖とホモトピーを出発点とし、
@@ -351,6 +360,11 @@ Todd類の平方根を整係数で仮定しない。
 定理\ref{thm:ams-brauer-period}は重み付き模型と境界解消で座標を合わせ、
 基本周期で指定された乗法群への同型を全素数で同時に与える。
 命題\ref{prop:ams-hasse-products}はそのHasse作用を有限な合成で回収する。
+定理\ref{thm:ams-hasse-arity}で最大入力数の下界も決め、
+定理\ref{thm:ams-hasse-support}では三における四入力の消去の二次補正を含め、
+二と三で必要な部分圏を分類する。
+定理\ref{thm:ams-mf-radical-character}では標数三の一例で
+根基類の持ち上げの一次障害を有限体の冪で記述する。
 定理\ref{thm:ams-height-jets}と命題\ref{prop:ams-height-examples}では
 高さによる層別化\cite{vdGK}について、鏡の開集合を越えて全素数で働く
 六係数の判定と微分公式を与え、標数二・三・五・七で高さ一から六までの
@@ -415,6 +429,8 @@ Tate 対角と制限を使い、固定類の像を構造定数の微分から計
 定理\ref{thm:ams-tate-finite-image}では完全化への偶数次の制限像を
 $TP,TC^-$ について全ての法 $p^n$ で求める。
 混標数への同じ分裂は仮定しない。
+定理\ref{thm:ams-tate-second}では二つの連結射を同じ基底で表し、
+定理\ref{thm:ams-tate-primitive-tc}では完全化前の原始 $TC$ の全次数を記述する。
 
 トーリック鏡の正実周期、$\Gamma$ 格子と消滅サイクル、熱帯的な体積漸近には
 \cite[Theorems~5.7, 6.9--6.10, \S6.6]{IritaniPeriods}、
@@ -485,6 +501,11 @@ Hochschild作用から標構と閉変数を同時に決める。
 \cite[Theorems~1.11--1.12]{ASRatio} とは別に、
 原点の内部性と列の生成性の下で、内部格子点に対応する
 定数項の恒等式を用いて各補正因子の整性を判定する。
+全てのブロックが一文字ならば、次元の制限も外せる。
+関係錐の格子点母関数の既知の分母表示
+\cite{BeckHaaseSottile,DuprazMonin}を用い、
+定理\ref{thm:ams-singleton-rays}は特別な変数を原始射線で有限判定し、
+定理\ref{thm:ams-singleton-limits}は一般の対数の傾きが零か一であることを示す。
 
 補題\ref{lem:ams-gp-weierstrass-bridge}と
 系\ref{cor:ams-integral-modular-evaluation}は、閉変形座標の具体化を通じて
@@ -630,7 +651,11 @@ $(1,2,3,4,7)$の次数制約と七次先頭係数の非零性を保つ。
 $H_{30}$豊富な固定標識付きK3の全体へ強める。
 Tate算法・一般Weierstrass構成・極小正則模型の一意性は既知の入力であり、
 その具体化と既存の開埋込みを組み合わせて、非被約・混標数基底にも同値を得る。
-別のchamberやnefにとどまる標識、非Noether基底への内在的定義の拡張は含めない。
+定理\ref{thm:ams-arbitrary-marked}では普遍双加群の随伴を移し、
+全可換環上で標識を保つ射を復元する。これは個々の圏同値の近似を要しない。
+定理\ref{thm:ams-grid-fibres}では番号も CY 類も入力せず、
+幾何ファイバーの二項積から矩形の標識を取り戻す。
+別のchamberやnefにとどまる標識は含めない。
 strictly cyclicな整数最小模型、非切断のderived moduli、
 次数付きliftを指定しない継続の一意性、一般の結晶格子の降下と混標数基底でのcyclotomic Frobeniusの比較は未解決である。
 整数上の一般手法は既知のものを使っており、
@@ -3789,6 +3814,23 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-line-power}
 \input{sections/ams-flat-lift}
 \input{sections/ams-absolute-rees}
+\input{sections/ams-marked-arbitrary}
+\input{sections/ams-grid-fibres}
+\input{sections/ams-sign-flag}
+\input{sections/ams-flat-diagrams}
+\input{sections/ams-flat-pair}
+\input{sections/ams-flat-pair-bar}
+\input{sections/ams-absolute-cup}
+\input{sections/ams-hasse-support}
+\input{sections/ams-mf-jets}
+\input{sections/ams-mf-conormal}
+\input{sections/ams-tate-coefficients}
+\input{sections/ams-tate-second}
+\input{sections/ams-tate-second-obstruction}
+\input{sections/ams-tate-primitive-tc}
+\input{sections/ams-singleton-rays}
+\input{sections/ams-singleton-limits}
+\input{sections/ams-singleton-products}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -17164,7 +17206,7 @@ Lemmas~7.10, 7.14, 7.26, 7.28, \S\S7.1--7.2, 7.6, 8--9.
 N. Sheridan, \emph{Formulae in noncommutative Hodge theory},
 \url{https://arxiv.org/abs/1510.03795v3}.
 確認箇所：Theorem~3.32, Corollary~4.13, Definitions~5.1, 5.19,
-Propositions~5.20--5.22, 5.24, 5.34--5.36, Appendix~B.
+Propositions~5.20--5.22, 5.24, 5.34--5.36, Lemma~5.38, Corollary~5.39, Appendix~B.
 
 \bibitem[GS25]{GSCyclic25}
 Sheel Ganatra and Nick Sheridan,
@@ -17180,7 +17222,8 @@ arXiv:2511.01656v1 (2025).
 \url{https://arxiv.org/abs/2511.01656}.
 確認箇所：\S\S1.1--1.5, 2.5--2.9, 4.1--4.4, 4.6--4.8, 5.4--5.6,
 Definitions~1.4, 4.2--4.4, Lemmas~4.12--4.13, 4.17--4.18,
-Theorems~1.12--1.14, 5.8--5.10, (7), (28), Appendix~C.5.
+Theorems~1.12--1.14, 5.8--5.10, (4), (7), (21), (28),
+Definition~2.10, Appendix~C.2, Lemma~C.3, Appendix~C.5.
 
 \bibitem[Ant18]{AntieauCyclic}
 Benjamin Antieau,
@@ -17237,7 +17280,7 @@ Jordan Rizov,
 \emph{Moduli stacks of polarized K3 surfaces in mixed characteristic},
 Serdica Mathematical Journal \textbf{32} (2006), 131--178.
 \url{https://arxiv.org/abs/math/0506120v2}.
-確認箇所：Theorems~3.1.1, 4.3.3。
+確認箇所：Notations, Definition~1.1.5, Theorems~3.1.1, 4.3.3。
 偏極次数を逆転した滑らかさのProposition~4.3.11を標数二へ適用せず、
 本稿ではunimodularな格子の線束延長条件から滑らかさを直接示す。
 
@@ -17723,7 +17766,8 @@ B.~Bhatt, M.~Morrow and P.~Scholze,
 Publ. Math. Inst. Hautes \'Etudes Sci. 129 (2019), 199--310,
 \url{https://arxiv.org/abs/1802.03261v2}.
 参照箇所は Theorems~1.12, 1.17, Lemmas~4.28, 4.30, Proposition~4.31,
-Propositions~5.15, 6.2--6.3, Theorem~7.2, Definition~8.9, Proposition~8.12,
+Propositions~5.15, 6.2--6.3, Theorem~7.2, Proposition~8.4 の証明,
+Definition~8.9, Proposition~8.12,
 Theorems~8.14, 8.17, Remark~8.15, \S8.3, Variants~4.33, 4.35,
 Propositions~7.16, 8.7, 8.20, \S8.2 (4)--(5), Lemma~8.19, Theorem~7.15,
 Proposition~7.17, \S8.1.
@@ -17790,7 +17834,9 @@ arXiv:math/0409190v2 (2005).
 Nick Sheridan, \emph{On the homological mirror symmetry conjecture for pairs of pants},
 J. Differential Geom. \textbf{89} (2011), 271--367,
 \href{https://arxiv.org/abs/1012.3238v3}{arXiv:1012.3238v3}.
-確認箇所：Corollary~2.11, Remark~4.7, \S4.7, Propositions~5.5, 5.13.
+確認箇所：Lemma~2.10, Corollary~2.11, Remark~4.7, \S4.7, Proposition~4.8,
+Definitions~5.2, 5.5--5.8, Propositions~5.1, 5.4--5.5, 5.10--5.11, 5.13,
+Corollary~5.2, Lemmas~5.8--5.9, Remarks~5.4--5.5.
 
 \bibitem[Eb19]{EbelingBases}
 W. Ebeling, \emph{Distinguished bases and monodromy of complex hypersurface singularities},
@@ -17822,7 +17868,7 @@ Andrew J. Blumberg, David Gepner and Gon\c{c}alo Tabuada,
 Dustin Clausen, Akhil Mathew and Matthew Morrow,
 \emph{$K$-theory and topological cyclic homology of henselian pairs},
 \url{https://arxiv.org/abs/1803.10897v2}.
-参照箇所は Definition~2.24、(9)、Corollary~6.9。
+参照箇所は Definition~2.24、(9)、Proposition~2.26 の証明、(12)、Corollary~6.9。
 \bibitem[Xin04]{XinGessel}
 Guoce Xin,
 \emph{Counting lattice paths by Gessel pairs},
@@ -17834,5 +17880,17 @@ V.~A. Dolgushev, D.~E. Tamarkin and B.~L. Tsygan,
 \emph{Noncommutative calculus and the Gauss--Manin connection},
 \url{https://arxiv.org/abs/0902.2202v2}.
 参照箇所は \S5, Proposition~2。
+\bibitem[BHS08]{BeckHaaseSottile}
+Matthias Beck, Christian Haase and Frank Sottile,
+\emph{Formulas of Brion, Lawrence, and Varchenko on rational generating functions for cones},
+arXiv:math/0506466v4 (2008).
+\url{https://arxiv.org/abs/math/0506466v4}.
+確認箇所：Theorem~7、Lemma~8 の証明。錐の格子点母関数と二項式の積。
+\bibitem[DM26]{DuprazMonin}
+Matthew Dupraz and Leonid Monin,
+\emph{Projected Brion's theorem},
+arXiv:2610.38674v1 (2026).
+\url{https://arxiv.org/abs/2610.38674v1}.
+確認箇所：Lemma~2.6。後退錐の端射線による分母。
 \end{thebibliography}
 \end{document}

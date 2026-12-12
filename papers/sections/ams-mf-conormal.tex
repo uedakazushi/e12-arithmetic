@@ -1,0 +1,142 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{標数三の余法空間と全ての根基類の座標}
+\label{subsec:ams-mf-conormal}
+
+$W_{0,0}$での二十一係数空間の標数三の完備局所環を$R_0$、
+極大イデアルを$\mathfrak m$とする。定理\ref{thm:ams-height-jets}で
+$W'$として$W$の係数変形をそのまま使い、形式Brauer群の座標は
+$1+tW'/(wxyz)$で定める。$a_j$をその座標の三倍写像の
+次数$3^j$の係数、$I=(a_1,\ldots,a_6)$とする。
+定理\ref{thm:ams-mf-jets}の第$j$曲線に沿って
+次数$n_j$の係数を取る写像を$\ell_j$とする。
+
+\begin{proposition}[高さの座標との比較]\label{prop:ams-mf-conormal}
+$\ell_j$は$I/\mathfrak m I$の線型汎関数となり、
+行を曲線、列を高さの係数の順に取ると
+\[
+             \big(\ell_j([a_l])\big)_{jl}
+                =\operatorname{diag}(2,2,1,2,2,2)
+\]
+となる。各$\delta_i$の持上げ式$b_{\delta_i}$を
+$\ell_2([b_{\delta_i}])$で割ったものを$\beta_i$とすると、
+この分母は非零であり、$\ell_j([\beta_i])=C_{ij}$である。
+従って六つの行列から$[a_j]$を区別できる。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:ams-six-modules}と命題\ref{prop:ams-mf-lift}により、
+各曲線に沿う$I$の像は$(t^{n_j})$である。
+従って$\ell_j$は$\mathfrak m I$を殺す。
+第二曲線で一次障害が非零だから規格化ができる。
+第$j$曲線を$-C_{ij}t^{n_j}g_*$で補正すれば
+$\delta_i$が次数$n_j$まで持ち上がる。
+補正によるこの次数の$b_{\delta_i}$の変化は
+$-C_{ij}\ell_2([b_{\delta_i}])$であり、$C$との比較が従う。
+
+高さ側の計算では曲線の係数を表示通りに整数へ持ち上げ、
+$\Z_3[t]/(t^{n_j+1})$で考える。
+形式群変数をここだけ$T$とし、
+$G(T)=[3](T)$、$\mathcal L(T)=\sum_{m\ge1} B_m T^m/m$と置く。
+定理\ref{thm:ams-height-local}から$G$の全係数は$(3,t^{n_j})$に入る。
+従って$m\ge2$で$G^m/m$は三で割れる。
+実際、$t^{n_j}$を二度使えないので三進付値は少なくとも
+$m-1-v_3(m)\ge1$となる。ゆえに
+$\mathcal L(G)=3\mathcal L(T)$から、全ての$l=1,\ldots,6$について同時に
+\[
+                    a_l=B_{3^l}/3^{l-1}\pmod 3
+\]
+がこの打切りで成り立つ。
+
+$k_l=3^l-1$とし、曲線に加えた各項の使用回数を$t$次数$n_j$まで列挙する。
+$z^2$は$k_l/2$回で、残る$x$指数から$x^7$の回数が決まる。
+残りの項数と$y$指数から$y^3,yw^{28}$の回数も一意である。
+各項の係数を掛けた多項係数の和を$3^l$で還元し、
+$3^{l-1}$で割った結果が表示した対角行列である。
+\end{proof}
+
+\begin{theorem}[根基全体での三乗の反復]\label{thm:ams-mf-radical-character}
+$D=\ker(N\to U)$とする。定理\ref{thm:ams-three-plane}の原点の
+七百五十六本の切断のパラメータを$(t,c)$とし、対応する類を
+$\lambda(t,c)$とする。
+\[
+          \delta(t,c)=\lambda(t,c)-\lambda(t,c+1)
+\]
+は全て$D$に入る。次の値で指定される$\mathbf F_3$線型同型がある。
+\[
+ u:D/3N\xrightarrow{\sim} k,\qquad
+                    u(\delta(t,c))^3=-t^{-1}.
+\]
+一つの共通の$\kappa\in\{1,-1\}$を用いて、全ての$\delta\in D$について
+\begin{equation}\label{eq:ams-mf-radical-character}
+       [b_\delta]=\kappa\sum_{j=1}^6
+                  u(\delta)^{3^{j-1}}[a_j]
+                 \qquad\text{in } I/\mathfrak m I
+\end{equation}
+である。特に$u_i=u(\delta_i)$と書けば、規格化した式には符号が残らず
+\[
+       [\beta_i]=-\sum_{j=1}^6 u_i^{3^{j-1}-3}[a_j],\qquad
+       (u_1,u_2,u_3,u_4,u_5,u_8)=(414,34,513,174,326,374).
+\]
+\end{theorem}
+
+\begin{proof}
+$\gamma$を$x\mapsto\zeta x$とする。切断の多項式に代入すると
+$\gamma^*\delta(t,c)=\delta(\zeta^2t,c)$である。
+まず$\delta_1$から始めて
+$(\gamma^*)^j\delta_1$、$0\le j\le5$を$D/3N$の基底に取り、
+それぞれに$414\,\zeta^{4j}$を対応させる。
+基底であることと値の検算を具体的に述べる。
+定理\ref{thm:ams-three-plane}のGram行列$G$で各$\delta(t,c)$について
+\[
+ v=(-\delta(t,c)\cdot\lambda_j)_j,\qquad m=G^{-1}v
+\]
+を計算する。$v$は三の倍数で$m$は整数列である。
+このうち上の六列の$m\bmod 3$の全ての線型結合を並べると、
+互いに異なる七百二十九列を得る。
+対応する$414\,\zeta^{4j}$の結合も全て異なる。
+この表で七百五十六本の$m$の像を読むと、その三乗と$t$の積は全て負一である。
+\texttt{verify\_e12\_mf\_jets.py}は先に整数座標を求めてから、
+これらの等式を有限体で検算する。特に
+\[
+      u(\gamma^*\delta)=\zeta^4 u(\delta),\qquad
+      u(\mathrm{Fr}\,\delta)=u(\delta)^3
+\]
+が成立する。$\mathrm{Fr}$は切断の係数を三乗する作用である。
+両式とも$\delta(t,c)$で確かめればよい。
+
+前命題の対角成分を$d_j$と書く。
+式\eqref{eq:ams-mf-contact-matrix}の各成分は
+$-d_j u_i^{3^{j-1}-3}$に一致する。
+従って規格化した式が従い、特に$\delta_1$について
+ある$\kappa\in k^\times$で式\eqref{eq:ams-mf-radical-character}が成立する。
+ここで定数を全ての類に共通に取れることを示す。
+
+係数への作用$\Theta$を$W'(x,y,z)\mapsto W'(\zeta x,y,z)$とする。
+標識は境界の交点グラフにより保たれる。
+定理\ref{thm:ams-brauer-period}の\v{C}ech座標でこの曲面間の引戻しは
+形式群変数を$\zeta^{-1}$倍する。実際、分母の$x$だけに$\zeta$が掛かる。
+従って持上げ障害の自然性と三倍写像から
+\[
+ \Theta^*b_{\gamma^*\delta}=\zeta^{-1}b_\delta,\qquad
+ \Theta^*a_j=\zeta^{3^j-1}a_j .
+\]
+従って$[b_\delta]$を$[a_j]$で展開した第$j$係数は、
+$\delta$を$\gamma^*\delta$に替えると
+$\zeta^{-3^j}=(\zeta^4)^{3^{j-1}}$倍となる。
+これで同じ$\kappa$の式が先の基底全体に広がる。
+定理\ref{thm:ams-six-modules}の証明により、
+$\delta\mapsto[b_\delta]$は$D/3N$上で$\mathbf F_3$線型である。
+従って全ての類で式を得る。
+最後に$[a_j]$は$\mathbf F_3$上で定義されており、
+この座標での障害は係数の三乗に関して自然である。
+$\mathrm{Fr}$に対する二式を比較すると$\kappa^3=\kappa$である。
+\end{proof}
+
+具体的に$\{v_i\}$を$\{u_i\}$の$\operatorname{Tr}_{k/\mathbf F_3}$に
+関する双対基底とすれば、逆変換は
+\[
+                 [a_j]=-\sum_i v_i^{3^{j-1}}u_i^3[\beta_i]
+\]
+となる。実際、両基底の三乗の反復を行に並べた二行列は、
+一方の転置と他方の積が単位行列になる。
+これは元の係数空間での余法空間の等式であり、
+形式群の障害級数全体が線型結合で与えられるとは主張しない。

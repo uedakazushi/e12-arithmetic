@@ -1,0 +1,364 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{全ての基底形式での負巡回の積と対}
+\label{subsec:ams-flat-pair}
+
+定理\ref{thm:ams-flat-lift}の超接続を固定したまま二入力を扱う。
+まず普遍十二対象の $C=C^-$ で行う。
+積は $\Perf(Y)$ の導来テンソル積から負巡回ホモロジーに入る積の鎖代表を指す。
+指定した十二対象の集合がテンソル積で閉じているという仮定は置かない。
+対は定理\ref{thm:ams-hp-middle}と同じく評価の負で、第一変数で反線形とする。
+
+\begin{lemma}[二つの座標と積]\label{lem:ams-flat-pair-product}
+定理\ref{thm:ams-horizontal}の水平な座標 $(r,v,s)$ で、
+$HP_0$ の積、単位、自己反転と積分を次で表せる。
+\begin{align*}
+ (r,v,s)\ast(r',v',s')
+    &=(rr',rv'+r'v,rs'+r's-rr'+v\cdot v'),\\
+ \mathbf1&=(1,0,1),\qquad z=(0,0,1),\\
+ \rho(r,v,s)&=(r,-v,s),\qquad \tau(r,v,s)=r+s .
+\end{align*}
+ここで $z$ は点切断の類、$\rho$ は鎖反転と双対の合成、
+$\tau$ は構造射による押出しである。
+$\chi(r,v,s)=(r,v,s-r)$ は通常の de Rham 杯積への
+水平な濾過付き環同型である。対は
+\[
+             b(x,y)=-\tau(\rho(x)\ast y) .
+\]
+\end{lemma}
+\begin{proof}
+補題\ref{lem:ams-hp-two-filtrations}の乗法的な $P$ 濾過を使う。
+この乗法性については\cite[Theorem~1.1, \S3]{AntieauCyclic}も参照。
+$\mathbf1=\operatorname{ch}(\mathcal O_Y)$ の $J_p,J_o$ の値は $1,2$、
+$z$ では $0,1$ である。
+定理\ref{thm:ams-hp-middle}の $V$ は $P^1$ にあり、
+$P^2$ は $z$ が張り、$P^3=0$ である。
+従って $z^2=zV=0$、$v,v'\in V$ に対し
+$v\ast v'=(v\cdot v')z$ である。
+$P^2$ にはより深い部分がないので積に延長の曖昧さはない。
+$x=r\mathbf1+v+(s-r)z$ と展開すれば積と $\chi$ の式を得る。
+$H^0,H^4$ の二つの基底は水平で、$L$ も同じ段で落ちるから
+$\chi$ とその逆は水平で濾過を保つ。
+
+$\tau=J_o$ に対し $b(x,y)=-\tau(\rho(x)\ast y)$ は
+同定理の評価の式である。$\tau(x\ast y)$ の両端の二次行列は
+$\mathbf1,z$ の順で $\left(\begin{smallmatrix}2&1\\1&0\end{smallmatrix}\right)$、
+中間の行列は交点対であり、全体が完全である。
+従って $b(x,y)=v\cdot v'-rs'-r's$ を代入すると $\rho$ の式が一意に従う。
+\end{proof}
+
+特に Mukai 座標からそのまま通常の杯積に移すと
+$\mathbf1$ の像の二乗は $(1,0,2)$ で、像 $(1,0,1)$ と異なる。
+この差は標数二でも消えない。以下で相対 de Rham の環と比較するときは
+$\chi$ を入れる。
+
+$\mathcal R,J,\delta$ は \S\ref{subsec:ams-flat-lift} の記号とする。
+$\mathcal R$ の対合 $\sigma$ を
+\[
+  \sigma(a)=a\ (a\in S),\qquad \sigma(u)=-u,\qquad
+  \sigma(\theta_i)=-\theta_i
+\]
+で定める。$\sigma\delta=\delta\sigma$ である。
+$\overline C$ は $\sigma$ で係数を引き戻した複体を表す。
+$\overline{ax}=\sigma(a)\overline x$ の記法を使い、
+テンソル積は $\mathcal R$ 上で $u$ 進完備化する。
+写像のテンソル積は Koszul 符号を含む。
+形式次数零では $\sigma$ を $S[[u]]$ に制限して使う。
+
+\begin{proposition}\label{prop:ams-flat-pair-rees}
+$\mathscr H=\mathcal R\otimes_{S[[u]]}\mathcal H$ を
+系\ref{cor:ams-horizontal-complex}の有限模型の拡大とし、
+微分を $u\nabla$ とする。
+補題\ref{lem:ams-flat-pair-product}の積と単位は $\mathscr H$ 上の
+可換微分付き代数を与える。
+$\rho\colon\overline{\mathscr H}\to\mathscr H$ は代数の同型で
+$\rho\overline\rho=1$、$\tau\colon\mathscr H\to\mathcal R$ は鎖写像となり、
+\[
+ B_H(\overline x,y)=-\tau(\rho(\overline x)\ast y)
+\]
+は高次留数対に対応する完全な鎖の対である。
+\end{proposition}
+\begin{proof}
+まず形式次数零で、$\mathcal H^{-2j}=u^{-j}L^j$ と書く。
+$\ast$ は $L^j L^k\subset L^{j+k}$ を満たす。
+これは $\chi$ を通じて各 de Rham 次数で Hodge 濾過の乗法性となる。
+$\rho$ は $u^{-j}x$ を $(-1)^j u^{-j}\rho(x)$ に送り、
+$\tau(L^j)=0$ が $j>0$ で成り立つ。
+従って全て負巡回の加群に制限する。
+$u$ の指数を戻すときの第一変数の $(-1)^j$ が
+系\ref{cor:ams-horizontal-complex}の対の符号である。
+完全性は $u=0$ で両端の単模な対と
+Serre 双対による互いに双対な Hodge 商の対を使い、
+有限射影性により $u$ 進に持ち上げればよい。
+
+積の Leibniz 則は両端の水平性と中間の交点対の水平性から従う。
+$\rho$ の式では $u$ と $\theta_i$ の二つの符号が相殺するので
+$\rho$ は全体の微分と可換である。$\tau$ は水平な二成分の和である。
+いずれも周期化の後に確かめてよい。もとの有限模型は $u$ 無捩れだからである。
+\end{proof}
+
+\paragraph{二入力の持上げ.}
+超接続を入れた後の強い収縮を $i,p,h$ とし、$e=ip$ と置く。
+$\partial$ は写像の複体の微分を表す。
+次の補題では入力 $X$ を $C\otimes C$ または $\overline C\otimes C$、
+出力 $Y$ を $C$ または $\mathcal R$ とする。拡大済みの $C$ にも同じ記号を使う。
+$\mathcal R$ 自身の収縮は恒等とする。
+二つの入力を $C_1,C_2$ と書き、それぞれの収縮に添字を付けると
+\[
+ i_X=i_1\otimes i_2,\qquad p_X=p_1\otimes p_2,\qquad
+ h_X=h_1\otimes1+e_1\otimes h_2
+\]
+はテンソル積の微分に対する強い収縮である。
+実際、$\partial h_X=(1-e_1)\otimes1+e_1\otimes(1-e_2)$ であり、
+$h_1e_1=e_1h_1=0$ から $h_X^2=0$ となる。
+反転した因子には反転した収縮を使う。
+
+\begin{lemma}\label{lem:ams-flat-pair-lift}
+$X,Y$ の有限模型間の水平な次数零の写像の拡大を $a$ とする。
+$\Phi_0\colon X\to Y$ は $\mathcal R$ 線形鎖写像で、
+$p_Y\Phi_0 i_X=a$ とする。
+$J$ を法として同じ写像をコホモロジー上で誘導する鎖代表 $f$ を任意に取る。
+$J^2$ を法として閉じる
+\[
+                      V=f-\sum_i\theta_i K_i
+\]
+は常に取れる。これを一つ指定すると
+\begin{align*}
+ W&=V-\Phi_0,\qquad Z=h_Y W+i_Yp_Y W h_X,\\
+                     \Phi&=\Phi_0+\partial Z
+\end{align*}
+は $V$ を全形式次数に延ばした鎖写像となる。
+$V$ の $J^2$ 以降は上式で計算する前に任意に補ってよい。
+\end{lemma}
+\begin{proof}
+法 $J$ での微分を $d$、対応する写像複体の微分を $\partial_d$ とする。
+入力と出力の一次の接続を $T_{X,i},T_{Y,i}$ と書けば、
+$E_i=fT_{X,i}-T_{Y,i}f$ は係数線形で閉じ、有限模型の上では零を誘導する。
+従って法 $J$ の収縮を使い
+\[
+       K_i=h_Y E_i+i_Yp_Y E_i h_X,\qquad
+       \partial_d K_i=E_i
+\]
+とできる。これが $V$ の閉性の一次の条件である。
+例えば $\overline C\otimes C$ の場合の第一因子の作用は
+$\overline x\mapsto-\overline{T_i x}$ である。
+実際、$\sigma$ は $\theta_i$ の符号も変える。
+この場合の $E_i$ は二変数で
+\[
+          -f(\overline{T_i x},y)+f(\overline x,T_i y)
+                          -uD_i(f(\overline x,y))
+\]
+となる。比較のため第二変数を反線形にすれば
+\cite[Lemma~5.38, Corollary~5.39]{SheridanFormulae}の符号になる。
+ここでは同文献の体上の公式を整係数へ拡張する仮定は要らない。
+
+一般の指定値について、$p_Y W i_X$ は法 $J$ で零であり、
+一次項の係数も偶数次だけの加群間の奇写像なので零である。
+従って $\partial W=0\bmod J^2$ と二つの収縮の等式から
+$\partial Z=W\bmod J^2$ を得る。$\partial^2=0$ により結論が従う。
+\end{proof}
+
+\begin{theorem}[語上の積と高次留数対]\label{thm:ams-flat-pair}
+普遍十二対象の負巡回の語に、定理\ref{thm:ams-flat-lift}の
+全ての一次の作用素を変えずに、単位的可換な積 $m_0$ と
+水平な対 $B_0$ を鎖上で取れる。
+有限模型への収縮の包含と射影は単位と積を保つ。
+$\varrho_0\colon\overline C\to C$ を単位を保つ代数写像として取れて、
+\[
+ \varrho_0\overline{\varrho_0}=e,\qquad
+ B_0(\overline x\,\overline y,z)=
+              B_0(\overline x,m_0(\varrho_0(\overline y),z))
+\]
+が成立する。対は鎖ホモトピーの意味で完全である。
+積または対の鎖代表と一次ホモトピーを別に指定する場合も、
+補題\ref{lem:ams-flat-pair-lift}の条件で全形式次数へ延ばせる。
+\end{theorem}
+\begin{proof}
+$\alpha\colon\mathscr H\to\mathcal R$ を階数 $r$ による水平な増大写像とする。
+$C=i\mathscr H\oplus\ker p$ で第二項の積を零とし、
+第一項を $\alpha$ 経由で第二項に作用させる。すなわち
+\[
+ m_0(x,y)=i(p x\ast p y)+\alpha(p x)(1-e)y
+                               +((1-e)x)\alpha(p y).
+\]
+最後は可換な微分付き係数環の右作用である。
+これは平方零拡大の積だから結合的かつ次数付き可換で、
+単位は $i\mathbf1$ である。各因子が鎖写像なので Leibniz 則を満たす。
+$\varrho_0=i\rho\overline p$、$B_0=B_H(\overline p\otimes p)$ と取れば、
+全ての等式は有限模型の等式に帰着する。
+連続双対にも収縮を移せるので、$B_0$ から双対への写像は
+命題\ref{prop:ams-flat-pair-rees}により鎖ホモトピー同値である。
+最後の主張は $\Phi_0=m_0,B_0$ として前補題を使う。
+\end{proof}
+
+ここで語の上に入れた積は分裂に依存する。
+ホモロジー上のテンソル積を実現し、同じ積を誘導する既存の鎖代表との間に
+明示的なホモトピーを与えた。任意の係数環上での標準的な
+高次可換構造や絶対巡回鎖上の自然な積との同一視は含めない。
+
+\begin{proposition}[福谷側の二列による積の検出]\label{prop:ams-flat-pair-columns}
+定理\ref{thm:ams-horizontal-oc-words}の条件で、指定同値を通して
+テンソル積を負巡回ホモロジーに移す。
+$H(Q_{\mathrm h})$ の座標 $H_A[[u]][2]$ を使う。
+命題\ref{prop:ams-primitive-k-classes}の $o,p$ に対応する
+二つの Chern 類の像を $O,P$ と置く。
+これらは $\Lambda_X=M_X^\perp$ の整数ベクトルである。
+$W^2=\langle O,P\rangle^\perp\subset H^2(X,\Z)$ を
+通常の交点対で定める。次の式が全ての積を与える。
+\[
+\begin{gathered}
+ O\ast x=x,\qquad 1_X\ast[\mathrm{pt}]=P,\qquad
+ v\ast w=-(v,w)P\quad(v,w\in W^2),\\
+ P\ast P=P\ast v=P\ast 1_X=P\ast[\mathrm{pt}]=0,\\
+ 1_X\ast 1_X=[\mathrm{pt}]\ast[\mathrm{pt}]
+        =v\ast1_X=v\ast[\mathrm{pt}]=0 .
+\end{gathered}
+\]
+この表は $uD_\lambda-N_\lambda$ に対して水平であり、
+定理\ref{thm:ams-flat-pair}と同じ構成で全基底形式を含めて
+福谷側の語へ持ち上がる。
+命題\ref{prop:ams-oc-block}の水平等長同型が両側の積を保つための
+必要十分条件は $gO_1=O_2,\ gP_1=P_2$ である。
+\end{proposition}
+\begin{proof}
+$o,p$ は十二標識の整数線形結合だから
+$O,P$ は $U^0_\gamma$ の同じ結合である。
+評価の負による二次行列は
+$\left(\begin{smallmatrix}-2&-1\\-1&0\end{smallmatrix}\right)$
+である。従ってこの平面は直和因子であり、
+$u1_X,W^2,u^{-1}[\mathrm{pt}]$ が周期次数零でその直交補を張る。
+補題\ref{lem:ams-flat-pair-product}で中間の二元の積は
+対の値に点切断の類を掛けたものである。
+$u1_X,u^{-1}[\mathrm{pt}]$ の対は片方の $u$ の反転を含めて $1$、
+$W^2$ 上では交点対の負である。
+これで表を得る。積そのものは両変数で $u$ 線形だから、
+次数を戻すときに追加の符号はない。
+$O,P$ は $H^2(X)$ 上の類であり、
+$1_X,[\mathrm{pt}]$ とそれぞれ異なる。
+
+$l=l_\lambda$ は $W^2$ に属する。
+$N_\lambda$ は $1_X$ を $l$、$v$ を $(l,v)[\mathrm{pt}]$ に送り、
+$O,P,[\mathrm{pt}]$ を殺す。
+特に $1_X\ast v=0$ の Leibniz 則は
+$-(l,v)P+(l,v)P=0$ であり、他の組は表から直ちに従う。
+この水平な環の増大写像は $O$ 成分である。
+反転は $O,P,1_X,[\mathrm{pt}]$ を固定し、$W^2$ を負にする
+$\sigma$ 半線形な写像である。$\tau$ は $O,P$ に $2,1$、
+残りに零を与える。従って $B_H$ は第一変数を反転した
+$-\int_X$ の対である。定理\ref{thm:ams-integral-negative}の
+第二変数を反転する表示へは、値に $\sigma$ を施せば移れる。
+これらの式により同じ鎖上の構成が使える。
+
+最後に、全単射で積を保てば単位 $O$ を保つ。
+$1_X,[\mathrm{pt}]$ の像は共通符号 $a$ 倍で $a^2=1$ だから、
+その積 $P$ も保つ。逆は直交補の保存と表による。
+\end{proof}
+
+なお $[2]$ の移動を外して通常の $X$ の杯積を使うと、
+$N_\lambda(1_X)=l_\lambda$ のため導分の条件を満たさない。
+実際、単位の二乗に Leibniz 則を適用すると
+$l_\lambda=2l_\lambda$ が必要となる。
+従って $l_\lambda\ne0$ なら通常の杯積を固定したまま
+この接続に水平な積を鎖ホモトピーまで構成することもできない。
+この障害はコホモロジー上で既に検出される。
+
+\begin{theorem}[八つの単位による乗法性の検査]\label{thm:ams-flat-pair-eight}
+命題\ref{prop:ams-oc-block}の条件で、四十二の指定 lift の
+単位の Hochschild 類から選んだ像だけを使い、
+移した積を保つかどうかを判定する。この検査に必要な最小個数は八である。
+具体的には
+\[
+               J=\{2,4,5,9,10,11,15,21\}
+\]
+で足りる。最小性は一つの模型で $a=1$ の球面ツイストの語だけに
+制限しても成立する。混合複体上の作用全体を決める
+定理\ref{thm:ams-oc-detector}の十個とは検査する性質が異なる。
+\end{theorem}
+\begin{proof}
+指定 lift $L_j$ の単位類の像を $v_j$ と書く。
+補題\ref{lem:ams-oc-central-two}の通り、負巡回での対応する類の像も
+$u$ の補正を持たず同じ $v_j$ である。共通の符号の規格化は
+$O,P$ と全ての $v_j$ に同時に行う。
+式\eqref{eq:ams-twelve-k-window}と命題\ref{prop:ams-primitive-k-classes}の
+$W_*$ の第一列および逆行列の第二列により、
+\[
+ \begin{aligned}
+ O&=U^0_{11}=-v_{21},\\
+ P&=-U^0_{21}+U^0_{41}+U^0_{51}+U^0_{22}+U^0_{32}-U^0_{52}-U^0_{62}\\
+  &=v_2-v_4-v_5-2v_9-2v_{10}-v_{11}-v_{15}-v_{21}.
+ \end{aligned}
+\]
+ここでは十二標識の像を二つの添字で、四十二の像を一つの添字で書いた。
+従って $J$ で二列の像が決まる。
+
+下界の有限計算を記す。$\chi$ の四十二次行列 $R$ は
+$t^{42}=1$ とした $(1-t)(1-t^6)(1-t^{14})(1-t^{21})$ の係数を
+差 $j-i$ で読んだものである。
+最初の十二個の主小行列を $R_0$ として
+$V=R_0^{-1}R_{\{1,\ldots,12\},*}$ を取る。
+これは最初の十二個の基底での列であり、$v_{j+21}=-v_j$ である。
+$Y$ を上の二列 $O,P$ の行列とする。
+前半の二十一列から選んだ $k$ 列 $V_I$ について、
+\[
+    \operatorname{rank}_{\Q}V_I=
+       \operatorname{rank}_{\Q}[\,V_I\mid Y\,]=k
+\]
+となる集合数は $1\le k\le7$ で全て零、$k=8$ で $21$ である。
+この整数行列の検算は
+\texttt{scripts/verify\_e12\_flat\_pair.py} で再現できる。
+従って七個以下のどの選択でも、従属な列を除いた後の有理包を $L$ とすれば
+$y\in\{O,P\}$ で $y\notin L$ となるものがある。
+
+$L$ を点ごとに固定し $y$ を動かす整等長変換を作る。
+$B=-\chi$ とし $N=L^\perp$ と置く。
+$\dim N\ge5$ で、$y$ は $N$ 上の非零の線形汎関数を与える。
+$N$ が退化していれば根基の原始元 $h$ を取る。
+$B(h,y)\ne0$ なら $N$ の中で $h$ と独立な整元 $w$ を、
+そうでなければ $B(w,y)\ne0$ となる整元を取る。
+すると
+\[
+ t(h,w)x=x-B(w,x)h+B(h,x)\bigl(w-B(w,w)h/2\bigr)
+\]
+は $L$ を固定し、$y$ を動かす。偶格子なのでこれは整であり、
+$w$ を実数倍して恒等まで動く。
+
+$N$ が非退化なら、選んだ独立な列を九個まで延長して
+定理\ref{thm:ams-oc-detector}の指数計算を使うと、
+$L$ の正指数は高々一である。従って $N$ は不定である。
+有理等方元があれば $B(h,y)\ne0$ となる原始等方元 $h$ を取れる。
+実際、非退化な有理双曲平面の基底を $h_1,h_2$、
+$B(h_1,h_2)=1$ とすると、その直交補の各 $z$ に対し
+$h_1+z-B(z,z)h_2/2$ も等方なので、等方元が全体を張る。
+$N\cap h^\perp$ の $h$ と独立な整元 $w$ を取り、同じ変換を使う。
+有理等方元がなければ、$N$ 内で $B(x,y)\ne0$ となる正の整元 $x$ と
+それに直交する負の整元を選ぶ。これは実数の開条件と有理点の稠密性による。
+同定理の Pell 方程式の構成をこの二平面に適用し、
+指数を法として恒等になる正冪を取れば、整格子全体に作用する。
+この変換は二平面上に非零の固定ベクトルを持たないので $y$ を動かす。
+
+いずれも $SO^+(\Lambda_X)$ の元であり、
+定理\ref{thm:ams-root-twists}で実際のツイストの語で実現される。
+選んだ像は恒等と同じだが、
+命題\ref{prop:ams-flat-pair-columns}により積を保たない。これで下界を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:ams-flat-pair-edge}
+命題\ref{prop:ams-flat-pair-columns}の比較の辺に
+定理\ref{thm:ams-flat-lift}の仮定を課し、その証明の $U_f$ を使う。
+この写像が超接続上で積を鎖ホモトピーまで保つ必要十分条件も
+$gO_1=O_2,\ gP_1=P_2$ である。このとき対も鎖ホモトピーまで保つ。
+\end{corollary}
+\begin{proof}
+必要性は法 $J$ でコホモロジーを取って従う。逆に二列が保たれるなら
+有限模型では積と対が保たれるから、
+$F=i'H(f)p$ は定理\ref{thm:ams-flat-pair}の積と対を厳密に保つ。
+$U=U_f=F+\partial Z_f$ と書くと
+\begin{align*}
+ m'_0(U\otimes U)-U m_0
+ &=\partial\bigl(m'_0(Z_f\otimes U+F\otimes Z_f)-Z_f m_0\bigr),\\
+ B'_0(\overline U\otimes U)-B_0
+ &=\partial\bigl(B'_0(\overline{Z_f}\otimes U+
+                                \overline F\otimes Z_f)\bigr).
+\end{align*}
+鎖代表を補題\ref{lem:ams-flat-pair-lift}のように境界だけ変えれば、その原像を同じように
+$U$ で前合成または後合成して加減すればよい。
+\end{proof}

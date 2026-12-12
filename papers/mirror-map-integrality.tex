@@ -29,6 +29,7 @@ Adolphson--Sperber の完全交叉に対する予想も得る。
 負の閉路がある場合、素数を固定しても、切断ごとの最小冪の付値の桁数に対する
 増大率として零と一の間の任意の有理数を実現する。
 一次元では任意のブロック分けで負の閉路を許して有理関数の整冪を有限判定する。
+一文字ブロックのみなら任意次元で特別な変数の最小冪を関係錐の端射線から決定する。
 十分大きい素数では以後の分母の増大も決定する。
 特別な変数すべての整性から、生成格子での Fano 条件と
 非零の列を持つブロックの指数 $-1$ が従う。
@@ -92,6 +93,11 @@ Cartier 作用素の反復で定数項零の成分に付値を一つずつ得る
 負の関係成分を含む対数にも同じ判定を適用できる。
 系\ref{cor:ams-as-exponents}は Adolphson--Sperber の特別な負指数を変えたときの逆を与える。
 \cite[Theorem~4.1]{ASZero}のパラメータ零との関係は末尾に説明する。
+全てのブロックが一文字ならば、次元の制限も外せる。
+関係錐の格子点母関数の既知の分母表示
+\cite{BeckHaaseSottile,DuprazMonin}を用い、
+定理\ref{thm:ams-singleton-rays}は特別な変数を原始射線で有限判定し、
+定理\ref{thm:ams-singleton-limits}は一般の対数の傾きが零か一であることを示す。
 
 対数の非負性について、\cite[Theorem~1.14]{BleauSheridan}は
 関係格子の階数一を扱う。
@@ -111,6 +117,9 @@ Cartier 作用素の反復で定数項零の成分に付値を一つずつ得る
 \input{sections/ams-rational-slopes}
 \input{sections/ams-singleton-decision}
 \input{sections/ams-line-power}
+\input{sections/ams-singleton-rays}
+\input{sections/ams-singleton-limits}
+\input{sections/ams-singleton-products}
 
 \section{一つの辺での補正}
 $E_{12}$ の一ブロックの例は $(j-1,-1,-1)$ ($0\le j\le7$)、
@@ -149,5 +158,17 @@ Guoce Xin,
 arXiv:math/0409238v1 (2004).
 \url{https://arxiv.org/abs/math/0409238v1}.
 確認箇所：\S2, Lemma~2.3。形式的 Laurent 級数の因数分解。
+\bibitem[BHS08]{BeckHaaseSottile}
+Matthias Beck, Christian Haase and Frank Sottile,
+\emph{Formulas of Brion, Lawrence, and Varchenko on rational generating functions for cones},
+arXiv:math/0506466v4 (2008).
+\url{https://arxiv.org/abs/math/0506466v4}.
+確認箇所：Theorem~7、Lemma~8 の証明。錐の格子点母関数と二項式の積。
+\bibitem[DM26]{DuprazMonin}
+Matthew Dupraz and Leonid Monin,
+\emph{Projected Brion's theorem},
+arXiv:2610.38674v1 (2026).
+\url{https://arxiv.org/abs/2610.38674v1}.
+確認箇所：Lemma~2.6。後退錐の端射線による分母。
 \end{thebibliography}
 \end{document}
