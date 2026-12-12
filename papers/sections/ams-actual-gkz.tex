@@ -1,0 +1,165 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{原始周期の対数項と超幾何級数の係数}
+\label{subsec:ams-actual-gkz}
+
+$\mathbf b=(b_p)_{p\in P}$ の整数指数 $v$ に対し
+$|v|=\sum_p v_p$ と書く。負の成分も許すので、
+$|v|$ は一般には非負とは限らない。積の単項式の係数に関する
+微分を使うため、まず実際の周期の展開に現れる指数を制限する。
+
+\begin{lemma}[総次数を第一変数とする座標]\label{lem:ams-gkz-chart}
+一つのMPCS細分の正の高さの開錐を $\mathcal C$ とする。
+$\Z^P$ の基底 $\lambda_1,\ldots,\lambda_{13}$ を
+\[
+ \lambda_1=\mathbf1,\qquad \lambda_j\in\mathcal C\quad (j\ge2)
+\]
+と取れる。この基底の正の線型結合の錐は、$\mathcal C$ 内で
+あらかじめ指定した空でない開部分と交わるように取れる。
+\[
+ b_p=\prod_{j=1}^{13}T_j^{\lambda_{j,p}},\qquad
+ 0<|T_j|<\delta
+\]
+とすると、十分小さな $\delta>0$ に対して族は滑らかであり、
+$\mathbf b^v$ の $T_1$ 指数は $|v|$ である。
+\end{lemma}
+\begin{proof}
+$\mathbf1\in\overline{\mathcal C}$ である。実際、各三角形を含む元の
+facet の支持形式は三頂点で値一を取り、全点で一以下である。
+従って高さの支持不等式を弱くしたものを満たす。
+指定した開部分を正のスカラー倍で広げ、その中の整点 $h$ を取る。
+$\Z^P/\Z\mathbf1$ で $h$ の像は非零であり、原始元の正の整数倍である。
+この原始元を商格子の基底に延長し、その第二元の持ち上げを $d$ とする。
+十分大きな $n$ に対し $\lambda_2=nh+d$ はこの開錐内にあり、
+商格子での像は原始的である。
+改めてこの像を基底に延長し、残りの基底の持ち上げに
+$\lambda_2$ の十分大きな整数倍を足せばよい。
+$\lambda_2$ に他のベクトルの微小な正の倍を加え、必要なら全体を
+正に拡大縮小すれば、指定した開部分に入る。
+
+定理\ref{thm:ams-full-monomial-open}の証明で、鏡写像を入れる前の
+判別式の最低項から他の項への指数差は $\lambda_j$ ($j\ge2$)
+に関して正、$\lambda_1$ に関して非負である。
+従って最低項で割ると定数項一の多項式となり、
+原点近くで零点を持たない。最後の指数の主張は定義による。
+\end{proof}
+
+\begin{proposition}[実際の周期によるGKZ係数の決定]\label{prop:ams-actual-gkz}
+前補題の座標で定理\ref{prop:ams-betti-tube}を適用する。
+$Z=B\mathcal Z$ と書き、$\xi\in L_{\mathrm B}$ に対応する $u\in K$ に対し
+\[
+ H_u=(\xi,BH(T))=2\pi i(\xi,Z)-\log(\mathbf b^u)
+\]
+と置く。対数は上の被覆で $\sum_p u_p\log b_p$ と取る。
+すると \cite[\S1.1]{GHHPS} の記号で
+\begin{equation}\label{eq:ams-actual-gkz}
+ \tau H_u=\sum_p u_p(\tau_p+\gamma_p),\qquad
+ \exp\bigl(2\pi i(\xi,Z)\bigr)
+   =\mathbf b^u\prod_p\phi_p(\mathbf b)^{u_p}.
+\end{equation}
+この対数項と定数項零の条件の下で補正級数は一意である。
+\end{proposition}
+\begin{proof}
+定理\ref{prop:ams-betti-tube}により $H_u$ は $T$ の収束冪級数で、
+定数項は零である。前補題で変数変換はトーラス同型なので、
+$T$ の各単項式は一意に $\mathbf b^v$ と書ける。
+特に $\tau H_u$ の指数 $v$ は必ず $|v|\ge0$ を満たす。
+$T_1$ として総次数の方向を含めたのはこのためである。
+
+次に周期に対する微分方程式を導く。
+境界の十曲線の和集合を $D_\infty$ と書く。
+$H_2(Y,\Z)\to H_2(Y,Y\setminus D_\infty;\Z)$ は
+各成分との交点数を取る写像である。
+実際、境界の交点は実余次元四なので、二次の相対鎖とその間の
+三次の鎖を横断的にして交点を避け、残った各成分の法束の
+Thom同型を用いればよい。従って原始類は全て
+$Y\setminus D_\infty=\{w=1,\ \mathcal F=0\}$ の二サイクルで表せる。
+
+$M_0=xyz$、$M_p=(x,y,z)^{m_p+(1,1,1)}$ とし、
+\[
+ F_s=s_0 M_0+\sum_p s_p M_p,\qquad b_p=-s_p/s_0
+\]
+と置く。$s_0=-1$ の近くで
+\[
+ I(s)=(-s_0)^{-1}\bigl(\tau(\mathbf b)\log(\mathbf b^u)
+                                  +\tau(\mathbf b)H_u(\mathbf b)\bigr)
+\]
+は $dx\wedge dy\wedge dz/F_s$ の留数の周期の定数倍である。
+実際、$\xi$ と $\mathbf v(Z)$ との対は $(\xi,Z)$ であり、
+$F_s=(-s_0)\mathcal F$ である。
+アフィンな二サイクルの法方向の小円を取れば、留数積分は
+この三形式の管上の積分の $1/(2\pi i)$ 倍である。
+基点の近くではコンパクトな管を固定して微分できる。
+実際、台の近傍で超曲面を滑らかに同位で動かせば管も動き、
+十分小さな変化では新しい超曲面の補集合内で元の管と同じホモロジー類を持つ。
+移した二サイクルは固有な族でも元の類の平行移動になる。
+従ってアフィン族全体の固有性は不要である。
+
+$\theta_p=s_p\partial_{s_p}$ とする。
+全係数の同時拡大縮小と $x,y,z$ の座標倍率から
+\[
+ (\theta_0+\sum_p\theta_p)I=-I,\qquad
+ \sum_p m_p\theta_p I=0.
+\]
+後者では分子の Jacobian と積の単項式の倍率が相殺する。
+さらに $v\in K$ に対して $v=v^+-v^-$ を正負部分に分け、
+$\widetilde v=(v,-|v|)$ と置けば
+\[
+ \partial_s^{\widetilde v^+}I=\partial_s^{\widetilde v^-}I .
+\]
+両辺で微分総数が等しく、分子に掛かる単項式も等しいからである。
+この計算で微分の多重指数は全て非負であり、
+二サイクル上で $xyz\ne0$ とする必要はない。
+
+第二のEuler方程式で対数項は消え、$\tau H_u$ の指数は $K$ に入る。
+そこで $\tau H_u=\sum_{v\in K}d_v\mathbf b^v$ と書き、
+展開にない項では $d_v=0$ と置く。$d_0=0$ である。
+任意の $v\ne0$、$m=|v|\ge0$ に対して今の方程式は
+\[
+ \partial_{s_P}^{v^+}I=\partial_{s_P}^{v^-}\partial_{s_0}^{m} I
+\]
+となる。微分してから $s_0=-1$ とし、$\mathbf b^{-v^-}$ の係数を取る。
+ここで $s_P=(s_p)_{p\in P}$ である。
+対数を掛けた項は基本周期の方程式により両辺で消えるので、
+残る単価な部分の Laurent 係数だけを比較すればよい。
+単項式変換は unimodular なので、左辺では指数 $v$、
+右辺では指数零だけが寄与する。
+
+$\mathsf h_n=\sum_{j=1}^n 1/j$、$\mathsf h_0=0$ とする。
+左辺は $c_v=[\mathbf b^v]\tau$ として
+\[
+ \Bigl(\prod_p v_p^+!\Bigr)
+ \Bigl(d_v+c_v\sum_p u_p\mathsf h_{v_p^+}\Bigr)
+\]
+である。右辺では $\partial_{s_0}^m$ を
+$(-s_0)^{-1}(\log s_P^u-|u|\log(-s_0))$ に施すと
+$s_0=-1$ で $m!(\log s_P^u+|u|\mathsf h_m)$ となる。
+さらに $r\ge1$ 回の対数の微分が
+$\partial_x^r\log x=(-1)^{r-1}(r-1)!x^{-r}$ であることから、
+\[
+ d_v=
+ \begin{cases}
+ \displaystyle\frac{m!}{\prod_p v_p!}
+       \sum_p u_p(\mathsf h_m-\mathsf h_{v_p})
+            &v\in K_{\ge0},\\[6pt]
+ \displaystyle u_p(-1)^{r-1}\frac{m!(r-1)!}{\prod_{q\ne p}v_q!}
+            &v\in K_p,\quad v_p=-r<0,\\[6pt]
+ 0          &\text{負の成分が二つ以上の場合}
+ \end{cases}
+\]
+を得る。これで係数は全て決まる。
+$K_p$ の元は $p$ を含む元のfacetの支持形式を用いれば
+$|v|\ge0$ を満たす。また非零なら $j\ge2$ に対し
+$\langle\lambda_j,v\rangle>0$ である。
+実際、$p$ のみで等号を取る支持形式を隣接三角形の支持形式の平均で作り、
+$\sum v_q m_q=0$ に適用すればよい。
+従って表示の全項がこの座標の冪級数に属する。
+
+第二の場合の符号は $(-1)^{v_p+1}$ で、
+\cite[\S1.1]{GHHPS} の $\operatorname{comb}_p(v)$ に含まれる。
+同文献v3の付録CのLemma~C.2の表示のようにこの符号をもう一度掛けたり、
+Corollary~C.5の表示のように $\gamma_p$ を省いたりしない。
+例えば $v=\mathbf e_{g_0}-2\mathbf e_{g_1}+\mathbf e_{g_2}$ では
+$|v|=0$、$d_v=-u_{g_1}$ となる。
+以上の係数を足し、$\tau(0)=1$ を使って指数を取れば
+式\eqref{eq:ams-actual-gkz}が従う。
+\end{proof}

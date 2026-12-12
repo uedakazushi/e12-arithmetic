@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-13 / v0.39
+2026-12-13 / v0.40
 
 
 ## 算術的実現を比較する際の留意点
@@ -15,9 +15,13 @@ GS (32) の $k-1$ は (31) に戻すと $u$ を生む。Definition 7.1 と §2.5
 
 [§3.46](papers/sections/ams-hp-middle.tex) の $P$ は Antieau のスキームから来る濾過で、$L$ は $u$ による濾過である。両者を混同すると $F^2$ と $H^0$ の位置を間違える。$P$ は中間部分への写像を作るためだけに使い、核は標識から作る。Keller の加法性、Chen–Tu の相対 mixed 比較、Antieau の逐次商は既知の入力。整数上での切り出しに使った交点切断の $K_0$ 類と十境界類への変換行列は [§3.45](papers/sections/ams-primitive.tex) にある。$H_X^2$ の十二対象の像と鏡の原始階数12は別の直交因子である。
 
-[§3.51](papers/sections/ams-connection-test.tex) では形式的 Novikov 基底から複素閉点を取る必要を除いた。普遍族の各係数を独立に一次変形して調べる。Tu の Theorem 0.1(3) の解析的変形は補正した HKR を使う。次は $\mathcal O(j)$ を含む Čech 模型の比較を一次まで作り、円周同変 trace・反転・$P^1/P^2$ への射が同じ同定を与えるか検証する。接続の自然性を体上で使う箇所は体の微分と構造定数の微分を揃える。$A$ への係数代入が普遍環から単射であるとは仮定できない。
+[§§3.51–3.52](papers/sections/ams-horizontal.tex) で一次判定を解決した。$R=\mathbf C[\varepsilon]/\varepsilon^2$ の一次係数は剰余体に値を取る。絶対圏の文字への作用 $E(x+\varepsilon y)=y$ は二乗零で、$1-TE$ による体上の基底変更から積と語の微分を同時に得る。Mathew 4.4 の入力は相対 smooth proper 性。絶対 HKR は擬同型を要さず、三形式を残して $d\varepsilon$ の項で幾何的微分を読む。標数零の分母は普遍族の有限射影加群上の等式を検出する。Rees 模型の矢は非標準で、全高次整合性の一括の構成は含まない。
+
+[角領域の監査](papers/sections/ams-angular-faces.tex) では、GS v1 §7.2 で角を落とす閉包だと $k=0,t=0$ で必要な一辺が点になる。角を保持するグラフ、$k-1$ へのシフト、共有面の向きを揃えたときの形式的な二重境界の条件を記した。有限検算は実パラメータの符号に限る。具体的な負巡回 OC 全体の水平性とその帰結にはなお GS の接続定理を使う。命題3.172 と定理3.192 の標構には [定理3.224](papers/sections/ams-flat-fourier.tex) の別証があり、対と (29),(30) の通常の語での零次の式だけで足りる。
 
 ### 高さと Frobenius の範囲
+
+[§3.53](papers/sections/ams-height-exceptional.tex) の標数2では六条件を逐次課すと最後の二式が同じ点での二つの導関数になる。標数7では各重複数を七進で走査し、繰上がりの和で枝を除く。第六段は16,428,883項。標数3・5では七次巡回商を使った。標数7では同じ円分表現を仮定できない。
 
 [Huang–Lian–Yau–Yu](https://arxiv.org/abs/1801.01189v1) Theorem 1.2 は滑らかなトーリック周囲空間等での周期切断、[Cao–Elmi–Movasati](https://arxiv.org/abs/2603.03055v2) Conjecture 2 は全周期の冪と Hasse 係数の積の合同を扱う。十三係数の全次数による切断を代入前に行うと後者の積は既に 1 mod p になる。形式座標の整数性とこの積の恒等式を分ける。[Vlasenko](https://arxiv.org/abs/1501.04280v1) Theorem 1(ii) の単元合同と [Zhang](https://arxiv.org/abs/2009.10512v1) Theorem 2.14 の共変結晶は先行結果である。
 
@@ -869,7 +873,7 @@ Proposition 3.5はR_B=Z[[N^P]]からR_A=Z[[NE_A]]への整形式mirror mapと指
 
 Theorem Bの旧基礎論条件は現在も未解決として残さない。Ganatra–Sheridan, [The cyclic open–closed map and variations of Hodge structures, arXiv:2511.04498v1](https://arxiv.org/abs/2511.04498), Introduction・Theorems 1.13,1.15–1.17・Remark 1.18・§1.5、およびSheridan, [arXiv:2511.01656v1](https://arxiv.org/abs/2511.01656)がFukaya側の入力を与え、Tu, [A remark on the B-model Comparison of Hodge structures, arXiv:2404.13805v1](https://arxiv.org/abs/2404.13805), Theorem 0.1・Remark 0.3がB側の比較を与える。E12は通常のGreene–Plesserデータでembeddednessを満たし、MPCSは計算証明書で確認、複素K3はc1=0でsemipositive。smallなHodge鏡写像とhypergeometric平坦座標の同定を利用できる。Tuが保つのはrational structureで、全整数の原始格子ではない。big B-modelとの全比較はGS25 §1.5末尾の未完部分を保つ。これらの定理記述・適用条件を一次資料で確認したが、新論文全証明の独立再構成ではない。
 
-K=ker(Z^P→Z³)は階数10。K_+=Σ_p K_p、K_p={u∈K:u_q≥0 (q≠p)}とおく。Hodge的に特徴付けられるのはトーラス商のdegree zero部分であり、積 ∏φ_p^(u_p)=∏ψ_p^(u_p)∈Z[[K_+]]（u∈K）の整数性である。各φ_p単独の整数性や十三座標全体での一意性を付け加えない。GHHPS Appendix A冒頭・Remark A.7は整数versalityの同変版を証明していないと明記する。wildなgauge作用・Hodge線の降下まで比較した結果ではない。
+K=ker(Z^P→Z³) は階数10。$K_+=\sum_p K_p$。GHHPS arXiv v3 §3.5 末尾の代入の向きには注意が要る。$q^u=b^u\prod\phi_p(b)^{u_p}$ は B 係数から平坦座標を作る。HMS の $\Psi^*$ はこの逆であり、$q_p=\psi_p(0)r_p$ とする。旧稿の同一変数での積の等式は撤回した。$g_0g_2/g_1^2$ では $G_1$ の補正項は順に −1 と +1 である。v3 §1.1 の符号を使い、付録 C の Lemma C.2 の重複符号、Corollary C.5 で落ちた負成分の項を [§3.56](papers/sections/ams-actual-gkz.tex) で直接処理した。個別の超幾何補正の整性と十三個の HMS 係数の一意性は別問題である。Appendix A・Remark A.7 は同変版の整数 versality を証明していない。
 
 ### 整保型形式を既知のmirror mapで評価する具体的な橋
 
@@ -879,7 +883,7 @@ G_j=a^(21−3j)b^(14−2j)c^(6−j)g_j（0≤j≤6）、D0=a¹⁴b⁹c⁴d、E0=
 
 Weierstrassへの代入はA1=−x、A2=−E0、A3=H0、A4=D0、A6=x7−Σ(-1)^jG_j x^j。従ってθはR_Z^WからZ[K≥0]へ入り、既知のclosed mirror mapと合成してev:R_Z^W→Z[[K_+]]を得る。GHHPSのΨの全十三座標の一意性は不要で、閉部分への制限がHodge平坦座標によって特徴付けられる。主稿 `prop:ams-evaluation-kernel-faithful` はker θ=(C4−1)、その商のZ平坦性、重みを記録したf_k↦t^k ev(f_k)の単射性を証明する。Z[1/42]上では商が十変数多項式環になる。整数上への核の下降にはC4−1倍写像の各mod pでの単射性を使い、mirror mapの単射性には強凸錐上の正の整数heightと先頭単項式を用いる。任意の基底変換後の単射性・像の全表示は主張しない。
 
-基本周期τ_GPの全十変数の階乗式は主稿§3。一次係数は[G6]=60、[G5]=27720、[E0]=360360。これは既知のGHHPS周期の書換えである。`prop:ams-period-normalized-evaluation` によりΩ̂=Ω/τ_GPのframeではf_kの係数はτ_GP^k θ(f_k)となる。τは整数級数の単元なので全素数で整、重み付き評価も単射。原始K3 cuspのframe・モノドロミー格子との一致はなお必要である。
+基本周期τ_GPの全十変数の階乗式は主稿§3。一次係数は[G6]=60、[G5]=27720、[E0]=360360。これは既知のGHHPS周期の書換えである。`prop:ams-period-normalized-evaluation` によりΩ̂=Ω/τ_GPのframeではf_kの係数はτ_GP^k θ(f_k)となる。τは整数級数の単元なので全素数で整、重み付き評価も単射。[§§3.54–3.55](papers/sections/ams-direct-tube.tex) が原始 cusp の frame・単周格子を決める。体積の誤差を微分せず、正実球面の積分を区間で積分して二次係数を消す。定理3.228 は閉変数の Fourier 展開を与える。楕円境界への不可能な単項式代入を行わない。
 
 ### 普遍楕円境界の全整数像・最小表示・頂点の深さ
 

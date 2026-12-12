@@ -1,0 +1,188 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{実球面の体積漸近と原始 Betti 格子の整単周}
+\label{subsec:ams-direct-tube}
+
+補題\ref{lem:ams-real-tube}の二つの実サイクルから、複素周期の対数項と
+定数項を直接求める。ここでは圏の接続と幾何的接続の一致を仮定しない。
+$\lambda_1=\mathbf1=(1,\ldots,1)$ とし、$\lambda_j$ ($2\le j\le13$) を
+同じ MPCS 開錐内の正の高さに取って、全体が $\Z^P$ の基底をなすとする。
+\[
+ b_p=\prod_j T_j^{\lambda_{jp}},\qquad
+ T_j=\exp(2\pi i\zeta_j),\qquad
+ \lambda(\nu)=\sum_j\nu_j\lambda_j
+\]
+と置き、$\Im\zeta_j>Y_0$ で解消族が滑らかとなる $Y_0$ を取る。
+この選択が可能なことは補題\ref{lem:ams-gkz-chart}で示す。
+実対数空間における体積を
+\[
+ V(h)=\operatorname{vol}\{X:g_h(X)\le1\},\qquad
+ P(h)=\{X:m_p\cdot X\le h_p\ (\forall p)\}
+\]
+と書く。体積の規約は $dX_1dX_2dX_3$、二次形式は $Q(x)=(x,x)/2$ である。
+
+\begin{lemma}[実球面の周期と体積の差]\label{lem:ams-real-volume}
+正実係数 $b_p=\exp(-h_p)$ で
+\begin{equation}\label{eq:ams-real-volume-derivative}
+ \partial_{\mathbf1} V(h)
+ =\int_{g_h=1}\frac{d\operatorname{area}}{|\nabla g_h|}
+ =-\int_{S(h)}\Omega .
+\end{equation}
+正の高さ $\lambda$ のコンパクト集合上で一様に、$t\to+\infty$ のとき
+\begin{equation}\label{eq:ams-real-volume}
+ V(t\lambda)=t^3\operatorname{vol}P(\lambda)+O(t),
+ \qquad \partial_{\mathbf1}V(t\lambda)\ge c_0t^2
+\end{equation}
+となる定数 $c_0>0$ が存在する。
+\end{lemma}
+\begin{proof}
+$g_{h+s\mathbf1}=e^{-s}g_h$ なので、正則な等位面に沿う積分で最初の等号を得る。
+$\Omega$ は $dX_1\wedge dX_2\wedge dX_3/(g_h-1)$ の留数であり、
+小さい根で $\partial_{X_3}g_h<0$、球面の向きは $dX_1\wedge dX_2>0$ なので
+第二の等号の符号は負である。
+$\{g_{t\lambda}\le1\}$ は半径 $c t$ の原点中心の球を含み、
+$P(t\lambda)=tP(\lambda)$ は半径 $Ct$ の球に入る。
+これは高さの正値性と指数の凸包の内部に原点があることによる。
+発散定理で $3V(t\lambda)\le Ct\operatorname{area}(S(t\lambda))$、
+等位面上で $|\nabla g_{t\lambda}|\le\max_p |m_p|$ だから下界が従う。
+
+次に $P(t\lambda)$ 内で $g_{t\lambda}>1$ の部分を測る。
+非負の差 $t\lambda_p-m_p\cdot X$ の最小と二番目を $s_1,s_2$ とする。
+$s_1\le\log 13$ かつ $1-e^{-s_1}\le12e^{-s_2}$ なので
+$s_1\le C' e^{-s_2}$ である。十三指数の異なる二つは一次独立である。
+実際 $(1,1,1)$ を引く前には三つの座標軸上にあるため、
+どの二つも引いた後には共通の座標の一つが $-1$ となる。
+従って添字の対を固定すれば $s_1,s_2$ をアフィン座標の一部にできる。
+残る座標の幅は $O(t)$ であり、$\int_0^\infty C'e^{-s_2}\,ds_2$ は有限である。
+これで差の体積は $O(t)$ となる。
+\end{proof}
+
+\begin{theorem}[整平行移動と対数周期の定数項]
+\label{prop:ams-betti-tube}
+正実点で実対数を取り、補題\ref{lem:ams-real-tube}の $e,f$ を
+対数被覆へ平行移動して $L_{\mathrm B}=U(e,f)^\perp\subset T_{\mathrm B}$ と置く。
+整等長同型 $B:M_X\to L_{\mathrm B}$ と、多重円板上の
+$M_X\otimes\C$ 値正則関数 $H(T)$、$H(0)=0$ があり、
+$\eta=\Omega/\tau$ に対し
+\begin{equation}\label{eq:ams-betti-normalized-tube}
+ \frac{\operatorname{comp}_{\mathrm B}\eta}{(2\pi i)^2}
+ =\mathbf v(B\mathcal Z),\qquad
+ \mathcal Z=\sum_j \zeta_j l_{\lambda_j}+\frac{H(T)}{2\pi i},
+ \qquad
+ \mathbf v(Z)=f+Z-Q(Z)e
+\end{equation}
+が成り立つ。周期ベクトルの $\zeta\mapsto\zeta+\nu$ による解析接続は
+$n_{B l_{\lambda(\nu)}}$ であり、$\nu\in\Z^{13}$ で格子全体を与える。
+\end{theorem}
+\begin{proof}
+式\eqref{eq:ams-betti-normalized-tube}の左辺を $v$ とする。$v^2=0$、$(e,v)=1$ より
+$v=\mathbf v(Z)$ と一意に書ける。$(v,\bar v)>0$ なので
+$\Im Z$ は符号数 $(1,9)$ の $L_{\mathrm B,\mathbf R}$ の正錐の一成分に入る。
+$e$ は固定されるから、第 $j$ 変数の正の一周で
+\begin{equation}\label{eq:ams-tube-deck}
+ Z(\zeta+\mathbf e_j)=A_j Z(\zeta)+d_j,\qquad
+ A_j\in O(L_{\mathrm B}),\quad d_j\in L_{\mathrm B}
+\end{equation}
+となる。実際 $A_j$ は $e^\perp/\Z e$ の作用、$d_j$ は $f$ の像の
+$L_{\mathrm B}$ 成分である。ここでは平行移動した標識の逆が周期に作用する。
+これらのアフィン変換は可換である。正実点で $[S(h)]=f-e$ は
+領域内で連続して動くから、式\eqref{eq:ams-real-volume-derivative}より
+\begin{equation}\label{eq:ams-volume-period}
+ \partial_{\mathbf1}V(h)=(2\pi i)^2\tau\,\bigl(1+Q(Z)\bigr).
+\end{equation}
+
+\paragraph{線型部分の有限性.}
+上半平面から上半平面への任意の正則写像 $g$ について、
+$u(y)=\Im g(iy)$ とする。Schwarz の補題を両方の点を零に移す
+円板座標で使えば $|g'(iy)|\le u(y)/y$ となる。
+従って $u(y)/y$ は非増加で、極限を $a\ge0$ と書けば
+\[
+ |g(iy)|\le |g(i)|+\int_1^y u(s)\frac{ds}{s},
+ \qquad \lim_{y\to\infty}\frac{g(iy)}y=ia.
+\]
+実際、絶対値を $y$ で割った上極限は $a$ 以下であり、
+虚部の比だけで $a$ になる。
+
+正錐の同じ成分にある十個の一次独立な実ベクトル $v_k$ を選ぶと、
+$(v_k,Z)$ は上半平面に値を取る。
+$\zeta_j=z+iY_0$ という一つの対角線上でこの評価を使い、
+$z=iy$ のとき $Z/y\to i a_*$ となる実ベクトル $a_*$ を得る。
+ここでは $h=2\pi(y+Y_0)\lambda(\mathbf1)$ であるから、
+式\eqref{eq:ams-volume-period}を $y^2$ で割り、
+$\tau\to1$ と式\eqref{eq:ams-real-volume}の下界を使うと
+$Q(a_*)>0$ が従う。
+
+この対角線から一変数 $\zeta_j$ だけを実方向に一だけ動かしても
+$Z$ の変化は $O(1)$ にとどまる。実際、各 $(v_k,Z)$ の虚部を
+移動距離 $s$ の関数 $w(s)$ とすると、同じ一変数の微分評価により
+$|w'(s)|\le w(s)/y$、従って $0\le s\le1$ では $w(s)\le e^{1/y}w(0)=O(y)$ である。
+複素微分自体も $w(s)/y=O(1)$ で抑えられる。
+式\eqref{eq:ams-tube-deck}から $A_j a_*=a_*$ となる。
+正のベクトルの固定群は負定値直交補上のコンパクト群であり、
+整行列との共通部分は有限である。従って全ての $A_j^m$ が恒等となる
+正整数 $m$ が存在する。
+
+\paragraph{正則な剰余.}
+$\zeta_j$ を $m$ 増やす作用を $Z\mapsto Z+m a_j$ と書く。
+可換性から $A_i a_j=a_j$ が全ての $i,j$ に対して成立する。
+$Z-\sum_j a_j\zeta_j$ は $U_j=\exp(2\pi i\zeta_j/m)$ の
+穿孔多重円板上で単価正則である。ほかの変数を固定すると
+$0\le\Re\zeta_j\le m$ で $Z=O(\Im\zeta_j)$ が先の一変数評価から従う。
+実際、縦線の始点を長さ $m$ の閉区間上で動かしても初期値は有界である。
+よって差は $O(1+|\log|U_j||)$ であり、Laurent 展開の負冪は
+各変数について全て零となる。多重 Laurent 展開により
+\[
+ Z=\sum_j a_j\zeta_j+c+E(U),\qquad E(0)=0
+\]
+で、$E$ は多重円板全体で正則となる。
+
+\paragraph{体積からの等長性と定数の決定.}
+$\lambda=\lambda(\nu)$、$\nu_j>0$ とし、
+$a(\lambda)=\sum_j\nu_j a_j$ と書く。この書き方は $\lambda_j$ が基底なので
+実線型写像を定める。$h=t\lambda$ から $h+s\mathbf1$ へ
+$0\le s\le t\epsilon$ で動かす。
+$\mu=\lambda+(s/t)\mathbf1$ は $\lambda_1=\mathbf1$ により
+同じ開錐 $\sum_j\mathbf R_{>0}\lambda_j$ に入る。
+固定した $\epsilon>0$ に対し、この区間で一様に、ある $\delta>0$ について
+\[
+ \tau=1+O(e^{-\delta t}),\qquad
+ Z=-\frac{t}{2\pi i}a(\mu)+c+O(e^{-\delta t})
+\]
+となる。式\eqref{eq:ams-volume-period}を積分し、
+式\eqref{eq:ams-real-volume}を両端で用いると
+\[
+\begin{aligned}
+ &t^3\bigl(\operatorname{vol}P(\lambda+\epsilon\mathbf1)
+             -\operatorname{vol}P(\lambda)\bigr)\\
+ &\quad=t^3\int_0^\epsilon Q(a(\lambda+x\mathbf1))\,dx
+ -2\pi i\,t^2\int_0^\epsilon (a(\lambda+x\mathbf1),c)\,dx+O(t).
+\end{aligned}
+\]
+三次、二次の順に係数を比較し、$\epsilon$ で割って零へ近づけると、
+補題\ref{lem:ams-toric-volume}により
+\[
+ Q(a(\lambda))=\partial_{\mathbf1}\operatorname{vol}P(\lambda)
+ =Q(l_\lambda),\qquad (a(\lambda),c)=0
+\]
+を得る。この議論では体積の誤差項を微分していない。
+
+第一式は開集合上の二次式の一致だから全空間上で成り立つ。
+補題\ref{lem:ams-log-lattice}により右辺の階数は十であり、
+$a$ は全射である。従って $c=0$、また偏極により $\ker a=\ker l$ であり、
+$a=B l$ となる実等長同型 $B$ を得る。
+全ての $A_i$ は $a_j$ を固定するので恒等である。
+従って $a_j=d_j$ は整数ベクトルで、$E$ は $T$ の関数に降りる。
+$M_X,L_{\mathrm B}$ はともに unimodular だから $B$ は整等長同型である。
+$H=2\pi i B^{-1}E$ として主張を得る。
+\end{proof}
+
+正錐の成分を合わせると、Tate twist 後の $\eta$ の表示は
+$(2\pi i)\mathbf v(B\mathcal Z)$ であり、
+命題\ref{prop:primitive-cusp-hodge-frame}の整 frame に一致する。
+$\xi\in L_{\mathrm B}$ に対し $u_p=(\xi,B l_{\mathbf e_p})$ と置くと
+$\xi\mapsto u$ は補題\ref{lem:ams-log-lattice}による $L_{\mathrm B}\simeq K$
+であり、
+\[
+ \exp\bigl(2\pi i(\xi,B\mathcal Z)\bigr)
+ =\mathbf b^u\exp\bigl((\xi,B H(T))\bigr).
+\]
+従って指数変数の乗法定数は一である。

@@ -1,0 +1,279 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{Hochschild の作用から閉鏡写像と標構を決める}
+\label{subsec:ams-flat-fourier}
+
+$\mathbf b$ を B 側の十三係数、$r$ を A 側の十三記号とする。
+$\Psi^* b_p=r_p\psi_p(r)$、$\epsilon_p=\psi_p(0)\in\{1,-1\}$ とし、
+$q_p=\epsilon_p r_p$ と書く。この符号は最初から鏡写像の一部である。
+$K$ の単項式ごとに
+\[
+ \mathcal Q^*(q^u)=\mathbf b^u\prod_p\phi_p(\mathbf b)^{u_p},
+ \qquad \Phi=(\mathcal Q^*)^{-1}
+\]
+と書く。まず有理係数の $K_+$ 完備環の間の同型とする。
+各単項式を定数項一の単元倍するので、逆は正の整数高さの順に
+一意に求まる。$u\notin K_+$ には単項式を逆転した環を用いる。
+
+\begin{theorem}[閉鏡写像の方向と二形式の規格化]\label{thm:ams-flat-mirror}
+定理\ref{thm:ams-monoid-hms}の指定部分圏で、全ての $u\in K$ に対し
+\[
+ \Psi^*\mathcal Q^*(q^u)=q^u,\qquad
+ \Psi^*(\mathbf b^u)=\Phi(\mathbf b^u)\big|_{q=\epsilon r},\qquad
+ a_0^2=\tau^2,\quad (\nu\tau)^2=1 .
+\]
+最後の二式では $\tau=\Psi^*\tau_{\mathrm{GP}}$ とする。
+この証明には\cite{GSCyclic25}の対と、(29),(30) の通常の語での
+$u$ 進零次の式だけを解析的な比較として用いる。
+ここで巡回変数 $u$ と格子指数 $u$ は文脈で区別する。
+\end{theorem}
+\begin{proof}
+\paragraph{必要な Hochschild 演算.}
+局所化 $A$ で命題\ref{prop:ams-novikov-subcategory}の比較を使う。
+命題\ref{prop:ams-novikov-unit}と $A$ から $R$ への単射で
+$a_0\nu=\pm1$ を得るところまでは、接続も $\nu\tau$ の値も使わない。
+$\Omega_W$ の Hochschild 類の原像を $\alpha$ と書く。
+$D_\lambda$ に対応する Higgs 作用、すなわち $u\nabla$ の $u=0$ での作用を
+$P_\lambda$ と書く。符号規約を\S\ref{subsec:ams-integral-cyclic}に合わせると
+\begin{equation}\label{eq:ams-higgs-only}
+ P_\lambda=-b^{1|1}(D_\lambda\mu\mid-),\qquad
+ \mathrm{OC}(P_\lambda\alpha)=-a_0 l_\lambda .
+\end{equation}
+実際、まず補助因子方向を取り、
+\cite[Lemma~7.2, (29), (30)]{GSCyclic25}を
+$k=0$、補助単位を含まない $\vee$ 語に限る。
+このとき $D_0$ は一点で $\partial D_0$ は空だから $H^{23}$ はなく、
+$uB$ もない。$H_2$ の条件は $\theta_*=\theta_0$ で、
+$t=0$ でも失われる角は既に指定済みである。
+両式の共有面を消すと、$b^{1|1}$ の作用は $\mathrm{PD}(V_q)\star$
+に移る。単位への作用だけが必要である。
+bulk を零とし、正の挿入を行う。挿入後の微分で加わる
+bounding cochain の微分の項は、挿入を各隙間で一つだけ微分すれば
+変形後の積と零入力 cochain との括弧となる。
+その cap 作用は Hochschild 境界まで零である
+（同文献 Lemma~2.14 の $u=0$ の式）。
+従って各有限次数で挿入してから局所化してよい。
+通常の語で全 Hochschild ホモロジーが計算できることは
+\S\ref{subsec:ams-integral-cyclic}の冒頭で示した。
+補助因子の方向が有理数上で張ることと捩れのなさから全方向を得る。
+
+$\eta=\Omega_W/\tau$ とし
+$g_{\lambda\mu}=(\nabla_\lambda\eta,\nabla_\mu\eta)_{\mathrm{dR}}$ と書く。
+$\nabla\eta\in F^1$ で、対には $F^1/F^2$ の成分だけが寄与する。
+定理\ref{thm:ams-horizontal}の幾何側の比較と
+式\eqref{eq:ams-novikov-pair}から
+\begin{equation}\label{eq:ams-conformal-higgs}
+ g_{\lambda\mu}=(a_0/\tau)^2(l_\lambda,l_\mu).
+\end{equation}
+ここで幾何側の $u=0$ の最高段は交代和による $\Omega_W$ である
+（定理\ref{thm:boundary-smooth-left-cy}）。
+その像 $P_\lambda\alpha$ の対は、次数零で反転した評価の負であり、
+式\eqref{eq:ams-higgs-only}により $a_0^2(l_\lambda,l_\mu)$ となる。
+この議論には指定部分圏の圏同値だけを用い、
+定理\ref{thm:ams-horizontal}末尾の接続行列は用いない。
+
+\paragraph{同じ計量の周期表示.}
+対数を微分する記法で
+\[
+ \Gamma=l_{\log\mathbf b}+H,\qquad
+ (B^{-1}\xi,\Gamma)=\log\mathcal Q^*(q^u)
+\]
+とする。定理\ref{prop:ams-betti-tube}と命題\ref{prop:ams-actual-gkz}から、
+代入前の幾何的計量は $(d\Gamma,d\Gamma)$ である。
+実際、$d\mathbf v(Z)=dZ-(Z,dZ)e$ であり、通常の Betti 比較で
+積分対に掛かる因子は $(2\pi i)^2$ である。
+これは横断する二因子の $d\log$ 類の積で確かめられる。
+従って式\eqref{eq:ams-betti-normalized-tube}の分母と
+$dZ=B\,d\Gamma/(2\pi i)$ の因子でちょうど相殺する。
+
+この解析的等式は形式的にも代入できる。
+左辺は代数的接続の係数と $\tau^{\pm1}$ およびその微分からなり、
+単項式と判別式の冪を払える。右辺は対数微分基底で $K_+$ 級数である。
+補題\ref{lem:ams-gkz-chart}の多重円板上の係数を比較すると
+指数写像が単射なので、分母を払った等式が成立する。
+$K_+\subset\operatorname{NE}_A$ により各単項式を単元倍して代入し、
+$A$ で分母を逆転する。個々の $\psi_p$ の解析的収束性は不要である。
+
+\paragraph{形式的な剛性.}
+代入後 $d\Gamma=l_{d\log r}+dC$ と書ける。ここで
+\[
+ C=l_{\log(\psi/\epsilon)}+H(\mathbf b(r))
+     \in M_X\otimes\mathfrak m_{\C}
+\]
+であり、$\mathfrak m_{\C}$ は $\C[[\operatorname{NE}_A]]$ の
+単項式極大イデアルとする。式\eqref{eq:ams-conformal-higgs}で
+交点数一の二方向を取ると、$c=(a_0/\tau)^2$ も $1+\mathfrak m_{\C}$ に入る。
+$C$ と $c-1$ の最小正高さの非零係数の一つを指数 $w$ で取り、
+同じ指数の係数を $C_w,c_w$ とする。全方向の二次式として
+\[
+ 2\langle\lambda,w\rangle(l_\lambda,C_w)=c_w(l_\lambda,l_\lambda)
+\]
+となる。左辺の階数は高々二、右辺は $c_w\ne0$ なら十である。
+よって $c_w=0$、さらに $w\ne0$ と $l$ の全射性から $C_w=0$ で矛盾する。
+従って $c=1,C=0$ であり、指数化して主張を得る。
+特に命題\ref{prop:ams-novikov-cy-normalization}の規格化は
+この証明からも従う。
+
+最後に $\Psi^*$ は $K_+$ 上で整係数級数を与えることを確認する。
+$\Phi$ の有理係数の像は $K_+$ に支持を持つ。
+$\epsilon r$ を代入した像は整数係数であり、異なる指数はそのまま
+異なるので各係数が整数である。従って $\Phi$ とその逆は
+$\Z[[K_+]]$ の間の同型である。各指数で単項式を括って同じ議論をすれば
+$\prod_p\phi_p^{u_p}$ の整性も得る。
+\end{proof}
+\begin{corollary}[十三個の超幾何補正因子の整性]\label{cor:ams-individual-integrality}
+本例では $p\in P$ ごとに
+\[
+ \phi_p=\exp\bigl((\tau_p+\gamma_p)/\tau\bigr)
+         \in\mathbf Z[[K_+]]^\times .
+\]
+これは \cite[Conjecture~B]{BleauSheridan} の本配置での主張である。
+\end{corollary}
+\begin{proof}
+まず $\gamma_p$ を除いた級数には
+\cite[Theorem~1.10, Lemma~2.1, Proposition~3.2]{BleauSheridan}
+による Delaygue の整性判定\cite[Theorem~2(i)]{DelaygueCriterion}の定式化を適用できる。
+実際、一つのブロックに十三点を取り、三頂点 $c,b,a$ は格子基底をなし、
+反射的単体の内部格子点は原点だけで、補題\ref{lem:ams-closed-monoid-ten-coordinates}により
+$K_{\ge0}\simeq\mathbf N^{10}$ である。従って全ての $p$ に対して
+$\exp(\tau_p/\tau)\in\mathbf Z[[K_{\ge0}]]^\times$ を得る。
+さらに $p=c,b,a$ では対応する座標が正の列は $p$ だけなので、
+$K_p\setminus K_{\ge0}=\varnothing$ となり $\gamma_p=0$ である。
+
+残る十点 $q$ には同補題の基底単項式のうち $q$ を含むものの指数 $u(q)$ を取る。
+$u(q)_q=1$ で、そのほかの台は $\{a,b,c\}$ に含まれる。
+従って閉部分の積の整性を用いれば
+\[
+ \phi_q=\Bigl(\prod_{p\in P}\phi_p^{u(q)_p}\Bigr)
+         \prod_{p\in\{a,b,c\}}\phi_p^{-u(q)_p}
+       \in\mathbf Z[[K_+]]^\times .
+\]
+全て定数項一の単元の計算であり、根を取る操作はない。
+これは超幾何級数に関する帰結で、十三個の個別の HMS の係数選択を
+周期だけで一意に決めるものではない。
+\end{proof}
+
+\begin{remark}[方向を検出する係数]\label{rem:ams-mirror-direction}
+\cite[\S3.5]{GHHPS}の v3 末尾の同一視を
+同文献 (1--3) と同じ向きの代入としては使えない。
+$v=\mathbf e_{g_0}-2\mathbf e_{g_1}+\mathbf e_{g_2}$ は $K_+$ の原子である。
+実際、総次数零の分解では各非零項が総次数零であり、
+一つの点を他の点の凸結合で表す。負成分の点は辺の内点で、
+使える点は同じ辺上に限る。三本の腕で中央からの格子距離 $j$ の
+二乗を高さにすると、各関係の値は正成分の重みで足した
+距離の差の二乗和で、少なくとも二である。$v$ の値は二である。
+$u$ を $G_1$ の指数とすると、主単項式を括って指数 $v$ の係数は
+$\mathcal Q^*$ で $-1$、$\Phi$ で $+1$ となる。
+また $\operatorname{comb}_{g_1}(2v)=-3!/2!^2=-3/2$ である。
+同文献\S1.1のこの係数の値域には $\Q$ が必要で、
+整性は指数化された級数での主張である。
+\end{remark}
+
+\begin{corollary}[二階微分の整基底]\label{cor:ams-intrinsic-frame}
+$\eta=\tau^{-1}\Omega_W$ に対し $f'=\eta$、
+$v'(l_\lambda)=-\nabla_\lambda\eta$ とし、
+$l_\alpha\cdot l_\beta=1$ となる隣接対で
+$e'=-\nabla_\alpha\nabla_\beta\eta$ と置く。
+これは $U\oplus M_X$ の整等長な標構を与え、標構内の接続は
+$D_\lambda-N_\lambda$ である。定義に $\mathrm{OC}^-$ の高次成分は要らない。
+\end{corollary}
+\begin{proof}
+複素周期表示での微分を先に行い、定理\ref{thm:ams-flat-mirror}の
+$d\Gamma=l_{d\log r}$ を代入する。
+$\mathbf v$ は二次式だから三階微分は零、二階微分は
+$-(l_\lambda,l_\mu)e'$ となる。
+一次微分同士の対は $(l_\lambda,l_\mu)$、$f',e'$ は等方で対が一、
+一次微分に直交する。
+これらは対および接続についての代数的等式である。
+形式的代入の詳細として、代入前には $\mathbf v$ とその一次、二次の
+偏微分を連鎖律で展開する。$Z$ 自身を含む項は平坦な Betti 座標で
+$\mathbf v,\partial_Z\mathbf v,e$ の三段にまとめ、その係数には
+$d\Gamma$ とその微分しか現れない。$d\Gamma$ の十方向の小行列式で
+定数項が単元のものを使い、これら三段を $\eta$ とその微分から解ける。
+実際、一次の微分から中段を解き、二階の中段を引いて
+対が一の隣接対から下段を解けばよい。
+従って前定理と同じく分母を払って係数比較できる。
+階数十二、行列式が単元であるから、整数上でも基底となる。
+接続の式はこれらの微分を並べたものである。
+定理\ref{thm:ams-horizontal}により、これを計算するには
+標識付き圏で $T_\lambda$ を反復して $u$ の次数を戻せばよい。
+この標構と具体的な $Q'$ との一致には定理\ref{thm:ams-integral-negative}の
+接続部分を用いる。
+\end{proof}
+
+\begin{theorem}[閉変数での整 Fourier 展開]\label{thm:ams-flat-fourier}
+補題\ref{lem:ams-log-lattice}の双対同型と
+定理\ref{prop:ams-betti-tube}の $B$ で指数を合わせる。
+自明 character の任意の重み $k$ の整形式 $s$ について、
+命題\ref{prop:primitive-cusp-hodge-frame}の Fourier 展開は
+\[
+ \mathcal F(s)=\Phi\bigl(\tau_{\mathrm{GP}}^k\theta(s)\bigr)
+ \quad\text{in }\Z[[K_+]] .
+\]
+従って $q^u=\epsilon^u r^u$ の規約で、これは整族 HMS の
+原始標構で評価した展開となる。
+\end{theorem}
+\begin{proof}
+$\eta$ の Betti 表示は Tate twist 後に $(2\pi i)\mathbf v(Z)$ であり、
+その係数は $\tau_{\mathrm{GP}}^k\theta(s)$ である。
+指数を合わせる操作が通常の解析的な Fourier 係数を保つことを確かめる。
+補題\ref{lem:ams-gkz-chart}の座標で十の対数補正を
+$\sum_j h_j(T)l_{\lambda_j}=H(T)$ と線型に持ち上げ、
+$T'_j=T_j\exp h_j(T)$ と置く。原点で微分は恒等なので解析的に可逆である。
+新しい座標で $q^u=\prod_j(T'_j)^{\langle\lambda_j,u\rangle}$ となる。
+各 $l_{\lambda_j}$ は正錐の同じ成分の閉包にあり、$j\ge2$ では内部にある。
+実際、後者は豊富類、前者の $j=1$ はその極限である。
+通常の正則 Fourier 展開は双対閉正錐に支持を持つので、
+全指数は非負、かつ内部の一方向で高さが有界な項は有限個である。
+従って収束する Laurent 展開の係数をこの多重円板で読める。
+形式的には $K_+$ の単項式で同じ変換が $\mathcal Q^*$ となる。
+逆変換を施せば右辺となり、基底の unimodularity による指数の単射性と
+級数の一意性で、他の指数には係数がない。これで主張を得る。
+\end{proof}
+
+\begin{corollary}[判別式からの Weyl ベクトルと積の指数]\label{cor:ams-weyl-product}
+$w_0$ を $G_0\cdots G_6D_0E_0H_0$ の指数とし、MPCS 高さを含む
+根の chamber で先頭を正に取る。すると
+\[
+ \mathcal F(\tau_{252})=q^{w_0}U,\qquad
+ U\in1+\mathfrak m_{K_+},\qquad
+ U^2=q^{-2w_0}\Phi\bigl(\tau_{\mathrm{GP}}^{504}\theta(F_{504})\bigr).
+\]
+ここで $\mathfrak m_{K_+}$ は $\Z[[K_+]]$ の単項式イデアルとする。
+$w_0$ は $M_X$ の十本の基底曲線との対が全て一の Weyl ベクトルである。
+\end{corollary}
+\begin{proof}
+判別式の最低項との差が全て $K_+$ に入ることは仮定しない。
+前定理を $F_{504}$ に用い、定理\ref{thm:ams-full-monomial-open}により
+任意の指定した一般の MPCS 高さで最小の項が $q^{2w_0}$、係数一と分かる。
+系\ref{cor:tau252-normalized-borcherds}の整展開の平方もこれに等しい。
+従ってその最低項は符号を選んで $q^{w_0}$ である。
+格子同型の定義で十本との対は全て一だから、これは
+命題\ref{prop:explicit-ample-1240}の平方 $1240$ の類に対応する。
+
+十本の基底曲線を $\delta_i$ と書く。その交点行列の任意の一点を
+除いた主小行列は負半定値である。実際、中央点を除けば有限型の鎖、
+腕を切れば残る星の三つの長さに一を加えた整数の逆数和は一以上である
+（鎖の Schur 補行列による）。等号は長い腕の末端を除く場合だけである。
+よって平方 $\ge-2$ の非零格子元は、基底で正負両方の係数を持てない。
+実際、正負部分はそれぞれ平方が非正の偶数で、相互の交点は非負である。
+一方の平方が零なら、非零の核ベクトルは上の九点全てに台を持ち、
+残る一点と正に交わる。どちらの場合も混合すれば平方は $-4$ 以下となる。
+従って式\eqref{eq:normalized-borcherds-252}の非自明な積の指数は
+$\sum_i\mathbb N\delta_i$ に入る。
+各 $\delta_i$ は $K$ の座標で自分の成分が $-2$、隣との交点が一、
+他が零なので $K_+$ に入る。これで $U$ の支持と整性が従う。
+
+さらに各 $\xi\in\sum_i\mathbb N\delta_i\setminus\{0\}$ に対し
+$\partial(q^\xi)=\xi q^\xi$ と置くと、
+\[
+ -\frac{\partial U^2}{U^2}
+    =2\sum_{\xi}\sum_{m\ge1} b(Q_T(\xi))\,\xi\,q^{m\xi}
+\]
+となる。ただし $n<-1$ では $b(n)=0$ とする。
+これで標識から復元した係数の判別式と基本周期から、各指数を
+真の約元の寄与を引いて逐次回収できる。特に単純根での $U^2$ の
+係数は $-2$ である。整数上で平方根の符号を定めてから還元する。
+標数二で対数微分を二で割る操作はできない。
+この復元には既知の積公式を使っており、指数の曲線計数による説明、
+球面対象の安定性や special cycle の実現は含まない。
+\end{proof}

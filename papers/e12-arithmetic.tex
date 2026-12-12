@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.39}
+\author{}\date{2026年12月13日\quad v0.40}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -90,9 +90,13 @@ Greene--Plesserの閉変形座標とWeierstrass係数をresidueを保って明�
 相対Kähler形式の局所Moser移送はこの条件を満たす。
 判別式による局所化は全単項式の逆転に一致し、有限個の細分で同時に比較を選べる。
 この開集合上で負巡回open--closedの整係数比較を与え、
-十二標識で切り出す原始階数十二の濾過付き加群と対を幾何側で同定する。
+十二標識で切り出す原始階数十二について、濾過・対・Getzler接続を
+絶対巡回鎖の一次持上げにより整数上のde Rham側と同定する。
 接続の比較定理を入力として、積の微分でこの部分を生成し、
 整数平行移動格子と全素数の$p$曲率を計算する。
+正実球面と留数トーラスで原始cuspを定め、対数周期を求める。
+Hochschild上の因子作用から閉鏡写像の方向を決め、
+周期で規格化した整評価が通常のFourier展開となることを示す。
 さらにこの鏡の形式Brauer群に基本周期で規格化された整乗法座標を与える。
 二十一係数の平滑開集合では、各正標数で高さの判定を六つの係数に帰着する。
 全係数商の$E_{12}$中心における接複体を計算し、
@@ -158,7 +162,7 @@ $H_{30}$が豊富な$M$標識付きK3のモジュライ全体と、
 幾何側の開性には、unimodularな格子標識の十個の独立な延長条件を用いる。
 豊富標識からquasi-ellipticをEuler数で除外し、Tateの局所正規形を
 基本線束の有限jetで大域化することで、全標数の幾何学的点の実現を証明する。
-strictly cyclic な整数最小模型、Hodge filtration・Gauss--Manin 接続の比較は残る。
+strictly cyclic な整数最小模型の構成は残る。
 基本周期によるframe変更は全整数上で整であり、
 楕円境界への自然な制限は全重みで古典的な整数モジュラー形式を与える。
 その像は$\mathbf Z[c_4,\Delta]\oplus
@@ -251,6 +255,10 @@ Todd類の平方根を整係数で仮定しない。
 幾何的Gauss--Manin接続に関する水平性を直ちに推論することはできない。
 命題\ref{prop:ams-gm-jet-test}では、その差を整数上の二十一個の
 自己準同型として定義し、複素点上の一次変形に判定を帰着する。
+定理\ref{thm:ams-horizontal}では\cite[Corollary~4.4]{MathewDegeneration}
+で絶対類を取り、基底の微分と絶対形式の連結写像を比較して差を消す。
+系\ref{cor:ams-horizontal-complex}は整数上の共通鎖模型を与える。
+この部分はFukaya側の接続定理の監査から独立である。
 
 形式群の超曲面公式と単位根の合同には\cite{VlasenkoHW,ZhangFormal}がある。
 定理\ref{thm:ams-brauer-period}は重み付き模型と境界解消で座標を合わせ、
@@ -260,10 +268,23 @@ Todd類の平方根を整係数で仮定しない。
 高さによる層別化\cite{vdGK}について、鏡の開集合を越えて全素数で働く
 六係数の判定と微分公式を与え、標数二・三・五・七で高さ一から六までの
 各点と接方向を具体的に求める。
+さらに\S\ref{subsec:ams-height-exceptional}で、標数二での無限高さを
+排除し、標数七での実現と標数三・五の二例のArtin不変量を与える。
 命題\ref{prop:ams-horizontal-frobenius}は原始格子上の水平な候補に残る
-自由度を決める。cyclotomic Frobeniusとその候補の同定、
-またBetti単周とFourier座標の比較は未解決である。
+自由度を決める。cyclotomic Frobeniusとその候補の同定は未解決である。
 
+トーリック鏡の正実周期、$\Gamma$ 格子と消滅サイクル、熱帯的な体積漸近には
+\cite[Theorems~5.7, 6.9--6.10, \S6.6]{IritaniPeriods}、
+\cite[Theorems~B, C]{AGISTropical}、
+\cite[Theorems~1.1.2--1.1.3]{YamamotoPeriods}がある。
+指数化周期と壁構造については\cite[Theorem~1.7]{RuddatSiebertPeriods}も参照されたい。
+ここでは定理\ref{prop:ams-betti-tube}で、二つの実サイクルの交点、
+上半平面での微分評価、体積の三次と二次の係数から
+飽和したBetti格子の全平行移動と積分定数を直接決める。
+定理\ref{thm:ams-flat-mirror}では対数計量の階数を使い、通常の
+Hochschild作用から標構と閉変数を同時に決める。
+定理\ref{thm:ams-flat-fourier}と系\ref{cor:ams-weyl-product}で
+整Fourier展開を得る。後者の積公式自体は既知である。
 
 補題\ref{lem:ams-gp-weierstrass-bridge}と
 系\ref{cor:ams-integral-modular-evaluation}は、閉変形座標の具体化を通じて
@@ -411,7 +432,7 @@ Tate算法・一般Weierstrass構成・極小正則模型の一意性は既知�
 その具体化と既存の開埋込みを組み合わせて、非被約・混標数基底にも同値を得る。
 別のchamberやnefにとどまる標識、非Noether基底への内在的定義の拡張は含めない。
 strictly cyclicな整数最小模型、非切断のderived moduli、
-次数付きliftを指定しない継続の一意性、Hodge filtration・Gauss--Manin接続・原始Betti格子・Frobeniusの比較は未解決である。
+次数付きliftを指定しない継続の一意性、原始結晶格子・cyclotomic Frobeniusの比較は未解決である。
 整数上の一般手法は既知のものを使っており、
 この具体的な全係数比較と判別因子の記述についての網羅的な先行性確認は残る。
 $HH^3$が既に標数零でも非零となるため、比較するmoduli問題の切断を明示する。
@@ -706,31 +727,34 @@ $\check{\mathcal X}_b$は同論文の重み付き射影stack内の超曲面で�
 \cite{SheridanBig25}などと合わせてこのFukaya側の入力を確立した。
 B側のpairing・connectionの比較は
 \cite[Theorem~0.1, Remark~0.3]{TuBModel24}による。
-従って、この基礎論を現在も未解決の追加条件として残さない。
-$E_{12}$の通常のGreene--Plesserデータではembeddedness条件が満たされ、
-MPCS条件は次小節で確認する。複素K3では$c_1=0$なのでsemipositivityも満たす。
-\cite[Remark~1.18]{GSCyclic25}の適用範囲に入る。
+本稿で引用する接続比較の v1 の式の監査を
+\S\ref{subsec:ams-integral-cyclic}に記す。
+本例は embeddedness を満たし、MPCS は次小節で確認する。
+複素 K3 は $c_1=0$ であるから semipositive である
+\cite[Remark~1.18]{GSCyclic25}。
 
-ここで一意に特徴付けられる基底を明確にしておく。
 単体の格子を$N_\Delta=\Z^3$とし、
 \[
  K=\ker(\Z^P\longrightarrow N_\Delta),\qquad
  K_{\ge0}=K\cap\mathbb N^P,\qquad
  K_p=\{u\in K:u_q\ge0\ (q\ne p)\}
 \]
-とおく。$K_+$は全ての$K_p$で生成されるmonoidとする。
-本例では$|P|=13$、$\operatorname{rank}K=10$である。
-\cite[\S1.1, \S3.5]{GHHPS}のhypergeometric級数を$\phi_p$とすると、
-Hodge平坦座標が特徴付けるのはトーラス商のdegree zero部分上の制限であり、
-$K_+\subset\operatorname{NE}_A$を用いて両辺を
-$\C[[\operatorname{NE}_A]]$内で比較すると、
+とおく。$K_+$ は全 $K_p$ で生成される monoid である。
+$|P|=13$、$\operatorname{rank}K=10$ となる。
+\cite[\S1.1]{GHHPS} の超幾何補正を $\phi_p$ と書く。
+$\mathbf b$ を B 側係数、$q_p=\psi_p(0)r_p$ とし、
+本稿では閉変数上で
 \[
- \prod_{p\in P}\phi_p^{u_p}
- =\prod_{p\in P}\psi_p^{u_p}\in\Z[[K_+]]
- \qquad(u\in K)
+ \mathcal Q^*(q^u)=\mathbf b^u\prod_p\phi_p(\mathbf b)^{u_p},
+ \qquad \Phi=(\mathcal Q^*)^{-1}
 \]
-という整数性を得る。各$\phi_p$単独の整数性、十三個の座標全体での一意性、
-または全$\Z$上のVSHS同型をこの結論に付け加えない。
+と定義する。$\Phi$ は同文献 (1--3) の代入の\emph{逆}である。
+方向については\cite[Definition~3.7]{GPSCurveCounts}、
+\cite[pp.~1--2]{BleauSheridan}および注意\ref{rem:ams-mirror-direction}を参照。
+閉部分の積の整性は\cite[Theorem~B]{GHHPS}、
+\cite[Theorem~1.17]{BleauSheridan}の主張である。
+本例での $\Psi^*$ との関係は定理\ref{thm:ams-flat-mirror}で
+独立に証明する。閉部分での一意性は十三個の $\psi_p$ の一意性を含まない。
 特に\cite[Theorem~0.1(2)]{TuBModel24}が保つと述べるのはrational structureであり、
 本稿の全素数の原始Hodge格子との比較は別に必要である。
 bigなB-modelの全比較についても\cite[\S1.5末尾]{GSCyclic25}に残る問題がある。
@@ -928,9 +952,8 @@ $G_j,D_0,E_0,H_0$の表示そのものである。
 \]
 と置く。補題の係数式は$S_{\mathbf Z}^{W}$の二十一個の係数に対する多項式代入
 $\theta:S_{\mathbf Z}^{W}\to\mathbf Z[K_{\ge0}]\subset\mathcal T$を与える。
-従って\cite[Proposition~3.5, Theorem~B, \S3.5]{GHHPS}の
-閉mirror mapとの一致に符号の規約を合わせた整mirror map
-$\Psi^*:R_B\to R_A$を固定すると、
+従って\cite[Proposition~3.5]{GHHPS}の整鏡写像 $\Psi^*:R_B\to R_A$ を
+固定すると、
 \begin{equation}\label{eq:ams-integral-modular-evaluation}
  \operatorname{ev}_{\Psi}:\mathcal R_{\mathbf Z}^{W}
  \lhook\joinrel\longrightarrow S_{\mathbf Z}^{W}
@@ -948,7 +971,7 @@ $\Psi^*:R_B\to R_A$を固定すると、
  \xrightarrow{\Phi}\mathbf Z[[K_+]]
  \lhook\joinrel\longrightarrow R_A
 \end{equation}
-と因子化する。ここで$\Phi$は既知の閉mirror mapである。
+と因子化する。ここで$\Phi$は平坦座標を係数に戻す代入である。
 
 この評価は非次数付きであり、$C_4=[x^4]c_4$に対して
 $\operatorname{ev}_{\Psi}(C_4)=1$となるため、$C_4-1$を核に持つ。
@@ -968,13 +991,13 @@ $D_0,E_0,H_0$の式にも負指数はない。
 補題\ref{lem:ams-closed-monoid-ten-coordinates}の部分環に像を持つ。
 不変式環の包含へ制限し、completionおよび既知の整mirror mapと合成すれば
 式\eqref{eq:ams-integral-modular-evaluation}を得る。
-\cite[Theorem~B, \S3.5]{GHHPS}の閉部分での同定
-$\Psi^*|_{\mathbf C[[K_{\ge0}]]}=\Phi$と整性は、
-現在の基礎論\cite{GSCyclic25,SheridanBig25,TuBModel24}を併用して本データに適用できる。
-従って$\Phi$の値は$\mathbf Z[[K_+]]$に入り、
-\cite[Lemma~1.8]{GHHPS}の$K_+\subset\operatorname{NE}_A$から
+定理\ref{thm:ams-flat-mirror}により、閉部分での引き戻しは
+$\Phi$ の後に $q_p=\psi_p(0)r_p$ としたものである。
+ここでは定理のうち指定部分圏での比較だけを使い、
+同定理の証明はこの系を用いない。
+\cite[Lemma~1.8]{GHHPS}の $K_+\subset\operatorname{NE}_A$ から
 式\eqref{eq:ams-integral-closed-evaluation}を得る。
-ここで使うのは閉部分上の積の整性であり、
+最後の包含には上記の符号を含める。
 各$\psi_p$単独のsupportが$K_+$に入ることは仮定していない。
 正規化した係数では$[x]A_1=-1$、$[x^2]A_2=0$なので
 \[
@@ -1147,7 +1170,7 @@ K3開部分では本稿の整周期比較に用いるHodge直線と生成元に�
 代数的residueに対する係数の正規化を表し、
 保型形式の通常のFourier展開が定数一になることを意味しない。
 同じ理由で、式\eqref{eq:ams-integral-modular-evaluation}の形式級数を
-本稿の原始cuspにおける通常のFourier級数とまだ同一視しない。
+通常のFourier級数と同一視するには次節の周期因子が必要である。
 この評価準同型の構成そのものは、全形式族の幾何学的同型や全族HMSを与えない。
 
 また標数二では$\operatorname{Ha}_2=-1$、標数三では
@@ -1207,9 +1230,8 @@ $B_+$代数の自己同型$s\mapsto\Phi(\tau)s$を合成したものなので単
 この命題は、滑らかなK3開部分ではHodge直線のframe変更であり、
 形式中心ではresidueの生成する自由直線についての主張である。
 後者の中心を滑らかなK3と仮定していない。
-また$\widehat\Omega$と本稿の原始cusp frame $(2\pi i)v(z)$との一致は、
-基本周期に用いるcycleの原始性とモノドロミー格子を比較する別の問題である。
-ここでは全整数VSHSの同定を結論しない。
+原始 cusp frame との一致は定理\ref{prop:ams-betti-tube}、
+通常の Fourier 級数との一致は定理\ref{thm:ams-flat-fourier}で証明する。
 
 \paragraph{楕円曲線が現れる境界.}
 十個の閉座標のうち$G_6=t$だけを残し、残りを零とする。
@@ -3482,6 +3504,7 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-geometric-transport}
 \input{sections/ams-framed-integral-hms}
 \input{sections/ams-integral-cyclic}
+\input{sections/ams-angular-faces}
 \input{sections/ams-primitive}
 \input{sections/ams-hp-middle}
 \input{sections/ams-cyclic-periods}
@@ -3489,6 +3512,12 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-categorical-arithmetic}
 \input{sections/ams-height-strata}
 \input{sections/ams-connection-test}
+\input{sections/ams-horizontal}
+\input{sections/ams-height-exceptional}
+\input{sections/ams-betti-cusp}
+\input{sections/ams-direct-tube}
+\input{sections/ams-actual-gkz}
+\input{sections/ams-flat-fourier}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -16634,6 +16663,125 @@ $B_{\mathrm{SO}}/C_{\mathrm{char}}$の非零性を推定したりはしない。
 \end{remark}
 
 \begin{thebibliography}{GHHPS}
+\bibitem[Iri11]{IritaniPeriods}
+Hiroshi Iritani,
+\emph{Quantum cohomology and periods},
+arXiv:1101.4512v3 (2011).
+\url{https://arxiv.org/abs/1101.4512v3}.
+確認箇所：式 (19)--(20)、Theorem~5.7、Definition~6.7、
+Theorems~6.9--6.10 と \S6.6 の Question~1。
+ambient $\Gamma$ 格子と vanishing cycle 格子の同定、
+点の層に対応する基本周期を扱う。残余部分の飽和格子とは区別する。
+
+\bibitem[AGIS22]{AGISTropical}
+Mohammed Abouzaid, Sheel Ganatra, Hiroshi Iritani and Nick Sheridan,
+\emph{The Gamma and Strominger--Yau--Zaslow conjectures: a tropical approach to periods},
+arXiv:1809.02177v3 (2022).
+\url{https://arxiv.org/abs/1809.02177v3}.
+確認箇所：\S1.3 の Theorems~B, C、\S2.2、\S3。
+Batyrev 鏡対の正実球面と偏角移送の周期の $\Gamma$ 類による漸近公式。
+
+\bibitem[Yam25]{YamamotoPeriods}
+Yuto Yamamoto,
+\emph{Period integrals of hypersurfaces via tropical geometry},
+arXiv:2205.00814v2 (2025).
+\url{https://arxiv.org/abs/2205.00814v2}.
+確認箇所：\S1.1、Theorems~1.1.2--1.1.3 とその直後の比較。
+球面とトーラスの周期漸近を扱うが、同文献では unimodular な三角形分割を仮定する。
+
+\bibitem[BS26]{BleauSheridan}
+Sophie Bleau and Nick Sheridan,
+\emph{On the positivity and integrality of coefficients of mirror maps},
+arXiv:2409.07601v3 (2026).
+\url{https://arxiv.org/abs/2409.07601v3}.
+確認箇所：pp.~1--2 の $g(q)=f(Q(q))$ と式 (1--1)--(1--3)、
+p.~5 の Conjecture~B 直前の符号付き補正、Theorems~1.10, 1.17、
+Lemma~2.1 と Proposition~3.2。
+B 側係数から A 側平坦座標を作る方向と、負成分を持つ関係の寄与を確認した。
+
+\bibitem[GPS15]{GPSCurveCounts}
+Sheel Ganatra, Timothy Perutz and Nick Sheridan,
+\emph{Mirror symmetry: from categories to curve counts},
+arXiv:1510.03839v2 (2015).
+\url{https://arxiv.org/abs/1510.03839v2}.
+確認箇所：Lemma~2.20、Definition~3.7、Theorem~3.8 と Remark~3.9。
+一変数の HMS に現れる写像 $\psi:\mathcal M_A\to\mathcal M_B$
+と標準座標の定数倍の不定性。
+
+\bibitem[RS19]{RuddatSiebertPeriods}
+Helge Ruddat and Bernd Siebert,
+\emph{Period integrals from wall structures via tropical cycles,
+canonical coordinates in mirror symmetry and analyticity of toric degenerations},
+arXiv:1907.03794v1 (2019).
+\url{https://arxiv.org/abs/1907.03794v1}.
+確認箇所：Theorem~1.7、式 (1.9) と直後の注意。
+壁構造に付随する tropical 一サイクルでの指数化周期の公式。
+
+\bibitem[Del11]{DelaygueCriterion}
+\'Eric Delaygue,
+\emph{Criterion for the integrality of the Taylor coefficients of mirror maps in several variables},
+arXiv:1108.4352v1 (2011).
+\url{https://arxiv.org/abs/1108.4352v1}.
+確認箇所：式 (1.3)--(1.4) と Theorem~2(i)。
+階乗比と調和数から作る指数級数の整性判定。
+
+\bibitem[Sch23]{SchugMirror}
+Jorin Schug,
+\emph{The Limit of the Small I-function for Calabi--Yau GIT Targets
+and an Application to the Integrality of the Mirror Map},
+Ph.D. thesis, University of Minnesota, 2023.
+\url{https://hdl.handle.net/11299/253716}.
+確認箇所：Theorems~1.2.2, 6.0.1 と \S6.1。
+$K^0$ が直線束で生成される Calabi--Yau GIT 標的に対する
+$H^2$ の基底に沿った鏡写像の整性を扱う。
+
+\bibitem[Kal07]{KaledinCoefficients}
+Dmitry Kaledin,
+\emph{Cyclic homology with coefficients},
+arXiv:math/0702068v2 (2007).
+\url{https://arxiv.org/abs/math/0702068v2}.
+確認箇所：\S3、特に Proposition~3.1、Corollary~3.2 と p.~16 冒頭。
+標数零の局所 Artin 変形に Goodwillie の同型を使う分裂も記されている。
+
+\bibitem[PVV17]{PVVGaussManin}
+Alexander Petrov, Dmitry Vaintrob and Vadim Vologodsky,
+\emph{The Gauss--Manin connection on the periodic cyclic homology},
+arXiv:1711.02802v1 (2017).
+\url{https://arxiv.org/abs/1711.02802v1}.
+確認箇所：\S\S3.1--3.2、式 (3.1)、Lemma~3.1、Proposition~3.2。
+平滑有限生成基底上の semi-free dg 代数での一次近傍と Getzler の公式の比較。
+
+\bibitem[Mat19]{MathewDegeneration}
+Akhil Mathew,
+\emph{Kaledin's degeneration theorem and topological Hochschild homology},
+arXiv:1710.09045v3 (2019).
+\url{https://arxiv.org/abs/1710.09045v3}.
+確認箇所：\S4.1、Lemma~4.3、Corollaries~4.4--4.5。
+標数零の局所 Artin 環上 smooth proper な圏の絶対周期ホモロジーと閉ファイバー。
+
+\bibitem[Hoy18]{HoyoisCyclic}
+Marc Hoyois,
+\emph{The homotopy fixed points of the circle action on Hochschild homology},
+arXiv:1506.07123v2 (2018).
+\url{https://arxiv.org/abs/1506.07123v2}.
+確認箇所：Theorem~2.1。離散可換環上の cyclic object に対して
+Tate 構成と通常の周期複体を関手的に同定する。
+
+\bibitem[Rez26]{RezchikovCartier}
+Semon Rezchikov,
+\emph{Noncommutative Cartier formulae},
+arXiv:2607.05360v1 (2026).
+\url{https://arxiv.org/abs/2607.05360v1}.
+確認箇所：\S10.2、Proposition~10.9 の証明、式 (10.10)、Remark~10.11。
+絶対から相対への像が水平になる議論を参照し、一般基底での逆の包含は使わない。
+
+\bibitem[Ant25]{AntieauGM}
+Benjamin Antieau,
+\emph{Filtrations and cohomology II: the Gauss--Manin connection},
+arXiv:2511.14731v1 (2025).
+\url{https://arxiv.org/abs/2511.14731v1}.
+確認箇所：Example~3.5、Remark~3.6、Theorem~3.7、Corollary~3.8。
+同文献の濾過から得る接続と Getzler 接続との一致は同文献では期待として述べられる。
 \bibitem[BJ]{BerghJorgensenMF}
 P.~A.~Bergh and D.~A.~Jorgensen,
 \textit{Complete intersections and equivalences with categories of matrix factorizations},

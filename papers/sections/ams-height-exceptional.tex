@@ -1,0 +1,142 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{標数二での高さの上限と三つの超特異例}
+\label{subsec:ams-height-exceptional}
+
+\begin{theorem}[標数二での無限高さの排除]\label{thm:ams-height-two}
+標数二の$H_{30}$豊富な標識付きK3で起こる高さは正確に$1,\ldots,6$である。
+\end{theorem}
+\begin{proof}
+幾何学的点で考える。系\ref{cor:marked-k3-integral-equivalence}により
+二十一係数の平滑開集合を扱えばよい。
+$y$の平行移動で$y^2$の係数を消し、次いで$x$の平行移動で
+$x^6$の係数を消す。三と七が単元なので可能である。
+$w=1$の式を
+\[
+ \begin{gathered}
+ W'=z^2-y^3-G(x)+f(x)y+
+       \big((Ux+B)y+Vx^3+Hx^2+Ax+K\big)z,\\
+ G=x^7+\sum_{i=0}^5 g_ix^i,\qquad f=\sum_{i=0}^4 f_ix^i
+ \end{gathered}
+\]
+とする。標数二では符号の選択によらない。
+
+定理\ref{thm:ams-height-jets}の順に各係数を調べる。
+$s=1,\ldots,4$で、前に得た変数を零にしてから
+$B_{2^s}/2^{s-1}\bmod 2$を取ると、順に
+$U,V,B,A$を得る。四変数が零のとき同じ商は$s=5,6$でそれぞれ
+\[
+ C=Hf_1+Kf_3,\qquad
+ C(f_4^8+f_2^2+f_1 f_3)+K^3+HK^2g_5+H^2Kg_3+H^3g_1
+\]
+である。ここで第六の式を高さ判定に使うのは$C=0$のときだけである。
+
+計算は命題\ref{prop:ams-height-examples}と同じ多項係数の列挙で、
+係数を変数のまま残した。再現手順を明記する。
+$k=2^s-1$とし、三頂点以外の各項$x^iy^jz^l$の重複数$m_{ijl}$に
+$\sum(42-6i-14j-21l)m_{ijl}=k$を課す。
+残る三指数を$7,3,2$で割った非負整数を$a,b,c$とすると、
+$k!/(a!b!c!\prod m_{ijl}!)$が$2^s$で消えない項は順に
+$1,1,1,1,2,10$項で、いずれも$2^{s-1}\bmod 2^s$となる。
+全係数の検算は\texttt{verify\_e12\_binary\_height.py}による。
+
+六式が消えるとする。$H\ne0$なら$r^2=K/H$とすると、
+第五、第六の式は順に$H f'(r)=0$、$H^3G'(r)=0$を与える。
+$x=r$で$y^2=f(r)$とし、方程式を満たす$z$を取れば
+三偏微分が全て零になる。$H=0$なら第六式から$K=0$である。
+このとき$G'^2+ff'^2$は次数十二の多項式なので根$r$がある。
+再び$x=r,\ y^2=f(r)$とし、$z$を解くと
+$(G'(r)+f'(r)y)^2=0$だから特異点となる。
+いずれも平滑性に反する。全有限高さの実現は
+命題\ref{prop:ams-height-examples}で示した。
+\end{proof}
+
+\begin{proposition}[標数七の平滑な高さ無限大の点]\label{prop:ams-height-seven}
+標数七で
+\[
+ W'=z^2-y^3-x^7+(1+x^2+4x^4)y+4x^3
+\]
+の境界解消は$H_{30}$豊富な標識付き超特異K3である。
+\end{proposition}
+\begin{proof}
+特異点なら$z=0$であり、$x=0$なら$3y^2=1,\ y^3=y$となり矛盾する。
+従って$x\ne0$で、$x$微分から$(1+x^2)y=x$である。
+$t=x^2$と置くと$y$微分と元の式から
+\[
+ D=(1+t+4t^2)(1+t)^2-3t=0,\qquad
+ E=2+(4-t^2)(1+t)^3=0
+\]
+となる。しかし$\mathbf F_7[t]$で
+\[
+ (-3t^4-2t^3-3t^2+3t-3)D+(2t^3+t^2-3t+3)E=1
+\]
+である。よって境界解消は平滑である。
+
+$k=7^s-1$とし、$y,x^2y,x^4y,x^3,x^7,y^3$の重複数を
+$a,b,c,d,e,f$とする。$z^2$は$k/2$回使う。
+定理\ref{thm:ams-height-jets}の$B_{7^s}$は
+\[
+ \sum (-1)^{e+f}4^{c+d}
+ \frac{k!}{(k/2)!\,a!b!c!d!e!f!},
+ \quad
+ \begin{cases}
+ a+b+c+d+e+f=k/2,\\
+ 2b+4c+3d+7e=k,\\
+ a+b+c+3f=k
+ \end{cases}
+\]
+である。有限計算の方法と結果を示す。三式の七進桁を下から順に取り、
+各重複数の次の桁を$0$から$6$まで動かす。各行で左辺の桁の和に
+直前の繰上がりを足し、余りが順に$3,6,6$のものだけを残し、
+商を次の繰上がりとする。最終繰上がりは全て零とする。
+Legendreの公式により第一式の繰上がりの総和が多項係数の七進付値である。
+従ってこの総和が$s$以上になる枝を除いてよい。
+残りで各階乗の七の因子を除いた部分だけを逆転すると次を得る。
+\[
+\begin{array}{c|rrrrrr}
+ s&1&2&3&4&5&6\\ \hline
+ \text{残る項数}&0&9&0&9977&0&16428883\\
+ B_{7^s}\bmod 7^s&0&0&0&0&0&0
+\end{array}
+\]
+\texttt{verify\_e12\_seven\_height.cpp}はこの計算であり、
+繰上がりと別に各項の付値を階乗から検算する。
+従って高さは無限大である。
+\end{proof}
+
+\begin{proposition}[二つの例のArtin不変量]\label{prop:ams-height-artin-three}
+命題\ref{prop:ams-height-examples}の標数三の$g=y$と標数五の$g=z$では
+Artin不変量はともに三である。
+\end{proposition}
+\begin{proof}
+代数閉体上とする。高さ無限大と
+\cite[Theorem~4.8, Definitions~4.11--4.12とその間の説明, Proposition~6.17]{LiedtkeK3Hodge}
+により、$N=\operatorname{NS}(Y)$は階数二十二で
+$N^\vee/N\simeq(\Z/p)^{2\sigma}$、$\sigma\ge1$である。
+両例で$x$を七乗根倍する作用が境界解消に持ち上がる。
+実際、三つの特異点とその後の残余特異点の集合を保つので、
+各爆発へ持ち上がる。境界十曲線は交点グラフ
+\eqref{eq:marked-boundary-graph}に非自明な自己同型がないので個々に保存される。
+定理\ref{thm:marked-boundary-ample}の単模性から
+$N=M\perp L$と分裂し、$L$は負定値偶格子で階数十二である。
+
+生成元を$\gamma$とする。境界の補集合から$(y,z)$平面への射は
+$x^7=z^2-y^3+g$による七次巡回商である。
+任意の因子について、この開部分上で七つの移動の和は
+押し出し因子の引き戻しである。実際、素因子の安定化群の位数は
+分岐指数と剰余次数の積である。平面上の因子は主因子だから、
+和の類は$Y$上で境界の張る格子に入る。
+従って$L$上で$1+\gamma+\cdots+\gamma^6=0$であり、
+同じ式は$L^\vee/L$上でも成立する。
+$p=3,5$はいずれも法七の位数が六なので第七円分多項式は
+$\mathbf F_p$上既約である。ゆえに$2\sigma$は六の倍数であり、
+$2\sigma\le12$から$\sigma=3,6$に限られる。
+
+$\sigma=6$なら$L$の交点行列の全単因子が$p$である。
+従って形式を$-p$で割ると、$p$が奇数なので
+正定値偶単模格子で階数十二のものを得る。これは不可能である。
+実際、そのtheta級数$\Theta$に対し偶性とPoisson和公式から
+$\Theta(\tau+1)=\Theta(\tau)$、
+$\Theta(-1/\tau)=(-i\tau)^6\Theta(\tau)$となる。
+$\tau\mapsto-1/(\tau+1)$を三回施すと$\Theta=-\Theta$となり、
+定数項一に反する。よって$\sigma=3$である。
+\end{proof}

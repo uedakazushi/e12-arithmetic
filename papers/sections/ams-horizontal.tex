@@ -1,0 +1,188 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{絶対巡回鎖の一次持上げと整接続の比較}
+\label{subsec:ams-horizontal}
+
+局所 Artin 環上で絶対周期ホモロジーから相対周期ホモロジーへ
+写す方法は\cite[\S3]{KaledinCoefficients}にあり、一次近傍と
+Getzler の公式の関係は\cite[Proposition~3.2]{PVVGaussManin}、
+水平な像については\cite[(10.10), Remark~10.11]{RezchikovCartier}
+を参照せよ。一般の基底上の水平切断が絶対類から来るという主張は使わない。
+\cite[Theorem~3.7]{AntieauGM}の濾過による接続と Getzler 接続の
+一般的な同一視も仮定しない。十二対象の $A_\infty$ 模型への接続の公式と、
+整数上で既に構成した $\kappa$ の両方に適用できる一次計算を与える。
+
+$k=\C$, $R=k[\varepsilon]/\varepsilon^2$ とし、
+$\delta:R\to k$ を一次係数、添字 $0$ を剰余体への制限とする。
+$R$ 上の普遍模型の一次引き戻しを $\mathcal C$、同じ射空間を
+$k$ 上で見たものを $\mathcal E$ とする。補助単位付き複体で
+絶対から相対への商写像を $q$ と書く。元の射のテンソル積を
+$R$ 上で取り直し、補助単位は補助単位へ移す。
+$\partial^{\mathrm{GGM}}_\delta$ は一次切断を微分して閉点で読む作用素とする。
+
+\begin{lemma}[絶対鎖から来る切断]\label{lem:ams-absolute-lift}
+合成
+\[
+ HP(\mathcal E/k)\xrightarrow{q_*} HP(\mathcal C/R)
+               \longrightarrow HP(\mathcal C_0/k)
+\]
+は同型で、$\partial^{\mathrm{GGM}}_\delta q_*=0$ である。
+\end{lemma}
+\begin{proof}
+最初の主張は\cite[Corollary~4.4]{MathewDegeneration}である。
+実際、$\mathcal C$ の perfect 包絡は $R$ 上 smooth proper な
+$Y_R$ の perfect 圏である。$R$ 自身が $k$ 上 smooth である必要はない。
+スカラーを忘れても同じ有限個の対象が生成し、射複体の比較も保たれる。
+表示した合成はテンソル語で通常の特殊化である。
+円周の Tate 構成との比較には\cite[Theorem~2.1]{HoyoisCyclic}を参照せよ。
+
+後半を鎖上で確かめる。構造定数を $\mu_0+\varepsilon\dot\mu$ と書く。
+$\mathcal E$ の射に $E(x+\varepsilon y)=y$ と作用させる。
+右辺は選んだ基底での定数部分に入れ、補助単位には零とする。
+$L_E$ は各文字への作用の和、
+$[E,\mu]=E\mu-\sum_j\mu(\ldots,E(-),\ldots)$、
+$I_\phi=b^{1|1}(\phi\mid-)+uB^{1|1}(\phi\mid-)$ と置く。
+絶対複体上で
+\begin{equation}\label{eq:ams-jet-cartan}
+ u L_E-I_{[E,\mu]}\simeq 0 .
+\end{equation}
+符号と係数環を確認する。$\mathcal E$ を体 $k(T)$ に定数拡大し、
+$\partial_T$ に対して元の基底と $(1-TE)$ 倍した基底で
+恒等関手に\cite[Definition~3.29, Appendix~B, (72)]{SheridanFormulae}
+を用いる。$E^2=0$ だから新基底を水平とする微分は
+$\partial_T+E$、構造テンソルの微分は $[E,\mu]$ である。
+従って $u$ 倍した二作用素の差が左辺となる。
+同文献のホモトピーは関手、積、基底変換とその逆および
+一次微分の有限個の挿入である。旧基底に戻すと各語ごとに
+$T$ の多項式なので $T=0$ を代入できる。$u$ の次数を下げず、
+負巡回の積にも延びる。体拡大と無限積の交換は要らない。
+
+$p$ を各文字の剰余写像とすると
+$p[E,\mu]^a=\dot\mu^a p^{\otimes a}$ である。
+実際、積の一次係数のうち各入力の一次係数から来る項が
+交換子で消える。補助単位を含む積にも同じ式が成立する。
+従って $p_* I_{[E,\mu]}=I_{\dot\mu}p_*$ であり、
+$p_* L_E$ は $q$ を施した後に語の係数の $\delta$ を取る作用である。
+式\eqref{eq:ams-jet-cartan}の後に $p_*$ を合成すると
+$u\partial^{\mathrm{GGM}}_\delta q$ が零ホモトピックとなる。
+ここで初めて $u$ を逆転する。
+\end{proof}
+
+\begin{theorem}[整数上の水平な Mukai 比較]\label{thm:ams-horizontal}
+命題\ref{prop:ams-gm-jet-test}の $D$ 上で全ての $R_i$ は零である。
+より詳しく、$r=J_p(x)$、$s=J_o(x)-r$ と置くと
+\[
+ x\longmapsto
+ \bigl(r,\ \kappa(x-r\operatorname{ch}(o)-(s-r)\operatorname{ch}(p)),\ s\bigr)
+ \quad\colon HP_0\xrightarrow{\sim}D\oplus H^2\oplus D
+\]
+は水平な濾過付き等長同型である。ここでは $\kappa$ を $V$ 全体で使い、
+両端の基底は水平、対は $v\cdot v'-rs'-r's$、
+$L^j$ は順に $F^j H^0,F^{j+1}H^2,F^{j+2}H^4$ とする。
+十二標識に直交する部分では原始 de Rham 接続を得る。
+指定した整族 HMS の基底で、定理\ref{thm:ams-primitive-connection}
+の接続比較の入力の下、この接続の行列は $D_\lambda-N_\lambda$ である。
+\end{theorem}
+\begin{proof}
+任意の複素一次変形上で、$K=k,R$ に対し
+$s_K: HP_0(Y_R/K)\to H^2_{\mathrm{dR}}(Y_R/K)$
+を通常の Kähler 形式で作る。有限 affine 被覆の交わりでの
+周期語 $u^j a_0[a_1|\cdots|a_a]$ を、$j=a-1$ のとき
+$a_0\,da_1\wedge\cdots\wedge da_a/a!$ に、それ以外では零に送る。
+正規化した写像 $h$ は $hb=0,\ hB=dh$ を満たすので、
+Čech 全複体で次数シフト $[2]$ を持つ鎖写像になる。
+絶対側では $a=3$ も残す。絶対側の擬同型は使わない。
+相対側は平滑なので全成分を取ると HKR 擬同型である。
+各 Postnikov 商で交代和の逆であり、
+補題\ref{lem:ams-hp-two-filtrations}の二倍速の切断では
+$u^{a-n}\Omega^a$ が第 $n$ 成分をなす。実際、形式模型では
+形式次数の切断が Postnikov 濾過を与え、$ud$ は $n$ を保つ。
+よって $P^1$ 上で $s_R$ は $P^1/P^2$ への射そのものである。
+
+ここで $q$ との可換性も必要である。$Y_R$ の perfect 圏には
+同じ $R$ 上の導来テンソル積を計算できる平坦な dg 模型を使い、
+絶対側では $k$ 上に制限する。転送の $R$ 線型関手、開集合への制限、
+各 affine 上の構造環の一対象圏からの関手はどれも、
+各語をブロックに分けて写す式でテンソル積の商と可換である。
+従って affine Morita 同値を逆にし、有限被覆で降下しても
+\cite[\S2.2, Theorem~4.7]{ChenTuKellerBase}の比較は $q$ と可換である。
+有限交叉を使う有限極限は周期化と交換できる。
+上の $h$ も微分形式の商と可換で、$s_Rq_*$ は $s_k$ を経由する。
+
+$i:Y_0\to Y_R$ に対し $k$ 線型な完全列
+\[
+ 0\to i_*\Omega^\bullet_{Y_0/k}[-1]
+ \xrightarrow{d\varepsilon\wedge}
+ \Omega^\bullet_{Y_R/k}\longrightarrow\Omega^\bullet_{Y_R/R}\to0
+\]
+がある。相対平滑座標と $\varepsilon\,d\varepsilon=0$ で確認できる。
+普遍族の絶対形式を二つの基底微分を含む項で割った列からの
+自然性により、連結写像は $\partial^{\mathrm{dR}}_\delta$ である。
+$\varepsilon x$ を $x(0)$ に送る向きである。
+ゆえに $\partial^{\mathrm{dR}}_\delta s_R q_*=0$ となる。
+一方、補題\ref{lem:ams-absolute-lift}より
+$s_0\partial^{\mathrm{GGM}}_\delta q_*=0$ である。
+ここで $s_0$ は閉ファイバーの同じ成分とする。
+二つの微分の差は Leibniz 則により閉ファイバーを経由し、
+絶対類はそこへ全射だから、差は全体で零となる。
+
+特に $V$ 上で $\kappa$ は水平である。
+命題\ref{prop:ams-gm-jet-test}の検出は $J_o,J_p$ の核だけでも
+そのまま働く。これで分母を使った計算は終わり、有限射影性により
+整数上の等式を得る。$\operatorname{ch}(o)-\operatorname{ch}(p)$ と
+$\operatorname{ch}(p)$ は $L^0$ 内の双曲平面の水平な基底で、
+正の段にはその成分はない。評価と Euler 行列を使うと表示の分解と対を得る。
+原始部分への制限と鏡への引き戻しは同命題による。
+\end{proof}
+
+\begin{corollary}[有限射影な共通模型]\label{cor:ams-horizontal-complex}
+普遍模型に対して、次の $u$ 進濾過擬同型の列がある。
+\[
+ (C^{\mathrm{nu}}[[u]],b+uB)
+   \longleftarrow (\mathcal H,0)
+   \longrightarrow
+ \left(\check C\left(\bigoplus_{a=0}^2\Omega^a_{Y/D}[a]\right)[[u]],
+              \check\delta+(-1)^b u d\right).
+\]
+右辺の $b$ は Čech 次数である。
+$\mathcal H^{-2j}=u^{-j}L^j$、奇数次は零とし、$L^j$ は前定理で同定する。
+二本の矢は $u\nabla$ と連続な鎖ホモトピーまで可換で、
+$u=0$、各 $u^n$ 商、完備化後の周期化にも比較を与える。
+\end{corollary}
+\begin{proof}
+右辺は $u^{a-n}\Omega^a$ を集めると各次数で有限個の
+切断 de Rham 複体からなり、そのコホモロジーは表示の加群である。
+左辺にも補題\ref{lem:ams-hp-two-filtrations}と前定理を適用する。
+どちらでも $u$ は単射なので、$u$ で割った複体のコホモロジーは
+$\mathcal H/u$ である。これは $L$ の随伴次数で有限射影である。
+次数付き $D$ 線型にこの商を分裂させ、両方でそれらの生成部分の
+類をサイクルに持ち上げる。$u$ 進に延長すると二本の矢を得る。
+実際、$\mathcal H$ は上記の分裂で $(\mathcal H/u)[[u]]$ となる。
+各矢は $u$ を法として擬同型なので有限商でもそうである。
+左の有限商は長さ濾過から、右は平滑 affine 交叉上の形式の平坦性から
+$D$ 上 K 平坦である。従って有限商で任意の導来係数変更を行い、
+次数ごとに全射な塔で逆極限を取り、最後に $u$ を逆転できる。
+
+右辺の $u\nabla$ を具体化する。絶対形式を二つの基底微分を含む
+項で割った列で、各交叉上で余接列を分裂させ、外積で延ばす。
+その次数付き切断を $\sigma$ とし、全微分との交換子を取る。
+基底微分を左に出した核の同定には Čech 次数 $b$ で
+$(-1)^b$ を掛ける。これで核は相対複体に基底一形式を付けた
+奇シフトになり、交換子は次数二の鎖写像となる。
+係数 $a$ に対する Leibniz 項は $u\,da$ である。
+周期化して $u^{a-n}\Omega^a$ の成分で読むと通常の連結写像の
+$u$ 倍となる。負巡回から周期への単射により負巡回上でも
+$\mathcal H$ の $u\nabla$ を誘導する。
+左辺については $T_i$ に前定理を用いる。
+従って各矢の接続との交換子は $D[[u]]$ 線型で、
+$\mathcal H/u$ の選んだ持ち上げを境界へ送る。
+射影性により原像を選び $u$ 進に延ばすと所要のホモトピーとなる。
+\end{proof}
+
+この比較での対は、周期化した二変数を $HP_0$ に次数移動して
+前定理の対を取り、第一変数の $u$ を $-u$ として次数を戻す。
+$L^i\perp L^j$ ($i+j>0$) なので負巡回に制限できる。
+共通模型上では評価の負と幾何側の Mukai 対が一致する。
+実際、両者の鎖代表を共通模型へ引けば、微分零の加群間の写像なので
+コホモロジーでの等式がそのまま写像の等式となる。
+この分裂は選択を含み、積や全ての高次ホモトピーを同時に保つ
+関手的な整数 HKR 写像を与えるものではない。
