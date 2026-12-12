@@ -1,6 +1,6 @@
 # 現行研究方針
 
-2026-12-12 / v0.31
+2026-12-12 / v0.32
 
 ## 入口・正本・選択した目標
 
@@ -8,35 +8,35 @@
 
 **第一目標は、標識付き圏のモジュライと、標識付き K3 曲面のモジュライを整数上で比較すること。第二目標は、整数係数の族としての HMS を構成すること。** この順序を研究の優先順位とし、Hodge 実現の一般論、Frobenius、巨大な不変式表示を第一目標の先行必須課題へ置き換えない。
 
-全平滑開集合 $D(F_{504})$ 上の原始 $M$ 標識・相対豊富偏極と、係数商から標識付き K3 への幾何的完全忠実性を証明した。圏側では、十二対象と次数零の矩形道代数 $B$ の標識から全正切断加群列を内在的に構成し、既存係数族間の標識付き Morita 同値を次数付き座標同型から完全に復元した。Morita 同値の復元の核は零で、原始 CY 標構を固定する条件も復元スカラー $t=1$ と一致する。次の核心は、独立に定義した内在的な圏の全対象が局所的に係数族から来るという本質的全射性である。幾何的像の全体的特徴付け・開性、対象の降下・代数化、整族 HMS は未完である。
+十二生成対象・次数零の矩形道代数 $B$・次数0,2の有限射影 Hom・非退化な proper/right CY 類で内在的に定義した圏を、全21係数族の商スタックで分類した。CY 標構版は $[S/G]$、直線版は $[S/(G\rtimes\mathbf G_m)]$ と同値であり、圏が smooth である条件はちょうど $F_{504}$ の可逆性である。比較は Noether fppf site 上で対象・全 Morita 射・基底変換・降下を含む。さらに平滑部分から $H_{30}$ が豊富な原始 $M$ 標識付き K3 モジュライへの射は、全整数上の開埋込みである。従って内在的な平滑圏モジュライを K3 モジュライの開部分と同定できた。次の核心はこの開部分が標的全体かという幾何的本質的全射性であり、全代数閉体上の点の分類へ帰着した。整族 HMS は別に未完である。
 
-元の整 Hodge 環、wild 基底変換、A6 不変式の有効な成果・証明・計算資産は現行原稿とノートに保持する。全混合環の最小表示、全特殊ファイバー切断環、原始整数 Hodge 実現も残る。新しい幾何側の完全忠実性を、第一・第二目標全体の完成とは扱わない。
+元の整 Hodge 環、wild 基底変換、A6 不変式の有効な成果・証明・計算資産は現行原稿とノートに保持する。全混合環の最小表示、全特殊ファイバー切断環、原始整数 Hodge 実現も残る。開部分との比較同値を、全 $M$ 偏極 K3 の分類や第二目標の完成とは扱わない。
 
 ## 第一目標：整数上の標識付きモジュライ比較
 
 ### 達成基準と現在の射程
 
-対象と射を独立に定義した圏側の古典的モジュライスタックと、像を明示した標識付き K3 スタックの間に比較関手を構成する。まず任意の Noether 可換基底を扱い、必要な局所化・基底条件を各命題に明記する。基底変換との両立、射の完全忠実性、局所的本質的全射性、降下を証明する。全可換基底への拡張は有限表示・極限との両立を別途示して行う。
+対象と射を独立に定義した圏側の古典的モジュライスタックを、Noether fppf site 上で標識付き K3 スタックの開部分と比較する段階は証明した。全 $H_{30}$ 豊富標識付き K3 への本質的全射性を次の達成基準とする。全可換基底の内在的定義までの拡張は、有限表示・極限との両立を別途示して行う。
 
-- K3 側では $M=U\oplus E_8(-1)$、$H_n=nO+(2n+1)F-\rho$（$n\ge30$）を用いる。固定境界解消の平滑開集合 $S_{\rm sm}=D(F_{504})$ 全体で、標識は原始的、$H_n$ は相対豊富である。係数商から $M$ 標識付き K3 への射は任意 Noether 基底上で完全忠実。像の全体的特徴付けと開性は未証明であり、追加 RDP の解消では $H_n$ が豊富でない例がある。
-- 圏側では十二対象・冪等元・単位・次数零の矩形道代数 $B$ を標識する。固定 perfect $B_{\mathbf Z}$ 加群と基底を選ばない普遍拡大から、全正切断加群と隣接射を自然に構成した。既存係数族間の標識付き射は座標同型と完全に比較できるが、内在的な全対象の分類は未完である。係数族の像を定義として本質的全射性を自明化しない。
-- 幾何側では Hodge 標構を固定した $[S_{\rm sm}/G]$ と、直線を保つ $[S_{\rm sm}/(G\rtimes\mathbf G_m)]$ の比較が証明済みで、標構忘却の正方形は $2$-cartesian。圏側でも原始 CY 類を固定する射はちょうど $t=1$、直線を保つ射には重み付きスカラーが残る。これは既存係数族上の射の比較であり、内在的な対象の本質的全射性とは区別する。
-- 中央 Artin 形式比較、非形式の古典的スタック比較、非切断の導来変形問題を区別する。現行の $HH^3$ は残る。$E_{12}$ 中心は $F_{504}=0$ にあるので、その形式比較を平滑開集合の各点の形式比較として用いない。
+- K3 側では $M=U\oplus E_8(-1)$、$H_n=nO+(2n+1)F-\rho$（$n\ge30$）を用いる。固定境界解消の平滑開集合 $S_{\rm sm}=D(F_{504})$ 全体で、標識は原始的、$H_n$ は相対豊富である。任意の $H_{30}$ 豊富標識からも十境界曲線・切断付き種数一束・他の全ファイバーの整性が従う。$M$ の unimodularity による標的の全整数上の滑らかさと、幾何的完全忠実性から比較射の開埋込みを証明した。全像分類は未完であり、追加 RDP の解消では $H_n$ が豊富でない例がある。
+- 圏側では十二対象・冪等元・単位・次数零の矩形道代数 $B$ を標識する。proper/right CY 双対性が binary 代数を $B\oplus B^\vee[-2]$ と同定し、最小模型・arity ごとの正規化・実 MF 複体への有限摂動移送が、内在的な全対象を係数族として実現する。係数族の像を定義として本質的全射性を自明化していない。十二標識からの全正列と全 Morita 射の復元により、対象・射・降下を含む同値を得た。
+- CY 標構を固定した proper 圏の商は $[S/G]$、CY 直線版は $[S/(G\rtimes\mathbf G_m)]$ であり、smooth 部分は $S_{\rm sm}$ への制限である。標構忘却の正方形は $2$-cartesian。幾何側の Hodge 標構とも一致し、原始類を固定する射は復元スカラー $t=1$ に対応する。商によって全整数上滑らかな有限型 Artin スタックを得るが、内在的定義との同値を主張する site は Noether 基底である。
+- 中央 Artin 形式比較、非形式の古典的スタック比較、非切断の導来変形問題を区別する。$E_{12}$ 中心は $F_{504}=0$ にある。非形式化では任意形式級数を評価せず、各 cohomological degree の有限補助重みと各 arity の有限計算を用いる。自由な $HH^3$ 方向と、strictly cyclic な整数最小模型の問題は残る。
 
-### 次の Cloud Codex タスク：内在的な圏の本質的全射性
+### 次の Cloud Codex タスク：幾何的開部分の全体性
 
-研究ノートの「M1・M3：十二標識と全Morita射の復元」と「M4：内在的本質的全射性と非形式化」を読む。対象として許す十二標識付き proper 圏の条件、平滑 K3 比較での smoothness、binary 積・CY 類、基底変換をまず固定する。構成した全正切断加群列についてどの Hom・積・生成条件が自動的に従い、どれを内在的条件に加える必要があるか、一つの限定命題か反例を得る。
+研究ノートの「M2：全平滑開集合の標識と幾何的開埋込み」と「M4：全係数の正規形と内在的圏モジュライ同値」、本文 `marked-k3-essential-image.tex` を読む。任意の代数閉体上の $H_{30}$ 豊富な $M$ 標識付き K3 に対し、豊富標識が強制する境界と種数一束から、重み $(1,6,14,21)$・次数42の係数族を復元する。開埋込みが既にあるため、全幾何学的点での実現が示せれば非被約・混標数基底の族の同値も従う。
 
-有力な方法は、内在的対象の局所的な最小 $A_\infty$ 模型を正重みで Rees 化し、中央形式比較から有限の係数と同値を復元することである。中央 Artin 同値を任意基底・非冪零係数へ適用する際には、基底条件、各 arity の有限性、復元写像の評価可能性、選択独立性を個別に証明する。既存係数族間の射の完全忠実性と一意な二同型は、局所比較を貼り合わせる入力として使う。
+まず種数一束が楕円的となる条件を調べ、標数二・三の quasi-elliptic の可能性を扱う。境界の極の濾過から必要な切断環の生成元と関係を得る方法、または各標数の一般 Weierstrass 正規形から重み付き模型を回収する方法で、一つの限定定理または具体的な補集合を決定する。通常の Weierstrass 同型が標識境界の同型へ持ち上がるとは仮定しない。
 
 | 課題 | 現在の到達点 | 残る終了条件 |
 | --- | --- | --- |
-| M1 | 十二 $B$ 標識から固定境界対象・普遍拡大によって全正切断加群列を内在的かつ自然に構成 | 内在的な全対象についての必要十分条件、標識・CY 類を含む対象の降下とモジュライの代数性 |
-| M2 | 全 $D(F_{504})$ の原始標識・相対豊富性・幾何的完全忠実性・標構忘却の平方 | 幾何的像の特徴付けと開性。全 $M$ 偏極 K3 や追加 RDP 解消への拡張は別途 |
-| M3 | 既存係数族間の十二標識付き Morita 射と座標同型の完全比較、復元の核の消滅、CY スカラー、二同型と射の fppf 降下 | 内在的な全対象の本質的全射性を仮定せずに、M1・M4 と結ぶ |
-| M4 | 中央形式比較・各 arity の多項式性、非形式の射の完全忠実性を入力として保持 | 内在的本質的全射性、非形式の評価・代数化、対象の基底変換・降下 |
+| M1 | 十二 $B$ 標識の内在的定義、全正列の構成、CY による binary 積の決定、proper 圏の全対象分類 | Noether site では完了。全非 Noether 基底の内在的定義との比較は別途 |
+| M2 | 全 $D(F_{504})$ の原始標識・相対豊富性、全整数上の開埋込み、豊富標識からの境界復元 | 開部分が全 $H_{30}$ 豊富標識付き K3 を尽くすか。全幾何学的点の正規形、とくに標数二・三 |
+| M3 | 十二標識付き全 Morita 射の座標復元、核の消滅、CY スカラー、一意な二同型と fppf 降下 | Noether site の古典的同値では完了。保存 homotopy を追加する高次モジュライは含めない |
+| M4 | 各 cohomological degree の有限摂動移送、全可換環上の arity 正規形、Noether 基底の内在的スタック同値、smoothness と $F_{504}$ の同値 | 古典的非形式比較は完了。derived moduli、全基底の内在的定義への拡張は別途 |
 
-四十三の最小性は「連続する切断加群の通常 Hom と合成だけ」に限る。全圏の Morita 同値では四十二対象から Koszul 立方体で全 twist へ延長できるが、四十二の最小性は未主張である。十二標識からの列の構成には全圏の評価写像と有限 fiber を使う。M4 は中央形式同値から自動的に結論せず、Rees の $t\to0$ が平滑開集合の外へ出る点も扱う。特異中心の $\alpha_7$・標数 $2,3$ の慣性と、平滑 wild 部分の étale $C_7$ を区別する。全係数スタックから DM への Hodge 保存射には $385$ の指標障害があり、全域を一律に DM モジュライと同定しない。
+四十三の最小性は「連続する切断加群の通常 Hom と合成だけ」に限る。全圏の Morita 同値では四十二対象から Koszul 立方体で全 twist へ延長できるが、四十二の最小性は未主張である。十二標識からの列の構成には全圏の評価写像と有限 fiber を使う。特異中心の $\alpha_7$・標数 $2,3$ の慣性と、平滑 wild 部分の étale $C_7$ を区別する。全係数の proper 圏スタックと平滑 K3 部分を分け、全係数スタックから DM への Hodge 保存射にある $385$ の指標障害を消したとしない。
 
 ## 第二目標：整数係数の族としての HMS
 
@@ -59,14 +59,16 @@ GHHPS Theorem C は本例の $\mathrm{lcm}=6$ により標数 $7$ を既に含�
 
 | 入力 | 本文の再開先 | 使用時の限界 |
 | --- | --- | --- |
-| 自然接比較と全 Artin homotopy groupoid 同値 | `thm:ams-natural-tangent-isomorphism`、`thm:ams-artin-groupoid-equivalence`、`thm:ams-scaled-artin-groupoid` | 中央形式近傍、指定積・単位・冪等元・homotopy 商。内在的な対象の非形式本質的全射性は未証明 |
+| 自然接比較と全 Artin homotopy groupoid 同値 | `thm:ams-natural-tangent-isomorphism`、`thm:ams-artin-groupoid-equivalence`、`thm:ams-scaled-artin-groupoid` | 中央形式近傍、指定積・単位・冪等元・homotopy 商。非形式化は次行の独立した arity 論証を用いる |
+| 全係数の実 MF 移送・大域最小正規形 | `lem:marked-degreewise-polynomial-transfer`、`thm:marked-global-minimal-normal-form` | 全可換環。各次数・各 arity ごとの有限性であり、一様有限 arity や任意形式級数の評価は主張しない |
+| 内在的 proper/smooth 圏の全対象分類 | `prop:marked-intrinsic-proper-realization`、`lem:marked-categorical-smooth-discriminant`、`thm:marked-intrinsic-moduli-equivalence` | Noether fppf site、原始 right CY 類全体と十二 $B$ 標識を保存。strict cyclic 模型や derived moduli の比較ではない |
 | 全 Noether 基底・全21係数の Perf window と境界 McKay | `thm:ams-relative-perfect-window`、`thm:ams-boundary-resolution-morita` | 内部特異点は解消しない。全特異圏・全 Dbcoh の同値ではない |
 | 原始 CY 類・平滑開集合 | `thm:ams-integral-right-cy`、`cor:ams-mckay-cyclic-preservation`、`thm:boundary-smooth-left-cy`、`cor:critical-discriminant-504` | $D(F_{504})$ 上で left/right、全係数では right。指定類の基底変換と全 negative-cyclic 複体の基底変換を区別 |
-| 全平滑開集合の標識・幾何的完全忠実性 | `thm:marked-boundary-ample`、`lem:marked-boundary-pole-filtration`、`thm:marked-k3-full-faithfulness` | 任意 Noether 基底・非被約基底を含む。全像・開性・圏側の本質的全射性は未証明 |
+| 全平滑開集合の標識・幾何的開埋込み | `thm:marked-boundary-ample`、`thm:marked-k3-full-faithfulness`、`thm:marked-k3-open-immersion`、`cor:marked-geometric-surjectivity-reduction` | 全整数、非被約基底を含む。全像分類は各代数閉体上の点の実現に帰着し、まだ未証明 |
 | 有限窓の座標復元 | `thm:marked-finite-graded-reconstruction`、`cor:marked-finite-categorical-reconstruction`、`prop:marked-window-length-sharp` | 通常 Hom と全圏同値を区別。43 の下限は連続通常 Hom 窓についてのみ |
-| 十二標識からの全正列 | `lem:marked-twelve-hom-all-bases`、`thm:marked-twelve-flag-reconstruction` | 全係数・Noether 基底。内在的な列の定義と、内在的な全対象が係数族から来ることを区別 |
+| 十二標識からの全正列 | `lem:marked-twelve-hom-all-bases`、`thm:marked-twelve-flag-reconstruction` | 全係数・Noether 基底。内在的列の構成と全対象分類は別の論証で結ぶ |
 | 全 Morita 射の復元・CY 比較 | `thm:marked-twelve-morita-full-faithfulness`、`thm:marked-finite-morita-rigidity`、`cor:marked-morita-cy-scalar` | 全圏・全 twist の高次情報を用いる。43 通常 Hom 最小性、42 Morita 十分性、十二標識を区別 |
-| 既存の整周期比較 | `thm:weierstrass-marked-open`、`thm:integral-ten-dimensional-period` | 旧 $\mathscr W_D$ 上・$\mathbf Z[1/6]$ の開埋込みと、新しい全 $D(F_{504})$ の幾何的完全忠実性を区別 |
+| 既存の整周期比較 | `thm:weierstrass-marked-open`、`thm:integral-ten-dimensional-period` | 旧 $\mathscr W_D$ 上の周期比較と、全 $D(F_{504})$ の K3 モジュライへの開埋込みを区別。Shimura 側の射程を自動的に拡張しない |
 | 整 Hodge/Fourier 環、wild 欠損、A6 応用 | 主稿§7–11、ノートの対応する節 | 全特殊ファイバー切断の比較・SO 重み252の差・一般素数への拡張・最小全表示は未完 |
 
 ## 公表と補助課題

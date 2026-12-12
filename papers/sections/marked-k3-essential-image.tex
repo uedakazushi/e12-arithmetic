@@ -1,0 +1,223 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{豊富標識が強制する境界と幾何的比較の開性}
+\label{subsec:marked-k3-essential-image}
+
+$M=U\perp E_8(-1)$および$H=H_{30}=30O+61F-\rho$を固定する。
+前小節までの係数族の像を用いず、任意の
+$(Y,\iota)\in\mathscr P_{M,H}$から出発する。
+豊富性によって境界が既に強制されることと、
+係数商の完全忠実性が全整数上の開埋込みへ強まることを示す。
+全ての幾何学的点が係数族から来るという全射性は、これとは分けて扱う。
+
+\begin{proposition}[豊富標識から強制される境界と種数一束]
+\label{prop:marked-ample-forces-boundary}
+任意の代数閉体$k$上の$(Y,\iota)\in\mathscr P_{M,H}(k)$について、
+$O,E_0,E_1,\ldots,E_8$の各標識類は、一意な滑らかな有理曲線で表される。
+その交点グラフは\eqref{eq:marked-boundary-graph}である。
+$F$はnefな原始平方零類であり、完全線型系$|F|$は
+切断$O$を持つ種数一束$\pi:Y\to\mathbf P^1_k$を定める。
+\eqref{eq:marked-infinity-divisor}の因子はその一つのファイバーであり、
+これ以外の全ての幾何学的ファイバーは整である。
+
+Noether基底$T$上の族についても、これらの曲線は標識から一意に復元される
+相対的に滑らかな有効Cartier因子である。
+$F$は階数二の切断束を持ち、その評価写像が種数一束の底を
+$\mathbf P^1$束として復元する。以上は任意のNoether基底変換と両立する。
+\end{proposition}
+\begin{proof}
+格子内の計算だけから
+\[
+ D^2=-2,\qquad HD=1
+ \quad(D=O,E_0,E_1,\ldots,E_8)
+\]
+を得る。Riemann--Rochにより$D$または$-D$は有効であり、
+$H$の豊富性と$HD=1$から前者だけが有効である。
+有効因子を既約成分へ分解すると、各成分の$H$次数は正整数なので、
+次数一の$D$は被約かつ既約である。
+随伴公式から算術種数は零となり、代数閉体上で滑らかな有理曲線である。
+同じ類の異なる有効因子があれば、両者の交点数は非負となるはずで、
+$D^2=-2$に矛盾する。これで一意性を得る。
+異なる十曲線の交点数は標識格子で既に定まり、
+交点数一は一つの横断交点、零は交わらないことを意味する。
+三本の腕の交点も、腕同士が交わらないことから異なる点である。
+
+$F=E_0+2E_1+3E_2+4E_3+6E_4+5E_5+4E_6+3E_7+2E_8$は有効である。
+その各成分との交点数は零であり、他の既約曲線との交点数は非負なのでnefである。
+また$F^2=0$、$FO=1$だから原始的である。
+$-F$は有効でなく、Riemann--Rochから$h^0(\mathcal O(F))\ge2$を得る。
+$|F|$を可動部分$|N|$と固定部分$Z$に分ける。
+$N$はnefで$N^2\ge0$、また$FN=FZ=0$である。
+Hodge index theoremにより、$F^\perp/\mathbf RF$は負定値なので
+$N$は$F$の有理倍である。
+$F$の原始性から$N=aF$ $(a\in\mathbf Z_{>0})$であり、
+$HZ=(1-a)HF\ge0$から$a=1$、$Z=0$となる。
+固定成分のない平方零線型系は基点も持たない。
+実際、二つの一般の異なるメンバーに共通成分を取らなければ、
+基点は正の局所交点数を与えて$F^2=0$と矛盾する。
+
+この線型系の像は曲線である。
+Stein分解の底を$B$とすると$H^1(\mathcal O_Y)=0$から$B$の種数は零であり、
+$B\simeq\mathbf P^1_k$である。
+$F$が底の線束の引戻しであることと原始性から、その次数は一である。
+従って$h^0(\mathcal O(F))=2$で、$|F|$は連結な算術種数一のファイバーを持つ射を定める。
+$FO=1$により$O\to B$は次数一の同型であり、切断となる。
+指定された有効因子$F$はその一つのファイバーを定める。
+この段階では標数二・三のquasi-ellipticな一般ファイバーを排除していない。
+
+指定ファイバー以外に可約ファイバーがあれば、
+切断$O$と交わらない既約成分$D$が存在する。
+これは$FD=0$かつ$E_iD=0$ $(1\le i\le8)$を満たすので
+\[
+ HD=30OD+61FD-\rho D=0
+\]
+となり、豊富性に矛盾する。
+一つの成分の非自明な多重ファイバーも、切断との交点数一に反する。
+よって他の全ファイバーは整である。
+
+族については、各幾何学的ファイバーで
+\[
+ h^0(\mathcal O(D))=1,\quad h^1(\mathcal O(D))=h^2(\mathcal O(D))=0,
+ \qquad
+ h^0(\mathcal O(F))=2,\quad h^1(\mathcal O(F))=h^2(\mathcal O(F))=0
+\]
+が成立する。$D$の場合は上の一意性、$F$の場合は種数一束、
+残る消滅はいずれもRiemann--Rochから従う。
+相対Picard類の代表をfppf局所で選び、perfect pushforwardと基底変換を適用する。
+切断束はそれぞれ階数一、二の局所自由加群となり、
+その評価写像の零因子または線型系の射が求める対象を与える。
+各ファイバーでCartierである評価写像の零因子は相対有効Cartier因子であり、
+幾何学的ファイバーが滑らかな有理曲線なので基底上も滑らかである
+\cite[Tags~062Y, 0B9S]{Stacks}。
+代表を基底の線束で捻っても零因子と射影束の射は変わらない。
+従ってこれらは降下し、非被約基底を含む任意の基底変換に両立する。
+\end{proof}
+
+\begin{lemma}[unimodular標識の全整数上の滑らかさ]
+\label{lem:marked-k3-stack-smooth}
+$\mathscr P_{M,H}$は$\operatorname{Spec}\mathbf Z$上局所有限表示の
+Deligne--Mumfordスタックであり、滑らかで相対次元十である。
+\end{lemma}
+\begin{proof}
+$H^2=1240$であり、$HE_1=1$なので$H$は$M$の原始元である。
+$H$を含む$M$の整数基底を選ぶ。
+次数$1240$の原始偏極K3のスタックは、全整数上で有限型の
+Deligne--Mumfordスタックである\cite[Theorem~4.3.3]{RizovK3Stacks}。
+その普遍族に対して九個の追加Picard類を選ぶ問題は、
+相対Picard代数空間の九重積で表される。
+相対Picardは分離的で局所有限表示である
+\cite[Theorem~3.1.1]{RizovK3Stacks}。
+指定した交点数は局所定数な条件であり、
+Gram行列がunimodularなので等長性を満たす標識の原始性も自動的である。
+従って必要な開閉部分を取ることで、$\mathscr P_{M,H}$の代数性と局所有限表示を得る。
+Picard類を取っており代表線束のスカラーを慣性に加えない。
+忘却射は代数空間で表現可能なのでDeligne--Mumford性も従う。
+
+滑らかさを任意の代数閉体$k$の点$(Y,\iota)$で示す。
+標数$p>0$では、Deligneの全標数の変形理論により
+\[
+ \operatorname{Def}_Y\simeq\operatorname{Spf}W(k)[[t_1,\ldots,t_{20}]]
+\]
+である\cite[Proposition~1.1, Corollary~1.2]{DeligneK3Lift}。
+$M$の基底を$e_1,\ldots,e_{10}$とし、$L_i=\iota(e_i)$とする。
+各$L_i$を延長する形式閉部分は一つの方程式$f_i$で定義され、
+一次の延長障害はHodge Chern類
+$c_i=c_1^{\mathrm{Hdg}}(L_i)\in H^1(Y,\Omega_Y^1)$との積である
+\cite[Proposition~1.5, \S\S2.3--2.4]{DeligneK3Lift}。
+
+これら十個の類が標数二でも線型独立であることを確認する。
+$\widetilde c_i=c_1^{\mathrm{dR}}(L_i)\in\operatorname{Fil}^1H^2_{\mathrm{dR}}(Y/k)$
+の交点行列は$M$のGram行列を$k$へ写したもので、その行列式は単元である。
+もし$\sum a_i c_i=0$なら、Hodge--de Rhamの退化により
+$\sum a_i\widetilde c_i\in\operatorname{Fil}^2$である。
+$\operatorname{Fil}^2$は$\operatorname{Fil}^1$と直交するので、
+これを全$\widetilde c_j$と対に取るとGram行列の可逆性から全$a_i=0$となる。
+この議論は二次形式を二で割らず、双線型交点形式だけを用いる。
+
+Serre双対性により、線束の延長障害を並べた写像
+\[
+ H^1(Y,T_Y)\longrightarrow H^2(Y,\mathcal O_Y)^{\oplus10},
+ \qquad \xi\longmapsto(\xi\mathbin{\lrcorner}c_i)_i
+\]
+は全射である。
+従って十個の$f_i$の微分は線型独立であり、形式的陰関数定理により
+\[
+ \operatorname{Def}_{(Y,\iota)}
+ \simeq\operatorname{Spf}W(k)[[u_1,\ldots,u_{10}]]
+\]
+となる。標数零でも同じSerre双対による接空間と非障害性の議論が成立する。
+豊富性は開条件なので、既に指定した$H$の豊富性はこの形式変形問題を変えない。
+局所有限表示の代数スタックに形式的滑らかさの判定を適用し、所要の滑らかさを得る。
+偏極の平方$1240$を逆転するのではなく、$M$のunimodularityを使っている点が重要である。
+\end{proof}
+
+\begin{theorem}[全整数上の幾何的開埋込み]
+\label{thm:marked-k3-open-immersion}
+定理\ref{thm:marked-k3-full-faithfulness}の射
+\[
+ \vartheta_{\mathrm{sm}}:
+ [S_{\mathrm{sm}}/(\mathbf G\rtimes\mathbf G_m)]
+ \longrightarrow\mathscr P_{M,H}
+\]
+は$\operatorname{Spec}\mathbf Z$上の開埋込みである。
+従って係数族が与える像は、全標数を含む標識付きK3モジュライの開部分である。
+Hodge標構を固定した
+$[S_{\mathrm{sm}}/\mathbf G]\to\mathscr P_{M,H}^{\omega}$も開埋込みである。
+\end{theorem}
+\begin{proof}
+$\mathbf H=\mathbf G\rtimes\mathbf G_m$は相対次元十一の滑らかな群スキームであり、
+$S_{\mathrm{sm}}$は$\mathbf A^{21}_{\mathbf Z}$の開部分である。
+従って商スタック$\mathscr Q=[S_{\mathrm{sm}}/\mathbf H]$は
+$\mathbf Z$上滑らかで相対次元十である。
+定理\ref{thm:marked-k3-full-faithfulness}の完全忠実性により、
+$\vartheta_{\mathrm{sm}}$は代数空間で表現可能なmonomorphismである
+\cite[Lemma~100.8.4]{Stacks}。
+特に$\mathscr Q$もDeligne--Mumfordであり、
+双方の局所有限表示から比較射も局所有限表示である。
+
+標的の\'etale atlas $V\to\mathscr P_{M,H}$で基底変換し、
+$U=\mathscr Q\times_{\mathscr P_{M,H}}V$とする。
+$U$は代数空間で、$U\to\mathscr Q$は\'etaleだから、
+$U$と$V$はともに$\mathbf Z$上滑らかで相対次元十である。
+$U\to V$はmonomorphismなので、各幾何学的点の相対接空間の写像は単射である。
+両側の次元は十だから同型となり、局所自由な微分層の写像
+\[
+ f^*\Omega_{V/\mathbf Z}\longrightarrow\Omega_{U/\mathbf Z}
+\]
+も同型である。
+滑らかな構造射の余接複体はこれらの微分層に集中するので、
+推移三角から$L_{U/V}=0$を得る。
+局所有限表示と余接複体の判定により$f$は\'etaleである
+\cite[Lemma~37.13.8]{Stacks}。
+\'etaleなmonomorphismは開埋込みである
+\cite[Lemma~67.51.2, Tag~05W5]{Stacks}。
+従って$\vartheta_{\mathrm{sm}}$は開埋込みとなる。
+
+Hodge標構付きの射は、定理\ref{thm:marked-k3-full-faithfulness}の
+$2$-cartesian平方による基底変換なので、同じ結論を持つ。
+この証明では体上の座標正規形を非被約基底へ延長する推定を用いていない。
+\end{proof}
+
+\begin{corollary}[幾何的全射性の点ごとの問題への帰着]
+\label{cor:marked-geometric-surjectivity-reduction}
+$\vartheta_{\mathrm{sm}}$が$\mathscr P_{M,H}$全体との同値であることは、
+全ての代数閉体$k$について、任意の
+$(Y,\iota)\in\mathscr P_{M,H}(k)$が係数族の標識付き境界解消として実現することと同値である。
+幾何学的点でこの実現を示せば、非被約基底・混標数基底を含む族の同値は
+開埋込みの全射性から従う。
+\end{corollary}
+\begin{proof}
+同値なら幾何学的点での全射性は明らかである。
+逆に、開埋込みの補集合に点があれば、その代数閉包値の点も存在する。
+従って幾何学的点での全射性は開部分が全体であることを意味する。
+\end{proof}
+
+\begin{remark}[残る幾何学的点の分類]
+命題\ref{prop:marked-ample-forces-boundary}により、
+境界の有効性・既約性、種数一束と切断、指定ファイバー以外の幾何学的整性は
+$H_{30}$の豊富性だけから従う。
+全射性のためには、この配置から重み$(1,6,14,21)$・次数$42$の
+整数Weierstrass係数族の正規形が得られることを、各標数で証明する必要がある。
+特に標数二・三ではquasi-ellipticの可能性と正規形の成立範囲を明示する。
+本小節ではこの最後の点分類を証明済みとはせず、
+開埋込みとその像の全体性を区別する。
+\end{remark}

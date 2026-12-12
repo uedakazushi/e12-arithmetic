@@ -1,0 +1,245 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{正のarityによる全基底上の最小模型の標準形}
+\label{subsec:marked-arity-normal-form}
+
+中央Artin比較を非冪零係数へ拡張するため、
+まず転送写像そのものが多項式であることを示す。
+その後、極大idealの冪の代わりにarityを用いて帰納する。
+以下では$D$は任意の可換環でよく、Noether性、係数idealの冪零性、
+標数の制限を仮定しない。
+$\mathcal E_D=D^{12}$、
+$\mathcal A_D=B_D\oplus B_D^\vee[-2]$とし、
+積は既存のtrivial extensionの積とする。
+
+\begin{lemma}[各次数で有限な多項式転送]
+\label{lem:marked-degreewise-polynomial-transfer}
+中央のendomorphism dg代数$\mathcal C(W_0)$に対して、
+十二冪等元・strict unit・補助重みを保つ強い整数収縮を固定する。
+補題\ref{lem:ams-transfer-polynomial-weight}の族$\mu(c)$とその比較写像は、
+任意の二十一係数$c\in D^{21}$について実際の非完備dg代数
+$\mathcal C(W(c))$へ特殊化できる。
+具体的には、strictly unitalかつ$\mathcal E_D$相対な$A_\infty$擬同型
+\[
+ I_c:(\mathcal A_D,\mu(c))\longrightarrow\mathcal C(W(c))
+\]
+があり、逆向きの比較とhomotopyも同じ基底上で定義される。
+$\mu^1(c)=0$、$\mu^2(c)=\mu^2_{\mathcal A}$であり、
+全ての構成は基底変換に両立する。
+次数零の$B_D$標識を、既存の商写像による標識と一致させられる。
+\end{lemma}
+\begin{proof}
+$P_{\mathbf Z}=\mathbf Z[w,x,y,z]$に重み$(1,6,14,21)$を与える。
+各graded matrix factorizationは有限個の$P_{\mathbf Z}$のshiftで与えられ、
+二周期性により、その周期的写像は有限個の行列成分で決まる。
+従って固定cohomological degree $q$における
+$\mathcal C(W_0)^q$は、有限個の固定次数部分
+$(P_{\mathbf Z})_N$の直和である。
+全変数の重みが正なので、これは有限自由整数加群である。
+
+補助重みは$w$の重みを一、$x,y,z$を零、
+第四exterior generatorを一とする既存の規約である。
+固定$q$について現れる補助重みの最小値と最大値を
+$a_-(q),a_+(q)$と書く。非零部分がなければ以下の主張は自明である。
+この二つは有限整数である。
+中央の収縮のhomotopy $h$はcohomological degree $-1$で補助重みを保つ。
+係数$c_\alpha$の正の幾何重みを$w_\alpha$とし、
+\[
+ \delta=\operatorname{ad}(V\epsilon_0)
+       =\sum_\alpha c_\alpha\delta_\alpha
+\]
+と書く。$c_\alpha$に補助重み$-w_\alpha$を付けると
+全微分は補助重み零を持つので、
+$\delta_\alpha$は$\mathcal C$の補助重みを$w_\alpha\ge1$だけ上げる。
+従って$h\delta$と$\delta h$は各cohomological degreeを保ちながら
+補助重みを少なくとも一だけ上げる。
+特に$\mathcal C(W_0)^q$上で
+\begin{equation}\label{eq:marked-perturbation-nilpotence}
+ (h\delta)^{N_q}=0,
+ \qquad (\delta h)^{N_q}=0,
+ \qquad N_q=a_+(q)-a_-(q)+1
+\end{equation}
+が、普遍多項式係数環上ですでに成立する。
+この冪零性は係数値の冪零性から来るものではない。
+
+よってperturbationの幾何級数は、各固定次数で有限和となる。
+まず普遍係数環$S=\mathbf Z[c_\alpha]$で考えると、
+perturbation後の$i_c,p_c,h_c$の全行列成分は整数多項式である。
+既存の形式的なperturbation恒等式は$S$の係数ideal完備化上で成立している。
+$S\to\widehat S$は単射であり、各行列成分が多項式であることから、
+同じ恒等式は完備化する前の$S$上で成立する。
+従って$i_c,p_c,h_c$は実際の複体の強い収縮を与える。
+移されたunary differentialは$\mathcal A$上でdegree一を持つが、
+$\mathcal A$は次数零・二に集中するので零である。
+
+この収縮に整数上の$A_\infty$ transferを適用する
+\cite[Remark~4, Theorem~5]{MarklTransfer}。
+固定arityと固定入力次数ではtreeは有限個であり、
+各頂点と辺で用いるperturbationも式\eqref{eq:marked-perturbation-nilpotence}により有限である。
+従って積、比較写像、homotopyの各Taylor成分は、
+固定入力次数の自由加群上で多項式写像となる。
+一般の入力は有限個の次数成分の和であるから、これで非完備複体上の写像を定義できる。
+すべての次数について一様な$N_q$や、一様なarity上界は要求していない。
+
+強い収縮の$hi=ph=h^2=0$および$h(e_i)=0$は、
+unitを含むhigher treeを零とする。
+従ってtransferはstrict unitと十二冪等元を保つ。
+次数零のcohomologyの代表には、三因子の自然な商写像に
+$K(w,0)$の恒等写像をtensorしたものを選ぶ。
+これらは$V\epsilon_0$と可換するので$\delta i(B)=0$であり、
+摂動後も同じ$B$の代表を用いられる。
+
+最小模型上の重み計算は補題\ref{lem:ams-transfer-polynomial-weight}と同じである。
+従ってbinary積の係数重みは零で中央の積に等しく、
+$\mu^d(c)$の係数は正の係数重みに関して次数$(d-2)/2$の斉次多項式である。
+最後に、以上の有限な整数式を任意の$D$へ特殊化すれば、
+所要の擬同型、homotopy、および基底変換との両立を得る。
+\end{proof}
+
+\paragraph{arityの正の重み.}
+$\mathcal A_D$上の最小構造では、奇数arityの積は次数の理由で零である。
+同じくlinear partが恒等のgaugeの非零higher成分は奇数arityだけである。
+従って
+\[
+ \mu_w:=\mu^{2w+2},\qquad
+ f_w:=f^{2w+1}\qquad(w\ge1)
+\]
+に重み$w$を与える。
+これは補題\ref{lem:ams-effective-geometric-grading}の有効な幾何重みであり、
+追加のgradingや$\mathbf G_m$作用を対象の標識に加えることではない。
+全tensor barを用い、単位を含む入力でhigher成分が零となる
+$\mathcal E_D$相対normalized cochainを使う。
+
+\begin{lemma}[最低の未一致arityの修正]
+\label{lem:marked-arity-correction}
+$\nu,\mu$を$\mathcal A_D$上のstrictly unitalな相対最小構造とし、
+binary積と重み$w$未満の全成分が一致するとする。
+このとき
+\[
+ \Delta_w=\nu^{2w+2}-\mu^{2w+2}
+\]
+は中央binary積に関する
+$CC^2(\mathcal A_D)_{-2w}$のcycleである。
+また$h\in CC^1(\mathcal A_D)_{-2w}$に対し、
+linear partが恒等で、最初のhigher成分が
+$f^{2w+1}=h$であるnormalized gaugeは、
+重み$w$未満を変えずに、重み$w$の積を$\pm\partial h$だけ変える。
+符号は選んだbar規約で決まり、$h$の符号を変えればいずれの修正も実現できる。
+\end{lemma}
+\begin{proof}
+二つのbar coderifferentialの平方零の式をarity $2w+3$で引く。
+低い積だけを含む項は一致して相殺され、残るのは
+binary積と$\Delta_w$とのHochschild微分である。
+従って$\partial\Delta_w=0$となる。
+ここでは二つの平方零の式を直接引いており、
+Gerstenhaber bracketの式を二で割る操作は使わない。
+
+$f^1=\mathrm{id}$、$f^{2w+1}=h$、その他のhigher Taylor成分を零とする
+全tensor coalgebra上の写像を取る。
+これはtensor lengthの有限部分ごとに三角な写像であり、
+arityについて逐次解いて逆写像を持つ。
+その共役による積の変化を最低のarityで計算すると、
+binary積との合成だけが残り、表示したHochschild境界を得る。
+より低いarityには影響しない。
+normalized条件はunitの隣接二項の相殺とstrict unit条件から保たれ、
+相対性も合成と逆写像により保たれる。
+これは通常のarity filtrationによるgauge計算
+\cite[Definition~4.1.4, Lemma~4.1.5]{PolishchukModuliCurves}を、
+本稿の整数相対bar規約で用いたものである。
+\end{proof}
+
+\begin{theorem}[全可換基底上の最小模型の標準形]
+\label{thm:marked-global-minimal-normal-form}
+$D$を任意の可換環とする。
+$\mathcal A_D$上のuncurved、strictly unital、$\mathcal E_D$相対な
+最小$A_\infty$構造$\nu$で、binary積が指定したtrivial extensionの積であるものを取る。
+このとき二十一係数$c\in D^{21}$と、linear partが恒等の
+strictly unitalな相対$A_\infty$同型
+\[
+ F:(\mathcal A_D,\nu)\xrightarrow{\sim}
+       (\mathcal A_D,\mu(c))
+\]
+が存在する。従って前補題の転送と合成すれば、
+$\operatorname{Perf}(\mathcal A_D,\nu)$は
+十二$B$標識を保って$\operatorname{Perf}\mathcal C(W(c))$とMorita同値である。
+係数$c$の選択の一意性はこの定理では主張しない。
+\end{theorem}
+\begin{proof}
+正整数の重み$w$について帰納する。
+開始時には全係数を零とし、binary積が一致することを用いる。
+重み$w$未満で一致するように、これまでのgaugeを$\nu$へ作用させた構造を
+$\nu_{<w}$、これまで選んだ係数を$c_{<w}$とする。
+$c_{<w}$では重み$w$以上の係数を零のままにしておく。
+前補題により
+\[
+ \Delta_w=\nu_{<w}^{2w+2}-\mu(c_{<w})^{2w+2}
+\]
+は相対normalized Hochschild cycleである。
+
+$L_{W,w}$を二十一係数のうち重み$w$の方向の自由加群とする。
+定理\ref{thm:ams-natural-tangent-isomorphism}は、任意の$D$への基底変換後に
+\[
+ L_{W,w}\otimes D\longrightarrow HH^2(\mathcal A_D)_{-2w}
+\]
+が全射であることを与える。
+従って$\Delta_w$の類を表す係数修正
+$\Delta c_w\in L_{W,w}\otimes D$を選べる。
+具体的なcochainの比較には、中央収縮を通じて最小模型へ移した
+同定理の自然な一次比較$\kappa_w$を用いる。
+差が境界となるので、ある相対normalized cochain
+$h_w\in CC^1(\mathcal A_D)_{-2w}$によって
+\[
+ \Delta_w-\kappa_w(\Delta c_w)=\partial h_w
+\]
+と書ける。
+この操作はcohomology上の全射と境界の定義を使うだけであり、
+小標数で$2,3,7$を割る操作や、$D$上の線型写像の自然な分裂を要求しない。
+
+係数を$c_{\le w}=c_{<w}+\Delta c_w$とする。
+転送族の$2w+2$項は係数重み$w$の斉次多項式である。
+新しい重み$w$の係数を含む単項式は、その係数自身の一次項しかあり得ない。
+他の係数の重みは全て正だからである。
+従って、低い係数が非零でも
+\[
+ \mu(c_{\le w})^{2w+2}
+ -\mu(c_{<w})^{2w+2}=\kappa_w(\Delta c_w)
+\]
+が厳密に成立する。
+重み$w$未満の積は変わらない。
+前補題の$h_w$によるgaugeを適切な符号で作用させれば、
+$\nu_{\le w}$と$\mu(c_{\le w})$は重み$w$まで一致する。
+これで帰納が進む。
+
+係数方向の重みは全て$1\le w\le42$にある。
+従って係数$c_{\le w}$は$w=42$以降には変化せず、
+一つの実際の点$c\in D^{21}$を定める。
+$w>42$では上のHochschild全射の源が零なので、
+$HH^2(\mathcal A_D)_{-2w}=0$であり、gaugeだけで次の差を消せる。
+
+各段階のgaugeの最初の非恒等成分はarity $2w+1$にある。
+従って固定arity $n$への作用には$2w+1\le n$の有限個の段階しか寄与しない。
+それらの合成と逆写像の各成分も、$n$の有限個の分割に関する有限和である。
+よって無限個の段階は、全tensor coalgebra上の実際の可逆写像$F$を定める。
+固定arityの写像方程式は十分後の有限段階で成立しているので、
+$F$は$\nu$と$\mu(c)$の間の$A_\infty$同型となる。
+これは$D$の位相完備化も、無限級数の$t=1$への評価も用いない。
+strict unit、十二冪等元、linear partの恒等性は全段階で保たれる。
+最後のMorita同値は補題\ref{lem:marked-degreewise-polynomial-transfer}による。
+\end{proof}
+
+\begin{remark}[標準形の意味と残る比較]
+この定理は固定した最小模型の存在分類であり、
+非切断の導来モジュライの比較や$HH^3$の消滅を意味しない。
+二つの既存構造の最低の差を消すために$HH^2$を使ったのであり、
+任意の途中の$A_n$構造を無障害に延長したと主張していない。
+全ての$\mu^d$または$F^d$に一様な有限arity上界も主張しない。
+
+補助変数$t$を使うなら、非零成分を
+$t^w\nu^{2w+2}$、$t^wf^{2w+1}$とするRees表示を取れる。
+各固定arityではこれは多項式であり、係数は$c_\alpha t^{w_\alpha}$となる。
+上の証明はこの成分ごとの有限性を直接示したものである。
+係数の選択は一般に自然ではないが、
+Noether基底上では定理\ref{thm:marked-twelve-morita-full-faithfulness}により、
+異なる選択から得る標識付き圏の比較を座標同型と一意に比較できる。
+内在的な圏のcohomology代数の同定、最小模型の存在、指定CY類の保存、
+平滑性の判定を加える段階とは区別する。
+\end{remark}

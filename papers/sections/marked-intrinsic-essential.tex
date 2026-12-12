@@ -1,0 +1,240 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{内在的な十二標識付き圏の本質的全射性}
+\label{subsec:marked-intrinsic-essential}
+
+前小節の正重み正規形を、圏として内在的に与えられた対象へ適用する。
+必要なのは、非退化なright CY類からのbinary代数の同定、
+一般基底上の最小模型、および復元係数の平滑性の判定である。
+strictly cyclicな最小模型や中央への形式的な還元を、対象の条件には加えない。
+
+\begin{lemma}[CY標構によるbinary代数の同定]
+\label{lem:marked-intrinsic-binary-algebra}
+$D$をNoether可換環とし、$\mathcal P$を$D$線型proper・idempotent completeな
+安定dg圏とする。十二生成対象$S_{ij}$、次数零の$B_D$標識、
+および非退化なproper/right二次元CY類$\vartheta$を指定する。
+十二対象間の導来Homのcohomologyは次数零・二だけに集中し、
+各cohomologyは有限射影$D$加群であると仮定する。
+$S=\bigoplus S_{ij}$とおけば、$\vartheta$は標識冪等元と次数零の同定を保つ
+次数付き代数同型
+\[
+ H^\bullet\operatorname{End}_{\mathcal P}(S)
+ \simeq A_D:=B_D\oplus B_D^\vee[-2]
+\]
+を定める。右辺はdegree twoのtrivial extensionであり、誘導traceは
+$\tau(b,f)=f(1)$である。
+\end{lemma}
+\begin{proof}
+CY類のbar length零への制限を$\tau_{\mathcal P}$と書く。
+その非退化性と有限射影cohomologyの仮定により、積とtraceの対
+\[
+ B_D\otimes_D H^2\operatorname{End}(S)\longrightarrow D,
+ \qquad b\otimes u\longmapsto\tau_{\mathcal P}(bu)
+\]
+は完全である。従って$u\mapsto(b\mapsto\tau_{\mathcal P}(bu))$は
+$H^2\operatorname{End}(S)\simeq B_D^\vee$を与える。
+CY traceの巡回性と積の結合性は、この同定が$B_D$双加群の同定であることを意味する。
+次数四のcohomologyが零なので、次数二の二つの元の積は零である。
+次数零の積は標識によって$B_D$の積であるから、全binary代数が定まる。
+$b=1$を代入すればtraceの規格化も従う。
+全てcohomology上の主張であり、chain-levelのstrict cyclicityは用いていない。
+\end{proof}
+
+\begin{lemma}[一般基底での単位を保つ最小模型]
+\label{lem:marked-intrinsic-minimal-model}
+前補題の$\mathcal P$には、$A_D$上のstrictly unitalかつ
+$E_D=D^{12}$相対な最小$A_\infty$構造$\mu$が存在する。
+そのbinary積は指定したtrivial extensionの積であり、
+$\operatorname{Perf}(A_D,\mu)$と$\mathcal P$の間に十二対象と$B_D$標識を保つ
+Morita同値がある。
+高次積は偶数arityだけを持ち、arity $n\ge3$の幾何重みは$(n-2)/2>0$である。
+\end{lemma}
+\begin{proof}
+十二対象のfull dg部分圏を、同じ対象を持つ$E_D$相対のsemi-free dg模型で置き換える。
+その全endomorphism dg代数を$C$とする。
+この置換は、射の自由生成元を付けてcohomologyへの全射を作り、
+次いでその核を殺す生成元を順に付ける構成で得られる。
+生成元のcell filtrationをtensor wordへ延長すると、
+underlying $E_D$双加群複体は、微分が前段に入る自由生成元を持つsemi-free複体となる。
+従ってK-projectiveであり、$E_D\to C$は次数付き加群として分裂した単位の包含である。
+これにより、もとの複体が項ごとに射影であることを仮定せずに議論できる。
+
+前補題で同定した$H=H^\bullet(C)=A_D$は、
+二つの次数だけに支持された有限射影$E_D$双加群である。
+各次数で$Z^q(C)\twoheadrightarrow H^q(C)$を分裂させ、
+標識冪等元は実際の単位へ送るchain map$i:H\to C$を選ぶ。
+これは$B_D=E_D\oplus(B_D/E_D)$という$E_D$双加群の分裂を用いて行える。
+$i$は擬同型であり、$H,C$はともにK-projectiveなので、chain homotopy同値である。
+実際、そのconeはacyclicかつK-projectiveであり、恒等写像がnull homotopicとなる。
+
+逆chain map$p:C\to H$を選ぶと、$H$の微分が零なので$pi=\mathrm{id}_H$である。
+通常の強い収縮への正規化により
+\[
+ ip-\mathrm{id}_C=dh+hd,\qquad hi=ph=h^2=0
+\]
+を満たす$E_D$双加群のhomotopy $h$を取れる。
+特に$h(e_{ij})=0$である。
+この収縮へ整数上のtransfer
+\cite[Remark~4, Theorem~5]{MarklTransfer}を適用する。
+各arityの式は有限個のtreeからなり、基底環での除算を含まない。
+一般transferのnon-unitalな規約については、unitを含むhigher treeが
+$hi=ph=h^2=0$で消えることを直接使い、strict unitと十二冪等元を保つ。
+移されたbinary積はcohomologyの積そのものである。
+
+$A_D$は偶数次数だけを持つので、degree $2-n$の$\mu^n$は奇数$n$で零となる。
+従って非零なhigher積の重み$(n-2)/2$は正の整数である。
+十二対象が$\mathcal P$を厚く生成するため、full部分圏上の擬同値を
+perfect包絡へ延長すると、所要のMorita同値を得る。
+ここで選んだ収縮の基底変換に関する一意性は主張しない。
+後で得るstackの比較には、既存の完全忠実性を使って選択の差を処理する。
+\end{proof}
+
+\begin{proposition}[proper圏の係数族による実現とCY類]
+\label{prop:marked-intrinsic-proper-realization}
+補題\ref{lem:marked-intrinsic-binary-algebra}の対象について、
+ある二十一係数$c\in D^{21}$と、十二$B$標識および指定right CY類を保つ
+Morita同値
+\[
+ (\mathcal P,\vartheta)\simeq(\mathcal P_{W(c)},\vartheta_{W(c)})
+\]
+が存在する。この段階ではsmoothnessを要求しない。
+\end{proposition}
+\begin{proof}
+前補題の最小模型に定理\ref{thm:marked-global-minimal-normal-form}を適用する。
+linear partが恒等の$A_\infty$同型によって、ある$c\in D^{21}$に対する
+普遍転送模型$\mu(c)$へ移る。
+補題\ref{lem:marked-degreewise-polynomial-transfer}により、
+これは非冪零係数でも実際のdg代数$\mathcal C(W(c))$と擬同値である。
+従って十二対象と$B_D$標識を保つMorita同値
+$\Phi:\mathcal P\simeq\mathcal P_{W(c)}$を得る。
+この同値を、CY構造に関する追加の主張をせずにまず構成する。
+
+right CY類を$\Phi$で移す。
+系\ref{cor:ams-mckay-cyclic-preservation}によれば、
+$\mathcal P_{W(c)}$上の次数二のcyclic functionalの類は
+自由階数一の加群$D\vartheta_{W(c)}$をなし、非退化なものはその単元倍である。
+従ってある$a\in D^\times$について
+\[
+ \Phi_*\vartheta=a\vartheta_{W(c)}
+\]
+となる。この一意性は全係数のproperな境界解消と最高次数のcyclic計算によるもので、
+strictly cyclicな最小模型を仮定していない。
+
+正の係数作用で$s=a^{-1}$とし、$c'=s\star c$とおく。
+系\ref{cor:marked-morita-cy-scalar}と$s=t^{-1}$の規約により、
+対応する十二$B$標識付き同値$T_s:\mathcal P_{W(c)}\to\mathcal P_{W(c')}$は
+\[
+ (T_s)_*\vartheta_{W(c)}=s\vartheta_{W(c')}
+\]
+を満たす。従って$T_s\Phi$は指定したCY類を正確に保存する。
+$c'$を$c$と書き直せば主張を得る。
+\end{proof}
+
+\begin{lemma}[復元係数の平滑性の検出]
+\label{lem:marked-categorical-smooth-discriminant}
+$D$をNoether可換環、$c\in D^{21}$とする。
+$\mathcal P_{W(c)}$が$D$上smoothであることと、
+$F_{504}(c)\in D^\times$であることは同値である。
+\end{lemma}
+\begin{proof}
+$F_{504}(c)$が単元なら、
+系\ref{cor:critical-discriminant-504}により境界解消$Y_c$は$D$上smooth properである。
+その相対対角はperfectなので$\operatorname{Perf}(Y_c)$は$D$上smoothであり、
+定理\ref{thm:ams-boundary-resolution-morita}から$\mathcal P_{W(c)}$もsmoothである。
+
+逆に$\mathcal P_{W(c)}$がsmoothであるとする。
+相対対角のperfect性は任意の導来基底変換で保たれる。
+任意の幾何点$\bar d\to\operatorname{Spec}D$へ移すと、
+既存の基底変換とMcKay比較により
+$\operatorname{Perf}(Y_{c,\bar d})$はsmooth properである。
+$Y_{c,\bar d}$は体上の射影的schemeなので、
+\cite[Proposition~3.31]{OrlovSmoothProper}によりschemeとしてもsmoothである。
+この既知の判定を幾何ファイバー上だけに使っており、
+一般基底上での圏のsmoothnessとschemeのsmoothnessを無条件に同一視していない。
+
+系\ref{cor:critical-discriminant-504}を各幾何ファイバーで使うと、
+$F_{504}(c)$の像は全ての剰余体で非零である。
+従ってこの元はどの極大idealにも属さず、$D$の単元である。
+\end{proof}
+
+\paragraph{proper版とsmooth版.}
+\S\ref{subsec:marked-morita-rigidity}の内在的な対象条件からsmoothnessだけを外し、
+同じ十二生成対象、$B_D$標識、Homの次数・有限射影性・基底変換条件、
+非退化なright CY標構を持つ古典的groupoidをfppf stack化する。
+これを$\mathscr D_B^{\mathrm{fr}}$と書き、
+標構の単元倍による$\mathbf G_m$商を$\mathscr D_B^{\mathrm{line}}$とする。
+従って$\mathscr C_B^{\mathrm{fr}}$と$\mathscr C_B^{\mathrm{line}}$は、
+それぞれのsmoothな対象を取るfull部分stackである。
+$S=\operatorname{Spec}S_{\mathbf Z}^{W}$、$S_{\mathrm{sm}}=D(F_{504})$と書く。
+
+\begin{theorem}[内在的な十二標識付き圏モジュライの整数上の分類]
+\label{thm:marked-intrinsic-moduli-equivalence}
+Noether fppf site上で自然な同値
+\[
+ [S/\mathbf G]\xrightarrow{\ \sim\ }\mathscr D_B^{\mathrm{fr}},
+ \qquad
+ [S/(\mathbf G\rtimes\mathbf G_m)]
+       \xrightarrow{\ \sim\ }\mathscr D_B^{\mathrm{line}}
+\]
+が成立する。smoothnessを課すことは正確に$S_{\mathrm{sm}}$への制限に対応し、
+\[
+ [S_{\mathrm{sm}}/\mathbf G]\xrightarrow{\ \sim\ }\mathscr C_B^{\mathrm{fr}},
+ \qquad
+ [S_{\mathrm{sm}}/(\mathbf G\rtimes\mathbf G_m)]
+       \xrightarrow{\ \sim\ }\mathscr C_B^{\mathrm{line}}
+\]
+を得る。proper版・smooth版とも、標構忘却の正方形は$2$-cartesianである。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:marked-twelve-morita-full-faithfulness}と
+系\ref{cor:marked-morita-cy-scalar}は全係数で成立する。
+従って系\ref{cor:marked-twelve-moduli-fully-faithful}の証明を
+smoothnessを外した全$S$にも適用でき、proper版の二つの射は完全忠実である。
+標構忘却の平方についても、同じCY characterとtorsorのreductionの議論が有効である。
+
+任意のaffineなNoether基底上の標構付き内在的proper対象に
+命題\ref{prop:marked-intrinsic-proper-realization}を適用する。
+これによって対象は全係数族のある点から来る。
+stack化によって加わる一般対象は、定義によりfppf局所でこの形を持つ。
+重なり上の比較は、既存係数族間の完全忠実性により一意な座標同型に対応し、
+標識に可換する二同型の一意性によってcocycle条件も保たれる。
+従って局所係数点と比較射は商stackの対象へ降下する。
+これで標構付きproper版の本質的全射性を得る。
+CY直線版は標構をfppf局所で選び、同じ議論を適用するか、
+両辺で標構の$\mathbf G_m$商を取れば従う。
+係数の選択や最小模型の選択の関手的な一意性を先に仮定する必要はない。
+
+元の対象がsmoothなら、復元した$c$について前補題から$F_{504}(c)$は単元である。
+逆向きも同補題で成立するので、smooth版は表示した開部分への制限と一致する。
+\end{proof}
+
+\begin{corollary}[代数性と標識付きK3への比較]
+\label{cor:marked-intrinsic-k3-comparison}
+上の内在的stackは、$\mathbf Z$上smoothかつ有限型のArtin商stackの
+Noether fppf siteへの制限として表現される。
+相対次元は標構付き版が十一、直線版が十である。
+また$\mathscr C_B^{\mathrm{line}}$と$\mathscr C_B^{\mathrm{fr}}$はそれぞれ、
+定理\ref{thm:marked-k3-full-faithfulness}の$M,H_{30}$標識付きK3の係数族の像、
+およびそのHodge標構付きの像と同値である。
+従って対応する標識付きK3 stackへの完全忠実な比較射がある。
+\end{corollary}
+\begin{proof}
+$S$は$\mathbf Z$上相対次元二十一のaffine空間であり、
+$\mathbf G$と$\mathbf G\rtimes\mathbf G_m$はそれぞれ相対次元十・十一の
+smoothな有限表示群である。
+従って対応する商stackは表示した相対次元のsmooth有限型Artin stackである。
+$S_{\mathrm{sm}}$は群不変な主開集合なので同じ主張が成立する。
+これは非Noether基底上での内在的な定義の比較を新たに主張するものではない。
+幾何側の比較は、前定理の逆同値と
+定理\ref{thm:marked-k3-full-faithfulness}の完全忠実な射を合成して得る。
+\end{proof}
+
+\begin{remark}[分類した対象と残る幾何的問題]
+前定理は、十二生成対象・次数零の$B$標識・Homの次数と射影性・指定CY類を持つ
+内在的な古典的圏モジュライの分類である。
+圏の側に係数族の像であることを定義として課してはいない。
+この結果だけから、全ての$M$標識付きK3が同じ幾何的像に入ることは従わない。
+像が既存の標識付きK3 stackの開部分であることは、
+定理\ref{thm:marked-k3-open-immersion}で独立に証明する。
+また非切断のderived moduliに残る$HH^3$、
+strictly cyclicな整数最小模型、整数係数の族としてのHMSは別の問題である。
+\end{remark}

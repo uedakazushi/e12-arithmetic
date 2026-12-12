@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の整Hodge環と標数七の不変式}
-\author{}\date{2026年12月12日\quad v0.31}
+\author{}\date{2026年12月12日\quad v0.32}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -127,7 +127,15 @@ Hodge標構の有無は、三角群とその重みトーラス拡大の違いに
 標識を保つMorita同値そのものを復元する。
 従って既存係数族の間では、十二標識付き同値の自然同型類と座標同型が一致し、
 原始CY標構を固定すると重み付きスカラーは消える。
-内在的な圏側の全対象についての本質的全射性は残る。
+さらに、補助重みの有限性により転送写像を非完備係数環上へ特殊化し、
+正のarityについての帰納法で、任意可換基底上の最小模型の全係数標準形を証明する。
+この標準形とCY類の一意性を使い、Noether基底上で内在的に定義した
+十二標識付きproper圏のモジュライを全係数商と同定する。
+smoothnessは正確に$F_{504}$の可逆性に対応する。
+従って十二標識付きsmooth proper圏のモジュライは、
+$H_{30}$が豊富な$M$標識付きK3のモジュライの開部分と全整数上で同値になる。
+幾何側の開性には、unimodularな格子標識の十個の独立な延長条件を用い、
+標数二も除外しない。幾何的像が標的全体であるかという点分類は残る。
 strictly cyclic な整数最小模型、Hodge filtration・Gauss--Manin 接続の比較は残る。
 基本周期によるframe変更は全整数上で整であり、
 楕円境界への自然な制限は全重みで古典的な整数モジュラー形式を与える。
@@ -165,7 +173,9 @@ Lekili--Ueda \cite[\S1.6, \S3.5, Theorem 1.6]{LU}
 前者では実対象・矢・射の同一視とCY構造の標識を定義し、
 平滑開集合における格子標識、自己同型群関手、降下を比較する必要がある。
 後述の全Artin比較は特異な $E_{12}$ 中心の形式近傍についての結果であり、
-この二つの目標の達成を主張するものではない。
+その形式比較だけで非形式のモジュライ比較を結論することはできない。
+本稿ではさらに、非冪零係数での転送とarity帰納により圏側の本質的全射性を証明し、
+標識付きK3の開部分との全整数上の比較まで進める。
 Lekili--Perutz \cite[Introduction, \S5, \S9]{LP} のTate曲線に対する
 $\Z[[q]]$上の比較へ拡張するには、整係数の変形理論と生成性を別々に扱う必要がある。
 算術的HMSとの接続は\S\ref{sec:arithmetic-hms-scope}で扱う。
@@ -280,8 +290,34 @@ $[D(F_{504})/(\mathbf G\rtimes\mathbf G_m)]\to\mathscr P_{M,H_{30}}$
 四十二対象の保存で十分である。
 Cartier随伴、Koszul完全性、導来Morita理論という一般手法は既知であり、
 本稿ではこれらを本例の整数標識と固定した有限加群へ具体化する。
-内在的な十二標識モジュライの本質的全射性と幾何的像の全体的特徴付けは未証明である。
-strictly cyclicな整数最小模型、非形式の最小模型モジュライ分類、
+補題\ref{lem:marked-degreewise-polynomial-transfer}は、中央MF複体の各次数の
+補助重みが有限範囲にあることから、perturbationと転送写像が非完備係数環上で定義されることを示す。
+定理\ref{thm:marked-global-minimal-normal-form}は、arityの順に係数とgaugeを補正し、
+任意可換環上の全最小構造を二十一係数の普遍族へ移す。
+係数は重み四十二までで確定し、それ以後のgauge合成は各arityで有限である。
+一般のtransferとarity filtrationの手法は既知\cite{MarklTransfer,PolishchukModuliCurves}であり、
+本例では全整数接比較と正重みを使って標数二・三・七を含む全基底へ具体化する。
+定理\ref{thm:marked-intrinsic-moduli-equivalence}は、CY双対性によるbinary代数の同定、
+冪等元相対の最小模型、原始CY類の単元補正を組み合わせ、内在的な圏モジュライについて
+\[
+ [S/\mathbf G]\simeq\mathscr D_B^{\mathrm{fr}},\qquad
+ [S/(\mathbf G\rtimes\mathbf G_m)]\simeq\mathscr D_B^{\mathrm{line}}
+\]
+をNoether fppf site上で与える。ここで$S=\operatorname{Spec}S_{\mathbf Z}^{W}$であり、
+$\mathscr D_B$は十二生成対象、次数零の$B$標識、次数零・二に集中する射影Hom、
+非退化なproper/right CY類を持つproper圏のスタックである。
+smooth部分は正確に$S_{\mathrm{sm}}=D(F_{504})$である。
+この判定では幾何ファイバーに限ってOrlovのsmooth proper判定
+\cite[Proposition~3.31]{OrlovSmoothProper}を用いる。
+定理\ref{thm:marked-k3-open-immersion}は、上のsmooth圏モジュライから
+$\mathscr P_{M,H_{30}}$への比較が開埋込みであることを示す。
+標的の代数性にはRizovの全整数上の偏極K3スタック\cite{RizovK3Stacks}を、
+全標数の滑らかさにはDeligneの変形理論\cite{DeligneK3Lift}と
+$M$のunimodularな交点行列を用いる。
+従って第一目標の非形式比較は、この開部分について全整数上で得られる。
+幾何的像が$H_{30}$豊富な標識付きK3全体かどうかは、
+系\ref{cor:marked-geometric-surjectivity-reduction}の幾何学的点の実現問題として残る。
+strictly cyclicな整数最小模型、非切断のderived moduli、
 全整数族HMS、Hodge filtration・Gauss--Manin接続・原始Betti格子・Frobeniusの比較は未解決である。
 整数上の一般手法は既知のものを使っており、
 この具体的な全係数比較と判別因子の記述についての網羅的な先行性確認は残る。
@@ -3343,6 +3379,9 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/marked-twelve-flag}
 \input{sections/marked-koszul-extension}
 \input{sections/marked-morita-rigidity}
+\input{sections/marked-arity-normal-form}
+\input{sections/marked-intrinsic-essential}
+\input{sections/marked-k3-essential-image}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -16507,7 +16546,7 @@ Alexander Polishchuk,
 \emph{Moduli of curves as moduli of $A_\infty$-structures},
 arXiv:1312.4636v6 (2017).
 \url{https://arxiv.org/abs/1312.4636}.
-確認箇所：\S4.1（特にDefinition~4.1.3、Lemma~4.1.6）、Lemma~4.5.2。
+確認箇所：\S4.1（特にDefinitions~4.1.3--4.1.4、Lemmas~4.1.5--4.1.6）、Lemma~4.5.2。
 本稿では全tensor barのstrict unit・冪等元相対の式を用い、
 任意標数および混標数のsmall extensionで必要な持上げを直接証明する。
 
@@ -16596,6 +16635,24 @@ in Surfaces alg\'ebriques (Orsay 1976--78),
 Lecture Notes in Math. 868, Springer, 1981, pp.~58--79.
 \url{https://publications.ias.edu/sites/default/files/Number36.pdf}.
 使用箇所：Proposition~1.1、Corollary~1.2、Proposition~1.5、\S2.3--2.4。
+
+\bibitem[Riz06]{RizovK3Stacks}
+Jordan Rizov,
+\emph{Moduli stacks of polarized K3 surfaces in mixed characteristic},
+Serdica Mathematical Journal \textbf{32} (2006), 131--178.
+\url{https://arxiv.org/abs/math/0506120v2}.
+確認箇所：Theorems~3.1.1, 4.3.3。
+偏極次数を逆転した滑らかさのProposition~4.3.11を標数二へ適用せず、
+本稿ではunimodularな格子の線束延長条件から滑らかさを直接示す。
+
+\bibitem[Orl16]{OrlovSmoothProper}
+Dmitri Orlov,
+\emph{Smooth and proper noncommutative schemes and gluing of DG categories},
+Advances in Mathematics \textbf{302} (2016), 59--105.
+\url{https://doi.org/10.1016/j.aim.2016.07.014}.
+\url{https://arxiv.org/abs/1402.7364v5}.
+確認箇所：Proposition~3.31（一次preprint p.~24）。
+任意の体上のseparated有限型schemeに対する判定を、幾何ファイバーで用いる。
 
 \bibitem[MP19]{MPCompact}
 K. Madapusi Pera,
@@ -16705,6 +16762,12 @@ perfect順像と任意基底変換 (Tag~0B91)、次数零の局所自由性 (Tag
 \url{https://stacks.math.columbia.edu/tag/0D2N};
 \url{https://stacks.math.columbia.edu/tag/0B91};
 \url{https://stacks.math.columbia.edu/tag/0B9S}.
+開埋込みに用いる確認箇所：Lemma~100.8.4（完全忠実な射とmonomorphism）、
+Lemma~37.13.8（\'etale射の余接複体による判定）、
+Lemma~67.51.2（\'etaleでuniversally injectiveな射）。
+\url{https://stacks.math.columbia.edu/tag/04ZV};
+\url{https://stacks.math.columbia.edu/tag/0D0G};
+\url{https://stacks.math.columbia.edu/tag/05W5}.
 
 \bibitem[Ogus07]{OgusTrace}
 Arthur Ogus,
@@ -16951,7 +17014,10 @@ Martin Markl,
 \emph{Transferring $A_\infty$ (strongly homotopy associative) structures},
 arXiv:math/0401007v3 (2009).
 \url{https://arxiv.org/abs/math/0401007v3}.
-確認箇所：Introduction, Theorem~5, \S5のnon-unital規約、\S6。
+確認箇所：Introduction, Remark~4, Theorem~5, \S5のnon-unital規約、\S6。
+刊行版：Rendiconti del Circolo Matematico di Palermo, Serie II,
+Supplemento \textbf{79} (2006), 139--151。
+\url{https://dml.cz/dmlcz/701773}.
 strict unitの保持は本文の強い収縮による直接確認を併用する。
 
 \bibitem[HR17]{HallRydhPerfect}

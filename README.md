@@ -1,14 +1,16 @@
 # E12の標識付き圏・K3モジュライと算術的鏡映対称性
 
-2026-12-12 / v0.31
+2026-12-12 / v0.32
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
 ## 研究目標と再開
 
-**第一目標は、標識付き圏のモジュライと標識付きK3曲面のモジュライを整数上で比較すること。第二目標は、整数係数の族としてのHMSである。** いずれも未完成の研究目標で、既存の形式比較・B側Morita同値と区別する。
+**第一目標は、標識付き圏のモジュライと標識付きK3曲面のモジュライを整数上で比較すること。第二目標は、整数係数の族としてのHMSである。** 第一目標では内在的な平滑圏モジュライをK3モジュライの開部分と同定した。全標的との同値と、第二目標の整族HMSは未完である。
 
-第一目標では、固定境界解消の全平滑開集合 `D(F504)` におけるM標識・相対豊富類と、係数商から標識付きK3への幾何的完全忠実性に加え、圏側の射の比較が進んだ。十二対象と次数零の道代数Bの標識から、固定境界加群と普遍拡大によって全正切断加群列を内在的に構成する。さらにKoszul立方体で全twistへ延長し、次数付き加群の導来局所化を用いてMorita関手全体を復元する。これにより、既存係数族間では十二B標識付きMorita同値の自然同型類と、w固定の次数付き座標同型が一致する。原始CY標構を固定する条件は復元スカラーt=1である。任意Noether基底・全21係数で成立し、標数2・3・7や非被約基底を含む。次の核心は、内在的に定義した標識付き圏が局所的に係数族から来るという本質的全射性である。成功条件は [研究方針](00_research_plan.md)、定式化・障害・証明の参照先は [研究ノート](01_research_notes.md) に置く。
+圏側では十二生成対象、次数零の道代数B、次数0・2の有限射影Hom、非退化なproper/right CY類を指定し、独立に定義した全対象を全21係数族で実現した。各cohomological degreeの有限補助重みが実MF複体への移送を有限和にし、arityごとの正規化が非冪零係数にも適用できる。十二B標識付き全Morita射の座標復元と合わせ、Noether fppf site上でCY標構版は `[S/G]`、直線版は `[S/(G⋊Gm)]` と同値となる。圏のsmoothnessはちょうど `F504` の可逆性であり、平滑部分は `S_sm=D(F504)` への制限である。原始CY類全体を保存し、基底変換と降下にも両立する。
+
+幾何側では、全 `D(F504)` の原始M標識・相対豊富類に加え、`[S_sm/(G⋊Gm)]→P_(M,H30)` とHodge標構版が全整数上の開埋込みである。Mのunimodularityから標的は標数2を含め滑らかな相対次元10となり、既存の完全忠実性と同次元性を用いる。従って内在的な平滑圏モジュライを、H30が豊富なM標識付きK3モジュライの開部分と同定した。次の核心は全幾何学的点がこの開部分に入るかであり、豊富標識から強制される境界・種数一束の正規形、とくに標数2・3の可能性を調べる。成功条件は [研究方針](00_research_plan.md)、定式化・障害・証明の参照先は [研究ノート](01_research_notes.md) に置く。
 
 第二目標では、三頂点係数の可逆化を明示した一つのNovikov領域から、整数係数のFukaya圏の相対生成性と原始CY保存を示す。最初の `Z[1/6]` 上の段階と、標数2・3を含む段階、領域の貼り合わせを分ける。整Hodge・周期・Frobeniusはこの二目標を支える比較として進める。
 
@@ -45,10 +47,13 @@ pure-gの六パラメータ環P=k[H1,…,H6]上の最小自由分解を決定し
 | 結果 | 状態・所在 |
 | --- | --- |
 | 全平滑開集合のM標識と相対豊富類 | D(F504)上の任意Noether基底で境界十曲線が原始M=U⊥E8(-1)標識を与える。H_n=nO+(2n+1)F−ρ（n≥30）は原始相対豊富、H_n²=2n(n+1)−620。境界曲線と種数一ファイブレーションはPicard標識から復元できる。thm:marked-boundary-ample / cor:marked-boundary-recovery。追加内部RDP解消には同じ豊富性を主張しない。 |
-| 幾何側の非形式・全整数の完全忠実性 | [D(F504)/(G⋊Gm)]→P_(M,H30)と、Hodge標構を固定した[D(F504)/G]→P_(M,H30)^ωはNoether fppf site上で完全忠実。標構を忘れる正方形は2-cartesian。境界の極の濾過が冪零係数も検出し、Rees環と全同型群関手を復元する。thm:marked-k3-full-faithfulness。像の内在的特徴付け・開埋込み・圏モジュライ同値は未証明。 |
+| 幾何側の非形式・全整数の開埋込み | [D(F504)/(G⋊Gm)]→P_(M,H30)と、Hodge標構を固定した[D(F504)/G]→P_(M,H30)^ωは全整数上の開埋込み。境界の極の濾過による完全忠実性、Mのunimodularityによる標的の滑らかさ、相対次元10の一致から証明する。標構忘却は2-cartesian。thm:marked-k3-full-faithfulness / thm:marked-k3-open-immersion。像が標的全体かは未証明。 |
+| 豊富標識からの境界復元と全射性の帰着 | 任意のH30豊富M標識から十境界曲線、切断付き種数一束、指定ファイバー以外の幾何学的整性が従う。prop:marked-ample-forces-boundary。全標的との同値は全代数閉体上の点の係数模型への実現に帰着する。cor:marked-geometric-surjectivity-reduction。標数2・3のquasi-ellipticを含む点分類は未完。 |
 | 十二B標識からの内在的な全正列 | 全係数でHomは次数0・2に集中する。次数零の道代数Bからの自然な関手、固定境界加群U_r[-1]、二重fiberのseed、基底を選ばない普遍拡大により全M_rと隣接w射を構成する。任意Noether基底変換に両立。lem:marked-twelve-hom-all-bases / thm:marked-twelve-flag-reconstruction。 |
-| 既存係数族間の十二標識付きMorita射 | 十二B標識付き同値の自然同型類とw固定の次数付き座標同型が全単射。全twistの通常Hom上の比較を、負Hom消滅・自由余完備化・導来局所化で全関手へ一意に延長する。標識と可換する二同型は一意。thm:marked-twelve-morita-full-faithfulness。内在的対象の本質的全射性は未証明。 |
-| 内在的標識スタックへの完全忠実性とCY | [S_sm/(G⋊Gm)]から、独立に定義した十二B標識付きsmooth proper圏の古典的スタックへの射は完全忠実。原始CY標構付きではG商となり、射の保存条件はt=1。cor:marked-twelve-moduli-fully-faithful / cor:marked-morita-cy-scalar。全対象の分類・代数性・開性は別課題。 |
+| 十二標識付き全Morita射の復元 | 十二B標識付き同値の自然同型類とw固定の次数付き座標同型が全単射。全twistの通常Hom上の比較を、負Hom消滅・自由余完備化・導来局所化で全関手へ一意に延長する。標識と可換する二同型は一意。thm:marked-twelve-morita-full-faithfulness。対象の実現は下の独立した正規形と結ぶ。 |
+| 全可換環上の実MF移送と最小正規形 | 各cohomological degreeの有限補助重みによりHPL逆元は有限和となり、任意係数の実MF複体へ移送できる。中央接比較を用いるarity帰納で、指定binary積を持つ全最小構造は21係数族とf1=idで同型。lem:marked-degreewise-polynomial-transfer / thm:marked-global-minimal-normal-form。一様有限arityや任意形式級数の評価は主張しない。 |
+| 内在的proper圏の全対象と全CY類の実現 | right CY双対性でbinary代数をB⊕B∨[−2]と同定し、射影cohomologyの最小模型と全係数正規形から実現する。全cyclic汎関数の一意性と正トーラス補正で指定CY類を保存する。prop:marked-intrinsic-proper-realization。strict cyclic最小模型を仮定しない。 |
+| 内在的proper/smoothモジュライの商表示 | Noether fppf site上でD_B^fr≃[S/G]、D_B^line≃[S/(G⋊Gm)]。圏がsmoothであることとF504が単元であることは同値で、C_BはS_smへの制限。thm:marked-intrinsic-moduli-equivalence / lem:marked-categorical-smooth-discriminant。基底変換・降下・全Morita射・原始CY類を含む古典的同値。全整数上滑らかな有限型Artin商の制限となり、相対次元は標構版11・直線版10。非Noetherの内在的定義との比較とderived moduliは別。 |
 | 43通常Homと42Morita標識の区別 | 43個の連続対象の通常Homと合成から次数42の関係を復元し、42以下ではこの情報だけでは不足する。一方、全Morita同値が42対象を保てば、座標Koszul立方体で43番目と全twistへ延長できる。thm:marked-finite-graded-reconstruction / prop:marked-window-length-sharp / thm:marked-finite-morita-rigidity。42のMorita最小性は未主張。 |
 | 標数3の非被約基底における障害 | F3[ε]/(ε²)上のf=z²−y³−y−x⁷とf+εx⁴はy↦y+εx⁴で一般Weierstrass模型が同型になるが、この同型は境界の極の濾過を保存しない。特別ファイバーを恒等で標識した一次変形はM標識付きでは非同型。ex:marked-nilpotent-weierstrass。単なるWeierstrass模型の同型判定では足りない。 |
 | 全Zの幾何的整環・有限生成 | 自明characterはR_Z^W=S_Z^G。整周期比較を先に示し、λ²⁰⁴⁸≅ω_KS²と最小コンパクト化から有限生成・有限表示を得る。Noether性の循環はない、§9,11 |
@@ -126,9 +131,9 @@ Kは代数閉包後に長さ5の単一Jordan blockの線形α7商となる。ter
 
 ## 現行原稿の論理・組版確認
 
-v0.31では十二B標識からの全正列、全Morita関手の復元、CYスカラーと内在的標識スタックへの完全忠実性を本文へ統合し、担当を分けて論理点検した。全係数のCartier自己交差における非分裂Postnikov三角、seedと境界加群のshift、普遍拡大の生成元、Koszul立方体のcoherence、負Hom消滅による自然変換の持上げ、導来局所化と二同型の一意性を確認した。これは今回追加した証明と依存箇所の点検であり、全数学的証明の再監査、内在的対象の本質的全射性、整数族HMSの完成を報告するものではない。
+v0.32では全係数の実MF移送、arity正規形、内在的proper/smooth圏の分類、K3モジュライへの開埋込みを本文へ統合した。実MF移送と内在的分類について担当間で相互に論理点検し、固定cohomological degreeの有限性、補助重みの増加、arity帰納、単位を保つ最小模型、全CY類のスカラー補正、幾何学的ファイバー上のOrlov Proposition 3.31の適用を確認した。幾何側についても独立に点検し、豊富標識からの境界復元、Deligne・Rizovの一次本文の全標数の射程、unimodularな交点行列による滑らかさ、開埋込みの余接複体による判定を確認した。十二標識の全正列、Koszul立方体、導来局所化と二同型の一意性の既存証明も入力として保持する。これは指定した追加証明と依存箇所の点検であり、全数学的証明の再監査、全K3標的への全射性、整数族HMSの完成を報告するものではない。
 
-`verify_e12_marked_reconstruction.py` を拡張して独立に実行し、全項目がPASSした。既存の境界Gram行列・E8・H_nの交点数・単項式数・標数3の双対数例・Lie階数10/11/12に加え、42対象のKoszul立方体の重み、整数Clifford演算と局所収縮、全十二MFのzによる奇shift、r=1,…,43の境界切断加群の乗法行列とTate恒等式を検算した。固定境界加群の最大階数は23である。有限検算を幾何復元・Morita剛性・モジュライ同値の証明とはしない。Toënの任意可換基礎環上の導来Morita理論Theorem7.2(1)と、Kellerの§4.3・Theorem4.6を一次本文で確認した。網羅的新規性確認、第三者査読、形式証明器による検証は未実施。
+`verify_e12_marked_reconstruction.py` には既存の実行PASSがある。既存の境界Gram行列・E8・H_nの交点数・単項式数・標数3の双対数例・Lie階数10/11/12に加え、42対象のKoszul立方体の重み、整数Clifford演算と局所収縮、全十二MFのzによる奇shift、r=1,…,43の境界切断加群の乗法行列とTate恒等式を検算した。固定境界加群の最大階数は23である。有限検算を幾何復元・Morita剛性・モジュライ同値の証明とはしない。Toënの任意可換基礎環上の導来Morita理論Theorem7.2(1)と、Kellerの§4.3・Theorem4.6を一次本文で確認した。網羅的新規性確認、第三者査読、形式証明器による検証は未実施。
 
 Python 3.12.16仮想環境には固定依存（python-flint 0.9.0、NumPy 2.3.5、SymPy 1.14.0、mpmath 1.3.0）を導入済みで、import・版・ネイティブFLINTの計算、`verify_e12_weighted_trace.py` と `verify_e12_tangent_reconstruction.py` に既存のPASSがある。`setup_codex.sh` の構文、再実行、`--check`、TeX入力・format不足時の失敗検出も確認済みである。今回の組版にも利用可能なTeX runtimeを用いた。aptによるTeXの新規導入分岐とformat再生成分岐は、この環境では未実行。Cloud環境の作成・Install scriptの設定・Publishは、このリポジトリの準備とは別の操作である。
 
@@ -172,7 +177,7 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 `python scripts/verify_e12_integral_mckay.py` には既存の実行PASSがある。n=2,3,7のtoric chart・単項式Hom、1772個の有限単項式Čech複体と30個の符号配置、全12 chartのcluster syzygy 24本、臨界代数の中心関係を整数演算で検算した。さらに独立21係数の方程式から偏微分を生成し、a61,a40,a30,a60のpivot −1,−1,+1,−1による三角消去と元の全四式への再代入を確認した。これは生成性・大域Morita同値・原始CY類保存・判別因子の全域同定の形式証明ではない。全次数の単項式計算、大域化、cyclic一意性は本文の構造証明による。旧大規模計算は今回は再実行していない。
 
-現行v0.31をLuaLaTeX・latexmkで組版し、289ページのPDFとSyncTeXを生成した。最終ログの警告・未定義参照・overfull/underfull・欠字は零で、全13 TeXソースの540個のlabelと69件の文献キーに重複・参照切れはない。新しい定理・Koszul節・モジュライ比較のページを目視確認した。PDFのSHA-256は `73e2feed2d3964e33ef8b365c48a27945f57b564a61fec6bf645eeb70b015f3b`。PDFとSyncTeXの出力先はbuild/である。通常の再生成にはLuaLaTeX・latexmk・日本語TeX/font環境を用い、標準lualatex formatが未生成の実行環境では利用可能なTeX runtimeを使用する。
+現行v0.32をLuaLaTeX・latexmkで組版し、298ページのPDFとSyncTeXを生成した。最終ログの警告・未定義参照・overfull/underfull・欠字は零で、全16 TeXソースの557個のlabelと71件の文献キーに重複・参照切れはない。最小正規形・内在的モジュライ同値・幾何的開埋込みの三ページを目視確認した。PDFのSHA-256は `af2dcae253141960d5e012fef9ba6407afef94fb1ef336a574fb1a78ff6ec463`。PDFとSyncTeXの出力先はbuild/である。通常の再生成にはLuaLaTeX・latexmk・日本語TeX/font環境を用い、標準lualatex formatが未生成の実行環境では利用可能なTeX runtimeを使用する。
 
 
 ## 再現
@@ -385,4 +390,4 @@ LuaLaTeX・LuaTeX-ja・mathrsfs・latexmkを用意し、ルートで次を実行
 latexmk
 ```
 
-PDFとSyncTeXは build/ に出力する。現行v0.31の確認状態は上の「現行原稿の論理・組版確認」を参照する。通常の完全なTeX Live環境では同梱設定で再生成できる。Cloudでの環境導入は `CODEX.md` と `scripts/setup_codex.sh` を参照する。論証と一次文献の適用、厳密計算、組版・参照・表示確認、保存は別々に扱う。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。
+PDFとSyncTeXは build/ に出力する。現行v0.32の確認状態は上の「現行原稿の論理・組版確認」を参照する。通常の完全なTeX Live環境では同梱設定で再生成できる。Cloudでの環境導入は `CODEX.md` と `scripts/setup_codex.sh` を参照する。論証と一次文献の適用、厳密計算、組版・参照・表示確認、保存は別々に扱う。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。
