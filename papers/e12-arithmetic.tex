@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.45}
+\author{}\date{2026年12月13日\quad v0.46}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -88,6 +88,9 @@ Greene--Plesserの閉変形座標とWeierstrass係数をresidueを保って明�
 四十二の中央liftを保てば、四次積から反転も除外できる。
 系\ref{cor:ams-twenty-two-lifts}では八つの対象で四次積の
 二十四項を組み合わせ、この十分条件を連続二十二個に下げる。
+定理\ref{thm:ams-sign-window-all}は中央の原点安定化の連続二十一個で
+全入力の反転を構成し、部分圏のこの情報だけでは一つも減らせないことを示す。
+命題\ref{prop:ams-one-quartic}では被覆と両立する場合の測定を簡約する。
 両端で同じ次数付き球面を使うとき、補助因子の変更と
 相対Kähler形式の局所Moser移送はこの条件を満たす。
 判別式による局所化は全単項式の逆転に一致し、有限個の細分で同時に比較を選べる。
@@ -101,6 +104,9 @@ Hochschild上の因子作用から閉鏡写像の方向を決め、
 周期で規格化した整評価が通常のFourier展開となることを示す。
 原始部分での負巡回写像の水平性を一つの一次係数の消滅に帰着し、
 その係数を使った水平な補正を与える。
+通常の開閉写像の擬同型と対および指定した円板の仮定の下では、
+五族でこの補正が不要であることを示す。継続の巡回作用を
+十個の単位と一つの積分値で判定し、自己同値の作用の像を求める。
 また、正規化した定数項とCartier作用素により、Fano配置での
 二種類の鏡写像の各成分の整性を証明する。負成分を除いた対数級数の非負性を
 一ブロックまたは反射的な場合に示し、一般のFano配置には反例を与える。
@@ -111,6 +117,7 @@ Hochschild上の因子作用から閉鏡写像の方向を決め、
 $\operatorname{diag}(p^2,p\,1_{10},1)$ と決定する。
 鏡の標数 $p$ の完全な基底への引戻しでは、十二標識による原始部分で
 $TC^-_{-2}\to TP_{-2}$ とこれを比較し、cyclotomic 加群の分解を得る。
+完全化前の閉変数基底では対応する三段の濾過は分裂せず、十個の拡大類を対数微分で検出する。
 形式 Brauer 群の乗法を球面対象の変形が定める局所枝の方程式に適用する。
 全係数商の$E_{12}$中心における接複体を計算し、
 最小$A_\infty$模型の幾何学的重みがHochschild内部次数の負の半分であることを明示する。
@@ -307,6 +314,14 @@ Todd類の平方根を整係数で仮定しない。
 同文献\S\S6--7 の二つの比較定理には依存しない。
 通常の円板の解析と向き、および同じ積での継続の範囲は
 \S\ref{subsec:ams-oc-all-extension}で明記する。
+さらに命題\ref{prop:ams-mixed-higher}で高次関手の整数係数での接続を計算し、
+命題\ref{prop:ams-oc-doubling}で一出力の二重化により積も動かす。
+定理\ref{thm:ams-oc-detector}によれば補助因子や相対形式も動く所定の継続で、
+第一の積分値と十個の単位の中央での比較で混合複体の射の一致が従う。
+この個数の下界には、定理\ref{thm:ams-root-twists}で
+指定した十二球面から構成する向きを保つ直交群全体の作用を使う。
+系\ref{cor:ams-oc-image}では\cite[Theorem~2]{HMSOrientation}を併用して
+整数係数の族の自己同値の混合複体上の像を決定する。
 別に\S\ref{subsec:ams-oc-spheres}では、\cite{KwonOh00}の
 単純円板への帰着と\cite{IvashkovichShevchishin99,FrauenfelderZehmisch15}の
 局所コンパクト性・除去可能性を用い、埋込み球面への制限を
@@ -360,6 +375,8 @@ Tate 対角と制限を使い、固定類の像を構造定数の微分から計
 定理\ref{thm:ams-pv-identification}と系\ref{cor:ams-pv-dr}は
 奇素数の完全体上の指定した K3 で、これら既知の比較との一致を
 スペクトルのホモトピー圏で調べる。
+定理\ref{thm:ams-tate-descent}と系\ref{cor:ams-tate-descent-ks}は
+非完全な閉変数環上に残る拡大を取り出し、その十成分を対数微分で検出する。
 また直交 Shimura 多様体での\cite{HMSpecial}の導来交叉に関連して、
 定理\ref{thm:ams-special-excess}では指定した Picard 類の独立な枝について
 過剰法束の重みを求める。定理\ref{thm:ams-artin-fitting}は
@@ -368,6 +385,9 @@ Tate 対角と制限を使い、固定類の像を構造定数の微分から計
 命題\ref{prop:ams-small-excess}は標数三と七で過剰交叉類の消滅範囲を与える。
 定理\ref{thm:ams-six-modules}から定理\ref{thm:ams-module-jets}では、
 球面加群と演算を入力に、非被約な超特異部分と Artin 層の方程式を復元する。
+さらに定理\ref{thm:ams-section-modules}では有限体上の指定した
+標識付き模型からこの加群を構成する。系\ref{cor:ams-three-contacts}は
+標数三で六つの切断から二十八次までの接触を区別する。
 
 トーリック鏡の正実周期、$\Gamma$ 格子と消滅サイクル、熱帯的な体積漸近には
 \cite[Theorems~5.7, 6.9--6.10, \S6.6]{IritaniPeriods}、
@@ -421,6 +441,11 @@ Hochschild作用から標構と閉変数を同時に決める。
 切断ごとの最小冪の付値を閉路の平均重みと周期関数で記述する。
 定理\ref{thm:ams-carry-half}の配置では二進の傾きが $1/2$ となり、
 正の整数冪をどれだけ取っても整にならない。
+さらに定理\ref{thm:ams-rational-slopes}では、素数を先に固定しても
+零と一の間の全ての有理数を傾きとして実現する。
+定理\ref{thm:ams-singleton-decision}では二つの一文字ブロックについて
+指定した有理関数の整冪の有無と最小冪を有限判定する。
+系\ref{cor:ams-slope-strict}は閉路からの上界と実際の傾きの差を示す。
 \cite[Theorems~2--3]{DelaygueLucas}の階乗比の Lucas 合同との関係は
 系\ref{cor:ams-carry-family}の例で調べる。
 系\ref{cor:ams-as-exponents}は生成格子に関する Fano 条件と非自明なブロックの
@@ -3704,6 +3729,19 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-module-jets}
 \input{sections/ams-carry-slope}
 \input{sections/ams-carry-half}
+\input{sections/ams-sign-all-orders}
+\input{sections/ams-sign-pearl}
+\input{sections/ams-mixed-higher}
+\input{sections/ams-oc-doubling}
+\input{sections/ams-oc-transport}
+\input{sections/ams-root-twists}
+\input{sections/ams-oc-detector}
+\input{sections/ams-tate-descent}
+\input{sections/ams-section-search}
+\input{sections/ams-section-modules}
+\input{sections/ams-three-sections}
+\input{sections/ams-rational-slopes}
+\input{sections/ams-singleton-decision}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -17009,7 +17047,8 @@ V. Gritsenko, K. Hulek, and G. K. Sankaran,
 \emph{Abelianisation of orthogonal groups and the fundamental group of modular varieties},
 Journal of Algebra \textbf{322} (2009), no.~2, 463--478,
 \href{https://arxiv.org/abs/0810.1614}{arXiv:0810.1614}.
-DOI: 10.1016/j.jalgebra.2009.01.037. 確認箇所：Theorem~1.1, Corollary~1.2, Proposition~1.6.
+DOI: 10.1016/j.jalgebra.2009.01.037. 確認箇所：Theorem~1.1, Corollary~1.2, Proposition~1.6,
+Propositions~3.3--3.4（arXiv v1）。
 
 
 \bibitem[LP]{LP}
@@ -17071,7 +17110,8 @@ T. Perutz and N. Sheridan,
 確認箇所：\S\S1.1--1.4, 1.6, Definitions~2.5--2.6, Theorem~2.12, Corollary~2.13,
 Lemma~2.19, Proposition~1.5, Lemmas~3.2, 3.4,
 Definitions~5.4--5.5, Lemmas~5.6--5.7, 5.9,
-Corollary~5.10, Proposition~7.1, Definition~7.11, Lemma~7.28, \S\S7.1, 7.6, 8--9.
+Corollary~5.10, Definition~6.2 (27), Proposition~7.1, Definition~7.11,
+Lemmas~7.10, 7.14, 7.26, 7.28, \S\S7.1--7.2, 7.6, 8--9.
 
 \bibitem[She20]{SheridanFormulae}
 N. Sheridan, \emph{Formulae in noncommutative Hodge theory},
@@ -17261,6 +17301,8 @@ arXiv:2004.07227v3.
 \url{https://arxiv.org/abs/2004.07227}.
 確認箇所：Corollary 1.1.
 \bibitem[Stacks]{Stacks}
+正則局所環の一意分解性は
+\url{https://stacks.math.columbia.edu/tag/0AG0}。
 The Stacks Project Authors,
 \emph{The Stacks Project}.
 Section~39.23, Finite flat groupoids, affine case;
@@ -17634,7 +17676,8 @@ Publ. Math. Inst. Hautes \'Etudes Sci. 129 (2019), 199--310,
 \url{https://arxiv.org/abs/1802.03261v2}.
 参照箇所は Theorems~1.12, 1.17, Lemmas~4.28, 4.30, Proposition~4.31,
 Propositions~5.15, 6.2--6.3, Theorem~7.2, Definition~8.9, Proposition~8.12,
-Theorems~8.14, 8.17, Remark~8.15, \S8.3.
+Theorems~8.14, 8.17, Remark~8.15, \S8.3, Variants~4.33, 4.35,
+Propositions~7.16, 8.7, 8.20, \S8.2 (4)--(5), Lemma~8.19.
 \bibitem[BS22]{BSPrisms}
 B.~Bhatt and P.~Scholze,
 \emph{Prisms and prismatic cohomology},
@@ -17686,5 +17729,40 @@ Sanath K. Devalapurkar and Arpon Raksit,
 \emph{$\mathrm{THH}(\mathbf Z)$ and the image of J},
 \url{https://arxiv.org/abs/2505.02218v2}.
 参照箇所は Theorem~0.5.1、Remarks~0.5.2--0.5.3、Proposition~5.2.1、Corollary~5.2.2。
+\bibitem[Xin05]{XinResidue}
+Guoce Xin,
+\emph{A residue theorem for Malcev--Neumann series},
+arXiv:math/0409190v2 (2005).
+\url{https://arxiv.org/abs/math/0409190v2}.
+確認箇所：Theorem~3.7、\S4。
+形式的留数の変数変換と多変数 Lagrange 反転。
+
+\bibitem[She11]{SheridanPants}
+Nick Sheridan, \emph{On the homological mirror symmetry conjecture for pairs of pants},
+J. Differential Geom. \textbf{89} (2011), 271--367,
+\href{https://arxiv.org/abs/1012.3238v3}{arXiv:1012.3238v3}.
+確認箇所：Corollary~2.11, Remark~4.7, \S4.7, Propositions~5.5, 5.13.
+
+\bibitem[Eb19]{EbelingBases}
+W. Ebeling, \emph{Distinguished bases and monodromy of complex hypersurface singularities},
+\url{https://arxiv.org/abs/1905.12435v1}. 確認箇所：Theorem~34 とその直前。
+
+\bibitem[SS20]{SSK3}
+N. Sheridan and I. Smith, \emph{Symplectic topology of K3 surfaces via mirror symmetry},
+\url{https://arxiv.org/abs/1709.09439v3}. 確認箇所：Remark~3.2.
+
+\bibitem[Sei98]{SeidelCotangent}
+P. Seidel, \emph{Symplectic automorphisms of $T^*S^2$},
+\url{https://arxiv.org/abs/math/9803084v1}. 確認箇所：pp.~2--3.
+
+\bibitem[HMS09]{HMSOrientation}
+D. Huybrechts, E. Macrì and P. Stellari,
+\emph{Derived equivalences of K3 surfaces and orientation},
+\url{https://arxiv.org/abs/0710.1645v4}. 確認箇所：Theorem~2.
+
+\bibitem[ST01]{SeidelThomasTwist}
+P. Seidel and R. Thomas, \emph{Braid group actions on derived categories},
+\url{https://arxiv.org/abs/math/0001043v2}. 確認箇所：Theorem~1.2, Proposition~2.10.
+
 \end{thebibliography}
 \end{document}

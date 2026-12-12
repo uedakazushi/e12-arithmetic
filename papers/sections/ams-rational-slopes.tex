@@ -1,0 +1,168 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{任意の有理数の傾きの実現}
+\label{subsec:ams-rational-slopes}
+
+\begin{theorem}[固定した素数での傾きの実現]\label{thm:ams-rational-slopes}
+素数 $\ell$ を固定する。任意の有理数 $0<\theta<1$ に対し、
+関係格子の階数が一の一ブロック配置で、次の性質を持つものがある。
+状態対のグラフでは $\lambda=\theta$ であり、
+関係の正の生成元に沿う鏡写像の補正の積について
+\[
+                  e_n=\lfloor\theta n\rfloor+c(n)
+                   \qquad(n\gg0)
+\]
+が成り立つ。ここで $c$ は計算可能な整数値の周期関数である。
+同じ傾きは、この配置の特別な変数の補正、および
+一文字を除く各文字の補正についても実現される。
+従って閉路の平均重みによる上界は任意の有理数 $0<\lambda<1$ で
+傾きとして最良である。
+\end{theorem}
+
+\begin{proof}
+\emph{配置。}
+正整数 $d,q$、$q\ge2$ とし、
+\begin{equation}\label{eq:ams-slope-choice}
+ d\ge\ell,\qquad \ell\nmid d,\qquad
+ C=\operatorname{ord}_\ell(d!)<q,\qquad
+ (\ell+1)(d-1)<(\ell-1)\ell^q
+\end{equation}
+を仮定する。$K=\ell^q-1$ と置き、一ブロックの列として
+\[
+ e_1,\ldots,e_d,\qquad
+ -e_1-\cdots-e_{d-1}-K e_d
+\]
+を取る。関係の正の生成元は $u=(1,\ldots,1,K,1)$ である。
+列は格子を張り、原点は内部にある。まず $\theta=1-C/q$ を実現する。
+
+状態は $m=-a e_d$、$0\le a<K$ となるので、$(a,\delta)$ と書く。
+最後の文字の桁を $b$ とすると、最初の $d-1$ 文字の桁は全て $b$、
+第 $d$ 文字の桁は $w_d=(a+Kb)\bmod\ell$ であり、
+遷移は
+\begin{equation}\label{eq:ams-slope-transition}
+ a'=\left\lfloor\frac{a+Kb}{\ell}\right\rfloor,\qquad
+ \delta'=\left\lfloor\frac{\delta+db+w_d}{\ell}\right\rfloor
+\end{equation}
+である。実際、これらの条件は初期状態 $o=(0,0)$ で成立し、
+桁の定義で保たれる。
+
+$P=(1,0)$ は到達可能である。初期状態から最後の文字の桁を
+順に $1,1$、続いて零を $q-1$ 回とすれば、最後の文字の指数が
+$\ell+1$ であり、第 $d$ 文字の指数は
+$K(\ell+1)-\ell^{q+1}=\ell^q-\ell-1$ である。
+指数の総和は式\eqref{eq:ams-slope-choice}により $\ell^{q+1}$ 未満と
+なるので $P$ に至る。
+$P$ から桁一を一度、続いて零を $q-1$ 回取ると、
+第 $d$ 文字の桁は常に零で、$j$ 歩後の状態は
+\[
+       \bigl(\ell^{q-j},\lfloor d/\ell^j\rfloor\bigr)
+                       \qquad(1\le j\le q)
+\]
+となる。$C=\sum_{j\ge1}\lfloor d/\ell^j\rfloor<q$ より
+$d<\ell^q$ だから、これは $P$ に戻る閉路である。
+第二の状態を $o$ に保てば、対の重みは合計 $C-q$ になる。
+また $-e_d\in S_\ell$ である。実際、この閉路の初めでは
+$\delta'-1$ が非負で、以後は $-1$ が続くため、
+式\eqref{eq:ams-carry-cost}の更新を繰り返せば
+やがて最後の辺の直前の値を零にできる。
+
+\emph{任意の道の重み。}
+状態対の各歩で、二つの最後の文字の桁のうち一方でも正である位置を記す。
+各記録位置から、その位置を含めて $q$ 歩、ただし次の記録位置の直前か
+道の終端までで切る区間を取る。
+こうして長さ $l$ ($1\le l\le q$) の重なりのない区間ができる。
+各区間の初めに正の桁を選んだ側の状態では、
+式\eqref{eq:ams-slope-transition}から、区間の第 $j$ 歩の終点で
+$\delta'\ge\lfloor d/\ell^j\rfloor$ である。従ってこの区間での
+$\beta$ の和は
+\begin{equation}\label{eq:ams-interval-slope}
+    \sum_{j=1}^l\lfloor d/\ell^j\rfloor-l\ \ge\ -\theta l
+\end{equation}
+以上となる。床関数の列が非増加で、初項は正、末項は零なので、
+$l<q$ なら不等号は狭義である。
+さらに、両側で桁が正か、どちらかの桁が二以上であれば、
+初項の下界が一以上改善する。
+
+閉路については周期的に続けて区間を取る。
+区間外の歩の終点では両側の $a$ は直近の $q$ 桁が零なのでともに零である。
+よって $\beta\ge0$ である。実際 $\delta$ も両方零なら状態は一致する。
+従って閉路の平均重みは $-\theta$ 以上であり、
+先の $P$ を通る閉路により $\lambda=\theta$ となる。
+$(P,o)$ から始める有限の道についても区間外では $\beta\ge0$ である。
+最初の記録位置より前であっても、零の桁の一歩で $a=1$ は零になるからである。
+
+\emph{相殺されない係数。}
+$\varepsilon$ を指数格子の第 $d$ 基底ベクトルとし、
+$z=\mathbf r^u$、$N_t=1+\ell^q+\cdots+\ell^{(t-1)q}$ と書く。
+特別な変数の補正、非負関係を用いる $p\ne d$ の補正、
+および $u$ に沿う補正の積のそれぞれについて、
+対応する $h$ を用いて
+\begin{equation}\label{eq:ams-slope-exact-moment}
+ \operatorname{ord}_\ell
+    [\mathbf r^{\varepsilon+N_tu}]D_{-e_d}
+       =-t(q-C)\qquad(t\ge1)
+\end{equation}
+を示す。この三種類の $h$ の対数で $r_dx^{e_d}$ の係数は
+順に $-1,1,d$ で、全て $\ell$ 進単元である。
+最後の値は $p=d$ の項だけを除いて $u_p$ を足したものである。
+
+$D_{-e_d}=Z_{P,o}(1,1)$ を式\eqref{eq:ams-slope-scheme}で展開する。
+最初の辺を零番目として、記録位置 $i$ は最後の文字の指数に
+少なくとも $\ell^i$ を寄与する。
+$N_t<\ell^{(t-1)q+1}$ だから、記録位置は $(t-1)q$ 以下である。
+従って先の区間の全長は $tq$ 以下であり、
+式\eqref{eq:ams-interval-slope}から道の重みは $-t(q-C)$ 以上である。
+右辺の $R_v$ は整なのでこれが付値の下界となる。
+
+下界の達成には区間が全て長さ $q$ で、記録位置が
+$0,q,\ldots,(t-1)q$ となり、各記録位置で一方だけに桁一が必要である。
+$(P,o)$ から出るこのような区間で、もし $o$ 側に桁一を取れば、
+その側の最初の $a'$ は $\ell^{q-1}-1$ となる。
+以降の $q-1$ 歩では第 $d$ 文字の桁は全て $\ell-1$ なので、
+初めの正の $\delta'$ は最後まで正のままである。
+最後の歩で $\lfloor d/\ell^q\rfloor=0$ より真に大きくなるため、
+これは下界を達成できない。
+従って各区間で $P$ 側が先の閉路を一周し、他方は $o$ に留まる。
+途中の二状態は常に異なるので、式\eqref{eq:ams-carry-pair-gain}の
+除算は現れず、遷移した二関数は単元値のままである。
+
+$tq$ 歩後に残るべき指数は $\varepsilon$ である。
+実際、最初の $d-1$ 文字と最後の文字の指数は全て使い切り、
+第 $d$ 文字について $KN_t+1=\ell^{tq}$ が残る。
+$Z_{P,o}(f,g)$ のこの一次係数は $f(0)g(0)$ と
+上記の対数の一次係数の積なので単元である。
+定数項零の級数にさらに $\sigma$ を施した項は一次に寄与しないから、
+下界を達成する寄与は唯一であり、式\eqref{eq:ams-slope-exact-moment}が従う。
+
+\emph{最小冪への移行。}
+$-e_d\in S_\ell$ を示す道の長さを $H$ として固定する。
+任意の正整数 $A$ について、$E^A$ が $I_{n+H}$ を法として整なら
+$A D_{-e_d}$ は $I_n$ を法として $\ell$ で割れる。
+実際、定理\ref{thm:ams-carry-graph}の必要性を $h^A$ に適用する。
+ここでは元の変数を用いるから一段ごとに
+$w+\ell\alpha$ が一つ大きい箱に入り、
+同証明の帰納法で箱の添字を一ずつ減らせばよい。
+式\eqref{eq:ams-slope-exact-moment}の指数の最大成分は $\ell^{tq}$ なので
+\[
+                 e_{tq+1+H}\ge t(q-C)+1 .
+\]
+従って定理\ref{thm:ams-carry-slope}の
+式\eqref{eq:ams-slope-output}では、例えば精度
+$M=b+\lfloor\theta(1+H)\rfloor+1$ で
+任意に長い入力について非零出力を得る。これで最終的な周期性も従う。
+関係ベクトルは $u$ の整数倍だけなので $K_p^-$ は空であり、
+真の補正も元の変数で同じ級数である。
+
+\emph{傾きの指定。}
+任意の $0<L<Q$ に対し $\theta=L/Q$ とし、$s=Q-L$ と置く。
+$(\ell^j-1)/(\ell-1)$ が法 $s$ で同じ値を取るように、
+相異なる正整数 $j_1,\ldots,j_s$ をいくらでも大きく取れる。
+\[
+ d=1+\sum_{i=1}^s\ell^{j_i},\qquad
+ C=\sum_{i=1}^s\frac{\ell^{j_i}-1}{\ell-1},\qquad q=QC/s
+\]
+と置く。$\ell$ 進桁和による階乗の付値の公式から
+$C=\operatorname{ord}_\ell(d!)$ であり、$q$ は整数となる。
+$d=1+s+(\ell-1)C$ なので $C$ を大きくすれば
+式\eqref{eq:ams-slope-choice}の条件を全て満たす。
+これで $1-C/q=L/Q$ を得る。
+\end{proof}

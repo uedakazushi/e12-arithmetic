@@ -26,7 +26,9 @@ Adolphson--Sperber の完全交叉に対する予想も得る。
 個々の対数について最初の非整次数の式を与える。
 閉路の重みが非負なら、指定した有理関数の対数について
 整にする最小の正整数冪を有限決定できる。
-負の閉路がある場合にも、切断ごとの最小冪の付値が桁数の半分に沿って増大する例を与える。
+負の閉路がある場合、素数を固定しても、切断ごとの最小冪の付値の桁数に対する
+増大率として零と一の間の任意の有理数を実現する。
+二つの一文字ブロックについては負の閉路を許して整冪を有限判定する。
 十分大きい素数では以後の分母の増大も決定する。
 特別な変数すべての整性から、生成格子での Fano 条件と
 非零の列を持つブロックの指数 $-1$ が従う。
@@ -71,6 +73,11 @@ Cartier 作用素の反復で定数項零の成分に付値を一つずつ得る
 切断ごとの最小冪の付値を閉路の平均重みと周期関数で記述する。
 定理\ref{thm:ams-carry-half}の配置では二進の傾きが $1/2$ となり、
 正の整数冪をどれだけ取っても整にならない。
+さらに定理\ref{thm:ams-rational-slopes}では、素数を先に固定しても
+零と一の間の全ての有理数を傾きとして実現する。
+定理\ref{thm:ams-singleton-decision}では二つの一文字ブロックについて
+指定した有理関数の整冪の有無と最小冪を有限判定する。
+系\ref{cor:ams-slope-strict}は閉路からの上界と実際の傾きの差を示す。
 \cite[Theorems~2--3]{DelaygueLucas}の階乗比の Lucas 合同との関係は
 系\ref{cor:ams-carry-family}の例で調べる。
 例\ref{exa:ams-carry-235}では個々の成分についても、
@@ -97,6 +104,8 @@ Cartier 作用素の反復で定数項零の成分に付値を一つずつ得る
 \input{sections/ams-carry-window}
 \input{sections/ams-carry-slope}
 \input{sections/ams-carry-half}
+\input{sections/ams-rational-slopes}
+\input{sections/ams-singleton-decision}
 
 \section{一つの辺での補正}
 $E_{12}$ の一ブロックの例は $(j-1,-1,-1)$ ($0\le j\le7$)、
@@ -121,5 +130,13 @@ $(1-(1-4z)^{-1/2})/(2z)$ であり、右の対数微分と等しい。
 \begin{thebibliography}{GHHPS}
 \setlength{\itemsep}{1pt}
 \input{sections/ams-mirror-refs}
+\bibitem[Xin05]{XinResidue}
+Guoce Xin,
+\emph{A residue theorem for Malcev--Neumann series},
+arXiv:math/0409190v2 (2005).
+\url{https://arxiv.org/abs/math/0409190v2}.
+確認箇所：Theorem~3.7、\S4。
+形式的留数の変数変換と多変数 Lagrange 反転。
+
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,396 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{完全化する前の cyclotomic 加群と降下する固定類}
+\label{subsec:ams-tate-descent}
+
+$B=\widehat S_p$, $B_0=B/p$, $R=B_0^{\mathrm{perf}}$, $Z=Y_{B_0}$ とする。
+$B_0$ 代数 $A$ に対し $T_A=\mathrm{THH}(A)$、
+$X_A$ を $\mathrm{THH}(\Perf(Z_A))$ の十二評価の核とする。
+\S\ref{subsec:ams-cyclotomic}の加法性と $J_S I=G$ は
+$A$ が完全でなくても使える。以下、断らない限り $T_A$ 加群とその射は cyclotomic とする。
+
+\begin{theorem}[閉変数上の三段の濾過]\label{thm:ams-tate-descent}
+$T=T_{B_0}$ と書く。全素数について余ファイバー列
+\[
+ \Sigma^{-2}T\longrightarrow M\longrightarrow T^{10},
+ \qquad
+ M\longrightarrow X_{B_0}\longrightarrow\Sigma^2T
+\]
+があり、$R$ 上では定理\ref{thm:ams-cyclotomic-split}の
+$a=0,1,2$ の順の濾過に同定できる。二つの列はともに分裂しない。
+さらに第一列の連結射の十成分は
+$\pi_1 TC(B_0)$ の中で $\Z_p$ 上一次独立で、
+$\pi_1(TC(B_0)/p^n)$ でも $\Z/p^n$ 上一次独立である。
+
+$i=j+1$ とし、$R$ 上の表示には式\eqref{eq:ams-cyclo}を使う。
+$X_{B_0}$ から $X_R$ への制限の像は
+\[
+\begin{array}{c|c}
+ \text{群}&\text{像}\\\hline
+ TP_{2j}&\Z_p e'\\
+ TC^-_{2j}&p^{(i)_+}\Z_p e'\\
+ TC_{2j}&\Z_p e'\ (i=0),\quad 0\ (i\ne0).
+\end{array}
+\]
+$TC$ の行はスペクトルを $p^n$ 倍の余ファイバーに替え、
+$\Z_p$ を $\Z/p^n$ に替えても成立する。
+\end{theorem}
+
+\paragraph{基底上の切断の持上げ.}
+まず $B_0\to R$ は quasisyntomic 被覆である。
+実際、$B_0$ は正則環で、Frobenius は $Q_i$ の指数の剰余による
+有限自由な射である。$L_{B_0/\mathbf F_p}$ は次数零で
+$d\log Q_i$ を基底とする。これは
+$\mathbf F_p[Q_i^{\pm1}:1\le i\le10]\to B_0$ の相対 Frobenius が
+同じ剰余によって同型であることから従う。
+実際、多項式側の Frobenius は平坦で、その基底変更から来る
+相対余接複体への射は Frobenius のため零であると同時に同型となる。
+$L_{R/\mathbf F_p}=0$ から被覆の余接条件も従う。
+
+$B_0$ 上の大きいサイト $\mathrm{QSyn}_{B_0}$ を使い、
+$\mathcal T(A)=TC(A)$ とする。制限はこのサイトの対象の上の
+スライスへの制限とし、基底の切断の計算では小さいサイトでも同じである
+\cite[Variants~4.33, 4.35]{BMSIntegral}。
+\cite[Theorem~1.12, Proposition~7.16, \S8.2 (4)--(5),
+Theorem~8.17, Lemma~8.19, Proposition~8.20]{BMSIntegral}により、
+このスペクトルの層のホモトピー層は偶数次だけにあり、
+$\pi_{2r}^{\mathrm{sh}}\mathcal T=\Z_p(r)$ である。
+$r<0$ では零、$r=0$ では $\varprojlim_n\underline{\Z/p^n}$ である。
+これは層としての主張で、各環での奇数次の消滅を意味しない。
+また
+\begin{equation}\label{eq:ams-tate-syn-bound}
+ H^k_{\mathrm{qsyn}}(B_0,\Z_p(r))=0\qquad (k>r+1,\ r\ge0).
+\end{equation}
+この上界を確認する。絶対の Nygaard 完備複体と濾過を $C_*,N_*^r$ と書く。
+$G_r=N_*^r/N_*^{r+1}$ は共役濾過の第 $r$ 段であり、上の余接複体から
+コホモロジー次数 $[0,r]$ に入る。
+$\Z_p(r)$ の切断は $\varphi_r-\mathrm{can}:N_*^r\to C_*$ のファイバーである。
+法 $p$ で $\varphi_r$ は $G_r$ を経由し、
+$\mathrm{can}$ の余ファイバーは $s<r$ の $G_s$ の逐次拡大の導来還元である。
+従って次数 $>r$ で差は同型になる。これで法 $p$ の上界を得る。
+$p^n$ へは帰納でき、最上次数での還元は全射なので
+導来 $p$ 完備性から式\eqref{eq:ams-tate-syn-bound}が従う。
+
+次の降下の議論を二度使う。$\mathcal D$ は $\mathcal T$ 加群の層で、
+$R$ に制限すると、与えられた基底により
+\[
+ \mathcal D|_R\simeq\bigoplus_{a=0}^d
+   \bigl(\Sigma^{2a}\mathcal T|_R\bigr)^{h_a}
+\]
+とする。このとき
+\begin{equation}\label{eq:ams-tate-syn-surj}
+ \pi_0\mathcal D(B_0)\longrightarrow
+ \pi_0\mathcal D(R)=\Z_p^{h_0}
+ \quad\text{は全射である。}
+\end{equation}
+実際、ホモトピー層を次数付き加群と見る。
+二重交差 $R\otimes_{B_0}R$ 上での基底変換は
+負次数の係数がないため三角で、対角は恒等である。
+対角の係数は $\Z_p(0)$ の切断であり、
+乗法 $R\otimes_{B_0}R\to R$ で恒等に制限される。
+この乗法の核の各元は十分高い $p$ 冪で消え、
+$R$ は整域なので二重交差も連結である。
+ここで有限定数層の切断は冪等元による分割で計算できる。
+従って $\pi_{2r}^{\mathrm{sh}}\mathcal D$ は
+$\Z_p(r-a)^{h_a}$ を逐次商とする濾過を持つ。
+これは次数の低い生成元から順に張った部分加群の降下である。
+奇数次と負次数の層は零で、特に第零層は定数の逆極限である。
+
+Postnikov 塔で第零層の切断を持ち上げる際、
+第 $2r$ 層からの障害群は
+$H^{2r+1}_{\mathrm{qsyn}}(B_0,\pi_{2r}^{\mathrm{sh}}\mathcal D)$ である。
+$r\ge1$ なら式\eqref{eq:ams-tate-syn-bound}で消える。
+この塔は収束する。実際 $\mathcal T$ では BMS の第 $r$ 段が
+層として $\tau_{\ge2r}\mathcal T$ である。
+準正則半完全環で $TC^-,TP$ の第 $r$ 段の間のファイバーは
+$2r-1$ 以上にあり、その $2r-1$ 次は層化で消える。
+商は $0\le s<r$ の層 $\Z_p(s)[2s]$ の有限拡大である。
+従って BMS の完備性が使え、$\mathcal D$ には
+$R$ 上での有限直和と被覆による同値の検出を使えばよい。
+サイトの対象への制限は極限と層の Postnikov 切断の両方を保つ。
+これで両立する持上げから実際の切断を得る。
+$R$ では $\pi_0 TC(R)=\Z_p$ で、$TC(R)$ の $-2$ 次以下は零だから
+この切断は指定した元に制限される。
+
+\paragraph{濾過の構成.}
+$A\mapsto TC(X_A)$ は $\mathcal T$ 加群の層となる。
+実際、スキームの有限アフィン降下と
+各開での quasisyntomic 降下を用い、十二評価による直和因子を取る。
+開の座標環は基底上滑らかで被覆の基底変更が使える。
+さらに $A\to A'$ で
+\[
+ T_{A'}\otimes_{T_A} X_A \longrightarrow X_{A'}
+\]
+は下のスペクトルで同値である。ここでテンソルは相対テンソルの
+通常の bar で計算する。実際、可換なアフィン座標環では
+$\mathrm{THH}$ が円周とのテンソルであり押出しを保つ。
+滑らかさからこの押出しは通常の座標環の基底変更を計算する。
+有限極限と加法的な射影もテンソルと可換する。
+特に $R$ 上の自由な表示の各列は、任意の $R$ 代数上で
+係数の作用により自然な列に延び、同値を与える。
+この議論では $TC$ がテンソルと可換することを使わない。
+
+$\mathcal D(A)=\Sigma^2 TC(X_A)$ に
+式\eqref{eq:ams-tate-syn-surj}を適用する。
+定理\ref{thm:ams-cyclotomic-split}により仮定は満たされ、
+$e'$ を持ち上げる $\alpha:\Sigma^{-2}T\to X_{B_0}$ を得る。
+もう一つの射 $\beta:X_{B_0}\to\Sigma^2T$ は
+$\alpha$ の像との積に $J_o$ を施して定める。
+ここで積は $Z$ 上のテンソル積の誘導する写像で、
+二因子を全体に入れてから取る。$R$ 上では
+$\beta$ は $a=2$ の列への射影である。
+実際、下二列からの射は $TC(R)$ の $-2$ 次以下で消え、
+$f'$ との積の値は定理\ref{thm:ams-cyclotomic-pairing}の最高段の計算で
+$\int e'f'=1$ である。
+
+$\beta\alpha$ は $\pi_{-4}TC(B_0)=0$ に属し、零へのホモトピーも
+$\pi_{-3}TC(B_0)=0$ によりホモトピーまで一意である。
+ここでは connective 環の $TC$ の下界を用いた
+\cite[Proposition~7.16 の証明]{BMSIntegral}。
+$M=\operatorname{fib}\beta$ とし、$\alpha$ を $M$ に上げて
+その余ファイバーを $D$ とする。
+これらを各 $A$ で作ると、やはり係数拡大と可換し、
+$TC$ を取れば層となる。$R$ 上の $D$ は $T_R^{10}$ である。
+ここで $D_A$ は $D$ に対応する余ファイバー、$D_{B_0}=D$ である。
+式\eqref{eq:ams-tate-syn-surj}を今度は $TC(D_A)$ に適用して
+この基底を持ち上げ、射 $T^{10}\to D$ を得る。
+これは同値である。実際、余ファイバーは下に有界で、
+もし最下非零ホモトピー群があれば
+$T\to T_R$ による係数拡大でその群は $B_0\to R$ により
+忠実平坦に拡大され、消えることができない。
+これで二つの余ファイバー列が得られた。
+
+\paragraph{絶対複体と水平性.}
+$A=B_0$ での制限の像に上界を与える。
+$B_n=B/p^n$, $Y_n=Y_{B_n}$ と置き、
+点切断 $p_0$ による引戻しのファイバーを
+\[
+ K_n=\operatorname{fib}\left(
+ R\Gamma(Y_n,\Omega^\bullet_{Y_n/(\Z/p^n)})
+       \longrightarrow\Omega^\bullet_{B_n/(\Z/p^n)}\right)
+\]
+とする。このとき
+\begin{equation}\label{eq:ams-tate-k-edge}
+ H^{<2}(K_n)=0,\qquad
+ H^2(K_n)=
+ \ker\left(\nabla:H^2_{\mathrm{dR}}(Y_n/B_n)
+    \longrightarrow H^2_{\mathrm{dR}}(Y_n/B_n)
+                   \otimes_{B_n}\Omega^1_{B_n/(\Z/p^n)}\right).
+\end{equation}
+実際、$L_{B_n/(\Z/p^n)}$ は法 $p$ の計算と平坦性から
+同じ $d\log Q_i$ を基底に持つ。すなわちこの基底からの射を作り、
+法 $p$ で余ファイバーが零であることと $p$ の冪零性を使う。
+絶対形式を基底方向の次数で濾過し、相対 de Rham を先に取る。
+相対の $H^0$ は切断により取り除かれ、$H^1$ は零だから、
+全次数二では相対の $H^2$ から出る第一微分だけが残り、
+これが Gauss--Manin 接続である。
+逆極限でも $H^1(K_n)=0$ より同じ式を得る。
+
+この絶対 de Rham 計算と BMS の比較を詳しく述べる。
+$K=\operatorname{fib}(TP(Z)\to TP(B_0))$ のスキームの濾過の第 $s$ 商は
+$b^s$ で自明化すると $(R\!\varprojlim_n K_n)[2s]$ である。
+実際、\cite[Remark~8.15, Theorem~8.17, \S8.2 (4)--(5)]{BMSIntegral}
+による絶対の導来 de Rham--Witt 複体を用いる。
+Nygaard 完備化はここでは不要である。
+滑らかな相対アフィン開では絶対余接複体が次数零で階数十二以下の
+局所自由加群なので、共役濾過は十二で止まる。
+同文献の (5) によれば
+$C_*/N_*^s\xrightarrow{p} C_*/N_*^{s+1}$ の余ファイバーは
+$s\ge12$ で $C_*/p$ である
+（ここでは $C_*$ を完備化前に取る）。
+従って $N_*^s\to N_*^{s+1}$ の $p$ 倍はこの範囲で同値となり、
+導来 $p$ 完備性により主張が従う。
+
+持上げのアフィン開の環 $\widetilde A$ は $\Z_p$ 上平坦で、
+$D_{\Z_p}(\widetilde A)$ はこの絶対複体に自然に同型である。
+式\eqref{eq:ams-tate-dp-comp}の構成と同じく、
+多項式環に対する滑らかな持上げの比較を左 Kan 延長すればよい。
+実際、導来 de Rham--Witt は特殊ファイバーの滑らかな代数から
+導来 $p$ 完備な左 Kan 延長で定義される。
+多項式分解は平坦性から法 $p$ でも分解になり、同型を得る。
+$D_{\Z_p}(\widetilde A)$ から持上げの通常の de Rham の
+導来 $p$ 完備化への射も同型である。
+法 $p$ では正則な $\mathbf F_p$ 代数なので
+\cite[Remark~8.15]{BMSIntegral}と同じく Popescu の定理で滑らかな場合に帰着する。
+各 $p^n$ を法とする通常の形式は基底と相対の余接列から局所自由で、
+還元と両立する。以上を有限開被覆に使うと所要の商を得る。
+
+$R$ への制限については、補題\ref{lem:ams-witt-closed}の
+$g:B\to W(R)$ で移した持上げを使う。
+$L_{R/\mathbf F_p}=0$ なので、移した先の絶対形式は
+各 $p^n$ を法として $W_n(R)$ 上の相対形式と一致する。
+上の比較は持上げの射に自然であり、ここで得る同定は
+定理\ref{thm:ams-bms-nygaard}の結晶比較である。
+実際、$\Z_p$ から $W(R)$ へ基底を移しても
+特殊ファイバー上で $L_{R/\mathbf F_p}=0$ だから
+共役濾過で導来 de Rham の比較が同型になる。
+結晶比較の自然性は多項式環の比較からの延長で保たれ、
+準正則半完全な被覆では式\eqref{eq:ams-tate-dp-comp}と同じ
+Nygaard 完備化を施す。
+従って式\eqref{eq:ams-tate-k-edge}から $R$ 上の相対 $H^2$ への射は
+基底の微分を落として $g$ で移すものである。
+$B_0\hookrightarrow R$ だから $B_n\to W_n(R)$ は単射である。
+
+点切断の評価の核を取った $K$ への写像
+$TP(X_{B_0})\to K$ がある。
+$K$ の次数 $2j$ の全ての元は第 $j+1$ 段に持ち上がる。
+実際、$s\le j$ でその次数の第 $s$ 商は
+式\eqref{eq:ams-tate-k-edge}により消え、濾過は尽くす。
+同じことは $p^n$ 倍の余ファイバーでも成立する。
+$R$ 上では第 $j+1$ 商への像が原始部分の座標を与える
+（定理\ref{thm:ams-cyclotomic}の証明）。
+特に商への写像はこの段での持上げの選択に依存しない。
+実際、$R$ 上の点切断の核では $s\le j$ で
+次数 $2j$ と $2j+1$ の両方が消える。
+従って制限の像は $B$ 上、有限係数なら $B_n$ 上の
+原始水平切断の像に含まれる。
+原始性は境界への制限で測れるので上の単射で移す前にも確認できる。
+
+\paragraph{像と非分裂の証明.}
+$B$ の上で係数を Laurent 単項式ごとに見ると
+指数 $u$ の水平切断の係数 $x_u$ は
+\[
+ ((l,u)-N_l)x_u=0\qquad(l\in M_X)
+\]
+を満たす。$u\ne0$ ならある $l$ で左の作用素は $p$ を逆にして可逆である。
+定数項では $N_l f'=v'(l)$,
+$N_l v'(m)=-(l,m)e'$, $N_l e'=0$ より共通核は $\Z_p e'$ である。
+有限係数でも\emph{定数項の}共通核は $\Z/p^n$ 倍の $e'$ である。
+これは $M_X$ のユニモジュラー性から従う。
+これで整係数の $TP$ の上界を得る。
+$TC^-$ には $R$ 上の $\mathrm{can}$ の単射と像を使う。
+下界は $\alpha$ にそれぞれ $b^i$ と
+$u_T^{(i)_+}v_T^{(-i)_+}$ を作用させれば従う。
+これらの係数は $\mathbf F_p$ から来る。
+
+$TC$ では $R$ 上の固定方程式により、全ての成分は定数である。
+これは $p^n$ 倍の余ファイバー上でも成立する。
+実際、$R$ 上の $TP,TC^-$ は奇数次が零で偶数次は無捩れなので、
+有限係数でも $TC$ の偶数次は核になり、
+式\eqref{eq:ams-cyclo}の格子の各基底で
+\[
+ p^{(a-i)_+}\sigma_W(z)=p^{(i-a)_+}z\qquad(z\in W_n(R))
+\]
+を解けばよい。$a\ne i$ なら反復で零、$a=i$ なら
+$z\in\Z/p^n$ で、この成分では $\mathrm{can}$ は単射である。
+よって水平性の定数項の判定が適用でき、$i=0$ だけが残る。
+その生成元は $\alpha$ で得られる。
+
+以上で第二列が分裂すれば $TC_2$ の制限の像が非零になるため矛盾する。
+第一列に $TC$ を施したときの連結写像
+\[
+ \pi_0 TC(B_0)^{10}\longrightarrow\pi_1 TC(B_0)
+\]
+を考える。定数の十成分の組が核に入れば $M$ へ持ち上がり、
+$X_{B_0}$ への像を $R$ に移すとその組が中間十成分に残る。
+$TC_0$ の像は零なので、その組は零である。
+同じ議論は余ファイバー列を $p^n$ で還元しても通る。
+これで一次独立性と第一列の非分裂も従い、
+定理\ref{thm:ams-tate-descent}の証明が終わる。
+
+\begin{corollary}[十の拡大類の一次形式]\label{cor:ams-tate-descent-ks}
+定理\ref{thm:ams-tate-descent}の第一列の連結射を
+$M_X$ の基底で表示し、その $\Z_p$ 線型な成分を
+$c(l)\in\pi_1TC(B_0)$ と書く。射
+\[
+ \pi_1TC(B_0)\longrightarrow\pi_1T\longrightarrow
+ HH_1(B_0/\mathbf F_p)=\Omega^1_{B_0/\mathbf F_p}
+\]
+による $c(l)$ の像は、連結射の規約による共通符号を除いて
+$d\log q^l$ である。特に像は基底上の微分の加群の基底を与える。
+\end{corollary}
+\begin{proof}
+$L=\Omega^1_{B_0/\mathbf F_p}$,
+$D_1=\tau_{\le1}HH(B_0/\mathbf F_p)$ と置く。
+以下円周作用を忘れる。$T\to D_1\to HB_0$ により、
+任意の $T$ 加群 $V$ に対し $V_0=V\otimes_T HB_0$ とすると
+\[
+ (V_0\otimes_{B_0}L)[1]\longrightarrow V\otimes_T D_1
+              \longrightarrow V_0
+\]
+が余ファイバー列になる。実際、$D_1\to HB_0$ のファイバーは
+次数一だけなので、加群構造は $\pi_0$ を通る。
+$V=M$ のときの連結写像
+$\pi_0 M_0\to\pi_{-2}M_0\otimes L$ は、第一列の成分を
+$\pi_1 D_1=L$ に移した列ベクトルの組である。
+実際、各自由生成元を $D_1^{10}$ に持ち上げると、
+その $\Sigma^{-1}D_1$ での像は
+$\Sigma^{-1}HB_0$ では零で、ファイバーの次数零に所要の成分を与える。
+これは二つの余ファイバー列の連結写像の交換で、全成分で符号は共通である。
+
+$M\to X_{B_0}\to\mathrm{THH}(\Perf Z)$ により
+同じ連結写像をスキーム上で測る。
+$V=\mathrm{THH}(\Perf Z)$ では $V_0=HH(Z/B_0)$ である。
+ここで $M_0$ の添字は $HB_0$ への係数拡大を表す。
+$\pi_0 M_0$ の基底と $\pi_{-2} M_0$ の生成元は
+定理\ref{thm:ams-tate-words}の $\bar g_1,\bar g_0$ に移る。
+これは $R$ に拡大して確認できる。実際、濾過の作り方から
+指定した固定基底を用いており、相対 $HH$ は基底変更に両立し、
+$B_0\to R$ は忠実平坦である。
+補題\ref{lem:ams-hp-two-filtrations}の二つの濾過の比較から、
+前者は階数零で $H^1(\Omega^1_{Z/B_0})$ 成分が $v'(l)\bmod F^2$、
+後者は $H^2(\mathcal O_Z)$ の基底 $e'\bmod F^1$ である。
+
+この階数零部分から $H^2(\mathcal O_Z)\otimes L$ への連結写像は
+余接列の連結写像で計算できる。実際、上の三項をアフィン開で取り
+スペクトルの層とする。中央の項は
+$HH(-/\mathbf F_p)$ を $HH(B_0/\mathbf F_p)$ から
+$D_1$ に係数拡大したもので、次数一までは変わらない。
+これは基底の切断のファイバーが二以上にあり、各開での $HH$ が
+connective だからである。従って三項の第一ホモトピー層は
+\[
+ 0\longrightarrow\mathcal O_Z\otimes L
+  \longrightarrow\Omega^1_{Z/\mathbf F_p}
+  \longrightarrow\Omega^1_{Z/B_0}\longrightarrow0
+\]
+である。第零層では右の射が同型だから、三項に
+$\tau_{\ge1}$ を施しても余ファイバー列になる。
+これをさらに第一層だけの上の列に写す。
+大域切断の次数零で右の $\tau_{\ge1}$ の像は階数零部分であり、
+左の項の次数 $-1$ は第一層の $H^2$ と同型である。
+後者にはアフィン上の曲面族で準連接層のコホモロジーが
+二次までしかないことを使う。従って高い層からの寄与はない。
+
+最後にこの余接列が与える射は Gauss--Manin 接続の
+$F^1/F^2$ から $H^2_{\mathrm{dR}}/F^1$ への射である。
+基底の一形式で絶対 de Rham 複体を濾過し、Hodge の商を取れば分かる。
+$\nabla_m v'(l)=(m,l)e'$ であるから、全ての $D_m$ で測ると
+所要の $d\log q^l$ を得る。
+\end{proof}
+\begin{corollary}[法 $p$ での像]\label{cor:ams-tate-descent-modp}
+定理\ref{thm:ams-tate-descent}の記号で
+$TP,TC^-$ のスペクトルを $p$ 倍の余ファイバーに替える。
+$i=j+1$ とし、次数 $2j$ の制限の像を、
+式\eqref{eq:ams-cyclo}の各格子の基底を法 $p$ に移して表示する。
+$TP$ では $B_0^p e'$、$TC^-$ では $a=0$ の列だけが残り、
+その係数の像は $i\le0$ で $B_0^p$、$i>0$ で $B_0$ である。
+\end{corollary}
+\begin{proof}
+法 $p$ では、指数 $u$ が $pM_X$ に入らなければ
+ある $l$ で $(l,u)-N_l$ は可逆である。
+従って原始水平切断は $B_0^p e'$ に限られる。
+$TC^-$ では $a\ge i$ の列が $\mathrm{can}$ で、
+$a\le i$ の列が $\varphi$ で検出され、後者は係数を $p$ 乗する。
+これで両方の上界が従う。
+
+下界には $A=\mathbf F_p[t]$ を用いる。
+任意の $h\in B_0$ に対し $t\mapsto h$ で $B_0$ に写す。
+$TC^-_{2i}$ の第 $i$ 商にあたる法 $p$ の Nygaard 複体の
+第零コホモロジーは
+\cite[Proposition~8.7]{BMSIntegral}の $t\mapsto t^p$ による模型で
+\[
+ H^0\left(
+ \left[p^{(i)_+}\Z_p[t]\xrightarrow{d}
+                   p^{(i-1)_+}\Z_p[t]\,dt\right]/p\right)
+\]
+である。各項をその格子で還元すると、
+$i\le0$ なら $t^p$、$i>0$ なら $t$ が類を与える。
+後続の商も形式次数が一までなので、これらは
+$\pi_{2i}(TC^-(A)/p)$ に持ち上がる。
+実際、第 $s>i$ 商の障害の次数は $2(s-i)+1$ である。
+$R$ に移せば、係数はそれぞれ $h^p,h$ となる。
+これは同命題の Witt への比較で $t$ が $[h]$ に移り、
+第 $i$ 段の係数を $p^{(i)_+}$ の基底で読むことによる。
+これらを $\alpha$ に作用させて $TC^-$ の下界を得る。
+$i=0$ の像に $\mathrm{can}$ を施して $b$ の冪で移せば、
+$TP$ の下界も従う。
+\end{proof}
