@@ -1,20 +1,35 @@
-# E12 K3の整Hodge環・Fourier整数格子とwildな基底変換
+# E12の標識付き圏・K3モジュライと算術的鏡映対称性
 
-2026-12-12 / v0.28
+2026-12-12 / v0.29
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
-## 現在の重点
+## 研究目標と再開
 
-中心は **全整数上の整Hodge環と特殊ファイバーでの基底変換**、および **A6不変式とBPGL7/BPU(7)への応用**。全Zで一般Weierstrass不変式環との比較・有限生成・determinantの原始正規化を証明し、十一個の整数不変式の42飽和と停止する有限表示算法を得た。標数2,3でも一様判別式開集合のK3族と整周期写像を構成し、全垂直一般点を検出する。原始cusp・指数格子・Hodge frameを固定したFourier整数格子との一致も全素数で確定し、τ252を先頭係数一のBorcherds積に同定した。SOの全整数環は二character環の有限正規化であり、差は法4の合同式で決まる。
+**第一目標は、標識付き圏のモジュライと標識付きK3曲面のモジュライを整数上で比較すること。第二目標は、整数係数の族としてのHMSである。** いずれも未完成の研究目標で、既存の形式比較・B側Morita同値と区別する。
 
-次の研究固有の主課題は **arithmetic mirror symmetryとHodge理論の比較**。任意のNoether可換基底・全21係数で、十二MFのperfect圏、weighted Proj stackのperfect圏、および三つの境界だけを解消した射影的scheme Yのperfect圏を同定した。Yは全係数で平坦であり、有限部分には特異点が残り得る。相対Morita同値は任意の導来基底変換と両立し、構造層とその原始H²(O)生成元を保つ。原始proper/right S¹-equivariant 2-Calabi–Yau類も保存する。固有な曲面のHHが次数二以下にあることから、全係数でcyclic functionalの類はD·θ、非退化なものはD×·θであり、原始traceを固定したliftは一意である。固定した境界解消が滑らかなK3族となる最大開集合は正確にF504≠0で、節点のみを許すDisc14(ΔW)≠0より広い。この平滑開集合では、原始二形式の一意なnegative-cyclic liftによるsmooth/left 2-CY構造も構成し、既存のright traceとの一致を証明した。この指定されたleft類は任意のNoether基底変換と両立する。全ArtinのGm同変形式groupoid、原始τ(b,f)=f(1)、中心慣性p2/3の長さ512/81・非可換性とp7のα7、Artin上の有限arity・cyclic支持上界も保持する。次はこの圏とCY classの比較を基盤に、Hodge filtration・de Rham・Gauss–Maninへの具体的な比較を進める。strictly cyclicな整数最小模型、非形式A∞分類、原始Betti格子・Frobenius、全整数Fukaya族のHMSは未完である。
+第一目標では、標識対象・矢・射とその同一視・原始CYのframe/直線を定義する。固定境界解消の平滑開集合 `D(F504)` を主な対象とし、M標識・相対豊富chamber・自己同型群関手を確認する。E12中心は特異点であり、そこでの全Artin比較だけでは平滑開集合の非形式モジュライ比較は従わない。最初の補題と成功条件は [研究方針](00_research_plan.md)、定式化と検証上の注意は [研究ノート](01_research_notes.md) に置く。
 
-楕円境界像は全整数上で最小五生成元・九関係の完全表示を持ち、正規化・導手・局所コホモロジー・算術的頂点と特殊ファイバーの深さまで決定した。K3 Siegel作用素との同定は未完である。公表監査、重み252のSO欠損、小標数の全特殊ファイバー切断環も有効な課題として保持する。代数側の最小105/65元、正規化・導手、最高次数55/110は独立した公表の核として保持する。全混合環の最小表示は、具体的な応用が必要とする範囲で進める。
+第二目標では、三頂点係数の可逆化を明示した一つのNovikov領域から、整数係数のFukaya圏の相対生成性と原始CY保存を示す。最初の `Z[1/6]` 上の段階と、標数2・3を含む段階、領域の貼り合わせを分ける。整Hodge・周期・Frobeniusはこの二目標を支える比較として進める。
 
-Vistoli・Fanの既知公式と現行の最小生成系から、CH*(BPGL7,C)⊗Z[1/6]、H*(BPU7;Z[1/6])、H*(BPU7;F7)の最小代数生成数を **106、107、68** と得る。最高必要生成次数はChow55／cohom110、自然な最小族の関係最高次数は110／220。主稿の「PGL7のChow環とBPU(7)のコホモロジー」に短い証明と相対表示を置く。追加の大規模計算を行った結果ではなく、全関係係数・全整数Z上の最小数・unstable最小数とは区別する。
+## Cloud Codexで始める
 
-W7上のHodge切断環Cと、Shimura特殊ファイバー上の全切断環との比較は別の未完了課題。主稿にある整環Rの比較から、この特殊ファイバー比較を推定しない。全整数族HMSも長期目標として残る。
+[CODEX.md](CODEX.md) に環境設定、短い確認コマンド、最初の研究依頼文を用意した。研究の正本はmainであり、会話履歴を再開の前提としない。
+
+```bash
+bash scripts/setup_codex.sh
+bash scripts/setup_codex.sh --check
+.venv/bin/python scripts/verify_e12_weighted_trace.py
+latexmk
+```
+
+セットアップは `.venv` の固定Python依存と必要なLuaLaTeX環境を準備する。CloudのInstall script（旧画面ではSetup script）から明示的に実行する。リポジトリの更新とCloud環境の作成・公開は別の操作である。
+
+## 既存成果の位置付け
+
+全21係数・任意Noether基底の十二MF、weighted Proj stack、境界解消Yのperfect圏の比較と、原始proper/right CY類の保存を現行原稿で証明している。固定したYの最大平滑開集合は `D(F504)` で、その上では原始smooth/left CY類も構成済み。全Artinの形式groupoid比較、整数Hochschild接複体、中心慣性を第一目標の入力とする。これらは非形式のモジュライ分類やFukaya側の全整数族HMSの証明ではない。
+
+全Z整Hodge/Fourier環・原始determinant形式・SOの法4記述、標数7の正規化差と導手、楕円境界像、A6不変式とBPGL7/BPU(7)への応用は、公表価値のある現行成果として保持する。詳細は以下の結果表と原稿を参照する。巨大な全混合環最小表示・一般素数への拡張を、第一目標の必要条件にはしない。
 
 ## 現在の内容
 
@@ -103,6 +118,10 @@ Kは代数閉包後に長さ5の単一Jordan blockの線形α7商となる。ter
 
 ## 現行原稿の論理・組版確認
 
+v0.29では第一・第二目標、Cloud Codexの着手課題、環境導入と再開手順を整備した。以下の既存成果の論理点検と、今回のセットアップ・有限検算・組版を区別する。今回、全数学的証明を再監査したわけではなく、新しいモジュライ同値や整数族HMSを証明したものでもない。
+
+新規のPython 3.12.16仮想環境に固定依存（python-flint 0.9.0、NumPy 2.3.5、SymPy 1.14.0、mpmath 1.3.0）を導入し、import・版・ネイティブFLINTの計算、`verify_e12_weighted_trace.py` と `verify_e12_tangent_reconstruction.py` の成功を確認した。`setup_codex.sh` の構文、再実行、`--check`、TeX入力・format不足時の失敗検出を確認した。利用可能なTeX runtimeで入力・フォント・formatを検査し、実際の原稿も組版した。aptによるTeXの新規導入分岐とformat再生成分岐は、この環境では未実行。Cloud環境の作成・Install scriptの設定・Publishは、このリポジトリの準備とは別の操作である。
+
 全Zの比較には既存の独立点検があり、一般Weierstrass三境界チャート、p2/p3の一次座標変換、H′²=1426・H′E1=1、HMPのmaximality/有限射、グラフ閉包、全level成分の検出、Gauss付値、実際のHodge作用を独立に点検した。一次資料はDeligneの全標数K3変形、Kim–MP Appendix A.5/A.12と2020訂正、HMP6.6.1・8.2.4の証明・8.2.5・9.1.3、GHSの反射生成である。新しい小標数証明は任意の非被約基底でのmonomorphismを前提とせず、接写像の単射を使う。
 
 有限生成ではHMP6.1.3・8.1.2の完全交代形式とsimilitude直線の自明化、MPCompact Definition5.1.1・Theorem5.2.11(2)を確認した。λ²⁰⁴⁸≅ω_KS²は二で割らずに証明し、有限群不変式にも平均化は使わない。determinantのGauss付値12/6、原始正規化τ252、二つのcharacter直和とSO全切断の区別も独立に再点検した。新規性の網羅的確認は未完。
@@ -143,7 +162,7 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 新しい `python scripts/verify_e12_integral_mckay.py` を実行しPASSした。n=2,3,7のtoric chart・単項式Hom、1772個の有限単項式Čech複体と30個の符号配置、全12 chartのcluster syzygy 24本、臨界代数の中心関係を整数演算で検算した。さらに独立21係数の方程式から偏微分を生成し、a61,a40,a30,a60のpivot −1,−1,+1,−1による三角消去と元の全四式への再代入を確認した。これは生成性・大域Morita同値・原始CY類保存・判別因子の全域同定の形式証明ではない。全次数の単項式計算、大域化、cyclic一意性は本文の構造証明による。旧大規模計算は今回は再実行していない。
 
-現行v0.28をLuaLaTeX・latexmkで組版し、265ページのPDFとSyncTeXを生成した。最終ログの警告・未定義参照・overfull/underfull・欠字は零で、496個のlabelと68件の文献キーに重複・参照切れはない。追加した整数McKay・判別因子・right/left CYの証明の代表8頁（69,70,72,76,78–81ページ）を表示確認した。PDFのSHA-256は `cffb425a574f52ce3a1b22aa157985b23bffc54909fdc5dc645c3b534fd713ec`。PDFとSyncTeXの出力先はbuild/である。通常の再生成にはLuaLaTeX・latexmk・日本語TeX/font環境を用い、標準lualatex formatが未生成の実行環境では利用可能なTeX runtimeを使用する。
+現行v0.29をLuaLaTeX・latexmkで組版し、265ページのPDFとSyncTeXを生成した。最終ログの警告・未定義参照・overfull/underfull・欠字は零で、496個のlabelと68件の文献キーに重複・参照切れはない。PDFのSHA-256は `92e3a98a674ca2dec61119877b41df220f7324ea8a8dd9ade79c87746edb3e40`。PDFとSyncTeXの出力先はbuild/である。通常の再生成にはLuaLaTeX・latexmk・日本語TeX/font環境を用い、標準lualatex formatが未生成の実行環境では利用可能なTeX runtimeを使用する。
 
 
 ## 再現
@@ -356,4 +375,4 @@ LuaLaTeX・LuaTeX-ja・mathrsfs・latexmkを用意し、ルートで次を実行
 latexmk
 ```
 
-PDFとSyncTeXは build/ に出力する。現行v0.28の組版・表示の確認状態は上の「現行原稿の論理・組版確認」を参照する。通常の完全なTeX Live環境では同梱設定で再生成できる。この実行環境では不足するTeX資産・formatを補う必要がある。論証と一次文献の適用、厳密計算、組版・参照・表示確認、保存は別々に扱う。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。
+PDFとSyncTeXは build/ に出力する。現行v0.29の確認状態は上の「現行原稿の論理・組版確認」を参照する。通常の完全なTeX Live環境では同梱設定で再生成できる。Cloudでの環境導入は `CODEX.md` と `scripts/setup_codex.sh` を参照する。論証と一次文献の適用、厳密計算、組版・参照・表示確認、保存は別々に扱う。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。

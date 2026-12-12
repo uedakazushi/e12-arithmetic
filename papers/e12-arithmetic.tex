@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の整Hodge環と標数七の不変式}
-\author{}\date{2026年12月12日\quad v0.28}
+\author{}\date{2026年12月12日\quad v0.29}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -147,6 +147,13 @@ $L=U\perp M$なので格子偏極の意味で自己ミラーである。
 Lekili--Ueda \cite[\S1.6, \S3.5, Theorem 1.6]{LU}
 はこの族の係数空間を$A_\infty$構造のモジュライとして記述する。
 同論文の一般設定は代数閉標数零体である。
+本研究の第一目標は、標識付き圏と標識付きK3曲面の
+非形式の古典的モジュライを整数上で比較することであり、
+第二目標は整数係数の族としてのホモロジカル鏡映対称性である。
+前者では実対象・矢・射の同一視とCY構造の標識を定義し、
+平滑開集合における格子標識、自己同型群関手、降下を比較する必要がある。
+後述の全Artin比較は特異な $E_{12}$ 中心の形式近傍についての結果であり、
+この二つの目標の達成を主張するものではない。
 Lekili--Perutz \cite[Introduction, \S5, \S9]{LP} のTate曲線に対する
 $\Z[[q]]$上の比較へ拡張するには、整係数の変形理論と生成性を別々に扱う必要がある。
 算術的HMSとの接続は\S\ref{sec:arithmetic-hms-scope}で扱う。
@@ -581,7 +588,10 @@ $\lambda_p$の有理数分母の最小公倍数ではない。
 従って、任意の体$k$で$\operatorname{char}k\ne2,3$なら、
 上記のNovikov体上のstack版HMSが既知のTheorem Cから従う。特に標数$7$を含む。
 標数$2,3$が全chamberで不可避であるとは主張しない。
-標数$7$の解消schemeとの大域的な導来同値は本稿ではまだ構成していない。
+境界解消schemeとの全係数・全整数のperfect圏の同値は
+定理\ref{thm:ams-boundary-resolution-morita}で証明する。
+これを既知の体上HMSと合成できるが、整数係数の族としての
+Fukaya側の相対生成性は別の未解決課題である。
 
 \subsection{Greene--Plesser族から一般Weierstrass族への明示的な比較}
 \label{subsec:ams-gp-weierstrass-bridge}

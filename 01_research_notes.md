@@ -1,13 +1,90 @@
 # 現行研究ノート
 
-2026-12-12 / v0.28
+2026-12-12 / v0.29
 
 
-## 研究上の価値と次に証明する命題
+## 標識付きモジュライ比較の定式化と着手点
 
-### 公表の中心と計算の役割
+第一目標は標識付き圏と標識付き K3 のモジュライの整数上の比較、第二目標は整数係数の族としての HMS である。本節は**未証明の目標・定義候補・次の証明課題**を整理する。既存の確定結果は下の課題別節と原稿を参照し、本節を新しいモジュライ同値の証明として扱わない。作業の優先順位は `00_research_plan.md`、Cloud Codex の環境手順は `CODEX.md` を正本とする。
 
-幾何側の中心は、全整数のR_Z^Wによる整Hodge環の記述と、B=Z[1/6]上のR・W7のHodge環Cの間の基底変換差を、三方向の非持上げ、導手の有限代数、周期コホモロジー、正確な深さで説明することにある。C/Aを×7の標準完全三角の言葉で書き直すだけでは新しい成果にならない。乗法とfunctorialな比較、特にShimura特殊ファイバーの全Hodge環への比較が次の実質的な課題である。coarse Projが正規であることと、次数環・Hodge切断に障害が残ることを対にして説明する。
+### M1：二つのモジュライ問題と比較関手
+
+普遍21係数空間を $S=\operatorname{Spec}\mathbf Z[\mathbf a]$、十次元の三角座標群を $G$ とし、$S_{\rm sm}=D(F_{504})\subset S$ とする。原始 CY 標構を固定する係数側候補は $[S_{\rm sm}/G]$、標構を忘れて直線を残す候補は $[S_{\rm sm}/(G\rtimes\mathbf G_m)]$ である。商は torsor と降下データを含む fppf 商スタックとして扱い、一般基底の点を単なる $S(D)/G(D)$ と置かない。
+
+**最初の作業は、以下の定義表の未確定部分を固定し、比較関手を実際に書くことである。** 圏側を係数族の像として定義して比較を循環論法にしない。既存の全係数族が定義を満たすことと、内在的な全対象が係数族から来ることを別々に証明する。
+
+| データ | K3 側 | 圏側の定義候補・要確認点 |
+| --- | --- | --- |
+| 基底と対象 | Noether 基底上の滑らかな射影的 K3 族 | 基底に線型な smooth proper dg/安定圏。Morita 模型の変更に関して定義が不変であること |
+| 標識 | $M=U\oplus E_8(-1)$ の基底の相対 Picard 類への原始等長埋込み、必要な豊富類/chamber | 十二対象 $E_{ij}$（$1\le i\le6,1\le j\le2$）、冪等元、単位、binary 積。$B_{\mathbf Z}=\mathbf Z[A_6]\otimes\mathbf Z[A_2]$、$\mathcal A_{\mathbf Z}=B_{\mathbf Z}\oplus B_{\mathbf Z}^{\vee}[-2]$ との標識をどの模型で要求するか |
+| 復元用データ | 楕円束のファイバー、零切断、$\mathrm{II}^*$ 境界の標識 | 切断加群 $M_j$ と $x_0$ 乗法矢を十二対象から復元するための有限な追加データ。全座標環自体を標識に追加して結論を定義に含めない |
+| 原始規格化 | $\lambda=\pi_*\omega_{Y/D}$ の標構を選ぶ場合と忘れる場合 | 指定した非退化 CY **類**を保存する場合と、生成する直線を保つ場合。保存 homotopy を追加データにする別の高次モジュライとは区別 |
+| 射と 2 同型 | 格子標識・chamber・選んだ標構を保つ族同型 | 標識付き線型同値、標識の比較同型、自然変換を定義し、1-groupoid に取る同値関係を指定。全自己同値、raw gauge、normalized homotopy 商を混同しない |
+| 降下と像 | 同型の fppf 降下、係数族が占める開部分の幾何的特徴付け | 対象・矢・CY 類の降下、scalar 自己同型の rigidification、局所的 minimal 模型の存在と選択独立性 |
+
+ここで $\mathbf Z[A_n]$ は、現行本文と同じく一方向に向きを付けた Dynkin quiver $A_n$ の道代数である。
+
+固定 graded algebra の最小 $A_\infty$ 模型は中央 Artin 問題では既に定義されている。一般基底で同じ模型が存在すること、全係数族の cohomology の trivialization と binary 積が必要な降下条件を満たすことは、非形式比較の入力として確認する。dg/Morita 模型から出発して局所的に最小模型へ移る場合にも、局所比較と貼り合わせを明記する。標識対象の個数だけから標識付き moduli の剛性を結論しない。
+
+CY 標構を固定した比較では $G$、直線だけの比較では $G\rtimes\mathbf G_m$ が候補となる。既存の規約は、正係数作用 $s$ に対して圏側の linear part が $B$ 上 $1$、$DB[-2]$ 上 $s^{-1}$、共変 trace 直線の character が $+1$ である。原始類を保存する条件と、直線の自明化を単に忘れることを混同しない。候補の両商の相対次元 $11/10$ という計数だけでは、モジュライ同値も慣性の一致も証明できない。
+
+**最初の成果物の基準：** 対象・射・2 同型・標構・降下の定義と比較関手、既存結果の正確な適用範囲、次に証明する一つの補題をノートへ記す。証明が通った補題は主原稿に統合する。定義の不一致が見つかれば、具体的な残留自己同型または復元不能データを障害として残し、標識を必要な範囲で改める。
+
+### M2：平滑開集合全体の幾何的標識と同型
+
+第一候補の補題は、$Y_{S_{\rm sm}}$ の境界曲線・零切断・ファイバー類から $M$ 標識を構成し、適切な相対豊富類/chamber を指定し、標識付き同型から一般 Weierstrass 座標変換を群関手として復元することである。豊富性や既約境界の条件が全 $S_{\rm sm}$ で不足する場合は、必要な開部分を明記して先にそこで証明する。
+
+既存 `thm:weierstrass-marked-open` は **$\mathbf Z[1/6]$ 上の旧 $\mathscr W_D$、$D=\operatorname{Disc}_{14}(\Delta_W)$** に関する開埋込みである。全整数の `lem:general-weierstrass-tangent-injection` は同じ判別式開集合上の接写像単射であり、任意非被約基底に対する充満忠実性を主張していない。その証明は標数二の $A_1$ 一次係数 $u\ne0$、標数三の $\mathrm{Ha}_3\ne0$ により座標変換の次数を制限する。したがって $D(F_{504})$ 全体での非 ordinary 点へは新しい論証が要る。
+
+$H_{30},H_{32}$ や標数二で使う $H'=H_{31}+F$、$H'^2=1426$、$L_{713}$ の almost self-duality と corrected Kim–Madapusi Pera smooth-locus 条件は、既存の整数周期比較における入力である。それを新しい全域の豊富性・モジュライ比較の証明として流用せず、境界の有効性・交点行列・相対豊富性と非被約基底での復元を順に確認する。
+
+全係数スタックには `cor:global-hodge-dm-385` の障害があり、$\lambda^{\otimes m}$ を DM スタックの線束から引き戻す全域射には $385\mid m$ が必要である。第一目標は平滑 K3 開集合から始める。特異全族のコンパクト化、追加 RDP の同時解消、全 $M$ 偏極 K3 の像の分類は別の拡張課題である。
+
+### M3–M4：射の復元、非形式化、降下
+
+現行の `thm:ams-artin-groupoid-equivalence` と `thm:ams-scaled-artin-groupoid` は、$E_{12}$ 中心への還元・binary 積・十二冪等元・strict unit・指定した linear part を固定した **中央形式近傍**の同値である。中心は $F_{504}=0$ にあり、平滑開集合 $S_{\rm sm}$ には属さない。この形式同値と、同じ係数族内の全 Noether 基底 Perf 比較を合成しても、平滑な圏の内在的モジュライに対する本質的全射性は得られない。
+
+M3 は既存の切断加群 $M_j=R(j)_{\ge0}$ の Hom と $x_0$ 矢による graded 環復元を起点とする。中央 Artin 証明の Ext$^1=0$ による対象同定が、M1 の実際の標識により一般基底でどこまで置き換わるかを証明する。復元が同値・自然同型・homotopy に不変で、合成と基底変換を保つこと、残る共通 scalar が座標変換に影響しないことを確認する。射の完全忠実性は各幾何点の集合や接 Lie 代数の比較で代用しない。
+
+M4 の候補は正重み/Rees による形式比較の非形式化である。`lem:ams-transfer-polynomial-weight` の固定 arity における多項式性を入力として、次を個別に証明する。
+
+1. 普遍構造・比較写像・homotopy の各 arity が有限の整数式で定義されること。
+2. 正重みの収縮で得た形式対象から、指定した非形式基底へ評価できること。$t\to0$ は $S_{\rm sm}$ の外へ出るので、全族の right CY と平滑部分の left CY の射程を分ける。
+3. 本質的全射性と射の復元が fppf 局所で成立し、torsor・標識対象・同型・CY 類が降下すること。
+4. 必要な代数性・局所有限表示・極限との両立を証明し、扱う基底の範囲を確定すること。
+
+$m_D^N=0$ で選べる arity 上界 $84(N-1)+2$ は、非冪零基底の一様有限 arity 上界ではない。cyclic 代表の支持 $n$ 偶数、$2r\le n$、$n+2r\le84(N-1)$、$r\le21(N-1)$ も同じ Artin 条件の存在上界である。これらを raw 代表の自動打切りとしない。非切断の導来変形問題には自由11方向の $HH^3$ が残り、古典的モジュライ同値をそのまま導来モジュライ同値と呼ばない。$HH^3\ne0$ だけで実際の障害写像の非零性を推定することも避ける。
+
+### 第二目標の最初の定理：一つの領域での整族 HMS
+
+H1 では、エネルギー完備な Novikov 型基底、chamber、曲率・bounding cochain・perfect 包絡の取り方を固定する。GHHPS の $R_A$ と $R_B$、三頂点 $a,b,c$ の可逆化、および完備化の順序を記した可換図式を作る。GP の中心 $-x_0xyz$ と $E_{12}$ 中心 $z^2-y^3-x^7$ は異なる。`lem:ams-gp-weierstrass-bridge` の族同型は $abc$ 逆転後であり、多項式な係数評価が形式中心へ延びることから族同型の延長を結論しない。
+
+H2–H3 の最初の目標は、$\mathbf Z[1/6]$ を係数とする一つの領域で、指定 Fukaya 部分圏が相対的に split-generate し、既知の部分圏比較と B 側の整数 McKay 比較が原始 CY 類を保つ全圏同値へ延びること。候補となる証明は、integral open–closed による単位の係数 $1$ での回収と適用可能な相対生成定理、または相対対角の有限生成である。各体での生成性を並べるだけで一般基底の生成性を結論しない。
+
+一次資料 GHHPS [arXiv:2312.01949v3](https://arxiv.org/abs/2312.01949v3), Proposition 3.5 は整数形式基底上の指定部分圏、Theorem C は Novikov 体上の全圏を扱う。本例の $\mathrm{lcm}=6$ により標数 $7$ も既に後者に含まれる。B 側を解消 K3 scheme に置き換えることは既知 HMS と現行 McKay の系として位置付ける。標数 $2,3$ への拡張と領域間の貼り合わせは H4 とし、第一段階の成功を全整数・全領域の完成と記さない。
+
+Hodge 理論は第一・第二目標の標識と規格化を精密化する入力として用いる。$M$ は階数10、原始 $T=M^\perp\subset H^2$ と mirror 側の $U\oplus M$ は階数12、全 Mukai 実現は階数24である。十二対象の個数や numerical $K_0$ と全 Mukai 格子を同一視せず、原始部分は指定 $K$ 類の実現の直交補として扱う。CY 類だけでこの部分は選べない。原始 Betti 格子、全整数 VSHS、Frobenius は未完であり、抽象的 Morita 不変性だけから原始規格化を保存する具体的比較が済んだとしない。
+
+### 補助課題の再開先
+
+以下は第一・第二目標に必要な場合、または独立した公表単位を整える場合に再開する。現行の有効な証明・入力は保持し、これらの未解決性を理由に M1 を先延ばしにしない。
+
+| 課題 | 具体的な着手点・留保 | 本ノートの再開先 |
+| --- | --- | --- |
+| 整 Hodge/Fourier 環の公表監査 | 既知 q 展開原理・Borcherds 積と本稿の整不変式/原始規格化の貢献を区別。必要なら重み4,10,12から比較 | 「全整数Hodge環とFourier整数格子」「原始determinant形式と既知のBorcherds積」 |
+| Shimura 特殊ファイバーの全切断 | 整環の還元、Weierstrass 特殊切断、Shimura 特殊切断の比較射と像。全 W の DM 射を前提にしない | 「三つの整環と、確定した幾何学的定義」「wild降下と解消scheme」 |
+| SO の重み252 | 特殊係数環の $g_{252}$ の $R/2$ への持上げと法4障害を二段階で判定。差の非零性も未決定 | 「標数二のSO全切断と法四の合同式」 |
+| 楕円境界と K3 Siegel 作用素 | 原始モノドロミー格子と拡張 Hodge frame の比較。既存五生成元九関係を利用 | 「普遍楕円境界の全整数像・最小表示・頂点の深さ」 |
+| A6 の公表・位相への作用 | 105元の Chern 多項式への翻訳、非分解元の Bockstein/Steenrod 作用。106/107/68は通常の graded 代数の最小数 | 「BPGL7/BPU7への具体的な系」「pure-gの全生成元と既知低次数計算の位置付け」 |
+| 一般素数 | まず p5 で Sylow/normalizer、hsop、次数を検証。p3は別扱い。p7の添字置換は証明ではない | 「一般素数の作業定理候補」 |
+| wild 部分の高さ・Frobenius | $f=u,g=t^7+\beta t$、$\beta\ne0$ の滑らかな K3 への étale $C_7$ 作用を確認し higher Hasse を計算。既知群分類との重複を確認 | 「wild曲線とK3のcrystallineな層」 |
+| 全混合環の最小表示 | 必要時は最小170源・42関係、作用次数93・代数関係次数110、22留数持上げから再開 | 「今後の有限加群計算の留意点」 |
+
+## 整Hodge環とA6不変式の構造・公表課題
+
+### 既存公表成果と計算の役割
+
+既存の幾何側の公表成果は、全整数のR_Z^Wによる整Hodge環の記述と、B=Z[1/6]上のR・W7のHodge環Cの間の基底変換差を、三方向の非持上げ、導手の有限代数、周期コホモロジー、正確な深さで説明することにある。C/Aを×7の標準完全三角の言葉で書き直すだけでは新しい成果にならない。乗法とfunctorialな比較、特にShimura特殊ファイバーの全Hodge環への比較が、この公表単位から伸びる未解決課題である。coarse Projが正規であることと、次数環・Hodge切断に障害が残ることを対にして説明する。
 
 代数側はA6根格子のWeyl不変式、PGL7随伴商の基底変換、BPGL7/BPU7への具体化を独立した公表単位にできる。105/65という最小代数生成数と最高根次数55/110は対象そのものの構造を表し、170/166やBetti表は選んだパラメータ環上の構造を表す。後者を一般素数の機構として説明できれば価値が広がる。巨大な全関係係数を求めることを、これらの定理の公表条件にしない。
 
@@ -840,7 +917,7 @@ Hashimoto–Ueda, *The ring of modular forms for the even unimodular lattice of 
 
 `cor:ams-finite-cyclic-artin` はm^N=0の正重みhomogeneous最小模型で、canonical functionalの有限support代表を与える。nをnormalized Hochschild bar length、rをordinary cyclic chains C_HH[u⁻¹]のu⁻ʳ指数（|u|=2）とすると、非零成分はn偶数、2r≤n、n+2r≤84(N−1)に限られる。従ってr≤21(N−1)であり、中央ではn=r=0のτだけが残る。semi-freeなcyclic模型のfiltration ℓ=n+2rと重みを用いた存在上界であり、任意の代表の自動打切り、最適上界、全higher係数の計算ではない。
 
-次に、strictly cyclicな最小A∞模型への整数strictificationをこの有限窓から調べる余地がある。最小非零重みと小標数のgauge補正を先に調べ、平均化・次数による除算が必要なら、その障害を抽出する。strongなproper/right構造と境界解消へのCY保存比較に加え、下記のU_sm上のsmooth/left構造もあるため、strict化をHodge比較の一律の前提にはしない。次はU_sm上のGauss–Manin、原始Betti格子、Frobeniusとの比較を優先する。非形式A∞分類は未完である。
+次に、strictly cyclicな最小A∞模型への整数strictificationをこの有限窓から調べる余地がある。最小非零重みと小標数のgauge補正を先に調べ、平均化・次数による除算が必要なら、その障害を抽出する。strongなproper/right構造と境界解消へのCY保存比較に加え、下記のU_sm上のsmooth/left構造もあるため、strict化をHodge比較の一律の前提にはしない。現在の第一目標は本ノート冒頭の非形式モジュライ比較である。U_sm上のGauss–Manin、原始Betti格子、Frobeniusは、標識と規格化を精密化する関連課題として保持する。非形式A∞分類は未完である。
 
 `prop:ams-proper-surface-cyclic-uniqueness` は平坦固有scheme Y/Dのfiber次元が二以下ならHH_D(Perf Y)∈D^{≤2}、H²HH=H²(Y,O)を与える。局所Hochschild層は非正次数にあり、有限Čech模型と固有射のcohomological dimension二から最高次数を決める。滑らかさは不要で、下方向へ非有界なHHも許す。`lem:ams-top-cyclic-uniqueness` によりhomotopy orbitsの正のcellは上限を二以上下げるため、HH_(hS¹)→D[−2]の類はH²HHへの値で一意に決まり、mapping spaceもdiscreteである。無限積と基底変換の交換やHodge–de Rham退化を使わない。
 
@@ -960,6 +1037,29 @@ Fan–Zha–Zhang–Zhong, [Cohomology of BPU_n and rings of invariants of Weyl 
 Elmer arXiv:1503.07797v3 Theorem1.4に記載されたAlmkvist–Fossumの対称冪の周期性はArtin–Schreier制限の独立な理解に使える。全次数の整比較には本稿のHermite法を用い、この周期性だけから混合標数での比較を推定しない。
 
 小さい追加探索では、既存のcoaction計算をf総次数で分割して重み142,144の欠損が零であることも観察した。これは重み140までの既存結果を理論へ外挿する根拠ではない。必要なら既存スクリプトで再生成できるため、重複する探索実装は収録しない。
+
+## 比較・計算を使う際の検証条件
+
+以下は作業対象を選んだときに読む現在の検証条件である。証明・数値の詳細は表の参照先を正本とする。研究の優先順位は冒頭の第一・第二目標に従い、ここに列挙した全項目の再検証を毎回の開始条件にしない。
+
+| 対象 | 保持する条件・区別 | 本ノートの参照先 |
+| --- | --- | --- |
+| 整 Hodge 環 | 複素保型環、短 Weierstrass の $B=\mathbf Z[1/6]$ 環、全整数の $R_{\mathbf Z}^W$、特殊ファイバーの全切断を分ける。full $O^+$ の実際の Hodge 作用、全 neat 成分、GSpin/SO の降下を保持。平均化や偶数 rank の determinant twist で代用しない | 「全整数Hodge環とFourier整数格子」「全Zの周期比較に使う入力と仮定」 |
+| Fourier・原始規格化 | $T=U(e,f)\perp L_0$、正錐、$v(z)=f+z-(z,z)e/2$、指数格子 $L_0$、frame $(2\pi i)v(z)$、HMP の $V=T(-1),\ell=-e,\ell^*=f,\alpha(-\xi)$ を保つ。最大 level の全持上げを比較し、任意の一成分だけで全成分を検出したとしない | 「全整数Hodge環とFourier整数格子」 |
+| determinant・SO | $\tau_{252}=s_{252}/(4\cdot3^{20})$、$F_{504}=-\Delta_{504}/(16\cdot3^{39})$ と平方自明化を保持。二 character 直和と SO 全環、特殊係数環の平方根と $R/2$ からの持上げ、法2と法4障害を分ける | 「標数二のSO全切断と法四の合同式」 |
+| 特殊ファイバー | $C/A=T_0(-6)\oplus T_0(-34)\oplus T_0(-38)$ は大域切断の差。Hasse 一元の添加や一つの圏の HH torsion としない。$7H^i=0$ の W 上の範囲は $1\le i\le7$。代数非分解商の49/343 torsionとは別 | 「Hasse非持上げとコホモロジー」「wild降下と解消scheme」 |
+| 商と慣性 | graded cone、$\mathbf G_m$ 商スタック、coarse Proj、解消 K3 を区別。$\operatorname{Proj}A=\operatorname{Proj}C$ は正規。p2 ordinary の定数 étale $C_2$ と $\mu_2$、orientation の $C_2$ を混同しない。p3 の $\mathrm{Ha}_3$ 局所持上げから全基底変換同型を推定しない | 「Cone、商stack、coarse Proj」「標数2・3：ordinary係数商と整Hodgeへの接続」 |
+| 圏と基底変換 | Perf window は全 Dsg/Dbcoh・未解消 coarse の Perf の同定ではない。任意導来基底変換は有限 D-Tor 振幅・有界 D-flat Čech 模型で扱い、非有界 MF Hom の項別自由性だけから K-flat 性を推定しない | 「普遍21係数族のweighted stackとPerf window」 |
+| 整数 McKay | $\mu_2,\mu_3,\mu_7$ の chart は coarse の étale 射による Cartesian 引戻し。有限群の平均化や n の除算を使わない。full transform は普遍整域上で作って引き戻し、非被約基底で torsion 商/reflexive hull を取り直さない。相対生成束を通常の大域 tilting 束としない | 「全整数の境界McKayと全係数の相対Perf比較」 |
+| CY 構造 | 全係数の proper/right functional と $D(F_{504})$ 上の smooth/left class、指定類と全 cyclic 複体の基底変換を分ける。Serre trace は原始 $H^2(O)$ 生成元への値1。cover で現れる n 因子によって原始形式を除算しない | 「境界被覆の微分形式と整数の指数」「全係数族のproper/right cyclic functional」「平滑K3開集合の原始smooth/left CY構造」 |
+| 重みと尺度 | 幾何重み w の Hochschild 内部次数は $-2w$。最小演算/gauge の作用は $s^{(d-2)/2}/s^{(d-1)/2}$。正係数作用 s と $x_0$ 固定の復元 scalar は $t=s^{-1}$。引戻しの $s^{-1}$ と共変直線の character $+1$ を区別し、原始 CY 標構保存で $s=1$ とする | 「中央形式変形の全Artin homotopy groupoid」「原始dualizing/Serre直線と形式traceの正規化」 |
+| 自然比較と群 | 全十次元座標群の strict dg 作用と最小模型の homotopy 類上の作用を区別。非対角 Hom の source/target、degree/twist、両順序の cocycle、一次化 $\mathrm{id}-t\gamma$ を保つ。中心 p2/p3 の長さ512/81の高さ2非可換群と可換 Lie 代数、p7の $\alpha_7$ と平滑 wild の étale $C_7$ を区別 | 「整数matrix factorization・一次比較・全座標群のdg降下」「中心のwild有限慣性と接Lie代数の限界」 |
+| 重み六の検出 | 自然比較類の単元性と具体的 gap 基底の scalar は別。真の長方形の内部−12の $HH^2$ 消滅を、両軸の全添字を含む非長方形へ広げない。一般の dg functor に HH cohomology の共変性を仮定しない | 「重み六の検出を小さい部分圏へ移す際の障害」 |
+| 判別因子 | $Q\simeq\mathbf Z[20\text{変数}]$、32単項式生成、$\delta_{\rm crit}=\pm F_{504}$ は整数上の結果。32を自由 rank/最小数としない。正規化と特殊化の可換性や、追加 RDP を解消する全 K3 locus を主張しない。Tjurina 長さ24/18/14/12と Milnor 代数を区別 | 「最大の平滑K3開集合と臨界判別因子」 |
+| 不変式・有限計算 | 105/65 は代数生成数、315 は一根環の局所加群生成数、1008 は自由箱、170/166 と Betti 表は選んだ P 上の値。24式は Hilbert ideal。30868・608・83は上界、222・436は下界、関係次数110は GB 上界ではない | 「有限表示と生成元の現在の構造」「検証と未実施事項」 |
+| 導手・位相 | 留数は monic 代数の完全双対性による $[t^{-1}]h/g$。解析的無限遠留数の符号、I=Tr(E)、J=λ(E)、加法商を区別。Fan の第一 Chern 類は一根係数の−c。restriction kernel、その mod7 像、抽象加群の還元を区別し、106/107/68を全Zや unstable の最小数としない | 「導手イデアルの最小生成数」「BPGL7/BPU7への具体的な系」 |
+| 楕円境界 | 全整数像 $B_0\oplus c_6(c_4,5\Delta,\Delta^2)B_0$、最小5元9関係は境界像の結果。余核の graded Z 加群分解と乗法、重み18の平方零核と重み30の非分解 Z/5、K3 Siegel 作用素との未完比較を分ける | 「普遍楕円境界の全整数像・最小表示・頂点の深さ」 |
+| 再現と既知手法 | 必要な既存スクリプトを選ぶ。有限窓・全次数証明・生成側計算・独立再読込を分け、像の切断 GB を全 GB と呼ばない。1772有限 Čech 複体等の McKay 検算も大域同値の形式証明ではない。一般 trace/transfer/McKay/Hermite/Buchsbaum/q 展開の方法と本研究の具体的比較を分ける | 「検証と未実施事項」、README、`requirements-codex.txt` |
 
 ## 検証と未実施事項
 
