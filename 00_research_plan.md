@@ -1,6 +1,6 @@
 # 現行研究方針
 
-2026-12-13 / v0.41
+2026-12-13 / v0.42
 
 ## 入口・正本・選択した目標
 
@@ -39,15 +39,15 @@ Novikov 基底では全単項式を逆転しているので、任意の有限体
 
 | 課題 | 主稿に統合した到達点 | 次の研究 |
 | --- | --- | --- |
-| A | 補題3.132、命題3.147 と補助単位の核を修正。[角領域](papers/sections/ams-angular-faces.tex)の閉包・向き・添字を監査し、[§3.67](papers/sections/ams-morse-divisor.tex) で長さ零の因子挿入を直接計算した。 | 区間族での相対正則性、分裂端の襟と向き、GS v1 の角を残す全層の貼り合わせを検証。既存の中央 cap と標識付きモジュライの独立監査も続ける。 |
-| B | 普遍族の水平性は[定理3.213](papers/sections/ams-horizontal.tex)。[命題3.247・3.251](papers/sections/ams-mixed-lift.tex) は混合複体の導来圏での一意性と、二文字以上の微小項を除く全素数の一次持上げ。絶対鎖全体では正標数で核がある。 | Fukaya 側の具体的な負巡回 OC の水平性には GS Theorem 7.10 が残る。一次の商と幾何的 PD 比較の整合性を鎖で追い、乗法・高次の整合性を調べる。 |
-| C | 十二標識の整射影、濾過、対、接続。[定理3.221](papers/sections/ams-direct-tube.tex) は原始 Betti 格子と単周。系3.227 の微分標構で結晶行列も得た。 | 標識選択に関する降下と、再構成を経ない整数結晶格子。 |
-| D | [定理3.252・系3.253](papers/sections/ams-height-rank.tex) で高さ方程式の微分の階数を全素数で決定。有限高さ層は滑らかで余次元 h−1。無限高さは標数2で除外、標数3・5の二例で Artin 不変量3、標数7の例で5。 | 超特異層の局所環と高次方程式、四十三項の可換環復元を経由しない演算。 |
-| E | [定理3.264・系3.265](papers/sections/ams-crystalline-frobenius.tex) は閉座標の p 進完備環と指定鏡の幾何的作用を決定。十反射とトーラスの定数項で未知定数を消し、持上げを変更する対数公式も得た。 | 相対 TC⁻・TP の定義域を定め、十二標識の射影と Nygaard、cyclotomic Frobenius を比較。対角行列を仮定で与えない。 |
-| F | [定理3.224・3.228](papers/sections/ams-flat-fourier.tex) で周期と十変数の整数 Fourier 展開を同定。GHHPS v3 (1–3) は先頭符号を揃えて逆代入。[定理3.260](papers/sections/ams-siegel.tex) で原始平面の Siegel 作用素と普遍楕円制限を同定。 | [系3.256](papers/sections/ams-cap-test.tex) の一方向判定を Fukaya 計数で直接検査。SO の法4、特殊ファイバーの像、境界族の延長。 |
-| G | [定理3.261](papers/sections/ams-siegel.tex) は二つの Fourier–Jacobi 係数を支持と反射から復元。[定理3.266](papers/sections/ams-special.tex) は局所枝の方程式を形式 Brauer 群の乗法で与え、球面対象の加群演算で持上げを検出する。 | 直線束の枝の重複度と整 special cycle の対応、球面対象の安定性と反射。二つの境界ラベルの Euler 数を直接の曲線・円板計数と同一視しない。 |
+| A | 補題3.132、命題3.147 と補助単位の核を訂正。[角領域](papers/sections/ams-angular-faces.tex)を点検。[§3.67](papers/sections/ams-morse-divisor.tex) で相対摂動と帯・Morse 端を扱い、[§3.77](papers/sections/ams-cardy-ordinary.tex) に一出力を閉じる二つの区間族と通常の対の別証を記載。 | 通常の円板理論と共有するデータ、挿入後の向き、Sheridan v1 の非対称標点、GS の角のある全層を監査。中央 cap と標識付きモジュライの独立点検も続ける。 |
+| B | [定理3.270](papers/sections/ams-pd-words.tex) は全有限 PD 次数の語による平行移動と高次合成、[定理3.274](papers/sections/ams-pd-crystal.tex) は全素数のコホモロジー上の収束と結晶比較。[§3.80](papers/sections/ams-oc-obstruction.tex) は通常の因子公式と巡回の対から、原始部分で水平な補正を構成。 | 未補正の負巡回 OC について隣接二根の一つの一次係数を円板計数で求める。全体では十二 Chern 類の通常の像の定数性も必要。語のままの無限和の収束や乗法との高次整合性は別問題。 |
+| C | 十二標識の整射影、対と接続、[定理3.221](papers/sections/ams-direct-tube.tex) の Betti 格子と単周に加え、[定理3.285](papers/sections/ams-cyclotomic.tex) で三つの TC 群から原始 p 進格子を取り出す。 | 特殊化と標識選択を動かしたときの降下、Betti 格子と TC 固定格子の比較。 |
+| D | [定理3.252](papers/sections/ams-height-rank.tex) の階数計算から [定理3.276](papers/sections/ams-height-local.tex) の超特異点の完備局所方程式へ進み、六本で全 p 倍係数のイデアルを得た。標数2に超特異点はなく、標数7の Artin 不変量5の例で横断長16。 | 高さ層の座標と元の係数の明示的対応。四十三項の可換環復元を経由せず A∞ 演算で高次方程式を取り出す。 |
+| E | [定理3.265](papers/sections/ams-crystalline-frobenius.tex) の幾何的行列、[§3.75](papers/sections/ams-nygaard.tex) の相対 Nygaard、[§3.76](papers/sections/ams-cyclotomic.tex) の標数 p の完全環上の絶対 TC⁻・TP と cyclotomic 分解。次数 −2 で整結晶作用、残余円周の n 段で法 pⁿ の出力を得る。 | C_p の Tate 対角と can の照合を円板の語に戻し、完全化前への降下を調べる。混標数上の絶対 THH や有限体点は仮定しない。 |
+| F | [定理3.224・3.228](papers/sections/ams-flat-fourier.tex) で周期と十変数の整数 Fourier 展開を同定。GHHPS v3 (1–3) は先頭符号を揃えて逆代入。[定理3.261](papers/sections/ams-siegel.tex) で原始平面の Siegel 作用素と普遍楕円制限を同定。 | [系3.256](papers/sections/ams-cap-test.tex) の一方向判定を Fukaya 計数で直接検査。SO の法4、特殊ファイバーの像、境界族の延長。 |
+| G | [定理3.262](papers/sections/ams-siegel.tex) は二つの Fourier–Jacobi 係数を支持と反射から復元。[定理3.267](papers/sections/ams-special.tex) は局所枝の方程式を形式 Brauer 群の乗法で与え、球面対象の加群演算で持上げを検出する。 | 直線束の枝の重複度と整 special cycle の対応、球面対象の安定性と反射。二つの境界ラベルの Euler 数を直接の曲線・円板計数と同一視しない。 |
 
-**公表単位を分ける。** [独立短稿](papers/mirror-map-integrality.tex) は [§§3.58–3.62](papers/sections/ams-ct-integral.tex) の証明を共有する。Bleau–Sheridan A(1)・B、Adolphson–Sperber 6.3 の証明、A(2) の成立範囲と一般の反例を提示。さらに内部格子点ごとの判定を用い、一成分の非整性を十分大きい全素数へ伝える。再査読ではとくに特殊変数の符号、非 Fano での指数順序、消去の有限性と先行性を確認する。短稿に HMS と GS の入力は要らない。A–G の達成基準は維持する。
+**公表単位を分ける。** [独立短稿](papers/mirror-map-integrality.tex) は [§§3.58–3.62](papers/sections/ams-ct-integral.tex) と [§§3.78–3.79](papers/sections/ams-denominator.tex) の証明を共有する。Bleau–Sheridan A(1)・B、Adolphson–Sperber 6.3 の証明、A(2) の成立範囲と一般の反例を提示。さらに内部格子点ごとの判定を用い、一成分の非整性を十分大きい全素数へ伝える。特別な変数の符号を原典と照合した。全特別変数による指数 −1 と Fano 条件の特徴付け、最初の非整次数・分母の増大を加えた。小素数で非整係数の存在を有限判定できるか、既知の階乗比の場合とどこまで重なるかを点検する。短稿に HMS と GS の入力は要らない。A–G の達成基準は維持する。
 
 ## 第一目標：整数上の標識付きモジュライ比較
 

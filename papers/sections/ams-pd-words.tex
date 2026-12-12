@@ -1,0 +1,149 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{十二対象の語による全次数の PD 平行移動}
+\label{subsec:ams-pd-words}
+
+$D=\Z[c_1,\ldots,c_{21},1/F_{504}]$ とし、
+普遍十二対象の最小模型の負巡回複体を $C^-$、
+周期複体を $C=C^-[u^{-1}]$、その微分を $d=b+uB$ と書く。
+命題\ref{prop:ams-gm-jet-test}の $T_i$ を用いて
+\[
+ A_i=u^{-1}T_i=\partial_i-u^{-1}b^{1|1}(\partial_i\mu\mid-)
+                         -B^{1|1}(\partial_i\mu\mid-)
+\]
+と置く。$A_i$ は微分と可換し、係数について $\partial_i$ の Leibniz 則を満たす。
+$H=HP_0$ 上の作用を $\nabla_i$ とする。
+接続から PD 層化を作る Taylor 公式については
+\cite[Tags~07JG, 07JE]{Stacks}を参照せよ。
+ここでは語に作用する鎖代表、その合成のホモトピー、整係数での打切りを扱う。
+
+\begin{theorem}[次数を指定した鎖上の平行移動]
+\label{thm:ams-pd-word-transport}
+$P_N$ を $D$ 上の変数 $\xi_i$ の自由 PD 多項式環を、
+$|\alpha|>N$ の $\xi^{[\alpha]}=\prod_i\xi_i^{[\alpha_i]}$ で割ったものとする。
+$g,f:D\to P_N$ を $g(c_i)=c_i$、$f(c_i)=c_i+\xi_i$ で定める。
+右辺の $x$ は $g$ 上で読み、合成の順を固定して
+\begin{equation}\label{eq:ams-pd-word}
+ U_{g\leftarrow f}(1\otimes x)=
+ \sum_{|\alpha|\le N}\xi^{[\alpha]}\,
+       A_1^{\alpha_1}\cdots A_{21}^{\alpha_{21}}x
+ \quad\colon f^*C\longrightarrow g^*C
+\end{equation}
+と置く。これは $P_N$ 上の鎖同型であり、次数 $a$ の係数の
+$u$ の極は高々 $a$ である。逆極限は PD 次数について取れる。
+$HP_0$ 上では順序に依存せず、対、積、原始射影を保ち、
+三つの基点について合成則を満たす。一次では
+命題\ref{prop:ams-integral-jet-quotient}の水平持上げがその逆に当たる。
+\end{theorem}
+\begin{proof}
+$P_N$ は両方の係数写像について有限自由である。実際、
+$\xi_i^{[j]}$ を固定して $c_i$ を $c_i+\xi_i$ に移す自己同型があり、
+正の PD 次数のイデアルが冪零なので局所化もできる。
+従って有限自由な基底変更は各 $u$ 係数での直和とも
+$u$ 進完備化とも両立する。
+
+順序を固定した反復にも
+\[
+ A^\alpha(ax)=\sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+              (\partial^\beta a) A^{\alpha-\beta}x
+\]
+が成り立つ。PD 単項式の積が同じ二項係数を与え、
+$\sum\xi^{[\beta]}\partial^\beta a=f(a)$ は
+多項式の生成元と積から従い、逆元にも延びる。
+従って $1\otimes x$ の像をこの式で指定すれば線型に延びる。鎖写像であることと極の上界は各 $T_i$ から従う。
+語の基底で正の PD 次数を落とせば恒等なので、逆写像は有限幾何級数で得られる。
+任意の特殊化においても、語の基底への各行列を移して
+$u$ の各係数で計算すればよい。非平坦なテンソルと無限積を交換する必要はない。
+
+定理\ref{thm:ams-horizontal}と命題\ref{prop:ams-mukai-product}により、
+コホモロジー上で $\nabla_i$ は互いに可換し、対と積に関する
+Leibniz 則を満たし、原始射影と可換する。
+従って $\xi,\zeta$ の合計 PD 次数を $N$ まで取ると、
+二段の合成の $\xi^{[\alpha]}\zeta^{[\beta]}$ 係数は
+$\nabla^\alpha\nabla^\beta=\nabla^{\alpha+\beta}$ となる。
+これは $(\xi+\zeta)^{[\alpha+\beta]}$ の展開と一致する。
+対と積も先の二項公式で比較できる。
+一次方向 $\xi_i=\varepsilon\lambda_i$ では、定数の語の基底で
+$U$ は $1-\varepsilon u^{-1}I_{\sum_i\lambda_i\partial_i\mu}$ となる。
+その逆は $\partial^{\mathrm{GGM}}_\delta$ が零となる持上げを与えるので、
+同命題の一意性が使える。
+\end{proof}
+
+\paragraph{負巡回のままの変形.}
+$|z_i|=-2$ とし、上の有限 PD 環で
+$\xi_i^{[j]}\mapsto u^j z_i^{[j]}$ と置くと、式\eqref{eq:ams-pd-word}は
+$A_i$ を $T_i$、$\xi_i$ を $z_i$ に置き換えた式となる。
+従って係数を $c_i$ から $c_i+uz_i$ へ変える比較は $C^-$ で定義できる。
+$u=0$ のホモロジー上で $\Theta_i$ を
+$-b^{1|1}(\partial_i\mu\mid-)$ の誘導作用とすると、平行移動は
+\[
+ 1+\sum_i z_i\Theta_i
+   +\sum_i z_i^{[2]}\Theta_i^2
+   +\sum_{i<j}z_i z_j\Theta_i\Theta_j
+\]
+となる。実際 $\Theta_i$ は次数二で、Hochschild ホモロジーの
+コホモロジー次数は $-2,0,2$ に限られる。標数二でも除算を用いない。
+
+\begin{proposition}[順序と合成に対する鎖ホモトピー]
+\label{prop:ams-pd-word-homotopies}
+上の有限 PD 次数で、順序の変更または合成則の差は鎖ホモトピーで消える。
+さらに式\eqref{eq:ams-pd-word}の写像を一次成分とする
+単位を保つ $A_\infty$ 関手の合成公式を、任意個の基点について与えられる。
+これらのホモトピーも合計 PD 次数 $a$ での $u$ の極が高々 $a$ である。
+\end{proposition}
+\begin{proof}
+まず $C^-$ からそのコホモロジーへの
+$D[[u]]$ 線型で連続な強い収縮 $(i,p,h)$ を取り、
+\[
+ pi=1,\quad dh+hd=1-ip,\quad hi=ph=h^2=0
+\]
+とする。実際、$u=0$ で語の長さによる増大濾過を取ると、
+最小模型の $b$ は長さを下げ、各長さの商は自由なので
+もとの複体は K 射影である。有限射影なコホモロジーからの
+サイクルの切断は擬同型であり、双方の K 射影性によりホモトピー同値である。
+これを強い収縮に規格化し、$uB$ による摂動を $u$ 進幾何級数で行う。
+移った微分は奇数次の加群が零なので消える。
+従って収縮を得る。周期化と各基点への引戻しの後も同じ記号を用いる。
+
+矢 $a$ に対し鎖写像を $U_a$、そのコホモロジー作用を $H_a$ とし、
+$F_a=iH_ap$、$K_a=hU_a+ipU_ah$ と置く。
+ここで左に現れる収縮は終点、右のものは始点のものである。
+すると $[d,K_a]=U_a-F_a$、$F_bF_a=F_{ba}$ である。
+従って順序を変えた二つの $K_a$ の差が比較ホモトピーとなる。
+
+高次の式も示す。固定した基底環の PD イデアル $J$ が $J^{[N+1]}=0$ を満たすとき、
+$J$ を法として同じ剰余を持つ
+係数写像を対象とし、任意の二対象間に一本の矢を持つ亜群を線型化する。
+可合成な矢を $(a_r,\ldots,a_1)$ と並べ、右端から適用する。
+各矢を次数 $-1$ に置いた bar 余代数を使う。
+微分 $d_{\mathrm{bar}}$ は左から $j,j+1$ 番目を
+$(-1)^{j-1}$ 倍で合成する和である。写像の畳込みを $*$ と記し、
+長さ $r$ の左ブロックを取る項の符号を
+$(X*Y)$ で $(-1)^{r|Y|}$ とする。
+全次数は内部次数と長さの和とし、
+$\partial X=[d,X]-(-1)^{|X|}X d_{\mathrm{bar}}$ とする。
+これは語の分割と $d_{\mathrm{bar}}$ の余導分則から微分付き結合代数になる。
+ここで内部交換子は成分の内部次数で取る。
+$F,K$ を長さ一だけに台を持つ元とすると、$|F|=1, |K|=0$、
+$\partial F+F*F=0$ である。
+長さで完備化して $G=1+K$ とし、
+\[
+ \mathcal U=G^{-1}*F*G+G^{-1}*\partial G
+\]
+と置けば $\partial\mathcal U+\mathcal U*\mathcal U=0$ である。
+各長さでは有限和であり、これが所要の合成公式である。具体的に
+\[
+ \begin{aligned}
+ \mathcal U_1(a)&=U_a,\\
+ \mathcal U_2(b,a)&=F_bK_a+K_bU_a-K_{ba},\\
+ \mathcal U_r(a_r,\ldots,a_1)&=K_{a_r}\mathcal U_{r-1}(a_{r-1},\ldots,a_1)
+                      \quad(r\ge3).
+ \end{aligned}
+\]
+特に $[d,\mathcal U_2(b,a)]=U_bU_a-U_{ba}$ となる。
+$K_{\mathrm{id}}=h$、$F_{\mathrm{id}}=ip$ と強い収縮の等式から
+$\mathcal U_2$ は単位を含めば零で、$h\mathcal U_2=0$ である。
+$hK_a=0$ より同じ主張が高次でも従う。
+全ての式で $u$ の極は平行移動だけから来るため、合計次数による上界を保つ。
+ここで与えたのは PD 基点間の合成の整合性であり、
+圏の全ての構造と同時に可換する高次比較の一意性は主張しない。
+\end{proof}

@@ -1,0 +1,161 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{PD 平行移動の収束と結晶 Frobenius}
+\label{subsec:ams-pd-crystal}
+
+定理\ref{thm:ams-horizontal}の $H=HP_0$ の接続を
+$\nabla$ とする。PD 次数ごとに作った式\eqref{eq:ams-pd-word}を、
+コホモロジー上では $p$ 進的にも評価できる。
+以下の評価は $\xi^{[m]}$ 自体の $p$ 進収束を必要としない。
+
+\begin{lemma}[一様な打切り]\label{lem:ams-pd-cutoff}
+全ての素数 $p$ と多重指数 $\alpha$ について
+\[
+ \nabla^\alpha H\subset p^n H
+ \qquad\text{if}\qquad
+ \sum_{i=1}^{21}\left\lfloor\frac{\alpha_i}{p}\right\rfloor\ge 3n.
+\]
+特に標数 $p$ では、任意の三つの座標方向の $p$ 曲率の積が零である。
+\end{lemma}
+\begin{proof}
+標数 $p$ での上界は Katz \cite[Theorem~5.10]{KatzNilpotentPD}の
+曲面の場合である。鎖上で使う濾過を明記する。
+定理\ref{thm:ams-horizontal}により両端の直線では基底微分だけであり、
+$H^2$ では相対 de Rham 接続を使える。
+$D/p$ 上で $\partial_i^p$ は導分で、生成元を消すから零である。
+滑らかな曲面族を相対エタール座標がある affine 開で有限被覆する。
+各交叉でその一つの座標を選び、二座標を固定する $\partial_i$ の
+持上げを $\widetilde\partial_i$ とする。
+その $p$ 乗は座標と基底を消す導分であり、エタール性から零である。
+
+\v{C}ech--de Rham 全複体で、基底微分が二つ以上ある項を除いた
+絶対形式への次数付き切断を、この座標の微分を使って取る。
+連結写像を与える全微分と切断の交換子には二種類の項がある。
+\v{C}ech 次数を保つのは相対形式への
+$\mathcal L_{\widetilde\partial_i}$、一つ上げるのは
+交叉間の切断の差による項である。
+前者は座標微分を固定して係数に $\widetilde\partial_i$ を施すので
+$p$ 乗が零である。従ってこの鎖作用素を $p$ 回合成すると
+\v{C}ech 次数を少なくとも一つ上げる。
+三組の合成は全次数二で零となる。ここでは $p$ 乗を非可換な和の
+各項の $p$ 乗に分けていない。次数を保つ項だけを見ればよい。
+
+従って $D$ 上で任意の三組の $\nabla_i^p$ の積は
+$H$ を $pH$ へ送る。接続は $\Z$ 線型で平坦だから、
+可換な作用素を三組ずつまとめて反復すれば主張を得る。
+\end{proof}
+
+\begin{corollary}[閉座標での冪零指数]\label{cor:ams-pd-sharp}
+\S\ref{subsec:ams-crystalline-frobenius}の $S/p$ で
+$D_l$ に沿う原始部分の $p$ 曲率は $N_l$ である。
+隣接する二根 $\alpha,\beta$ では
+$N_\alpha N_\beta f'=-e'$ なので、素数二でも
+任意の二方向の積が消えるとは限らない。
+\end{corollary}
+\begin{proof}
+各単項式に対して $D_l^p=D_l$ であり、
+$N_l$ は定数行列だから
+\[
+ (D_l-N_l)^p-(D_l-N_l)=N_l-N_l^p .
+\]
+$N_l^3=0$ で、さらに $N_l^2$ の唯一の非自明になり得る値は
+$f'$ に対する $-(l,l)e'$ である。
+格子は偶なので $p=2$ でも $N_l^p=0$ となる。
+二根の場合は $(\alpha,\beta)=1$ による。
+\end{proof}
+
+\begin{theorem}[全次数での結晶比較]\label{thm:ams-pd-crystal}
+$T$ を $p^n=0$ の環、$J$ を $pT$ を含んでその標準 PD と
+両立する PD イデアルとし、$f,g:D\to T$ は $J$ を法として等しいとする。
+$x\in H$ に対し
+\begin{equation}\label{eq:ams-pd-transport}
+ \mathscr T_{g\leftarrow f}(1\otimes x)=
+  \sum_{\alpha}\prod_i\gamma_{\alpha_i}\bigl(f(c_i)-g(c_i)\bigr)
+      (1\otimes\nabla^\alpha x)
+  \quad\colon f^*H\longrightarrow g^*H
+\end{equation}
+と置く。これは前補題により有限和であり、
+共通の $T/J$ 上の曲面の相対結晶コホモロジーを介する
+両持上げの比較に一致する。従って対、原始射影、積を保ち、
+合成に両立する。$T$ が $p$ 進完備で各 $T/p^n$ に両立する PD が
+与えられる場合にも、逆極限で同じ結論を得る。
+\end{theorem}
+\begin{proof}
+$D_n=D/p^n$、$B_n=D_n\langle\xi_1,\ldots,\xi_{21}\rangle$ とし、
+標準の $p$ の PD と自由な PD 変数を使う。
+ここでは PD 次数で打ち切らず、完備化もしない。
+$g(c_i)=c_i$、$f(c_i)=c_i+\xi_i$ と置く。
+PD イデアルの各元は冪零なので局所化も定義できる。
+この二つの持上げは $D/p$ 上の同じ曲面の持上げである。
+\S\ref{subsec:ams-crystalline-frobenius}の比較
+\cite[Tags~07MF, 07IK, 07LH, 07LP, 07MW]{Stacks}
+により結晶コホモロジーから両持上げの de Rham コホモロジーへの
+自然な同型を得る。ここで比較に必要なのは $p$ の冪零性であり、
+自由 PD イデアル全体の冪零性は要らない。
+両持上げとも滑らかで、係数変更前の de Rham 複体は
+各次数のコホモロジーが有限射影である。従って
+$B_n$ が非 Noether でも、有限 affine 被覆の平坦な
+\v{C}ech 複体の係数変更で計算できる。
+
+得られた $f^*H\to g^*H$ における $1\otimes x$ の像を
+$\sum_\alpha\xi^{[\alpha]}V_\alpha(x)$ と書く。
+$V_0=1$ であり、自由な PD 単項式により展開は一意である。
+二組の PD 変数で、中間の係数を $c+\xi$、
+始点を $c+\xi+\zeta$ とする。
+同じ結晶コホモロジーを介するので比較は合成則を満たす。
+$\xi^{[\alpha]}\zeta^{[\beta]}$ の係数を取れば
+$V_{\alpha+\beta}=V_\alpha V_\beta$ を得る。
+この Taylor 係数の議論は\cite[Tag~07JG]{Stacks}と同じである。
+$\xi_i=\varepsilon$ のみを残し $\gamma_{j\ge2}(\varepsilon)=0$
+としたとき、\S\ref{subsec:ams-crystalline-frobenius}の
+一次の PD 微分の完全列が $V_{\mathbf e_i}=\nabla_i$ を与える。
+向きは $f$ で引いた切断を $g$ 上へ移すので正号である。
+従って $V_\alpha=\nabla^\alpha$ が全次数で成り立つ。
+最後に $B_n\to T$ を $g$ と
+$\xi_i\mapsto f(c_i)-g(c_i)$ で定めて引き戻す。
+結晶比較の自然性と有限射影なコホモロジーの基底変更から結論を得る。
+\end{proof}
+
+\paragraph{語の式と完備化.}
+前定理の和は \eqref{eq:ams-pd-word} のコホモロジー係数で計算できる。
+一方、鎖そのものの $p$ 進収束をその式のままで主張する必要はない。
+例えば $p=2$ で $2^{2^a}/(2^a)!$ の二進付値は常に一である。
+収縮を用いれば、各 $p^n$ 上で
+$i_g\mathscr T_{g\leftarrow f}p_f$ を鎖代表に取れる。
+この代表は有限 PD 次数での移動とその範囲でホモトピックであり、
+合成は $p_f i_f=1$ によって保たれる。恒等の代表は恒等とホモトピックである。
+また $L^1\subset L^0\subset L^{-1}=H$ しか段がないので、
+$H$ の任意の線型写像を周期的に次数移動しても
+負巡回格子に対する極は高々二である。
+従ってこれらの鎖代表は同じ極の上界で $p$ 進逆極限に移せる。
+
+\begin{corollary}[Frobenius と PD 平行移動]\label{cor:ams-pd-frobenius}
+上の $T$ の PD を保つ自己準同型 $\sigma$ が
+$T/J$ 上で Frobenius を誘導するとする。
+相対 Frobenius の結晶引戻しを
+$\varphi_f:(\sigma f)^*H\to f^*H$ とし、
+$H$ には命題\ref{prop:ams-mukai-product}の乗法座標を用いる。
+このとき
+\[
+ \mathscr T_{g\leftarrow f}\varphi_f
+     =\varphi_g\mathscr T_{\sigma g\leftarrow\sigma f}.
+\]
+従って原始部分では、定理\ref{thm:ams-geometric-frobenius}と
+系\ref{cor:ams-crystalline-lifts}の行列にも同じ等式が成り立つ。
+\end{corollary}
+\begin{proof}
+$T/J$ 上の同じ相対 Frobenius の結晶引戻しを、二通りの持上げで
+計算したものである。入力側の比較には $\sigma$ による PD 基底変更を用いる。
+収縮による代表では、中間の $p i$ が恒等なので、両合成の鎖代表まで一致する。
+\end{proof}
+
+系\ref{cor:ams-crystalline-lifts}の鏡の全階数二十四では、
+乗法と等長性の規格化に注意を要する。
+乗法座標 $(r,v,w)$ での幾何的 Frobenius は
+$(\sigma r,\varphi_2(v),p^2\sigma w)$ である。
+従って Mukai 座標 $(r,v,s)$ での第三成分は
+$p^2\sigma s+(1-p^2)\sigma r$ になる。
+単位の自己対は $-2$ なので、$p$ 捩れのない非零 $p$ 進完備環上で
+単位を保つ作用が同時に Mukai 対を $p^2$ 倍することはない。
+原始部分で両座標は一致する。
+この比較は幾何的 Frobenius の平行移動との両立性であり、
+cyclotomic Frobenius の鎖構成は含まない。

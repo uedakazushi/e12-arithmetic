@@ -1,0 +1,108 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{負巡回 open--closed の一つの一次係数}
+\label{subsec:ams-oc-obstruction}
+
+定理\ref{thm:ams-integral-negative}のうち負巡回写像と対を用いる。
+接続比較を外し、通常の語については定理\ref{thm:ams-flat-mirror}の
+因子作用を用いる。$A$ は同定理の開変数の局所化である。
+以下、$Q'$ の符号を系\ref{cor:ams-period-all}と同じく取る。
+この符号は通常の語だけで決められる。
+実際、$\eta=\Omega_W/\tau$ に対応する次数 $-2$ の
+負巡回類を $z$ とすれば、$Q'(z)$ は次数から定数項しか持たず、
+その値は $a_0/\tau=\pm1$ に共通符号を掛けたものである。
+これを $1$ とする。$z$ はその Hochschild 像から一意に決まる。
+$H^{-4}HH=0$ およびそれ未満の消滅を使えばよい。
+
+$T_\lambda=u\nabla_\lambda^{\mathrm{GGM}}$ を負巡回鎖上の作用素とし、
+$l_\alpha\cdot l_\beta=1$ なる隣接対を取る。
+$H^2_X=H^2(X,\Z)$ とし、次の一つのベクトルを定める。
+\begin{equation}\label{eq:ams-one-descendant}
+ c=[u]\,Q'(T_\alpha T_\beta z)\ \in H^2_X\otimes A .
+\end{equation}
+$[u]$ は $u^1$ の係数である。
+$w_\gamma=\operatorname{ch}^-(S_\gamma)$、
+$U_\gamma=\mathrm{OC}'(w_\gamma\bmod u)$ と書く。
+$\mathrm{OC}'$ は同じ符号での通常の写像である。
+
+\begin{theorem}[原始比較の必要十分条件]\label{thm:ams-one-descendant}
+上の仮定の下で $c$ は隣接対によらず、
+$U_\gamma$ は $M_X^\perp\otimes A$ の基底をなす。
+次の三条件は同値である。
+\begin{enumerate}
+\item $c=0$。
+\item 原始部分で $Q'$ は $u\nabla^{\mathrm{GGM}}_\lambda$ を
+$uD_\lambda-N_\lambda$ に移す。
+\item $Q'$ は $z,-T_\lambda z,T_\alpha T_\beta z$ を
+それぞれ $1,l_\lambda,\mathrm{pt}$ に移す。
+\end{enumerate}
+全体での水平性の必要十分条件は、さらに $U_\gamma$ が全て
+$H^2_X$ 内の定数となることである。
+\end{theorem}
+
+\begin{proof}
+$HP_0$ の元の像を $ur+v+u^{-1}t\,\mathrm{pt}$ と書く。
+定理\ref{thm:ams-primitive-connection}の証明のうち対の同定は
+接続の比較を必要とせず、ここでの対は
+$v\cdot v'-rt'-tr'$ である。
+源では系\ref{cor:ams-intrinsic-frame}の $f',v'(l),-e'$ を使う。
+これらは順に $uz,-T_\lambda z,u^{-1}T_\alpha T_\beta z$ である。
+特に最後の元は隣接対に依存しない。
+この部分の接続行列は、幾何側での水平性
+（定理\ref{thm:ams-horizontal}）と同系から
+$D_\lambda-N_\lambda$ と分かる。
+残る十二類 $w_\gamma$ は対象関手の自然性で水平である。
+ここで源の接続は指定した標識付き同値で運ぶ。
+可換性は定理\ref{thm:ams-flat-mirror}の証明と同じ標数零の体で
+\cite[Theorem~3.32, Corollary~4.13]{SheridanFormulae}を用いて確認できる。
+各 $u$ 係数へ移す写像は有限自由なホモロジーの上で単射である。
+
+$Q'(f')=(1,0,0)$ である。$-e'$ の像は第一成分との対と自己対から
+$(c^2/2,c,1)$ となる。これは偶格子の整数値二次形式であり、
+二で割って降下する必要はない。実際、$A$ に二捩れはない。
+通常の因子作用から $v'(l)$ の像の第二成分は $l$ である。
+これらと $w_\gamma$ は $L^0$ にあり第三成分は零だから、
+対を取ると $U_\gamma$ は $M_X$ に直交し、Gram 行列は $-G$ である。
+単模性と階数により基底を得る。
+$-e'$ との直交性により第一成分も決まり、
+\begin{equation}\label{eq:ams-oc-normal}
+ Q'(v'(l))=(c\cdot l,l,0),\qquad
+ Q'(w_\gamma)=(c\cdot U_\gamma,U_\gamma,0).
+\end{equation}
+よって (1) と (3) は同値である。
+(3) なら上の接続行列により (2) を得る。
+逆は $z$ に水平性を二度用いればよい。
+$c=0$ なら残りの十二列での差は $D_\lambda U_\gamma$ である。
+全対数導分の共通核は $A$ 内で $\Z$ であり、最後の主張が従う。
+コホモロジー上の差の消滅は鎖ホモトピーまでの可換性も与える。
+実際、差は $A[[u]]$ 線型なので、定理\ref{thm:ams-integral-negative}の
+濾過付き収縮で微分零の模型へ移して判定できる。
+\end{proof}
+
+\paragraph{語での検査と水平な補正.}
+$P_\lambda=-b^{1|1}(\dot\mu_\lambda\mid-)$、
+$R_\lambda=D_\lambda-B^{1|1}(\dot\mu_\lambda\mid-)$ とする。
+$z=z_0+uz_1+\cdots$ をサイクルで書き、$Q'=Q'_0+uQ'_1+\cdots$ は
+Morse 縮約まで含めた鎖写像とする。このとき
+\[
+ c=Q'_1 P_\alpha P_\beta z_0+
+ Q'_0\bigl(P_\alpha P_\beta z_1+
+           P_\alpha R_\beta z_0+R_\alpha P_\beta z_0\bigr).
+\]
+これは $u^2$ を法とする合成である。$bz_1=-Bz_0$ を解けばよく、
+以後の持上げの障害は奇数次の消滅により零である。
+代表の違いは式\eqref{eq:ams-one-descendant}から結果を変えない。
+特に $Q'_1$ のみの消滅を検査するのは正しい条件ではない。
+
+任意の $c$ に対して、$H_A[[u]][2]$ の自己同型
+\[
+ 1\longmapsto1,\qquad v\longmapsto v-u(c\cdot v)1,\qquad
+ \mathrm{pt}\longmapsto \mathrm{pt}-u c+u^2(c^2/2)1
+\]
+を $Q'$ に後合成すると、原始部分で水平な比較が得られる。
+実際、式\eqref{eq:ams-oc-normal}と $-e'$ の像に代入すればよい。
+これは対を保ち、通常の写像を変えない。
+この補正後の原始比較は、$z$ を $1$ に送り接続と可換するという条件で
+コホモロジー上一意である。従って負巡回複体の濾過ホモトピー圏でも一意で、
+命題\ref{prop:ams-mixed-comparison}の議論で混合複体の射も決まる。
+この構成は未補正の円板計数で $c=0$ を示すものではない。
+後者を独立に検証するには上の一つの鎖式の評価が残る。

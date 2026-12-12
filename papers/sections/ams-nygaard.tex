@@ -1,0 +1,289 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{相対 Nygaard 濾過の像と完全環上の各段}
+\label{subsec:ams-nygaard}
+
+$B=\widehat S_p$、$B_0=B/p$、$\sigma=\sigma_Q$ とし、
+\S\ref{subsec:ams-crystalline-frobenius}の族の $B_0$ への制限を $Z$ とする。
+$(B,(p))$ は $\sigma$ を Frobenius の持上げとする有界な結晶プリズムである。
+実際、$B$ は $p$ 進完備で $p$ 捩れを持たず、
+$\delta(x)=(\sigma x-x^p)/p$ と置けば $\delta(p)=1-p^{p-1}$ は単元である。
+また $\sigma$ は有限自由かつ忠実平坦である。
+各 $p^n$ を法として指数を成分ごとに $p$ で割った余りで分けると、
+$0\le a_j<p$ の $\prod Q_j^{a_j}$ が基底になるからである。
+
+\cite[Corollary~4.12, Theorems~5.2, 6.3, 15.2--15.3]{BSPrisms}により
+\[
+ P=R\Gamma_{\Delta}(Z/B),\qquad
+ C=P^{(1)}=\sigma^*P\simeq R\Gamma_{\mathrm{crys}}(Z/B),\qquad
+ N_i=\operatorname{Fil}_N^i P^{(1)}
+\]
+と置く。$\sigma^*$ は Frobenius に沿う係数拡大である。
+ここで $N_i$ は相対プリズムの Nygaard 濾過で、$i\le0$ では $C$ とする。
+$\varphi:P^{(1)}\to P$ を線型化したプリズムの Frobenius とすれば、
+$\sigma^*\varphi:C^{(1)}\to C$ が線型化した結晶 Frobenius である。
+$\mathrm{can}:N_i\to C$ は濾過の射であり、
+$i\ge0$ で $\varphi\circ\mathrm{can}$ は $p^i$ 倍を通って
+$\varphi_i:N_i\to P$ を定める。$i<0$ では $\varphi_i=p^{-i}\varphi$ とする。
+
+$H^m=H^m(C)$ を系\ref{cor:ams-crystalline-lifts}の基底で $H^m=\bigoplus_{a=0}^2 H^m_a$ と分ける。
+零でない部分は次の通りである。ここで $M_{\mathrm{dR}}$ は境界の十類である。
+\[
+\begin{array}{c|ccc}
+ m\backslash a&0&1&2\\ \hline
+ 0&B\cdot 1&0&0\\
+ 2&Be'& v'(M_X)\otimes B\ \oplus\ M_{\mathrm{dR}}&Bf'\\
+ 4&0&0&Bf'e'
+\end{array}
+\]
+この添字で半線型結晶 Frobenius は $p^a\sigma$ である。
+$x_+=\max(x,0)$ と書く。
+
+\begin{theorem}[相対 Nygaard 濾過の厳密性]\label{thm:ams-nygaard}
+全ての素数と $i,m\in\Z$ について
+$H^m(N_i)\xrightarrow{\mathrm{can}}H^m$ は単射であり、像は
+\begin{equation}\label{eq:ams-nygaard-image}
+ J_i^m=\bigoplus_a p^{(i-a)_+} H^m_a
+      =\{x\in H^m\mid\mathcal B x\in p^i H^m\}
+\end{equation}
+である。負の冪との比較は $H^m[1/p]$ 内で行う。
+特に奇数次は零で、
+\[
+ H^m(\operatorname{gr}^i_N C)=J_i^m/J_{i+1}^m,\qquad
+ H^m(C/N_i)=H^m/J_i^m
+\]
+となる。$\sigma^*$ の後で $H^m(\varphi_i)$ は単射であり、
+$p^{(i-a)_+}$ 倍した第 $a$ 成分の基底を
+$p^{(a-i)_+}$ 倍した $H^m_a$ の基底に送る。
+この直和表示と線型化した写像の式は有界な結晶プリズムへの基底変更と両立する。
+半線型写像による整除判定には、移した先の Frobenius が
+$p$ 冪の整除を検出することを要する。
+特に $m=2$ で境界十類を除いた原始部分でも同じ表示が成立する。
+\end{theorem}
+\begin{proof}
+まず $i\ge0$ で
+$G_i=\operatorname{cofib}(N_{i+1}\to N_i)$ を調べる。
+前記のプリズムの比較をアフィン開とその交わりで用いると
+\[
+ G_i\simeq R\Gamma(Z,\tau_{\le i}\overline\Delta_{Z/B}\{i\}),\qquad
+ \mathcal H^a(\overline\Delta_{Z/B})\simeq\Omega^a_{Z/B_0}\{-a\}.
+\]
+ここで上線は導来 $p$ 還元、捻りは $(p)/(p^2)$ の生成元 $p$ で自明化する。
+切断を取る前に層として標準切断 $\tau_{\le i}$ を施している。
+
+$H^b(Z,\Omega^a_{Z/B_0})$ は表の $H_a^{a+b}$ と同じ階数の局所自由加群で、
+基底変更に両立する。実際、幾何学的ファイバーの $H^0(\Omega^1)$ は
+二形式による接束との同型と \cite[Corollary~1.1]{Martin}から
+標数二でも零である。Serre 双対性と Riemann--Roch で残りの次元を得る。
+$B_0$ は被約なので固有平滑族のコホモロジーと基底変更を使える。
+従って上式の超コホモロジーのスペクトル系列に現れる項は全次数が
+偶数のものだけであり、$H^m(G_i)$ は $B_0$ 上局所自由で階数
+$r_{m,i}=\sum_{a\le i}\operatorname{rank}H^m_a$ となる。
+
+次に $i=0$ からの帰納法を用いる。段 $i$ で単射性と
+式\eqref{eq:ams-nygaard-image}の直和表示が分かっているとする。
+忠実平坦な $\sigma^*$ を施し、$m$ が偶数の場合を考える。
+$p^i\varphi_i=\varphi\circ\mathrm{can}$ と $H^m$ の無捩れ性から、
+$\sigma^*H^m(\varphi_i)$ の行列は主張の通りである。合成
+\[
+ \sigma^*H^m(N_i)\xrightarrow{\ \sigma^*H^m(\varphi_i)\ }H^m
+                      \longrightarrow H^m/pH^m
+\]
+は $\sigma^*H^m(G_i)$ を経由する。
+実際、隣り合う二段の divided Frobenius の間の倍率は $p$ であり、
+上の逐次商の比較は $\varphi_i$ の還元から定まる射
+$G_i\to P/p$ を与える。$H^{m+1}(C)$ は零なので
+$H^m(C/p)=H^m/pH^m$ である。
+合成の像は座標直和因子 $\bigoplus_{a\le i} H^m_a/pH^m_a$ に等しい。
+従って中間の $\sigma^*H^m(G_i)$ からこの因子への射影との合成は
+同階数の局所自由加群の間の全射であり、同型である。
+よって $H^m(N_i)\to H^m(G_i)$ は全射で、
+その核は $\sigma^*$ の後で第 $a\le i$ 成分にもう一つ $p$ を掛けたものとなる。
+$H^{m-1}(G_i)=0$ だから長完全列と忠実平坦性により
+$H^m(N_{i+1})=J_{i+1}^m$、$H^{m+1}(N_{i+1})=0$ を得る。
+これは全ての偶数 $m$ に対する議論である。
+初段は $N_0=C$ であり、負の段も定義から従う。
+式\eqref{eq:ams-nygaard-image}の最後の等号は
+$\sigma$ が $p$ 冪の整除を検出することによる。
+この証明では複体の濾過をコホモロジー上の整除条件と先に同一視していない。
+
+$C$ の導来基底変更はプリズムの比較による。
+$G_i$ の導来基底変更は、上の切断に対して Hodge--Tate 比較を
+各コホモロジー層に使い、有限の開被覆で計算すれば従う。
+すなわち各層は基底上平坦であり、$p$ は移した先でも非零因子である。
+$N_i$ については $N_{i+1}\to N_i\to G_i$ の三角を用いる。
+$H^m(N_i)$ と $H^m$ は有限自由で、移した先でも表示した $p$ 冪倍は
+単射なので、コホモロジーの像の式も保たれる。
+最後に $i\ge2$ で $J_{i+1}^m=pJ_i^m$ となるため、
+$p$ 進完備性から $R\!\varprojlim_i N_i=0$ である。
+実際、各次数で逆極限もその一次導来も零であり、後者は
+$p$ 倍の逆系で $x_j-px_{j+1}=y_j$ を収束和により解けばよい。
+\end{proof}
+
+\begin{lemma}[閉変数の Witt 持上げ]\label{lem:ams-witt-closed}
+$R$ を完全 $\mathbf F_p$ 代数、$W=W(R)$ とし、任意の環準同型 $u:B_0\to R$ を取る。
+$\sigma$ と Witt Frobenius $\sigma_W$ を交換する
+$g:B\to W(R)$ で $u$ を持ち上げるものが一意に存在し、
+$g(Q_j)=[u(Q_j)]$ である。
+例えば $R=B_0^{\mathrm{perf}}$ とその標準写像を取れる。
+$R=\mathbf F_p((T))^{\mathrm{perf}}$ には
+$\langle\lambda,\delta_j\rangle>0$ が全ての $j$ で成立する整高さによる
+$Q_j\mapsto T^{\langle\lambda,\delta_j\rangle}$ を使える。
+\end{lemma}
+\begin{proof}
+無限級数を Teichm\"uller 元に項別に代入する操作は必要ない。
+$B\to W(B)$ を第 $n$ ゴースト成分が $\sigma^n(x)$ となるように作る。
+実際、$b_0=x$ から
+\[
+ p^n b_n=\sigma^n(x)-\sum_{j<n}p^j b_j^{p^{n-j}}
+\]
+で逐次構成できる。前段に $\sigma$ を施し、
+$\sigma(b_j)\equiv b_j^p\bmod p$ の両辺を $p^{n-1-j}$ 乗すれば
+$p^{n-j}$ を法とする合同になるからである。
+ゴースト写像が単射なので、これは Frobenius を交換する環準同型となる。
+$W(B)\to W(R)$ と合成すれば求める写像を得る。
+$\sigma(Q_j)=Q_j^p$ よりその Witt 成分は初項以外全て零である。
+二つの持上げが $p^n$ を法として一致すれば、
+$\sigma x=x^p+p\delta(x)$ 上で $p^{n+1}$ を法として一致する。
+$\sigma_W$ は可逆だから全ての元で一致が一段上がり、一意性も従う。
+\end{proof}
+
+\begin{theorem}[完全基底上の絶対 BMS 比較]\label{thm:ams-bms-nygaard}
+前補題の $R,u,g$ に対し $Y_R=Z\times_{B_0}R$ と置く。
+$P_R,C_R,N_{i,R}$ は $g$ による導来基底変更、
+$H^m_{a,R}=H^m_a\otimes_{B,g} W(R)$、$J_{i,R}^m=J_i^m\otimes_{B,g} W(R)$ とする。
+$\widehat\Delta^{\mathrm{BMS}}(Y_R)$ は
+\cite[Theorem~1.12]{BMSIntegral}の絶対 Nygaard 完備複体の大域切断とし、
+係数は $\pi_0 TC^-(R;\Z_p)\simeq W(R)$ から作用させる。
+このとき濾過付き $W(R)$ 複体として
+\[
+ \bigl(\widehat\Delta^{\mathrm{BMS}}(Y_R),N^{\ge i}\bigr)
+ \simeq (C_R,N_{i,R}),\qquad
+ C_R=\sigma_W^*P_R\simeq R\Gamma_{\mathrm{crys}}(Y_R/W(R)).
+\]
+ここで $\sigma_W^*$ は一回の捻りである。
+$i,m\in\Z$ に対し $H^m(N^{\ge i})\to H^m(C_R)$ は単射であり、
+像は式\eqref{eq:ams-nygaard-image}の $g$ による基底変更である。
+その第 $a$ 成分で $p^{(i-a)_+}$ 倍した基底からの
+$\mathrm{can}$ と divided Frobenius は順に
+\begin{equation}\label{eq:ams-bms-nygaard-columns}
+ p^{(i-a)_+}\,1,\qquad p^{(a-i)_+}\,\sigma_W
+\end{equation}
+となる。特に完全体上では $H^m_{a,R}$ が傾き $a$ の整直和因子で、
+$m=2$ の原始部分の傾き $0,1,2$ の重複度は $1,10,1$ である。
+\end{theorem}
+\begin{proof}
+完全環 $R$ に対応する完全プリズムは $(W(R),(p))$ である。
+$L_{R/\mathbf F_p}=0$ なので $R$ 上滑らかなアフィン開の環は
+絶対にも quasisyntomic である。準正則半完全環による降下を使う
+\cite[Lemmas~4.28, 4.30, Proposition~4.31]{BMSIntegral}。
+\cite[Proposition~7.10, Definition~12.1, Theorem~13.1]{BSPrisms}により、
+この被覆の準正則半完全 $R$ 代数 $E$ で、初期プリズムの環は
+$D_E=\Delta_{E/W(R)}$ である。絶対 Nygaard 濾過は
+$\{x\in D_E\mid\phi(x)\in p^i D_E\}$ で、
+$D_E\to\widehat\Delta_E^{\mathrm{BMS}}$ はこの濾過の完備化を
+Frobenius と両立して与える。ここで $\phi$ は $D_E$ の Frobenius である。
+具体的には同文献\S12.4のように、滑らかなアフィン環の生成元に
+全ての $p$ 冪根を添加した被覆とその \v{C}ech 図式を使える。
+各項は完全 $R$ 代数の商であり、相対理論の同文献 Definition~15.1
+の条件も満たす。
+
+係数を確かめる。$\pi_0 TC^-(R;\Z_p)\to\pi_0 TP(R;\Z_p)$ を
+$\mathrm{can}$ で同一視し、$\pi_0 THH(R;\Z_p)$ への射が
+$W(R)\to R$ の還元となる規約を使う。
+\cite[Propositions~6.2--6.3]{BMSIntegral}により、
+$\pi_0$ 上の cyclotomic Frobenius は $\sigma_W$ である。
+従って \cite[\S13, (12)]{BSPrisms}で右縦射を商写像とすると
+$\eta_R:R\to \widehat\Delta_R^{\mathrm{BMS}}/p$ は $x\mapsto x^p$ である。
+実際、左縦射と右縦射がともに通常の還元で、上の射が $\sigma_W$ となる。
+ここで右下を $W(R)/p$ としているので、
+\cite[Proposition~6.2]{BMSIntegral}で右縦射を
+$\widetilde\theta=\theta\circ\sigma_W^{-1}$ と表示したときから
+右下の座標を Frobenius で移している。
+初期プリズムからの比較はこの $\eta_R$ を持ち上げるので、
+$E=R$ での準同型 $W(R)\to W(R)$ は $\sigma_W$ となる。
+実際、完全環の元の全ての $p$ 冪根を用いると、その Teichm\"uller
+持上げの像は各 $p^n$ を法として還元から一意に決まる。
+自然性により一般の $E$ でも比較写像は $\sigma_W$ 半線型である。
+
+従ってこの比較を線型化して
+$D_E^{(1)}\to\widehat\Delta_E^{\mathrm{BMS}}$ とする。
+$s:D_E\to D_E^{(1)}$, $x\mapsto x\otimes1$ は
+$\sigma_W$ 半線型の全単射で、
+相対 Frobenius $\varphi$ に対し $\varphi s=\phi$ となる。
+従って $s$ は絶対の第 $i$ 段を相対の第 $i$ 段に全単射で移し、
+$D_E^{(1)}$ 上の半線型 divided Frobenius は $s\varphi_i$ である。
+この計算は $\phi$ を逆にする操作を含まない。
+降下における全複体の形成と濾過の完備化はともに極限なので可換する。
+各段の商の形成も有限余極限であり、安定圏では極限と可換する。
+準正則半完全環では濾過の項は部分加群で商の逆系は全射なので、
+ここでの完備化は\cite[Theorem~13.1]{BSPrisms}の通常の完備化に一致する。
+定理\ref{thm:ams-nygaard}の完備性の議論は $W(R)$ 上でも成立するので、
+$Y_R$ 上で比較を得る。線型化した半線型 Frobenius は
+$\sigma_W^*\varphi$ であり、これが結晶 Frobenius である。
+よって同定理を用いれば式\eqref{eq:ams-bms-nygaard-columns}が従う。
+\end{proof}
+
+\begin{corollary}[共役濾過への写像]\label{cor:ams-nygaard-conjugate}
+$F_R:R\to R$ を $p$ 乗とする。$i\ge0$ で divided Frobenius の
+$p$ 還元は $F_R$ 半線型で、線型化すると
+\[
+ F_R^* H^m(\operatorname{gr}^i_N\widehat\Delta^{\mathrm{BMS}}(Y_R))
+ \xrightarrow{\ \sim\ }
+ \operatorname{Fil}^{\mathrm{conj}}_i H^m_{\mathrm{dR}}(Y_R/R)
+ =\bigoplus_{a\le i} H^m_{a,R}/p
+\]
+を与える。右辺の共役濾過は de Rham 複体の標準切断から取る。
+\end{corollary}
+\begin{proof}
+相対 Nygaard 逐次商の比較は $\varphi_i$ の還元から得たものである。
+\cite[Theorems~15.2--15.3]{BSPrisms}により、各アフィン開上で
+これは $\tau_{\le i}\overline\Delta\to\overline\Delta$ である。
+$F_R^*$ は完全環上で完全関手なので標準切断と可換し、
+結晶比較を還元すると標的は de Rham 複体となる。
+従って大域切断を取ると線型化した写像の像が共役濾過である。
+式\eqref{eq:ams-bms-nygaard-columns}で $a\le i$ の各成分には
+$\sigma_W$ の還元が一度ずつ作用し、残りの成分は零となる。
+\end{proof}
+
+\begin{remark}[持上げと Hodge 濾過]\label{rem:ams-nygaard-change}
+$R$ が完全体で、$u$ の別の持上げ $g':B\to W(R)$ を取っても、
+同じ特殊ファイバーの結晶コホモロジーを $g'$ の de Rham 実現に移すと
+\[
+ J_{i,R}^m=\sum_{a=0}^2 p^{(i-a)_+} F^a H^m_{\mathrm{dR}}(Y_{g'}/W(R))
+\]
+である。実際、$m=2$ の原始部分で Frobenius の行列に左から掛かる
+系\ref{cor:ams-crystalline-lifts}の $n_{d_{\sigma_W}}$ は整可逆であり、
+$p^i$ の整除を変えない。標構は Hodge 濾過に適合し、
+$F^2$ は $f'$、$F^1$ はさらに $v'(M_X)$ と境界十類を加えた部分である。
+他の次数の主張は単位と最高次の積から従う。
+一般の $g'$ の標構が傾き分解を与えるとは限らない。
+\end{remark}
+\begin{corollary}[加法的な濾過付き分裂]\label{cor:ams-nygaard-splitting}
+$B$ 上で、また $W(R)$ への基底変更後に、
+濾過付き加群複体のホモトピー圏でコホモロジー上恒等となる
+一意な同型
+\[
+ (N_i)_i\simeq\bigoplus_{m=0,2,4}(J_i^m)_i[-m]
+\]
+がある。これは $\mathrm{can}$ と、線型化した divided Frobenius の
+各段をまとめた射に両立する。
+\end{corollary}
+\begin{proof}
+整数の逆順で添字付けた加群の図式 $L=(L_i)$ で、各 $L_i$ が射影的なら
+図式としての射影次元は一以下である。実際、$j$ 番の評価の左随伴を
+$E_j$ とすれば
+\[
+ 0\to\bigoplus_i E_{i-1}L_i\longrightarrow
+       \bigoplus_i E_iL_i\longrightarrow L\to0
+\]
+が射影分解を与える。最初の射は第 $i$ 成分への包含と
+$L_i\to L_{i-1}$ を通る射の差で、各点で有限台の直和を調べれば完全である。
+従ってこのような図式からの二次以上の $\operatorname{Ext}$ は消える。
+標準切断の三角で、非零のコホモロジー次数の差が常に二以上なので、
+分裂の障害も選択の差も消える。これで一意性まで従う。
+定数図式 $C$、各段が $P$ で推移射が $p$ 倍の図式についても同様である。
+実際、$H^m(P)$ は $\sigma^*$ による忠実平坦降下で有限射影的である。
+これらの間の次数零の射はコホモロジーで決まるから、
+二つの射との両立を得る。
+この分裂は乗法や cyclotomic スペクトルの分裂を主張しない。
+\end{proof}

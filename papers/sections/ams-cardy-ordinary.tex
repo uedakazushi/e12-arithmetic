@@ -1,0 +1,183 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{一点での余積と通常の open--closed の対}
+\label{subsec:ams-cardy-ordinary}
+命題\ref{prop:ams-novikov-subcategory}の部分圏を $\mathcal C$、
+その第一対象を $K$ とする。局所化後の係数環を $D$ として
+$\mathcal C$ は $\Perf(Y_D)$ と Morita 同値であり、
+$H^*\mathcal C(K,K)$ は次数 $0,2$ にそれぞれ $D$ 一つである。
+ここでは有界コチェインを挿入してから局所化する。
+$\Omega_W$ に対応する $\alpha\in H^{-2}HH$ と
+$\theta_W(\beta)=1$ なる $\beta\in H^2HH$ を使い、
+$\mathrm{OC}(\alpha)=a_0\,1$、$\mathrm{OC}(\beta)=\nu\,\mathrm{pt}$
+と書く。$\int_X\mathrm{pt}=1$ とする。
+以下の追加の区間族は \cite[\S\S3--5]{SheridanBig25} の
+通常の円板の設定で用いる。追加の bulk 変数は初めから零とする。
+内部点のうち半直線を持つものについては、補題\ref{lem:ams-central-cap}
+と同じく同文献の Definition~4.11 に従って
+接触次数零かつ空の木を許す。ここでは正エネルギーについても
+同文献の正則性とコンパクト性を用いる。
+
+\begin{lemma}[一方の出力を閉じる区間族]\label{lem:ams-one-output-cap}
+$P_K(U,V)=\mathcal C(U,K)\otimes_D\mathcal C(K,V)$ とする。
+\cite[Theorem~5.10]{SheridanBig25} の $\mathrm{CY}$ の
+反対側の語を $K$ 上の空語に制限した次数二の両側加群射を
+$\rho_K:\mathcal C_\Delta\to P_K[2]$ と書く。
+$\theta_K(x)=\int_X\mathrm{OC}(x[])$ と置く。
+$\rho_K^{0|1|0}(1_K)$ の二出力のうち、以下の端面で指定する片方を
+$\theta_K$ で縮約すると、コホモロジー上 $\pm1_K$ を得る。
+\end{lemma}
+\begin{proof}
+有界コチェイン挿入後は曲率が零なので
+\cite[Definition~2.24, (10)--(12), Lemma~2.27]{SheridanBig25}
+の中央の項は空語で消え、両端の項は $P_K$ の構造になる。
+特に空語への制限は両側加群射である。
+
+同文献の Theorem~5.8 の区間族の変形を二つ使う。
+円板の境界の $-i$ を出力、$i$ を入力とし、内部点を
+$t\in[1/2,1]$ とする。$t=1$ は内部点が境界に当たる安定極限である。
+第一の族では内部点の半直線を入力にして唯一の Morse 極小点を与え、
+第二の族では出力にして唯一の極大点の係数を取る。
+$t=1$ で内部点を含む成分の境界節点を、第一では出力、第二では入力とする。
+従って二つの端面はそれぞれ
+\[
+    (\mathrm{CO},\mu^2), \qquad (\mathrm{OC},\mathrm{CY})
+\]
+の境界接合である。後者の三角形で節点に向かう脚が縮約すべき出力である。
+各族で両方の境界弧に任意個の入力を加え、対称な安定化点を加える。
+節点への退化では加えた境界入力を各弧の順に各成分へ分配する。
+特に第二の三角形の二出力の間にも挿入が入る。
+
+摂動データは同文献の Definition~3.3、Lemmas~3.6, 4.12 の
+端面に相対的な選択を使う。$t=1$ では既定の演算のデータを用いる。
+$t=1/2$ では二つの族で曲面上のデータを共通にし、
+半直線のデータのみ独立に取る。これは追加の族なので
+Theorem~5.8 の平行移動不変性をこの端面に課す必要はない。
+実際、この端面の境界分裂では内部点を持たない円板には共通の
+$\mu$ のデータが指定され、内部点を持つ成分では既に選んだ
+低い段階の共通データを用いる。各段階で共通の曲面のデータと
+二通りの半直線のデータから片方の組への射影は開全射である。
+両方の正則な選択の逆像の共通部分で同時に選び、
+次に両端を固定して区間の内部へ延長する。
+
+$t=1/2$ の孤立解で、内部点の半直線を忘れた解の集合は共通である。
+実際、点の像から常微分方程式の解が一意に定まり、
+入力では指数 $j$ の条件の余次元は $j$、
+出力では $4-j$ である。二つの半直線を全ての臨界点について
+同時に正則に取ってあるので、相手の半直線が正の余次元を
+持つ臨界点に至ると負仮想次元の解を生じる。
+従ってどちらも余次元零の指定した臨界点に至る。
+この議論は正エネルギーの解にも適用できる。
+向きについても半直線の評価は余次元零の開集合への同一視であり、
+流れは向きを保つ。ファイバー積で $TX$ の向き因子が相殺し、
+極値の向き線と端面の順序による全体符号だけが残る。
+同文献の Appendix~C の接合の向きと安定化の規約では
+対称な点の実次元は偶数、有界コチェインは懸垂後に偶数なので、
+この相対符号は挿入個数で変わらない。
+
+同文献の Lemmas~4.13, 4.17--4.18 の一次元の境界公式を
+各区間に用いる。通常の円板の安定化なので余次元一では球成分は生じず、
+二成分を結ぶ内部の線分もないので Lemma~4.13 (3) は生じない。
+半直線の破断は極小点の微分と極大点への微分であり、
+ともに零である。追加の境界入力を有界コチェインに置くと
+境界分裂は Maurer--Cartan 方程式と入出力の微分になり、
+入力に $1_K$ の閉代表を置けばコホモロジー上消える。
+挿入和は完備係数環上で各濾過商ごとに有限である。
+従って $t=1$ の二つの合成は符号を除き一致する。
+第一は Theorem~5.8 により $\pm1_K$ なので主張を得る。
+\end{proof}
+
+\begin{proposition}[通常の Cardy による原始性]\label{prop:ams-cardy-primitive}
+上の区間族を用いると $a_0\nu=\pm1$ であり、
+$\mathrm{OC}:HH(\mathcal C)[-2]\to QC^*(X;D)$ は擬同型である。
+この段階では $\mathcal C$ による全圏の生成性を仮定しない。
+\end{proposition}
+\begin{proof}
+対角の係数を $\rho_K$ で変え、bar の積で評価する写像
+\[
+ HH(\mathcal C)\longrightarrow HH(\mathcal C,P_K)[2]
+      \xrightarrow{\sim}\mathcal C(K,K)[2]
+\]
+を考える。第二矢印は余米田の補題であり、
+\cite[Lemma~2.25, (13)]{SheridanBig25} の外部の語が空の場合である。
+同文献の (41), (42) の二つのホモトピーを合わせ、
+Lemmas~2.21--2.23, 2.27 により有界コチェインを挿入する。
+Theorems~5.8, 5.10 より $\alpha$ の像は $\pm a_0 1_K$ である。
+
+次に同じ像を幾何側で計算する。まず $D$ の分数体で計算すればよい。
+$K$ の像を $E$、幾何側の対角を $\Delta$、
+射影を $\pi_i$ と書き、核の順序を
+$P=E^\vee\boxtimes E$ となるように取る。
+$\rho_K:\Delta_*\mathcal O\to P[2]$ は随伴
+$\Delta^!P=\mathbf L\Delta^*P\otimes\omega^{-1}[-2]$ で
+$E\to E\otimes\omega^{-1}$ に対応する。
+これに $\Omega_W$ を掛けた自己射を $c\,1_E$ と書く。
+係数付きトレースの同定
+\[
+ \mathbf R\operatorname{Hom}(\Delta_*\omega^{-1}[-2],P)
+   \simeq\mathbf R\Gamma(\mathbf L\Delta^*P)
+   \simeq\mathbf R\operatorname{Hom}(E,E)
+\]
+で $\alpha$ は $\Delta_*$ 上の $\Omega_W$ の乗法なので、
+先の像は符号を除き $c\,1_E$ である。
+この同定は外積核での評価が射の合成であることから
+bar の余米田写像と一致する。
+
+一方、$\rho_K^{0|1|0}(1_K)$ の片脚の
+Serre トレース $\theta_{W,K}$ による縮約も $\pm c\,1_E$ となる。
+実際、核の射に $E$ を入力する操作は
+$\pi_1^*E$ を掛けて $\mathbf R\pi_{2*}$ を取ることであり、
+縮約は $E\otimes E^\vee$ の評価と $\Omega_W$ の乗法の後に
+$\pi_2$ のトレースを取る操作である。
+$\Delta$ の随伴の余単位と $\pi_2$ のトレースの合成は
+$\pi_2\Delta=\mathrm{id}$ の余単位なので上記の随伴像を得る。
+他方の脚なら二因子を交換して双対核で同じ計算を行う。
+$\theta_K=\nu\theta_{W,K}$ は $H^2HH$ が階数一であることから従う。
+従って補題\ref{lem:ams-one-output-cap}から $a_0\nu=\pm1$ を得る。
+両係数は初めから $D$ にあるのでこの等式は $D$ 上でも成立する。
+
+任意の剰余体への基底変換後も
+\cite[Theorem~5.9]{SheridanBig25} の加群公式により
+$v\mapsto a_0^{-1}\mathrm{CO}(v)\cap\alpha$ は $\mathrm{OC}$ の右逆である。
+補題\ref{lem:ams-hp-two-filtrations}の証明で用いた K3 の
+Hochschild ホモロジーの偶数性と次元計算により両辺の全次元は $24$ である。
+従って各剰余体で同型となる。両複体は perfect なので結論を得る。
+\end{proof}
+
+\begin{corollary}[対の絶対符号]\label{cor:ams-cardy-pairing}
+第一引数を反転して対角評価を取る対を $\Theta$ とする。
+このとき $\langle\mathrm{OC}(x),\mathrm{OC}(y)\rangle=-\Theta(x,y)$
+である。特に $a_0\nu=-\Theta(\alpha,\beta)$ となる。
+\end{corollary}
+\begin{proof}
+まず順序体である分数体で考える。順序は正の独立な高さによる
+単項式埋込みと反復 Laurent 級数体の順序から取れる。
+任意の偶次数 Hochschild コチェイン類 $\kappa$ について
+\[
+   \Theta(\kappa\cap x,y)=\Theta(x,\kappa\cap y)
+\]
+である。実際、\cite[(3.7), Theorem~3.1 の証明]{BravDyckerhoffRelative}
+の可換図式で、左側の $\mathcal C^!\to\mathcal C_\Delta$
+に対して cap は $\kappa$ の後合成である。
+反変双対 $\mathbb D$ はこれを右側の
+$\mathcal C_\Delta\to\mathcal C^*$ の前合成に移す。
+対角は両側加群のテンソル積の単位なので $\mathbb D(\kappa)=\kappa$
+である。実際、単位の自己射の随伴を定める評価と余評価は
+単位制約であり、偶次数の移動で符号は出ない。
+右側の前合成は tensor--Hom 随伴で第二引数への cap となる。
+
+$\mathrm{CO}(v)$ にこの等式を適用する。
+$\mathrm{OC}$ を通して量子コホモロジー上に移すと、
+二つの対はともに積を左右に移せる次数 $-4$ の対である。
+従っていずれも第一引数を単位としたときの最高次への汎関数で決まり、
+互いに比例する。$\Theta(\alpha,\beta)=\pm1$ は
+定理\ref{thm:boundary-smooth-left-cy}の評価と最高外積上の反転から従い、
+前命題より比例係数は $\pm1$ である。
+対象の Chern 類上で $\Theta$ は Euler 対なので、
+命題\ref{prop:ams-primitive-k-classes}により符号数 $(10,2)$ の
+部分空間を持つ。一方、その像は符号数 $(3,19)$ の $H^2(X)$ に入る。
+よって比例係数は $-1$ である。
+
+コホモロジーは有限射影なので等式は $D$ に降りる。
+さらに両辺の複体は導来圏で有限射影なコホモロジーの直和に分裂するので、
+通常の対の射としても等しく、任意の導来基底変換に保たれる。
+\end{proof}

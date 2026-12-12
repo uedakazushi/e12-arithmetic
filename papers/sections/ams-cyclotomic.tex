@@ -1,0 +1,275 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{十二標識による cyclotomic 実現}
+\label{subsec:ams-cyclotomic}
+
+$R$ を $B_0=S/p$ 上の完全な $\mathbf F_p$ 代数、
+$W=W(R)$、$\sigma_W$ を Witt Frobenius とする。
+$Y_R$ は鏡の解消族の引戻しである。$\mathcal C$ は
+$\Perf(Y_R)$、または指定した整族同値でこれに対応する標識付き圏とする。
+特に開変数を含む側からは、定理\ref{thm:ams-framed-integral-hms}の
+局所化の標数 $p$ への還元から $R$ への写像を取る。
+ここでの圏は冪等完備な安定圏の係数拡大である。
+元のモジュライ定理を非 Noether 環で適用し直す必要はない。
+$\Perf$ のこの基底変更は、例えば相対豊富束の全ての冪を用い、
+それらが生成し、その間の導来 Hom が固有平坦な基底変更に従うことから分かる。
+
+\paragraph{圏からの構成.}
+円周作用と素数 $p$ での構造射 $X\to X^{tC_p}$ を持つ
+cyclotomic スペクトルを使う。$T=\mathrm{THH}(R)$ と置く。
+絶対 $\mathrm{THH}(\mathcal C)$ はこの圏内の $T$ 加群である
+\cite[Definition~2.4, Construction~2.5]{MathewDegeneration}。
+すなわち標識付き $A_\infty$ 代数からは、例えば Yoneda 加群の
+有限捩れ複体とその直和因子の dg 模型を取り、
+写像スペクトルの cyclic nerve を実現する。
+合成には加群の構造写像を使い、$p$ 重細分に対して Tate 対角を使う。
+以下 $TC^-,TP$ はそれぞれ円周のホモトピー固定点と Tate 構成を
+$p$ 完備化したものとし、添字はホモトピー次数とする。
+基礎スペクトルは $HR$ 加群なので既に $p$ 完備である。
+
+命題\ref{prop:ams-primitive-mixed}と同じ対象関手と評価関手で
+\[
+ T^{12}\xrightarrow{I}\mathrm{THH}(\mathcal C)
+       \xrightarrow{J_S}T^{12},\qquad X=\operatorname{fib}J_S
+\]
+を作る。このとき $J_S I=G$ であり $X$ は直和因子である。
+実際、関手の各点での余ファイバー列に関する加法性は、
+矢の圏を $A\to A$ と $0\to B$ の二種類で分解して従う。
+この二つの埋め込みによる直和からの射は下のスペクトルで同値となる
+（$\mathrm{THH}$ の局所化性 \cite[\S2]{MathewDegeneration}）。
+従って cyclotomic 加群でも同値であり、始域と余ファイバーの和が
+終域を誘導することを二つの埋め込みで確認すればよい。
+特に $I,J_S$ の成分は対象の $K_0$ 類に加法的で、
+標識間の Hom の計算から上の等式を得る。
+この定義には $Y_R$ の濾過を使わない。
+
+\paragraph{係数と次数の選択.}
+\cite[Propositions~6.2--6.3, Theorem~7.2, \S8.3]{BMSIntegral}に従い
+$\xi=p$、$|u_T|=|b|=2$、$|v_T|=-2$ として
+\[
+ TC^-_*(R)=W[u_T,v_T]/(u_Tv_T-p),\qquad TP_*(R)=W[b,b^{-1}],
+\quad
+\begin{array}{c|ccc}
+ &W&u_T&v_T\\\hline
+ \mathrm{can}&1&pb&b^{-1}\\
+ \varphi&\sigma_W&b&pb^{-1}
+\end{array}
+\]
+とする。$1$ は恒等写像を表す。$b$ とその冪で捻りを自明化する。
+以下 $\mathcal B$ は結晶 Frobenius、$H$ は $H^2_{\mathrm{crys}}(Y_R/W)$
+の境界直交補である。$H=\bigoplus_{a=0}^2 H_a$ は順に
+$e',v'(M_X),f'$ の張る部分で、各成分で
+$\mathcal B=p^a\sigma_W$ となる。
+
+\begin{theorem}[原始部分の整比較]\label{thm:ams-cyclotomic}
+全素数、全ての $j\in\Z$ に対し、奇数次の $TC^-(X),TP(X)$ は消え、
+\begin{equation}\label{eq:ams-cyclo}
+ \begin{split}
+ TP_{2j}(X)&\simeq H,\qquad
+ TC^-_{2j}(X)\simeq\bigoplus_{a=0}^2 p^{(j+1-a)_+}H_a,\\
+ \mathrm{can}(x)&=x,\qquad
+ \varphi(x)=p^{-(j+1)}\mathcal B x .
+ \end{split}
+\end{equation}
+これらの同定は完全な基底の間の拡大と両立する。
+特に次数 $-2$ で $\mathrm{can}$ は同型で
+$\varphi\,\mathrm{can}^{-1}$ は整結晶 Frobenius である。
+次数零でこの合成を $TP_0(X)$ 全体に定義するには一般に $p$ の逆を要する。
+\end{theorem}
+
+\begin{proof}
+まず $Y_R$、境界曲線、基底についてスキームの濾過を使う。
+$\mathrm{THH}$ の Zariski 降下
+\cite[Theorems~1.1, 1.3]{BMTHH}により有限アフィン被覆とその交わりの
+有限極限を取ればよい。従って下に有界であり、$TC^-,TP$ に対しても
+同じ計算ができる。
+\cite[Theorem~1.12, \S8.3]{BMSIntegral}の完備かつ尽くす乗法的濾過で
+第 $i$ 商は、$TC^-,TP$ でそれぞれ $N_i[2i],C[2i]$ となる。
+ここで $C$ と $N_i$ は前節の結晶複体とその Nygaard 濾過を
+$W$ に移したものである。
+実際、準正則半完全環上で $v_T^i$ 倍によって $i\ge0$ の段を次数零に入れると、
+$\mathrm{can}$ は包含であり、$\varphi(v_T)=pb^{-1}$ から
+$\varphi$ は $p^i$ で割った Frobenius を誘導する。
+負の段では $v_T^{-i}$ 倍で次数零から移す。同じ等式は降下後も成立する。
+定理\ref{thm:ams-nygaard}と定理\ref{thm:ams-bms-nygaard}により各商の奇数次は零である。
+$\mathbf P^1$ と基底でも同じ証明で、$H^0$ は $a=0$、
+$\mathbf P^1$ の $H^2$ は $a=1$ の一成分となる。
+各商のホモトピー次数は $[2i-4,2i]$ 内にあるから
+補題\ref{lem:ams-hp-two-filtrations}と同じ有限区間の議論で退化する。
+次数 $2j$ で残る $i$ は $j,j+1,j+2$ で、順に結晶の
+$H^0,H^2,H^4$ またはその $N_i$ の像となる。
+
+次にこの濾過の中で評価の核を計算する。
+$\mathrm{can}$ と $\varphi$ は濾過を保つが、
+一般の完全関手がこれを保つという仮定は置かない。
+命題\ref{prop:ams-primitive-k-classes}により評価には
+$o$、点切断の類 $p_0$、十個の $e_C$ を使える。
+点切断への引戻しが $J_{p_0}$ を与える。実際、余次元二の正則埋め込みで、
+法束の行列式は普遍基底上で自明である。
+従って $J_{p_0}$ の核はちょうど第 $j+1$ 段である。
+この段の元の境界曲線 $C_0$ への制限は、曲線の最上段に属する。
+$e_{C_0}$ による評価はこの制限に
+$-\mathrm R\Gamma(C_0,\mathcal O(-1)\otimes-)$ の誘導する射を施すことに等しい。
+実際、法束は $\mathcal O(-2)$ であり、双対に一回のシフトがある。
+曲線の最上段から係数へのこの射は同型である。
+点の構造層の類は $1-[\mathcal O(-1)]$ であり、
+階数零なので係数の次数 $2j$ の元を最上段へ写し、符号を除いて切断を与える。
+両辺が $W$ 上階数一の自由加群なので主張が従う。
+従って十の評価が消える条件は中間商の十の制限が消えることに等しい。
+$TC^-$ でも $\mathrm{can}$ が各商で単射なので、結晶で判定できる。
+
+最後に $I_{p_0}$ は二つの横断する境界曲線の Koszul 表示により
+階数零の二因子の積を掛けるから第 $j+2$ 段に値を取る。
+$J_o I_{p_0}=1$ と最上段の階数一から再び同型を得る。
+よって境界直交補の任意の中間類を持ち上げ、$I_{p_0}J_o$ を引けば
+全評価の核に入る一意の持上げとなる。
+これで中間商への射が所要の同型を与え、$i=j+1$ の公式を得る。
+基底変更は各商の表示と制限の自然性から従う。
+\end{proof}
+
+\begin{theorem}[cyclotomic 加群の分解と固定格子]\label{thm:ams-cyclotomic-split}
+同じ仮定で、cyclotomic $T$ 加群として
+\[
+ X\simeq\Sigma^2 T\oplus T^{10}\oplus\Sigma^{-2}T .
+\]
+さらに $R\ne0$ が連結なら、圏の演算と十二標識から
+\[
+ L_a=\pi_{2a-2}TC(X)
+   =\ker\bigl(\varphi-\mathrm{can}:TC^-_{2a-2}(X)\longrightarrow TP_{2a-2}(X)\bigr)
+ \qquad(0\le a\le2)
+\]
+と定めた $\Z_p$ 加群の階数は順に $1,10,1$ である。
+$\mathrm{can}$ の後で $b^{-a}$ 倍する射により
+\[
+ \bigoplus_{a=0}^2(W\otimes_{\Z_p}L_a,p^a\sigma_W\otimes1)
+ \xrightarrow{\ \sim\ }(TP_{-2}(X),\varphi\,\mathrm{can}^{-1})
+\]
+を得る。$TC$ はこの三つの偶数次数以外の偶数次数では零である。
+\end{theorem}
+\begin{proof}
+$\mathrm{THH}(\mathcal C)$ は有限アフィン降下により下に有界であり、
+$X$ もそうである。cyclotomic 圏の単位からの写像スペクトルが $TC$ で、
+下に有界なこの場合は
+\[
+ \operatorname{map}_{T,\mathrm{cyc}}(T,X)\simeq TC(X)
+ \simeq\operatorname{fib}\big(TC^-(X)\xrightarrow{\varphi-\mathrm{can}} TP(X)\big)
+\]
+となる \cite[Definition~II.1.8, Proposition~II.1.9,
+Lemma~II.4.2]{NSCyclotomic}。ここでは円周作用を残して $p$ での射を
+一つ指定する記法を採用した。$TP$ の奇数次が零なので偶数次では核を取れる。
+式\eqref{eq:ams-cyclo}で $i=j+1$ と置くと、第 $a$ 成分の
+$TC^-$ の基底での係数 $z$ に対する方程式は
+\[
+ p^{(a-i)_+}\sigma_W(z)=p^{(i-a)_+}z .
+\]
+$\sigma_W$ が可逆で $W$ は $p$ 進分離的だから、$a\ne i$ なら
+$z=0$ である。$a=i$ では $z\in W^{\sigma_W=1}$ である。
+連結な場合は $t^p-t$ の根が定数だけなので Witt 成分ごとに見て
+この環は $\Z_p$ となり、格子の主張が従う。
+
+任意の $R$ で $a=i$ の基底を取り、対応する $TC$ 類を
+$\Sigma^{2a-2}T\to X$ として直和する。
+$TP_*$ では $b$ 倍が次数を二つ上げ、式\eqref{eq:ams-cyclo}の
+中間成分で恒等となる。よってこれは $TP_*$ 上の同型である。
+$TC^-_{2j}$ 上の同型も $\mathrm{can}$ の単射と
+$u_T^{j+1-a}$ または $v_T^{a-j-1}$ の非負冪の像が
+ちょうど $p^{(j+1-a)_+}$ 倍を与えることから従う。
+この射の余ファイバー $D'$ は下に有界で $TC^-,TP$ が消える。
+円周のノルム余ファイバー列から $(\Sigma D'_{hS^1})^\wedge_p=0$ である。
+もし $D'/p$ が零でなければ、その最下非零ホモトピー群は
+円周の連結性によりホモトピー軌道でも残る。これは矛盾である。
+従って $D'=0$ であり、所要の同値が従う。
+\end{proof}
+
+\begin{corollary}[通常の巡回鎖への還元]\label{cor:ams-cyclotomic-reduction}
+$\mathrm{prim}$ は同じ評価の核を表す。自然な射により
+\[
+ TC^-_*(X)/(u_T)\simeq HC^-_*(\mathcal C/R)_{\mathrm{prim}},\qquad
+ TP_*(X)/p\simeq HP_*(\mathcal C/R)_{\mathrm{prim}} .
+\]
+連結な場合、$R\otimes_{\Z_p}L_a\to HH_{2a-2}(\mathcal C/R)_{\mathrm{prim}}$
+も同型である。
+\end{corollary}
+\begin{proof}
+\cite[Construction~2.6, Remark~2.7]{MathewDegeneration}により
+相対 $HH$ は円周同変に $T\to HR$ で係数拡大したものである。
+\cite[Theorem~6.7]{BMSIntegral}のように、この操作は $u_T$ 倍の余ファイバーである。
+実際、係数上で $u_T$ 倍の余ファイバーは次数零に $R$ だけを持ち、
+これを $T$ 上でテンソルすればよい。
+二つの構成後には $u_T$ と $pb$ をそれぞれ殺す。
+乗法は単射なので次数ごとの商が得られる。
+最後は前定理の自由な各生成元を $HR$ に移せばよい。
+\end{proof}
+
+$L_a$ は幾何的な Frobenius 行列を入力とせず、cyclic nerve の
+二つの写像の核として指定される。完全な標数 $p$ の基底では
+この手順で通常の Hochschild 群の中の $\mathbf F_p$ 構造も得る。
+一方、基底と階数の証明には鏡の復元と結晶計算を用いた。
+$B_0$ 上の相対プリズムの計算、完全化 $B_0^{\mathrm{perf}}$ 上の
+絶対 $\mathrm{THH}$、混標数の $B$ 上の絶対 $\mathrm{THH}$ は区別する。
+最後のものの分解や、法 $p$ の鎖だけからの高い Witt 成分の計数は
+ここでの結論には含まれない。
+
+\begin{proposition}[有限骨格による Nygaard 濾過と Frobenius]
+\label{prop:ams-cyclo-skeleton}
+円周を $\mathbb T$、$E_n=S(\mathbf C^n)$ をスカラー作用付きの単位球面とし、
+$E_0=\varnothing$ とする。円周作用付きスペクトル $M$ について
+\[
+ D_n^j(M)=\pi_{2j}\operatorname{map}_{\mathbb T}(\Sigma^\infty_+E_n,M)
+\]
+と書く。$Y'=X^{tC_p}$ の作用は $\mathbb T/C_p\simeq\mathbb T$ で読む。
+$n\ge1$ とする。
+\begin{enumerate}
+\item $TC^-_{-2}(X)$ から $D_n^{-1}(X)$ への制限は全射で、その核は
+\[
+ v_T^n TC^-_{2n-2}(X)=\bigoplus_{a=0}^2 p^{(n-a)_+}H_a .
+\]
+従って円周の骨格だけで Nygaard の第 $n$ 段を指定できる。
+\item $TP_{2j}(X)/p^n\to D_n^j(Y')$ は同型である。
+$\varphi:TC^-_{2j}(X)\to TP_{2j}(X)$ の法 $p^n$ での値は
+\[
+ TC^-_{2j}(X)\longrightarrow D_n^j(X)
+     \xrightarrow{D_n^j(\varphi_p)}D_n^j(Y')
+\]
+で与えられる。特に次数 $-2$ では
+$D_{n+2}^{-1}(X)/p^n=TC^-_{-2}(X)/p^n$ から
+まず二段制限してよい。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$E_n/\mathbb T=\mathbf P^{n-1}(\mathbf C)$ である。
+$M$ の奇数次が消えるとき、一つの自由セルを加える余ファイバー列から、
+奇数次の写像群は消え、$D_{k+1}^j(M)\to D_k^j(M)$ は全射で
+核は $\pi_{2j+2k}M$ である。従って無限段からも全射となる。
+核の濾過は乗法的である。実際、積を定める対角は底空間の
+セル近似により、実次元 $2k$ 以下で二つのセルの次元の和が
+$2k$ 以下の部分へ移せる。ホモトピーは主束に持ち上がる。
+
+定理\ref{thm:ams-cyclotomic-split}により $\Sigma^{2a-2}T$ ごとに
+証明できる。まず $T$ について、各 $j$ の無限段は $W$ 上階数一、
+第 $k$ 商は $j+k\ge0$ なら $R$、それ以外で零である。
+係数の $p$ は零次セル上で零だから、掛けると一段進む。
+非零の各商で $W/p\to R$ の全射は同型なので、帰納的に
+第 $n$ 段は $p^{(n-(-j)_+)_+}$ 倍である。
+ここで段とは $E_n$ への制限の核をいう。
+次数をずらし $j=-a$ とすれば (1) を得る。
+
+次に \cite[Proposition~6.2]{BMSIntegral} から
+$\pi_*T^{tC_p}=R[\bar b^{\pm1}]$ である。
+\cite[Lemma~II.4.2]{NSCyclotomic}で無限段は $TP_*(R)$ となり、
+第 $k$ 商は全ての $k\ge0$ で $R$ である。
+再び零次セル上で $p$ は零なので、先の帰納法により核は
+全ての偶数次数で $p^n$ 倍となる。
+最後に cyclotomic 構造射 $\varphi_p:X\to Y'$ に沿う写像は
+同じ円周の骨格への制限と可換する。これで (2) を得る。
+\end{proof}
+
+例えば法二で $TC^-_{-2}$ の全十二次元を保持するには
+三段目を使えるが、Frobenius の出力の計算には一段目で足りる。
+一般にも $D_n^j$ の計算に必要な円周作用付き Postnikov 切断は
+$[2j,2j+2n-2]$ の範囲で足りる。これは各自由セルからの写像の
+長完全列で、下の切断は写像群の次数零と一、上の切断は
+ファイバーの次数零と負一を調べれば分かる。
+この有限性は残余円周の方向についてのものである。
+$C_p$ の Tate 構成そのものや、$\mathrm{can}$ による
+二つの表示の照合を同じ段数で打ち切ったわけではない。

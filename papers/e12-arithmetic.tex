@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.41}
+\author{}\date{2026年12月13日\quad v0.42}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -97,14 +97,18 @@ Greene--Plesserの閉変形座標とWeierstrass係数をresidueを保って明�
 正実球面と留数トーラスで原始cuspを定め、対数周期を求める。
 Hochschild上の因子作用から閉鏡写像の方向を決め、
 周期で規格化した整評価が通常のFourier展開となることを示す。
+原始部分での負巡回写像の水平性を一つの一次係数の消滅に帰着し、
+その係数を使った水平な補正を与える。
 また、正規化した定数項とCartier作用素により、Fano配置での
 二種類の鏡写像の各成分の整性を証明する。負成分を除いた対数級数の非負性を
 一ブロックまたは反射的な場合に示し、一般のFano配置には反例を与える。
 さらにこの鏡の形式Brauer群に基本周期で規格化された整乗法座標を与える。
 二十一係数の平滑開集合では、各正標数で高さの判定を六つの係数に帰着する。
-その微分の階数から標数七の例の Artin 不変量五を得る。
+超特異点での完備局所方程式を与え、標数七の例で Artin 不変量五と横断長十六を得る。
 閉 Fourier 座標で幾何側の原始結晶 Frobenius を
 $\operatorname{diag}(p^2,p\,1_{10},1)$ と決定する。
+鏡の標数 $p$ の完全な基底への引戻しでは、十二標識による原始部分で
+$TC^-_{-2}\to TP_{-2}$ とこれを比較し、cyclotomic 加群の分解を得る。
 形式 Brauer 群の乗法を球面対象の変形が定める局所枝の方程式に適用する。
 全係数商の$E_{12}$中心における接複体を計算し、
 最小$A_\infty$模型の幾何学的重みがHochschild内部次数の負の半分であることを明示する。
@@ -245,6 +249,9 @@ smallなHodge平坦座標との比較に必要な基礎論は
 補題\ref{lem:ams-tate-cech-sign}でTate分解の向きと層のtraceを照合し、
 補題\ref{lem:ams-central-cap}では相対類零の一入力と二入力の円板を用いて、
 共通の球面の移送における積分traceの符号を比較する。
+命題\ref{prop:ams-cardy-primitive}では
+\cite[Theorem~5.10]{SheridanBig25}と二つの円板の区間族を用いて、
+全圏の生成を用いず通常の open--closed の原始性を調べる。
 補正前の関手の一つの絶対符号については幾何的な数値評価を残す。
 
 \paragraph{整数係数の算術的実現.}
@@ -271,6 +278,13 @@ Todd類の平方根を整係数で仮定しない。
 絶対周期ホモロジーの一次特殊化は正標数で単射ですらない。
 \cite[\S3.2]{PVVGaussManin}の商を使い、
 命題\ref{prop:ams-integral-jet-quotient}で全素数の水平な一次持上げを与える。
+定理\ref{thm:ams-pd-word-transport}では十二対象の語での平行移動を
+任意の有限分割冪次数で構成し、合成の高次ホモトピーを与える。
+定理\ref{thm:ams-pd-crystal}では\cite{KatzNilpotentPD}の冪零性を用いて
+コホモロジー上の $p$ 進収束と結晶比較を得る。
+定理\ref{thm:ams-one-descendant}は巡回の対と通常の因子公式を使い、
+原始部分の水平性を隣接二根に対する一つの $u^1$ 係数に帰着する。
+その値を用いた補正は接続比較を仮定せず構成できる。
 
 形式群の超曲面公式と単位根の合同には\cite{VlasenkoHW,ZhangFormal}がある。
 定理\ref{thm:ams-brauer-period}は重み付き模型と境界解消で座標を合わせ、
@@ -288,7 +302,18 @@ Todd類の平方根を整係数で仮定しない。
 標数七の例で Artin 不変量五を得る。
 定理\ref{thm:ams-geometric-frobenius}では、十の反射と定数項により
 幾何側の未知定数を決定し、全素数で結晶 Frobenius の整行列を与える。
-cyclotomic Frobenius との比較は未解決である。
+K3 の $TP$ の加群と Frobenius の比較については
+\cite[\S6, (40)]{ABTopological}がある。
+ここでは\cite{BMSIntegral,BSPrisms}を使って相対 Nygaard 濾過の各段を
+閉変数の $p$ 進完備環で求め、完全な標数 $p$ の基底上では
+十二標識により中間商を取り出す。定理\ref{thm:ams-cyclotomic}では
+原始部分の $TC^-_{-2}\to TP_{-2}$ に整結晶 Frobenius を見いだし、
+定理\ref{thm:ams-cyclotomic-split}で cyclotomic 加群を分解する。
+命題\ref{prop:ams-cyclo-skeleton}では、円周作用の有限骨格で
+Nygaard の各段と法 $p^n$ の出力を求める。
+また定理\ref{thm:ams-height-local}では
+\cite{OgusHeight}の高さ層の方程式から、超特異点での完備局所環と
+六本の式が定める重複度を求める。
 
 トーリック鏡の正実周期、$\Gamma$ 格子と消滅サイクル、熱帯的な体積漸近には
 \cite[Theorems~5.7, 6.9--6.10, \S6.6]{IritaniPeriods}、
@@ -306,7 +331,7 @@ Hochschild作用から標構と閉変数を同時に決める。
 判別式の支持と鏡映から独立に決める。
 命題\ref{prop:ams-double-cap-criterion}と系\ref{cor:ams-single-higgs}は
 閉変数の比較を一つの Hochschild 作用の検査に帰着する。
-\S\ref{subsec:ams-morse-divisor}には区間族の解析的仮定を明記した別証を与える。
+\S\ref{subsec:ams-morse-divisor}には通常の円板の理論に区間族の貼り合わせを加えた別証を与える。
 定理\ref{thm:ams-two-jacobi}では、
 既知の積の初めの二つの Fourier--Jacobi 係数
 \cite[Corollaries~3.2--3.3]{Grit24}を支持と変換則から再構成する。
@@ -331,6 +356,9 @@ Hochschild作用から標構と閉変数を同時に決める。
 または Minkowski 和が反射的な場合に、関係格子の階数を問わず非負性を示す。
 一方、命題\ref{prop:ams-bs-negative}は一般の Fano 配置で同予想の反例を与える。
 系\ref{cor:ams-as-maps}は\cite[Conjecture~6.3]{ASLog} の特別な変数も扱う。
+さらに定理\ref{thm:ams-denominator}は最初の非整次数と分母の増大を決定する。
+系\ref{cor:ams-as-exponents}は生成格子に関する Fano 条件と非自明なブロックの
+指数 $-1$ を特別な対数解の整性で特徴付ける。
 定理\ref{thm:ams-moment}では、自由な指数による階乗比の整性
 \cite[Theorems~1.11--1.12]{ASRatio} とは別に、
 原点の内部性と列の生成性の下で、内部格子点に対応する
@@ -482,7 +510,7 @@ Tate算法・一般Weierstrass構成・極小正則模型の一意性は既知�
 その具体化と既存の開埋込みを組み合わせて、非被約・混標数基底にも同値を得る。
 別のchamberやnefにとどまる標識、非Noether基底への内在的定義の拡張は含めない。
 strictly cyclicな整数最小模型、非切断のderived moduli、
-次数付きliftを指定しない継続の一意性、一般の結晶格子の降下とcyclotomic Frobeniusの比較は未解決である。
+次数付きliftを指定しない継続の一意性、一般の結晶格子の降下と混標数基底でのcyclotomic Frobeniusの比較は未解決である。
 整数上の一般手法は既知のものを使っており、
 この具体的な全係数比較と判別因子の記述についての網羅的な先行性確認は残る。
 $HH^3$が既に標数零でも非零となるため、比較するmoduli問題の切断を明示する。
@@ -3570,6 +3598,14 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-siegel}
 \input{sections/ams-crystalline-frobenius}
 \input{sections/ams-special}
+\input{sections/ams-pd-words}
+\input{sections/ams-pd-crystal}
+\input{sections/ams-height-local}
+\input{sections/ams-nygaard}
+\input{sections/ams-cyclotomic}
+\input{sections/ams-cardy-ordinary}
+\input{sections/ams-denominator}
+\input{sections/ams-oc-obstruction}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -17440,5 +17476,48 @@ arXiv:2511.09264v1 (2025).
 確認箇所：Theorems~1.2, 4.7。任意可換基底上のquasi-compact separated schemeを扱う。
 本稿のweighted stack上のtraceはaffine atlasから直接構成する。
 
+\bibitem[Kat70]{KatzNilpotentPD}
+Nicholas M. Katz,
+\emph{Nilpotent connections and the monodromy theorem: applications of a result of Turrittin},
+Publ. Math. IH\'ES \textbf{39} (1970), 175--232.
+\url{https://www.numdam.org/item/PMIHES_1970__39__175_0/}.
+確認箇所：\S3.4、Theorem~5.10 とその証明（pp.~196--198）。
+標数 $p$ の相対 de Rham 接続の冪零指数に対する
+\v{C}ech 濾過の議論を用いる。
+\bibitem[Ogus01]{OgusHeight}
+A. Ogus,
+\emph{Singularities of the height strata in the moduli of K3 surfaces},
+in \emph{Moduli of abelian varieties}, Progr. Math. 195 (2001), 325--343.
+\url{https://math.berkeley.edu/~ogus/preprints/k3strat.pdf}.
+確認箇所：Lemmas~5, 9, pp.~333--335, (1)--(2),
+Propositions~11--12, Corollary~13, Proposition~14,
+Theorem~15, Corollary~16, Theorems~17, 19.
+\bibitem[BMS19]{BMSIntegral}
+B.~Bhatt, M.~Morrow and P.~Scholze,
+\emph{Topological Hochschild homology and integral $p$-adic Hodge theory},
+Publ. Math. Inst. Hautes \'Etudes Sci. 129 (2019), 199--310,
+\url{https://arxiv.org/abs/1802.03261v2}.
+参照箇所は Theorem~1.12, Lemmas~4.28, 4.30, Proposition~4.31,
+Propositions~6.2--6.3, Theorem~7.2, \S8.3.
+\bibitem[BS22]{BSPrisms}
+B.~Bhatt and P.~Scholze,
+\emph{Prisms and prismatic cohomology},
+Ann. of Math. (2) 196 (2022), 1135--1275,
+\url{https://arxiv.org/abs/1905.08229v4}.
+参照箇所は Corollary~4.12, Theorems~5.2, 6.3, Proposition~7.10,
+Definition~12.1, \S12.4, (12), Theorem~13.1, Definition~15.1, Theorems~15.2--15.3.
+
+\bibitem[BM12]{BMTHH}
+Andrew J. Blumberg and Michael A. Mandell,
+\emph{Localization theorems in topological Hochschild homology and topological cyclic homology},
+\url{https://arxiv.org/abs/0802.3938v4}.
+\bibitem[NS18]{NSCyclotomic}
+Thomas Nikolaus and Peter Scholze,
+\emph{On topological cyclic homology},
+\url{https://arxiv.org/abs/1707.01799v2}.
+\bibitem[AB19]{ABTopological}
+Benjamin Antieau and Daniel Bragg,
+\emph{Derived invariants from topological Hochschild homology},
+\url{https://arxiv.org/abs/1906.12267v1}.
 \end{thebibliography}
 \end{document}

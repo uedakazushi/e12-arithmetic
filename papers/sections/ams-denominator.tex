@@ -1,0 +1,380 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{最初の非整次数と分母の増大}
+\label{subsec:ams-denominator}
+
+定理\ref{thm:ams-moment}を、素数ごとの最初の非整係数と
+その先の分母の大きさに関する主張に強める。
+全次数は同定理で選んだ変数 $\mathbf y$ に関して取り、
+$\mathbf y^{L(w)}=r^w$ とする。
+元の変数なら $L$ は恒等写像である。
+$|a|=\sum_q a_q$ と書く。
+
+\begin{theorem}[分母が現れる次数と付値]\label{thm:ams-denominator}
+定理\ref{thm:ams-moment}の記号と仮定の下で、
+$S'=\{m\in S:D_m\ne0\}$ が空でないとする。
+$m\in S'$ に対し $d_m$ を $D_m$ の最低全次数とし、
+\[
+ \mu_N(m)=\min\{|L(w)|:w\in\mathbf N^I,\,
+             V(w)=Nm,\ n_i(w)<N\text{ for all }i\}
+\]
+と置く。空集合の最小値は $+\infty$ とする。
+十分大きい全ての素数 $\ell$ に対し、$E=\exp(T_0/P_0)$ の
+$\ell$ 進非整な係数が現れる最初の全次数は
+\begin{equation}\label{eq:ams-first-denominator}
+ r_\ell=\min_{m\in S'}\{\ell d_m+\mu_\ell(m)\}
+\end{equation}
+である。この値は $\ell$ の一次式に有界な周期関数を加えたものである。
+
+さらに $|a|=r_\ell$ となる指数 $a$ があり、全ての $n\ge1$ に対して
+\begin{equation}\label{eq:ams-ray-denominator}
+ \min_{|b|\le nr_\ell}
+      \operatorname{ord}_\ell[\mathbf y^b]E
+ =\operatorname{ord}_\ell[\mathbf y^{na}]E
+ =-n-\operatorname{ord}_\ell(n!)
+\end{equation}
+となる。従って係数の絶対値の上限で定める等半径の
+$\ell$ 進収束半径は $\ell^{-\ell/((\ell-1)r_\ell)}$ である。
+\end{theorem}
+\begin{proof}
+まず $\mu_N(m)$ の挙動を確かめる。
+$w$ を非負実ベクトルとし、$V(w)=m$、$n_i(w)\le1$ として
+$|L(w)|$ を最小にすると有理数 $\mu(m)$ と有理最適解が得られる。
+最適解の分母を払う正整数を $M$ とすれば
+\[
+ \mu_{N+M}(m)\le\mu_N(m)+M\mu(m),\qquad
+ \mu_N(m)\ge N\mu(m).
+\]
+前者は分母を払った最適解の加算による。
+定理\ref{thm:ams-moment}の丸めの議論は、素数に限らず
+十分大きい全ての $N$ について $\mu_N(m)<\infty$ を与える。
+従って $\mu_N(m)-N\mu(m)$ は $M$ を法とする各剰余類で
+非負かつ非増加であり、値が離散的だからやがて一定となる。
+有限個の $m$ について最小値を取れば、式\eqref{eq:ams-first-denominator}の
+右辺は傾き $\min_{m\in S'}(d_m+\mu(m))$ の一次式と周期関数の和になる。
+特にこの右辺を $r$ と置くと、十分大きい $\ell$ で $2r<\ell^2$ となる。
+
+$B=T_0/P_0$、$W=B-\ell^{-1}B^\sigma$ と置く。
+$\ell P_0P_0^\sigma W$ の全次数 $r$ 以下の項には、
+式\eqref{eq:ams-ct-defect-digit}の計算が全て適用できる。
+実際 $e+\ell a$ ($0\le e_q<\ell$) について $|a|\le r/\ell<\ell$ である。
+$F^{\ell-1}$ からは $\mathbf y^e$ の項だけが現れ得る。
+これが非零なら $e=L(w)$、$w\ge0$、$n_i(w)<\ell$ であり、
+$x$ の定数項に寄与するには $V(w)=\ell m$ が必要である。
+このとき $m$ は $\Delta$ の内部格子点である。
+実際、$w/\ell$ のブロック和が全て一未満だから、
+$m$ は $0\le c<1$ なる $c$ に対し $c\Delta$ に入る。
+従って法 $\ell$ での係数は $c(w)[\mathbf y^a]D_m$、
+それ以外の場合は零である。
+各 $m\in S'$ の最低次斉次部分の非零係数は有限個であり、
+十分大きい全ての素数で単元となる。
+よって $\ell P_0P_0^\sigma W$ は次数 $r$ まで整で、
+法 $\ell$ で初めて非零になる次数が $r$ である。
+$P_0P_0^\sigma$ は整単元だから、$W$ は次数 $r$ で初めて
+非整係数を持ち、その次数の非整係数の付値は全て $-1$ である。
+
+$W=\sum_b w_b\mathbf y^b$ とし、
+$\operatorname{ord}_\ell(w_b)=-j_b<0$ となる指数の集合を $A_-$ とする。
+$\log h$ の次数 $s$ の係数の分母の $\ell$ 進付値は
+$\lfloor\log_\ell s\rfloor$ 以下である。
+$B$ はこの対数に整級数を掛けて定数項を取ったものであり、
+$\ell^{-1}B^\sigma$ も同じ上界を満たす。
+従って $|b|\ge\ell^{j_b}$ である。
+$j_b\ge2$ では $\ell^{j_b}/j_b\ge\ell^2/2>r$ なので
+\[
+ |b|\ge rj_b\quad(b\in A_-),\qquad
+ \text{等号は } |b|=r,\ j_b=1\text{ のときに限る。}
+\]
+
+$W$ の整係数の項だけの和を $W_+$ とする。
+変数進収束する和 $B=\sum_{k\ge0}W^{\sigma^k}/\ell^k$ により
+\[
+ E=E_+\prod_{b\in A_-,\ k\ge0}
+       \exp\left(\frac{w_b}{\ell^k}\mathbf y^{\ell^k b}\right),
+ \qquad
+ E_+=\exp\left(\sum_{k\ge0}\frac{W_+^{\sigma^k}}{\ell^k}\right).
+\]
+定理\ref{thm:ams-ct-log}の最後の帰納法により $E_+$ は整単元である。
+十分大きい $\ell$、特に $\ell\ge3$ に対し
+$|\ell^k b|\ge r(j_b+k)$ であり、$k>0$ なら狭義である。
+各指数関数から $n_{b,k}$ 次の項を取って全次数が $nr$ 以下となるとき
+\[
+ \sum n_{b,k}(j_b+k)\le n,\qquad
+ \sum\operatorname{ord}_\ell(n_{b,k}!)\le\operatorname{ord}_\ell(n!)
+\]
+となる。後者は多項係数の整性から従う。
+従って式\eqref{eq:ams-ray-denominator}の右辺が付値の下界となる。
+
+$A_-$ のうち次数 $r$ の点の凸包の頂点 $a$ を一つ取る。
+$\mathbf y^{na}$ に対して下界が達成されるには $E_+$ から定数項を取り、
+$k=0$、$|b|=r$ の因子だけを使う必要がある。
+すると $a$ がこれらの $b$ の凸結合になるので全て $b=a$ である。
+従って下界を達成する寄与は $w_a^n/n!$ 一つだけで打ち消されない。
+次数 $r$ 未満は $E_+$ からしか寄与がないので最初の次数も確定する。
+最後に $\operatorname{ord}_\ell(n!)/n\to1/(\ell-1)$ より収束半径が従う。
+\end{proof}
+
+\begin{example}[全素数で分母と半径を決定できる例]
+上の $I_1=(1,2)$、$I_2=(-1)$、$p=2$ の例では、
+変数を $(t,z_1,r_3)$ とし、$q=\lceil\ell/2\rceil$ とすると、
+全ての素数で
+\[
+ r_\ell=3q,\qquad a=(q,2q,0),\qquad
+ R_\ell=\ell^{-\ell/(3q(\ell-1))}
+\]
+であり、式\eqref{eq:ams-ray-denominator}も成り立つ。
+実際、$T_0$ に現れる単項式 $t^i z_1^k r_3^u$ は
+$2i=k+u$ を満たす。$\log h$ の $z_1^s$ の項から来るなら
+$k\ge s$ なので、付値 $-j<0$ の項では $k\ge\ell^j$ が必要である。
+$P_0^{-1}$ は整で同じ指数の等式を満たすから、$B$ でも同様である。
+$\ell^{-1}B^\sigma$ でも同じことが言える。
+実際 $j=1$ でも $B$ の全ての項が $z_1$ で割れる。
+従って $W$ の付値 $-j$ の項の全次数は
+$3\lceil\ell^j/2\rceil\ge 3qj$ である。
+$r_3=0$ の公式から $a$ での $W$ の付値は $-1$ で、
+この次数で $r_3$ の指数が零の項はこれ一つである。
+奇素数では $j\ge2$ に対して上の不等号が狭義なので、
+定理\ref{thm:ams-denominator}の証明の後半がそのまま適用できる。
+
+$\ell=2$ では $j=2$ や一度の $\sigma$ で次数の下界に達し得る。
+しかし全次数 $3qn$ 以下で、付値の下界に達する積の総因子数
+$M=\sum n_{b,k}$ は $n$ に等しくなければならない。
+実際、$M\le n-2$ なら $\operatorname{ord}_2(M!)<\operatorname{ord}_2(n!)$ である。
+$M=n-1$ なら $\sum n_{b,k}(j_b+k)=n$ となるために
+$j_b+k=2$ の因子が一つ必要で、階乗の付値の和は
+$\operatorname{ord}_2((n-2)!)$ 以下となる。
+いずれも下界には達しないので、同じ結論が従う。
+\end{example}
+
+\begin{proposition}[一つの分母から収束半径への有限還元]
+\label{prop:ams-one-bad-prime}
+同じ $B=T_0/P_0$、$E=\exp B$ に対して、
+ある素数 $\ell$ で $\operatorname{ord}_\ell[\mathbf y^a]E=-j<0$ が
+既知とし、$d=|a|$ とする。このとき等半径の収束半径 $R_\ell$ は
+$\ell^{-j/d}$ 以下であり、$B$ の有限個の係数から決定できる。
+ここでは $\ell=2$ も含む。
+\end{proposition}
+\begin{proof}
+独立変数 $\mathbf u$ を取り、$\mathbf y=s\mathbf u$ とする。
+係数体を $\mathbf Q_\ell(\mathbf u)$ の Gauss 絶対値による完備化とすれば、
+$s^i$ の係数の絶対値は元の全次数 $i$ の係数の絶対値の最大値に等しい。
+$n>N$ の全てについて
+\[
+ (\lfloor\log_\ell n\rfloor+1/(\ell-1))/n<j/d
+\]
+となる $N\ge d$ を取る。これは左辺が $0$ に収束し、
+$\ell$ の相続く冪の間で減少することから有限回で選べる。
+$P$ を $B(s\mathbf u)$ の $N$ 次までの切断とする。
+前の証明の分母評価により、$\exp(\pm(B-P))$ の収束半径は
+ともに $\ell^{-j/d}$ より大きい。実際、上の左辺の $n>N$ での
+最大値より大きく $j/d$ より小さい有理数 $c$ を取れば、
+$|s|\le\ell^{-c}$ で $|B-P|<\ell^{-1/(\ell-1)}$ となる。
+
+\cite[Théorème~2, \S\S2.7--2.10]{RichardRadius} によれば、
+定数項零の多項式の指数の収束半径が一以上なら、その全係数が整である。
+もし $\exp P$ の半径が $\ell^{-j/d}$ より大きければ、
+有限拡大で $\ell^{-j/d}<|\lambda|$ がその半径未満となるように取り、
+$s\mapsto\lambda s$ とすれば、$\exp(P(\lambda s))$ の
+$d$ 次係数の絶対値は $\ell^j |\lambda|^d$ 以上で一を超え、矛盾する。
+従って $\exp P$ の半径は $\ell^{-j/d}$ 以下であり、
+上の二つの指数の半径との比較から $R_\ell$ に等しい。
+
+具体的には $D=\ell^e\ge N$、$d_i=\lfloor\log_\ell(D/i)\rfloor$ とし、
+$\zeta$ を位数 $\ell^{e+1}$ の一の冪根とする。
+同文献の Théorèmes~2, 3 の計算により
+\[
+ R_\ell^{-1}
+   =\max_{1\le i\le D}
+      \left|[s^i]\exp\left(\sum_{k=1}^D
+          \frac{[s^k]P}{\zeta^{\ell^{e-d_k}}-1}s^k
+                          \right)\right|^{1/i}.
+\]
+ここで $D$ は次数の上界でもよい。
+実際、$\ell\nmid k$ ごとに $k\ell^a$ 次の項をまとめ、
+変数 $s^k$ について次数上界 $\ell^{d_k}$ で
+同文献の Théorème~2 を適用する。
+$\ell$ 典型分解により、切断した各因子の整性は
+それらの積の $D$ 次までの整性と同値である。
+この判定を $s\mapsto\lambda s$ の全ての拡大体上の倍率に
+適用すると上の最大値が得られる。
+\end{proof}
+この手続きの入力は一つの非整係数である。
+与えられた小さい素数でそのような係数が存在するかどうかを
+決定する手続きまでは与えない。
+
+\begin{corollary}[特別な変数だけによる Fano 条件の判定]
+\label{cor:ams-as-converse}
+定理\ref{thm:ams-moment}と同じく原点が内部にあり、列が格子を張るとする。
+系\ref{cor:ams-as-maps}の
+$\exp(-U_i/\tau)$ が全て整数係数を持つことは Fano 条件と同値である。
+ブロックの文字数や列の相異性に仮定は要らない。
+\end{corollary}
+\begin{proof}
+十分性は系\ref{cor:ams-as-maps}の定数項表示から従う。
+非零の内部格子点 $m$ があれば、系\ref{cor:ams-mirror-fano-converse}
+と同じく $V(a)=-m$ となる全次数最小の非負指数 $a$ を取り、
+$n_i(a)>0$ となるブロック $i$ を選ぶ。
+$h=1-f_i$ とすれば $T_0=-U_i$ であり、
+$a$ 以下に非零の非負関係がないことから
+\[
+ [r^a] D_m=[r^a] T_m=-c(a)\mathsf h_{n_i(a)}\ne0 .
+\]
+従ってこの成分は十分大きい全ての素数で非整となる。
+\end{proof}
+
+この判定は特別な変数に対する級数だけを使う。
+実際、\cite[Theorem~4.11, \S6]{ASLog}で
+第 $i$ ブロックの特別な添字を除いた負の台が元のものに含まれるとき、
+全ての通常の添字の関係成分は非負である。
+従って全ての特別な添字の関係成分は非正であり、
+負の台は変わらない。このため特別な変数の対数解の公式は
+非 Fano でも適用できる。
+一般に列の生成する格子が真部分格子なら、判定にはその生成格子を使う。
+例えば一ブロックの $(2,-2)$ は生成格子 $2\mathbf Z$ に関して
+Fano であり、同じ式の係数から周囲の格子 $\mathbf Z$ は復元できない。
+
+\subsection{特別な指数を変えた場合}
+\label{subsec:ams-as-exponents}
+
+\begin{proposition}[負の整数指数の変更に対する制約]
+\label{prop:ams-as-exponents}
+定理\ref{thm:ams-bs-b}の記号で Fano 条件を外し、各ブロックに正整数 $b_i$ を取り、
+$\mathbf b=(b_i)_i$ と書く。元の変数または同定理の変数変換の後で
+\[
+ F_{\mathbf b}=\prod_i(1-f_i)^{b_i},\qquad
+ \omega_{\mathbf b}=\frac{F_{\mathbf b}^{-1}}{\operatorname{CT}(F_{\mathbf b}^{-1})},
+ \qquad B_{\mathbf b}(h)=\operatorname{CT}(\omega_{\mathbf b}\log h)
+\]
+とする。任意の $h\in1+JA$ に対し、
+$\exp(B_{\mathbf b}(h))$ が整数係数を持つことは
+$B_{\mathbf b}(h)=B_{\mathbf1}(h)$ かつ $\exp(B_{\mathbf1}(h))$ が
+整数係数を持つことと同値である。
+等号が破れる場合には十分大きい全ての素数で非整となる。
+特に配置が Fano なら等号だけで十分であり、両者の差の最低全次数が $d<\infty$ なら、
+十分大きい全素数 $\ell$ で非整係数が現れる最初の全次数は
+$\ell d$ である。
+\end{proposition}
+\begin{proof}
+$P_{\mathbf b}=\operatorname{CT}(F_{\mathbf b}^{-1})$、
+$T_{\mathbf b}=P_{\mathbf b}B_{\mathbf b}(h)$ と置く。
+差の最低全次数が $d$ なら、$\ell>\max(d,\max_i b_i)$ として
+全次数 $\ell d$ 以下で、式\eqref{eq:ams-ct-defect-digit}と同様に
+\[
+ \ell T_{\mathbf b} P_{\mathbf b}^\sigma-P_{\mathbf b}T_{\mathbf b}^\sigma
+ \equiv\operatorname{CT}\left(
+ \prod_i(1-f_i)^{\ell-b_i}
+ \frac{(\log h^\sigma(x^\ell))P_{\mathbf b}^\sigma-T_{\mathbf b}^\sigma}
+      {F^\sigma(x^\ell)}\right)\pmod\ell .
+\]
+ここで分母に現れるのは $F_{\mathbf1}=F$ である。
+全変数の指数が $\ell$ の倍数である部分を取ると、
+積 $\prod_i(1-f_i)^{\ell-b_i}$ の各変数の次数は $\ell$ 未満だから
+その定数項しか寄与せず、右辺は
+\[
+ \bigl(P_{\mathbf b} P_{\mathbf1}
+       (B_{\mathbf1}(h)-B_{\mathbf b}(h))\bigr)^\sigma
+\]
+となる。従って十分大きい全ての $\ell$ で次数 $\ell d$ に非零係数がある。
+Fano の場合、積の各単項式で $x$ の指数が $\ell$ の倍数なら
+その指数は零である。実際、$\ell$ で割った指数は
+$(1-1/\ell)\Delta$ に入る。
+従って元の右辺全体も最後の式に
+$\operatorname{CT}(\prod_i(1-f_i)^{\ell-b_i})$ を掛けたものに等しく、
+次数 $\ell d$ で初めて非零となる。
+定理\ref{thm:ams-ct-log}の最後の帰納法は各次数までの切断で成り立ち、
+逆も $\exp(B_{\mathbf b})^\ell/\exp(B_{\mathbf b})^\sigma$ の対数を
+同じ次数まで取れば従う。従って指数化後の最初の非整次数は $\ell d$ 以下で、
+Fano なら $\ell d$ に等しい。逆向きは明らかで、Fano の場合の
+十分性には定理\ref{thm:ams-ct-log}を適用すればよい。
+\end{proof}
+
+\begin{corollary}[特別な対数解に対する指数の一意性]
+\label{cor:ams-as-exponents}
+原点が内部にあり、列が格子を張るとする。全ての $\exp(B_{\mathbf b}(1-f_i))$ が
+整数係数を持つための必要十分条件は、配置が Fano であり、かつ
+非零の列を一つでも含む全ブロック $i$ で $b_i=1$ となることである。
+\end{corollary}
+\begin{proof}
+系\ref{cor:ams-as-converse}と命題\ref{prop:ams-as-exponents}により Fano 条件は必要である。
+零の列しか含まないブロックの因子は正規化で消えるから十分性は明らかである。
+$b_j>1$ かつ $I_j$ に非零列 $v_q$ があるとする。
+原点が内部にあるので全成分が正の整数関係が存在し、
+その中に含まれる $a\in K_{\ge0}$ で $a_q>0$ となる極小のものを取れる。
+すると $0<u\le a$ なる $u\in K_{\ge0}$ は $a$ 自身しかない。
+実際、$u_q=0$ なら $a-u$ が極小性に反する。
+従って $n_i=n_i(a)>0$ のとき
+\[
+ -[r^a]B_{\mathbf b}(1-f_i)
+   =\frac{\prod_k(b_k)_{n_k}}{\prod_p a_p!}
+      \sum_{s=0}^{n_i-1}\frac{1}{b_i+s},
+ \qquad (z)_n=\prod_{s=0}^{n-1}(z+s).
+\]
+これは $b_i$ による微分から従う。
+右辺の分子のうち第 $i$ ブロックは $(z)_{n_i}$ の導関数であり、
+$z\ge1$ で正かつ非減少、$n_i\ge2$ なら狭義増加である。
+$j$ 以外のブロックにも $a$ の台があればその一つを $i$ に選び、
+なければ $i=j$ とする。後者では $v_q\ne0$ より $n_j\ge2$ である。
+いずれも右辺は $\mathbf b=\mathbf1$ のときより真に大きい。
+従って命題\ref{prop:ams-as-exponents}により必要性が従う。
+\end{proof}
+
+\cite[(6.1)]{ASLog}の特別な指数 $-1$ を $-b_i$ に替え、
+パラメータもこれに応じて $\beta=-\sum_i b_i\widehat a^{(i)}_0$
+とすれば、特別な変数の対数解の補正がちょうど $B_{\mathbf b}(1-f_i)$ である。
+実際、特別な添字を一つ除いた負の台の極小性は、通常の成分の非負性が
+特別な成分の非正性を含意するので変わらない。
+同文献 Theorem~4.11 で $[-b_i]_{-n}=(-1)^n(b_i)_n$、
+$s_{n,n-1}(-b_i)/[-b_i]_{-n}=-\sum_{s=0}^{n-1}(b_i+s)^{-1}$
+を用いればよい。
+特別な変数以外に対する極小性はここでは仮定しない。
+
+\begin{proposition}[内部に台を持つ分子の一意性]\label{prop:ams-inner-numerator}
+定理\ref{thm:ams-ct-log}の $F,\Delta$ を固定する。
+正整数 $b$ と $g\in\mathbf Z[x^{\pm1}][[\mathbf y]]$ に対し
+$A'=g/F^b$ とし、$g$ の台が $\operatorname{int}(b\Delta)$ に含まれるとする。
+補助変数を許して全ての $h$ に対し
+$\exp(\operatorname{CT}(A'\log h))$ が整数係数を持つことは、
+$A'=c\omega$ となる $c\in\mathbf Z$ が存在することと同値である。
+\end{proposition}
+\begin{proof}
+十分性は定理\ref{thm:ams-ct-log}から従う。
+必要性については、補助変数 $z$ を用いた $h=1-zx^{-v}$ だけを考える。
+前と同じく $\ell$ 乗と $\sigma$ の商の対数で $z^\ell$ の係数を読むと
+\[
+ [x^{\ell v}]A'\equiv[x^v](A')^\sigma\pmod\ell
+\]
+が全ての $v$ と素数 $\ell$ に対して従う。
+$v=0$ の場合に $\ell$ を各全次数より大きく取って動かせば、
+$\operatorname{CT}A'=c\in\mathbf Z$ と分かる。
+一方、$\ell>b$ なら $(b-1)!$ が単元なので
+定理\ref{thm:ams-ct-log}の $M_F$ の計算を法 $J^N$ で適用でき、
+$CA'\equiv c\omega^\sigma\pmod\ell$ となる。
+従って任意の $N$ について得られた合同を元の級数環に戻すと
+$(A')^\sigma\equiv c\omega^\sigma\pmod\ell$ である。
+$\sigma$ は法 $\ell$ でも単射であり、これは全ての $\ell>b$ について
+成り立つから $A'=c\omega$ である。
+\end{proof}
+
+内部という条件は本質的である。$\Delta=[-1,1]$、$F=1-tx$、
+$A'=tx/(1-tx)$ なら $CA'=(A')^\sigma$ が全素数で成り立ち、
+定理\ref{thm:ams-ct-log}の対数の計算から
+全ての $h$ に対する整性が従うが、$A'$ は $\omega$ の定数倍ではない。
+また $0\ne m\in\mathbf Z^d$ に対して
+$\exp(\operatorname{CT}(x^m\omega\log h))$ が全ての $h$ で
+整となることはない。実際、$h=1-zx^{-m}$ として $F$ の変数を
+全て零にすると $\exp(-z)$ になる。
+
+\begin{remark}
+\cite[Theorem~4.1]{ASZero} は別のパラメータ $\beta=0$ で、
+対数を含まない解が $1$ の場合に対応する。
+実際、同文献で $a_j$ は同一の線型形式で値一を取るので
+$\sum_j l_j a_j=0$ なら $\sum_j l_j=0$ である。
+従って同文献 \S2 の級数は
+\[
+ G_k=\operatorname{CT}\log\left(
+               1+\sum_{j\ne k}(\lambda_j/\lambda_k)x^{a_j-a_k}\right).
+\]
+展開すると $-l_k=\sum_{j\ne k}l_j>0$ について
+符号 $(-1)^{-l_k-1}$ と係数 $(-l_k-1)!/\prod_{j\ne k}l_j!$ が得られる。
+その指数の整性は定理\ref{thm:ams-ct-log}で
+$F=1$、$\Delta=[-1,1]^d$ としても従う。
+\end{remark}
