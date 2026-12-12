@@ -1,0 +1,200 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{五つの円板族から接続と巡回の対を同時に得る}
+\label{subsec:ams-oc-five}
+
+$D_q=D_{\lambda(q)}$、$l_q=l_{\lambda(q)}$ と略記する。
+$\epsilon$ は次数零への射影とし、$\lambda_n$ は
+\S\ref{subsec:ams-oc-surface}の定義を全ての $n\in H^2(X,\Z)$ に使う。
+補題\ref{lem:ams-oc-all-extension}から命題\ref{prop:ams-all-crossing}までの
+通常の円板の解析と向きを使う。正の挿入の後の巡回写像を $Q$ と書く。
+写像の値は Morse 複体の整数上の縮約を通じて読む。
+複数の出力条件に共通の円板データを用いる。
+$T_q$ は挿入後の演算を使った $T_{\lambda(q)}$ である。
+
+\begin{lemma}[合流の積への還元]\label{lem:ams-oc-collision-product}
+定数項が通常の語からなる負巡回サイクル $y$ に対し、
+\begin{align}
+ \epsilon Q T_q y&=u D_q(\epsilon Q y)\pmod {u^3},\label{eq:ams-five-point}\\
+ \lambda_n Q T_q y&=u D_q(\lambda_n Q y)
+                      -(n,l_q)\epsilon Q y\pmod {u^2}.\label{eq:ams-five-surface}
+\end{align}
+第二式を $u$ で還元した式は通常の任意の Hochschild サイクルで成立する。
+\end{lemma}
+\begin{proof}
+最小点に至る上昇半直線の始点を $p_0\notin V$ とする。
+ここで Morse 関数は最小点が一つのものを用い、点の向きを正とする。
+共通の場の選択により一点条件そのものだから、
+系\ref{cor:ams-crossing-finite}で $m=2$ とし、
+補題\ref{lem:ams-oc-insertion}を使えば第一式を得る。
+
+第二式のため $n$ を第一 Chern 類とする複素直線束の横断切断の
+零点集合を $\Sigma$ とする。各因子に横断的で二重交点を避け、
+Morse 胞体に横断的に取る。有限個の基底について行えばよい。
+補題\ref{lem:ams-oc-surface}の有限長の流れの議論により
+$\lambda_n Q$ を三つの直接評価で計算できる。
+ここで零端での違いを確認する。零端で評価点が
+$\Sigma\cap V_q$ に入れば、その出力の合流は
+補題\ref{lem:ams-oc-collision}で実余次元二である。
+曲面条件に加えて出力を交点に固定する二条件は独立であり、
+角を切らない零、一次元では生じない。正の長さの内部と無限長では
+同じ摂動と破断の議論が使える。従って三族の比較は
+$y$ にも $T_q y$ にも適用できる。後者の定数項も通常の語である。
+
+曲面出力に系\ref{cor:ams-crossing-finite}を $m=1$ で使う。
+補題\ref{lem:ams-oc-collision}の向きにより、残る合流の計数は
+\[
+ R^\Sigma_q(\iota y)=
+   \sum_{x\in\Sigma\cap V_q}
+     \operatorname{sgn}_x(\Sigma,V_q)\ O^{[x]}(\iota y)\pmod {u^2}.
+\]
+$\iota$ は正の挿入である。$O^{[x]}$ は出力を $x$ に固定し、
+交点一つを出力で指定した計数である。
+忘れた標点の寄与も含めて元の相対類で重み付けする。
+残った安定化標点を対称群で割った後に係数は一である。
+
+各 $x$ から $p_0$ に至り、初速の法成分が非零で以後 $V$ を避ける
+道を取る。これは実余次元二の層を避ける一般位置でよい。
+角を切らない三族に、道上の動く点への評価を課す。
+両端を固定し、内部の道の変分で全ての型に同時に横断性を課せる。
+一点を指定した次元が零以下の場合に端を調べる。
+内部では出力での接触はなく、他の退化は通常の一段の破断に限る。
+始点では出力に $V_q$ の一交点が必ず来る。
+実際、出力近傍の巻き数の保存で少なくとも一標点が合流する。
+この一つだけなら $x$ への評価条件に含まれ、
+これを超える接触の実余次元は少なくとも二である。
+これは局所的には最初の法方向の値を既に固定しており、
+追加の消滅は法方向の導関数に課す条件だからである。
+従って始点では単純接触の剛体解だけが残り、他の破断はない。
+補題\ref{lem:ams-oc-collision}の動く点の計算により
+その各々に符号を保つ一枚の襟がある。終点は通常の一点条件である。
+
+道の線を最後に置いて計数したホモトピーを $H$ とする。
+式\eqref{eq:ams-crossing-ordinary}の一段の面を足せば
+両端の差は全体の符号を除き $H(b_{\mathrm{tot}}+uB)$ であり、
+$\iota y$ 上で消える。従って各 $O^{[x]}(\iota y)$ は
+$\epsilon Q y$ に等しい。交点符号の和は $(n,l_q)$ だから第二式を得る。
+定数項には $F_0$ のみを使い、持上げを要しない。
+\end{proof}
+
+\paragraph{Morse 出力を残す別証.}
+式\eqref{eq:ams-five-surface}には有限長の曲面への継続を使わない方法もある。
+補題\ref{lem:ams-oc-all-extension}の共通の流れの時刻一での写像を
+$\phi$ とする。指数二の臨界点 $p$ について
+\[
+           \Sigma_p=\phi^{-1}C_-(p),\qquad
+           v_q(p)=\#(\Sigma_p\pitchfork V_q)
+\]
+と置く。一般の選択により、この交叉は有限個の点からなり、
+他の因子を避ける。実際、降下胞体の極限で新たに現れる
+指数一以下の胞体の逆像は $V$ と交わらない。
+Morse 微分が $v_q$ を殺し、これが $l_q$ を表すことは
+補題\ref{lem:ams-oc-test}の閉多様体からの写像の計算で
+$f$ を $-f$ にし、$\phi|_{V_q}$ を使えば分かる。
+$\phi$ は恒等にイソトピックであり、交叉の二平面の交換の符号は正である。
+特に $\lambda_n$ を誘導する整数の Morse 汎関数
+$\Lambda_n$ を取ると $\Lambda_n(v_q)=(n,l_q)$ である。
+
+命題\ref{prop:ams-all-crossing}の Morse 出力に
+$\Lambda_n$ を後合成し $\Lambda_n\partial=0$ を使う。
+合流点では出力半直線はその始点から一意に決まり、
+時刻一のデータを消去すると出力条件はちょうど $\Sigma_p$ である。
+線型化でも初期値零の常微分方程式の作用素は同型で、
+残る向きは $\phi$ により引き戻した法条件のものである。
+従って前証明の局所交叉の式が各交点で成り立つ。
+ここでは出力が $\Sigma_p$ に入る面の全体を単独のサイクルとしては扱わない。
+破断を消すのは $\Lambda_n$ を合成する段階である。
+交点に固定した方程式の正則性も、合流の横断性で、
+出力の四条件を $\Sigma_p$ と $V_q$ の法条件に分ければ従う。
+以後の点の移動だけは前証明と同じで、
+合流項は $\Lambda_n(v_q)\epsilon Qy$ となる。
+特にこの証明での五族は、同じ Morse 半直線を用いてよい。
+
+\begin{theorem}[五族による比較]\label{thm:ams-oc-five}
+定理\ref{thm:ams-monoid-hms}の指定部分圏で通常の $\mathrm{OC}$ の
+擬同型と対を入力とする。
+これには命題\ref{prop:ams-cardy-primitive}と系\ref{cor:ams-cardy-pairing}
+の通常の理論を使ってよい。$Q$ は同じ通常の写像を持つ
+次数零の負巡回鎖写像とし、前補題に使った五族がその指定した範囲を与えるとする。
+すなわち一点で $F_0,G_0,F_1,G_1,F_2$、次数二の射影で
+最初の三族を使い、角の通過の解析はこの範囲に限る。
+このとき共通符号を合わせた $Q'$ は
+定理\ref{thm:ams-horizontal-oc-words}の $Q_{\mathrm h}$ と
+濾過ホモトピックである。従って定理\ref{thm:ams-integral-negative}の
+接続と対の両方の結論が成立する。
+ここに\cite[\S\S6--7]{GSCyclic25}の巡回の対と接続の定理は要らない。
+\end{theorem}
+\begin{proof}
+\emph{依存関係.}
+式\eqref{eq:ams-five-surface}の定数項を
+定理\ref{thm:ams-flat-mirror}の $\alpha$ に使う。
+$Q\bmod u$ の像が $a_0$ だから、
+全ての $n$ との対を取り、単模性から式\eqref{eq:ams-higgs-only}を得る。
+補助因子の方向からの移行には整数捩れのないことを使う。
+これで同定理の残りの証明が巡回の対を使わずに通り、
+標構の符号を合わせて $Q'z=1$ とできる。
+ここでは負巡回の接続比較を使って周期座標を決めてはいない。
+
+次に式\eqref{eq:ams-oc-words-frame}は幾何側と指定同値から従う。
+その基底の各元の定数項は通常の語に取れる。
+実際、定数項を通常の語に替える境界を選び、その原像に
+$b+uB$ を作用させて引けばよい。
+$V(l_q)$ の像の定数項は先の計算で $l_q$ となる。
+$V(m)$ は $m$ に線型なので全 $m\in M_X$ でも同様である。
+$t$ の像の定数項は、$z$ との通常の対から $\mathrm{pt}$ となる。
+実際、幾何側で $t=T_{\lambda}T_{\lambda'}z$、
+$(l_\lambda,l_{\lambda'})=1$ と取り、
+二回の Higgs 作用のうち一回を他方に負号付きで移せば、
+$V(l_\lambda),V(l_{\lambda'})$ の対で決まる。
+これは周期次数零の対で $u z,u^{-1}t$ に移る際の負号も含めた計算である。
+同様に $w_\gamma$ の像の定数項 $U_\gamma$ は $M_X^\perp$ に入り、
+Gram 行列は $-G$ である。これで通常の因子作用の全体も得た。
+従って定理\ref{thm:ams-horizontal-oc-words}が使える。
+
+\emph{対を仮定せずに高次を決める.}
+次数だけから、負巡回ホモロジー上で
+\[
+ Q'z=1,\quad Q'V(m)=m+u\beta(m),\quad
+ Q't=\mathrm{pt}+uc+u^2d,\quad Q'w_\gamma=U_\gamma+u a_\gamma
+\]
+と書ける。ここで $c\in H^2(X;A)$ に直交条件はなく、
+$\beta,a_\gamma,d$ は互いに独立に置いた。
+式\eqref{eq:ams-five-point}で $y=z$ とすると $\beta(l_q)=0$、
+従って $\beta=0$ である。次に $y=V(m)$ とすると
+\[
+ -(l_q,m)d=0,\qquad -(l_q,m)(n,c)=0
+\]
+を得る。後式は式\eqref{eq:ams-five-surface}から来る。
+$(l_q,m)\ne0$ となる一組を取り、無捩れ性と単模性から $c=d=0$ となる。
+最後に $y=w_\gamma$ に第二式を使えば
+\[
+             D_q U_\gamma = a_\gamma l_q .
+\]
+左辺は直交補、右辺は $M_X$ の側に入るので両方零である。
+よって $a_\gamma=0$ であり、全対数導分と単項式の係数を比較して
+$U=U^0$ となる。この段階まで整数係数を保つ必要がある。
+例えば標数 $p$ だけで微分を消しても $p$ 乗の項が残り得る。
+
+以上で $Q'$ と $Q_{\mathrm h}$ の全列が一致する。
+定理\ref{thm:ams-horizontal-oc-words}の縮約で鎖ホモトピーを得る。
+周期次数零で $uz,V(m),u^{-1}t,w_\gamma$ 上の対が一致するので、
+第二引数で $u\mapsto-u$ とする規約、斉次性および $u$ 無捩れ性から
+負巡回上の対も一致する。鎖上での比較にも同じ縮約を使える。
+各有限商への還元と導来基底変換を先に行い、その後に逆極限を取る。
+接続は導分が延びる場合に限りその導分について比較する。
+\end{proof}
+
+通常の理論を使うときの順序を補足する。
+まず命題\ref{prop:ams-novikov-subcategory}で指定部分圏を比較し、
+その上で命題\ref{prop:ams-cardy-primitive}の区間族と
+系\ref{cor:ams-cardy-pairing}で式\eqref{eq:ams-novikov-pair}を得る。
+ここで使う $\alpha$ とその対の計算に全圏の生成性は要らない。
+この通常の擬同型を補題\ref{lem:ams-integral-bar-generation}に入れてから
+全圏へ進む。従って定理\ref{thm:ams-monoid-hms}の証明で採用した
+巡回の対の零次部分を、ここで別に仮定する必要もない。
+
+幾何的な全次数の $Q$ は式\eqref{eq:ams-crossing-ordinary}の
+通常の面の式だけで鎖写像となる。同じ積で
+命題\ref{prop:ams-oc-all-continuation}の条件を満たす変更にも結論は移る。
+この議論は指定された K3 と bulk 零の範囲での別証である。
+一般の巡回開閉写像の自然性や、解析の基礎となる通常の円板の
+コンパクト性、貼り合わせ、向き線を独立に再構築するものではない。

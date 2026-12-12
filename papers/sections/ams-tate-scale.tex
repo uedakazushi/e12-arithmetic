@@ -1,0 +1,174 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{周期変数の全桁の規格化}
+\label{subsec:ams-tate-scale}
+
+系\ref{cor:ams-tate-all}の係数 $d$ を求める。
+ここで使うのは射影直線だけであり、素数二も含める。
+まず次の小節でも使う一意性を示す。
+$k$ は完全体、$W=W(k)$ とし、
+\[
+ D_W(B)=(L\Omega_{B/W})^\wedge_p,\qquad
+ D_W^{\mathrm H}(B)=(\widehat{L\Omega}_{B/W})^\wedge_p
+\]
+と置く。右辺だけ Hodge 完備化を行う。
+
+\begin{lemma}[完備化前からの射]\label{lem:ams-tate-dp-unique}
+$\widetilde P$ は $W$ 上の滑らかな代数の濾過順極限で、$P=\widetilde P/p$ が完全な環とする。
+$B=\widetilde P/(f_1,\ldots,f_s)$ は正則列による商、
+$E=B/p$ は準正則半完全環とする。
+以下では $B$ が $W$ 上平坦な場合と、列の先頭が $p$ で $B=E$ の場合を使う。
+$D_W(B)$ はconnective、すなわち $j<0$ で $\pi_j=0$ である。
+従って $p$ 捩れを持たない離散的な $p$ 進完備環 $C$ への
+可換環スペクトルの射は、$\widetilde P^\wedge_p=W(P)$ 上の値で
+ホモトピーを含めて一意に決まる。
+同じ結論は $\pi_0$ で乗法的なスペクトルの射にも成り立つ。
+また $D_W^{\mathrm H}(B)$ は離散的で、
+$p$ 完備化した $HP(B/W)$ の Antieau 濾過は
+二倍速の Postnikov 濾過である。
+\end{lemma}
+\begin{proof}
+$p$ 進完備な平坦持上げ $\widetilde P^\wedge_p$ は完全環 $P$ の
+strict $p$-ring なので $W(P)$ である。
+$D_W(\widetilde P)=W(P)$ かつ $D_W(B)=D_{\widetilde P}(B)$ である。
+実際、後者の自然な射を導来 $p$ 還元すると
+$B\otimes_W^{\mathbf L}k$ の $k$ と $P$ に関する
+導来 de Rham の比較となる。$L_{P/k}=0$ なので尽くす共役濾過の
+各商で同型である。前者は増大 $D_W(\widetilde P)\to\widetilde P^\wedge_p$ を法 $p$ で確認する。
+
+\cite[Proposition~8.5]{BhattDerivedDR}により
+$D_{\widetilde P}(B)$ は $p$ 進完備な自由 PD 多項式環
+$\widetilde P\langle X_1,\ldots,X_s\rangle^\wedge_p$ 上で
+$X_i-f_i$ に関する Koszul 複体で計算できる。
+実際、各一変数の自由 PD 多項式環からの射を導来基底変更して
+得る表示なので、次数零へはこの環から全射がある。
+従って負のホモトピー群は零である。
+標的が離散的なら写像空間は $\pi_0$ からの環写像の離散集合である。
+スペクトルの射でも $\pi_0$ で加法群の間の射を指定すれば十分である。
+$X_i^{[n]}$ の像の $n!$ 倍は $f_i^n$ の像だから一意であり、
+$p$ 進連続性で全体も決まる。
+ここで用いたのは $p$ 進完備化で、無限の PD 級数への代入はしていない。
+
+一方、$L_{B/W}$ を導来 $p$ 完備化すると、
+$L_{\widetilde P/W}\bmod p=L_{P/k}=0$ と正則列の表示から
+次数一の自由加群である。従って Hodge の各商は完備化後に離散的で、
+有限商間の $\pi_0$ の射は全射になる。これで $D_W^{\mathrm H}(B)$ の
+離散性を得る。$HP$ の第 $i$ 商はこの複体の $[2i]$ である
+\cite[Theorem~1.1, Corollary~4.11]{AntieauCyclic}。
+この濾過は $p$ 完備化後でも完備かつ尽くす。
+完備性は極限の交換でよく、尽くすことは大きく負の段で確認できる。
+実際、段 $i$ から全体への余ファイバーは、$p$ 完備化前でも
+$[2j]$ ($j<i$) の Hodge 完備な商からなり、
+各商はホモトピー次数 $2j$ 以下にある。
+後者は余接複体の Tor 振幅が $[0,1]$ にあれば従い、
+ここでは $\widetilde P/W$ の余接複体の平坦性と正則列から従う。
+各商を法 $p^n$ で取っても上界は $2j+1$ で一様である。
+完全な濾過で各商が次数 $2j$ に集中するので
+第 $i$ 段は $\tau_{\ge2i}$ に一致する。
+\end{proof}
+
+この補題を使う二つの射を記す。
+$E$ は上のような環とし、$A_{\mathrm{crys}}(E)$ の Nygaard 完備化を
+$\widehat A_{\mathrm{crys}}(E)$ と書く。
+特殊ファイバーへの写像 $B\to E$ から標準射
+\begin{equation}\label{eq:ams-tate-dp-comp}
+ D_W(B)\longrightarrow
+  \sigma_W^*\Delta_{E/W}\longrightarrow\widehat A_{\mathrm{crys}}(E)
+\end{equation}
+がある。実際、滑らかな $W$ 代数からこの式を作るには、
+de Rham と特殊ファイバーの結晶との比較から
+$E$ に引き戻せばよい。多項式分解に適用して左 Kan 延長すれば
+一般の $B\to E$ で自然な射を得る
+\cite[Remark~3.26]{BhattDerivedDR}、
+\cite[Theorem~5.2, Construction~7.6]{BSPrisms}。
+第二射には補題\ref{lem:ams-tp-hp-middle}で照合した比較を使う。
+完全環 $P$ の上では $\widetilde P^\wedge_p=W(P)$ からの標準写像である。
+実際、法 $p$ で通常の還元となり、完全環の各元の全ての $p$ 冪根から
+Teichm\"uller 元の像が一意に決まる。
+従って別の射
+\[
+ D_W(B)\longrightarrow D_W^{\mathrm H}(B)
+       \longrightarrow\widehat A_{\mathrm{crys}}(E)
+\]
+が $\widetilde P$ で同じ値を与えれば、合成は
+式\eqref{eq:ams-tate-dp-comp}である。
+この主張を準正則半完全環の図式で使うときは、各対象で上の表示を
+選べばよい。実際、始域が connectiveで標的が離散的なので、
+図式内での比較に必要な写像空間も離散的である。
+
+\begin{theorem}\label{thm:ams-tate-scale}
+補題\ref{lem:ams-tp-orientation}の規格化で全ての素数について
+$d=1$ である。従って系\ref{cor:ams-tate-all}の同値は
+命題\ref{prop:ams-tate-lift}の生成元をそのまま使える。
+\end{theorem}
+\begin{proof}
+$k=\mathbf F_p$ とする。可換モノイド $N$ に対し、
+球スペクトル上のモノイド環を $\mathbb S[N]$ と書く。
+円周同変な射
+\begin{align*}
+ \mathrm{HH}(\Z_p[N]/\Z_p)
+ &\simeq H\Z_p\otimes_{\mathbb S}\mathrm{THH}(\mathbb S[N])\\
+ &\xrightarrow{\ \iota\otimes1\ }
+ \mathrm{THH}(\mathbf F_p)\otimes_{\mathbb S}\mathrm{THH}(\mathbb S[N])
+ \simeq\mathrm{THH}(\mathbf F_p[N])
+\end{align*}
+を使う。両同値は cyclic bar の各単体と実現から従う
+（\cite[\S8.3, pp.~62--63]{BMSIntegral}も参照）。
+周期化して $p$ 完備化した射を $\gamma_N$ とする。
+
+$N=\mathbb N,-\mathbb N,\Z$ で $\gamma_N$ を取り、
+二つの標準開の重なりで貼り合わせて射影直線上の射 $\gamma$ を得る。
+この射は $1-\operatorname{ch}(\mathcal O(-1))$ を
+$1-\operatorname{ch}_T(\mathcal O(-1))$ に送る。
+実際、二つの開では階数一自由加群を取り、重なりで
+座標単項式の乗法による同型を使う。
+自由加群の対象関手とこの自己同型は既に $\mathbb S[N]$ 上にある。
+それらが単位の像とその間の経路を与え、
+上の二辺への係数変更はともにこの同じデータを移す。
+詳しくは、$\mathrm{THH}(\mathbb S[N])$ からの単位による射は、
+左では $\Z_p[N]$ に移して相対 $HH$ へ写す射、
+右では $\mathbf F_p[N]$ への環写像から来る射である。
+よって対象関手が誘導する経路にもこの可換性が適用でき、
+二開被覆のホモトピー引戻しで主張が従う。
+
+次に $\gamma$ がスキームの濾過を保ち、第零商では
+通常の de Rham から結晶への射であることを示す。
+各 $N$ で $N_\infty=N[1/p]$ とし、
+$\mathbf F_p[N]\to\mathbf F_p[N_\infty]$ の \v{C}ech 図式を取る。
+これは有限自由な $p$ 冪根の添加の順極限で忠実平坦な
+quasisyntomic 被覆である。第 $r$ 項は
+\[
+ N_r=\underbrace{N_\infty\amalg_N\cdots\amalg_N N_\infty}_{r+1},
+ \qquad E_r=\mathbf F_p[N_r],\qquad B_r=\Z_p[N_r]
+\]
+で計算できる。記号 $N_r$ はこの \v{C}ech 項を表す。
+$B_r$ は $\widetilde P_r=\Z_p[N_\infty^{\oplus(r+1)}]$ から
+元の座標の $r+1$ 個の像を等しくした商である。
+この $r$ 本の差は通常の多項式環または Laurent 多項式環で正則列で、
+根の添加は平坦なのでここでも正則列となる。法 $p$ でも同じである。
+よって $E_r$ は準正則半完全環で、補題\ref{lem:ams-tate-dp-unique}が使える。
+
+$\gamma_{N_r}$ は両辺が二倍速の Postnikov 濾過なので濾過を保つ。
+その第零商を $D_W(B_r)$ に制限すると式\eqref{eq:ams-tate-dp-comp}である。
+実際、$\widetilde P_r$ 上での射は $W(P_r)\to W(P_r)$ で、
+$P_r=\widetilde P_r/p$ への還元は恒等である。
+これは最初の cyclic bar の表示で $H P_r$ への増大を取れば分かる。従って完全性により整係数でも恒等である。
+後は $\widetilde P_r\to B_r$ に関する自然性と補題の一意性を使う。
+
+$\gamma_N$ は標的でこの図式へ制限すると
+$\Z_p[N]\to B_r$ と $\gamma_{N_r}$ の合成である。
+この最初の射は Antieau 濾過を保ち、第零商は
+滑らかな環からの射なので $D_W(B_r)$ を経由する。
+従って標的での BMS 降下により、
+$\gamma_N$ の第零商は式\eqref{eq:ams-tate-dp-comp}の降下となる。
+すなわち元の滑らかな持上げによる結晶比較そのものである。
+根の添加は三つのモノイド間の射と両立するので、
+射影直線へ戻しても同じ比較が成立する。
+
+これを $u(1-\operatorname{ch}(\mathcal O(-1)))$ に適用する。
+第零商は補題\ref{lem:ams-hp-ch-one}から
+$c_1^{\mathrm{dR}}(\mathcal O(1))$ である。
+一方、$\gamma$ の係数上の作用は $\iota$ から来るので、
+像の第零商は補題\ref{lem:ams-tp-orientation}から
+$d\,c_1^{\mathrm{crys}}(\mathcal O(1))$ である。
+両方とも同じ積分一の基底を用いたから $d=1$ を得る。
+\end{proof}

@@ -1,0 +1,77 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{指定した枝の階数の変化と必要な加群数}
+\label{subsec:ams-branch-rank}
+
+$\Lambda\subset N$の像を$T\subset U$、
+$t=\dim T$、$d=\operatorname{rank}(B|_T)$とする。
+$T$の基底を与える$\lambda_1,\ldots,\lambda_t\in\Lambda$を選び、
+$K=(b_{\lambda_1},\ldots,b_{\lambda_t})$、
+$h=5-t+(d+e')/2$と置く。
+$e',\delta,w$は定理\ref{thm:ams-artin-fitting}の記号である。
+$K$は選んだ代表に依存し得るが、$I+K$は$\Lambda$の全類を
+同時に課しても変わらない。
+
+\begin{proposition}[枝による階数の低下]\label{prop:ams-branch-rank}
+定理\ref{thm:ams-artin-fitting}の枝$W$の幾何学的生成点で、
+$M$の直交補を$N'$、その法$p$の非退化商を$U'$とする。
+$a=\dim W$、$b=\dim(W\cap\operatorname{rad}T)$とすると
+\[
+ N'=\nu^{-1}(W^\perp),\qquad U'=W^\perp/W,\qquad
+ t'=\dim\operatorname{Im}(\Lambda\to U')=t-b .
+\]
+特に$T$が退化していれば、$\Sigma$との交叉の全ての極小成分の生成点で
+$t'=d<t$となる。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:ams-module-saturation}の証明の存在定理と
+判別式の比較は任意の$W$で適用できる。
+従って$N'$の式を得る。$N'$上の法$p$の形式は
+$W^\perp$上の形式の引き戻しで、その非退化商は$W^\perp/W$である。
+$W\subset T^\perp$より$W\cap T=W\cap\operatorname{rad}T$である。
+極小成分では$W$は$T^\perp$内で極大なので$\operatorname{rad}T$を含む。
+\end{proof}
+
+\begin{corollary}[同時持上げでの節約]\label{cor:ams-branch-saturation}
+$\beta=\max(0,h-2s)$と置く。このとき
+\[
+             I+K=(J+K):\mathfrak d_{\beta}^{\infty}.
+\]
+$2s\ge h$なら、$K$の$t$対象に加えて$D/pN$で独立な任意の
+$h$対象だけで$ I+K$を得る。この場合、一対象一式で同時持上げを課す際の総数$t+h$は最小である。
+\end{corollary}
+
+\begin{proof}
+まず中心で$(I+K)/\mathfrak m(I+K)$を考える。
+ここで$[g_j]=0$（$j>h$）となることを示す。
+定理\ref{thm:ams-six-modules}の$B$を、閉点で
+$e_s=x$となるように取る。さらに$H$から$P^\perp$への
+線型射影を通じて$B$を延長する。すると$(B(y),B(y))$は
+射影した元の自己交点の$p$乗である。従って
+$(e_s,e_s)\in\mathfrak m^2$である。$s=1$なら$E_1$は全等方である。$h\ge s-1$であり、
+$j>h$かつ$j>s$なら$g_j$の位数は$p^{j-s}$以上である。
+定理\ref{thm:ams-special-linear}の座標で、$K$ の像は $R/I$ の線型式で生成される。
+これらの線型式で割ると、系\ref{cor:ams-special-length}の完全交叉表示から
+$I+K$は $h\ge s$ なら最高次数 $1+p^{h-s}$ 以下の斉次式で生成される
+（$h=s-1$では一次式だけである）。よってこの場合は
+$g_j\in\mathfrak m(I+K)$であり、$h=s-1, j=s$でも
+ $2(x,e_s)=(e_s,e_s)-(e_s-x,e_s-x)$より同様である。
+$g_1,\ldots,g_h$は$I_h$を生成し、
+$K$の選んだ$t$本と合わせて最小生成系となる。
+従って前と同じMoore行列の議論で、$D$の独立な$h$類があれば足りる。
+最小性は余次元$t+h$から従う。
+
+次に$J+K$の零点で$\mathfrak d_{\beta}$の零点の外にあるものを取る。
+上の$W$の議論はその点で$Y$の反復が張る空間にも適用でき、
+$a\ge\beta$である。$t'=t-b$、$h'=h+b$となる。
+$N'/pN'$の根基には$D$から$2s+a$次元の部分が入り、
+さらに$W\cap T$の基底を与える$b$個の$\lambda_i$の整数線型結合が
+その像を法として独立に入る。これは$pN'\subset D$による。
+従って$2s+a+b\ge h'$個の独立な根基の類が持ち上がり、
+上の中心での議論をこの点に適用できる。
+定理\ref{thm:ams-module-saturation}と同じArtin商での判定から
+$J+K$と$I+K$はそこで一致する。
+最後に$\delta+w=6-s-(d+e')/2\ge\beta$である。
+実際、$s\ge1$、$t\ge d$、$e'\le2$による。
+従って完全交叉$ I+K$の各極小成分は$\mathfrak d_\beta$の零点に含まれず、
+飽和の等式が従う。
+\end{proof}

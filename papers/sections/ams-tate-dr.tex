@@ -1,0 +1,69 @@
+% !TeX root = ../e12-arithmetic.tex
+\paragraph{Devalapurkar--Raksit の比較.}
+奇素数では別の方法で既に線型性を備えた一般の比較がある。
+\cite[Theorem~0.5.1, Remarks~0.5.2--0.5.3]{DRImageJ}は
+双対可能な $\Z_p$ 線型安定 presentable 圏 $\mathcal E$ に対し、
+lax 対称モノイドな自然同値
+\[
+ J_{\mathrm{DR}}:\widehat{HP}(\mathcal E/\Z_p)
+       \xrightarrow{\ \sim\ }TP(\mathcal E\otimes_{\Z_p}\mathbf F_p)
+\]
+を与える。基底では $\iota^{t\mathbb T}$ である。
+ここで固有平滑なスキームには完全圏の Ind 完備化を使い、
+アフィン環にも加群圏を使う。いずれもコンパクト生成される。
+前系は Petrov--Vologodsky の特定の射の線型な代表について述べた。
+次は本例で二つの射そのものを比較する。
+
+\begin{corollary}\label{cor:ams-pv-dr}
+定理\ref{thm:ams-pv-identification}の仮定で、
+$J_{\mathrm{DR}}$ も同じスペクトルの射にホモトピックである。
+\end{corollary}
+\begin{proof}
+$W$ 代数の相対 $HH$ について $\Z_p$ から $W$ への相対化は
+$p$ 完備化後の $HP$ で同値を誘導する。
+実際、導来 $p$ 還元で $k/\mathbf F_p$ についての主張になり、
+$L_{k/\mathbf F_p}=0$ と HKR 濾過で従う。
+還元は有限余ファイバーなので Tate 構成と可換する。
+有限アフィン降下でも同様である。
+
+命題\ref{prop:ams-pv-filtered}の式\eqref{eq:ams-pv-test}で
+$\widehat{HP}(E/W)$ から先の二射を
+\[
+ \widehat{HP}(E/\Z_p)
+ \xrightarrow{\ J_{\mathrm{DR}}\ }
+ TP(E\otimes_{\Z_p}^{\mathbf L}\mathbf F_p)
+ \longrightarrow TP(E)
+\]
+に替える。最後は積による。これは $\widetilde A\to E$ での
+$J_{\mathrm{DR}}$ の自然性により所要の制限となる。
+$E$ は平坦と仮定しない。第二項の導来テンソルを残すことが必要である。
+この二射の合成の第零商を $D_W(E)$ に制限して
+式\eqref{eq:ams-tate-dp-comp}と比較するには、
+やはり完全環 $P$ に対する $\pi_0$ の値で十分である。
+
+任意の完全環 $P$ で、
+$W(P)\to P$ の還元に対応する $J_{\mathrm{DR}}$ の $\pi_0$ が
+恒等となることを示す。まず
+$P_0=\mathbf F_p[t^{1/p^\infty}]$、
+$\widetilde P_0=\Z_p[t^{1/p^\infty}]$ とする。
+このモノイド代数での $J_{\mathrm{DR}}$ は定理\ref{thm:ams-tate-scale}の
+$\gamma_{\mathbb N[1/p]}$ である。
+実際、\cite[Proposition~5.2.1, Corollary~5.2.2]{DRImageJ}で、
+$U=\mathrm{THH}(\mathbb S[\mathbb N[1/p]])$ として
+$\mathrm{THH}(\Z)^\wedge_p$ に $U$ を外からテンソルした加群を使う。
+同文献の商で係数の同値を与える射は
+$\Z_p^{\mathrm{triv}}\to\mathrm{THH}(\mathbf F_p)$ である。
+係数拡大後にこの射は $\iota\otimes1_U$ となる。
+ここで $p$ 完備化を挟んでも、法 $p$ の同値はテンソル後も
+Tate 構成後も法 $p$ の同値なので結果は変わらない。
+従ってこの場合の第零商の射は先のモノイドの計算で恒等である。
+$\widetilde P_0\to W(P_0)$ でも導来 $p$ 還元は同型だから同じである。
+各 $x\in P$ に対し $t\mapsto x$ で $P_0\to P$ を取り
+$W(P_0)\to W(P)$ で自然性を使うと、全ての $[x]$ が固定される。
+$p$ 進連続性から所要の恒等を得る。
+
+以上で命題\ref{prop:ams-pv-filtered}の降下と第零商の証明が適用できる。
+係数上は $W$ で恒等で、$u$ には $\mathbf F_p$ 上の規格化が使える。
+従って二十四列と係数の射を比較する
+定理\ref{thm:ams-pv-identification}の証明がそのまま通る。
+\end{proof}

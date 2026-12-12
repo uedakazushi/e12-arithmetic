@@ -26,6 +26,7 @@ Adolphson--Sperber の完全交叉に対する予想も得る。
 個々の対数について最初の非整次数の式を与える。
 閉路の重みが非負なら、指定した有理関数の対数について
 整にする最小の正整数冪を有限決定できる。
+負の閉路がある場合にも、切断ごとの最小冪の付値が桁数の半分に沿って増大する例を与える。
 十分大きい素数では以後の分母の増大も決定する。
 特別な変数すべての整性から、生成格子での Fano 条件と
 非零の列を持つブロックの指数 $-1$ が従う。
@@ -66,6 +67,10 @@ Cartier 作用素の反復で定数項零の成分に付値を一つずつ得る
 定理\ref{thm:ams-carry-finite-rational}と系\ref{cor:ams-carry-finite-power}では、
 閉路の重みが全て非負なら、有理関数一つの対数に対しても
 整性と整にする最小の正整数冪を有限回で決定する。
+定理\ref{thm:ams-carry-slope}は負の閉路を許し、検査可能な十分条件の下で、
+切断ごとの最小冪の付値を閉路の平均重みと周期関数で記述する。
+定理\ref{thm:ams-carry-half}の配置では二進の傾きが $1/2$ となり、
+正の整数冪をどれだけ取っても整にならない。
 \cite[Theorems~2--3]{DelaygueLucas}の階乗比の Lucas 合同との関係は
 系\ref{cor:ams-carry-family}の例で調べる。
 例\ref{exa:ams-carry-235}では個々の成分についても、
@@ -90,6 +95,8 @@ Cartier 作用素の反復で定数項零の成分に付値を一つずつ得る
 \input{sections/ams-carry-graph}
 \input{sections/ams-carry-finite}
 \input{sections/ams-carry-window}
+\input{sections/ams-carry-slope}
+\input{sections/ams-carry-half}
 
 \section{一つの辺での補正}
 $E_{12}$ の一ブロックの例は $(j-1,-1,-1)$ ($0\le j\le7$)、

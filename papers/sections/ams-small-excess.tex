@@ -1,0 +1,72 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{標数三と七における過剰交叉類の支持}
+\label{subsec:ams-small-excess}
+
+\begin{proposition}[小標数での消滅範囲]\label{prop:ams-small-excess}
+定理\ref{thm:ams-special-excess}の仮定で
+$\alpha=[\Sigma]^![V]\in\operatorname{CH}_{4-n}(Z)$とする。
+$p=3,7$で$\alpha$は、$Z$のうち$\sigma\le5-n$の閉部分からの
+押出しで表せる。特に整数係数で
+\[
+ \alpha=0\quad
+ \begin{cases}
+   p=3,\quad n\ge3,\\
+   p=7,\quad n\ge4
+ \end{cases}
+\]
+である。ここでも$\Sigma$は六式の定める非被約構造である。
+\end{proposition}
+
+\begin{proof}
+$n>4$は次数から明らかなので$n\le4$とする。
+$Z_i$を$Z$のうち$\sigma\le i$の被約閉部分とし、
+$Z_i\setminus Z_{i-1}$で考える。
+ここで$P=\omega$は$E_i/E_{i-1}$へ同型に写る。
+実際、\cite[Lemmas~5, 9]{OgusHeight}より
+$E_i$までが部分束で、各点で$E_i=E_{i-1}\oplus P$である。
+基底が被約なので包含も成り立つ。
+また$E_1=F^*(H/P^\perp)\simeq\omega^{-p}$であり、
+\cite[pp.~333--335, (1)--(2)]{OgusHeight}の帰納法は
+$2\le j\le i$で直線束の全射
+\[
+ F^*(E_{j-1}/E_{j-2})\longrightarrow E_j/E_{j-1}
+\]
+を与える。従ってこの層上で$\omega^{p^i+1}$は自明である。
+
+$d,e',h$を定理\ref{thm:ams-special-excess}の記号とし、
+$m=6-(d+e')/2$と置く。系\ref{cor:ams-special-length}の
+局所次元の式から各点で$s+\delta+w=m$である。
+実際、$t=\dim T$として$\delta=t-d$、$2w+e'=2r-2t+d$であり、
+$e'$の判別式による判定では$t$が消える。ゆえに$Z_m=Z_{\mathrm{red}}$である。
+局所化完全列\cite[Tag~02RX]{Stacks}と射影公式から、
+$Z_i$に支持される類に$(p^i+1)c_1(\omega)$を作用させると
+$Z_{i-1}$に支持される類になる。
+過剰交叉の式には$c_1(\omega)$が$6-h$個ある。
+$m-(6-h)=5-n$だから、
+\[
+             \left(\prod_{i=6-n}^{m}(p^i+1)\right)\alpha
+\]
+は$Z_{5-n}$からの押出しとなる。
+この係数は$p$と素である。
+系\ref{cor:ams-special-torsion}による$\alpha$の消去整数は$p$の冪なので、
+Bézoutの等式で$\alpha$自身について同じ結論を得る。
+
+最後に格子の最小長から下位の層を除く。
+$-N$は階数十二の正定値偶格子で、余体積は$p^s$である。
+平方二の元があればRiemann--Rochにより符号を選んで有効となり、
+$H_{30}$との交点零に反する。従って最小距離は二以上である。
+任意の点から距離$\sqrt2$未満にある格子点へのベクトルを
+$v_1,\ldots,v_l$とすると
+\[
+ 2l(l-1)\le \sum_{i<j}|v_i-v_j|^2
+             =l\sum_i|v_i|^2-\left|\sum_i v_i\right|^2 .
+\]
+従って$\sum_i(1-|v_i|^2/2)\le1$である。
+基本領域上で積分すれば
+\[
+       p^s\ge\int_{|v|<\sqrt2}(1-|v|^2/2)\,dv
+             =\frac{(2\pi)^6}{7!}>9.
+\]
+よって$p=3$では$s\ge3$、$p=7$では$s\ge2$であり、
+主張した範囲で$Z_{5-n}$は空である。
+\end{proof}

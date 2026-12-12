@@ -1,0 +1,164 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{超特異部分を切り出す球面加群}
+\label{subsec:ams-radical-modules}
+
+超特異点で、標数$p$の標識付き完備局所環を$R$、極大イデアルを
+$\mathfrak m$とする。$s=\sigma$、$r=6-s$、$I=I_6$、$C=R/I$と置く。
+定理\ref{thm:ams-special-linear}の$N$と$\nu:N\to U$について
+\[
+ D=\ker\nu=\{\lambda\in N:(\lambda,N)\subset p\Z\},\qquad
+ J=\sum_{\lambda\in D}(b_\lambda)\subset I
+\]
+と書く。$D/pN$は次元$2s$の$\mathbf F_p$空間である。
+形式群の加法性から$J$の和には$D$の整数基底だけを使えばよい。
+
+\begin{theorem}[六対象による判定]\label{thm:ams-six-modules}
+$J$の$I/\mathfrak m I$での像の次元は$\min(2s,6)$である。
+$s\ge3$なら、$D/pN$で独立な任意の六類の代表
+$\lambda_1,\ldots,\lambda_6$について
+\[
+                 I=(b_{\lambda_1},\ldots,b_{\lambda_6}).
+\]
+従って標数三・五・七の既出の超特異例で、対応する六球面加群の
+同時持上げ条件が、形式Brauer群の$[p]=0$を非被約構造まで含めて判定する。
+$s<3$なら$J$そのものでは足りない。
+\end{theorem}
+
+\begin{proof}
+\paragraph{半線型写像の選択.}
+定理\ref{thm:ams-height-local}の$H,P,E_1,\psi$を使う。
+$P$の基底を$x$とする。
+$P^\perp$上で逆Cartier同型を商に誘導し、$P$を殺す
+Frobenius半線型写像$B:H\to E_1^\perp$を選ぶ。
+すなわち$P^\perp$を$P^\perp/P$に射影して$\psi$を適用し、
+$E_1^\perp/E_1$から線型に持ち上げ、さらに$H$に延長する。
+$e_1$を$E_1$の基底とし、$e_{j+1}=B(e_j)$、$g_j=(x,e_j)$と置く。
+Ogusの帰納法\cite[(1)--(2), Lemma~9の証明, Proposition~11]{OgusHeight}
+から$F_j$上で$E_j$は$e_1,\ldots,e_j$の像で生成され、
+次の式は$g_j=0$である。
+従って$g_1,\ldots,g_6$は$I$の最小生成系であり、
+$j>6$でも$F_j=F_7$なので$g_j\in I$である。
+
+閉点では$e_s$が$P$の基底になるように選べる。
+実際、$E_s=E_{s-1}\oplus P$であり、
+$j<s$では逆Cartierが$E_j$から$E_{j+1}/E_1$への
+半線型同型を与える。$e_s=x$から逆に基底を取り、
+$E_1^\perp/E_1$からの分裂をこれらの$e_j$に合わせてから
+局所環へ持ち上げればよい。$s=1$なら閉点で$E_1=P$である。
+この選択で$j>s$なら
+\[
+             e_j\in\mathfrak m^{p^{j-s}}H
+\]
+となる。実際、$B$は$P$を殺し、$e_s-x\in\mathfrak m H$である。
+
+一方、$I$は適当な正則パラメータで次数が高々$1+p^{6-s}$の
+斉次式で生成される。これは定理\ref{thm:ams-height-local}のパラメータに
+$a_1,\ldots,a_{s-1}$を補えばよい。
+従って$j>6$なら$g_j\in\mathfrak m I$である。
+実際、その次数未満の斉次生成元との積には正次数の係数しか要らない。
+
+\paragraph{Chern類の反復表示.}
+$\lambda\in D$を取り、$R/(b_\lambda)$上で持ち上がる
+直線束のde Rham Chern類を$c$とする。
+定理\ref{thm:ams-special-linear}の証明の$d\log$の比較から
+\[
+                  c=u e_1+B(c),\qquad (x,c)=0
+\]
+となる。閉点での$c$は$\nu(\lambda)=0$から$E_s$に入る。
+閉点で$B^s$は$E_s$を殺すので、$B^s(c)$は極大イデアルに入る。
+半線型性により反復は収束し、
+\[
+       c=\sum_{j\ge1}u^{p^{j-1}}e_j,\qquad
+       0=\sum_{j\ge1}u^{p^{j-1}}g_j
+                   \quad\text{in } R/(b_\lambda)
+\]
+を得る。$u$の剰余を$u_0(\lambda)$とすると、これは
+$D/pN\to k$の$\mathbf F_p$線型単射である。
+実際、閉点での$e_1$成分を取るので線型であり、反復表示から
+この成分が零なら$c$も閉点で零である。
+ここで\cite[Proposition~10.1]{vdGK}の
+$\operatorname{NS}/p\operatorname{NS}\to H^2_{\mathrm{dR}}$の単射と
+$M\perp N$の直和分解を使う。
+
+$u$を$R$に持ち上げて上の第二式を$I/\mathfrak m I$で読むと
+\[
+ \sum_{j=1}^6 u_0(\lambda)^{p^{j-1}}[g_j]\ \in\ k[b_\lambda]
+       \subset I/\mathfrak m I
+\]
+となる。左辺は$\lambda\notin pN$なら非零である。
+$d\le6$個の法$p$で独立な類を取ると、
+初めの$d$列のMoore行列は正則である。
+特異なら次数が高々$p^{d-1}$の非零加法多項式が
+$p^d$個の元で消えてしまう。
+一方、$[p]$の全係数が$I$に入るので
+$b_{p\mu}=[p](b_\mu)\in\mathfrak m I$であり、
+$b_\lambda$は$D$上で$\mathfrak m I$を法として加法的である。
+従って次元は主張の値となる。最後に中山の補題を使う。
+\end{proof}
+
+\paragraph{全Artin不変量での復元.}
+$U$の各有理直線$L$ごとに、その非零元に写る
+$\mu_L\in N$を一つ選ぶ。$1\le d\le r$に対し$R$で
+\[
+ \mathfrak d_d=
+   \sum_{\substack{B_0\subset U\\ \dim_{\mathbf F_p}B_0=d}}
+                 \ \prod_{L\in\mathbf P(B_0)(\mathbf F_p)}(b_{\mu_L}),
+ \qquad  \mathfrak d_0=R
+\]
+と置く。$B_0$には等方条件を課さない。$[p]$乗写像との混同を避け、
+イデアルの各元の$p$乗で生成されるイデアルを$(-)^{[p]}$と書く。
+
+\begin{theorem}[持上げイデアルからの復元]\label{thm:ams-module-saturation}
+$b=\max(0,6-2s)$とすると、
+\[
+ I=J:\mathfrak d_b^\infty,\qquad
+ I(\mathcal A_{s+a})=I+\mathfrak d_{a+1}^{[p]}
+                  \quad(0\le a\le r-1)
+\]
+が$R$で成立する。後者の$\mathcal A_m$は
+定理\ref{thm:ams-artin-fitting}のFitting構造である。
+\end{theorem}
+
+\begin{proof}
+$C$では$(b_{\mu_L})$は対応する線型式のイデアルである。
+$d$個の独立な線型式のMoore行列式は、その$\mathbf F_p$線型結合を
+有理直線ごとに一つずつ取った積の定数倍である。
+実際、各因子の零点で列が従属し、次数はともに$(p^d-1)/(p-1)$である。
+多項式環でこの恒等式を立ててから$C$に移す。
+小行列式の多重線型性と定理\ref{thm:ams-artin-fitting}の証明から
+第二式を得る。
+
+第一式は$s\ge3$なら前定理である。以下$s<3$とする。
+$R/J$上で$D$の全ての類が持ち上がる。
+実際、各Artin商で持上げの同型類は一意であり、
+Grothendieckの存在定理\cite[Tag~088E]{Stacks}で
+$R/J$上の射影的K3族に直線束として代数化できる。
+可逆性は閉ファイバーに沿う完備化で確認でき、固有性により全体で従う。
+$M$と合わせて交点形式が非退化な二十二類を得るので、
+どの幾何学的ファイバーも超特異である。従って$\sqrt J=\sqrt I$である。
+
+$\mathfrak p\supset J$を$\mathfrak d_b$を含まない素点とする。
+対応する幾何学的点で$Y,\phi Y,\ldots$の張る有理部分空間を$W$、
+その次元を$a$とすれば$a\ge b$であり、Artin不変量は$s+a$である。
+これは先のMoore行列と$E_6$の階数による。
+$N'=\nu^{-1}(W^\perp)$の全類は$R/\mathfrak p$上で持ち上がる。
+実際、定理\ref{thm:ams-special-linear}の式は
+$R/\mathfrak p$で零であり、再び存在定理が使える。
+指数$[N:N']=p^a$より$N'$の判別式の絶対値は$p^{2(s+a)}$で、
+この幾何学的点での$M$の直交補の判別式と一致する。
+従って$N'$はそこでの直交補の全体である。
+
+$D$の像は$N'/pN'$の根基に入り、$pN'\subset D$と
+$N'/D\simeq W^\perp$から、その次元は
+$12-(2r-a)=2s+a\ge6$である。
+よってこの点での六対象による判定を
+$(R/J)_{\mathfrak p}$の全てのArtin商へ適用できる。
+実際、持ち上げた$D$の類を制限すればよい。
+必要なら各商で係数体を選び\cite[Tag~032A]{Stacks}、
+剰余体を代数閉包へ忠実平坦に拡大してから判定する。
+$[p]=0$は基底変換に両立するので$I_{\mathfrak p}=J_{\mathfrak p}$となる。
+
+最後に$R/I$は完全交叉で埋込素点を持たず、各極小成分では
+$a=r-1\ge b$である。従って$I$は$\mathfrak d_b$に関して飽和しており、
+上の局所化の一致から第一式を得る。
+\end{proof}

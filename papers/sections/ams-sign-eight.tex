@@ -1,0 +1,245 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{中央の八個のliftからの符号判定}
+\label{subsec:ams-sign-eight}
+
+式\eqref{eq:ams-central-absolute-test}の$\overline{x_F}$は、
+比較関手が個々の弦に付ける符号を知らなくても復元できる。
+用いるのは中央の四入力までの演算と最後の一入力のcapである。
+
+\paragraph{矢印と符号の規約.}
+\cite[\S4.1, (4--2)]{SSgp}が参照する
+\cite[Definition~3.4, Remark~3.11]{SheridanFormulae}に合わせて書く。
+通常のdg圏$\mathcal D$からの変換では
+\[
+ \operatorname{hom}_{A_\infty(\mathcal D)}(X,Y)
+       =\operatorname{hom}_{\mathcal D}(Y,X),\qquad
+ \mu^1(f)=df,\qquad \mu^2(f,g)=(-1)^{|f|}f\circ g .
+\]
+従って補題\ref{lem:ams-quartic-orientation}の
+$P_j\to P_{j-Q_i}$はdgの矢印であり、$A_\infty$の語は逆向きに読む。
+コホモロジーでは$[g]\cdot[f]=(-1)^{|f|}[\mu^2(f,g)]$とする。
+ここではdg代数での入力順の積を$f g$と書く。
+射の合成の方向は以下の入力語で固定する。
+Hochschild鎖は同文献Remark~3.11の同定を用いるため、
+ここでさらに反対圏への写像を施すことはない。
+
+以下では入力順の積$a*b=b\cdot a$を用いる。$Q=(1,6,14,21)$とし、
+$S$を相異なる文字の語、$q(S)$をその重みの和とする。
+$X_j$は中央で$P_{1+j}$に対応する対象とし、以下の添字だけを使う。
+\[
+ j=0,1,6,7,14,15,20,21 .
+\]
+文字列$S$は$X_j$から$X_{j'}$への原始生成元を表す。
+$j'=j+q(S)-42m$を$0\le j'\le21$に入るように取り、
+その次数を$|S|-2m$とする。ここで$|S|$は語の長さである。
+以下の表に使う語ではそのような$j'$が必ずあり、
+補題\ref{lem:ams-quartic-orientation}の基底公式で指定した群は自由階数一である。
+同じ文字列が現れても、各箇所で生成元の符号を独立に選んでよい。
+
+\begin{proposition}[八対象による絶対符号の判定]\label{prop:ams-sign-eight}
+中央の部分圏の最小模型をコホモロジー上に取り、
+$h$を$H^2\operatorname{End}(X_0)$の任意の原始生成元とする。
+$(u,v,r)=\pi(w,x,y)$を六つの順列にわたらせ、
+各行で$X_0$から次の四つの入力$a,b,c,d$を順に取る。
+表の右の二つの欄を$p,\alpha$とする。
+\[
+\begin{array}{c|cccc|cc}
+ &a&b&c&d&p&\alpha\\ \hline
+ A&u&v&r&z&a*b*c*d&1_{X_0}\\
+ B&u&v&rz&r&a*b*c&d\\
+ C&u&vrz&v&r&a*b&c*d\\
+ D&z&uvr&u&v&a*b&c*d
+\end{array}
+\]
+各行で$p=\lambda h,\ \mu^4(a,b,c,d)=\rho\alpha$と書ける。
+$\lambda=\pm1$であり、$\beta=\rho/\lambda$と置くと
+\[
+ L(h)=\sum_{\pi\in\mathfrak S_3}\operatorname{sgn}(\pi)
+         (\beta_A-\beta_B+\beta_C-\beta_D),\qquad
+ L(\overline{x_F})=-1 .
+\]
+この汎関数は最小模型の選択と各入力の符号に依存せず、
+ラベルを保つ準同値で移る。従って整数上で
+\begin{equation}\label{eq:ams-sign-eight}
+ \overline{x_F}=-L(h)h,\qquad
+ s=-L(h)\int_X\mathrm{OC}_0(h).
+\end{equation}
+この計算を$\mathbb F_3$上で行うだけでも整数$s$は一意に決まる。
+\end{proposition}
+
+\begin{proof}
+\paragraph{積と自然性.}
+中央での外積基底は整数上で使える\cite[\S3.1]{GHHPS}。
+表の$p$は四文字を重複なく含む積なので原始生成元であり、
+$\alpha$も行先の指定次数の原始生成元である。
+どの入力を単元倍しても、$\rho$と$\lambda$が同じ倍率で変わる。
+また$h$を単元倍すると$L(h)$も同じ単元倍になる。
+ここで使う整数環と$\mathbf F_3$では単元の平方は一である。
+
+ここで用いる自由なHom複体はコホモロジーが自由で、
+境界群も自由アーベル群なので次数ごとに分裂する。
+従って収縮から最小模型と準同値を取れる。
+同じコホモロジー上の二つの模型の比較では、一次成分で同定した後、
+一次成分が恒等の関手$H$を考えればよい。
+その$H^2$は次数だけで零である。実際、各文字$i$の二入力中の出現数から
+出力中の出現数を引いた整数を$d_i$とすると$-1\le d_i\le2$である。
+重みと次数の式から、$H^2$が非零なら
+$20d_w+15d_x+7d_y=21$であり、法$5$で$d_y\equiv3$となって矛盾する。
+従って四入力の関手方程式で二つの$\mu^4$の差は、全体の符号を除き
+$f=H^3$に対する次の式である。
+\[
+\begin{aligned}
+ B_f(a,b,c,d)={}&\mu^2(a,f(b,c,d))+\mu^2(f(a,b,c),d)\\
+ &-f(\mu^2(a,b),c,d)-(-1)^{|a|-1}f(a,\mu^2(b,c),d)\\
+ &-(-1)^{|a|+|b|-2}f(a,b,\mu^2(c,d)).
+\end{aligned}
+\]
+
+$L$でこの差が消えることを確認する。
+Tate側の外積基底で、表の各文字列をその順の外積に取る。
+周期作用素の冪は両端のラベルで復元するので略記する。
+$h$は$wxyz$の順の最高外積に取る。すると$\lambda$は
+$A,B,C$では$\operatorname{sgn}(\pi)$、$D$では$-\operatorname{sgn}(\pi)$である。
+従って出力係数を$A-B+C+D$の符号で順列全体にわたり足せばよい。
+
+$f(a,b,c)$の指定した外積$t$に沿う係数を$[a,b,c]_t$と書く。
+始点は$X_0$である。$B_f$の各行から寄与する項は、
+この行ごとの符号を含めて次の通りである。
+\[
+\begin{array}{c|lll}
+ A&[uv,r,z]_1&+[u,vr,z]_1&+[u,v,rz]_1\\
+ -B&-[u,v,rz]_1&-[uv,rz,r]_r&-[u,vrz,r]_r\\
+ C&-[u,vrz,v]_v&+[uvrz,v,r]_{vr}&+[u,vrz,vr]_{vr}\\
+ D&-[z,uvr,u]_u&-[uvrz,u,v]_{uv}&+[z,uvr,uv]_{uv}
+\end{array}
+\]
+この表は$\mu^2(a,b)=(-1)^{|a|}ab$から得られる。
+例えば$A$の$f(u,v,r)$は$z$の倍数で最後の$z$との積が消える。
+また最初の入力の後に$f$を作用させる項は、
+その文字が所要の出力に含まれず消える。
+$A$の第三項と$-B$の第一項はそのまま相殺し、
+$-B$の第三項と$C$の第一項は$v,r$の交換で相殺する。
+$C,D$の第二項は三文字の巡回で相殺する。
+残りは各々二文字の交換で符号が変わる。例えば$C$の第三項では
+$v,r$の交換で二入力と出力にそれぞれ負号が付く。
+従って$L$は関手方程式による差を殺す。
+
+\paragraph{Tate最小模型の四次項.}
+補題\ref{lem:ams-tate-cech-sign}の記号で、
+$F_0=-wxyz$における完全Tate複体を使う。
+$J$を外積基底の閉じた持ち上げとし、
+$l_w=\iota_w+yz\varepsilon_xT$、
+$l_i=\iota_i$（$i\ne w$）を$w,x,y,z$の順に掛ける。
+周期の冪を含めて線型に延長し、外積代数での左微分を$D_i$と書く。
+この$J$を一次成分とする最小模型からの関手$U$は、
+四次項が
+\begin{equation}\label{eq:ams-tate-mu-four}
+ \mu^4(a,b,c,d)=-T(D_x a)(D_w b)(D_y c)(D_z d)
+\end{equation}
+となるように取れる。
+
+実際、順序を直す際に外積からずれるのは
+$l_xl_w+l_wl_x=yzT$だけである。従って
+\[
+ J(a)J(b)=J(ab)+(-1)^{|a|-1}yzT J((D_xa)(D_w b)).
+\]
+$[\partial_0,\varepsilon_y]=y$より、二入力の関手方程式は
+\[
+ U^2(a,b)=(-1)^{|a|+|b|} zT J((D_xa)(D_w b))\varepsilon_y
+\]
+で満たされる。括弧は次数付き交換子である。
+ここで$\mathfrak n=(w,x,y,z)$とする。
+$U^2$は$\mathfrak n$に入り、微分も$\mathfrak n$に値を取る。
+従って三入力の式を原点で評価すると$J(\mu^3)$が消え、
+収縮の単項式は一次独立だから$\mu^3=0$である。
+三入力の式は
+\[
+\begin{aligned}
+ dU^3={}&U^2(\mu^2(a,b),c)+(-1)^{|a|-1}U^2(a,\mu^2(b,c))\\
+        &-\mu^2(U^2(a,b),J(c))-\mu^2(J(a),U^2(b,c)).
+\end{aligned}
+\]
+右辺を$\mathfrak n^2$を法として計算すると、
+$\varepsilon_y$を右端まで動かした項は外積のLeibniz則で相殺し、
+$zT J((D_xa)(D_wb)(D_yc))$が残る。よって
+\[
+ U^3(a,b,c)\equiv
+ (-1)^{|a|+|b|+|c|-3}T J((D_xa)(D_wb)(D_yc))\varepsilon_z
+ \pmod{\mathfrak n}
+\]
+と取れる。詳しくは、三入力の障害は二入力の式から閉じており、
+原点で零だから$J$の基底に沿うコホモロジー類は零である。
+任意の解と表示した式の定数項の差は全ての$\iota_i$と次数付き可換である。
+外積空間は収縮代数上で最高外積を基底とする自由階数一の加群だから、
+その差は収縮の多項式である。対応する閉じた$J$を引けばよい。
+以後の関手方程式は通常の最小模型の逐次構成で解ける。
+
+四入力の式を原点で評価し、収縮を左、左外積を右に並べた基底で、
+左外積を含まない成分だけを比較する。
+$U^2$を含む項と$dU^4$は消え、$U^3$を最後に作用させる項は
+右端の$\varepsilon_z$が残るため寄与しない。
+$\mu^2(J(a),U^3(b,c,d))$も同様である。
+$\mu^2(U^3(a,b,c),J(d))$だけが寄与し、
+$\varepsilon_z$と$J(d)$の交換子から$D_zd$が生じる。
+符号は$(-1)^{|a|+|b|+|c|-2}(-1)^{|a|+|b|+|c|-3}=-1$である。
+これで式\eqref{eq:ams-tate-mu-four}を得る。
+
+表の$B,C,D$では最後の入力に$z$がなく、
+$A$の$(u,v,r)=(x,w,y)$だけが寄与して出力係数は$-1$である。
+周期を戻した最高外積$T^{-1}l_wl_xl_yl_z$の類は、
+反転の転倒数が六であることから補題\ref{lem:ams-tate-cech-sign}の
+$h_{F_0}$に等しい。従って$L(h_{F_0})=-1$である。
+関手性と式\eqref{eq:ams-central-absolute-test}から
+式\eqref{eq:ams-sign-eight}が従う。
+この議論は$\mathbb F_3$上でも成り立ち、$s$の候補$1,-1$は区別できる。
+\end{proof}
+
+\begin{corollary}[中央の条件の削減]\label{cor:ams-twenty-two-lifts}
+定理\ref{thm:ams-full-lift-continuation}の中央の条件は
+$j=1,\ldots,22$の二十二個で十分である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:ams-independent-comparisons}には最初の二十一個で足りる。
+その後の中央での自己準同値の判定では
+$j=1,2,7,8,15,16,21,22$のみに制限し、
+命題\ref{prop:ams-sign-eight}の汎関数を保つことから
+第一対象の次数二の作用が恒等となる。
+定理\ref{thm:ams-full-lift-continuation}の証明の残りは変わらない。
+\end{proof}
+
+\paragraph{共通の次数原点の変更.}
+この判定は次数原点を固定する。形式的に全対象を同時に$k$だけshiftし、
+同じtraceのperfect圏への延長で測れば、判定値は$(-1)^ks$となる。
+実際、懸垂への可逆な斉次射を$f:X\to X'$、$x=\overline{x_F}$、
+$g=x\cdot f^{-1}$と置く。$x$は偶数次なので、
+同時shiftで移した式\eqref{eq:ams-sign-eight}の解は$f\cdot x\cdot f^{-1}$である。
+長さ一のHochschild境界をtraceに入れると
+\[
+ t_{X'}(f\cdot g)=(-1)^{|f||g|}t_X(g\cdot f)=(-1)^kt_X(x)
+\]
+を得る。実際、二項演算の二項の相対符号は
+$(-1)^{(|f|-1)(|g|-1)}$であり、上の積に直せばこの式になる。
+これは形式的な懸垂の効果である。同じ次数付きbraneの継続の際には
+補題\ref{lem:ams-central-cap}のように次数零の同型を使う。
+\paragraph{二十一個の窓における四入力までの限界.}
+連続する最初の二十一個への制限では、四入力までの関手方程式だけから
+次数二の符号を固定することはできない。実際、上のTate最小模型で
+$z$を含む外積だけを負にする写像は二項積を保ち、
+式\eqref{eq:ams-tate-mu-four}を負にする。
+一方、この窓では整数上で$2\mu^4=B_f$と書ける。
+従って$\mu^4$から$-\mu^4$への比較を、一次成分を恒等、
+三次成分を$f$、二次と四次の成分を零として四入力まで解ける。
+先の符号変更と合成すれば、第一対象の次数二を負にする
+四入力までの自己同型が得られる。これが全次数に延長するとは主張しない。
+
+最後の整数等式には次の有限検算を用いた。
+各入力を非空の外積単項式とし、三入力の出現数から各文字につき
+一を引いたものが外積単項式になるときだけ、
+$f$にその出力の係数を一つ置く。周期の冪は両端で決める。
+各文字の出現数が一か二の四入力だけを調べれば足りる。
+他の入力では両辺の各項が消え、単位を含む入力は正規化により消える。
+\texttt{verify\_e12\_sign\_window.py}は上の$B_f$の五項で得られる
+$6174$本の式を有理数上で消去し、非零成分$939$個の整数解を作って
+全式への代入を整数演算で検査する。
+\texttt{verify\_e12\_sign\_eight.py}は八対象の判定の二十四項について
+全ての三次成分の係数の消滅と$L(h_{F_0})=-1$を検査する。

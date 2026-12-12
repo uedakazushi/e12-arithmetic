@@ -1,0 +1,136 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{負の閉路の平均重みと整数冪の周期性}
+\label{subsec:ams-carry-slope}
+
+命題\ref{prop:ams-carry-window}では分母の上界に
+指数の桁数を用いた。閉路の重みが負の場合にも、桁数に一未満の
+係数を掛けた評価が有効なことがある。
+ここでは同命題と同じく有理関数 $h$ を一つ指定し、
+$W=B-\ell^{-1}B^\sigma$、$B=T_0/P_0$、
+$A_*=P_0P_0^\sigma W$ とする。
+特に系\ref{cor:ams-carry-window-power}の $V$ は $\ell A_*$ である。
+
+定理\ref{thm:ams-carry-finite-rational}の状態対のグラフで、
+終点 $(u,v)$ の辺の重みを同じく
+$\beta(u,v)=k(u)+k(v)-1+\mathbf1_{u=v}$ とする。
+非空の閉路 $\gamma$ に対して重みの和を $w(\gamma)$、
+長さを $|\gamma|$ と書き、
+\[
+ \lambda=\max\left(0,\max_\gamma\frac{-w(\gamma)}{|\gamma|}\right)
+\]
+と置く。単純閉路だけで計算できる $0\le\lambda\le1$ なる有理数である。
+以下では $\lambda>0$ とする。$\lambda=0$ なら状態対のグラフに
+負の閉路がないので、同定理の分母の有界性以降の証明がそのまま使える。
+
+\begin{theorem}[切断ごとの最小冪と閉路の平均重み]\label{thm:ams-carry-slope}
+$I_n=(y_i^{\ell^n}:i)$ とし、$E=\exp B$ の正の整数冪で
+$I_n$ を法として $\ell$ 進整数係数になる最小の冪を $\ell^{e_n}$ とする。
+次の性質を持つ整数 $b\ge0$ がグラフから計算できる。
+\begin{enumerate}
+\item $e_n\le b+\lfloor\lambda n\rfloor$ である。
+任意の固定した $M\ge1$ に対し、長さ $n$ の桁列で表された
+$0\le\alpha_i<\ell^n$ を入力とし、
+\begin{equation}\label{eq:ams-slope-output}
+ \ell^{b+\lfloor\lambda n\rfloor}
+       [\mathbf y^\alpha]A_*\pmod{\ell^M}
+\end{equation}
+を出力する有限オートマトンを構成できる。
+長さ $n$ にするため上位に付けた零の桁も入力に含める。
+\item 式\eqref{eq:ams-slope-output}の非零出力が
+任意に長い入力で生じるかどうかは、$M$ ごとに有限決定できる。
+ある $M$ でこれが成立すれば、計算可能な整数値の周期関数 $c$ により
+十分大きい全ての $n$ で
+\[
+ e_n=\lfloor\lambda n\rfloor+c(n)
+\]
+となる。特に $E$ のどの正の整数冪も $\ell$ 進整数係数にはならない。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$E^a$ と $aW$ の整性の同値は $I_n$ による切断でも成り立つ。
+実際、$I_n$ は $\sigma$ で保たれ、指数が箱の中にある各単項式を
+割り切る全ての単項式も箱の中にあるので、先の対数と全次数の帰納法が使える。
+$P_0P_0^\sigma$ は整単元だから、$E^a$ が整になる条件は
+$aA_*$ が整になることである。
+従って最小冪は存在し $\ell$ の冪となる。
+
+式\eqref{eq:ams-carry-pair}と式\eqref{eq:ams-carry-pair-gain}の関係式に、
+系\ref{cor:ams-carry-finite-power}の証明で得た $A_*$ の式を加える。
+$A_*$ は新しい出発点と見なす。その辺の終点は $(u,o)$ であり、
+$u=o$ では交代性で $\ell$ を一つ取り出しておくから、
+この辺の倍率も $\ell^{\beta(u,o)}$ と整係数の積となる。
+新しい出発点に入る辺はない。
+以下、関数 $f,g$ の記録を略して頂点を $v$、級数を $Z_v$ と書く。
+各関係式の形は
+\begin{equation}\label{eq:ams-slope-scheme}
+ Z_v=R_v+\sum_{e:v\to u}
+       \ell^{\beta(u)}a_e\mathbf y^{\mu_e}Z_u^\sigma ,
+ \qquad R_v\in R,\quad a_e\in\mathbf Z_\ell,\quad\mu_e\ge0 .
+\end{equation}
+右辺の $R_v$ は $\Phi$ を使った項である。
+
+$\lambda$ の分母を $q$ とし、
+$\epsilon_j=\lfloor\lambda j\rfloor-\lfloor\lambda(j-1)\rfloor$ と置く。
+これは周期 $q$ である。各頂点を $j\in\mathbf Z/q$ で複製し、
+$(v,j)\to(u,j-1)$ の重みを $\beta(u)+\epsilon_j$ とする。
+このグラフの閉路の長さ $l$ は $q$ の倍数であり、追加した重みの和は
+$\lambda l$ なので、負の重みの閉路は存在しない。
+任意の点から始めて $(v,j)$ に至る道の最小重みを $d(v,j)$ とし、
+長さ零の道も許す。$d(v,j)\le0$ である。
+$b=-\min d(v,j)$ とする。
+
+長さ $n$ の入力に対して
+\[
+ Y_{v,n}=\ell^{b+d(v,n)+\lfloor\lambda n\rfloor}
+                 Z_v\bmod I_n
+\]
+を考える。ここで $d$ の第二引数は $q$ を法として読む。
+$n=0$ では定数項零である。
+$n\ge1$ のとき式\eqref{eq:ams-slope-scheme}で右辺の遷移項には
+$Y_{u,n-1}$ を使えばよい。
+実際、$\sigma(I_{n-1})\subset I_n$ であり、
+その倍率に現れる $\ell$ の指数は
+\[
+ d(v,n)+\beta(u)+\epsilon_n-d(u,n-1)\ge0
+\]
+である。従って全ての切断 $Y_{v,n}$ は整である。
+出発点では $d=0$ なので第一の上界を得る。
+
+法 $\ell^M$ では、定理\ref{thm:ams-carry-finite-rational}で用いた
+関数の値と差商の有限データがそのまま使える。
+同じデータから同じ切断が得られることは $n$ に関する帰納法で分かる。
+$\lfloor\lambda n_0\rfloor\ge M$ となる $n_0$ を選ぶと、
+$n>n_0$ では式\eqref{eq:ams-slope-scheme}の $R_v$ の寄与は消える。
+$n\le n_0$ では必要な切断を有限計算で表にしておく。
+
+$n>n_0$ の部分では下位の桁を一つ読むごとに、残る長さを一つ減らし、
+$\mathbf y^cY_{v,n}$ の係数を
+$\mathbf y^{c'}Y_{u,n-1}$ の係数の線型結合に替える。
+読み取った桁が $c+\mu_e$ に合同なときだけその辺を残し、
+$c'=\lfloor(c+\mu_e)/\ell\rfloor$ とすればよい。
+$c$ は有界に保たれるので、有限環上で記録すべき線型結合は有限通りである。
+最初の長さの剰余 $n\bmod q$ については全候補の計算を並行して行い、
+最後に実際の入力長に対応するものを選ぶ。
+最後の $n_0$ 桁は順次保持し、それより下位の桁だけをこの処理に回せば、
+残った部分は表から読める。これで式\eqref{eq:ams-slope-output}を得る。
+
+長さ $n$ で到達する状態の集合は、一段の遷移で決まる有限集合の列なので
+計算可能なところから周期的になる。従って
+\[
+ t_n=b+\lfloor\lambda n\rfloor+
+       \min_{0\le\alpha_i<\ell^n}\operatorname{ord}_\ell
+                      [\mathbf y^\alpha] A_*
+\]
+に対して $\min(M,t_n)$ はやがて周期的である。
+もし $t_n<M$ が無限回生じるなら、十分大きい $n$ ごとに
+$n-L\le m\le n$、$t_m<M$ となる $m$ がある。
+$L$ と開始点は周期から計算できる。
+箱の包含により $t_n\le t_m+\lfloor\lambda n\rfloor-
+\lfloor\lambda m\rfloor<M+L$ である。
+精度を $M+L$ に上げれば $t_n$ 自身の最終的な周期が分かる。
+$e_n=\max(0,b+\lfloor\lambda n\rfloor-t_n)$ より結論を得る。
+\end{proof}
+
+定理\ref{thm:ams-carry-slope}の検査で一つの $M$ が成功すれば
+最小冪の増大を決定できる。負の閉路があるとき、
+どの精度まで調べれば成功か不成功かを常に決定できるとは主張しない。

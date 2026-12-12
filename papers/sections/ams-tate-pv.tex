@@ -1,0 +1,248 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{Petrov--Vologodsky の自然な比較との照合}
+\label{subsec:ams-tate-pv}
+
+$k$ を標数 $p>2$ の完全体、$W=W(k)$ とする。
+\cite[(1.8), (1.9), Definition~3.1, Theorem~3.1]{PetrovVologodskyTP}の
+二つの射を
+\[
+ \widehat{HP}(\widetilde{\mathcal C}/W)
+   \xrightarrow{\,i_{\mathrm{alg}}\,} HP_{\mathrm{cris}}(\mathcal C,W)
+   \xleftarrow{\,i_{\mathrm{top}}\,} TP(\mathcal C)
+\]
+と書く。帽子と $TP$ には $p$ 完備化を含める。
+以下 $J=i_{\mathrm{top}}^{-1}i_{\mathrm{alg}}$ とする。
+これは同文献 (1.1) の逆向きで、両方の射は
+$\widehat{HP}(\mathcal C/W)$ を経由する。
+一方の経路には係数の還元、他方には絶対から相対への写像を使う。
+これらの射は単位と外積を保つ。
+実際、同文献 (1.6)--(1.7) の両側 bar に入る射は次数零の
+単体を経由し、外積は各単体での積と Tate 構成の lax 対称モノイド性
+および対角に沿った実現から来る。従ってここで用いる
+可換環の値では乗法的で、圏の値では係数の作用と両立する。
+
+\begin{proposition}[第零商の比較]\label{prop:ams-pv-filtered}
+$\widetilde Y$ は $W$ 上滑らかな準コンパクト分離スキーム、
+$Y$ は特殊ファイバーとする。
+還元関手から定めた
+$J:\widehat{HP}(\widetilde Y/W)\to TP(Y)$ は、
+左で Antieau、右で BMS の濾過を取ると濾過付きであり、
+第零商は通常の比較
+\[
+ R\Gamma_{\mathrm{dR}}(\widetilde Y/W)^\wedge_p
+             \xrightarrow{\ \sim\ } R\Gamma_{\mathrm{crys}}(Y/W)
+\]
+である。係数上では $W$ に恒等で $u\mapsto b^{-1}$ である。
+従って第 $i$ 商も $u^{-i},b^i$ で自明化すると同じ比較となる。
+\end{proposition}
+\begin{proof}
+まず $\widetilde A$ を滑らかなアフィン開の環、$A=\widetilde A/p$ とする。
+$A$ から準正則半完全環 $E$ への写像で標的を制限する。
+$J$ の定義から制限は
+\begin{equation}\label{eq:ams-pv-test}
+ \widehat{HP}(\widetilde A/W)\longrightarrow
+ \widehat{HP}(E/W)\longrightarrow HP_{\mathrm{cris}}(E,W)
+       \xrightarrow{\ i_{\mathrm{top}}^{-1}\ } TP(E)
+\end{equation}
+で与えられる。最後の同値は同文献 Theorem~3.1(iii) を
+$k$ 代数 $E$ に適用したもので、$E$ の持上げを要しない。
+
+降下に使う $E$ は、完全な多項式環
+$P=k[X_1^{1/p^\infty},\ldots,X_t^{1/p^\infty}]$ の
+正則列による商で取れることを補足する。
+$Y$ を有限個の滑らかな座標を持つアフィン開で覆う。
+その各交わりはアフィンで、微分の加群は自由である。
+多項式表示を取ると余法加群は安定自由なので、零に写す変数を加えて
+自由にする。余法の基底を関係式に持ち上げれば、閉部分スキームの近くで
+イデアルを生成する正則列になる。
+実際、各点で正則埋込みの最小生成系を与え、
+生成の余核と各段階での乗法の核は有限生成である。
+従って閉部分スキームで一となる一元の逆転で十分であり、
+逆元を新変数にし、その定義式を列の先頭に入れれば
+多項式環上の正則列表示になる。
+この表示の生成元の全ての $p$ 冪根を添加して被覆する。
+\v{C}ech 項では、完全な多項式環で元の変数の複数の像を等しくする
+正則列の後に元の関係式を置けばよい。
+根の添加が平坦なのでこの列も正則である。
+被覆は有限個の交わりで両立させられる。
+実際、広い開で選んだ変数の各制限を狭い開の表示の変数に加え、
+同じ元の重複には同じ変数を使い、必要な定義式を付け加える。
+これで変数の制限を根の上にも延ばせる。
+空の交わりは除いてよい。
+
+各 $E$ で $\widetilde P=W[X_1^{1/p^\infty},\ldots,X_t^{1/p^\infty}]$
+から $p$ と関係式の持上げで割る表示を使う。
+補題\ref{lem:ams-tate-dp-unique}により
+$\widehat{HP}(E/W)$ は二倍速の Postnikov 濾過を持つ。
+$TP(E)$ もそうだから、式\eqref{eq:ams-pv-test}の第二射と
+第三射の合成は自動的に濾過を保つ。第一射は Antieau 濾過を保つ。
+第零商では
+\[
+ D_W(\widetilde A)\longrightarrow D_W(E)
+ \longrightarrow D_W^{\mathrm H}(E)
+ \longrightarrow\widehat A_{\mathrm{crys}}(E)
+\]
+を得る。最初の二射にまとめられるのは
+$\widetilde A/W$ が滑らかで形式次数が有界だからである。
+
+右の二射の合成を決める。$\widetilde P$ 上の値は
+$\widetilde P\to P\to E$ で計算できる。
+$P$ での $W(P)\to W(P)$ は法 $p$ で恒等である。
+実際、同文献の (3.4), (3.12) と Theorem~3.1(iii) の証明により、
+$HP_{\mathrm{cris}}(P,W)/p$ を $HP(P/k)$ に移すと
+$\widehat{HP}(P/W)$ からの射は通常の相対化で、
+$TP(P)$ からの射も $HP(P/k)$ への通常の射になる。
+前者の $\widetilde P$ からの合成は係数の還元、
+後者は補題\ref{lem:ams-tp-hp-middle}の証明の第零商の還元である。
+従って完全性により $W(P)$ では恒等であり、補題の一意性から
+$D_W(E)$ 上の合成は式\eqref{eq:ams-tate-dp-comp}である。
+$\widehat{HP}(k/W)$ の増大が無限 PD 級数上でどう書けるかを
+仮定する必要はない。
+
+以上を標的で quasisyntomic 降下し、次いで有限開被覆で降下する。
+前者の第零商の降下は定理\ref{thm:ams-bms-nygaard}と
+補題\ref{lem:ams-tp-hp-middle}の証明による。
+式\eqref{eq:ams-tate-dp-comp}の自然性から得る射は
+滑らかな持上げでの結晶比較である。
+ここでは開被覆の制限に関する $J$ の自然性を使った。
+$HP_{\mathrm{cris}}$ 自身の濾過の降下や無限 bar との交換は使わない。
+特に基底での $\pi_0$ の射は恒等である。
+
+係数で $J(u)=c b^{-1}$ と書く。
+射影直線で $J$ は $\mathcal O(-1)$ の対象関手とその還元に関して
+自然なので、$u(1-\operatorname{ch}(\mathcal O(-1)))$ に第零商の比較を
+適用すると、定理\ref{thm:ams-tate-scale}と同じ積分により $c=1$ を得る。
+係数の乗法性から各商の主張も従う。
+\end{proof}
+
+スペクトルの射の比較では、各ホモトピー群での一致だけから
+射の一致を結論できない。そこで係数に関して次の補題を使う。
+
+\begin{lemma}[周期係数の乗法的自己射]\label{lem:ams-pv-rigidity}
+任意の素数 $p$ と完全体 $k$ に対し、
+$A=(HW(k))^{t\mathbb T}$ の単位と積をホモトピーまで保つ
+スペクトルの自己射 $f$ が全ての $\pi_j$ 上で恒等なら、
+スペクトルの射として恒等にホモトピックである。
+\end{lemma}
+\begin{proof}
+$W=W(k)$ とする。$A$ は $HW$ 加群として $u^{-r}$ による
+$\bigoplus_{r\in\Z}\Sigma^{2r}HW$ である。
+積の各成分は係数の通常の積で、直和から直積への自然な射も同値である。
+$H\Z\to HW\to A$ に $f$ を合成し、$\Sigma^{2r}HW$ への成分を
+$\alpha_r$ と書く。負の成分は次数から零、第零成分は通常の射である。
+正の最初の非零成分があれば乗法性から導分になる。
+実際、$H\Z$ からは非負の $r$ にしか成分がなく、
+積の第 $r$ 成分には有限個の組しか現れない。
+
+正次数 $q$ に対し還元
+\[
+ [H\Z,\Sigma^q HW]\longrightarrow [H\Z,\Sigma^q Hk]
+\]
+は単射であることを示す。$\mathbf F_p$ 係数のホモロジーと
+Bockstein には\cite[\S5.1, Proposition~5.3]{AngeltveitRognesHopf}を使う。
+奇素数で
+\[
+ H_*(H\Z;\mathbf F_p)=
+ \mathbf F_p[\bar\xi_j:j\ge1]\otimes\Lambda(\bar\tau_j:j\ge1),
+ \qquad \beta\bar\tau_j=\bar\xi_j .
+\]
+$p=2$ では $\mathbf F_2[\bar\xi_1^2,\bar\xi_j:j\ge2]$ で、
+余積の左因子の $\bar\xi_1$ 係数を取ると
+$\beta\bar\xi_j=\bar\xi_{j-1}^2$ ($j\ge2$) となる。
+どちらも $\beta$ に関して正次数で完全である。
+前者は変数の Koszul 複体で、後者も全ての平方の多項式環上で
+各 $\bar\xi_j$ ($j\ge2$) の指数を零と一に限った基底を使うと
+平方の列の Koszul 複体になる。各次数は有限次元である。
+
+従って $k$ 係数のコホモロジーでも正次数で Bockstein は完全である。
+実際、$\mathbf F_p$ の双対計算を $k$ に延長すればよい。
+$W/p^2$ を使った係数 Bockstein であることは
+$\mathbf F_p$ 基底の持上げで分かる。
+整数係数 $W$ の類の還元は Bockstein の核に入り、
+従って像に入る。Bockstein は $W$ への連結射と還元の合成だから、
+元の類は $p$ で消える類と $p$ 倍の類の和である。
+反復すると元の類の $p$ 倍は全ての $p^n$ 倍に入る。
+一方、$W/p^n$ 係数の各群は $W$ 上有限長である。
+これは $k$ 係数の場合から長完全列による。
+従って逆系の一次導来が消え、$W$ 係数の群はこれらの逆極限である。
+よって $p$ 倍は零であり、還元の単射性を得る。
+
+導分 $\alpha_r$ の還元は $H_*(H\Z;\mathbf F_p)$ 上で
+正次数同士の積を消す。実際、導分の式に双対な条件であり、
+次数零の係数射は正次数を消す。
+同時に $\beta$ の像も消す。
+ところが正の偶数次数の非分解元は、奇素数では $\bar\xi_j$、
+二では $\bar\xi_1^2$ で、全て $\beta$ の像である。
+従って還元は零で、単射性により $\alpha_r=0$ となり矛盾である。
+
+これで $H\Z\to A$ への制限は決まった。
+$w\in W=\pi_0 A$ を掛けた射も乗法性から決まる。
+$k$ の $\mathbf F_p$ 基底を $W$ に持ち上げてこの射を並べると、
+経由する $\bigoplus H\Z\to HW$ は導来 $p$ 完備化で同値になる。
+$A$ は各次数の直積表示から導来 $p$ 完備なので、$HW\to A$ 上でも
+$f$ は恒等と一致する。最後に各 $u^{-r}$ を掛ければ
+直和の全ての成分で同じことが言える。
+\end{proof}
+
+\begin{theorem}[指定した K3 での自然比較の同定]\label{thm:ams-pv-identification}
+$S/p$ 上の標数 $p>2$ の完全体 $k$ への特殊化で、
+補題\ref{lem:ams-witt-closed}の指定持上げを取る。
+系\ref{cor:ams-tate-all}の射を全二十四列に延長して周期化すると、
+スペクトルのホモトピー圏で
+\cite[Theorem~1, (1.1)]{PetrovVologodskyTP}の同型の逆射と一致する。
+従ってこの例で同文献の射には $HW$ 線型な代表がある。
+\end{theorem}
+\begin{proof}
+持上げの対象に関する条件を確かめる。
+両側で共通の相対豊富束の全ての冪を取ればよい。
+その間の射を有限アフィン開被覆の \v{C}ech 複体で取り、
+合成に cup 積を使う。開集合の平坦性により各項は $W$ 上平坦で、
+還元は特殊ファイバーの同じ複体である。
+これらの冪は両側で生成するので、完全包絡で
+$\Perf(\widetilde Y),\Perf(Y)$ の比較となる。
+ここで用いる $J$ は還元関手からの
+式\eqref{eq:ams-pv-test}と同じ射である。
+全ての特殊ファイバーの対象の同時持上げは要らない。
+この場合、$HP$ は円周同変な自由表示、$TP$ は
+定理\ref{thm:ams-cyclotomic-split}により各次数が有限自由で
+奇数次が消え、いずれも既に $p$ 完備である。
+
+命題\ref{prop:ams-pv-filtered}により第 $i$ 商で $J$ は
+通常の de Rham と結晶の同定を与える。
+ここで全体の $\pi_0$ の拡大を確認する。
+十二対象の誘導する射と評価の射は還元と可換する。
+従って $J$ は十二標識の類を保ち、その評価の核を対応させる。
+核の上では第一商への射が同型だから、第一商の比較だけで
+$\pi_0$ 上の $J$ が決まり、系\ref{cor:ams-tate-all}の値に一致する。
+
+係数では、$\iota^{t\mathbb T}:A\to TP(k)$ と $J$ は
+定理\ref{thm:ams-tate-scale}と命題\ref{prop:ams-pv-filtered}により
+ともに $W$ に恒等で $u$ を $b^{-1}$ に送る。
+よって前者の逆を後者に後合成して補題\ref{lem:ams-pv-rigidity}を使うと、
+スペクトルの射として両者は一致する。
+最後に $\widehat{HP}(\widetilde Y/W)$ は $A$ 加群として
+$\pi_0$ の二十四基底を使った $A^{24}$ である。
+各列 $A\to\widehat{HP}(\widetilde Y/W)$ はその基底元への係数の作用である。
+$J$ は係数との外積を保ち、円周同変射の周期化の方も
+$\iota^{t\mathbb T}$ に沿って係数の作用を保つ。
+従って各列への制限は係数の射と基底元の像だけで決まる。
+この二つの一致からスペクトルの射の一致が従う。
+これは全ての圏にわたる線型な自然変換の構成を主張するものではない。
+\end{proof}
+
+\begin{corollary}\label{cor:ams-pv-free}
+一般に $p>2$ の完全体上で同文献 Theorem~1 の仮定を満たし、
+$\pi_0,\pi_1$ の二つの $\widehat{HP}(\widetilde{\mathcal C}/W)$ の群が
+$W$ 上有限自由なら、その自然な比較には各対象ごとに $HW$ 線型な代表がある。
+ここで $TP(\mathcal C)$ の係数構造には $\iota$ を使う。
+\end{corollary}
+\begin{proof}
+$\pi_0,\pi_1$ の基底から $A$ と $\Sigma A$ の有限直和を
+$\widehat{HP}(\widetilde{\mathcal C}/W)$ に写すと、
+周期性から $A$ 加群の同値となる。
+各基底元の $J$ による像を使って、この直和から $TP(\mathcal C)$ へ
+$\iota^{t\mathbb T}$ に沿う線型射を作る。
+前定理の最後の係数の議論により、各列への制限は
+スペクトルのホモトピー圏で $J$ の制限と等しい。
+従ってこの線型射が $J$ を表し、同値だから逆も線型に取れる。
+\end{proof}

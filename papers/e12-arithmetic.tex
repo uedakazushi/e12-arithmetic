@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.44}
+\author{}\date{2026年12月13日\quad v0.45}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -86,6 +86,8 @@ Greene--Plesserの閉変形座標とWeierstrass係数をresidueを保って明�
 さらに被覆の二十一の次数付きliftを中央で同定すると、独立な比較で
 正規化した十係数は一致し、関手の差は恒等または楕円反転となる。
 四十二の中央liftを保てば、四次積から反転も除外できる。
+系\ref{cor:ams-twenty-two-lifts}では八つの対象で四次積の
+二十四項を組み合わせ、この十分条件を連続二十二個に下げる。
 両端で同じ次数付き球面を使うとき、補助因子の変更と
 相対Kähler形式の局所Moser移送はこの条件を満たす。
 判別式による局所化は全単項式の逆転に一致し、有限個の細分で同時に比較を選べる。
@@ -297,6 +299,14 @@ Todd類の平方根を整係数で仮定しない。
 定理\ref{thm:ams-oc-sublevel}はさらに、\cite{SchwarzMorse}の交点表示を使い、
 準位集合に適合する Morse 出力のままで全二十四列の比較を得る。
 通常の円板、因子作用と巡回の対は入力である。
+定理\ref{thm:ams-oc-five}はさらに、通常の対と擬同型から、
+指定した円板データで巡回の対と接続を同時に導く。
+\cite[\S5]{GSCyclic25}の円板のうち点出力の五族と曲面出力の三族を用い、
+切れ目を指定する複素座標が消える頂点と出力への標点の合流を数える。
+後者を通常の交点数に戻すと、標識列を含む全列の補正が決まる。
+同文献\S\S6--7 の二つの比較定理には依存しない。
+通常の円板の解析と向き、および同じ積での継続の範囲は
+\S\ref{subsec:ams-oc-all-extension}で明記する。
 別に\S\ref{subsec:ams-oc-spheres}では、\cite{KwonOh00}の
 単純円板への帰着と\cite{IvashkovichShevchishin99,FrauenfelderZehmisch15}の
 局所コンパクト性・除去可能性を用い、埋込み球面への制限を
@@ -345,11 +355,19 @@ Tate 対角と制限を使い、固定類の像を構造定数の微分から計
 標数二を含む完全な基底上で、指定した Witt 持上げの
 相対 Hochschild 鎖から絶対側への円周同変射を構成し、
 周期化と全ての $C_{p^n}$ の Tate 構成を対とともに比較する。
+奇素数の一般の線型な比較には\cite[Theorem~0.5.1]{DRImageJ}もある。
+定理\ref{thm:ams-tate-scale}は全素数で周期変数の尺度を決める。
+定理\ref{thm:ams-pv-identification}と系\ref{cor:ams-pv-dr}は
+奇素数の完全体上の指定した K3 で、これら既知の比較との一致を
+スペクトルのホモトピー圏で調べる。
 また直交 Shimura 多様体での\cite{HMSpecial}の導来交叉に関連して、
 定理\ref{thm:ams-special-excess}では指定した Picard 類の独立な枝について
 過剰法束の重みを求める。定理\ref{thm:ams-artin-fitting}は
 \cite{OgusHeight}の Artin 不変量の閉条件を Fitting イデアルで定め、
 その交叉の生成点での長さを計算する。
+命題\ref{prop:ams-small-excess}は標数三と七で過剰交叉類の消滅範囲を与える。
+定理\ref{thm:ams-six-modules}から定理\ref{thm:ams-module-jets}では、
+球面加群と演算を入力に、非被約な超特異部分と Artin 層の方程式を復元する。
 
 トーリック鏡の正実周期、$\Gamma$ 格子と消滅サイクル、熱帯的な体積漸近には
 \cite[Theorems~5.7, 6.9--6.10, \S6.6]{IritaniPeriods}、
@@ -399,6 +417,10 @@ Hochschild作用から標構と閉変数を同時に決める。
 定理\ref{thm:ams-carry-finite-rational}と系\ref{cor:ams-carry-finite-power}では、
 閉路の重みが全て非負なら、有理関数一つの対数に対しても
 整性と整にする最小の正整数冪を有限回で決定する。
+定理\ref{thm:ams-carry-slope}は負の閉路を許し、検査可能な十分条件の下で、
+切断ごとの最小冪の付値を閉路の平均重みと周期関数で記述する。
+定理\ref{thm:ams-carry-half}の配置では二進の傾きが $1/2$ となり、
+正の整数冪をどれだけ取っても整にならない。
 \cite[Theorems~2--3]{DelaygueLucas}の階乗比の Lucas 合同との関係は
 系\ref{cor:ams-carry-family}の例で調べる。
 系\ref{cor:ams-as-exponents}は生成格子に関する Fano 条件と非自明なブロックの
@@ -3668,6 +3690,20 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-artin-fitting}
 \input{sections/ams-carry-finite}
 \input{sections/ams-carry-window}
+\input{sections/ams-oc-insertion}
+\input{sections/ams-oc-all-extension}
+\input{sections/ams-oc-all-crossing}
+\input{sections/ams-oc-five}
+\input{sections/ams-sign-eight}
+\input{sections/ams-tate-scale}
+\input{sections/ams-tate-pv}
+\input{sections/ams-tate-dr}
+\input{sections/ams-small-excess}
+\input{sections/ams-radical-modules}
+\input{sections/ams-branch-rank}
+\input{sections/ams-module-jets}
+\input{sections/ams-carry-slope}
+\input{sections/ams-carry-half}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -16878,7 +16914,7 @@ arXiv:1711.02802v1 (2017).
 Alexander Petrov and Vadim Vologodsky,
 \emph{On the periodic topological cyclic homology of DG categories in characteristic $p$},
 \url{https://arxiv.org/abs/1912.03246v2}.
-参照箇所は Theorem~1, (1.1), Remark~2.8。
+参照箇所は Theorem~1, (1.1), (1.6)--(1.9), Remark~2.8, Theorem~3.1, (3.4), (3.12), Remark~5.1, Lemma~5.4。
 \bibitem[Sch99]{SchwarzMorse}
 Matthias Schwarz,
 \emph{Equivalences for Morse homology},
@@ -17064,7 +17100,7 @@ Benjamin Antieau,
 \emph{Periodic cyclic homology and derived de Rham cohomology},
 arXiv:1808.05246v1 (2018).
 \url{https://arxiv.org/abs/1808.05246v1}.
-参照箇所に Remark~1.2(i) を含む。
+参照箇所に Remark~1.2(i), Corollary~4.11 を含む。
 確認箇所：Theorem~1.1(a)--(c)、\S3、特に Definition~3.1 と Lemma~3.2。
 
 \bibitem[HSS17]{HSSCharacter}
@@ -17231,6 +17267,10 @@ Section~39.23, Finite flat groupoids, affine case;
 Section~49.12, A formula for the different;
 Section~10.134, The naive cotangent complex.
 \url{https://stacks.math.columbia.edu/tag/03BE}.
+局所化完全列、Grothendieckの存在定理、Cohenの構造定理には順に次の箇所を用いる。
+\url{https://stacks.math.columbia.edu/tag/02RX},
+\url{https://stacks.math.columbia.edu/tag/088E},
+\url{https://stacks.math.columbia.edu/tag/032A}.
 確認箇所：Lemma 39.23.6 (Tag 03BL), Proposition 39.23.9 (Tag 03BM),
 および同節のノルムの不変性と整性の補題。
 過剰交叉とGysin写像の可換性：
@@ -17631,5 +17671,20 @@ U. Frauenfelder and K. Zehmisch,
 \emph{Gromov compactness for holomorphic discs with totally real boundary conditions},
 \href{https://arxiv.org/abs/1403.6139v2}{arXiv:1403.6139v2} (2015).
 
+\bibitem[Bha12]{BhattDerivedDR}
+Bhargav Bhatt, \emph{$p$-adic derived de Rham cohomology},
+\url{https://arxiv.org/abs/1204.6560v1}.
+参照箇所は Proposition~3.25、Remark~3.26、Proposition~8.5、Remark~8.7。
+\bibitem[AR05]{AngeltveitRognesHopf}
+Vigleik Angeltveit and John Rognes,
+\emph{Hopf algebra structure on topological Hochschild homology},
+Algebraic \& Geometric Topology \textbf{5} (2005), 1223--1290,
+\url{https://arxiv.org/abs/math/0502195}.
+参照箇所は \S5.1、Proposition~5.3 とその直後。
+\bibitem[DR26]{DRImageJ}
+Sanath K. Devalapurkar and Arpon Raksit,
+\emph{$\mathrm{THH}(\mathbf Z)$ and the image of J},
+\url{https://arxiv.org/abs/2505.02218v2}.
+参照箇所は Theorem~0.5.1、Remarks~0.5.2--0.5.3、Proposition~5.2.1、Corollary~5.2.2。
 \end{thebibliography}
 \end{document}
