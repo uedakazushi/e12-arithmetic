@@ -20,7 +20,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の整Hodge環と標数七の不変式}
-\author{}\date{2026年12月12日\quad v0.20}
+\author{}\date{2026年12月12日\quad v0.21}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -72,10 +72,16 @@ $H^*(BPU(7);B)$、$H^*(BPU(7);\mathbf F_7)$の
 標数二の反転によるwild慣性と奇重みの非持上げは、この開部分にも残る。
 算術的HMSについては、既知の整mirror mapと良標数のstack版HMSの射程を明記し、
 Greene--Plesserの閉変形座標とWeierstrass係数をresidueを保って明示的に比較する。
-これにより、整保型形式から整mirror級数への評価準同型を得る。
-全係数商の$E_{12}$中心における接複体を計算する。
-固定した偶数次数の最小$A_\infty$模型による自然な同変モジュライ比較には、
-標数二の六つの奇重み接方向が障害となる。
+これにより、重みを記録した整保型形式から整mirror級数への単射を得る。
+非次数付き評価の核は$(C_4-1)$であり、その商は整数上平坦である。
+全係数商の$E_{12}$中心における接複体を計算し、
+最小$A_\infty$模型の幾何学的重みがHochschild内部次数の負の半分であることを明示する。
+重み$1,2,3,6$の整数Hochschild cochain複体を計算し、
+全次数一・二に置いた$2,3,2,7$倍写像の二項複体へ縮約する。
+これらは係数側の対応する接複体のブロックと同じ整数同型型を持つ。
+基本周期によるframe変更は全整数上で整であり、
+楕円境界では低重みの整形式を$E_4,E_6,\Delta$へ明示的に評価する。
+この境界評価の重み十八の像は、通常の整数楕円モジュラー格子に指数五で入る。
 
 本稿は証明と再現可能な計算資産を備えた研究草稿である。
 全混合環の最小表示、純七次式とその正規化の全関係係数・最小関係本数、
@@ -108,9 +114,23 @@ smallなHodge平坦座標との比較に必要な基礎論は
 補題\ref{lem:ams-gp-weierstrass-bridge}と
 系\ref{cor:ams-integral-modular-evaluation}は、閉変形座標の具体化を通じて
 この整Hodge環から既知の整mirror基礎環への評価準同型を構成する。
+命題\ref{prop:ams-evaluation-kernel-faithful}は、非次数付き評価の核と
+重み付き整mirror評価の単射性を与える。
 命題\ref{prop:ams-weierstrass-centre-tangent}と
-系\ref{cor:ams-fixed-minimal-parity-obstruction}は、
-固定最小模型を用いて全係数商へ進む際の二における障害を明示する。
+補題\ref{lem:ams-effective-geometric-grading}は、
+全整数のモジュライ比較に必要な接複体と正しい重み換算を固定する。
+命題\ref{prop:ams-hh-lowweight-torsion}は、重み$1,2,3,6$のHochschild複体を
+整数単元消去と巡回作用の有限計算により決定する。
+Guccione--Guccioneの既知のsquare-zero縮約\cite[Theorem~3.2]{GuccioneSquareZero}を用い、
+自然な変形比較射や全族HMSは未構成として区別する。
+命題\ref{prop:ams-period-normalized-evaluation}は、周期によるframe変更後も
+整性と重み付き評価の単射性が保たれることを示す。
+定理\ref{thm:ams-elliptic-boundary-modular}と
+系\ref{cor:ams-lowweight-elliptic-boundary}は、楕円境界の尖点変数と
+低重み整不変式の古典的Eisenstein級数による表示を与える。
+系\ref{cor:ams-boundary-weight18-index}の指数五は、この明示的な境界評価の像についての主張である。
+全K3 mirror mapの境界制限との同定は別途必要であり、
+注意\ref{rem:ams-boundary-not-Kplus-specialization}に、指定chartの単純な特殊化を妨げる関係を記す。
 
 \paragraph{中心となる問い.}
 複素係数の保型形式環が整数上でどう変わるか、
@@ -636,7 +656,7 @@ Hodge重みを記録する場合には、$\mathbf Z[[K_+]]$を次数零とし、
  \quad\bigl(f_k\in(\mathcal R_{\mathbf Z}^{W})_k\bigr)
 \]
 というgraded環準同型を取れる。
-このgraded版の注入性はここでは主張しない。
+このgraded版の単射性は命題\ref{prop:ams-evaluation-kernel-faithful}で証明する。
 \end{corollary}
 \begin{proof}
 $0\le j\le6$では$21-3j,14-2j,6-j$が全て非負であり、
@@ -660,6 +680,130 @@ $\Psi^*|_{\mathbf C[[K_{\ge0}]]}=\Phi$と整性は、
 一方$C_4-1\ne0$は元の正重み付き整環で明らかである。
 graded版の積との両立は重みの加法性から従う。
 \end{proof}
+
+\begin{proposition}[整評価の核と重み付き評価の単射性]
+\label{prop:ams-evaluation-kernel-faithful}
+系\ref{cor:ams-integral-modular-evaluation}の多項式代入を
+\[
+ \theta:\mathcal R_{\mathbf Z}^{W}\longrightarrow
+ P_{\mathbf Z}:=\mathbf Z[G_0,\ldots,G_6,D_0,E_0,H_0]
+\]
+と書く。次が成立する。
+\begin{enumerate}
+\item $\ker\theta=(C_4-1)\mathcal R_{\mathbf Z}^{W}$であり、
+ $\mathcal R_{\mathbf Z}^{W}/(C_4-1)$は$\mathbf Z$平坦である。
+\item $D=\mathbf Z[1/42]$とすると、誘導写像
+ \[
+ \bigl(\mathcal R_{\mathbf Z}^{W}/(C_4-1)\bigr)\otimes D
+       \xrightarrow{\sim}D[G_0,\ldots,G_6,D_0,E_0,H_0]
+ \]
+ は同型である。
+\item Hodge重みを$\deg t=1$で記録した写像
+ \[
+ \theta^{\mathrm{gr}}:\mathcal R_{\mathbf Z}^{W}
+       \longrightarrow P_{\mathbf Z}[t],
+ \qquad f_k\longmapsto t^k\theta(f_k)
+ \]
+ は単射である。従って既知の閉mirror mapとの合成
+ $\operatorname{ev}^{\mathrm{gr}}_{\Psi}:
+ \mathcal R_{\mathbf Z}^{W}\to\mathbf Z[[K_+]][t]$も単射である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+まず$D$上の係数商を直接記述する。
+二と三を反転すると、平方完成と三次式の二次項の消去によって一般Weierstrass方程式を
+$z^2=y^3+f(x)y+g(x)$と一意的に短くできる。
+さらに七を反転すると、$g$はmonic七次式なので$x$の平行移動により
+$x^6$係数を一意に零にできる。
+従って$\mathcal R_{\mathbf Z}^{W}\otimes D$は、中心化した
+\[
+ f^{\mathrm c}(x)=\sum_{j=0}^{4}f_j^{\mathrm c}x^j,\qquad
+ g^{\mathrm c}(x)=x^7+\sum_{j=0}^{5}g_j^{\mathrm c}x^j
+\]
+の十一係数の多項式環である。この規約では$C_4=-48f_4^{\mathrm c}$となる。
+平方完成、三次項の消去、平行移動はすべて本稿の座標群$\mathbf G$の変換なので、
+このsliceの存在と一意性は不変式環の表示も与える。
+
+ここで$\theta$の係数を短くすると、
+\begin{align*}
+ b_2&=x^2-4E_0,& b_4&=2D_0-xH_0,\\
+ f^{\mathrm r}(x)
+   &=-\frac{x^4}{48}+\frac{E_0x^2}{6}
+        -\frac{H_0x}{2}+D_0-\frac{E_0^2}{3},\\
+ g^{\mathrm r}(x)
+   &=A_6(x)+\frac{H_0^2}{4}
+        -\frac{b_2b_4}{24}+\frac{b_2^3}{864}.
+\end{align*}
+従って$[x^6]g^{\mathrm r}=1/864-G_6$である。
+$r=-(1/864-G_6)/7$とし、
+$f^{\mathrm c}(x)=f^{\mathrm r}(x+r)$、
+$g^{\mathrm c}(x)=g^{\mathrm r}(x+r)$とおけば
+\[
+ f_4^{\mathrm c}=-\frac1{48},\qquad
+ f_3^{\mathrm c}=-\frac r{12},\qquad
+ G_6=\frac1{864}-84f_3^{\mathrm c}.
+\]
+逆に、$f_4^{\mathrm c}=-1/48$を満たす任意の十係数
+$(f_3^{\mathrm c},\ldots,f_0^{\mathrm c},g_5^{\mathrm c},\ldots,g_0^{\mathrm c})$
+から$r=-12f_3^{\mathrm c}$を定め、
+$f^{\mathrm r}(x)=f^{\mathrm c}(x-r)$、
+$g^{\mathrm r}(x)=g^{\mathrm c}(x-r)$と置く。
+すると$[x^3]f^{\mathrm r}=0$であり、
+\[
+ E_0=6[x^2]f^{\mathrm r},\quad
+ H_0=-2[x]f^{\mathrm r},\quad
+ D_0=[x^0]f^{\mathrm r}+\frac{E_0^2}{3}
+\]
+を一意に回収できる。さらに
+\[
+ A_6=g^{\mathrm r}-\frac{H_0^2}{4}
+                   +\frac{b_2b_4}{24}-\frac{b_2^3}{864},
+ \qquad G_j=(-1)^{j+1}[x^j]A_6\quad(0\le j\le6)
+\]
+によって残る係数も一意に回収できる。
+これらはすべて$D$上の多項式操作であり、(2)を証明する。
+
+整数上の核を求めるため、
+$R=\mathcal R_{\mathbf Z}^{W}$と書く。
+$R$は整数多項式環の部分環なので$\mathbf Z$平坦である。
+任意の素数$p$に対し、非負次数環$R/pR$上の$C_4-1$倍写像は単射である。
+実際、非零な有限和の最低次数成分は$-1$倍によってそのまま残る。
+従って完全列
+\[
+ 0\longrightarrow R\xrightarrow{\,C_4-1\,}R
+   \longrightarrow R/(C_4-1)\longrightarrow0
+\]
+から$R/(C_4-1)$には$p$-torsionがなく、$\mathbf Z$平坦である。
+有理数上では(2)により誘導写像の核は零なので、
+$R/(C_4-1)\to P_{\mathbf Z}$の核も零である。
+これで(1)を得る。
+
+次に、$(C_4-1)R$は非零な斉次元を含まない。
+実際、$g$の最低・最高非零次数を$d,D'$とすると、
+$(C_4-1)g$は次数$d$に$-g_d$、次数$D'+4$に$C_4g_{D'}$という
+非零成分を持つ。後者が非零なのは$R$が整域だからである。
+従って$\theta$は各斉次成分上で単射であり、
+異なる$t$次数を分離すれば$\theta^{\mathrm{gr}}$の単射性が従う。
+
+最後に閉mirror map
+$\Phi:\mathbf Z[[K_{\ge0}]]\to\mathbf Z[[K_+]]$も単射である。
+$K_+$の強凸な有理錐上で、非零元に正値を取る整数線型函数$h$を選ぶ。
+既知の表示は
+\[
+ \Phi(r^u)=r^u\bigl(1+\text{正の$h$次数の項}\bigr)
+       \qquad(u\in K_{\ge0})
+\]
+を満たす。非零級数の最低$h$次数部分は有限個の異なる単項式の和であり、
+像でもそのまま残る。よって$\Phi$は単射で、(3)を得る。
+\end{proof}
+
+\begin{remark}\label{rem:ams-faithful-evaluation-scope}
+この結果により、重みを保った整mirror評価は、
+自明characterの整保型形式環の情報を失わない。
+ただし、像の全記述、任意の基底変換後の単射性、
+通常の原始cusp Fourier展開との一致は、この命題の結論には含めない。
+非次数付き評価の核$(C_4-1)$は、指定したresidue frameによる正規化を表す。
+\end{remark}
 
 \paragraph{基本周期の入力.}
 同じ十座標で、\cite[\S1.1]{GHHPS}の基本周期は次の明示的な整数級数となる。
@@ -710,6 +854,300 @@ $\operatorname{Ha}_3=1$となる。
 \cite[Theorem~C]{GHHPS}の適用を新たに証明するものではない。
 \end{remark}
 
+\subsection{周期による整正規化と一変数の楕円境界}
+\label{subsec:ams-period-normalization}
+
+$B_0=\mathbf Z[[K_{\ge0}]]$、$B_+=\mathbf Z[[K_+]]$と書き、
+基本周期を$\tau=\tau_{\mathrm{GP}}\in1+\mathfrak m B_0$とする。
+ここで$\mathfrak m=(G_0,\ldots,G_6,D_0,E_0,H_0)$である。
+前小節のresidue frameを$\Omega$と書く。
+
+\begin{proposition}[周期で正規化した整評価]
+\label{prop:ams-period-normalized-evaluation}
+residueの生成する形式的な直線のframeを
+\[
+ \widehat\Omega=\tau^{-1}\Omega
+\]
+に変更すると、重み$k$の保型形式$f_k$の係数は
+$\theta(f_k)$から$\tau^k\theta(f_k)$へ変わる。
+従って
+\[
+ \operatorname{ev}^{\mathrm{per}}_{\Phi}(f_k)
+      =\Phi\bigl(\tau^k\theta(f_k)\bigr)
+      =\Phi(\tau)^k\Phi(\theta(f_k))
+      \in B_+
+\]
+は全整数上の環準同型を定める。
+さらに重みを次数一の独立変数$s$で記録した
+\[
+ \operatorname{ev}^{\mathrm{per,gr}}_{\Phi}:
+ \mathcal R_{\mathbf Z}^{W}\longrightarrow B_+[s],
+ \qquad
+ f_k\longmapsto s^k\Phi(\tau)^k\Phi(\theta(f_k))
+\]
+は単射である。
+\end{proposition}
+\begin{proof}
+$\tau$の定数項は一なので$\tau,\tau^{-1}\in B_0^\times$であり、
+このframe変更に整数の逆転は不要である。
+同じ切断を二つのframeで書けば
+\[
+ \theta(f_k)\Omega^{\otimes k}
+    =\tau^k\theta(f_k)\widehat\Omega^{\otimes k}
+\]
+となる。特に係数へ掛けるのは$\tau$の正の$k$乗である。
+重みの加法性と$\Phi$の整性から、表示した写像は積を保つ。
+graded版は命題\ref{prop:ams-evaluation-kernel-faithful}の単射に、
+$B_+$代数の自己同型$s\mapsto\Phi(\tau)s$を合成したものなので単射である。
+\end{proof}
+
+この命題は、滑らかなK3開部分ではHodge直線のframe変更であり、
+形式中心ではresidueの生成する自由直線についての主張である。
+後者の中心を滑らかなK3と仮定していない。
+また$\widehat\Omega$と本稿の原始cusp frame $(2\pi i)v(z)$との一致は、
+基本周期に用いるcycleの原始性とモノドロミー格子を比較する別の問題である。
+ここでは全整数VSHSの同定を結論しない。
+
+\paragraph{楕円曲線が現れる境界.}
+十個の閉座標のうち$G_6=t$だけを残し、残りを零とする。
+式\eqref{eq:ams-gp-normalized-weierstrass}の$w=1$上の方程式は
+\begin{equation}\label{eq:ams-elliptic-boundary-surface}
+ \zeta^2-\xi\eta\zeta=\eta^3+\xi^7-t\xi^6
+\end{equation}
+である。原点の重み$(1,2,3)$のblow-upの$\xi$-chartで
+$\xi=r,\eta=r^2Y,\zeta=r^3Z$と置くと、狭義変換は
+\[
+ Z^2-YZ=Y^3+r-t
+\]
+となる。例外曲線の射影閉包は
+\[
+ E_t:\quad Z^2-RYZ=Y^3-tR^6
+       \ \subset\ \mathbf P(1,2,3)_{[R:Y:Z]}.
+\]
+その標準Weierstrass不変量は
+\begin{equation}\label{eq:ams-elliptic-boundary-invariants}
+ c_4(E_t)=1,\qquad c_6(E_t)=-1+864t,\qquad
+ \Delta(E_t)=t(1-432t),\qquad
+ j(E_t)=\frac1{t(1-432t)}.
+\end{equation}
+従って$t(1-432t)$を逆転すると$E_t$は滑らかな楕円曲線となる。
+residueは
+\begin{equation}\label{eq:ams-elliptic-log-residue}
+ \Omega=\frac{d\xi\wedge d\eta}{2\zeta-\xi\eta}
+       =\frac{dr}{r}\wedge\frac{dY}{2Z-Y}
+\end{equation}
+なので、例外曲線に沿う対数residueは
+$\omega_{E_t}=dY/(2Z-Y)$である。
+この表示は分母が可逆なchartでの式であり、
+楕円曲線上では通常のWeierstrass residueとして延長して解釈する。
+二を逆転する仮定は置かない。
+
+このsliceを滑らかなK3族として扱うことはできない。
+実際、上のchartでは$r=Z^2-YZ-Y^3+t$と解けるので、
+式\eqref{eq:ams-elliptic-boundary-surface}の一般の曲面は有理的である。
+標数零の一般$t$では、抽出された楕円曲線と
+式\eqref{eq:ams-elliptic-log-residue}の対数極は、
+原点が非RDP境界であることを示す。
+一方、楕円曲線$E_t$自身は$t=0$でsplit nodeを持ち、
+その判別式は$t$に関して一位で消える。
+
+\begin{theorem}[楕円境界の整尖点変数とEisenstein級数]
+\label{thm:ams-elliptic-boundary-modular}
+基本周期のこのsliceへの制限は
+\[
+ \varpi(t)=\tau|_{G_6=t,\ \mathrm{others}=0}
+    =\sum_{n\ge0}\frac{(6n)!}{(3n)!(2n)!n!}t^n
+    ={}_2F_1\left(\frac16,\frac56;1;432t\right)
+    \in1+t\mathbf Z[[t]]
+\]
+である。一意的な$q_E(t)\in t+t^2\mathbf Z[[t]]$が存在し、
+その合成逆級数$t(q)\in q+q^2\mathbf Z[[q]]$も整数係数であり、
+\begin{align}
+ E_4(q_E(t))&=\varpi(t)^4,\label{eq:ams-boundary-E4}\\
+ E_6(q_E(t))&=(1-864t)\varpi(t)^6,\label{eq:ams-boundary-E6}\\
+ \Delta_{\mathrm{ell}}(q_E(t))
+     &=t(1-432t)\varpi(t)^{12}.\label{eq:ams-boundary-Delta}
+\end{align}
+ここで$E_4=1+240q+\cdots$、$E_6=1-504q+\cdots$、
+$\Delta_{\mathrm{ell}}=q\prod_{n\ge1}(1-q^n)^{24}$は
+通常の楕円モジュラー形式である。
+$q_E$は$j(E_t)=j(q_E)$と$q_E=t+O(t^2)$により正規化された
+原始な楕円尖点の変数である。
+\end{theorem}
+\begin{proof}
+階乗式は基本周期の式に$n_6=n$、他の指数を零として代入すれば得られる。
+係数の漸化式から
+\begin{equation}\label{eq:ams-elliptic-PF}
+ t(1-432t)\varpi''+(1-864t)\varpi'-60\varpi=0
+\end{equation}
+となる。$d=t(1-432t)$、$a=1-864t$と書き、まず有理数上で
+\begin{equation}\label{eq:ams-elliptic-q-definition}
+ q_E(t)=t\exp\left(
+   \int_0^t\left(\frac1{s(1-432s)\varpi(s)^2}-\frac1s\right)ds
+               \right)
+\end{equation}
+と定義する。積分する級数は原点で正則なので、この式は
+$t+t^2\mathbf Q[[t]]$の元を一意に与える。
+$\varpi=1+60t+O(t^2)$から$q_E=t+312t^2+O(t^3)$であり、
+\[
+ \delta:=q_E\frac{d}{dq_E}
+      =d\varpi^2\frac{d}{dt}.
+\]
+ここで
+\[
+ A=\varpi^4,\qquad B=a\varpi^6,\qquad
+ P=a\varpi^2+12d\varpi\varpi'
+\]
+と置く。式\eqref{eq:ams-elliptic-PF}を用いて微分すると
+\begin{equation}\label{eq:ams-boundary-Ramanujan}
+ \delta P=\frac{P^2-A}{12},\qquad
+ \delta A=\frac{PA-B}{3},\qquad
+ \delta B=\frac{PB-A^2}{2}.
+\end{equation}
+また$q_E$での初項は
+$P=1-24q_E+O(q_E^2)$、
+$A=1+240q_E+O(q_E^2)$、
+$B=1-504q_E+O(q_E^2)$である。
+
+式\eqref{eq:ams-boundary-Ramanujan}は
+$(E_2,E_4,E_6)$のRamanujan微分関係
+\cite[Proposition~15, equation~(54), p.~49]{ZagierElliptic}
+と一致する。形式解の一意性も直接確認できる。
+右辺の$(1,1,1)$におけるJacobianは
+\[
+ J=\begin{pmatrix}
+  1/6&-1/12&0\\
+  1/3&1/3&-1/3\\
+  1/2&-1&1/2
+ \end{pmatrix},\qquad
+ \det(\lambda I-J)=\lambda^2(\lambda-1).
+\]
+従って一次係数を固定すれば、$n\ge2$次係数は
+可逆な$nI-J$を用いて低次係数から一意に決まる。
+よって$P=E_2(q_E)$、$A=E_4(q_E)$、$B=E_6(q_E)$である。
+さらに$1-a^2=1728d$と
+$E_4^3-E_6^2=1728\Delta_{\mathrm{ell}}$から
+式\eqref{eq:ams-boundary-Delta}を得る。
+
+残る整数係数性は、指数函数の分母を直接評価せずに示せる。
+\[
+ u(q)=\frac{\Delta_{\mathrm{ell}}(q)}{E_4(q)^3}
+      \in q+q^2\mathbf Z[[q]]
+\]
+の合成逆級数は整数係数である。
+既に証明した恒等式は$u(q_E(t))=t(1-432t)$を与えるので、
+$q_E(t)=u^{-1}(t(1-432t))\in t+t^2\mathbf Z[[t]]$となる。
+一次係数が一だから$t(q)$も整数係数である。
+最後に式\eqref{eq:ams-elliptic-boundary-invariants}より
+$j(E_t)=j(q_E)$であり、$j$の単純極と$q_E=t+O(t^2)$が
+尖点の分岐度と定数倍率を固定する。
+これは楕円曲線の尖点についての正規化であって、
+十変数のK3周期写像の原始格子比較を用いていない。
+\end{proof}
+
+例えば上の全係数の恒等式は
+\begin{align*}
+ q_E(t)&=t+312t^2+107604t^3+39073568t^4+O(t^5),\\
+ t(q)&=q-312q^2+87084q^3-23067968q^4+O(q^5).
+\end{align*}
+を与える。
+
+\begin{corollary}[低重みの整形式の楕円境界値]
+\label{cor:ams-lowweight-elliptic-boundary}
+各斉次元$f_k\in(\mathcal R_{\mathbf Z}^{W})_k$に対して
+\[
+ \mathfrak b(f_k)=
+ \left.
+ \bigl(\varpi(t)^k\,
+       \theta(f_k)|_{G_6=t,\ \mathrm{others}=0}\bigr)
+ \right|_{t=t(q)}
+ \in\mathbf Z[[q]]
+\]
+と置くと、$\mathfrak b:\mathcal R_{\mathbf Z}^{W}\to\mathbf Z[[q]]$は
+全整数上の環準同型である。
+定理\ref{thm:integral-z-lowweight}の整元については
+\[
+ \begin{array}{c|c}
+  \text{整元}&\mathfrak b\text{による像}\\\hline
+  U=C_4&E_4\\
+  I_{10}&-E_4E_6\\
+  \mathsf K_{12}&-\Delta_{\mathrm{ell}}\\
+  \mathsf K_{16}&0\\
+  \mathsf K_{18}&5E_6\Delta_{\mathrm{ell}}\\
+  \mathsf K_{20}&0
+ \end{array}
+\]
+となる。
+\end{corollary}
+\begin{proof}
+整性は$\theta$の多項式性、
+$\varpi\in\mathbf Z[[t]]$、$t(q)\in q\mathbf Z[[q]]$から従い、
+積との両立は重みの加法性による。
+境界sliceでは
+\[
+ U=1,\quad D=-1+864t,\quad V=W=E=T=0.
+\]
+従って既存の整元の式は
+\[
+ I_{10}=D,\qquad
+ \mathsf K_{12}=-t(1-432t),\qquad
+ \mathsf K_{16}=\mathsf K_{20}=0,\qquad
+ \mathsf K_{18}=5D\mathsf K_{12}
+\]
+となる。各式へ重みに応じた$\varpi$の冪を掛けて
+定理\ref{thm:ams-elliptic-boundary-modular}を用いれば表を得る。
+特に$c_6(E_t)$の定数項は$-1$なので、
+$I_{10}$の像には表示した負号が入る。
+\end{proof}
+
+\begin{corollary}[重み十八の境界像の指数]
+\label{cor:ams-boundary-weight18-index}
+通常の整数Fourier係数を持つ楕円モジュラー形式の格子を
+$M_{18}(\mathrm{SL}_2(\mathbf Z);\mathbf Z)$と書くと、
+\[
+ \frac{M_{18}(\mathrm{SL}_2(\mathbf Z);\mathbf Z)}
+      {\mathfrak b((\mathcal R_{\mathbf Z}^{W})_{18})}
+       \simeq\mathbf Z/5\mathbf Z.
+\]
+\end{corollary}
+\begin{proof}
+古典的な次元公式\cite[Proposition~4 and its corollary]{ZagierElliptic}より
+$M_{18}(\mathrm{SL}_2(\mathbf Z);\mathbf C)$は二次元であり、
+$E_4^3E_6$と$E_6\Delta_{\mathrm{ell}}$が基底である。
+前者の定数項は一、後者の初項は$q$なので、
+定数項と$q$係数から、この二元は整数Fourier格子の整数基底でもある。
+一方、定理\ref{thm:integral-z-lowweight}による源の整数基底
+$(U^2I_{10},\mathsf K_{18})$の像は
+$(-E_4^3E_6,5E_6\Delta_{\mathrm{ell}})$である。
+\end{proof}
+
+\begin{remark}[閉mirror mapの境界特殊化との区別]
+\label{rem:ams-boundary-not-Kplus-specialization}
+上の$\mathfrak b$は$\theta$の値域$B_0$で一変数sliceを取り、
+楕円曲線の尖点変数へ移した写像である。
+これを$\Phi$の値域$B_+$で他の九座標を零にする操作と同一視できない。
+実際、群環の単項式として
+\[
+ v=\frac{G_5^2}{G_4}
+    =a^3b^2\frac{g_5^2}{g_4},\qquad
+ w=\frac{G_4G_6}{G_5^2}
+    =\frac{g_4g_6}{g_5^2}
+\]
+を考えると、$v\in K_{g_4}$、$w\in K_{g_5}$なので両方とも$K_+$の
+非零元に対応し、$vw=G_6$である。
+従って$B_+$のaugmentation idealを$(t)$へ送り、
+$G_6\mapsto t$とする連続な$\mathbf Z$代数準同型
+$B_+\to\mathbf Z[[t]]$は存在しない。
+もし存在すれば$v,w$の像はともに$(t)$へ入り、
+その積が$t$になることと矛盾する。
+
+この具体的な障害は、分岐した基底変更や別のtoric chartでの比較を
+否定するものではない。上で得た楕円Eisenstein境界値は厳密な恒等式だが、
+全閉mirror写像の境界制限、K3のSiegel作用素、
+あるいは本稿の原始K3 cuspでの通常のFourier展開との同一視には、
+それぞれ追加の幾何的比較が必要である。
+\end{remark}
+
 \subsection{標数七の境界点と局所McKay比較}
 標数七で問題となる境界の$A_6$点は、$w=x=0$、$y,z\ne0$にある。
 $z/y$の重みは七なので、$z/y=1$という切片には$\mu_7$が残る。
@@ -735,14 +1173,14 @@ Liedtke \cite[\S7, Theorem~7.1]{LiedtkeMcKay}は、有限線形簡約的群schem
 この局所比較の大域的な貼合、必要な本質的全射性、および普遍族と可換する核の構成は
 別途必要であり、既存のstack版HMSから全整数族のK3 scheme版HMSが得られたとはしない。
 
-\subsection{固定した最小\texorpdfstring{$A_\infty$}{A-infinity}模型の二における障害}
-\label{subsec:ams-minimal-integral-obstruction}
+\subsection{整最小\texorpdfstring{$A_\infty$}{A-infinity}模型と幾何学的重み}
+\label{subsec:ams-integral-minimal-model}
 
-全整数のHodge環の同定を、直ちに固定したgraded代数上の最小$A_\infty$構造の
-モジュライ同定へ置き換えることはできない。ここではその一つの具体的な障害を示し、
-七での比較のための有限な接複体も記録する。
-対象は全係数空間の$E_{12}$中心を含む形式近傍であり、
-滑らかなK3族やRDP開部分のHMSを否定するものではない。
+全整数のHodge環と最小$A_\infty$構造のモジュライを比較するには、
+幾何学的なHodge重みとHochschild内部次数の尺度を一致させる必要がある。
+ここでは全係数空間の$E_{12}$中心における接複体を記述し、
+全整数上で定義できる有効な重み作用を固定する。
+この中心はRDP開部分の外にあるため、滑らかなK3の全族HMSとは区別して扱う。
 
 \paragraph{比較する最小模型.}
 $\mathbf Z[A_n]$を、一方向に向きを付けた$n$頂点のDynkin quiver $A_n$のpath algebraとする。
@@ -784,7 +1222,9 @@ $E_{12}$では$n=3$、Milnor数は$12$であり、正重みの変形空間は十
 \begin{equation}\label{eq:ams-lu-scaling-action}
  t\cdot\mu^d=t^{d-2}\mu^d
 \end{equation}
-を固定し、gauge変換の$d$次成分には$t^{d-1}$を作用させる。
+をまず記録する。gauge変換の$d$次成分には$t^{d-1}$を作用させる。
+これはcohomological degreeに由来する作用であり、
+係数側と比較する幾何学的作用は補題\ref{lem:ams-effective-geometric-grading}の作用である。
 この形式的なgaugeモジュライを$\mathfrak M_{\min}^{\mathrm{mark}}(\mathcal A)$、
 $\mu^d=0$ $(d\ge3)$である点を$\mu_{\mathrm{form}}$と書く。
 以下では、その存在を有限型schemeや導来stackの表現可能性として仮定せず、
@@ -851,38 +1291,48 @@ $[x^j]A_6$ $(0\le j\le5)$で、その重みが$\mathcal W$である。
 表示された十個の対角成分は整数上で単射なので、コホモロジーの記述も従う。
 \end{proof}
 
-\begin{corollary}\label{cor:ams-fixed-minimal-parity-obstruction}
-式\eqref{eq:ams-lu-scaling-action}の作用を用いる
-$\mathfrak M_{\min}^{\mathrm{mark}}(\mathcal A_{\mathbf F_2})$の形式点と、
-$\mathscr C_{W,\mathbf F_2}$の$E_{12}$中心との間に、
-中心を対応させる$\mathbb G_{\mathrm m}$同変な形式変形groupoidの同値は存在しない。
-従って、この固定したgraded最小模型を用いたLU型同型は、
-$E_{12}$中心を含む全係数商へそのまま全整数上で延長できない。
-\end{corollary}
+\begin{lemma}[有効な幾何学的重み作用]
+\label{lem:ams-effective-geometric-grading}
+任意の可換環$D$上で、最小$A_\infty$構造とgauge変換に
+\begin{equation}\label{eq:ams-effective-geometric-scaling}
+ s\cdot\mu^d=s^{(d-2)/2}\mu^d,\qquad
+ s\cdot f^d=s^{(d-1)/2}f^d
+\end{equation}
+という$\mathbb G_{\mathrm m}$作用が定まる。
+非零な演算とgauge成分では、表示した指数は整数である。
+式\eqref{eq:ams-lu-scaling-action}の作用は、この作用を$s=t^2$で引き戻したものである。
+$E_{12}$の係数重み$w$に対応するHochschild内部次数は$-2w$である。
+従って、最小模型がcohomological degree $0,2$だけに存在することから、
+幾何学的な奇重みの一次変形が存在しないとは結論できない。
+\end{lemma}
 \begin{proof}
-$\mathcal A_D$は偶数cohomological degreeにのみ存在する。
-$\mu^d$の次数は$2-d$なので、奇数$d$について$\mu^d=0$である。
-従って最小構造の全ての一次変形は、作用
-\eqref{eq:ams-lu-scaling-action}に関して偶数重みを持つ。
-gauge変換の$d$次成分は次数$1-d$なので、偶数$d$では零であり、
-その非零な成分の重み$d-1$も偶数である。
-一次変形に恒等式を課し、infinitesimal gauge変換で割っても、奇重みの方向は生じない。
+$\mu^d$のcohomological degreeは$2-d$なので、奇数$d$では零である。
+gauge成分$f^d$のdegreeは$1-d$なので、偶数$d$では零である。
+従って、非零な成分の指数$(d-2)/2,(d-1)/2$はすべて整数である。
+Stasheff恒等式とgaugeの合成・作用は、この重みに関して斉次であり、
+式\eqref{eq:ams-effective-geometric-scaling}は全$D$上の作用を定める。
+係数環で二を逆転したり、$s$の平方根を選んだりする操作は用いない。
+元の作用との関係は指数を二倍すれば従う。
+これは群schemeとしての$\mathbb G_{\mathrm m}/\mu_2\simeq\mathbb G_{\mathrm m}$に対応し、
+標数二でも有効な定義である。
 
-一方、命題\ref{prop:ams-weierstrass-centre-tangent}を$\mathbf F_2$へ基底変換すると、
-六個の$2$倍写像が零写像となる。
-従って$H^0(T_{\mathscr C_{W,\mathbf F_2},0})$には
-重み$1,3,7,9,15,21$の非零な方向が各一個存在する。
-$\mathbb G_{\mathrm m}$のcharacterは標数二でも整数重みで区別されるので、
-両者の一次変形空間は同変同型にならない。
+\cite[Theorem~4.2の証明と(4.12)直後]{LU}では、
+Hochschildの「cohomological degree minus length」が
+幾何学的$\mathbb G_{\mathrm m}$重みの$n-1$倍になると明記されている。
+本例では$n=3$なので、係数に対する正の重み$w$は内部次数$-2w$に対応する。
+具体的に、全次数二の$d$項cochainの内部次数は$2-d$であり、
+式\eqref{eq:ams-effective-geometric-scaling}の係数重みは$(d-2)/2$となる。
+全次数一のgauge cochainでも同じ換算である。
+例えば$\mu^8$は幾何学的重み三を持ち得るので、最後の主張を得る。
 \end{proof}
 
-\begin{remark}\label{rem:ams-obstruction-scope}
-この系が排除するのは、表示した固定graded代数、最小性、自然な重み作用、
-および$E_{12}$中心を対応させるという条件を同時に課した比較である。
-不変式環・affinizationの同型、別のgradingや標識を持つ模型、
-非最小dg模型、導来moduliによる精密化、滑らかなK3またはRDP開部分でのHMSは排除しない。
-特に$\mathcal R_{\mathbf Z}^{W}$に奇重みの整数不変式がないことと、
-特殊ファイバーの係数商に奇重みの接方向があることは両立する。
+\begin{remark}\label{rem:ams-geometric-grading-scope}
+式\eqref{eq:ams-lu-scaling-action}の偶数重みを、
+係数側のHodge重みと換算せず比較すると、見かけの奇偶不一致が生じる。
+それは全整数のモジュライ比較に対する障害ではない。
+一方、特殊ファイバーの係数商に奇重みの接方向があることと、
+$\mathcal R_{\mathbf Z}^{W}$に奇重みの整数不変式がないことは両立する。
+接変形と大域的なHodge切断の持上げは異なる問題である。
 \end{remark}
 
 \paragraph{七での最初の比較標的.}
@@ -898,15 +1348,333 @@ $V=\mathbf Z_{(7)}$とおくと、二倍・三倍の成分は可縮なので
 十一個の通常方向に加わる変形方向が一つ現れる。
 これは$x\mapsto x+r$の中心での微分が$7rx^6$となることそのものである。
 
-七でのLU型比較を試みるなら、最初にこの有限な重み付き接データを
-整数Hochschild cochainの負内部次数部分と比較すべきである。
-LUの次数規約では係数重み$w$は内部次数$-w$に対応する。
-ここで必要なのは重み六の$7$倍写像まで保つ比較であり、
-有理数上の十一方向だけの一致では足りない。
-この二項複体の計算は、$\mathcal A_V$のHochschild cohomologyそのものを計算した結果でも、
-高次の障害写像の消滅を証明した結果でもない。
-一次変形・infinitesimal automorphismの照合後に、
-Stasheff恒等式とgauge作用の整な比較を構成することが次の段階となる。
+補題\ref{lem:ams-effective-geometric-grading}により、
+係数重み$w$は内部次数$-2w$に対応するので、重み六には内部次数$-12$を用いる。
+次小節の命題\ref{prop:ams-hh-lowweight-torsion}と
+系\ref{cor:ams-hh-weight-six-seven}は、固定した整数代数のHochschild複体にも
+$7$倍写像の同じ二項複体が現れることを示す。
+この整数複体の同型型の一致は、有理数上の次元比較より強い情報である。
+ただし、幾何的generatorに由来する自然な比較射はまだ構成していない。
+その構成と、残る重み・Stasheff恒等式・高次bracket・gaugeの比較が次の課題である。
+$HH^1$とhomotopyを割る前のraw gauge stabilizerの区別も
+注意\ref{rem:ams-hh-weight-three-scope}に記す。
+
+\subsection{循環tensorへの縮約と低重みの整数Hochschild複体}
+\label{subsec:ams-hh-cyclic-reduction}
+
+ここでは$\mathcal B=\mathbf Z[A_6]\otimes\mathbf Z[A_2]$および
+$\mathcal A=\mathcal B\oplus D\mathcal B[-2]$を用いる。
+$D$は$\operatorname{Hom}_{\mathbf Z}(-,\mathbf Z)$を表す。
+幾何的なHodge重み$w$に対応するHochschild内部次数は$-2w$である。
+この倍率は\cite[Theorem~4.2の証明と(4.12)直後]{LU}による。
+以下では重み$1,2,3,6$について、対応する複体を全整数上で計算する。
+有限な整数行列の消去を証明の一部に用い、その行列と再現手順を明示する。
+
+\paragraph{次数とtrace.}
+$\mathcal E=\mathbf Z^{12}\subset\mathcal A$を標識冪等元の部分代数とする。
+$\mathcal E$および$\mathcal E^e$は$\mathbf Z$上separableなので、
+$\mathcal E$相対のnormalized Hochschild複体は通常のHochschild複体を計算する。
+cochainのarityを$r$、内部次数を$s$とすると、全cohomological degreeは$r+s$である。
+整数trace
+\[
+ \operatorname{tr}:\mathcal A\longrightarrow\mathbf Z[-2],\qquad
+ \operatorname{tr}(b,f)=f(1)
+\]
+は完全な対称pairingを与える。
+従って全次数$q$、内部次数$-2w$のcochainは、
+arity $q+2w$、内部次数$2w+2$のchainの整数双対と同一視される。
+すなわち
+\begin{equation}\label{eq:ams-hh-trace-degree}
+ CC^q(\mathcal A)_{-2w}
+ \simeq\operatorname{Hom}_{\mathbf Z}
+       \bigl(C_{q+2w}(\mathcal A)_{2w+2},\mathbf Z\bigr).
+\end{equation}
+実際、$\operatorname{tr}(a_0f(a_1,\ldots,a_r))$が非零になる条件は
+$\sum_{i=0}^{r}|a_i|-2w=2$である。
+全ての非零な内部次数が偶数なので、Hochschild境界の符号は通常の符号である。
+従って内部次数$-2w$の計算では、$m=w+1$個の$D\mathcal B$を持つchain部分を使う。
+
+\begin{lemma}\label{lem:ams-hh-cyclic-reduction}
+$m\ge1$とし、$D\mathcal B$をこの補題のtensor計算では次数零に置く。
+homological gradingで
+\[
+ \mathscr D_m(\mathcal B)
+   :=\operatorname{Tr}_{\mathcal B}^{\mathbf L}
+       \bigl((D\mathcal B)^{\otimes^{\mathbf L}_{\mathcal B}m}\bigr)
+\]
+と置き、最初のblockを最後へ移す巡回作用を$\rho_m$と書く。
+この作用にはresolutionのhomological degreeによるKoszul符号を含める。
+すると$D\mathcal B$をちょうど$m$個含むHochschild chain部分に
+\begin{equation}\label{eq:ams-hh-cyclic-cone}
+ C_\bullet(\mathcal A)_{2m}
+ \simeq
+ \operatorname{Cone}\bigl(1-(-1)^{m-1}\rho_m:
+          \mathscr D_m(\mathcal B)\to\mathscr D_m(\mathcal B)\bigr)[m-1]
+\end{equation}
+という整数chain homotopy同値がある。
+ここで$X[s]_r=X_{r-s}$、$d_{X[s]}=(-1)^s d_X$とし、
+coneの境界は$d(x,y)=(dx+f(y),-dy)$の規約である。
+この縮約は$m$による除算を用いず、任意の可換基礎環への基底変換と両立する。
+\end{lemma}
+\begin{proof}
+\cite[Theorem~3.2]{GuccioneSquareZero}をsplit square-zero extension
+$\mathcal B\ltimes D\mathcal B$に適用する。
+同論文Introduction第二頁は、この定理とそのchain比較が任意の可換基底環および
+相対部分代数に対しても有効であることを明記している。
+同頁に列記された一般基底環では成立しない結果はここでは用いない。
+本例では拡大cocycleが零なので、同定理の$d,d'$は零となる。
+全ての内部次数が偶数なので、通常の代数としてこの定理を適用し、
+$D\mathcal B$の個数を別に記録してよい。
+$m>0$の部分は、$\mathcal A\to\mathcal B$に関する相対chain複体と
+絶対chain複体で一致する。
+$m$個の$D\mathcal B$を持つ部分は、先頭因子を$D\mathcal B$とした
+cyclic gap bar複体$X$上の$\operatorname{Cone}(1-t)$である。
+この$t$は、長さ$r+1$のwordの最後の$D\mathcal B$の位置を$i$とすると
+\[
+ t(a_0\otimes\cdots\otimes a_r)
+   =(-1)^{ir}a_i\otimes\cdots\otimes a_r
+             \otimes a_0\otimes\cdots\otimes a_{i-1}
+\]
+で与えられる。
+本例では相対barの単項式は経路に沿って並び、
+隣り合う$D\mathcal B$の間のstrictな$\mathcal B$因子数は有界である。
+従って$m$を固定した全相対chain部分は有界な有限自由整数複体である。
+
+各gapに$\mathcal B$の二側bar resolutionを置き、これを
+projective diagonal resolution $P_\bullet\to\mathcal B$で置換する。
+二つのprojective resolutionは$\mathcal B$双加群のchain homotopyで同値なので、
+全gapに同じ比較をtensorしても同値は保たれ、巡回作用とも両立する。
+これは$D\mathcal B$が片側projectiveであることを要しない。
+gapごとに$D\mathcal B\otimes P_\bullet[1]$を一つのblockとし、
+そのcyclic tensor全体を$[-1]$だけずらしたものが$X$である。
+shiftを外へ移すと$X\simeq\mathscr D_m(\mathcal B)[m-1]$となる。
+gap次数を$q_0,\ldots,q_{m-1}$とすると、移し替えの符号は
+$(-1)^{\sum_i(m-1-i)q_i}$である。
+$t$は最後のblockを最初へ移すので、この同定の下で
+\[
+ t=(-1)^{m-1}\rho_m^{-1}
+\]
+となる。$\epsilon=(-1)^{m-1}$と置けば
+\[
+ 1-\epsilon\rho_m^{-1}
+   =(1-\epsilon\rho_m)(-\epsilon\rho_m^{-1}).
+\]
+従ってconeのsourceの可逆変換$-\epsilon\rho_m^{-1}$により、
+$\operatorname{Cone}(1-t)$は
+$\operatorname{Cone}(1-\epsilon\rho_m)$と同型である。
+これが式\eqref{eq:ams-hh-cyclic-cone}である。
+
+ここで用いた相対barおよび有限対角resolutionは整数自由であり、
+比較はchain homotopy同値である。
+また有界projective複体間の擬同型もchain homotopy同値へ強められる。
+従って全ての比較は任意の基底変換後も成立する。
+\end{proof}
+
+\paragraph{一方向$A_n$に対する有限gap複体.}
+$B_n=\mathbf Z[A_n]$の頂点を$0,\ldots,n-1$とする。
+その対角双加群はvertex項とarrow項からなる二項projective resolutionを持つ。
+arrow $i\to i+1$の境界は、左側への吸収から右側への吸収を引いたものである。
+$m$個のgapへこのresolutionを挿入した
+$\mathscr D_m(B_n)$は、次の有限な自由整数複体$D_{n,m}$で表せる。
+次数$q$の基底は
+\begin{equation}\label{eq:ams-gap-basis}
+ (s_0,\ldots,s_{m-1};e_0,\ldots,e_{m-1}),\qquad
+ \begin{gathered}
+ 0\le s_i<n,\quad e_i\in\{0,1\},\\
+ 0\le s_{i+1}-e_i\le s_i,\qquad \sum_i e_i=q ,
+ \end{gathered}
+\end{equation}
+添字はmodulo $m$で読む。
+$i$番目の$DB_n$の左端は$s_i$、右端は$s_{i+1}-e_i$である。
+$e_i=1$を零にする境界は、許された基底項だけを残して
+\begin{equation}\label{eq:ams-gap-differential}
+ (-1)^{\sum_{j<i}e_j}
+ \bigl((s;e-\mathbf e_i)
+       -(s-\mathbf e_{i+1};e-\mathbf e_i)\bigr)
+\end{equation}
+とする。巡回作用は$(s_0,\ldots,s_{m-1})$および
+$(e_0,\ldots,e_{m-1})$の最初の項をそれぞれ最後へ移し、
+符号$(-1)^{e_0\sum_{i>0}e_i}$を付ける。
+これは対角resolutionの境界とcyclic tensorのKoszul符号そのものである。
+
+\begin{lemma}\label{lem:ams-low-gap-integer-certificate}
+次の表で示す整数chain homotopy同値がある。
+右辺の巡回行列は、単位消去後のhomology基底についての行列である。
+\[
+\begin{array}{c|c|c|c|c}
+m&D_{6,m}&\rho_{6,m}&D_{2,m}&\rho_{2,m}\\\hline
+2&\mathbf Z[1]&-1&\mathbf Z[1]&-1\\
+3&\mathbf Z[2]&+1&\mathbf Z^2[1]&R_3\\
+4&\mathbf Z[3]&-1&\mathbf Z[1]&-1\\
+7&\mathbf Z^6[5]&R_7&\mathbf Z[2]&+1
+\end{array}
+\]
+ただし
+\[
+ R_3=\begin{pmatrix}-1&-1\\1&0\end{pmatrix},\qquad
+ R_7=
+ \begin{pmatrix}
+ 0&0&0&0&1&0\\
+ 1&0&0&0&1&0\\
+ 0&1&0&0&1&0\\
+ 0&0&1&0&1&0\\
+ 0&0&0&0&-1&-1\\
+ 0&0&0&1&1&0
+ \end{pmatrix}.
+\]
+\end{lemma}
+\begin{proof}
+式\eqref{eq:ams-gap-basis}--\eqref{eq:ams-gap-differential}の整数行列を、
+$\pm1$のpivotだけで消去する。
+source $c$、target $r$のpivot $u=d_{rc}=\pm1$に対し、
+残る行列の成分は
+\[
+ d_{ij}\longmapsto d_{ij}-d_{ic}u^{-1}d_{rj}
+ \qquad(i\ne r,\ j\ne c)
+\]
+へ変わる。隣接次数の微分には対応する行・列の削除を施す。
+$d^2=0$により、基底変更後に削除する行・列の成分は零である。
+これは自由可縮直和因子
+$[\mathbf Z\xrightarrow{u}\mathbf Z]$の除去であり、整数chain homotopy同値を与える。
+以下が残るまでこれを繰り返す。
+\[
+\begin{array}{c|c|r|c}
+ (n,m)&(\operatorname{rank}D_{n,m,q})_{q=0}^{m}
+    &\text{消去対数}&\text{残る項}\\\hline
+ (6,2)&(6,20,13)&19&\mathbf Z[1]\\
+ (2,2)&(2,4,1)&3&\mathbf Z[1]\\
+ (6,3)&(6,45,78,38)&83&\mathbf Z[2]\\
+ (2,3)&(2,9,6,1)&8&\mathbf Z^2[1]\\
+ (6,4)&(6,80,260,304,117)&383&\mathbf Z[3]\\
+ (2,4)&(2,16,20,8,1)&23&\mathbf Z[1]\\
+ (6,7)&(6,245,2548,11172,24570,28490,16604,3827)
+       &43728&\mathbf Z^6[5]\\
+ (2,7)&(2,49,196,294,210,77,14,1)&421&\mathbf Z[2]
+\end{array}
+\]
+全pivotは$1$または$-1$であり、途中の行列要素の絶対値も高々一である。
+残った境界は全て零となる。
+付属の有限検証器\texttt{scripts/verify\_e12\_hh\_sectors.py}は
+この基底・境界を生成し、$d^2=0$、巡回作用のchain-map性と$m$乗が恒等であること、
+各整数消去、残存項および巡回行列を厳密に検証する。
+基底は式\eqref{eq:ams-gap-basis}の$(s,e)$の辞書順とし、
+消去順序は同検証器に固定してある。
+結果は\texttt{certificates/ams\_hh\_sectors.json}と再比較できる。
+従って、有限体上のrankから整数homologyを推測する計算ではない。
+
+巡回で固定される基底は、全gapがvertexである$n$個と、
+全gapがarrowである$n-1$個だけである。
+後者の符号は$(-1)^{m-1}$なので、chain上のLefschetz supertraceは
+$n-(n-1)=1$である。
+homologyが次数$h$の階数一に集中する場合、巡回作用は$(-1)^h$となる。
+階数二・六の場合は、消去を逆順にたどって残存基底をcycleへ持ち上げ、
+巡回後に消去を順にたどってhomologyへ射影すると、表示した$R_3,R_7$を得る。
+この持上げではsourceの基底を
+$e_j\mapsto e_j-(d_{rj}/u)e_c$に替え、
+射影ではtargetの基底を
+$e_r\mapsto-\sum_{i\ne r}(d_{ic}/u)e_i$に替える。
+検証器は、得られたcycleの境界が零であることと、
+射影と持上げの合成が恒等であることも確認する。
+以上が表の整数計算による証明である。
+\end{proof}
+
+\begin{proposition}\label{prop:ams-hh-weight-three}
+\label{prop:ams-hh-lowweight-torsion}
+固定した整数代数$\mathcal A$に対して、
+Hodge重み$w=1,2,3,6$に対応するHochschild cochain複体は、
+全cohomological degree一・二に置いた次の二項複体へchain homotopy同値である。
+\[
+\begin{array}{c|c|c|c}
+w&\text{内部次数}&m&CC^\bullet(\mathcal A)_{-2w}\\\hline
+1&-2&2&[\mathbf Z\xrightarrow{2}\mathbf Z]\\
+2&-4&3&[\mathbf Z\xrightarrow{3}\mathbf Z]\\
+3&-6&4&[\mathbf Z\xrightarrow{2}\mathbf Z]\\
+6&-12&7&[\mathbf Z\xrightarrow{7}\mathbf Z]
+\end{array}
+\]
+特に、対応する整数を$p_w=2,3,2,7$と書けば
+\[
+ HH^1(\mathcal A)_{-2w}=0,\qquad
+ HH^2(\mathcal A)_{-2w}=\mathbf Z/p_w.
+\]
+任意の可換環$D$へ基底変換しても$[D\xrightarrow{p_w}D]$が計算模型となり、
+\[
+ HH^1(\mathcal A_D)_{-2w}=\ker(p_w:D\to D),\qquad
+ HH^2(\mathcal A_D)_{-2w}=D/p_wD
+\]
+となる。表示した内部次数では、それ以外の全次数のHochschild cohomologyは零である。
+\end{proposition}
+\begin{proof}
+対角resolutionのtensor積とcyclic tensorの因子分解から、巡回作用と両立して
+\[
+ \mathscr D_m(\mathcal B)
+ \simeq D_{6,m}\otimes_{\mathbf Z}D_{2,m}
+\]
+である。この同定では二因子のresolutionを入れ替える通常のKoszul符号を用いる。
+trivial extension自体を二つのtrivial extensionのtensor積とする同定は用いない。
+補題\ref{lem:ams-low-gap-integer-certificate}から、
+考えている四つの場合の右辺は全て
+$\mathbf Z^{r_m}[m]$へ整数chain homotopyで縮約する。
+ここで$(r_2,r_3,r_4,r_7)=(1,2,1,6)$であり、
+誘導巡回行列はそれぞれ$1,R_3,1,R_7$である。
+縮約を$i,p$とすると、$p\rho_m i$がこの行列を与える。
+$\rho_m$と$i(p\rho_m i)p$はchain homotopicなので、coneにもこの縮約を適用できる。
+
+従って補題\ref{lem:ams-hh-cyclic-reduction}のcone行列のSmith標準形は
+\[
+\begin{array}{c|c|c}
+m&1-(-1)^{m-1}\rho_m&\text{Smith対角}\\\hline
+2&(2)&(2)\\
+3&\begin{pmatrix}2&1\\-1&1\end{pmatrix}&(1,3)\\
+4&(2)&(2)\\
+7&I-R_7&(1,1,1,1,1,7)
+\end{array}
+\]
+となる。
+最後の式は、$(e_1,e_2,e_3,e_4,e_6,-e_5)$を新基底にすると
+$R_7$が$\Phi_7(T)=1+T+\cdots+T^6$のcompanion行列となることからも分かる。
+従ってそのcokernelは
+$\mathbf Z[T]/(\Phi_7(T),1-T)=\mathbf Z/7$であり、
+$\det(I-R_7)=\Phi_7(1)=7$である。
+
+coneのtargetはchain次数$2m-1$、sourceは次数$2m$にある。
+式\eqref{eq:ams-hh-trace-degree}の整数双対を取り、
+arityから$2m-2$を引くと、全cohomological degree一・二になる。
+双対はcone行列を転置するがSmith標準形は変えない。
+単位対角の可縮因子を除くと主張の二項複体が残る。
+全ての縮約は整数自由複体間のchain homotopyなので任意の基底変換後にも成立する。
+また固定した$m$の相対barが有界有限自由であるため、
+整数双対・基底変換・全複体の形成をここでは交換してよい。
+\end{proof}
+
+\begin{corollary}\label{cor:ams-hh-weight-six-seven}
+$V=\mathbf Z_{(7)}$とする。
+幾何的Hodge重み六に対応する内部次数$-12$では
+\[
+ CC^\bullet(\mathcal A_V)_{-12}
+   \simeq[V\xrightarrow{7}V]\quad\text{in degrees }[1,2].
+\]
+従って$HH^1=0,\ HH^2=V/7$であり、
+$\mathbf F_7$へ導来基底変換すると$HH^1$と$HH^2$は共に一次元になる。
+同様に、重み一・三は$\mathbf F_2$で、重み二は$\mathbf F_3$で、
+Hochschild全次数一と二にそれぞれ一つの方向を与える。
+\end{corollary}
+
+\begin{remark}\label{rem:ams-hh-weight-three-scope}
+幾何的Hodge重みが内部次数の負の半分であることに注意する。
+上の結果は、係数側接複体の重み$1,2,3,6$に現れる
+$\times2,\times3,\times2,\times7$を、固定した整数代数のHochschild複体でも回収する。
+係数側接複体の次数$[-1,0]$とHochschildの次数$[1,2]$は二だけずれている。
+この一致は全整数上の具体的な一次比較データであるが、
+幾何族から$A_\infty$変形groupoidへの整な射を構成したものではない。
+その射、高次の障害とgaugeの比較、残りの重み、および全族HMSは別の課題である。
+特に、有限接データの同型から二つの形式moduli問題の同値を結論しない。
+また$HH^1$は$\ker(d:CC^1\to CC^2)$を$d(CC^0)$で割ったものである。
+従って、$A_\infty$ homotopyを割る前のraw gauge groupoidの
+infinitesimal stabilizerそのものとは同一視しない。
+$CC^\bullet[2]$の$H^{-1}$と、strict gaugeの自己同型Lie代数を区別する。
+
+\end{remark}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -14402,6 +15170,22 @@ Shiro Goto and Kohji Nishida,
 \emph{Rings with only finitely many isomorphism classes of indecomposable maximal Buchsbaum modules},
 J. Math. Soc. Japan 40 (1988), 501--518.
 \url{https://doi.org/10.2969/jmsj/04030501}.
+
+\bibitem[Zagier08]{ZagierElliptic}
+Don Zagier, \emph{Elliptic Modular Forms and Their Applications},
+in \emph{The 1-2-3 of Modular Forms}, Universitext, Springer, 2008, pp.~1--103.
+\url{https://doi.org/10.1007/978-3-540-74119-0_1}.
+\url{https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/978-3-540-74119-0_1/fulltext.pdf}.
+確認箇所：Proposition~4と直後のCorollary（p.~15）、
+Proposition~15とequation~(54)（p.~49）。
+
+\bibitem[GG06]{GuccioneSquareZero}
+Jorge A. Guccione and Juan J. Guccione,
+\emph{Relative cyclic homology of square zero extensions},
+arXiv:math/0408389v4, 2006.
+\url{https://arxiv.org/abs/math/0408389v4}.
+確認箇所：Theorem~3.2とAppendix~A、Introduction第二頁の
+一般可換基底環・相対部分代数への拡張と適用除外の一覧。
 
 \end{thebibliography}
 \end{document}

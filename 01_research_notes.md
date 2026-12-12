@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-12 / v0.20
+2026-12-12 / v0.21
 
 
 ## 研究上の価値と次に証明する命題
@@ -703,7 +703,17 @@ K=ker(Z^P→Z³)は階数10。K_+=Σ_p K_p、K_p={u∈K:u_q≥0 (q≠p)}とお�
 
 G_j=a^(21−3j)b^(14−2j)c^(6−j)g_j（0≤j≤6）、D0=a¹⁴b⁹c⁴d、E0=a⁷b⁴c²e、H0=a¹⁰b⁷c³h はすべて多項式である。K=ker(Z^13→Z³)の非負monoidはN10であり、これらがその自由monomial座標になる。理由は、a,b,cに対応する三点が標準基底、残りの十点が全て非正座標なので、後者の指数を選ぶと前三点の指数が一意に非負に決まること。
 
-Weierstrassへの代入はA1=−x、A2=−E0、A3=H0、A4=D0、A6=x7−Σ(-1)^jG_j x^j。従ってθはR_Z^WからZ[K≥0]へ入り、既知のclosed mirror mapと合成してev:R_Z^W→Z[[K_+]]を得る。GHHPSのΨの全十三座標の一意性は不要で、閉部分への制限がHodge平坦座標によって特徴付けられる。C4↦1なので非次数付きevは非注入的。Hodge次数を残すならf_k↦t^k ev(f_k)を用いる。これは通常のFourier展開との一致や、全形式族の同型・全族HMSを主張するものではない。基本周期τ_GPの全十変数の階乗式は主稿§3に記した。一次係数は[G6]=60、[G5]=27720、[E0]=360360で、整数階乗計算と独立照合済み。これは既知のGHHPS基本周期の書換えであり、新しい周期比較定理ではない。次の比較はこの基本周期でresidue frameを正規化し、原始cusp・モノドロミー格子とつなぐことである。
+Weierstrassへの代入はA1=−x、A2=−E0、A3=H0、A4=D0、A6=x7−Σ(-1)^jG_j x^j。従ってθはR_Z^WからZ[K≥0]へ入り、既知のclosed mirror mapと合成してev:R_Z^W→Z[[K_+]]を得る。GHHPSのΨの全十三座標の一意性は不要で、閉部分への制限がHodge平坦座標によって特徴付けられる。主稿 `prop:ams-evaluation-kernel-faithful` はker θ=(C4−1)、その商のZ平坦性、重みを記録したf_k↦t^k ev(f_k)の単射性を証明する。Z[1/42]上では商が十変数多項式環になる。整数上への核の下降にはC4−1倍写像の各mod pでの単射性を使い、mirror mapの単射性には強凸錐上の正の整数heightと先頭単項式を用いる。任意の基底変換後の単射性・像の全表示は主張しない。
+
+基本周期τ_GPの全十変数の階乗式は主稿§3。一次係数は[G6]=60、[G5]=27720、[E0]=360360。これは既知のGHHPS周期の書換えである。`prop:ams-period-normalized-evaluation` によりΩ̂=Ω/τ_GPのframeではf_kの係数はτ_GP^k θ(f_k)となる。τは整数級数の単元なので全素数で整、重み付き評価も単射。原始K3 cuspのframe・モノドロミー格子との一致はなお必要である。
+
+### 楕円境界と重み18の指数5
+
+G6=tのみを残すと、(ξ,η,ζ)=(r,r²Y,r³Z)のblow-up chartで Z²−YZ=Y³+r−t、例外曲線はE_t: Z²−YZ=Y³−t。c4=1、c6=−1+864t、Δ=t(1−432t)、Ω=dr/r∧dY/(2Z−Y)。このsliceは非RDP境界であり、滑らかなK3族ではない。基本周期はvarpi=Σ(6n)!/((3n)!(2n)!n!)t^n。PF方程式 t(1−432t)varpi″+(1−864t)varpi′−60varpi=0 からRamanujan系を導くと、整数尖点変数 q_E=t+312t²+107604t³+39073568t⁴+… に対して E4=varpi⁴、E6=(1−864t)varpi⁶、Δ=t(1−432t)varpi¹²を全係数で証明できる。q_Eと合成逆の整性はu(q)=Δ/E4³∈q+q²Z[[q]]の合成逆から従う。古典的微分関係はZagier, Elliptic Modular Forms and Their Applications (2008), Proposition15, equation(54), p49による（主稿書誌参照）。
+
+今回構成した境界評価bは U↦E4、I10↦−E4E6、K12↦−Δ、K16,K20↦0、K18↦5E6Δ。既存の完全整数基底(R_Z^W)_18=Z{U²I10,K18}と、M18=Z{E4³E6,E6Δ}から、M18/b((R_Z^W)_18)=Z/5。根拠は主稿 `thm:ams-elliptic-boundary-modular`、`cor:ams-lowweight-elliptic-boundary`、`cor:ams-boundary-weight18-index`。古典的hypergeometric恒等式自体を新規性とせず、この整不変式の規格化との比較を区別する。
+
+K_+での単純な境界特殊化は存在しない。v=G5²/G4=a³b²g5²/g4∈K_g4、w=G4G6/G5²=g4g6/g5²∈K_g5は非零元でvw=G6。augmentation idealを(t)へ送りG6↦tとすれば、tは(t²)にも属することになり矛盾する。従ってbを全closed mirror mapの境界制限やK3 Siegel作用素と同定していない。次は別のtoric chart・必要な分岐・原始格子の幾何を比較する。
 
 ### 二つの形式中心と接複体
 
@@ -711,9 +721,13 @@ GHHPSの中心は積の単項式 −wxyz、LUのE12中心は z²−y³−x7 で�
 
 主稿の命題「E12中心の係数商の接複体」は、RDP開部分を取る前の全21係数・10次元座標群の商について、十一自由方向と [Z --2→ Z] 六個（重み1,3,7,9,15,21）、[Z --3→ Z] 三個（重み2,8,14）、[Z --7→ Z] 一個（重み6）の直和を与える。微分 δF=2z(σy+τ)−3y²ρ−7x6r から証明し、符号・重み・gaugeの独立点検を行った。
 
-A_Zはcohomological degree 0,2だけなので、最小A∞構造の奇数arity演算は零。LU (1.15)の作用 t·μ^d=t^(d−2)μ^dとgauge作用は全て偶数重みになる。一方F2の係数商には六つの奇重み接方向がある。従って、この固定graded最小模型・自然なGm作用・中心を対応させる条件での形式変形groupoid同値は存在しない。滑らかなK3/RDP部分でのHMS、affinization、不変式環、別grading・非最小dg模型は排除しない。標数2でもGmのcharacterは整数で区別される。
+LU (4.12)直後（arXiv1806.04345v5, p32）はHochschild内部次数が幾何重みのn−1倍と明記する。E12ではn−1=2なので係数重みwは内部次数−2w。A_Zがcohomological degree0,2だけにあるため、非零なμ^dはd偶数、非零gauge f^dはd奇数であり、s·μ^d=s^((d−2)/2)μ^d、s·f^d=s^((d−1)/2)f^d が全Zで定義できる。LU(1.15)の作用はs=t²による引戻しであり、係数重みと換算せず比較した奇偶不一致は算術的障害ではない。標数2でも平方根の選択や2の逆転は不要。主稿 `lem:ams-effective-geometric-grading` を参照。
 
-V=Z_(7)では×2・×3成分が可縮になり、標的は十一自由方向と [V{6} --7→ V{6}]。次の初手はA_Vの整数Hochschild cochainの内部次数−6を調べ、この×7成分を一次変形とinfinitesimal gaugeの双方で再現するか確認すること。V上H⁰=V/7、導来基底変換後はH⁻¹=H⁰=F7である。整数Hochschildの実計算、高次障害の消滅、整generatorの構成は未実施。classical二項接複体と全derived tangentを即同一視しない。HH³が非零でもKuranishi写像が零の場合がある。
+整数HH cochainの重み1,2,3,6（内部−2,−4,−6,−12）を実計算し、全次数1,2に置いた[Z --2,3,2,7→ Z]へそれぞれ縮約した。Guccione–Guccione, Relative cyclic homology of square zero extensions, arXiv math/0408389, Theorem3.2とIntroduction p2の任意基礎環への拡張を用い、m=w+1個のDB因子を持つsectorをCone(1−(−1)^(m−1)ρ)[m−1]で記述する。path代数の短い対角分解から有限なgap複体を作り、整数±1の消去とcycleの復元・射影で巡回回転を計算する。C_mで平均化しない。
+
+特にm7ではA6側のgap homologyはZ^6[5]、A2側はZ[2]。回転ρの1−ρのSmith形は(1,1,1,1,1,7)で、6×6の回転はΦ7のcompanionと整数共役になる。従ってV=Z_(7)上HH¹=0、HH²=V/7、導来F7基底変換後はHH¹=HH²=F7である。重み1,3の2および重み2の3も同じ意味で係数側のブロックと一致する。再現資産は `scripts/verify_e12_hh_sectors.py`。
+
+これは自由複体の抽象的同型型の一致であり、幾何的generatorに由来する自然な比較射は未構成。 HH¹=ker(d:C¹→C²)/dC⁰なので、homotopyを割る前のraw gauge groupoidのinfinitesimal stabilizer ker(d:C¹→C²)とは区別する。全重みのHH、Stasheff恒等式、高次bracket、gauge作用、全整数変形groupoid同値は未完成。classical二項接複体と全derived tangentを即同一視しない。HH³が非零でもKuranishi写像が零の場合がある。
 
 ### wild降下と解消scheme
 
