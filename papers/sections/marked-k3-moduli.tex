@@ -1,0 +1,301 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{標識境界の極からの座標復元と全整数上の完全忠実性}
+\label{subsec:marked-k3-moduli}
+
+本小節では、平滑開集合
+$S_{\mathrm{sm}}=D(F_{504})\subset\mathbf A_{\mathbf Z}^{21}$上で、
+係数の商から標識付きK3曲面への射が、任意のNoether基底について
+完全忠実であることを示す。ordinary条件を課さない。
+定理\ref{thm:marked-boundary-ample}と
+系\ref{cor:marked-boundary-recovery}の境界因子を用いる。
+圏の内在的モジュライからの本質的全射性や、
+全ての$M$偏極K3曲面の像の特徴付けは、この主張に含めない。
+
+$A$を可換環とし、一般Weierstrass係数の重み$42$の式を
+$W\in A[w,x,y,z]$と書く。重みは$(1,6,14,21)$であり、
+\[
+ W\bmod w=z^2-y^3-x^7,\qquad
+ R_W=A[w,x,y,z]/(W),\qquad B_W=R_W/(w-1)
+\]
+とする。$z$についてmonicなので、加群として
+$R_W=A[w,x,y]\oplus zA[w,x,y]$、
+$B_W=A[x,y]\oplus zA[x,y]$である。
+斉次座標と$w=1$の非斉次座標を同じ文字で表す。
+
+\begin{lemma}[主境界成分による極の濾過]
+\label{lem:marked-boundary-pole-filtration}
+$A$をNoether環、$W\in S_{\mathrm{sm}}(A)$とし、
+$Y_W\to\operatorname{Proj}R_W$を固定した境界解消とする。
+主境界成分、すなわち$w=0$のstrict transformは$C=E_4$である。
+\[
+ \mathcal B=O\cup E_0\cup\cdots\cup E_8,\qquad
+ U=Y_W\setminus\mathcal B,\qquad
+ V=Y_W\setminus
+ \left(O\cup\bigcup_{\substack{0\le i\le8\\i\ne4}}E_i\right)
+\]
+とおく。$C$をその$V$への制限とも書く。
+$U=\operatorname{Spec}B_W$であり、$V\setminus U=C$は相対有効Cartier因子である。
+$n\ge0$に対し、制限で
+\[
+ \mathcal F_n B_W
+ :=\Gamma(V,\mathcal O_V(nC))\subset\Gamma(U,\mathcal O_U)=B_W
+\]
+とみなすと、これは標準単項式
+\[
+ x^iy^jz^k,\qquad i,j\ge0,\quad k=0,1,\quad 6i+14j+21k\le n
+\]
+の$A$線型包に等しい。$w=1$は
+$(R_W)_n\simeq\mathcal F_nB_W$を与え、自然なRees環の同型
+\begin{equation}\label{eq:marked-pole-rees}
+ R_W\simeq\bigoplus_{n\ge0}\mathcal F_nB_W\,u^n\subset B_W[u],
+ \qquad (w,x,y,z)\longmapsto(u,xu^6,yu^{14},zu^{21})
+\end{equation}
+がある。この同定と各次数の濾過は任意の基底変換と両立する。
+\end{lemma}
+\begin{proof}
+境界グラフと$C=E_4$は定理\ref{thm:marked-boundary-ample}による。
+境界の三つの解消中心を除いた$w=0$上では$x,y,z$が可逆である。
+従って$N=D_+(xyz)\subset\operatorname{Proj}R_W$を解消上の逆像と同一視すれば
+$V=U\cup N$である。ここでは解消は同型である。
+次数一の可逆単項式$m=z/(xy)$を用いて
+\[
+ L=R_W[(xyz)^{-1}],\qquad T=L_0,\qquad
+ L=T[m,m^{-1}],\qquad q=w/m
+\]
+とおく。$N=\operatorname{Spec}T$であり、
+$w$は$R_W$上非零因子なので$q$も$T$上非零因子で、
+$C\cap N=V(q)$である。従って切断の$U$への制限は単射である。
+
+非被約基底でも初項が消えないことを確認する。
+\[
+ \overline R=R_W/wR_W=A[x,y,z]/(z^2-y^3-x^7)
+\]
+は$A[x,y]$上基底$1,z$の自由加群なので、$x,y$は非零因子である。
+また$z(a+bz)=b(y^3+x^7)+az$であり、
+$y^3+x^7$は$y$についてmonicなので、$z$も非零因子である。
+従って$\overline R\to\overline R[(xyz)^{-1}]$は単射である。
+これには$A$の被約性も$2,3,7$の可逆性も用いない。
+
+$0\ne f\in B_W$を$z$次数が高々一の標準形で書き、
+現れる単項式の最大重みを$d$、重み$d$への斉次化を
+$\widetilde f\in(R_W)_d$とする。
+$\widetilde f\bmod w$は非零で、上の単射から$L/wL$でも非零である。
+従って$P=m^{-d}\widetilde f\in T$の$q$による剰余は非零である。
+$U\cap N$では$f=P/q^d$である。
+もし$d>n$かつ$f$が$\mathcal O_V(nC)$の切断なら
+$P/q^{d-n}\in T$となり、$q$が非零因子なので
+$P\in q^{d-n}T\subset qT$を得て矛盾する。
+$P$自体が非零因子である必要はなく、最高次係数が非零な冪零元でも検出される。
+
+逆に$d\le n$なら
+$q^nf=m^{-n}w^{n-d}\widetilde f$は$N$で正則である。
+$V=U\cup N$で貼り合わせ、濾過の一致を得る。
+各標準単項式に$w^{n-6i-14j-21k}$を掛ければ$(R_W)_n$の一意な表示となり、
+積を保つのでRees環の同型も従う。
+各次数は表示した単項式を基底とする有限自由$A$加群であり、
+任意のNoetherな$A$代数上で同じ計算が成立するから基底変換とも両立する。
+\end{proof}
+
+\begin{lemma}[任意基底での三角変換の復元]
+\label{lem:marked-graded-triangular}
+任意の可換環$A$上で、$w$を固定する次数付き同型
+$\psi:R_{W'}\simeq R_W$は、$w$を固定する$A[w,x,y,z]$の
+三角多項式自己同型$\gamma$に一意に持ち上がる。その形は
+\[
+\begin{split}
+ \gamma(x)&=a x+\beta w^6,\\
+ \gamma(y)&=b y+\sum_{i=0}^2r_i x^i w^{14-6i},\\
+ \gamma(z)&=c z+y\sum_{i=0}^1s_i x^i w^{7-6i}
+                  +\sum_{i=0}^3q_i x^i w^{21-6i},
+\end{split}
+\]
+ただし$a,b,c\in A^\times$であり、
+\[
+ a^7=b^3=c^2,\qquad \lambda=\frac{c}{ab},\qquad
+ (a,b,c)=(\lambda^6,\lambda^{14},\lambda^{21}),\qquad
+ \gamma(W')=\lambda^{42}W.
+\]
+従って$\gamma$は十次元三角群$\mathbf G$とスケーリングの半直積
+$\mathbf H=\mathbf G\rtimes\mathbf G_m$の元である。
+復元は合成と任意の基底変換に両立する。
+\end{lemma}
+\begin{proof}
+$6,14,21<42$なので、$\psi(x),\psi(y),\psi(z)$はそれぞれの次数に
+多項式として一意な代表を持ち、重みから表示した形となる。
+逆同型も同じ三角形を持つので、合成の対角係数から$a,b,c$は単元である。
+従ってこの代入は多項式自己同型である。
+
+$\gamma(W')$は$(W)$に属する重み$42$の元なので$vW$と書ける。
+$z^2$の係数から$v=c^2$は単元であり、
+$w=0$の比較から$a^7=b^3=c^2=v$を得る。
+$\lambda=c/(ab)$に対して
+\[
+ \lambda^6=\frac{c^6}{a^6b^6}=a,\qquad
+ \lambda^{14}=\frac{c^{14}}{a^{14}b^{14}}=b,\qquad
+ \lambda^{21}=\frac{c^{21}}{a^{21}b^{21}}=c
+\]
+である。整数指数と単元の逆数だけを使い、
+根の抽出や$2,3,7$による除法を必要としない。
+対角変換を除けば残る十個の係数が$\mathbf G$を与える。
+一意性は次数$42$未満の一意な代表から従い、
+合成と基底変換に関する主張も同じ一意性による。
+\end{proof}
+
+\paragraph{比較する幾何的スタック.}
+$H=H_{30}=30O+61F-\rho\in M$とする。
+$\mathscr P_{M,H}$はNoetherスキーム上の滑らかな射影的K3族と、
+$H$の像が相対豊富である原始等長標識
+$M\hookrightarrow\operatorname{Pic}_{Y/T}$のスタックとする。
+射は標識を保つ族同型で、$M$の自己同型によって割らない。
+これは既出の標識付きK3モジュライと同じ定義を全整数上で用いたものである。
+$\mathscr P_{M,H}^{\omega}$では、さらにHodge直線$\pi_*\omega_{Y/T}$の
+標構$\Omega$を指定し、それを保つ同型を射とする。
+Picard類の標識と、その代表線束のスカラー自己同型を
+新たな慣性として加えることは区別する。
+
+\begin{theorem}[平滑係数商からの全整数上の完全忠実性]
+\label{thm:marked-k3-full-faithfulness}
+境界解消と標識は、Noetherスキームのfppf site上の完全忠実な射
+\[
+ \vartheta_{\mathrm{sm}}:
+ [S_{\mathrm{sm}}/\mathbf H]\longrightarrow\mathscr P_{M,H}
+\]
+を定める。任意のNoether環$A$と$W,W'\in S_{\mathrm{sm}}(A)$について、
+$M$標識付き同型$Y_W\to Y_{W'}$は、
+$\gamma(W')=\lambda^{42}W$を満たす
+$\gamma\in\mathbf H(A)$から一意に得られる。
+この比較は同型の群関手について成立し、小標数の非被約基底も含む。
+
+原始Hodge標構を加えると
+\[
+ \vartheta_{\mathrm{sm}}^{\omega}:
+ [S_{\mathrm{sm}}/\mathbf G]\longrightarrow\mathscr P_{M,H}^{\omega}
+\]
+も完全忠実となる。二つの射は、Hodge標構を忘れる射について
+$2$-cartesianな正方形をなす。
+\end{theorem}
+\begin{proof}
+\emph{標識から境界を復元する。}
+定理\ref{thm:marked-boundary-ample}により$H$は相対豊富で、
+解消と標識は$\mathbf H$同変なので射が定まる。
+$M$標識付き同型$\phi:Y_W\to Y_{W'}$を取る。
+系\ref{cor:marked-boundary-recovery}により、
+$O,E_0,\ldots,E_8$の各有効因子は相対Picard類から一意に復元される。
+各幾何学的ファイバーの曲線$D$は既約な$(-2)$曲線なので
+$h^0(\mathcal O(D))=1$、$h^1(\mathcal O(D))=h^2(\mathcal O(D))=0$である。
+proper flatな族のperfect pushforwardと基底変換
+\cite[Lemma~36.30.4, Tag~0B91]{Stacks}により、
+$\pi_*\mathcal O(D)$は直線束で、評価写像の零因子が$D$を復元する。
+これは代表線束を基底からの直線束でtwistしても変わらず、
+非被約基底と任意の基底変換にも適用される。
+従って$\phi$は全境界成分、とくに$C=E_4$を保存する。
+
+\emph{極の濾過から座標を復元する。}
+$\phi$は$U,V,C$を保存するので、
+$\phi^*:B_{W'}\simeq B_W$は
+補題\ref{lem:marked-boundary-pole-filtration}の濾過を保存する。
+Rees環を取ると$w$を固定する次数付き同型$R_{W'}\simeq R_W$を得る。
+補題\ref{lem:marked-graded-triangular}により、一意な
+$\gamma\in\mathbf H(A)$へ持ち上がる。
+逆に、そのような$\gamma$は重み付き超曲面と境界中心を保存し、
+定理\ref{thm:marked-boundary-ample}の同変な解消へ持ち上がる。
+この同型と$\phi$は$U$上で一致する。
+全境界は相対有効Cartier因子で、$U$はschematically denseなので、
+分離性により両者は全体で一致する。
+任意のNoetherな$A$代数で同じ復元が成立するから、同型関手の同型を得る。
+ここで$\gamma=\phi^*$は幾何学的同型の引戻しなので、合成は
+$(\phi_2\circ\phi_1)^*=\phi_1^*\circ\phi_2^*$の順序で対応する。
+
+\emph{Hodge標構とCYの規格化。}
+$\gamma$を$Y_W\to Y_{W'}$の引戻しとする。
+Jacobianは$abc=\lambda^{41}$、方程式の倍率は$\lambda^{42}$である。
+命題\ref{prop:ams-dualizing-coordinate-character}と同じadjunction計算により
+\[
+ \phi_\gamma^*\Omega_{W'}=\lambda^{-1}\Omega_W
+\]
+を得る。adjunction直線における等式なので、
+標数二・三で$2z$などの可逆性を仮定しない。
+原始標構は自由な直線の基底だから、保存条件は任意基底でちょうど
+$\lambda=1$、すなわち$\gamma\in\mathbf G(A)$である。
+引戻しの逆による順方向のHodge直線の作用はcharacter $\lambda$となる。
+既存の原始CY比較を通じた規格化にも同じcharacterを用いる。
+指定CY類の保存と、保存homotopyを追加する高次モジュライとは区別する。
+
+\emph{fppf降下。}
+商スタックの一般の対象は$\mathbf H$-torsorと
+$S_{\mathrm{sm}}$への同変写像で与える。
+これをfppf局所で自明化し、上の係数族の比較を適用する。
+局所的幾何同型から復元される三角変換は一意で、合成と基底変換に両立するので、
+重なり上の同型とcocycleを保存する。
+よって同型層の局所的全単射が降下し、完全忠実性を得る。
+一般基底の対象を$S_{\mathrm{sm}}(A)/\mathbf H(A)$の軌道集合で代用しない。
+最後に$\mathbf H/\mathbf G\simeq\mathbf G_m$で、
+Hodge直線のcharacterもこの商の恒等指標である。
+その直線の標構は$\mathbf H$-torsorの$\mathbf G$へのreductionと同値なので、
+$2$-cartesian性と第二の完全忠実性が従う。
+\end{proof}
+
+\begin{example}[一般Weierstrass同型と標識解消同型の差]
+\label{ex:marked-nilpotent-weierstrass}
+$A=\mathbf F_3[\epsilon]/(\epsilon^2)$とし、$w=1$上で
+\[
+ f=z^2-y^3-y-x^7,\qquad f'=f+\epsilon x^4
+\]
+を取る。$\partial f/\partial y=\partial f'/\partial y=-1$なので、
+両者の固定境界解消は滑らかで、係数は$S_{\mathrm{sm}}(A)$に属する。
+代入
+\[
+ x\longmapsto x,\qquad y\longmapsto y+\epsilon x^4,\qquad z\longmapsto z
+\]
+は$f'$を$f$へ写す。
+これは零切断を保つ一般Weierstrass模型の同型である。
+無限遠で$s=1/x$、$y_\infty=s^4y$、$z_\infty=s^6z$とおけば
+$y_\infty\mapsto y_\infty+\epsilon$となり、
+基本直線束$\mathcal O_{\mathbf P^1}(2)$の全体で正則である。
+
+しかし、この同型は指定された$M$標識を保つ境界解消同型へ持ち上がらない。
+そのような持上げは$y\in\mathcal F_{14}B_{W'}$を
+$\mathcal F_{14}B_W$へ送るはずである。
+ところが$y+\epsilon x^4$の標準形の最大重みは$24$であり、
+補題\ref{lem:marked-boundary-pole-filtration}により$\mathcal F_{14}B_W$に属さない。
+最高重みの係数$\epsilon$が冪零でも、この極は消えない。
+基本直線束だけから得られる一般Weierstrass同型と、
+全境界を標識した解消同型を区別する必要がある。
+
+さらに、特別ファイバーでの同型を恒等に指定した
+$M$標識付き一次変形として、$Y_W$と$Y_{W'}$は同型でない。
+もしそのような同型があれば、
+定理\ref{thm:marked-k3-full-faithfulness}の完全忠実性により、
+それを与える$\gamma\in\mathbf H(A)$は特別ファイバーで恒等へ還元される。
+従って$\lambda=1+\epsilon\ell$と書き、
+三角群の十個のパラメータも$\epsilon$倍としてよい。
+$\gamma(W+\epsilon\delta)=\lambda^{42}W$を一次まで比較すると、
+$w=1$上の可能な係数変化は
+\[
+ \delta=
+ 7\beta x^6+\sum_{i=0}^2r_i x^i
+ -2z\left(y\sum_{i=0}^1s_i x^i+\sum_{j=0}^3q_j x^j\right)
+ -28\ell y
+ \qquad\text{in }\mathbf F_3[x,y,z]/(f)
+\]
+である。最後の項は正トーラスの係数作用の微分であり、
+斉次式$W=z^2-y^3-yw^{28}-x^7$に対して
+$(w\partial_wW)|_{w=1}=-28y$となる。
+よってこの接軌道は十一個の単項式
+\[
+ x^6,\ 1,\ x,\ x^2,\ y,\ z,\ yz,\ xyz,\ xz,\ x^2z,\ x^3z
+\]
+の$\mathbf F_3$線型包に等しい。
+これらと$x^4$は、$z$次数高々一の標準形で線型独立である。
+従って$\delta=x^4$はこの像に属さず、矛盾する。
+この非自明性は、特別ファイバーとの同一視を固定した変形問題についての結論である。
+\end{example}
+
+\begin{remark}
+定理\ref{thm:marked-k3-full-faithfulness}は、
+旧$\operatorname{Disc}_{14}\ne0$開集合の接単射を、
+平滑開集合$D(F_{504})$全体の同型関手の比較へ強める。
+中心$E_{12}$のArtin比較は使わず、非切断derived moduliの同値も主張しない。
+残る核心は、標識付き圏から極の濾過または同値な有限データを内在的に復元し、
+係数族の像を定義に含めずに本質的全射性を証明することである。
+\end{remark}

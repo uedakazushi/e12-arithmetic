@@ -1,6 +1,6 @@
 # E12の標識付き圏・K3モジュライと算術的鏡映対称性
 
-2026-12-12 / v0.29
+2026-12-12 / v0.30
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
@@ -8,7 +8,7 @@
 
 **第一目標は、標識付き圏のモジュライと標識付きK3曲面のモジュライを整数上で比較すること。第二目標は、整数係数の族としてのHMSである。** いずれも未完成の研究目標で、既存の形式比較・B側Morita同値と区別する。
 
-第一目標では、標識対象・矢・射とその同一視・原始CYのframe/直線を定義する。固定境界解消の平滑開集合 `D(F504)` を主な対象とし、M標識・相対豊富chamber・自己同型群関手を確認する。E12中心は特異点であり、そこでの全Artin比較だけでは平滑開集合の非形式モジュライ比較は従わない。最初の補題と成功条件は [研究方針](00_research_plan.md)、定式化と検証上の注意は [研究ノート](01_research_notes.md) に置く。
+第一目標では、固定境界解消の全平滑開集合 `D(F504)` について、M標識・相対豊富類と、係数商から標識付きK3への完全忠実性を証明した。非被約Noether基底と標数2・3・7を含み、ordinary条件は不要である。圏側では、連続する43個の切断加群の通常Homと合成から次数付き座標環を復元した。次は元の十二標識からこの有限列を関手的に復元すること、座標復元で検出できないMorita自己同値の核、内在的に定義した圏モジュライへの本質的全射性を扱う。成功条件は [研究方針](00_research_plan.md)、定式化・障害・証明の参照先は [研究ノート](01_research_notes.md) に置く。
 
 第二目標では、三頂点係数の可逆化を明示した一つのNovikov領域から、整数係数のFukaya圏の相対生成性と原始CY保存を示す。最初の `Z[1/6]` 上の段階と、標数2・3を含む段階、領域の貼り合わせを分ける。整Hodge・周期・Frobeniusはこの二目標を支える比較として進める。
 
@@ -20,6 +20,7 @@
 bash scripts/setup_codex.sh
 bash scripts/setup_codex.sh --check
 .venv/bin/python scripts/verify_e12_weighted_trace.py
+.venv/bin/python scripts/verify_e12_marked_reconstruction.py
 latexmk
 ```
 
@@ -43,6 +44,10 @@ pure-gの六パラメータ環P=k[H1,…,H6]上の最小自由分解を決定し
 
 | 結果 | 状態・所在 |
 | --- | --- |
+| 全平滑開集合のM標識と相対豊富類 | D(F504)上の任意Noether基底で境界十曲線が原始M=U⊥E8(-1)標識を与える。H_n=nO+(2n+1)F−ρ（n≥30）は原始相対豊富、H_n²=2n(n+1)−620。境界曲線と種数一ファイブレーションはPicard標識から復元できる。thm:marked-boundary-ample / cor:marked-boundary-recovery。追加内部RDP解消には同じ豊富性を主張しない。 |
+| 幾何側の非形式・全整数の完全忠実性 | [D(F504)/(G⋊Gm)]→P_(M,H30)と、Hodge標構を固定した[D(F504)/G]→P_(M,H30)^ωはNoether fppf site上で完全忠実。標構を忘れる正方形は2-cartesian。境界の極の濾過が冪零係数も検出し、Rees環と全同型群関手を復元する。thm:marked-k3-full-faithfulness。像の内在的特徴付け・開埋込み・圏モジュライ同値は未証明。 |
+| 43個の補助標識からの座標復元 | 任意可換基底上でH_43(W)の対象番号を保つ同型を自然同型で割ると、w固定の次数付き環同型と一致する。43対象を保存するMorita同値から一意に座標同型を取り出せる。42個以下の通常Homと合成は全係数を検出できない。thm:marked-finite-graded-reconstruction / cor:marked-finite-categorical-reconstruction / prop:marked-window-length-sharp。十二標識からの列の復元と圏同値自体の一意性は未証明。 |
+| 標数3の非被約基底における障害 | F3[ε]/(ε²)上のf=z²−y³−y−x⁷とf+εx⁴はy↦y+εx⁴で一般Weierstrass模型が同型になるが、この同型は境界の極の濾過を保存しない。特別ファイバーを恒等で標識した一次変形はM標識付きでは非同型。ex:marked-nilpotent-weierstrass。単なるWeierstrass模型の同型判定では足りない。 |
 | 全Zの幾何的整環・有限生成 | 自明characterはR_Z^W=S_Z^G。整周期比較を先に示し、λ²⁰⁴⁸≅ω_KS²と最小コンパクト化から有限生成・有限表示を得る。Noether性の循環はない、§9,11 |
 | 全Zの両character直和 | R_Z^W[τ252]/(τ252²−F504)、τ252=s252/(4·3²⁰)、F504=−Δ504/(16·3³⁹)。全素数でprimitive。両characterのFourier整数格子とも一致、§11 |
 | 原始cusp・Fourier整数格子・Borcherds積 | 指数格子U⊥E8(-1)、代数的frameのBetti表示(2πi)v。全素数でmin Fourier付値＝垂直付値＝係数Gauss付値。一つの最大levelのcuspで全成分を検出。τ252は先頭係数一のΦ252と符号を除いて一致、§11 |
@@ -118,9 +123,11 @@ Kは代数閉包後に長さ5の単一Jordan blockの線形α7商となる。ter
 
 ## 現行原稿の論理・組版確認
 
-v0.29では第一・第二目標、Cloud Codexの着手課題、環境導入と再開手順を整備した。以下の既存成果の論理点検と、今回のセットアップ・有限検算・組版を区別する。今回、全数学的証明を再監査したわけではなく、新しいモジュライ同値や整数族HMSを証明したものでもない。
+v0.30では全平滑開集合の境界標識・相対豊富性・幾何側完全忠実性と、43個の補助標識からの座標復元を本文に統合し、担当を分けて論理点検した。境界からのPicard類復元、非被約基底での極の濾過、三角変換の全群関手、fppf降下、有限列の規格化と次数42の関係復元を確認した。以下の既存成果の点検と今回の確認は区別する。全数学的証明の再監査、圏モジュライ全体の同値、整数族HMSの完成を報告するものではない。
 
-新規のPython 3.12.16仮想環境に固定依存（python-flint 0.9.0、NumPy 2.3.5、SymPy 1.14.0、mpmath 1.3.0）を導入し、import・版・ネイティブFLINTの計算、`verify_e12_weighted_trace.py` と `verify_e12_tangent_reconstruction.py` の成功を確認した。`setup_codex.sh` の構文、再実行、`--check`、TeX入力・format不足時の失敗検出を確認した。利用可能なTeX runtimeで入力・フォント・formatを検査し、実際の原稿も組版した。aptによるTeXの新規導入分岐とformat再生成分岐は、この環境では未実行。Cloud環境の作成・Install scriptの設定・Publishは、このリポジトリの準備とは別の操作である。
+`verify_e12_marked_reconstruction.py` を独立に実行してPASSした。境界Gram行列、E8の係数、H_nの交点数・平方、重み1・6・14・21・42の単項式数、標数3の双対数環上の代入と極の次数を確認する。三角Lie方向・スカラー・x⁴の階数10・11・12はSymPyのGF(3)計算と独立の整数剰余消去で一致した。有限検算は相対豊富性・幾何復元・圏モジュライ同値の証明ではない。Stacksの相対Cartier因子、perfect pushforward、基底変換、相対豊富性の参照箇所と、Lekili–Uedaの標数零のモジュライ比較の仮定を一次資料で確認した。網羅的新規性確認と形式証明器による検証は未実施。
+
+Python 3.12.16仮想環境には固定依存（python-flint 0.9.0、NumPy 2.3.5、SymPy 1.14.0、mpmath 1.3.0）を導入済みで、import・版・ネイティブFLINTの計算、`verify_e12_weighted_trace.py` と `verify_e12_tangent_reconstruction.py` に既存のPASSがある。`setup_codex.sh` の構文、再実行、`--check`、TeX入力・format不足時の失敗検出も確認済みである。今回の組版にも利用可能なTeX runtimeを用いた。aptによるTeXの新規導入分岐とformat再生成分岐は、この環境では未実行。Cloud環境の作成・Install scriptの設定・Publishは、このリポジトリの準備とは別の操作である。
 
 全Zの比較には既存の独立点検があり、一般Weierstrass三境界チャート、p2/p3の一次座標変換、H′²=1426・H′E1=1、HMPのmaximality/有限射、グラフ閉包、全level成分の検出、Gauss付値、実際のHodge作用を独立に点検した。一次資料はDeligneの全標数K3変形、Kim–MP Appendix A.5/A.12と2020訂正、HMP6.6.1・8.2.4の証明・8.2.5・9.1.3、GHSの反射生成である。新しい小標数証明は任意の非被約基底でのmonomorphismを前提とせず、接写像の単射を使う。
 
@@ -160,9 +167,9 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 平滑開集合D(F504)上のsmooth/left CY構造は、整数上の相対対角のKoszul分解によるHHの下端、離散mapping spaceに対するcircle作用、相対Serre双対性を用いて証明した。原始二形式のnegative-cyclic liftの存在・一意性と非退化性、既存right traceとの一致を本文へ統合して論理点検した。大域HKR分解、Hodge–de Rham退化、二による除算は用いない。基底変換は指定された類について証明し、homotopy fixed point複体全体と導来tensor積の可換性を仮定しない。特異な全族にsmooth/left構造を延長したという主張ではない。
 
-新しい `python scripts/verify_e12_integral_mckay.py` を実行しPASSした。n=2,3,7のtoric chart・単項式Hom、1772個の有限単項式Čech複体と30個の符号配置、全12 chartのcluster syzygy 24本、臨界代数の中心関係を整数演算で検算した。さらに独立21係数の方程式から偏微分を生成し、a61,a40,a30,a60のpivot −1,−1,+1,−1による三角消去と元の全四式への再代入を確認した。これは生成性・大域Morita同値・原始CY類保存・判別因子の全域同定の形式証明ではない。全次数の単項式計算、大域化、cyclic一意性は本文の構造証明による。旧大規模計算は今回は再実行していない。
+`python scripts/verify_e12_integral_mckay.py` には既存の実行PASSがある。n=2,3,7のtoric chart・単項式Hom、1772個の有限単項式Čech複体と30個の符号配置、全12 chartのcluster syzygy 24本、臨界代数の中心関係を整数演算で検算した。さらに独立21係数の方程式から偏微分を生成し、a61,a40,a30,a60のpivot −1,−1,+1,−1による三角消去と元の全四式への再代入を確認した。これは生成性・大域Morita同値・原始CY類保存・判別因子の全域同定の形式証明ではない。全次数の単項式計算、大域化、cyclic一意性は本文の構造証明による。旧大規模計算は今回は再実行していない。
 
-現行v0.29をLuaLaTeX・latexmkで組版し、265ページのPDFとSyncTeXを生成した。最終ログの警告・未定義参照・overfull/underfull・欠字は零で、496個のlabelと68件の文献キーに重複・参照切れはない。PDFのSHA-256は `92e3a98a674ca2dec61119877b41df220f7324ea8a8dd9ade79c87746edb3e40`。PDFとSyncTeXの出力先はbuild/である。通常の再生成にはLuaLaTeX・latexmk・日本語TeX/font環境を用い、標準lualatex formatが未生成の実行環境では利用可能なTeX runtimeを使用する。
+現行v0.30をLuaLaTeX・latexmkで組版し、277ページのPDFとSyncTeXを生成した。最終ログの警告・未定義参照・overfull/underfull・欠字は零で、全10 TeXソースの516個のlabelと68件の文献キーに重複・参照切れはない。新しい節の組版も目視確認した。PDFのSHA-256は `a4bfb6733367877c02dea0f1af16e1aa94e4bf81de1962a6df9fa0966c9c3c77`。PDFとSyncTeXの出力先はbuild/である。通常の再生成にはLuaLaTeX・latexmk・日本語TeX/font環境を用い、標準lualatex formatが未生成の実行環境では利用可能なTeX runtimeを使用する。
 
 
 ## 再現
@@ -375,4 +382,4 @@ LuaLaTeX・LuaTeX-ja・mathrsfs・latexmkを用意し、ルートで次を実行
 latexmk
 ```
 
-PDFとSyncTeXは build/ に出力する。現行v0.29の確認状態は上の「現行原稿の論理・組版確認」を参照する。通常の完全なTeX Live環境では同梱設定で再生成できる。Cloudでの環境導入は `CODEX.md` と `scripts/setup_codex.sh` を参照する。論証と一次文献の適用、厳密計算、組版・参照・表示確認、保存は別々に扱う。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。
+PDFとSyncTeXは build/ に出力する。現行v0.30の確認状態は上の「現行原稿の論理・組版確認」を参照する。通常の完全なTeX Live環境では同梱設定で再生成できる。Cloudでの環境導入は `CODEX.md` と `scripts/setup_codex.sh` を参照する。論証と一次文献の適用、厳密計算、組版・参照・表示確認、保存は別々に扱う。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。

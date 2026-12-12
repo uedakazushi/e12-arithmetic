@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の整Hodge環と標数七の不変式}
-\author{}\date{2026年12月12日\quad v0.29}
+\author{}\date{2026年12月12日\quad v0.30}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -116,6 +116,13 @@ $n+2r\le84(N-1)$の成分だけを持つcyclic代表を選べる。
 固定した境界解消の最大平滑開集合は、全素数で $F_{504}\ne0$ である。
 この K3 開集合では、対角の整数 Koszul 分解の最低次数から
 原始二形式の一意な smooth/left negative cyclic lift を構成する。
+この平滑開集合全体で、境界の十曲線から原始格子標識と豊富偏極を構成する。
+境界の極から重み付き座標環を復元し、係数商から標識付きK3のモジュライへの
+完全忠実性を、非被約基底と全素数を含むNoether基底上で証明する。
+Hodge標構の有無は、三角群とその重みトーラス拡大の違いに対応する。
+また四十三個の切断加群の通常Homと合成から座標環を復元し、
+この復元方式では四十三が最小であることを示す。
+十二標識からこの有限列を内在的に抽出することと、全圏同値の忠実性は残る。
 strictly cyclic な整数最小模型、Hodge filtration・Gauss--Manin 接続の比較は残る。
 基本周期によるframe変更は全整数上で整であり、
 楕円境界への自然な制限は全重みで古典的な整数モジュラー形式を与える。
@@ -241,6 +248,23 @@ HU の標数零の判別因子分解\cite[\S6]{HU}と
 本稿の原始整数正規化を組み合わせることで、
 系\ref{cor:critical-discriminant-504}は最大平滑開集合を全素数で $D(F_{504})$ と同定する。
 この開集合における smooth/left 類は定理\ref{thm:boundary-smooth-left-cy}で構成する。
+定理\ref{thm:marked-boundary-ample}は、全平滑開集合上で
+境界の十曲線による原始$M$標識と相対豊富な$H_n$を構成する。
+既知の$E_{10}$ Weylベクトルの格子計算\cite[\S3.1]{Shimada}に対し、
+有限ファイバーの幾何学的整性を使ってその適用範囲を全素数へ広げる。
+定理\ref{thm:marked-k3-full-faithfulness}では、主境界成分の極の濾過から
+重み付き座標環を復元し、
+$[D(F_{504})/(\mathbf G\rtimes\mathbf G_m)]\to\mathscr P_{M,H_{30}}$
+の完全忠実性を任意のNoether基底上で証明する。
+この議論は、特異な$E_{12}$中心のArtin比較やordinary条件に依存しない。
+標数三の例\ref{ex:marked-nilpotent-weierstrass}は、
+一般Weierstrass模型の同型が標識境界解消へ持ち上がらない冪零方向を示す。
+定理\ref{thm:marked-finite-graded-reconstruction}は、
+四十三個の切断加群の通常Homと合成から全座標環を復元する。
+これは有限生成元・有限関係による復元の一般原理を本例の重み$1,6,14,21$と
+関係次数$42$へ具体化したものであり、通常Homの連続窓に関する最小性も示す。
+原始CY標構を保つ射、直線のみを保つ射、fppf降下を区別する一方、
+内在的な十二標識モジュライの本質的全射性や全圏同値の忠実性は未証明である。
 strictly cyclicな整数最小模型、非形式の最小模型モジュライ分類、
 全整数族HMS、Hodge filtration・Gauss--Manin接続・原始Betti格子・Frobeniusの比較は未解決である。
 整数上の一般手法は既知のものを使っており、
@@ -3297,6 +3321,9 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-perfect-window}
 \input{sections/ams-cyclic-trace}
 \input{sections/ams-integral-mckay}
+\input{sections/marked-boundary}
+\input{sections/marked-k3-moduli}
+\input{sections/marked-category-reconstruction}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -14796,6 +14823,9 @@ $\mathscr W^{\mathrm{gen}}$から$H$偏極K3モジュライへの接写像は
 各幾何学的点で単射である。
 \end{lemma}
 \begin{proof}
+この主張は定理\ref{thm:marked-k3-full-faithfulness}を本開集合へ制限し、
+Picard標識を忘れる射の不分岐性を用いても得られる。
+以下では、この開集合におけるWeierstrass座標による直接計算を記す。
 $H^1(\mathcal O_X)=0$によりPicard類の持上げは一意なので、
 $M$標識を忘れる射は不分岐である。
 標識された$F$から楕円束、$O,E_i$から指定された有効因子と無限遠ファイバーを
@@ -16648,6 +16678,14 @@ Example~49.12.5 (Tag~0BWB): monic代数のdifferent。
 \url{https://stacks.math.columbia.edu/tag/0BWB}.
 Section~10.134 (Tag~00S0): 多項式表示の余接複体。
 \url{https://stacks.math.columbia.edu/tag/00S0}.
+境界標識に用いる確認箇所：相対有効Cartier因子と基底変換
+(Tags~062Y, 056Q)、ファイバーごとの豊富性 (Tag~0D2N)、
+perfect順像と任意基底変換 (Tag~0B91)、次数零の局所自由性 (Tag~0B9S)。
+\url{https://stacks.math.columbia.edu/tag/062Y};
+\url{https://stacks.math.columbia.edu/tag/056Q};
+\url{https://stacks.math.columbia.edu/tag/0D2N};
+\url{https://stacks.math.columbia.edu/tag/0B91};
+\url{https://stacks.math.columbia.edu/tag/0B9S}.
 
 \bibitem[Ogus07]{OgusTrace}
 Arthur Ogus,

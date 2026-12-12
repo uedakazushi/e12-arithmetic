@@ -1,0 +1,230 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{全平滑開集合上の境界標識と豊富偏極}
+\label{subsec:marked-boundary}
+
+$S_{\mathrm{sm}}=\operatorname{Spec}A[F_{504}^{-1}]$ とし、
+命題\ref{prop:ams-universal-boundary-resolution}の境界解消を
+$Y\to S_{\mathrm{sm}}$ に制限する。
+以下では任意の Noether 基底 $T\to S_{\mathrm{sm}}$ を許す。
+係数 $A_i(t)$ と斉次座標 $w,x,y,z$ の規約は
+\S\ref{subsec:ams-integral-boundary-charts}と同じである。
+ここで必要なのは有限ファイバーの幾何学的整性であり、
+楕円判別式の単純零点条件や ordinary 条件は用いない。
+
+\begin{lemma}[有限部分の三次曲線と境界標識]
+\label{lem:marked-finite-weierstrass}
+有理関数 $t=x/w^6$ は、任意の係数基底上で基底変換と可換する射
+\[
+ \pi:Y_T\longrightarrow\mathbf P^1_T
+\]
+に延びる。境界の全成分は、相対的に滑らかな有効 Cartier 因子
+$O,E_0,E_1,\ldots,E_8$ として標識できる。
+$O\to\mathbf P^1_T$ は $\pi$ により同型となり、
+他の九成分は無限遠ファイバーを支える。
+その交点グラフは、各頂点の自己交点を $-2$ として
+\begin{equation}\label{eq:marked-boundary-graph}
+\begin{gathered}
+ (O,E_0),(E_0,E_8),(E_8,E_7),(E_7,E_6),(E_6,E_5),\\
+ (E_5,E_4),(E_4,E_3),(E_3,E_1),(E_4,E_2)
+\end{gathered}
+\end{equation}
+の各辺で交点数一、他の異なる成分間では零である。
+特に $w=0$ の狭義変換 $C$ は $E_4$ である。
+無限遠ファイバーを $F$ と書けば
+\begin{equation}\label{eq:marked-infinity-divisor}
+ F=E_0+2E_1+3E_2+4E_3+6E_4+5E_5+4E_6+3E_7+2E_8.
+\end{equation}
+有限底 $\mathbf A^1_T$ 上では $Y_T$ は、次の平面三次曲線族そのものである：
+\begin{equation}\label{eq:marked-finite-cubic}
+ Z^2R+A_1(t)YZR+A_3(t)ZR^2
+  =Y^3+A_2(t)Y^2R+A_4(t)YR^2+A_6(t)R^3.
+\end{equation}
+ここで射影座標は $[Y:Z:R]$、切断 $O$ は $[0:1:0]$ である。
+従って各幾何学的有限ファイバーは整である。
+以上の因子と標識は $\mathbf G\rtimes\mathbf G_m$ 不変であり、
+対応する因子直線束は自然な線型化を持つ。
+\end{lemma}
+\begin{proof}
+既存の強い \'etale 商模型を用いる。
+$\mu_7$ の chart で、toric ray 上の付値を
+\[
+ (\operatorname{ord}w,\operatorname{ord}x)
+       =(i/7,(7-i)/7),\qquad i=1,\ldots,6
+\]
+とすれば、$\operatorname{ord}(t)=1-i$ である。
+付値零の ray $i=1$ が細分に含まれ、各 cone では $t$ または $t^{-1}$ が正則なので、
+$t$ はこの chart の解消上で $\mathbf P^1$ への射を定める。
+$\mu_2,\mu_3$ の chart および境界の残りの部分では $t^{-1}$ が正則である。
+従って射は大域的に貼り合わされる。
+
+$i=1$ の成分を $O$、$i=2,\ldots,6$ の成分を順に
+$E_0,E_8,E_7,E_6,E_5$ とする。
+$\mu_3$ の鎖は外側から $E_1,E_3$、$\mu_2$ の例外成分は $E_2$ とし、
+元の境界の狭義変換を $E_4$ とする。
+toric 解消の鎖とその境界への接続から\eqref{eq:marked-boundary-graph}を得る。
+$E_4$ に沿う $t$ の極次数は六であり、$\mu_2$ の ray では三、
+$\mu_3$ の二つの ray では二と四である。
+これと $1-i$ の計算により\eqref{eq:marked-infinity-divisor}を得る。
+例外成分は定数な toric 鎖の引戻しである。
+元の境界の三座標が非零の部分では、次数零の Laurent 単項式環は
+$\tau=y^3/x^7$ と $z^2/x^7=1+\tau$ で生成され、
+その coarse 曲線は $\operatorname{Spec}\mathbf Z[\tau^{\pm1},(1+\tau)^{-1}]$ である。
+三つの toric chart は、順に $A_2,A_1,A_6$ の位置である
+$\tau=0,-1,\infty$ の各点を滑らかに付け加える。
+各端では $\tau,\tau+1,\tau^{-1}$ が狭義変換上の正則パラメータとなる。
+従って境界の coarse 曲線とその狭義変換はともに $\mathbf P^1$ である。
+全係数項は $w=0$ への制限で消えるので、この記述は係数に依存せず、
+$E_4$ は基底上で相対的に滑らかかつ平坦な $\mathbf P^1$ となる。
+各成分は toric chart で一つの正則パラメータで切り出され、
+その性質は \'etale 引戻しで保たれる。
+従って各成分は相対有効 Cartier 因子であり、任意の基底変換で同じ因子を与える
+\cite[Tags~062Y, 056Q]{Stacks}。
+幾何学的ファイバーでは $Y$ が K3 なので、随伴公式から各成分の自己交点は $-2$ となる。
+
+有限部分の同定を、無限遠切断の近傍でも確認する。
+$\mu_7$ chart の既存の座標を $W,X,V,v$ とすると、$O$ の有限部分の toric chart は
+\[
+ W=a,\qquad V=at,\qquad X=a^6t^7
+\]
+で与えられる。$v=z^2/y^3$ は可逆であり、$O$ 上では $v=1$ である。
+$w\ne0$ 上の座標を $\mathsf y=y/w^{14}$、$\mathsf z=z/w^{21}$ と書けば
+\[
+ \mathsf y=\frac{1}{va^2},\qquad
+ \mathsf z=\frac{1}{va^3}.
+\]
+従って三次曲線への写像は $[Y:Z:R]=[a:1:va^3]$ となる。
+逆に、\eqref{eq:marked-finite-cubic}の $Z\ne0$ chart で
+$\xi=Y/Z$、$\eta=R/Z$ とおくと
+\[
+ \eta\bigl(1+A_1\xi-A_2\xi^2+A_3\eta-A_4\xi\eta-A_6\eta^2\bigr)=\xi^3.
+\]
+括弧は切断の近傍で単元なので、$a=\xi$ とその括弧の逆数 $v$ により
+$\eta=va^3$ と書ける。これが上の toric chart の逆写像である。
+この計算は整数上の恒等式で、二・三・七の除法を含まない。
+$w\ne0$ 上の恒等写像と貼り合わせれば、有限底上の同型を得る。
+同時に $O\to\mathbf P^1_T$ が同型であることも従う。
+
+代数閉体上で\eqref{eq:marked-finite-cubic}が可約なら、三次式なので直線因子を持つ。
+無限遠直線 $R=0$ は因子でない。
+有限部分の直線 $Z=\alpha Y+\beta$ に代入すれば $Y^3$ の係数が残り、
+直線 $Y=\gamma$ に代入すれば $Z^2$ の係数が残る。
+従ってどの直線も成分でなく、三次曲線は整である。
+無限遠点は一つで、そこで $R$ に関する偏微分は単元である。
+この議論は全ての標数で成立する。
+
+座標作用は既存の境界解消に持ち上がり、境界とその交点グラフを保存する。
+三本の腕の長さが異なるので、標数零では各成分を保存する。
+ここから全整数の因子イデアルの保存も従うことを確認する。
+普遍係数上の各成分 $D=O,E_0,\ldots,E_8$ と群 $\mathbf G\rtimes\mathbf G_m$ は
+$\mathbf Z$ 上平坦である。
+作用射で引き戻した $D$ の局所定義式を
+$(\mathbf G\rtimes\mathbf G_m)\times_{\mathbf Z}D$ に制限すると、
+標数零で零になり、平坦性による $\mathbf Z$-torsion の不在から整数上でも零になる。
+従って作用射はこの積を $D$ の中へ写し、逆元の作用を用いると因子イデアルの保存を得る。
+これは整数上の恒等式なので、非被約基底への引戻しでも各 Cartier 因子を保存する。
+不変 Cartier 因子に付随する直線束の自然な線型化を取れば最後の主張を得る。
+\end{proof}
+
+\begin{theorem}[全平滑開集合の原始標識と豊富偏極]
+\label{thm:marked-boundary-ample}
+任意の Noether 基底 $T\to S_{\mathrm{sm}}$ に対して、上の境界因子は
+\[
+ \iota:M=U\perp E_8(-1)\lhook\joinrel\longrightarrow
+                 \operatorname{Pic}_{Y_T/T}(T)
+\]
+という標識を定め、その各幾何学的ファイバーへの制限は原始等長埋込みである。
+$U$ の基底は $F,O+F$、$E_8(-1)$ の基底は $E_1,\ldots,E_8$ とする。
+\[
+ \rho=46E_1+68E_2+91E_3+135E_4+110E_5+84E_6+57E_7+29E_8
+\]
+とおけば、全ての整数 $n\ge30$ に対して
+\[
+ H_n=nO+(2n+1)F-\rho
+\]
+は原始的な相対豊富因子であり、$H_n^2=2n(n+1)-620$ である。
+この標識と偏極は任意の基底変換および $\mathbf G\rtimes\mathbf G_m$ の作用と両立する。
+従って係数商スタック上にも標識付き偏極 K3 族として降下する。
+\end{theorem}
+\begin{proof}
+前補題から $F^2=0$、$FO=1$、$O^2=-2$ であり、
+$F,O$ は $E_1,\ldots,E_8$ と直交する。
+後者の交点行列は、命題\ref{prop:explicit-ample-1240}と同じ $-E_8$ Cartan 行列である。
+これで等長埋込みを得る。
+$M$ は unimodular なので、任意の幾何学的ファイバーの N\'eron--Severi 格子から
+$M$ への交点数による射影は整係数で定義される。
+従って $M$ は直和因子となり、埋込みは原始的である。
+
+前補題により、有限点の全ファイバーは幾何学的に整である。
+従って、可約な垂直曲線の成分は\eqref{eq:marked-infinity-divisor}に現れたものだけである。
+ここでは一般ファイバーが滑らかな楕円曲線かどうかを使わない。
+命題\ref{prop:explicit-ample-1240}の整数交点計算はそのまま適用でき、
+\[
+ H_nO=1,\qquad H_nE_i=1\ (1\le i\le8),\qquad
+ H_nE_0=n-29,\qquad H_nF=n
+\]
+となる。他の幾何学的既約水平曲線 $D$ について $d=FD>0$ とおく。
+\eqref{eq:marked-infinity-divisor}の八個の係数を $m_i$、$\rho$ の係数を $r_i$ と書けば
+$r_i\le23m_i$ なので、
+\[
+ \sum_i m_i(E_iD)\le d,\qquad OD\ge0,
+ \qquad H_nD\ge(2n-22)d>0.
+\]
+また $H_n^2=2n(n+1)-620>0$ である。
+Nakai--Moishezon の判定法により各幾何学的ファイバーで $H_n$ は豊富であり、
+$H_nO=1$ から原始的である。
+固有な Noether 基底上の族に対する豊富性のファイバーごとの判定
+\cite[Tag~0D2N]{Stacks}により、$H_n$ は相対豊富となる。
+各因子の基底変換適合性と自然な線型化から、標識・偏極・族の降下も従う。
+\end{proof}
+
+\begin{corollary}[格子類からの境界と底の復元]
+\label{cor:marked-boundary-recovery}
+上の族の間の $M$ 標識を保つ同型は、$O,E_0,\ldots,E_8$ を因子として保ち、
+底の同型を伴って $\pi:Y_T\to\mathbf P^1_T$ を保つ。
+誘導される底の同型は無限遠切断を保つ。
+この復元は非被約基底を含む任意の Noether 基底で成立し、基底変換と両立する。
+\end{corollary}
+\begin{proof}
+幾何学的ファイバー上の各境界成分 $D$ は既約な $(-2)$ 曲線なので
+\[
+ h^0(\mathcal O(D))=1,\qquad h^1(\mathcal O(D))=h^2(\mathcal O(D))=0.
+\]
+実際、別の有効代表は $D$ との負の交点数から $D$ を成分として含み、
+差が有効かつ零と線型同値になるので一致する。
+$-D$ は有効でなく、Riemann--Roch から残る消滅を得る。
+また $\pi$ の幾何学的ファイバーは連結で、一般ファイバーは幾何学的に整であるから、
+正規な底 $\mathbf P^1$ 上で $\pi_*\mathcal O_Y=\mathcal O_{\mathbf P^1}$ となる。
+従って
+\[
+ h^0(\mathcal O(F))=2,\qquad h^1(\mathcal O(F))=h^2(\mathcal O(F))=0.
+\]
+ここでも後二式は Riemann--Roch と $-F$ が有効でないことによる。
+
+$p:Y_T\to T$ は smooth proper であり、線束の導来順像は perfect である。
+上のファイバー計算により、それらは次数零の局所自由加群に集中し、
+任意の基底変換と可換する
+\cite[Lemmas~36.30.4, 36.32.3 (Tag~0B9S)]{Stacks}。
+従って各 $D$ の類から階数一の切断束とその評価写像が復元され、
+この写像の零因子が $D$ そのものである。
+相対 Picard 類の代表線束を基底の線束で捻っても零因子は変わらない。
+従って fppf 局所で代表を選ぶ場合にも、この復元は降下する。
+$E_0$ の類は $F-\sum m_iE_i$ から復元される。
+同様に $F$ の切断束と評価写像から完全線型系の底と射 $\pi$ が復元され、
+因子 $E_0+\sum m_iE_i$ がその無限遠を指定する。
+これらは標識付き同型に関して関手的である。
+\end{proof}
+
+\begin{remark}[追加の解消曲線に対する豊富性の障害]
+\label{rem:marked-extra-resolution-wall}
+この定理の $S_{\mathrm{sm}}$ は、固定した境界解消が滑らかな開集合である。
+内部の追加 RDP を解消する場合には、同じ $H_n$ が豊富とは限らない。
+例えば標数零の
+\[
+ z^2=y^3-3y+t^7+t^2+2
+\]
+は $(t,y,z)=(0,1,0)$ に $A_1$ 特異点を持つ。
+$u=y-1$ とおけばその二次項は $z^2-3u^2-t^2$ で非退化である。
+追加解消の例外曲線 $D$ は有限ファイバー内にあり、$O,E_1,\ldots,E_8$ と交わらず、
+$FD=0$ なので $H_nD=0$ となる。
+従って追加 RDP の同時解消を扱う拡張では、豊富 chamber の指定も改めて必要である。
+\end{remark}

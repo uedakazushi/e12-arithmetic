@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Finite exact inputs for the marked-moduli reconstruction arguments.
+
+2026-12-12.  Checks integer intersection matrices, weighted monomial counts,
+and a dual-number example in characteristic three.  The modular ranks are
+computed both by SymPy over GF(3) and by a separate integer-list elimination.
+These checks do not prove geometric reconstruction, relative ampleness,
+descent, or an equivalence of category moduli.
+"""
+
+from math import gcd
+
+import sympy as sp
+from sympy.polys.domains import GF
+from sympy.polys.matrices import DomainMatrix
+
+
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+
+def check_boundary_intersections():
+    # Basis order: O, E_0, E_1, ..., E_8.
+    gram = -2 * sp.eye(10)
+    for a, b in ((0, 1), (1, 9), (9, 8), (8, 7), (7, 6),
+                 (6, 5), (5, 4), (4, 2), (5, 3)):
+        gram[a, b] = gram[b, a] = 1
+    cartan = -gram[2:10, 2:10]
+    r = sp.Matrix([46, 68, 91, 135, 110, 84, 57, 29])
+    m = sp.Matrix([2, 3, 4, 6, 5, 4, 3, 2])
+    require(cartan.det() == 1, "E8 is unimodular")
+    require(cartan * r == sp.ones(8, 1), "E8 Weyl-vector coefficients")
+    require((r.T * cartan * r)[0] == 620, "rho squared")
+    require(sum(m) == 29, "infinity multiplicities")
+    require(all(r[i] <= 23 * m[i] for i in range(8)), "horizontal bound")
+    require(gram.det() == -1, "full boundary Gram determinant")
+
+    section = sp.Matrix([1] + [0] * 9)
+    fibre = sp.Matrix([0, 1, *list(m)])
+    rho = sp.Matrix([0, 0, *list(r)])
+    require(gram * fibre == section, "F.O=1 and F.E_i=0")
+    require((fibre.T * gram * fibre)[0] == 0, "F squared")
+    n = sp.Symbol("n", integer=True)
+    hn = n * section + (2 * n + 1) * fibre - rho
+    require(gram * hn == sp.Matrix([1, n - 29] + [1] * 8), "H_n intersections")
+    square = sp.expand((hn.T * gram * hn)[0])
+    require(sp.expand(square - 2 * n * (n + 1) + 620) == 0, "H_n squared")
+    require(square.subs(n, 30) == 1240, "H_30 squared")
+    require(square.subs(n, 32) == 1492, "H_32 squared")
+    require(gcd(1240, 1492) == 4, "odd-prime polarization degrees")
+    h_two = hn.subs(n, 31) + fibre
+    require((h_two.T * gram * h_two)[0] == 1426, "characteristic-two degree")
+    print("PASS: boundary Gram determinant -1, E8 data, all H_n intersections and squares")
+
+
+def weighted_monomials(degree, weights=(1, 6, 14, 21)):
+    if not weights:
+        return [()] if degree == 0 else []
+    return [(power, *tail)
+            for power in range(degree // weights[0] + 1)
+            for tail in weighted_monomials(degree - power * weights[0], weights[1:])]
+
+
+def check_monomial_counts():
+    expected = {1: 1, 6: 2, 14: 4, 21: 7, 42: 24}
+    # Independent generating-function recurrence, without enumerating tuples.
+    coefficients = [1] + [0] * 42
+    for weight in (1, 6, 14, 21):
+        for degree in range(weight, 43):
+            coefficients[degree] += coefficients[degree - weight]
+    for degree, count in expected.items():
+        monomials = weighted_monomials(degree)
+        require(len(monomials) == count == coefficients[degree],
+                f"P_{degree} monomial count")
+        # R=P/(W) has z-degree at most one in its monic normal form.
+        normal_count = sum(powers[3] <= 1 for powers in monomials)
+        require(normal_count == count - (degree == 42), f"R_{degree} normal forms")
+    print("PASS: P-degrees 1,6,14,21,42 have 1,2,4,7,24 monomials; dim R_42=23")
+
+
+def rank_mod_prime(rows, prime):
+    """Gaussian elimination using only Python integers, independently of SymPy."""
+    matrix = [[int(entry) % prime for entry in row] for row in rows]
+    if not matrix:
+        return 0
+    pivot_row = 0
+    for column in range(len(matrix[0])):
+        pivot = next((r for r in range(pivot_row, len(matrix))
+                      if matrix[r][column]), None)
+        if pivot is None:
+            continue
+        matrix[pivot_row], matrix[pivot] = matrix[pivot], matrix[pivot_row]
+        inverse = pow(matrix[pivot_row][column], -1, prime)
+        matrix[pivot_row] = [(entry * inverse) % prime for entry in matrix[pivot_row]]
+        for row in range(pivot_row + 1, len(matrix)):
+            multiple = matrix[row][column]
+            matrix[row] = [(a - multiple * b) % prime
+                           for a, b in zip(matrix[row], matrix[pivot_row])]
+        pivot_row += 1
+        if pivot_row == len(matrix):
+            break
+    return pivot_row
+
+
+def check_characteristic_three():
+    w, x, y, z, eps = sp.symbols("w x y z eps")
+    f = z**2 - y**3 - y - x**7
+    f_prime = f + eps * x**4
+
+    def dual_remainder(expression):
+        polynomial = sp.Poly(sp.expand(expression), eps, x, y, z, modulus=3)
+        return {powers: int(coefficient) % 3
+                for powers, coefficient in polynomial.terms()
+                if powers[0] < 2 and int(coefficient) % 3}
+
+    require(not dual_remainder(f_prime.subs(y, y + eps * x**4) - f),
+            "f'(x,y+eps*x^4,z)=f in F3[eps]/eps^2")
+    require(not dual_remainder(f.subs(y, y - eps * x**4) - f_prime),
+            "inverse dual-number substitution")
+    require(not dual_remainder(sp.diff(f, y) + 1), "f_y=-1")
+    require(not dual_remainder(sp.diff(f_prime, y) + 1), "f'_y=-1")
+    image_y = dual_remainder(y + eps * x**4)
+    require(max(6 * a + 14 * b + 21 * c for _, a, b, c in image_y) == 24,
+            "nilpotent leading coefficient still has polynomial weight 24")
+    print("PASS: dual-number substitution/inverse over F3, f_y=-1, nilpotent term of weight 24")
+
+    vector_fields = [(1, 0, 0)]
+    vector_fields += [(0, x**i, 0) for i in range(3)]
+    vector_fields += [(0, 0, x**i * y) for i in range(2)]
+    vector_fields += [(0, 0, x**i) for i in range(4)]
+    require(len(vector_fields) == 10, "ten triangular directions")
+    gradient = [sp.diff(f, variable) for variable in (x, y, z)]
+    directions = [-sum(component * derivative
+                       for component, derivative in zip(field, gradient))
+                  for field in vector_fields]
+    homogeneous_f = z**2 - y**3 - y * w**28 - x**7
+    scalar_direction = (w * sp.diff(homogeneous_f, w)).subs(w, 1)
+    require(scalar_direction == -28 * y, "positive coefficient-scalar direction")
+
+    # Monic z^2 makes z-degree <=1 a normal form over F3[x,y].
+    groebner = sp.groebner([f], z, y, x, modulus=3)
+    columns = [sp.Poly(groebner.reduce(sp.expand(expression))[1], x, y, z,
+                       modulus=3).as_dict()
+               for expression in [*directions, scalar_direction, x**4]]
+    basis = sorted(set().union(*(set(column) for column in columns)))
+    require(all(powers[2] <= 1 for powers in basis), "monic normal-form basis")
+    rows = [[int(column.get(powers, 0)) % 3 for column in columns] for powers in basis]
+    for length, expected_rank in ((10, 10), (11, 11), (12, 12)):
+        selected = [row[:length] for row in rows]
+        sympy_rank = DomainMatrix.from_Matrix(sp.Matrix(selected)).convert_to(GF(3)).rank()
+        independent_rank = rank_mod_prime(selected, 3)
+        require(sympy_rank == independent_rank == expected_rank,
+                f"GF(3) rank for {length} columns")
+    print("PASS: Lie ranks G=10, G+scalar=11, G+scalar+x^4=12 (two mod-3 methods)")
+
+
+def main():
+    check_boundary_intersections()
+    check_monomial_counts()
+    check_characteristic_three()
+    print("Finite checks only; geometric reconstruction and moduli equivalences require the proofs.")
+
+
+if __name__ == "__main__":
+    main()

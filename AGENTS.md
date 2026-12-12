@@ -1,6 +1,6 @@
 # 研究リポジトリの作業指示
 
-2026-12-12 / v0.29
+2026-12-12 / v0.30
 
 ## ユーザー指定の優先順位
 
@@ -8,7 +8,7 @@
 2. **第二目標：整数係数の族としてのHMS。** 正確に指定したNovikov領域で、Fukaya側の相対生成性と原始CY構造を保つ全圏比較を証明する。
 3. 第一目標の未解決補題を一つ選び、定義・証明・反例を具体化する。Hodge実現、Frobenius、巨大な不変式表示、一般素数への拡張を、依存理由なく第一目標より優先しない。既存の有効な成果は保持する。
 
-Cloud Codexでの環境設定・研究開始文は [CODEX.md](CODEX.md)。数学的な着手点と達成基準の正本は [研究方針](00_research_plan.md)。今回の方針設定を新しい比較定理の証明と扱わない。
+Cloud Codexでの環境設定・研究開始文は [CODEX.md](CODEX.md)。数学的な着手点と達成基準の正本は [研究方針](00_research_plan.md)。全平滑開集合の幾何側完全忠実性と43個の補助標識からの座標復元を入力に、元の十二標識から有限列を復元することと、圏同値の復元の核を優先する。
 
 ## 入口と正本
 
@@ -51,7 +51,8 @@ Cloud Codexでの環境設定・研究開始文は [CODEX.md](CODEX.md)。数学
 - 古典的係数商、homotopy gauge groupoid、非切断derived moduliを区別する。自由なHH³方向を消したことにせず、HH³非零だけで障害写像の非零性も断定しない。
 - 圏側は普遍MF族の像を定義とせず、必要な実対象・矢・十二冪等元・単位・固定積を内在的に指定する。Mukai格子の標識だけで自己同値の核を除いたとしない。CY frameを固定するGの商と、CY直線を扱うG⋊Gmの商を区別する。
 - M=U⊕E8(-1)はrank10、M⊥⊂H²はrank12、全Mukai実現はrank24。原始部分は実現の直交補であり、K3圏の半直交分解を仮定しない。
-- 全21係数・任意Noether基底のMF／weighted stack／境界解消YのPerf比較は、非形式の圏モジュライ分類とは別。Yの内部特異点は残り得る。旧Disc14≠0上のM標識・豊富chamber・接単射をD(F504)全体や非被約基底の充満忠実性へ自動拡張しない。
+- 全21係数・任意Noether基底のMF／weighted stack／境界解消YのPerf比較は、非形式の圏モジュライ分類とは別。Yの内部特異点は残り得る。D(F504)上のM標識・H_nの相対豊富性・幾何側完全忠実性は、境界曲線と極の濾過から直接証明した。内部RDPを追加解消する族へのH_nの豊富性や、一般Weierstrass同型の境界解消への持上げは自動ではない。
+- 43個の連続切断加群からの復元は補助標識付きMorita同値から座標同型を取り出す結果である。圏同値自体の一意性、内在的圏モジュライへの本質的全射性、元の十二標識からの有限列の復元は未証明。42個以下の不足は通常Homと合成だけを使う連続列についての主張で、十二対象の全A∞情報が不足すると結論しない。
 - 自己同型はLie代数だけでなく群関手で比較する。特異中心のα7、p2/p3の非可換有限群scheme、平滑部分のétale C7は別。全WからDMへのHodge保存射には385の指標障害があり、平滑部分の比較と境界の延長を分ける。
 - proper/right CY functional、smooth/left negative-cyclic class、strict cyclic最小模型を区別する。指定CY類の基底変換はnegative-cyclic複体全体の基底変換同型ではない。
 - GHHPS Proposition 3.5の整数形式部分圏比較とTheorem Cの体上生成性を区別する。本例のlcmは6で標数7は既知HMSの射程に入る。GPの積単項式中心とE12中心は異なり、三頂点係数の可逆化を明示する。全整数族には相対生成性が残る。
@@ -69,6 +70,6 @@ latexmk
 ```
 
 - セットアップshellのPATHが後続タスクに残るとは仮定せず、Python計算は `.venv/bin/python` を使う。依存・TeXの設定と不足時の手順はCODEX.md。
-- 今回の主張に必要な既存検証だけを選ぶ。同型復元の有限入力は `verify_e12_tangent_reconstruction.py`、中心慣性は `verify_e12_central_stabilizers.py`、境界は `verify_e12_integral_mckay.py`。全手順と実行範囲はREADMEにある。
+- 今回の主張に必要な検証だけを選ぶ。全平滑開集合の境界交点数・有限列・標数3の障害は `verify_e12_marked_reconstruction.py`、形式同型復元の有限入力は `verify_e12_tangent_reconstruction.py`、中心慣性は `verify_e12_central_stabilizers.py`、境界解消は `verify_e12_integral_mckay.py`。全手順と実行範囲はREADMEにある。
 - 有限検算を全次数証明、モジュライ同値、形式証明器の検証としない。依存を変えていない旧大規模窓を定常的に再実行しない。
 - `.latexmkrc` と `.vscode/` を使い、PDFとSyncTeXはbuild/へ出力する。`.venv/`、PDF、組版中間物はGitで追跡しない。原稿・設定の変更では必要な組版と参照確認を行い、未実行・環境不足も明記する。

@@ -1,6 +1,6 @@
 # Cloud Codex で研究を再開する
 
-2026-12-12 / v0.29
+2026-12-12 / v0.30
 
 研究の正本は [e12-arithmetic の main](https://github.com/uedakazushi/e12-arithmetic/tree/main)。最初に [AGENTS.md](AGENTS.md) と [研究方針](00_research_plan.md) を読む。第一目標は整数上の標識付きモジュライ比較、第二目標は整数係数の族としての HMS。[研究ノート](01_research_notes.md) と [主原稿](papers/e12-arithmetic.tex) は着手課題の指定箇所から読む。
 
@@ -43,6 +43,7 @@ bash scripts/setup_codex.sh --check
 ```bash
 .venv/bin/python scripts/verify_e12_weighted_trace.py
 .venv/bin/python scripts/verify_e12_tangent_reconstruction.py
+.venv/bin/python scripts/verify_e12_marked_reconstruction.py
 latexmk -norc -r .latexmkrc papers/e12-arithmetic.tex
 ```
 
@@ -57,10 +58,15 @@ AGENTS.md、00_research_plan.md、および 01_research_notes.md の
 第一目標は標識付き圏と標識付き K3 曲面のモジュライの整数上での比較、
 第二目標は整数係数の族としての HMS です。この優先順位を守ってください。
 
-まず M1 の対象・射・2同型・標識・CY類/直線・基底変換・降下を定義してください。
+幾何側は D(F504) 全体で M 標識・相対豊富性と係数商の完全忠実性を証明済みです。
+圏側では、43個の連続切断加群の通常 Hom と合成から次数付き環を復元できます。
+まず元の十二標識からこの有限列を関手的に取り出す課題、または
+座標復元で恒等になる標識付き Morita 自己同値の核を扱う課題を一つ選んでください。
+papers/sections/marked-category-reconstruction.tex の定義と未解決箇所を起点に、
+圏・対象・矢・2同型・CY類/直線・基底変換・降下の必要条件を具体化してください。
 圏のモジュライを既知の MF 族の像として定義して本質的全射性を自明化しないでください。
-その定義に沿って、M2 の D(F504) 上の M 標識、相対豊富類/chamber、
-Weierstrass 同型の群関手の比較から、成立範囲を明示した補題を一つ進めてください。
+43個の最小性は通常 Hom と合成だけの連続列についての主張です。
+十二対象の全 A∞ 情報の不足や、標識付き圏モジュライ全体の比較同値は未証明です。
 E12 の特異中心の Artin 形式比較と、平滑開集合の各点の形式比較を区別してください。
 G と G⋊Gm、原始 CY 類の固定と直線の保存、古典的モジュライと非切断 derived moduli、
 接 Lie 代数と小標数の同型群スキームを混同しないでください。

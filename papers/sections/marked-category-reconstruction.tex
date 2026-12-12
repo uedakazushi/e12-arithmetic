@@ -1,0 +1,269 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{有限切断加群標識と非形式の座標復元}
+\label{subsec:marked-finite-reconstruction}
+
+中央のArtin比較で用いた対象の剛直性は、一般基底上で任意の同値が
+切断加群を保存することを意味しない。
+この小節では保存すべき対象を有限列として明示し、その仮定の下で
+非形式の座標復元を証明する。必要な連続列の長さは四十三であり、
+通常のHomと合成だけを使う限り、この長さは最小である。
+全ての係数を零とする還元、ordinary条件、二・三・七の逆転は用いない。
+
+\paragraph{有限列の実在と仮定.}
+$D$をNoether可換環、$W$を二十一係数族の任意の特殊化とし、
+\[
+ P_D=D[x_0,x,y,z],\qquad
+ (\deg x_0,\deg x,\deg y,\deg z)=(1,6,14,21),\qquad
+ R_W=P_D/(W)
+\]
+とおく。$W$は重み$42$、$z$についてmonicな二次式であり、
+$W\bmod x_0=z^2-y^3-x^7$である。
+$\mathcal P_W=\operatorname{Perf}\mathcal C(W)$の中の対象$M_j$は、
+補題\ref{lem:ams-rigid-truncations}の$R_W(j)_{\ge0}$に対応する対象を指す。
+これが$\mathcal P_W$内にあるのは、単に特異圏に置けるからではない。
+同補題では$R_W(j)/M_j$の有限次数filtrationと
+補題\ref{lem:ams-all-residue-twists}のTate安定化を使い、
+$M_j$が十二MFの厚い閉包に属することを証明している。
+MFから特異圏への完全忠実性を通じ、これは
+十二MFのendomorphism代数のperfect加群圏内の対象を与える。
+また定理\ref{thm:ams-relative-perfect-window}では
+$M_j$が$\mathcal O_{\mathcal X_W}(j)$に対応する。
+従って補題\ref{lem:ams-projective-line-generation}により
+$M_1,\ldots,M_{42}$は$\mathcal P_W$を生成する。
+
+本小節で使う通常のHomの同定は
+\begin{equation}\label{eq:marked-finite-hom}
+ \operatorname{Hom}_{\mathcal P_W}(M_i,M_j)=(R_W)_{j-i}
+ \qquad(i,j>0)
+\end{equation}
+であり、合成は積である。これは同じ補題の全Noether基底上の主張で、
+$D$の正則性・Gorenstein性を要求しない。
+各斉次成分は有限自由で、この同定は任意のNoether基底変換と両立する。
+$R_W$は$D[x_0,x,y]$上で基底$1,z$を持つので、$x_0$は非零因子である。
+
+\paragraph{通常の有限Hom圏.}
+任意の可換環$D$に対し、$\mathcal H_N(W)$を、対象を$1,\ldots,N$、
+射を$(R_W)_{j-i}$、合成を積とする$D$線型圏と定める。
+負次数成分は零とする。各$i<N$の指定射を
+$s_i=x_0:i\to i+1$と書く。
+Noether基底では、これは上の有限対象列の通常のHom圏である。
+以下の$\operatorname{Isom}_{\mathrm{obj}}$は、各対象の番号を保つ
+$D$線型圏同型を表す。
+
+\begin{theorem}[四十三対象の通常Homからの復元]
+\label{thm:marked-finite-graded-reconstruction}
+$D$を任意の可換環、$W,W'$を上記二十一係数族の特殊化とする。
+次数付き代数同型から誘導される有限圏同型は自然な全単射
+\[
+ \operatorname{Isom}^{\mathrm{gr}}_{D,x_0}(R_W,R_{W'})
+ \xrightarrow{\ \sim\ }
+ \operatorname{Isom}_{\mathrm{obj}}
+       (\mathcal H_{43}(W),\mathcal H_{43}(W'))/\text{自然同型}
+\]
+を与える。左辺では$x_0$を固定する。
+復元された環同型は、$x_0$を固定する$P_D$の三角自己同型へ一意に持ち上がる。
+$x,y,z$の先頭係数を$a,b,c$とすると、いずれも単元であり、
+\[
+ a^7=b^3=c^2,\qquad
+ t=c/(ab),\qquad (a,b,c)=(t^6,t^{14},t^{21}).
+\]
+従って復元される座標変換は、十次元三角群$G(D)$と
+この重み付きスカラーの積である。
+これらの対応は合成と任意の基底変換に両立する。
+\end{theorem}
+\begin{proof}
+対象の番号を保つ圏同型$F$を取る。
+$(R_W)_0=D$、$(R_W)_1=Dx_0$であるから、
+$F(s_i)=u_i s'_i$となる単元$u_i\in D^\times$が存在する。
+各対象上の単元による自然な表示変更を$i=1$から順に行い、
+$F(s_i)=s'_i$と規格化する。
+
+$0\le n\le42$、$1\le i\le43-n$について、
+$f\in(R_W)_n$を$i\to i+n$の射と見たときの像を
+$F_{i,n}(f)\in(R_{W'})_n$と書く。
+$i+n+1\le43$なら、乗法の可換平方から
+\[
+ x_0F_{i,n}(f)=F_{i+1,n}(f)x_0
+\]
+となる。$R_{W'}$上で$x_0$は非零因子なので、
+$F_{i,n}$は存在する全ての$i$について一致する。
+この写像を$\theta_n$と書く。$n=42$では開始点は一つだけである。
+$r+s\le42$のとき、射を$1\to1+r\to1+r+s$として合成すると
+\begin{equation}\label{eq:marked-truncated-product}
+ \theta_{r+s}(fg)=\theta_r(f)\theta_s(g)
+\end{equation}
+を得る。各$\theta_n$は$D$加群同型で、
+$\theta_0=\mathrm{id}_D$、$\theta_1(x_0)=x_0$である。
+
+生成元の重み$1,6,14,21$は全て関係の重み$42$より小さい。
+従って$\theta_6(x),\theta_{14}(y),\theta_{21}(z)$には
+$P_D$内の一意な斉次代表があり、これらを像として
+$D$代数準同型$\Phi:P_D\to P_D$を定められる。
+重みだけから、その形は
+\begin{align*}
+ x_0&\longmapsto x_0,\\
+ x&\longmapsto ax+u x_0^6,\\
+ y&\longmapsto by+x_0p_{13}(x_0,x),\\
+ z&\longmapsto cz+x_0p_{20}(x_0,x,y)
+\end{align*}
+となる。ここで$p_d$は表示した変数について重み$d$の斉次式である。
+先頭係数の可逆性には、剰余体への還元を使う必要はない。
+まず$(R_W)_6/Dx_0^6$と対応する標的の商に$\theta_6$を作用させると、
+自由階数一の商の同型となるため$a$は単元である。
+次に、重み$14$のうち$x_0,x$だけで生成される部分加群を取る。
+既に$a$が単元であり、式\eqref{eq:marked-truncated-product}が成り立つので、
+$\theta_{14}$はこの部分加群を標的の対応する部分加群へ同型に移す。
+それを法とした自由階数一の商から$b$が単元となる。
+同じ議論を重み$21$と$x_0,x,y$の生成部分に適用して$c$も単元となる。
+従って$\Phi$は三角自己同型である。
+
+重み$42$以下の任意の単項式について、その因子を順に掛けるときの
+部分積の重みは常に$42$以下である。
+式\eqref{eq:marked-truncated-product}を反復することにより、
+$\Phi$を$R_{W'}$へ写したものは、各重み$0,\ldots,42$で$\theta$に一致する。
+特に$\Phi(W)$は$P_{D,42}\to(R_{W'})_{42}$の核に入る。
+この核は$DW'$であるから、$\Phi(W)=\lambda W'$と書ける。
+$z^2$の係数を比べると$\lambda=c^2$で、従って$\lambda$は単元である。
+これにより$\Phi$は次数付き環同型$R_W\to R_{W'}$を誘導する。
+生成元上の像から、これが所要の$\theta$の唯一の延長である。
+
+$x_0=0$で方程式を比較すると$a^7=b^3=c^2$を得る。
+$t=c/(ab)$に対する三つの恒等式は、
+系\ref{cor:ams-reconstructed-triangular-change}と同じ整数指数の計算で従う。
+重み付き対角変換を除いた三角変換は$x_0=0$で恒等となり、$G(D)$に属する。
+ここで根の選択や素数の除算はしていない。
+
+規格化の選択独立性を示す。
+二つの規格化を結ぶ対象$i$上の自然同型は単元$v_i\in D^\times$である。
+両方が$s_i$を保つなら
+$(v_{i+1}-v_i)x_0=0$となるので、$v_{i+1}=v_i$である。
+従って全ての通常Hom上で二つの規格化は一致する。
+元の圏同型が自然同型なら、その成分を規格化へ合成することで
+同じ$\theta$を得る。逆に、$x_0$を固定する二つの環同型の有限圏同型が
+自然同型なら、同じ議論から全重み$0,\ldots,42$で一致し、
+生成元上の一致によって環同型自体も一致する。
+また、与えた$F$は、その復元環同型が誘導する圏同型へ
+最初の単元による表示変更を通じて自然同型である。
+これで全単射が証明された。
+
+合成には、合成した規格化を選んで上の一意性を使えばよい。
+全Homは有限自由であり、乗法・三角代入・単元による規格化は
+任意の環準同型で同じ式になる。
+従って基底変換との両立も成り立つ。
+\end{proof}
+
+\begin{corollary}[有限標識を保つ圏同値からの座標同型]
+\label{cor:marked-finite-categorical-reconstruction}
+$D$をNoether可換環とし、$W,W'$を任意の二十一係数とする。
+$D$線型Morita同値$F:\mathcal P_W\simeq\mathcal P_{W'}$が
+$M_i$を$M'_i$の同型類へ送ると仮定する$(1\le i\le43)$。
+このとき、$F$の自然同型類から$x_0$を固定する次数付き環同型
+$\theta_F:R_W\simeq R_{W'}$が一意に復元される。
+これは対象同型の選択によらず、同値の合成と任意のNoether基底変換に両立する。
+特に、$x_0=1$で得られるアフィン環の重み付き次数filtrationも保存する。
+\end{corollary}
+\begin{proof}
+各$F(M_i)\simeq M'_i$を選び、式\eqref{eq:marked-finite-hom}を使うと、
+対象の番号を保つ$\mathcal H_{43}(W)\simeq\mathcal H_{43}(W')$を得る。
+二つの選択は各$M'_i$の自己同型、すなわち$D^\times$だけ異なるので、
+有限圏の自然同型類を変えない。
+前定理を適用すればよい。
+基底変換後も$M_i$と通常Homの同定は同じであり、
+選んだ対象同型を基底変換して前定理の一意性を使える。
+最後に$x_0$を逆転して次数零部分を取り、
+$F_n=\{f/x_0^n:f\in(R_W)_n\}$と置けばfiltrationの主張を得る。
+\end{proof}
+
+\begin{proposition}[通常Homの連続窓の長さの下限]
+\label{prop:marked-window-length-sharp}
+$N\le42$のとき、$\mathcal H_N(W)$は二十一係数に依存せず、
+$P_D$の重み$0,\ldots,N-1$だけから定まる。
+従って、全係数族の座標環を、連続列の通常Homと合成から一般に復元するためには
+$N\ge43$が必要である。
+\end{proposition}
+\begin{proof}
+全ての射の重みは$0\le j-i\le N-1<42$であり、
+その範囲では$P_D\to R_W$は同型である。
+圏内で定義される合成の全重みも$N-1$以下なので、その積も$W$に依存しない。
+実際に区別すべき二つの環が存在することは、$D=\mathbf Q$上の
+\[
+ W_0=z^2-y^3-x^7,\qquad W_1=W_0+x_0^{42}
+\]
+から分かる。$x_0=1$のアフィン曲面では、前者は原点で特異である。
+後者の三つの偏微分が同時に零となる点は原点しかないが、
+原点はその曲面上にないので後者は滑らかである。
+従って$x_0$を固定する次数付き環同型は存在しない。
+一方、両者の$\mathcal H_N$は$N\le42$で同一である。
+前定理と合わせれば、指定した復元方式について四十三が最小となる。
+\end{proof}
+
+\paragraph{内在的な有限flag標識の補助問題.}
+上の結果は、圏側の定義に必要な有限データを一つ具体化する。
+補助的な標識問題の対象として、$D$線型のproperなdg/安定圏$\mathcal P$に、
+四十三個の対象$Q_1,\ldots,Q_{43}$と射
+$s_i:Q_i\to Q_{i+1}$を指定する。
+圏はidempotent completeとし、$Q_1,\ldots,Q_{42}$が厚い閉包で生成すること、
+全ての$i,j$について$\mathrm R\operatorname{Hom}(Q_i,Q_j)$のcohomologyが
+次数零・二だけにあり、各cohomologyが有限射影$D$加群であること、および
+\[
+ \operatorname{End}(Q_i)=D,\qquad
+ \operatorname{Hom}(Q_i,Q_{i+1})=Ds_i
+\]
+を要求する。これらは圏内の対象・射・生成性に関する条件であり、
+係数族の像を用いた定義ではない。
+必要に応じて十二個の生成対象とそのbinary積の標識を別途付加し、
+平滑K3との比較では$\mathcal P$の相対smoothnessも要求する。
+この補助問題だけで目的の十二標識モジュライを定義し終えたとはしない。
+
+二つの対象の間の射は、$D$線型Morita同値$F$と比較同型
+$\eta_i:F(Q_i)\simeq Q'_i$で
+\[
+ \eta_{i+1}F(s_i)=s'_i\eta_i
+\]
+を満たすものとする。
+射$(F,\eta)$と$(F',\eta')$の間の二同型は、可逆な自然変換
+$\alpha:F\Rightarrow F'$で$\eta'_i\alpha_{Q_i}=\eta_i$を満たすものとする。
+追加した十二標識がある場合には、その比較同型とも可換することを要求する。
+古典的な射はこの二同型による同型類とする。
+特に、全ての$\eta_i$を同じ単元倍する表示変更は、
+関手の同じ単元による自然変換で同一視される。
+一方、比較同型を忘れて対象の数や数値的$K$類だけを保持する問題は別である。
+
+原始CY標構を付ける版では、本稿のproper/right構造の規約に従い
+\[
+ \theta:\operatorname{HH}_D(\mathcal P)_{hS^1}\longrightarrow D[-2]
+\]
+という非退化射の類を指定し、射にはその類の保存を要求する。
+保存homotopy自体を追加データにはしない。
+CY直線版は標構の単元倍を同一視した問題として区別する。
+一般基底の対象には局所的な標構とその降下が必要なので、
+まず上記の古典的groupoidをfppf stack化して扱う。
+CY直線版では、標構のスカラー作用による商を取った後にstack化する。
+これを単なる$D$値点の軌道集合とは解釈しない。
+基底変換は圏のMorita基底変換と対象・射の移送で定める。
+全ての$i,j$について、任意のNoether基底変換に対する
+導来Homの基底変換同型を対象条件に含める。
+上の射影性により通常Homと指定射の条件も基底変換で保たれる。
+stackの代数性や局所有限表示はここでは主張しない。
+
+\begin{remark}[この復元で解決したことと残ること]
+定理\ref{thm:marked-finite-graded-reconstruction}は、
+\emph{既存の係数族の有限な通常Hom圏}と座標同型の完全な比較である。
+系\ref{cor:marked-finite-categorical-reconstruction}は、そこから得られる
+全圏同値から座標同型への一方向の構成である。
+全圏同値の自然同型類に対する忠実性や、内在的な圏側の全対象が係数族から来ることは
+この定理からは従わない。
+また、有限flagを十二標識から選択によらず抽出すること、
+幾何側の格子標識から対応するflagを構成すること、
+flagを忘れる操作のfiberと降下を比較することは残る。
+通常Homだけによる復元では重み付きスカラー$t$が残り、
+任意の圏同値でそれをCY標構と対応させる比較も別途必要である。
+
+四十三という下限は、連続した切断加群の\emph{通常Homと合成だけ}に関する。
+十二対象の全$A_\infty$構造や、四十二対象の導来Homと高次積が
+係数を復元できないという主張ではない。
+また、MFの内部次数シフトと、projective window上の
+$\mathcal O(1)$によるtensorを自動的に同一視してはならない。
+polarization関手から有限flagを生成する場合には、
+windowおよび境界McKayを通じて移した実際の関手を指定する必要がある。
+\end{remark}
