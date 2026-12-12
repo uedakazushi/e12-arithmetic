@@ -1,0 +1,373 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{全twistによるMorita関手の剛性と有限標識の完全忠実性}
+\label{subsec:marked-morita-rigidity}
+
+全perfect圏上の関手を、有限生成対象の通常Homだけで直ちに決定することはできない。
+本小節では、前小節のKoszul延長によって全twistへ移り、
+次数付き加群の導来圏からのlocalizationを用いて関手全体を復元する。
+扱う関手は$D$線型のdg/Morita関手であり、
+enhancementを持つと仮定していない三角関手についての主張ではない。
+$D$はNoether可換環、$W$は二十一係数族の任意の特殊化とする。
+$R=R_W$、$\mathcal X=\mathcal X_W$、$L_n=\mathcal O_{\mathcal X}(n)$と書く。
+平滑性、ordinary条件、$2,3,7$の可逆性はこの小節の剛性には不要である。
+
+\begin{lemma}[負次数Homが消える像へのcoherentな持上げ]
+\label{lem:marked-negative-hom-coherence}
+$\mathcal A$を通常の小さい$D$線型圏とし、その各Homは射影$D$加群で、
+単位$D\to\mathcal A(a,a)$は$D$加群として分裂するとする。
+$P,Q$を$\mathcal A$からあるdg圏へのquasi-functorとし、全ての$a,b$について
+\[
+ H^j\mathrm R\operatorname{Hom}(P(a),Q(b))=0\qquad(j<0)
+\]
+と仮定する。このとき通常の自然変換
+$H^0P\Rightarrow H^0Q$は、quasi-functorの自然変換へ持ち上がり、
+指定した通常の自然変換を持ち上げる空間は可縮である。
+特に持上げはhomotopyまで一意で、通常の自然同型を持ち上げたものは自然同型である。
+\end{lemma}
+\begin{proof}
+$\mathcal A$を次数零のdg圏とみなす。
+射影性と単位の分裂により、quasi-functorとその自然変換を
+strictly unitalな$A_\infty$模型で計算できる
+\cite[\S4.3]{KellerDGCategories}。
+自然変換のarity $r$の成分は、$r$個の通常射のテンソル積から
+標的Hom複体への次数$-r$の写像である。
+arity零では与えられた対象上の射の閉代表を選ぶ。
+arity一の方程式の障害は通常Hom上の自然性により零である。
+arity $r\ge2$の方程式の右辺は、既に構成した低arity成分と
+$A_\infty$恒等式によって次数$1-r$の閉写像となる。
+入力のテンソル積が射影であり、標的のこの負次数のcohomologyは零なので、
+方程式を解く次数$-r$の成分を選べる。
+
+二つの持上げの差にも同じ帰納を適用する。
+arity零の差は通常Homで零なのでhomotopyを選べ、
+それより上のhomotopyの方程式は標的の負次数cohomologyの消滅により解ける。
+さらに負次数の自然変換の閉元も同様に境界となる。
+従って指定した通常の自然変換に対する持上げはhomotopyまで一意であり、
+その持上げ空間の正のhomotopy群も零となる。
+各arityでは有限個の合成しか用いず、全arityを持つ自然変換は成分ごとに定まるので、
+無限和の収束や一様有限arity上界を仮定していない。
+通常の自然同型の場合、その逆も持ち上げ、合成の一意性から逆自然同型を得る。
+\end{proof}
+
+\begin{lemma}[次数付き加群からの導来localization]
+\label{lem:marked-graded-derived-localization}
+次数付き$R$加群の導来圏からのsheafificationは、直和を保つ$D$線型の
+localization
+\[
+ q_W:\mathrm D(\operatorname{Gr}R)\longrightarrow
+       \mathrm D_{\mathrm{qc}}(\mathcal X)
+\]
+を与え、$q_W(R(n))=L_n$である。
+右随伴$J_W$は完全忠実で、$q_WJ_W\simeq\mathrm{id}$である。
+従って任意の二つの直和を保つdg関手$E_0,E_1$について、
+$q_W$による前合成は自然変換のmapping spaceの同値を与える。
+\end{lemma}
+\begin{proof}
+$\mathcal V=[\operatorname{Spec}R/\mathbf G_m]$とし、
+$\mathcal X\hookrightarrow\mathcal V$を斉次原点の補開部分とする。
+$\mathbf G_m$同変加群は次数付き加群であり、不変部分を取る操作は
+次数零成分への射影なので完全である。
+従って$\mathrm D_{\mathrm{qc}}(\mathcal V)$は
+$\mathrm D(\operatorname{Gr}R)$と同一視でき、$q_W$は開部分への制限である。
+
+四つの斉次座標$u_\nu=x_0,x,y,z$を使った開被覆を取る。
+各交叉は$[\operatorname{Spec}R[u_I^{-1}]/\mathbf G_m]$であり、
+その準連接加群の導来圏も次数付き局所化加群の導来圏である。
+これらの局所化加群の有限\v{C}ech全複体で$J_W$を計算できる。
+同値な記述では、$J_W(E)$の次数$n$の成分は
+$\mathrm R\Gamma(\mathcal X,E(n))$である。
+\v{C}ech方向は有限であり、各局所化と次数成分への射影は完全なので、
+この構成は非有界複体にも適用でき、直和とも両立する。
+各標準開部分に再制限すれば\v{C}echのaugmentationが同型となるから、
+$q_WJ_W(E)\simeq E$である。
+これが右随伴の完全忠実性とlocalizationを与える。
+
+自然変換については、$q_WJ_W\simeq\mathrm{id}$を使い、
+$E_0q_W\Rightarrow E_1q_W$を$J_W$で前合成すれば
+$E_0\Rightarrow E_1$を得る。
+逆向きとの合成が恒等になることは随伴の単位への自然性から従う。
+同じ議論はcoherentな自然変換とそのhomotopyにも有効である。
+\end{proof}
+
+\begin{proposition}[全twist上の比較からの関手復元]
+\label{prop:marked-all-twist-morita-rigidity}
+$F_0,F_1:\operatorname{Perf}(\mathcal X_W)\to\mathcal P$を
+$D$線型Morita同値とする。
+全ての$n\in\mathbf Z$について
+$\alpha_n:F_0(L_n)\xrightarrow{\sim}F_1(L_n)$が指定され、
+全twistの通常Hom圏上で自然であるとする。
+この指定自然同型は、全perfect圏上の自然同型
+$F_0\Rightarrow F_1$へhomotopyまで一意に延長する。
+指定した制限を持つ延長の空間は可縮である。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:ams-projective-line-generation}のcompact生成性により、
+$\mathrm D_{\mathrm{qc}}(\mathcal X_W)$は
+$\operatorname{Perf}(\mathcal X_W)$のInd完備化である。
+従って$F_0,F_1$をInd完備化により直和を保つ同値へ延長する。
+
+$\mathcal A_R$を、対象を$R(n)$ $(n\in\mathbf Z)$、射を次数付き自由加群間の
+通常Homとする$D$線型圏とする。
+その各Homは$R_{m-n}$であり、有限自由$D$加群である。
+単位の分裂も$\operatorname{End}(R(n))=D$から明らかである。
+$\mathcal A_R$上のdg加群の導来圏は
+$\mathrm D(\operatorname{Gr}R)$で、自由加群がYoneda対象である。
+
+$F_0q_W,F_1q_W$を$\mathcal A_R$へ制限する。
+既存の\v{C}ech計算により
+$\operatorname{Hom}(R(n),R(m))=\operatorname{Hom}(L_n,L_m)$であり、
+指定した$\alpha_n$はこの通常圏上の自然同型を与える。
+$F_0(L_n)$は$F_1(L_n)$と同型で、$F_1$は完全忠実だから、
+これら二つの像の間の負次数Homは全て零である。
+補題\ref{lem:marked-negative-hom-coherence}により、
+$\alpha$は$\mathcal A_R$上のquasi-functorの自然同型に
+可縮な選択で持ち上がる。
+
+導来加群圏の自由余完備化の普遍性
+\cite[Theorem~7.2(1)]{ToenMorita}
+（\cite[\S4.3, Theorem~4.6]{KellerDGCategories}も参照）により、
+これは$F_0q_W\simeq F_1q_W$へ同じ一意性を保って延長する。
+具体的には、直和を保つ関手を表す双加群とその間の射は、
+自由加群上への制限で決まり、一般の次数付きdg加群は自由加群による
+bar分解の導来余極限で回収される。
+ここで基礎環は任意の可換環でよく、$\mathcal A_R$のHomは$D$平坦である。
+標的もcompact生成されたdg圏の加群圏として表せるので、同定理の仮定を満たす。
+
+最後に補題\ref{lem:marked-graded-derived-localization}で$q_W$を降下させ、
+Ind完備化上で$F_0\simeq F_1$を得る。
+compact対象へ制限すれば所要の自然同型となる。
+二つの段階がともに自然変換のmapping spaceを保つので、
+指定制限に対する延長空間の可縮性も従う。
+\end{proof}
+
+\begin{theorem}[四十二標識を保つMorita同値の完全な復元]
+\label{thm:marked-finite-morita-rigidity}
+$D$をNoether可換環、$W,W'$を任意の二十一係数とする。
+$\mathcal P_W=\operatorname{Perf}\mathcal C(W)$における
+$M_1,\ldots,M_{42}$の同型類を保存する$D$線型Morita同値について、
+このような同値の自然同型類全体を
+$\operatorname{Eq}^{42}_D(\mathcal P_W,\mathcal P_{W'})$と書く。
+系\ref{cor:marked-forty-two-categorical-reconstruction}の復元は自然な全単射
+\[
+ \operatorname{Eq}^{42}_D(\mathcal P_W,\mathcal P_{W'})
+ \xrightarrow{\ \sim\ }
+ \operatorname{Isom}^{\mathrm{gr}}_{D,x_0}(R_W,R_{W'})
+\]
+を与える。
+逆写像は次数付き座標同型が誘導するweighted stack上の引戻しを
+相対perfect windowで移した関手である。
+この対応は合成と任意のNoether基底変換に両立する。
+また、これらの同値の自然自己同型群は共通スカラー$D^\times$であり、
+一つの$M_i$上の比較同型を固定すれば自然同型の曖昧さは消える。
+\end{theorem}
+\begin{proof}
+$\theta_F:R_W\simeq R_{W'}$は
+系\ref{cor:marked-forty-two-categorical-reconstruction}で構成した。
+この座標同型による引戻しを相対windowで移した同値を$F_{\theta_F}$とする。
+対象同型を隣接$x_0$射に沿って規格化すれば、
+$F$と$F_{\theta_F}$は最初の四十二対象の通常Hom圏上で自然同型となる。
+命題\ref{prop:marked-window-twist-extension}により全twist上へ延長し、
+命題\ref{prop:marked-all-twist-morita-rigidity}で全関手の自然同型を得る。
+これで単射性が従う。
+逆に任意の$x_0$固定次数付き同型は、対応する引戻し関手を定めて全twistを保ち、
+その通常Hom上の作用はもとの環同型である。従って全射性も従う。
+
+自然自己同型は全twistへ制限すると、
+$\operatorname{End}(L_n)=D$より各$n$に対する単元$a_n$である。
+$x_0:L_n\to L_{n+1}$との自然性は
+$(a_{n+1}-a_n)x_0=0$を意味し、このHomは自由階数一なので全ての$a_n$は等しい。
+逆に共通単元は関手全体の自然自己同型を与える。
+前命題の一意性から、他の自然自己同型は存在しない。
+一つの対象上の比較を固定すると、この共通単元は$1$となる。
+
+環同型の復元は既に合成と基底変換に両立している。
+関手の比較は、基底変換後も同じ四十二対象の通常Hom上の比較を延長する。
+Koszul立方体、負次数Homの消滅、次数付き\v{C}ech模型は全て同じ基底で適用できるので、
+指定した比較に対する一意性から関手レベルの両立も従う。
+\end{proof}
+
+\begin{corollary}[有限flagの二同型とfppf降下]
+\label{cor:marked-finite-flag-descent}
+既存係数族に、最初の四十二または四十三対象と隣接$x_0$射を標識する。
+標識の比較同型を含む射と、それに可換する二同型について、
+復元座標同型が同じ二つの射の間には一意な二同型が存在する。
+この比較はNoether基底のfppf降下と両立する。
+\end{corollary}
+\begin{proof}
+隣接射を保存する二つの比較同型の差は共通スカラーだけである。
+前定理の自然同型をそのスカラーで調整すれば、一つの標識対象上の比較を一致させられる。
+すると全標識上で一致し、前定理と前二命題の一意性から二同型も一意である。
+fppf被覆上で比較した場合、復元された座標同型は重なり上で一致して降下する。
+標識に可換する自然同型は一意なので、重なり上のcocycle条件も自動的に満たす。
+これは係数族の像上の射の降下の主張であり、
+任意の内在的な標識付き圏が係数族から来るという本質的全射性ではない。
+\end{proof}
+
+\begin{corollary}[復元されたスカラーと原始CY類]
+\label{cor:marked-morita-cy-scalar}
+前定理の$\theta_F:R_W\to R_{W'}$の先頭係数を
+$(t^6,t^{14},t^{21})$とする。
+原始proper/right CY汎関数を$\vartheta_W,\vartheta_{W'}$と書けば
+\[
+ \vartheta_{W'}\circ\operatorname{HH}(F)=t\vartheta_W,
+ \qquad
+ F_*\vartheta_W=t^{-1}\vartheta_{W'}.
+\]
+従って原始CY類を固定する同値はちょうど$t=1$の座標変換に対応する。
+CY直線を保つ版では、重み付きスカラーを含む三角座標群が残る。
+\end{corollary}
+\begin{proof}
+$F$は前定理により$\theta_F$の引戻し関手と自然同型である。
+対応する幾何同型の向きは
+$\phi:\mathcal X_{W'}\to\mathcal X_W$であり、
+そのJacobianは$t^{41}$、方程式の倍率は$t^{42}$だから
+\[
+ \phi^*\Omega_W=t^{-1}\Omega_{W'}.
+\]
+これはadjunction直線の計算なので小標数での除算を要しない。
+原始積分とSerre traceの比較、および
+命題\ref{prop:ams-proper-surface-cyclic-uniqueness}の一意性と
+系\ref{cor:ams-mckay-cyclic-preservation}の比較を使うと、
+$\vartheta_{W'}\circ\operatorname{HH}(\phi^*)=t\vartheta_W$を得る。
+同値の逆で合成して第二の式を得る。
+既存の正係数作用$s$に対する規約は$t=s^{-1}$なので、
+これは共変trace直線のcharacter $+1$とも一致する。
+非退化な原始類は自由階数一の加群の基底であり、その保存条件は$t=1$である。
+\end{proof}
+
+\paragraph{十二$B$標識付きの射.}
+十二対象を頂点ごとに指定し、その次数零endomorphism代数を$B_D$と同定する。
+標識付き射は、Morita同値$F$と比較同型
+$\eta_{ij}:F(S_{ij})\simeq S'_{ij}$で、全ての指定$B_D$射と可換するものとする。
+二同型は可逆自然変換で、これらの比較同型とも可換するものとする。
+その二同型類の集合を
+$\operatorname{Eq}^{12,B}_D(\mathcal P_W,\mathcal P_{W'})$と書く。
+
+\begin{theorem}[十二$B$標識付きMorita射の完全忠実性]
+\label{thm:marked-twelve-morita-full-faithfulness}
+任意Noether環$D$上の二つの係数族について、自然な全単射
+\[
+ \operatorname{Eq}^{12,B}_D(\mathcal P_W,\mathcal P_{W'})
+ \xrightarrow{\ \sim\ }
+ \operatorname{Isom}^{\mathrm{gr}}_{D,x_0}(R_W,R_{W'})
+\]
+がある。対応する二つの標識付き射の間の二同型は一意である。
+この比較は合成、任意のNoether基底変換、fppf降下に両立する。
+原始CY類を固定した射は、復元スカラーが$t=1$の射に対応する。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:marked-twelve-flag-reconstruction}の関手的構成により、
+十二$B$標識付き射は最初の四十二切断加群と隣接射を保存する。
+従って定理\ref{thm:marked-finite-morita-rigidity}から座標同型を得る。
+
+逆に、$x_0=w$を固定する次数付き環同型$\theta:R_W\to R_{W'}$を取る。
+この同型の引戻しをwindowで移した同値$F_\theta$が十二$B$標識を保つことを示す。
+$w=0$に制限した同型は
+\[
+ \theta_0:R_0\longrightarrow R_0,\qquad
+ (x,y,z)\longmapsto(t^6x,t^{14}y,t^{21}z)
+\]
+である。任意の次数付き$R_0$加群$N$に対し、自然な同型
+\[
+ N\otimes_{R_0,\theta_0}R_0\xrightarrow{\sim}N,
+ \qquad n\otimes a\longmapsto t^{\deg n}na
+\]
+がある。これは斉次$n$について定め、全ての次数零の加群射と可換する。
+内部次数を保つ複体とそのTate安定化にも同じ同型を適用できる。
+$w$を固定する同型の下で、restriction of scalarsと環同型による移送は自然に可換する。
+補題\ref{lem:marked-twelve-hom-all-bases}と
+補題\ref{lem:marked-boundary-module-image}により、
+十二対象は$R_0$上の$Q_{ij}$をrestrictionして安定化したものであり、
+$B_D$の矢も次数零の商写像から来る。
+従って上の同型は$F_\theta(S_{ij})\simeq S'_{ij}$を与え、全$B_D$射を保つ。
+相対windowの切断・Tate安定化・sheafificationは次数付き環同型に自然なので、
+この比較はwindowの両側で有効である。これで全射性が従う。
+既存の座標群のdg持上げ\ref{prop:ams-strict-integral-coordinate-lift}とも
+同じ座標変換を実現する。
+
+座標同型が同じ二つの標識付き射$(F,\eta)$、$(F',\eta')$を考える。
+有限標識の剛性によって、まず自然同型$\alpha:F\simeq F'$を得る。
+各十二対象で$\eta'_{ij}\alpha_{S_{ij}}\eta_{ij}^{-1}$は
+$\operatorname{End}(S'_{ij})=D$の単元である。
+この十二個の単元は全$B_D$矢と可換する。
+各矢は自由階数一のHomの基底で、矩形グラフは連結なので、単元は全て同じ$a$である。
+$\alpha$を$a^{-1}$倍すれば全標識の比較と可換する。
+任意の二つの自然同型の差は共通スカラーだけなので、標識に可換するものは一意である。
+同じ$F$に対する比較同型の選択も二同型類を変えない。
+全構成は基底変換に両立し、指定標識に可換する二同型の一意性から、
+合成とfppf重なり上のcocycleも保存される。
+CY類の条件は系\ref{cor:marked-morita-cy-scalar}による。
+\end{proof}
+
+\paragraph{内在的な十二$B$標識付きモジュライ.}
+まずaffineなNoether基底$\operatorname{Spec}D$上で、補助問題を次のように定義する。
+対象は、基底に線型なsmooth proper・idempotent complete dg/安定圏$\mathcal P$に、
+十二生成対象$S_{ij}$、冪等元・単位を保つ$H^0\operatorname{End}(\bigoplus S_{ij})\simeq B_D$、
+非退化なproper/right CY類
+\[
+ \vartheta:\operatorname{HH}_D(\mathcal P)_{hS^1}\longrightarrow D[-2]
+\]
+を指定したものとする。
+十二対象間の導来Homは次数零・二だけにcohomologyを持ち、各cohomologyは有限射影で、
+任意のNoether基底変換に両立することを要求する。
+生成とは、十二対象の厚い閉包が$\mathcal P$全体となることを意味する。
+射・二同型は直前の定義を用い、射には指定CY類の保存を要求する。
+CY保存のhomotopy自体を追加の標識にはしない。
+CY類の非退化性は次数二のHomを次数零のHomの双対として同定するので、
+そのbinary積の規格化もこの標識から定まる。
+
+標識付き射の二同型類を射とする古典的groupoidを取り、
+これをfppf stack化したものを$\mathscr C_B^{\mathrm{fr}}$とする。
+CY直線版$\mathscr C_B^{\mathrm{line}}$は、CY標構の単元倍による
+$\mathbf G_m$商を取り、fppf stack化して定義する。
+これらの定義は既知の係数族の像を使っていない。
+一般基底の点を単なる軌道集合で代用せず、標識対象と標構の降下データを含める。
+stackの代数性、局所有限表示、内在的対象の分類は、ここでは主張しない。
+
+\begin{corollary}[十二標識付き圏モジュライへの完全忠実な射]
+\label{cor:marked-twelve-moduli-fully-faithful}
+$S_{\mathrm{sm}}=D(F_{504})$上の既存係数族は、自然な完全忠実な射
+\[
+ [S_{\mathrm{sm}}/(\mathbf G\rtimes\mathbf G_m)]
+       \longrightarrow\mathscr C_B^{\mathrm{line}},
+ \qquad
+ [S_{\mathrm{sm}}/\mathbf G]
+       \longrightarrow\mathscr C_B^{\mathrm{fr}}
+\]
+を定める。基底はNoether fppf siteとする。
+標構を忘れる正方形は$2$-cartesianである。
+\end{corollary}
+\begin{proof}
+相対perfect window、平滑開集合上のsmoothness、原始right CY類の構成と、
+補題\ref{lem:marked-twelve-hom-all-bases}により係数族は上の対象条件を満たす。
+座標同型の引戻しと前定理の十二対象上の比較は合成に自然である。
+$w=0$での比較は次数付きスカラー$t^{\deg n}$によるもので、
+積に関するcocycleをそのまま満たす。
+従って係数族は三角座標群とその重みトーラス拡大に降下する。
+CY類の移送characterは系\ref{cor:marked-morita-cy-scalar}の通りであり、
+標構を固定する部分群は正確に$\mathbf G$である。
+
+商スタックの対象をfppf局所で係数族として自明化する。
+局所的な射と二同型は前定理で座標同型と一意に比較され、
+その比較は重なり上のcocycleに両立するので降下する。
+これが二つの射の完全忠実性である。
+最後に、正係数作用の規約ではCY直線のcharacterが商
+$(\mathbf G\rtimes\mathbf G_m)/\mathbf G\simeq\mathbf G_m$
+の恒等指標である。
+その直線の標構を与えることは、対応するtorsorを$\mathbf G$へreductionすることに等しい。
+従って標構忘却の正方形は$2$-cartesianである。
+\end{proof}
+
+\begin{remark}[達成範囲と残る本質的全射性]
+十二$B$標識からの有限flagの構成、既存係数族間のMorita射の復元と核の消滅、
+原始CY類の規格化、これらのfppf降下は上の定理で比較できた。
+幾何側の定理\ref{thm:marked-k3-full-faithfulness}と合わせると、
+係数商が定める二つの完全忠実な像は同じスタックを与える。
+残る核心は、上で内在的に定義した圏側の全対象が係数族から来ること、
+および幾何側の像を全体的に特徴付けることである。
+これらの本質的全射性や像の開性を、定義によって自明化してはいない。
+四十二対象は全圏同値の保存条件として十分であり、その最小性は主張しない。
+通常Homだけの四十三という下限とも区別する。
+また、上の古典的モジュライの完全忠実性は、
+非切断のderived moduli全体の同値を意味しない。
+\end{remark}

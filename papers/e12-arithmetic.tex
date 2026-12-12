@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の整Hodge環と標数七の不変式}
-\author{}\date{2026年12月12日\quad v0.30}
+\author{}\date{2026年12月12日\quad v0.31}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -122,7 +122,12 @@ $n+2r\le84(N-1)$の成分だけを持つcyclic代表を選べる。
 Hodge標構の有無は、三角群とその重みトーラス拡大の違いに対応する。
 また四十三個の切断加群の通常Homと合成から座標環を復元し、
 この復元方式では四十三が最小であることを示す。
-十二標識からこの有限列を内在的に抽出することと、全圏同値の忠実性は残る。
+十二対象の次数零の道代数から境界対象を構成し、普遍拡大によって全正切断加群列を復元する。
+さらに四十二連続窓からKoszul立方体で全twistへ延長し、次数付き加群圏のlocalizationを用いて
+標識を保つMorita同値そのものを復元する。
+従って既存係数族の間では、十二標識付き同値の自然同型類と座標同型が一致し、
+原始CY標構を固定すると重み付きスカラーは消える。
+内在的な圏側の全対象についての本質的全射性は残る。
 strictly cyclic な整数最小模型、Hodge filtration・Gauss--Manin 接続の比較は残る。
 基本周期によるframe変更は全整数上で整であり、
 楕円境界への自然な制限は全重みで古典的な整数モジュラー形式を与える。
@@ -263,8 +268,19 @@ $[D(F_{504})/(\mathbf G\rtimes\mathbf G_m)]\to\mathscr P_{M,H_{30}}$
 四十三個の切断加群の通常Homと合成から全座標環を復元する。
 これは有限生成元・有限関係による復元の一般原理を本例の重み$1,6,14,21$と
 関係次数$42$へ具体化したものであり、通常Homの連続窓に関する最小性も示す。
-原始CY標構を保つ射、直線のみを保つ射、fppf降下を区別する一方、
-内在的な十二標識モジュライの本質的全射性や全圏同値の忠実性は未証明である。
+定理\ref{thm:marked-twelve-flag-reconstruction}では、十二対象と次数零の矩形道代数から
+係数に依存しない境界対象を作り、基底を選ばない普遍拡大によって全正twistを構成する。
+全係数の十二対象のHomは、Cartier埋込みの非分裂自己交差三角から直接計算する。
+定理\ref{thm:marked-finite-morita-rigidity}では、Koszul立方体による全twistへの延長と
+負次数Homの消滅を、導来Morita理論\cite[Theorem~7.2(1)]{ToenMorita}および
+次数付き加群圏のlocalizationへ組み合わせ、全Morita関手を復元する。
+これにより、既存係数族の間では十二標識付き同値からの座標復元の核は消える。
+原始CY標構を保つ射、直線のみを保つ射、fppf降下も比較できる。
+四十三の最小性は通常Homだけの入力に関するものであり、実際の全圏同値については
+四十二対象の保存で十分である。
+Cartier随伴、Koszul完全性、導来Morita理論という一般手法は既知であり、
+本稿ではこれらを本例の整数標識と固定した有限加群へ具体化する。
+内在的な十二標識モジュライの本質的全射性と幾何的像の全体的特徴付けは未証明である。
 strictly cyclicな整数最小模型、非形式の最小模型モジュライ分類、
 全整数族HMS、Hodge filtration・Gauss--Manin接続・原始Betti格子・Frobeniusの比較は未解決である。
 整数上の一般手法は既知のものを使っており、
@@ -3324,6 +3340,9 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/marked-boundary}
 \input{sections/marked-k3-moduli}
 \input{sections/marked-category-reconstruction}
+\input{sections/marked-twelve-flag}
+\input{sections/marked-koszul-extension}
+\input{sections/marked-morita-rigidity}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -16969,6 +16988,15 @@ Documenta Mathematica \textbf{3} (1998), 231--259.
 確認箇所：\S\S3.3--3.4, 4.1--4.2のmixed trace。
 本文の体上のscheme降下定理を整数stackへそのまま適用しない。
 
+\bibitem[To\"e07]{ToenMorita}
+Bertrand To\"en,
+\emph{The homotopy theory of dg-categories and derived Morita theory},
+arXiv:math/0408337v7 (2006).
+\url{https://arxiv.org/abs/math/0408337v7}.
+\url{https://www.math.univ-toulouse.fr/~btoen/mapdgcat.pdf}.
+確認箇所：p.~7の一般可換基礎環の規約、Theorem~7.2(1)の
+導来加群圏への制限・延長の普遍性。対象だけでなく自然変換も比較する。
+
 \bibitem[Kel06]{KellerDGCategories}
 Bernhard Keller,
 \emph{On differential graded categories},
@@ -16977,6 +17005,8 @@ European Mathematical Society, 2006, 151--190.
 \url{https://doi.org/10.4171/022-2/8}.
 \url{https://arxiv.org/abs/math/0601185}.
 確認箇所：\S2.1の任意可換基底、\S5.3とTheorem~5.2(a),(b)のmixed Morita不変性。
+標識関手の復元には\S4.3の射影Hom・分裂単位を持つ$A_\infty$関手模型と
+Theorem~4.6の直和を保つ関手のMorita表示を用いる。
 2021年7月24日付訂正も確認し、Lemma~3.10直後の逆命題は使用しない。
 \url{https://webusers.imj-prg.fr/~bernhard.keller/publ/KellerCorrDGCategories.pdf}.
 

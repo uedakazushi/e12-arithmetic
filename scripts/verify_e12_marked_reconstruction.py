@@ -2,7 +2,8 @@
 """Finite exact inputs for the marked-moduli reconstruction arguments.
 
 2026-12-12.  Checks integer intersection matrices, weighted monomial counts,
-and a dual-number example in characteristic three.  The modular ranks are
+a dual-number example in characteristic three, Koszul cubes, and the fixed
+boundary truncation modules.  The modular ranks are
 computed both by SymPy over GF(3) and by a separate integer-list elimination.
 These checks do not prove geometric reconstruction, relative ampleness,
 descent, or an equivalence of category moduli.
@@ -155,10 +156,120 @@ def check_characteristic_three():
     print("PASS: Lie ranks G=10, G+scalar=11, G+scalar+x^4=12 (two mod-3 methods)")
 
 
+
+def exterior_operators(number):
+    """Integer wedge/contraction matrices, with subsets in binary order."""
+    size = 1 << number
+    wedge, contract = [], []
+    for index in range(number):
+        e, iota = sp.zeros(size), sp.zeros(size)
+        for mask in range(size):
+            sign = (-1) ** ((mask & ((1 << index) - 1)).bit_count())
+            if mask & (1 << index):
+                iota[mask ^ (1 << index), mask] = sign
+            else:
+                e[mask | (1 << index), mask] = sign
+        wedge.append(e)
+        contract.append(iota)
+    return wedge, contract
+
+
+def check_koszul_cubes_and_shift():
+    weights = (1, 6, 14, 21)
+    subset_sums = [sum(weights[i] for i in range(4) if mask & (1 << i))
+                   for mask in range(16)]
+    require(sum(weights) == 42, "Koszul weight span")
+    require(min(subset_sums[:-1]) == 0 and max(subset_sums[:-1]) == 41,
+            "proper cube vertices lie in the preceding 42 twists")
+    require(min(subset_sums[1:]) == 1 and max(subset_sums[1:]) == 42,
+            "nonempty cube vertices lie in the following 42 twists")
+    e, iota = exterior_operators(4)
+    identity = sp.eye(16)
+    for i in range(4):
+        for j in range(4):
+            require(iota[i] * e[j] + e[j] * iota[i] == (identity if i == j else sp.zeros(16)),
+                    "integer Clifford relation")
+            require(iota[i] * iota[j] + iota[j] * iota[i] == sp.zeros(16),
+                    "Koszul differential squares to zero")
+    coordinates = sp.symbols("w x y z")
+    differential = sum((a * b for a, b in zip(coordinates, iota)), sp.zeros(16))
+    for j in range(4):
+        require(differential * e[j] + e[j] * differential == coordinates[j] * identity,
+                "local contraction of the Koszul cube")
+    x, y, z, w, v = sp.symbols("x y z w V")
+    odd_z = iota[2] - e[2]
+    require(odd_z * odd_z == -identity, "invertible odd z operator")
+    for a in range(1, 7):
+        for b in range(1, 3):
+            delta = (x**a * iota[0] - x**(7-a) * e[0]
+                     + y**b * iota[1] - y**(3-b) * e[1]
+                     + z * (iota[2] + e[2]) + w * iota[3] + v * e[3])
+            require(delta * odd_z + odd_z * delta == sp.zeros(16),
+                    "odd z operator anticommutes for all twelve MF")
+    print("PASS: 42-twist Koszul cubes and integer contractions; odd z shift for all twelve MF")
+
+
+def boundary_truncation_matrices(cutoff):
+    """The normal form in Z[x,y,z]/(z^2-y^3-x^7), with degree < cutoff."""
+    basis = sorted((a, b, c) for a in range(cutoff // 6 + 1)
+                   for b in range(cutoff // 14 + 1) for c in (0, 1)
+                   if 6*a + 14*b + 21*c < cutoff)
+    position = {term: index for index, term in enumerate(basis)}
+    matrices = []
+    for variable in range(3):
+        matrix = sp.zeros(len(basis))
+        for column, (a, b, c) in enumerate(basis):
+            if variable == 0:
+                terms = [(a+1, b, c)]
+            elif variable == 1:
+                terms = [(a, b+1, c)]
+            elif c == 0:
+                terms = [(a, b, 1)]
+            else:
+                terms = [(a, b+3, 0), (a+7, b, 0)]
+            for term in terms:
+                if term in position:
+                    matrix[position[term], column] += 1
+        matrices.append(matrix)
+    return basis, matrices
+
+
+def check_boundary_truncations():
+    x, y, z = sp.symbols("x y z")
+    largest = 0
+    for cutoff in range(1, 44):
+        basis, (xx, yy, zz) = boundary_truncation_matrices(cutoff)
+        size = len(basis)
+        zero, identity = sp.zeros(size), sp.eye(size)
+        largest = max(largest, size)
+        require(xx * yy == yy * xx and yy * zz == zz * yy and zz * xx == xx * zz,
+                "commuting boundary multiplication matrices")
+        require(zz**2 - yy**3 - xx**7 == zero, "integral boundary equation")
+        dimensions = [0] * cutoff
+        dimensions[0] = 1
+        for weight in (6, 14):
+            for degree in range(weight, cutoff):
+                dimensions[degree] += dimensions[degree-weight]
+        expected = sum(dimensions) + sum(dimensions[:max(0, cutoff-21)])
+        require(size == expected, "boundary truncation rank")
+        bx = -sum((x**(6-k) * xx**k for k in range(7)), zero)
+        by = -sum((y**(2-k) * yy**k for k in range(3)), zero)
+        bz = z * identity + zz
+        potential = ((x * identity - xx) * bx
+                     + (y * identity - yy) * by + (z * identity - zz) * bz)
+        require(potential.applyfunc(sp.expand) == (z**2-y**3-x**7) * identity,
+                "divided differences define the fixed Tate potential")
+    require(largest == 23 and len(boundary_truncation_matrices(43)[0]) == 23,
+            "maximum rank through cutoff 43")
+    print("PASS: all 43 integral boundary truncations, commuting actions and Tate identities; max rank 23")
+
+
 def main():
     check_boundary_intersections()
     check_monomial_counts()
     check_characteristic_three()
+    check_koszul_cubes_and_shift()
+    check_boundary_truncations()
     print("Finite checks only; geometric reconstruction and moduli equivalences require the proofs.")
 
 

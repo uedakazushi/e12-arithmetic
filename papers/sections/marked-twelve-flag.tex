@@ -1,0 +1,315 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{十二標識からの境界対象と切断加群列の内在的構成}
+\label{subsec:marked-twelve-flag}
+
+四十三対象による復元を十二対象の標識へ戻す。
+必要なのは、圏が十二対象によって生成されるという事実だけではない。
+本小節では、十二対象間の次数零の矩形道代数と、係数に依存しない
+perfect加群を用い、評価写像のfiberとして切断加群列を構成する。
+各指定対象は有限操作で得られ、全ての正整数の列について同じ構成が成立する。
+
+\paragraph{次数零の標識と全係数でのHom.}
+$B_{\mathbf Z}$を、対象$(i,j)$ ($1\le i\le6$, $1\le j\le2$)、
+矢$(i+1,j)\to(i,j)$と$(i,j+1)\to(i,j)$、および矩形の可換関係を持つ
+整数道代数とする。これは頂点の順序を逆にした
+$\mathbf Z[A_6]\otimes\mathbf Z[A_2]$である。
+
+\begin{lemma}[全係数における十二対象のHom]
+\label{lem:marked-twelve-hom-all-bases}
+任意Noether環$D$上の二十一係数族$W=W_0+wV$について、
+十二対象$S_{ij}=\mathcal S_{ij}$間の導来Homのcohomologyは
+次数零・二だけに集中する。次数零の全endomorphism代数は$B_D$であり、
+次数二はその$D$双対である。各成分は有限自由で、
+これらの同定は任意Noether基底変換に両立する。
+\end{lemma}
+\begin{proof}
+$R=D[w,x,y,z]/(W)$、$R_0=D[x,y,z]/(W_0)=R/(w)$とする。
+$w$は非零因子なので、restriction of scalars
+$i_*:\mathrm D^b(\mathrm{gr}R_0)\to\mathrm D^b(\mathrm{gr}R)$と
+その右随伴$i^!=\mathrm R\operatorname{Hom}_R(R_0,-)$は有界圏の間で定義される。
+前者は$R_0$の二項$R$自由分解によりperfect対象を保存し、
+後者も$i^!R=R_0(1)[-1]$によりperfect対象を保存する。
+従って随伴と単位・余単位はdg特異圏へ降りる。
+
+$Q_{ij}=D[x,y,z]/(x^i,y^j,z)$とする。
+源では$Q_{ij}$のTate安定化は三因子の$E_{ij}$であり、
+標的では$w$で殺される同じ加群のTate安定化が$S_{ij}$である。
+ここで正則列は源が$(x^i,y^j,z)$、標的が$(x^i,y^j,z,w)$である。
+外次数$q$、divided-power次数$s$、homological degree $m$は
+$q+2s=m$の関係を満たし、その項はfactorizationのdegree $-m$に一致する。
+この規約では余分なcohomological shiftはない。
+自然な商写像はKoszul生成元を$x$または$y$倍する写像に持ち上がり、
+divided-power生成元を保存するので、次数零の道代数の矢とも両立する。
+
+$Q=Q_{i'j'}$に対し、$i^!i_*Q$のcohomologyは次数零に$Q$、
+次数一に$Q(1)$である。従って$\mathrm D^b(\mathrm{gr}R_0)$に
+Postnikov三角
+\[
+ Q\longrightarrow i^!i_*Q\longrightarrow Q(1)[-1]\longrightarrow Q[1]
+\]
+があり、特異圏にも移る。
+自己交差の三角が分裂するとは仮定しない。
+これに$\mathrm R\operatorname{Hom}_{\mathrm D_{\mathrm{sg}}(R_0)}
+(Q_{ij},-)$を適用し、上の随伴を使う。
+補題\ref{lem:ams-central-mf-hom-lattices}によれば、最初の項は
+$B_D$の対応成分を次数零に持ち、最後の項は双対成分を次数二に持つ。
+従って中央の項は主張した次数零・二だけを持つ。
+次数零の同型は随伴の単位から来るので、積と指定した矢を保存する。
+
+$Q_{ij}$は$D$自由で、使用した二項分解、Koszul--Tate構成、
+源側Homの整数収縮は基底変換に両立する。
+基底変換はこれらの対象が属する有限$D$-Tor振幅の部分圏で行い、
+有界導来圏全体への任意の導来tensorを仮定しない。
+Postnikov三角の両端のHomは有限自由なcohomologyを持つperfect $D$複体である。
+従って三角の比較と二つの端の基底変換同型から、中央の項にも
+任意Noether基底変換の同型を得る。
+\end{proof}
+
+\paragraph{内在的な次数零の関手.}
+Noether環$D$上のproperなidempotent complete dg/安定圏$\mathcal P$に
+十二対象$S_{ij}$と、冪等元・単位を保つ同定
+\[
+ H^0\operatorname{End}_{\mathcal P}\Bigl(\bigoplus S_{ij}\Bigr)\simeq B_D
+\]
+を指定する。対象間の導来Homのcohomologyは次数零・二に集中し、
+各次数は有限射影$D$加群であると仮定する。
+前補題により、本稿の全係数族はこの条件を満たす。
+
+\begin{lemma}[次数零の標識からの自然な関手]
+\label{lem:marked-binary-induction}
+上のデータは自然な$D$線型完全関手
+\[
+ I_{\mathcal P}:\operatorname{Perf}(B_D)\longrightarrow\mathcal P
+\]
+を定める。頂点projectiveは$S_{ij}$へ、次数零の矢は指定された矢へ移る。
+構成は標識を保つMorita同値、可逆自然変換、基底変換に両立する。
+高次積の消滅や$I_{\mathcal P}$の完全忠実性は要求しない。
+\end{lemma}
+\begin{proof}
+$C=\operatorname{End}_{\mathcal P}(\bigoplus S_{ij})$のdg模型を取る。
+次数零をcycle、負次数をそのままとするsmart truncationはdg代数であり、
+\[
+ B_D\xleftarrow{\ \sim\ }\tau_{\le0}C\longrightarrow C
+\]
+という自然な図式がある。左の射が擬同型なのは負cohomologyの消滅による。
+この図式によるperfect加群の移送と、$\bigoplus S_{ij}$への評価を合成する。
+dg圏として同じ構成を行えば十二冪等元も保存される。
+対象間mapping spaceには正のhomotopy群がないので、
+次数零の矩形関係は高次の選択を要さずに持ち上がる。
+これにより模型変更、標識付き関手、二同型に対する自然性を得る。
+cohomologyの射影性から、基底変換後も同じ切断図式を用いることができる。
+perfect加群の有限cone・shift・直和因子への延長も基底変換に両立する。
+\end{proof}
+
+\paragraph{係数に依存しない境界加群.}
+\[
+ P_0=\mathbf Z[x,y,z],\qquad
+ R_0=P_0/(W_0),\qquad W_0=z^2-y^3-x^7
+\]
+とし、重みは$(6,14,21)$とする。
+$E_{ij}$は本稿の三因子のmatrix factorizationである。
+補題\ref{lem:ams-central-mf-hom-lattices}により、その三角閉包の
+idempotent completionは$\operatorname{Perf}(B_{\mathbf Z})$と同値である。
+この同値で頂点projectiveを$E_{ij}$へ対応させる。
+全matrix factorization圏への生成性はここでは要求しない。
+
+$r\ge2$について、負次数だけを残した有限加群
+\[
+ U_r=R_0(r)_{<0}:=R_0(r)/R_0(r)_{\ge0}
+\]
+を取る。$U_r$は、$6a+14b+21c<r$、$c=0,1$を満たす
+$x^ay^bz^c$を基底とする有限自由整数加群である。
+補題\ref{lem:ams-all-residue-twists}の三因子の議論により、
+基底加群$\mathbf Z(l)$の全grading shiftの安定化は
+$E_{ij}$の三角閉包に属する。
+$U_r$の有限な次数filtrationを使えば、その安定化も同じ閉包に入る。
+そこで$U_r[-1]$に対応する固定perfect加群を
+\begin{equation}\label{eq:marked-fixed-boundary-modules}
+ P_r^{\partial}\in\operatorname{Perf}(B_{\mathbf Z})
+\end{equation}
+と定める。これらは二十一係数の値を用いずに定義されている。
+
+安定化のshiftと有限入力を明示しておく。
+$U_r$上の$x,y,z$の乗法行列を$X_r,Y_r,Z_r$と書く。
+三行列は可換で、$Z_r^2-Y_r^3-X_r^7=0$である。
+作用差
+\[
+ a=(xI-X_r,\ yI-Y_r,\ zI-Z_r)
+\]
+と
+\[
+ b=\left(
+ -\sum_{k=0}^{6}x^{6-k}X_r^k,\
+ -\sum_{k=0}^{2}y^{2-k}Y_r^k,\
+ zI+Z_r\right)
+\]
+は$\sum a_\nu b_\nu=W_0I$を満たす。
+作用差のKoszul複体はmonicな逐次消去により$U_r$の$P_0$自由分解である。
+$R_0$へ移し、degree two・内部重み$42$のdivided-power変数を加えると、
+$U_r$のTate自由分解となる。
+そのhomological degree $m$の項は、$q+2s=m$を満たす
+外次数$q$とdivided-power次数$s$の和である。
+十分大きい$m$では、これは上の$a,b$のKoszul factorizationの
+cohomological degree $-m$の項とその微分にそのまま一致する。
+従ってこのfactorizationは$U_r$自身の安定化であり、
+式\eqref{eq:marked-fixed-boundary-modules}ではさらに正確に$[-1]$を取る。
+
+これは各$r$について有限の整数行列を用いる構成である。
+$2\le r\le43$では$U_r$の階数は高々$23$で、$r=43$で$23$となるため、
+三因子のfactorizationの全rankは高々$8\cdot23=184$である。
+perfect $B_{\mathbf Z}$加群への移送は上のtilting同値による。
+有限cone表示を一つ選んでも、その変更は同じperfect対象の同型を与える。
+全ての入力とTate構成は整数上にあり、任意Noether基底への導来基底変換で
+同じ$P_r^{\partial}\otimes_{\mathbf Z}^{\mathrm L}D$を与える。
+
+\begin{lemma}[境界加群の像と正確なshift]
+\label{lem:marked-boundary-module-image}
+$W=W_0+wV$を任意Noether環$D$上の二十一係数族の特殊化とする。
+$\mathcal P_W=\operatorname{Perf}\mathcal C(W)$とし、
+\[
+ C_r=I_{\mathcal P_W}
+       (P_r^{\partial}\otimes_{\mathbf Z}^{\mathrm L}D)
+       \qquad(r\ge2)
+\]
+とおく。このとき相対perfect windowの同値の下で
+\[
+ C_r\simeq i_*\mathcal O_{\mathcal Z}(r),
+ \qquad
+ i:\mathcal Z=V(w)\hookrightarrow\mathcal X_W
+\]
+となり、自然な三角
+\begin{equation}\label{eq:marked-boundary-extension-triangle}
+ M_{r-1}\xrightarrow{\,w\,}M_r
+       \longrightarrow C_r\longrightarrow M_{r-1}[1]
+\end{equation}
+を持つ。また十二対象から作る二重fiber
+\begin{equation}\label{eq:marked-first-line-double-fibre}
+ L_1=
+ \operatorname{fib}\left(
+   \operatorname{fib}(S_{22}\to S_{12})
+       \longrightarrow
+   \operatorname{fib}(S_{21}\to S_{11})\right)
+\end{equation}
+は$M_1$に同型である。二重fiberの中の射は矩形の可換性から誘導される。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:marked-twelve-hom-all-bases}で使った
+restriction of scalarsは、$E_{ij}$を$S_{ij}$へ送り、
+次数零の矩形道代数の矢とも両立する。
+従って補題\ref{lem:marked-binary-induction}の自然性により、
+$\operatorname{Perf}(B_D)$からの関手$I_{\mathcal P_W}$と一致する。
+そのため$C_r$は、$U_r\otimes D$を$w$で殺される$R$加群とみなしたものの
+正確に$[-1]$だけshiftした安定化である。
+
+$T_r=R(r)_{<0}$とおけば、$r\ge2$に対して短完全列
+\[
+ 0\longrightarrow T_{r-1}\xrightarrow{\,w\,}T_r
+      \longrightarrow (R/(w))(r)_{<0}\longrightarrow0
+\]
+がある。特異圏で$M_j\simeq T_j[-1]$なので、
+これを$[-1]$だけshiftすると
+式\eqref{eq:marked-boundary-extension-triangle}を得る。
+windowでは最初の射は$w:\mathcal O(r-1)\to\mathcal O(r)$であり、
+そのconeは$i_*\mathcal O_{\mathcal Z}(r)$である。
+$r=1$では$M_0$を同じ方法で使えないので、この同定を適用しない。
+
+最初の対象は別に計算する。
+補題\ref{lem:ams-all-residue-twists}の一変数三角から
+$\operatorname{fib}(S_{2j}\to S_{1j})\simeq S_{1j}(-6)$、
+その二つを$y$方向にfiberすると
+$L_1\simeq S_{11}(-6-14)=S_{11}(-20)$を得る。
+$z$因子では$K(z^2,1)$が可縮なので、同じ三角により
+$S_{11}(-21)\simeq S_{11}[-1]$となる。
+これは微分と反可換で平方が$-1$の
+odd Clifford operator $\iota_z-\epsilon_z$によっても直接確認できる。
+他のexterior generatorと反可換なので、$V$が$z$に依存する場合も有効である。
+従って
+\[
+ L_1\simeq S_{11}(1)[-1]\simeq D(1)[-1]\simeq M_1.
+\]
+中央の同定は補題\ref{lem:ams-all-residue-twists}で
+Tate tailのdegreeを固定した安定化による。
+内部gradingのshiftとwindow上の直線束tensorを一般に同一視してはいない。
+\end{proof}
+
+\begin{theorem}[十二標識からの全正切断加群列]
+\label{thm:marked-twelve-flag-reconstruction}
+上で定義した十二対象と次数零の道代数の標識から、各$r\ge1$について
+有限操作で対象$L_r$と射$s_{r-1}:L_{r-1}\to L_r$を自然に構成できる。
+係数族$\mathcal P_W$では、この列は
+\[
+ (L_r,s_{r-1})\simeq(M_r,\ w:M_{r-1}\to M_r)
+ \qquad(r\ge2)
+\]
+に同型である。この同定は任意のNoether基底変換に両立する。
+特に、二つの係数族の間の十二対象と次数零の道代数の標識を保つ
+Morita同値は、全ての正切断加群と隣接射を保存する。
+\end{theorem}
+\begin{proof}
+$L_1$は式\eqref{eq:marked-first-line-double-fibre}で定める。
+一般の標識付きproper圏$\mathcal P$に対し、
+$C_r=I_{\mathcal P}(P_r^{\partial}\otimes^{\mathrm L}D)$とおき、
+帰納的に
+\begin{equation}\label{eq:marked-universal-extension-recursion}
+ \begin{split}
+ V_r&=\mathrm R\operatorname{Hom}_{\mathcal P}(C_r,L_{r-1}[1]),\\
+ L_r&=\operatorname{fib}
+       \bigl(C_r\otimes_D^{\mathrm L}V_r
+                  \xrightarrow{\ \mathrm{ev}\ }L_{r-1}[1]\bigr)
+ \end{split}
+\end{equation}
+と定める。proper性により$V_r$はperfect $D$複体である。
+fiberの三角を回転して得る$L_{r-1}\to L_r$を$s_{r-1}$とする。
+この構成は基底や拡大類の生成元を選ばない。
+関手$I_{\mathcal P}$、導来Hom、評価写像、有限fiberは
+標識付きMorita同値と可逆自然変換に自然である。
+
+係数族では前補題により帰納法の最初が成り立つ。
+$L_{r-1}\simeq M_{r-1}$と仮定する。
+式\eqref{eq:marked-boundary-extension-triangle}に
+$\mathrm R\operatorname{Hom}(-,M_{r-1})$を適用すると、
+$V_r$は
+\[
+ \mathrm R\operatorname{Hom}(M_r,M_{r-1})
+       \longrightarrow
+ \mathrm R\operatorname{Hom}(M_{r-1},M_{r-1})
+\]
+のconeである。
+補題\ref{lem:ams-rigid-truncations}により、左の複体は次数二だけに
+$\operatorname{Hom}_D(R_1,D)$を持ち、右は次数零・二に$D$を持つ。
+次数二の写像は$w:(R_W)_0=D\to(R_W)_1=Dw$の双対なので同型である。
+従って境界射で恒等写像を送る写像
+\[
+ D\xrightarrow{\ \sim\ }
+ \mathrm R\operatorname{Hom}(C_r,M_{r-1}[1])=V_r
+\]
+は擬同型である。その像は
+式\eqref{eq:marked-boundary-extension-triangle}の拡大類である。
+これを用いて評価写像を読むと、式\eqref{eq:marked-universal-extension-recursion}
+のfiberは正確に$M_r$となり、最初の射は$w$となる。
+よって帰納法が成立する。
+
+固定した$r$までに用いる$P_j^{\partial}$とfiberは有限個である。
+源の整数Tate構成、相対window、切断加群の導来Homは任意Noether基底変換に
+両立するので、各帰納段階の同定も基底変換に両立する。
+一般のproper圏で構成した列が切断加群と同じHom条件を満たすことまでは
+この定理の主張ではなく、その条件は内在的モジュライ問題で別に課せる。
+\end{proof}
+
+\begin{corollary}[十二標識付き同値からの座標復元]
+\label{cor:marked-twelve-coordinate-reconstruction}
+任意Noether基底上の二つの係数族の間の、十二対象と次数零の道代数の標識を
+保つMorita同値から、$w$を固定する次数付き座標環同型が自然に復元される。
+これは同値の自然同型類だけに依存し、合成と基底変換に両立する。
+\end{corollary}
+\begin{proof}
+前定理の列を$r=43$で切り、系\ref{cor:marked-finite-categorical-reconstruction}
+を適用する。
+\end{proof}
+
+本構成は、係数族の像を圏モジュライの定義に用いていない。
+固定された整数$B_{\mathbf Z}$加群と圏内の評価写像から列を定義し、
+既存の係数族でその列が標準的な切断加群となることを証明した。
+復元座標が恒等となる全圏同値の核は定理\ref{thm:marked-finite-morita-rigidity}、
+CY類の規格化は系\ref{cor:marked-morita-cy-scalar}で別に扱う。
+内在的な全対象が係数族から来ることは残る比較問題である。

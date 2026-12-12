@@ -1,0 +1,190 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{有限窓から全twistへのKoszul延長}
+\label{subsec:marked-koszul-extension}
+
+通常Homだけの有限圏と、全perfect圏上で定義されたMorita同値とは、
+復元に利用できる情報が異なる。
+ここでは全圏同値が有限極限・有限余極限を保つことを用い、
+四十二個の連続する直線束についての情報を全twistへ延長する。
+複体の項が生成することだけから、関手上の自然同型を推定するのではない。
+座標のKoszul立方体、そのaugmentation、負次数Homの消滅を同時に用いる。
+
+$D$をNoether可換環とし、
+$R_W=D[x_0,x,y,z]/(W)$と
+$\mathcal X_W=[(\operatorname{Spec}R_W\setminus V(x_0,x,y,z))/\mathbf G_m]$
+を既存の二十一係数族から定める。
+$L_n=\mathcal O_{\mathcal X_W}(n)$と書く。
+座標とその重みを
+\[
+ (u_1,u_2,u_3,u_4)=(x_0,x,y,z),\qquad
+ (w_1,w_2,w_3,w_4)=(1,6,14,21)
+\]
+と定める。
+Morita関手はidempotent completeな安定圏の完全関手として扱い、
+その通常Hom圏を取るときはhomotopy圏を意味する。
+
+\begin{lemma}[四座標のKoszul立方体]
+\label{lem:marked-koszul-cube}
+$I=\{1,2,3,4\}$とし、部分集合の包含を添字に持つ四次元立方体を
+\[
+ K_n(J)=L_{\,n-42+\sum_{\nu\in J}w_\nu}
+ \qquad(J\subset I)
+\]
+で定める。辺$J\to J\cup\{\nu\}$は$u_\nu$による乗法とする。
+この立方体の全余ファイバーは零であり、従って自然な同型
+\begin{equation}\label{eq:marked-koszul-limits}
+ \operatorname*{colim}_{J\subsetneq I}K_n(J)\simeq L_n,
+ \qquad
+ L_{n-42}\simeq
+ \operatorname*{lim}_{\varnothing\ne J\subset I}K_n(J)
+\end{equation}
+がある。ここで極限・余極限は安定圏内の導来極限・導来余極限である。
+これらの同型は各座標のaugmentation/coaugmentationを保ち、
+任意のNoether基底変換と両立する。
+\end{lemma}
+\begin{proof}
+全余ファイバーを四方向のconeとして順に計算すると、
+これは四座標のKoszul複体を、全体のshiftを除いて与える。
+$\mathcal X_W$では四座標の共通零点がないので、
+いずれかの座標を可逆にした各標準開部分で、この複体は縮約可能である。
+従って全体で零である。
+全余ファイバーは、終点を除いた立方体の余極限から終点への射のconeでもあるから、
+第一の同型を得る。
+安定圏では四次元の全ファイバーは全余ファイバーの$[-4]$であり、
+始点から始点を除いた立方体の極限への射のfiberである。
+これにより第二の同型を得る。
+いずれも立方体の構造射から得られる同型なので、
+辺の射を含むaugmentation/coaugmentationを保つ。
+導来基底変換は完全関手であり、有限余極限と有限極限を保つ。
+各座標と各直線束も同じ式へ移るので、基底変換との両立が従う。
+\end{proof}
+
+\begin{proposition}[四十二連続窓からの自然同型の延長]
+\label{prop:marked-window-twist-extension}
+$F_0,F_1:\operatorname{Perf}(\mathcal X_W)\to\mathcal P$を
+$D$線型Morita同値とする。
+$a\le b$、$b-a+1\ge42$とし、
+$L_a,\ldots,L_b$の通常Hom圏上で指定された自然同型
+\[
+ \alpha_j:F_0(L_j)\xrightarrow{\sim}F_1(L_j)
+ \qquad(a\le j\le b)
+\]
+があるとする。
+この自然同型は、全ての$n\in\mathbf Z$にわたる$L_n$の通常Hom圏上の
+自然同型へ一意に延長する。
+延長は、Morita基底変換が定義される任意のNoether基底変換と両立する。
+ここでの結論は全twistの通常Hom圏上の自然同型であり、
+全perfect圏上への延長は別途証明する。
+\end{proposition}
+\begin{proof}
+\emph{有限図式のcoherence.}
+直線束は準連接層として次数零にあり、
+補題\ref{lem:ams-projective-cech-duality}からも
+\[
+ \operatorname{Hom}(L_i,L_j[q])=0\qquad(q<0)
+\]
+が分かる。
+安定圏のmapping spaceの正のhomotopy群は、これらの負次数Homである。
+従って全twistを対象とする充満部分$\infty$圏は、
+通常Hom圏のnerveと同値である。
+$F_1$の像、およびそれと同型な$F_0$の既知の像についても同じである。
+従って指定された通常の自然同型は、その範囲の立方体について
+coherentな自然同型として一意に読める。
+負次数Homの消滅を、正次数Extまで消えるという主張とは混同しない。
+
+\emph{右端を一つ延長する。}
+$n=b+1$とする。
+$J\subsetneq I$に対する$K_n(J)$の添字は$n-42$以上$n-1=b$以下であり、
+$b-a+1\ge42$により全て既知の区間$[a,b]$に入る。
+指定された自然同型をこのpunctured cubeへ制限し、
+$F_0,F_1$が有限余極限を保つことと
+式\eqref{eq:marked-koszul-limits}を用いると
+\[
+ \alpha_n:F_0(L_n)\xrightarrow{\sim}F_1(L_n)
+\]
+を得る。これは各$\nu$について
+$u_\nu:L_{n-w_\nu}\to L_n$と可換する。
+新しい対象への任意の通常射は$R_W$の斉次元であり、
+座標単項式の$D$線型結合で表せる。
+単項式の最後の因子を$u_\nu$とすれば、
+その射は既知の区間内の射と上記の終端の辺の合成となる。
+従って$\alpha_n$は、以前の全対象からの全ての通常射と可換する。
+逆向きの負重みのHomは零で、自己Homは$D$だから、
+拡大した区間の全通常Homに対して自然である。
+
+\emph{左端を一つ延長する。}
+$m=a-1$、$n=m+42$とする。
+空でない$J$について$K_n(J)$の添字は$m+1=a$以上$m+42=a+41$以下なので、
+既知の区間内にある。
+同じ議論で第二の極限の表示を使い、$\alpha_m$を得る。
+これは各$u_\nu:L_m\to L_{m+w_\nu}$と可換する。
+任意の単項式の最初の因子を使えば、
+新しい対象から以前の全対象への通常射との自然性が従う。
+上下へ反復して全twistに延長する。
+
+\emph{一意性と基底変換.}
+右端の二つの延長を比べると、その差は$F_1(L_n)$の自己同型であり、
+完全忠実性からある$v\in D^\times$による乗法である。
+両方が$u_1=x_0:L_{n-1}\to L_n$と可換するなら
+$(v-1)x_0=0$となる。
+$\operatorname{Hom}(L_{n-1},L_n)=Dx_0$は自由階数一なので$v=1$である。
+左端にも同じ議論が成り立つ。
+従って全通常Hom圏上の延長は一意であり、左右を延長する順序にも依存しない。
+有限極限・有限余極限による構成と座標矢は基底変換で保たれる。
+基底変換後の一意性から、得られた自然同型も基底変換と両立する。
+\end{proof}
+
+\begin{corollary}[四十二対象を保つ全圏同値からの復元]
+\label{cor:marked-forty-two-categorical-reconstruction}
+$W,W'$をNoether可換環$D$上の二十一係数族とし、
+$D$線型Morita同値
+$F:\mathcal P_W\xrightarrow{\sim}\mathcal P_{W'}$が
+$M_i$を$M'_i$の同型類へ送るとする$(1\le i\le42)$。
+このとき$F(M_{43})\simeq M'_{43}$である。
+従って系\ref{cor:marked-finite-categorical-reconstruction}の
+座標環同型$\theta_F:R_W\simeq R_{W'}$は、
+四十二対象の同型類の保存だけを仮定して構成できる。
+これは$F$の自然同型類だけに依存し、合成とNoether基底変換に両立する。
+\end{corollary}
+\begin{proof}
+相対perfect windowを通じ、$F$を二つのweighted stackのperfect圏の同値と読む。
+$1\le i\le42$について対象同型を選び、
+定理\ref{thm:marked-finite-graded-reconstruction}の証明と同じく、
+隣接する$x_0$射を保つように単元で規格化する。
+重み$0,\ldots,41$の写像は開始点に依存せず、
+その範囲で積を保つ。
+重み$6,14,21$の生成元の像を持ち上げると、
+$P_D=D[x_0,x,y,z]$の三角自己同型$\Phi$を得る。
+先頭係数$a,b,c$が単元であることは、
+定理\ref{thm:marked-finite-graded-reconstruction}の証明中の
+自由階数一の逐次商の議論だけで従う。
+この段階では、まだ$\Phi(W)$が$(W')$に入るとは主張しない。
+
+$K_{43}$の終点を除いた立方体の全対象は$L_1,\ldots,L_{42}$である。
+選んだ対象同型の下で、その$F$による像は、
+$\mathcal X_{W'}$上の同じ直線束に、
+辺の射として$\Phi(x_0),\Phi(x),\Phi(y),\Phi(z)$を使ったpunctured cubeとなる。
+これらの四つの斉次元は共通零点を持たない。
+実際、$\Phi$は次数付き多項式環の自己同型なので、
+四元が生成するイデアルは$(x_0,x,y,z)$そのものである。
+従ってこの四元のKoszul立方体も全余ファイバーが零であり、
+その終点を除いた余極限は$L'_{43}$である。
+$F$が有限余極限を保つことから$F(L_{43})\simeq L'_{43}$を得る。
+特に終端の$x_0$射も保存する同型を選べる。
+
+これで四十三対象の仮定が満たされるので、
+系\ref{cor:marked-finite-categorical-reconstruction}を適用する。
+得られる$\theta_F$の重み$6,14,21$の像は最初の$\Phi$と同じであり、
+次数$42$の関係から$\Phi(W)=c^2W'$が従う。
+選択独立性・合成・基底変換は同系の一意性による。
+\end{proof}
+
+\begin{remark}[通常Homの下限との関係]
+命題\ref{prop:marked-window-length-sharp}の四十三という最小性は、
+有限な通常Hom圏だけを入力にした復元の主張である。
+系\ref{cor:marked-forty-two-categorical-reconstruction}は、
+全perfect圏上で既に定義されたMorita同値と、
+その有限余極限の保存を追加で用いている。
+従って二つの主張は両立する。
+四十二が全圏同値の標識保存条件として最小であるとは主張しない。
+\end{remark}

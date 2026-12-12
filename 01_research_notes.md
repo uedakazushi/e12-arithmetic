@@ -1,37 +1,53 @@
 # 現行研究ノート
 
-2026-12-12 / v0.30
+2026-12-12 / v0.31
 
 
 ## 標識付きモジュライ比較の定式化と着手点
 
-第一目標は標識付き圏と標識付き K3 のモジュライの整数上の比較、第二目標は整数係数の族としての HMS である。本節は、本文に証明を置いた幾何的完全忠実性・有限 Hom 復元と、残る圏側の定義・証明課題を整理する。これらの入力を内在的な圏モジュライ全体の同値として扱わない。作業の優先順位は `00_research_plan.md`、Cloud Codex の環境手順は `CODEX.md` を正本とする。
+第一目標は標識付き圏と標識付き K3 のモジュライの整数上の比較、第二目標は整数係数の族としての HMS である。本節は、幾何的完全忠実性、十二標識からの全正切断加群列、既存係数族間の Morita 射の完全な復元と、残る内在的本質的全射性を整理する。係数族間の射の分類と、内在的な圏モジュライの全対象の分類は別である。優先順位は `00_research_plan.md`、Cloud Codex の環境手順は `CODEX.md` を正本とする。
 
-### M1・M3：有限 flag の定義と残る圏側の核
+### M1・M3：十二標識と全Morita射の復元
 
-普遍21係数空間を $S=\operatorname{Spec}\mathbf Z[\mathbf a]$、十次元の三角群を $G$、$H=G\rtimes\mathbf G_m$、$S_{\rm sm}=D(F_{504})$ とする。幾何側の係数商 $[S_{\rm sm}/H]$ と標構付きの $[S_{\rm sm}/G]$ は下の M2 で完全忠実に比較できた。商は torsor と降下データを含む fppf 商スタックであり、一般基底の点を単なる軌道集合で代用しない。
+普遍21係数空間を $S=\operatorname{Spec}\mathbf Z[\mathbf a]$、十次元三角群を $G$、$H=G\rtimes\mathbf G_m$、$S_{\rm sm}=D(F_{504})$ とする。幾何側の商 $[S_{\rm sm}/H]$ と標構付きの $[S_{\rm sm}/G]$ は M2 で完全忠実に比較できた。一般基底の商は torsor と降下データを含む fppf 商スタックであり、単なる軌道集合で代用しない。
 
-圏側の目標は、十二対象・冪等元・単位・binary 積を内在的に標識することである。$B_{\mathbf Z}=\mathbf Z[A_6]\otimes\mathbf Z[A_2]$、$\mathcal A_{\mathbf Z}=B_{\mathbf Z}\oplus B_{\mathbf Z}^{\vee}[-2]$ は既存本文の規約で、$\mathbf Z[A_n]$ は一方向に向きを付けた Dynkin quiver の道代数である。対象の個数や数値的 $K$ 類だけから同値の剛性を結論しない。
+圏側では十二対象・冪等元・単位・次数零の binary 積を標識する。$B_{\mathbf Z}=\mathbf Z[A_6]\otimes\mathbf Z[A_2]$ は矩形道代数、$\mathcal A_{\mathbf Z}=B_{\mathbf Z}\oplus B_{\mathbf Z}^{\vee}[-2]$ は既存本文の規約である。$\mathbf Z[A_n]$ は一方向に向きを付けた Dynkin quiver の道代数で、本文の $S_{ij}$ では矢が $(i+1,j)\to(i,j)$、$(i,j+1)\to(i,j)$ となる。対象の個数や数値的 $K$ 類だけを標識する問題とは区別する。
 
-本文 subsec:marked-finite-reconstruction で、四十三対象の有限 flag による**補助的な内在的標識問題**を定義した。係数族の像を用いた定義ではないが、その全対象を分類したわけではなく、十二標識だけの問題との同値も未証明である。
-
-| データ | 補助問題の定義と未解決点 |
+| データ | 内在的な標識と現在の射程 |
 | --- | --- |
-| 圏と flag | $D$ 線型 proper・idempotent complete な dg/安定圏、$Q_1,\ldots,Q_{43}$ と射 $s_i:Q_i\to Q_{i+1}$。最初の42対象が厚い閉包で生成。導来 Hom の cohomology は次数0・2にあり有限射影、$\operatorname{End}(Q_i)=D$、$\operatorname{Hom}(Q_i,Q_{i+1})=Ds_i$。平滑 K3 比較では相対 smoothness も要求 |
-| 射と二同型 | Morita 同値 $F$ と比較同型 $\eta_i:F(Q_i)\simeq Q'_i$ で隣接射と可換するもの。二同型は全比較同型と可換する可逆自然変換。古典的射はその同型類。共通のスカラーによる表示変更を新しい慣性にしない |
-| 十二標識との関係 | 十二対象と binary 積の標識は別途加える。十二標識から flag を作る有限 cone・shift・直和因子の構成と、その選択独立性は未証明 |
-| CY 標構と直線 | 非退化な proper/right 射の類 $\operatorname{HH}_D(\mathcal P)_{hS^1}\to D[-2]$ を指定し保存を要求。保存 homotopy 自体は追加しない。直線版は標構の単元倍による商として区別 |
-| 基底変換と降下 | 導来 Hom の任意 Noether 基底変換との両立を対象条件に含め、古典的 groupoid を fppf stack 化する。代数性・局所有限表示、十二標識への忘却の fiber は未確定 |
+| 圏と十二標識 | $D$ 線型 proper・idempotent complete な dg/安定圏と生成対象 $S_{ij}$、次数零の道代数 $B_D$ の標識。導来 Hom は次数0・2に集中し各 cohomology は有限射影。平滑 K3 比較では相対 smoothness も要求 |
+| 射と二同型 | Morita 同値 $F$ と十二対象の比較同型で、指定 $B_D$ の矢と可換するもの。二同型は比較同型と可換する可逆自然変換。古典的射は二同型による同型類 |
+| 内在的な列 | 固定 perfect $B_{\mathbf Z}$ 加群と圏内の評価写像から全正列 $(L_r,s_{r-1})$ を構成済み。係数族では $(M_r,w)$ と一致。抽象的な全対象で同じ Hom・積・生成条件が成立するかは本質的全射性の課題 |
+| CY 標構と直線 | 非退化な proper/right 射の類 $\operatorname{HH}_D(\mathcal P)_{hS^1}\to D[-2]$ を指定。保存 homotopy は追加しない。既存係数族間では原始類の保存が復元スカラー $t=1$ と一致。直線版では重み付きスカラーが残る |
+| 基底変換と降下 | 任意 Noether 基底変換との両立を用い、古典的 groupoid を fppf stack 化する。既存係数族の像上の射と二同型の降下は証明済み。内在的対象の局所的本質的全射性、代数性・局所有限表示は未完 |
 
-既存係数族では $M_j=R_W(j)_{\ge0}$ に対応する対象と $x_0$ 乗法を使う。$M_1,\ldots,M_{42}$ は全圏を生成し、通常 Hom は $\operatorname{Hom}(M_i,M_j)=(R_W)_{j-i}$、合成は乗法である。この入力は全 Noether 基底の truncation/window の証明による。中央 Artin 問題の Ext の剛直性だけから、一般の十二標識付き同値がこの列を保存すると推定しない。
+**全係数の Hom と $B$ 関手。** $R_0=R_W/(w)$ の Cartier restriction と右随伴は perfect 対象を保存して特異圏へ降りる。安定化前の有限加群 $Q$ の非分裂 Postnikov 三角 $Q\to i^!i_*Q\to Q(1)[-1]$ と三因子の Hom 計算から、十二対象の Hom は全係数で次数0の $B_D$ と次数2の双対だけとなる。自己交差の分裂は使わない。$B_D\leftarrow\tau_{\le0}\operatorname{End}(\bigoplus S_{ij})\to\operatorname{End}(\bigoplus S_{ij})$ から、自然な完全関手 $I_{\mathcal P}:\operatorname{Perf}B_D\to\mathcal P$ を得る。証明は lem:marked-twelve-hom-all-bases、lem:marked-binary-induction。
 
-**四十三窓の復元。** 通常 Hom 圏 $\mathcal H_{43}(W)$ の対象番号を保つ同型は、隣接 Hom の単元を対象上の単元で規格化して全 $x_0$ 矢を固定できる。$x_0$ の非零因子性から各重みの写像は開始対象に依存せず、重み42までの積を保つ。生成元の重み1,6,14,21と関係の重み42を復元でき、次数付き座標環同型へ一意に延長する。規格化の差は共通スカラーで、通常 Hom 上の写像は変わらない。任意可換環上の証明は thm:marked-finite-graded-reconstruction。
+**十二標識から全正列への構成。** 固定整数境界環 $R_0=\mathbf Z[x,y,z]/(z^2-y^3-x^7)$ について、$U_r=R_0(r)/R_0(r)_{\ge0}$ の安定化 $U_r[-1]$ を、三因子の tilting 同値で固定 perfect 加群 $P_r^\partial$ へ移す。三乗法行列と作用差の Koszul–Tate 分解が有限整数入力である。$2\le r\le43$ の加群階数は最大23、三因子 MF の全 rank は最大184。$C_r=I_{\mathcal P}(P_r^\partial)$ は係数族で $i_*\mathcal O_{V(w)}(r)$ に対応する。
 
-**最小性の限定。** $N\le42$ では $\mathcal H_N(W)$ の全 Hom と合成の重みは41以下で、関係 $W$ は現れない。$\mathbf Q$ 上の $W_0=z^2-y^3-x^7$ と $W_1=W_0+x_0^{42}$ は $x_0=1$ の特異性が異なる。よって43は「連続する切断加群の通常 Hom と合成だけ」という方式で最小である（prop:marked-window-length-sharp）。十二対象の全 $A_\infty$ 構造や、四十二対象の導来 Hom・高次積についての下限ではない。
+最初の対象は四対象の二重 fiber で、正確な shift は $L_1\simeq S_{11}(-20)\simeq S_{11}(1)[-1]\simeq M_1$ である。以後、
+\[
+V_r=\mathrm R\operatorname{Hom}(C_r,L_{r-1}[1]),\qquad
+L_r=\operatorname{fib}\bigl(C_r\otimes_D^{\mathrm L}V_r\xrightarrow{\mathrm{ev}}L_{r-1}[1]\bigr)
+\]
+と定める。係数族では $V_r\simeq D$ で、恒等写像の境界像が $M_{r-1}\xrightarrow w M_r\to C_r$ の拡大類の生成元となる。従って全 $r>0$ で $L_r\simeq M_r$、隣接射も $w$ である。中央 Artin の剛直性からの推定ではなく、全係数・任意 Noether 基底での普遍拡大の構成である。証明は thm:marked-twelve-flag-reconstruction、座標復元への適用は cor:marked-twelve-coordinate-reconstruction。
 
-各 $M_i$ を指定された $M'_i$ の同型類へ送る全圏 Morita 同値 $F$ からは、自然同型類だけに依存する座標同型 $\theta_F$ を得る。これは対象比較の選択によらず、合成と基底変換に両立する（cor:marked-finite-categorical-reconstruction）。しかし、$\theta_F=\mathrm{id}$ となる全圏同値が恒等関手と自然同型かは未証明である。通常 Hom 上の恒等性から高次 dg/$A_\infty$ データの恒等性を結論しない。通常 Hom から残る重み付きスカラーと、任意の Morita 同値による原始 CY 類の移送の関係も未完である。
+**四十三の通常 Hom 窓と四十二の Morita 窓。** $\mathcal H_{43}(W)$ では、隣接射の規格化と $w$ の非零因子性により、開始対象に依存しない重み42までの積を得る。生成元の重み1,6,14,21と関係の重み42を復元できる（thm:marked-finite-graded-reconstruction）。$N\le42$ の通常 Hom と合成には重み41以下しか現れず、全係数を検出できない。$\mathbf Q$ 上の $W_0$ と $W_0+w^{42}$ の例を含む限定的最小性は prop:marked-window-length-sharp。
 
-**次の具体的課題：** 十二標識から有限 flag を作る既存の Tate/truncation の手順を有限な対象・射の構成へ書き直し、選択変更に対する比較同型と基底変換を確認する。続いて $\bigoplus Q_i$ の導来 endomorphism 模型または同値を表す双加群を使い、flag を保ち $\theta_F=\mathrm{id}$ となる復元の核を調べる。幾何側の格子標識から flag を構成すること、flag 忘却の fiber・降下も残る。MF の内部次数シフトと window 上の $\mathcal O(1)$ tensor を同一視せず、移した実際の polarization 関手を指定する。
+全圏上の Morita 同値では四座標の Koszul 立方体の有限極限・余極限を使えるので、四十二個の連続 twist 上の自然同型を上下に全 twist へ延長できる。辺の augmentation/coaugmentation と負 Ext の消滅により coherence と一意性を確認する（prop:marked-window-twist-extension）。42対象を保存する Morita 同値からも座標同型を復元できる（cor:marked-forty-two-categorical-reconstruction）。**42の最小性は未主張**で、43の通常 Hom 最小性と矛盾しない。
+
+**全関手の復元と二同型。** 全 twist の通常 Hom 圏を次数付き自由加群 $R_W(n)$ の圏と同定し、負 Ext 消滅によって自然変換を coherent に持ち上げる。導来加群圏の自由余完備化と sheafification の導来 localization を通じ、全 perfect 圏上の関手を復元する（prop:marked-all-twist-morita-rigidity）。従って42対象を保存する同値の自然同型類は $w$ 固定の次数付き座標同型と全単射で、核は零である（thm:marked-finite-morita-rigidity）。通常 Hom 上の恒等性だけから高次関手の恒等性を推論していない。十二標識からの列の構成と合わせた全比較は thm:marked-twelve-morita-full-faithfulness、内在的十二標識スタックへの完全忠実性は cor:marked-twelve-moduli-fully-faithful。
+
+関手の自然自己同型は共通スカラー $D^\times$ であり、一つの標識対象上の比較を固定すると曖昧さは消える。同じ復元座標を持つ標識付き射の間には一意の二同型があり、像上の射と二同型は fppf 降下に両立する（cor:marked-finite-flag-descent）。任意の内在的対象が局所的に係数族になるという本質的全射性は、射の降下からは従わない。
+
+**CY のスカラー。** 復元環同型 $\theta_F:R_W\to R_{W'}$ の先頭係数を $(t^6,t^{14},t^{21})$、原始汎関数を $\vartheta_W$ とすると、
+\[
+\vartheta_{W'}\circ\operatorname{HH}(F)=t\vartheta_W,
+\qquad F_*\vartheta_W=t^{-1}\vartheta_{W'}.
+\]
+従って原始 CY 類を固定する射はちょうど $t=1$、直線を保つ版は $H=G\rtimes\mathbf G_m$ に対応する（cor:marked-morita-cy-scalar）。幾何引戻しは $\mathcal X_{W'}\to\mathcal X_W$ の向きで、二形式の倍率は $t^{-1}$。正係数作用 $s$ とは $t=s^{-1}$ である。保存 homotopy を追加する高次問題とは区別する。
+
+**次の具体的課題：** 内在的な標識付き圏について、構成した列が係数族と同じ Hom・積・生成性を持つための必要十分条件を調べる。局所的最小 $A_\infty$ 模型の正重み Rees 化から、有限の21係数と実際の Morita 同値を回収する限定命題を優先する。基底条件・各 arity の有限性・非形式評価・選択独立性を明示し、既存係数族上の射の完全忠実性を降下の入力に使う。MF の内部次数シフトと window 上の $\mathcal O(1)$ tensor は、依然として自動的には同一視しない。
 
 ### M2：全平滑開集合の標識と幾何的完全忠実性
 
@@ -68,7 +84,7 @@ $f=z^2-y^3-y-x^7$、$f'=f+\epsilon x^4$ はともに平滑開集合に属する�
 
 ### M4：内在的本質的全射性と非形式化
 
-現行の thm:ams-artin-groupoid-equivalence と thm:ams-scaled-artin-groupoid は、$E_{12}$ 中心への還元・binary 積・十二冪等元・strict unit・指定 linear part を固定した中央形式近傍の同値である。中心は $F_{504}=0$ にあり、$S_{\rm sm}$ には属さない。この形式同値、全 Noether 基底の Perf 比較、幾何的完全忠実性、有限 flag の通常 Hom 復元を合成しても、内在的な圏側の全対象が係数族から来ることはまだ従わない。
+現行の thm:ams-artin-groupoid-equivalence と thm:ams-scaled-artin-groupoid は、$E_{12}$ 中心への還元・binary 積・十二冪等元・strict unit・指定 linear part を固定した中央形式近傍の同値である。中心は $F_{504}=0$ にあり、$S_{\rm sm}$ には属さない。十二標識からの全正列の構成、既存係数族間の全 Morita 射の完全忠実性、CY 比較と射の降下は証明できたが、内在的な圏側の全対象が局所的に係数族から来ることはまだ従わない。対象側の本質的全射性が第一目標の現在の核心である。
 
 M4 の候補は正重み/Rees による形式比較の非形式化である。`lem:ams-transfer-polynomial-weight` の固定 arity における多項式性を入力として、次を個別に証明する。
 
@@ -91,7 +107,7 @@ Hodge 理論は第一・第二目標の標識と規格化を精密化する入�
 
 ### 補助課題の再開先
 
-以下は第一・第二目標に必要な場合、または独立した公表単位を整える場合に再開する。現行の有効な証明・入力は保持し、これらの未解決性を理由に M1 を先延ばしにしない。
+以下は第一・第二目標に必要な場合、または独立した公表単位を整える場合に再開する。現行の有効な証明・入力は保持し、これらの未解決性を理由に内在的本質的全射性の課題を先延ばしにしない。
 
 | 課題 | 具体的な着手点・留保 | 本ノートの再開先 |
 | --- | --- | --- |
@@ -1074,7 +1090,7 @@ Elmer arXiv:1503.07797v3 Theorem1.4に記載されたAlmkvist–Fossumの対称�
 | 特殊ファイバー | $C/A=T_0(-6)\oplus T_0(-34)\oplus T_0(-38)$ は大域切断の差。Hasse 一元の添加や一つの圏の HH torsion としない。$7H^i=0$ の W 上の範囲は $1\le i\le7$。代数非分解商の49/343 torsionとは別 | 「Hasse非持上げとコホモロジー」「wild降下と解消scheme」 |
 | 商と慣性 | graded cone、$\mathbf G_m$ 商スタック、coarse Proj、解消 K3 を区別。$\operatorname{Proj}A=\operatorname{Proj}C$ は正規。p2 ordinary の定数 étale $C_2$ と $\mu_2$、orientation の $C_2$ を混同しない。p3 の $\mathrm{Ha}_3$ 局所持上げから全基底変換同型を推定しない | 「Cone、商stack、coarse Proj」「標数2・3：ordinary係数商と整Hodgeへの接続」 |
 | 標識付き幾何 | 全 D(F504) の原始 M・相対豊富 H_n・幾何的完全忠実性は証明済み。像の開性・全像分類は別。冪零な高次数 Weierstrass 同型は境界解消へ持ち上がらない場合がある。追加 RDP では H_nD=0 | 「M2：全平滑開集合の標識と幾何的完全忠実性」 |
-| 有限 flag の復元 | 43 は連続する通常 Hom 窓の限定的最小値。通常 Hom の完全比較と Morita 同値から座標への一方向復元を分ける。十二標識からの構成・復元の核・一般同値と CY scalar の比較は未完 | 「M1・M3：有限 flag の定義と残る圏側の核」 |
+| 十二標識と Morita 復元 | 十二 B 標識から全正列を構成し、既存係数族間の全 Morita 射と座標同型を完全比較。核は零、CY 固定は t=1。43 は通常 Hom 方式の最小値、42 は全圏 Morita の十分値で最小性未主張。内在的な対象の本質的全射性は別 | 「M1・M3：十二標識と全Morita射の復元」 |
 | 圏と基底変換 | Perf window は全 Dsg/Dbcoh・未解消 coarse の Perf の同定ではない。任意導来基底変換は有限 D-Tor 振幅・有界 D-flat Čech 模型で扱い、非有界 MF Hom の項別自由性だけから K-flat 性を推定しない | 「普遍21係数族のweighted stackとPerf window」 |
 | 整数 McKay | $\mu_2,\mu_3,\mu_7$ の chart は coarse の étale 射による Cartesian 引戻し。有限群の平均化や n の除算を使わない。full transform は普遍整域上で作って引き戻し、非被約基底で torsion 商/reflexive hull を取り直さない。相対生成束を通常の大域 tilting 束としない | 「全整数の境界McKayと全係数の相対Perf比較」 |
 | CY 構造 | 全係数の proper/right functional と $D(F_{504})$ 上の smooth/left class、指定類と全 cyclic 複体の基底変換を分ける。Serre trace は原始 $H^2(O)$ 生成元への値1。cover で現れる n 因子によって原始形式を除算しない | 「境界被覆の微分形式と整数の指数」「全係数族のproper/right cyclic functional」「平滑K3開集合の原始smooth/left CY構造」 |
@@ -1088,6 +1104,8 @@ Elmer arXiv:1503.07797v3 Theorem1.4に記載されたAlmkvist–Fossumの対称�
 | 再現と既知手法 | 必要な既存スクリプトを選ぶ。有限窓・全次数証明・生成側計算・独立再読込を分け、像の切断 GB を全 GB と呼ばない。1772有限 Čech 複体等の McKay 検算も大域同値の形式証明ではない。一般 trace/transfer/McKay/Hermite/Buchsbaum/q 展開の方法と本研究の具体的比較を分ける | 「検証と未実施事項」、README、`requirements-codex.txt` |
 
 ## 検証と未実施事項
+
+十二標識からの全正列、全係数の0/2 Hom、Koszul立方体による上下延長、全 twist からの Morita 関手の剛性、CY スカラーの証明を現行本文へ統合した。基底変換、安定化のshift、非分裂なCartier自己交差三角、coherent自然変換と導来localizationの射程を区別する。固定境界加群の乗法行列、Clifford演算、Koszul恒等式の有限検算は構造証明を支える入力であり、内在的本質的全射性や形式証明器の検証とは別である。実際の論理点検・検算・組版・保存の確認状態はREADMEを正本とする。
 
 切断加群、graded復元の選択独立性、homotopyの持上げとgroupoid比較、全Noether基底のPerf window・42直線束の生成、原始Serre trace、Gm作用と尺度の逆関係には独立の論理点検がある。全族right CY構造についても、局所supertrace、atlasのcoherent cone、基底変換、Serre非退化性との一致を点検した。整数強étale境界chart、全係数の境界解消、臨界代数の有限性・多項式表示と正規化、原始微分形式の指数も直接の論理点検を経た。tilting・Morita・right cyclic一意性の証明は主稿にあり、有限恒等式の検算、組版、保存とは別に扱う。これらは形式証明器による検証ではない。中心wild慣性の係数ideal・群法の有限検算と、既存cone・Tjurina検算は構造証明を支える別の確認であり、実行・組版・GitHub反映の成否はREADMEにまとめる。一般的なtrace・transfer・完全分解を新規性に数えず、具体的E12比較・全Artin分類・中心群の網羅的先行性確認は未完である。
 
