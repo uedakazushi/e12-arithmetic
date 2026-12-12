@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-12 / v0.27
+2026-12-12 / v0.28
 
 
 ## 研究上の価値と次に証明する命題
@@ -752,7 +752,7 @@ p=3,7について h_p(m)=m−1−2 floor(m/p)+1_(p|m)、rankはp|mならp−1、
 
 HH²の自由重みは4,10,12,16,18,22,24,28,30,36,42、2捩れは1,3,7,9,15,21、3捩れは2,8,14、7捩れは6。q≥m/21−1によりm≤63の式の検査で全HH²が尽くされる。HH¹_<0は整数上零。自由な十一重みにはHH³=Zもあり、他の負内部次数の整数HH³は零。任意基底環への二項模型の基底変換も有効だが、HH³そのものの単純tensorは全基底変換ではない。再現資産は `scripts/verify_e12_hh_sectors.py` と `certificates/ams_hh_sectors.json`。
 
-全係数接複体との一致はτ≤0(CC(A)_{<0}[2])との自然な整数擬同型として、切断加群による比較で証明した。HH¹=ker(d:C¹→C²)/dC⁰なので、homotopyを割る前のraw gauge stabilizerとは区別する。HH³非零から障害写像非零は導かないが、CC[2]のH¹が非零なので、滑らかな古典的係数商の非切断導来変形問題との同値は成立しない。古典的切断とhomotopy gauge groupoidの全Artin比較は成立した。導来的比較には追加の幾何的構造を指定する。全G⋊Gmの普遍strict dg作用、Gm同変な形式groupoid比較、weighted stackの普遍Perf window、原始dualizing/Serre直線に加え、全係数族のproper/right S¹不変functionalを構成した。strict cyclic最小模型、全CY liftsの一意性・分類、非形式最小A∞分類、coarse/K3解消への圏の比較、全整数族HMSは別の課題として残す。
+全係数接複体との一致はτ≤0(CC(A)_{<0}[2])との自然な整数擬同型として、切断加群による比較で証明した。HH¹=ker(d:C¹→C²)/dC⁰なので、homotopyを割る前のraw gauge stabilizerとは区別する。HH³非零から障害写像非零は導かないが、CC[2]のH¹が非零なので、滑らかな古典的係数商の非切断導来変形問題との同値は成立しない。古典的切断とhomotopy gauge groupoidの全Artin比較は成立した。導来的比較には追加の幾何的構造を指定する。全G⋊Gmの普遍strict dg作用、Gm同変な形式groupoid比較、weighted stackの普遍Perf window、原始dualizing/Serre直線に加え、全係数族のproper/right S¹不変functionalを構成した。全係数の境界解消とのPerf比較と原始right CY classの保存も得た。固定した原始Serre traceのright cyclic liftは一意である。strict cyclic最小模型、非形式最小A∞分類、内部特異点の追加解消、全整数族HMSは別の課題として残す。
 
 ### 切断加群の全Noether基底への拡張、自然接比較とArtin復元
 
@@ -784,6 +784,40 @@ MF側の生成ではT_1=D(1)を起点とし、T_jの部分加群(T_j)_(≥−j+1
 
 一般論の一次資料はHall–Rydh, *Perfect complexes on algebraic stacks*, Compositio Math.153 (2017),2318–2367, [DOI 10.1112/S0010437X17007394](https://doi.org/10.1112/S0010437X17007394), [arXiv:1405.1887v3](https://arxiv.org/abs/1405.1887v3), Lemma4.4・Remark4.6。適用条件である有限コホモロジー次元とcompact性は本例のČech複体で直接確認する。標数2,3,7でもGmの不変部分は次数零成分への完全な射影であり、μ_pのétale性を必要としない。coarse ProjではO(n)が一般に直線束にならないことにも注意する。
 
+### 全整数の境界McKayと全係数の相対Perf比較
+
+主稿 `thm:ams-boundary-resolution-morita` は、全21係数・任意Noether可換基底DでPerf X_W≃Perf Y_Wを与える。Y_Wはweighted coarse空間のA1/A2/A6境界だけを解消した模型で、有限部分の特異点は変更しない。従って既存の十二MFのPerf windowと合わせてPerf C(W)≃Perf Y_Wとなる。係数の冪零性、Dの正則性、2・3・7の可逆性は仮定しない。構造層を構造層へ送り、RΓ(O)の同定は共通のcoarse空間を通じた標準同定である。任意の導来基底変換に両立する。
+
+三境界の強いétale表示は `lem:ams-integral-boundary-quotient` にある。yz chartではm=z/y、v=z²/y³、xy chartではm=y/x²、v=y³/x⁷、xz chartではm=z/x³、v=z²/x⁷を取る。mの重みは7,2,3で、m=1のfppf切片に残るμ_nは二変数へ重み(1,−1)で作用する。残るvの偏微分は境界で1,−1,1となる。方程式自体が不変多項式なので、sliceとcoarseのCartesianなétale表示を得る。非étaleなμ_nの線形化やμ_n-torsorのsmoothnessは仮定しない。境界だけの解消は全係数上で存在し、三つの切断と残余切断を点爆発してG⋊Gm同変に構成する。
+
+局所入力 `lem:ams-integral-cyclic-tilting` は、ab=c^nのtoric解消でL_0=O,…,L_(n−1)を作り、RΓ(L_i^∨⊗L_j)=D[x,y]_(j−i)[0]を整数単項式のČech計算で示す。chartの区間上の付値の傾きは隣接する二整数なので単調となり、全高次コホモロジーが消える。生成性は整数上でVan den Berghの判定により確認し、一般Dへはaffine基底変換とcompact generatorの検出性で移す。非正則D上の大域次元を有限と仮定しない。cluster核は各chartでmonicな三関係を持つ階数nの自由代数で、character部分がL_jになる。
+
+大域化にはP=⊕_(j=0)^6 O(j)と代数層Acal=p_*End(P)を用いる。この添字はn=2,3,7の全characterを含む。普遍整域上でp_*O(j)のfull transformを取ると直線束Ltilde_jとなり、T=⊕Ltilde_jは同じAcalをendomorphism代数層に持つ。単位・余単位はcoarseのétale局所で判定できるため、相対Morita同値が貼り合わさる。非被約基底へ移った後にtorsion商やreflexive hullを取り直さず、普遍束と評価全射を引き戻す。
+
+Van den Bergh, *Three-dimensional flops and non-commutative rings*, [arXiv:math/0207170](https://arxiv.org/abs/math/0207170), §2・§3を一次本文で確認した。§2はschemeが明示なしにはk-schemeでないことを規約としており、§3.1の射はNoether scheme間のprojective射、Rf_*O=O、fiber次元高々一を仮定する。Proposition3.2.7・Corollary3.2.8の生成束判定と導来Moritaを本例に適用する。一般的なtilting/McKay法自体を新規性と数えず、本稿の整数単項式模型・全係数basechange・原始CY保存との比較を区別する。LiedtkeのTheorem7.1は体上の完全忠実性と左随伴を与えるが、今回の全整数・任意基底変換同値をその文言だけから導いていない。
+
+### 最大の平滑K3開集合と臨界判別因子
+
+普遍係数環をAとし、x0=1の方程式fに対しQ=A[x,y,z]/(f,fx,fy,fz)を取る。主稿 `prop:ams-maximal-smooth-open` と `prop:ams-critical-discriminant-normalization` により、Qは有限A代数で、同時に整数上の二十変数多項式環である。有限性は中心での明示表示
+
+\[
+Q/(21係数)Q=\mathbf Z[x,y,z]/(2z,3y^2,7x^6,x^7,y^3,z^2)
+\]
+
+と正重み帰納による。自由12方向と7捩れ2方向、3捩れ6方向、2捩れ12方向に分かれ、重み65以下の32単項式が全係数でA生成元になる。32を非次数付き最小生成数としない。`cor:ams-total-tjurina-bounds` は任意の係数の全affine Tjurina長さを、標数2/3/7/その他で24/18/14/12以下とする。中心z²−y³−x⁷で等号となる。Fを含むTjurina代数の主張であり、偏微分だけによるMilnor代数の全整数有限性ではない。
+
+多項式環の表示は、fxからa_(6,1)、fyからa_(4,0)、fzからa_(3,0)、最後にfからa_(6,0)を係数±1で消去して得る。従ってA→Qの核は高さ一の素イデアル(δcrit)で、δcritは原始既約多項式である。有理数体上でf=z²−y³−x⁷+7x+3y−8の臨界ファイバーは(1,1,0)の被約長さ一なので、有限射Spec Q→V(δcrit)は双有理であり、Qの正規性から正規化射となる。
+
+主稿 `cor:critical-discriminant-504` により、臨界因子の式は既存の原始不変式F504とδcrit=±F504で一致する。従って境界だけを解消したYが滑らかとなる最大開集合は正確にU_sm=D(F504)である。元のDisc14(Δ_W)≠0はこれより小さい。例えばZ[1/42]上のz²−y³−x⁷−1はaffine smoothであるが、楕円判別多項式−432(x⁷+1)²のDisc14は零となる。F504=0上で追加RDPを持つ係数の最小解消がK3となる可能性と、その同時解消は別問題であり、本定理は全K3 locusの分類ではない。
+
+Hashimoto–Ueda, *The ring of modular forms for the even unimodular lattice of signature (2,10)*, [arXiv:1406.0332v2](https://arxiv.org/abs/1406.0332v2), §6・Lemma6.1・式(6.7)を一次本文で確認した。複素短Weierstrass族ではDisc14(4f³+27g²)の因子を、追加A1を生む因子とRes(f,g)³に分け、後者の一般点は曲面が滑らかなtypeII fiberである。本稿ではこの既知の水平判別因子に、全Zの原始F504、臨界incidenceの多項式正規化、全小標数の平滑性判定を接続した。複素因子の存在や重み504そのものを新規性と数えない。
+
+### 境界被覆の微分形式と整数の指数
+
+主稿 `rem:ams-boundary-residue-index` と `rem:ams-mckay-form-normalization` の規約では、ab=c^nのcoarseの原始形式da∧dc/aをa=u^n,c=utへ引き戻すとn du∧dtとなる。μ7のsliceでは通常のprojective residueの引戻しも7 dw∧dx/(∂vΨ7)であり、μ2/μ3でも二・三の因子が現れる。標数がnを割ると通常のKähler微分の引戻しは零となり得るが、原始dualizing/Serre classの消失ではない。整数上でnを割ってcoverのdu∧dtに合わせず、coarseの原始dualizing module、toric解消、構造層のH²の共通規格化を通して比較する。
+
+`prop:ams-boundary-primitive-dualizing` により、全係数のYは相対Gorensteinであり、原始residue Ω_Yが相対双対化層を自明化する。η=da∧dc/aに対する比Ω/ηは、n=7,2,3のchartでそれぞれ(∂vΨ7)⁻¹、v³(∂vΨ2)⁻¹、−v²(∂vΨ3)⁻¹という整数単元である。toric座標ではη=dp_i∧dq_iなので例外曲線上でも生成元となる。これらの式と共通coarse上の双対性から、原始Čech生成元ξへのSerre traceの値一が保たれる。相対双対化層と指定した生成元は任意基底変換に両立する。
+
 ### 原始dualizing/Serre直線と形式traceの正規化
 
 主稿 `prop:ams-projective-primitive-trace` の規格化は、H²(X_W,O)の生成元ξ_Wが連結写像でH⁴_m(P(−42))の[(x0xyz)⁻¹]へ移ることと、∫ξ_W=1である。Ext¹_P(R,P(−42))=Rのadjunction生成元Ω_Wとの対も1となり、2,3,7,42の因子を含まない。全Homの対はR_nとHom_D(R_n,D)の評価対から始め、cone・shift・直和因子によって全Perfへ延ばす。これにより[2]がrelative Serre functorとなり、全Hom複体はD-perfectである。
@@ -802,17 +836,29 @@ MF側の生成ではT_1=D(1)を起点とし、T_jの部分加群(T_j)_(≥−j+1
 
 任意基底変換では、HHの導来Morita基底変換と自然比較 (Tot A_•)⊗^L_D D′→Tot(A_•⊗D′)を用いる。後者が同値となるのは、本例のRΓ(O)が有界D-flatな有限Čech模型を持つためであり、tensorと無限totalizationの一般的な交換則ではない。非有界MF Homの項別flat性をK-flat性と同一視しない。
 
-`prop:ams-cyclic-trace-character` により、全functionalがGでは不変、正係数作用sではθ_(s⋆W)∘HH(F_s)=s⁻¹θ_Wとなる。I_WはH²への値で一意に決まり、負次数のmapping cohomologyも零なので、この式はcohomology traceだけの等式ではない。形式最小模型のbinary traceはτと一致する。canonical classを固定した形式groupoidは `cor:ams-cyclic-framed-formal-comparison` でG-only比較へ戻る。指定したclassを保存する条件であり、保存homotopyを新たなデータに加える高次moduli問題や、全CY liftsの一意性とは区別する。
+`prop:ams-cyclic-trace-character` により、全functionalがGでは不変、正係数作用sではθ_(s⋆W)∘HH(F_s)=s⁻¹θ_Wとなる。I_WはH²への値で一意に決まり、負次数のmapping cohomologyも零なので、この式はcohomology traceだけの等式ではない。形式最小模型のbinary traceはτと一致する。canonical classを固定した形式groupoidは `cor:ams-cyclic-framed-formal-comparison` でG-only比較へ戻る。指定したclassを保存する条件であり、保存homotopyを新たなデータに加える高次moduli問題とは区別する。原始Serre traceを固定したright cyclic liftの一意性は、次の最高次数論証で別に示す。
 
 `cor:ams-finite-cyclic-artin` はm^N=0の正重みhomogeneous最小模型で、canonical functionalの有限support代表を与える。nをnormalized Hochschild bar length、rをordinary cyclic chains C_HH[u⁻¹]のu⁻ʳ指数（|u|=2）とすると、非零成分はn偶数、2r≤n、n+2r≤84(N−1)に限られる。従ってr≤21(N−1)であり、中央ではn=r=0のτだけが残る。semi-freeなcyclic模型のfiltration ℓ=n+2rと重みを用いた存在上界であり、任意の代表の自動打切り、最適上界、全higher係数の計算ではない。
 
-次に、strictly cyclicな最小A∞模型への整数strictificationをこの有限窓から調べる余地がある。最小非零重みと小標数のgauge補正を先に調べ、平均化・次数による除算が必要なら、その障害を抽出する。strongなproper/right構造は既にあるため、strict化をHodge比較の一律の前提にはしない。解消側へ移す核の構成とCY class保存、非形式A∞分類、smooth/left negative-cyclic class、Gauss–Manin、原始Betti格子、Frobeniusは未完である。
+次に、strictly cyclicな最小A∞模型への整数strictificationをこの有限窓から調べる余地がある。最小非零重みと小標数のgauge補正を先に調べ、平均化・次数による除算が必要なら、その障害を抽出する。strongなproper/right構造と境界解消へのCY保存比較に加え、下記のU_sm上のsmooth/left構造もあるため、strict化をHodge比較の一律の前提にはしない。次はU_sm上のGauss–Manin、原始Betti格子、Frobeniusとの比較を優先する。非形式A∞分類は未完である。
+
+`prop:ams-proper-surface-cyclic-uniqueness` は平坦固有scheme Y/Dのfiber次元が二以下ならHH_D(Perf Y)∈D^{≤2}、H²HH=H²(Y,O)を与える。局所Hochschild層は非正次数にあり、有限Čech模型と固有射のcohomological dimension二から最高次数を決める。滑らかさは不要で、下方向へ非有界なHHも許す。`lem:ams-top-cyclic-uniqueness` によりhomotopy orbitsの正のcellは上限を二以上下げるため、HH_(hS¹)→D[−2]の類はH²HHへの値で一意に決まり、mapping spaceもdiscreteである。無限積と基底変換の交換やHodge–de Rham退化を使わない。
+
+全係数の境界解消Morita同値はOをOへ送り、共通coarse上のRΓ(O)と原始生成元ξを保つ。構造層のendomorphismをHHのbar length零へ入れる射は最高次数で同型なので、`cor:ams-mckay-cyclic-preservation` により原始right cyclic classも保存される。従って原始Serre traceを固定したright CY liftは全係数で一意である。これは本圏とこの次数のfunctionalに対する主張で、一般のCY liftの一意性やstrict cyclic最小模型の一意性へ拡張しない。
 
 先行研究では、Keller, *On the cyclic homology of ringed spaces and schemes*, [arXiv:math/9802007v2](https://arxiv.org/abs/math/9802007v2), §4.2がperfect複体からsheafified mixed complexへのtraceを構成する。同節は体上のringed spaceを扱うので、整数stackへの同値として直接引用しない。Keller, *On differential graded categories*, ICM 2006, [author PDF](https://www.imj-prg.fr/wp-content/uploads/2020/prix/keller2006.pdf), §2.1・§5.3/Theorem5.2(a),(b)は任意可換基礎環上のmixed-complex/Morita不変性を与える。同論文の[2021訂正](https://webusers.imj-prg.fr/~bernhard.keller/publ/KellerCorrDGCategories.pdf)も確認した。§2.3のgraded自然性の符号とLemma3.10後の逆命題に関する訂正であり、ここで用いる§5.3の主張への訂正ではない。局所supertraceやMorita不変性自体を本研究の新規性と数えない。
 
 Zhihang Chen–Junwu Tu, *On a theorem of Keller over a base ring*, [arXiv:2511.09264v1](https://arxiv.org/abs/2511.09264v1), Theorems1.2・4.7はquasi-compact separated schemeを任意の可換基礎環上で扱い、derived/Shukla Hochschild・cyclic比較とmixed traceの可逆性を示す。構造層・dg圏のflatnessがない場合にsemi-free分解が必要な点も明記される。対象はschemeであり、本稿の慣性を持つweighted stackへ直接適用しない。本稿はatlasから必要な射だけを作り、原始積分・非退化性・全係数同変性をE12族で具体化している。一般的な整数traceの新規性を主張せず、この具体化の網羅的先行性確認も未完である。
 
-Brav–Dyckerhoff, *Relative Calabi–Yau structures*, [arXiv:1606.00619v1](https://arxiv.org/abs/1606.00619v1), §5.2冒頭は標数零の体上のseparated finite-type schemeを仮定する。Lemma5.11・Proposition5.12（印刷p.22）はCohen–Macaulay/Gorenstein schemeのCoh(X)に関するtop Hochschild classのnegative-cyclic liftとleft CY構造を扱う。整数基底・慣性を持つweighted stack・Perfのright cyclic functionalへ直接適用しない。特に対角閉埋込みのsheaf上の完全忠実性を使う証明は、そのままstackへ移せない。本稿のright functionalは上記の独立したatlas/Čech構成による。left CYへ進む場合には、相対stack版のdiagonal-dualityと必要なHochschild消滅範囲を別途確認する必要がある。
+### 平滑K3開集合の原始smooth/left CY構造
+
+主稿 `thm:boundary-smooth-left-cy` は、U_sm=D(F504)上の任意Noether基底Dで、原始二形式Ω_Wに一意なnegative-cyclic lift η_W:D[2]→HH_D(Perf Y_W)^(hS¹)を与える。原始二形式を固定した持上げ空間は可縮であり、η_Wは非退化なleft 2-CY構造となる。Dの正則性や標数零は不要である。Morita同値によりweighted stackと十二MFのperfect圏にも移る。全係数で成立するproper/right構造と、平滑開集合に制限したこのsmooth/left構造を区別する。
+
+入力は `lem:ams-smooth-surface-hh-edges` と `lem:ams-bottom-circle-lift` である。相対対角の二元Koszul分解からHHの振幅[-2,2]、H⁻²HH=H⁰(ω)、H²HH=H²(O)を得る。最下端の同定は最高外積から作り、dx∧dyはbar類1[x|y]−1[y|x]に対応する。素朴な逆方向の微分形式写像はこれを2dx∧dyへ送るため、整数上の逆同型には使わない。Map(D[2],HH)の正次数homotopy群は零なので離散であり、連結なS¹の作用から原始二形式の持上げは一意となる。HKRの分裂、Hodge–de Rham退化、階乗による除算は必要ない。
+
+逆双対化bimoduleは対角kernel Δ_*ω⁻¹[-2]で、Ω_Wに対応するΔ_*ω⁻¹[-2]→Δ_*O[-2]が同型であることから非退化性が従う。smooth/proper双対性で得るright traceはa↦Tr(aΩ_W)となり、ξ_Wに値一を与える。最高次数でのright classの一意性により、これは既存の原始cyclic functionalと一致する。基底変換後のη_Wの最下端類は引き戻したΩ_Wなので、新しい基底上の持上げの一意性から指定した類の自然性が従う。negative-cyclic複体全体と任意基底変換が交換するという主張は用いない。
+
+Brav–Dyckerhoff, *Relative Calabi–Yau structures*, [arXiv:1606.00619v1](https://arxiv.org/abs/1606.00619v1), §5.2冒頭は標数零の体上のseparated finite-type schemeを仮定する。Lemma5.11・Proposition5.12（印刷p.22）はCohen–Macaulay/Gorenstein schemeのCoh(X)に関するtop Hochschild classのnegative-cyclic liftとleft CY構造を扱う。整数基底・慣性を持つweighted stack・Perfのright cyclic functionalへ直接適用しない。特に対角閉埋込みのsheaf上の完全忠実性を使う証明は、そのままstackへ移せない。本稿のright functionalは上記の独立したatlas/Čech構成による。left構造はU_sm上の滑らかなK3 schemeの対角Koszul計算から作り、Morita同値で移す。同論文(3.7)・Theorem3.1の評価によるleft/right比較は、導来tensor–Hom随伴とperfect bimoduleの双対を任意可換環上で確認して用いる。一般的な構成原理を新規性とせず、原始整数規格化、指定した類の基底変換、既存のright構造との一致を本稿の具体化として区別する。
 
 整数strictificationへの一般的な障害として、可換形式環Z[[x,y]]上の閉二形式 ω=(1+xy)dx∧dy を保持する。係数1+xyは単元なのでωは非退化である。しかしd(a dx+b dy)のxy dx∧dy係数は2b_(2,1)−2a_(1,2)で必ず偶数となり、ωの係数1とは一致しない。従ってωは整数上で非exactである。標準形dx∧dy=d(xdy)の任意の整数形式座標変換による引戻しはexactなので、ωを標準形へ送る整数formal Darboux変換は存在しない。これは一般的な整数Darboux法の失敗を直接示す例であり、E12の非可換strict cyclic模型の不存在を示すものではない。標数零のDarboux/strictification結果を整数へ適用する際には、次数による除算やPoincaré補題の使用箇所を個別に確認する。
 
@@ -826,7 +872,7 @@ strictificationの先行結果として、Cho–Lee, [arXiv:1002.3653v2](https:/
 
 m_D^N=0なら、普遍係数の重み上限42とμ^dの係数重み(d−2)/2から、係数族で選ぶ代表の演算はarity≤84(N−1)+2に限られる。gaugeの有限arity評価は本系の主張に含めない。この主張は任意のraw gaugeのTaylor成分が同じ次数で自動消滅するという意味ではない。全higher transfer係数の列挙を前提にせず、Gm同変性と上記の原始Serre trace比較も証明できる。
 
-主稿 `prop:ams-equivariant-minimal-comparison` により、この同値は正係数重みGm作用と両立する。`thm:ams-scaled-artin-groupoid` の射は(σ,s)、s∈D×任意、σ∈G(D)は剰余体上恒等、W′=σ(s⋆W)である。圏側の射はF1=r_s、higher成分は極大ideal値で、同じnormalized homotopy zigzagで割る。合成は(τ,t)∘(σ,s)=(τ α_t(σ),ts)。従ってscaleを含めた古典的形式groupoidも同値となる。これは全Artin上の同変比較であり、非形式の最小A∞分類、raw gauge、非切断derived moduliの同値ではない。自由11重みのHH³は残る。全Dsg/Dbcoh、coarse/K3解消の圏、全整数族HMS・Frobeniusの比較も未完。一般transfer・完全分解・変形帰納の既知方法とE12での具体的成果を区別し、網羅的新規性確認と形式証明器による検証は未実施。
+主稿 `prop:ams-equivariant-minimal-comparison` により、この同値は正係数重みGm作用と両立する。`thm:ams-scaled-artin-groupoid` の射は(σ,s)、s∈D×任意、σ∈G(D)は剰余体上恒等、W′=σ(s⋆W)である。圏側の射はF1=r_s、higher成分は極大ideal値で、同じnormalized homotopy zigzagで割る。合成は(τ,t)∘(σ,s)=(τ α_t(σ),ts)。従ってscaleを含めた古典的形式groupoidも同値となる。これは全Artin上の同変比較であり、非形式の最小A∞分類、raw gauge、非切断derived moduliの同値ではない。自由11重みのHH³は残る。全Dsg/Dbcoh、内部特異点の追加解消、全整数族HMS・Frobeniusの比較も未完。境界解消のPerf圏との比較は上記の別定理で得ている。一般transfer・完全分解・変形帰納の既知方法とE12での具体的成果を区別し、網羅的新規性確認と形式証明器による検証は未実施。
 
 非形式化への未検証の候補として、係数c_wをt^w c_wへ置き換えるRees族と正重みによる帰納がある。固定arityの積の転送係数が多項式であることだけでは十分でなく、非冪零係数上のI_W/P_Wとhomotopyの各成分の有限性、斉次なgauge持上げの存在を追加して示す必要がある。普遍dg族のweighted stackとのPerf同値は非形式係数上でも成立するが、この着想だけで非形式最小A∞構造の分類を証明したとは扱わない。
 
@@ -863,9 +909,9 @@ m_D^N=0なら、普遍係数の重み上限42とμ^dの係数重み(d−2)/2か�
                =\sigma(T_\tau)T_\sigma.
 \]
 
-従ってF_σ(f)=T_σ⁻¹σ(f)T_σは普遍21係数族の半線形dg同型で、積・単位・十二標識冪等元を保ち、F_σF_τ=F_(στ)が厳密に成り立つ。block diagonal行列でoff-diagonal Homも同時に扱うので、個々の対象の持上げに留まらない。二や階乗の除算はなく任意基底で成立し、dg模型の群降下を与える。σ=1+tv、t²=0ではT_σ=1−th_v、F_σ=id−tγ(v)となるので、一次座標比較を積分する。最小模型への移送はhomotopy類上で群法則を保ち、全Artinの形式変形groupoid比較へ接続する。全higher成分の列挙・全higher coherenceの具体的表示は別課題である。weighted stackとの相対Perf window・生成性は上記で確定したが、全特異圏とDbcohや解消側の圏との同値は主張しない。
+従ってF_σ(f)=T_σ⁻¹σ(f)T_σは普遍21係数族の半線形dg同型で、積・単位・十二標識冪等元を保ち、F_σF_τ=F_(στ)が厳密に成り立つ。block diagonal行列でoff-diagonal Homも同時に扱うので、個々の対象の持上げに留まらない。二や階乗の除算はなく任意基底で成立し、dg模型の群降下を与える。σ=1+tv、t²=0ではT_σ=1−th_v、F_σ=id−tγ(v)となるので、一次座標比較を積分する。最小模型への移送はhomotopy類上で群法則を保ち、全Artinの形式変形groupoid比較へ接続する。全higher成分の列挙・全higher coherenceの具体的表示は別課題である。weighted stackとの相対Perf window・生成性に加えて、境界解消のPerf圏との同値も上記で確定した。全特異圏とDbcohや内部特異点をさらに解消した圏との同値は主張しない。
 
-重み6ではφ6=−x0^6x^6、v6=x0^6∂xでdγ(v6)=7κ(φ6)。恒等式単独では非零性は従わないが、次の切断加群の論証から、重み6も他の全接方向も自然な比較射が同型と分かった。全Noether基底のweighted stack Perfの生成、Gm同変比較、原始dualizing/Serre線の一致とproper/right S¹不変traceは確定した。coarse/K3解消のPerf圏との同定、strict cyclic最小模型、全VSHS・整数Betti格子の比較は別の課題である。
+重み6ではφ6=−x0^6x^6、v6=x0^6∂xでdγ(v6)=7κ(φ6)。恒等式単独では非零性は従わないが、次の切断加群の論証から、重み6も他の全接方向も自然な比較射が同型と分かった。全Noether基底のweighted stack Perfの生成、Gm同変比較、原始dualizing/Serre線の一致とproper/right S¹不変traceは確定した。境界解消のPerf圏との同定と原始right CY保存も成立した。strict cyclic最小模型、全VSHS・整数Betti格子の比較は別の課題である。
 
 `scripts/verify_e12_central_mf.py` はPython標準ライブラリと既存HH検証器のunit reductionを使い、十二対象間の144組・twist0,1の直接MF Hom行列を次数−1…2で生成する。twist0のH0合計rank63とH1零、twist1のH0零とH1合計rank63、最大chain rank50、係数絶対値≤1を厳密検算した。48個の16×16 Clifford恒等式も検算。全次数消滅と積・formality・κ/γの証明は本文による。独立再実行もPASSした。
 
@@ -891,9 +937,9 @@ Jack Smith, *Superfiltered A∞-deformations of the exterior algebra, and local 
 
 ### wild降下と解消scheme
 
-C/Aは個々のK3圏のHochschild torsionではなく、Weierstrassモジュライ上のH¹(W,λ^k)[7]によるHodge切断の基底変換障害である。鏡側の候補は変形モジュライ上の線束とその導来大域切断の比較。重み6,34,38、T0加群構造、wild locus上の支持を再現するのが成功条件となる。β≠0のwild平面の慣性C7はétaleなので、Lie代数や接Hochschild群だけでは見えない。全G⋊Gmのdg作用、中央形式近傍の同変最小A∞ groupoid比較、weighted stackの普遍Perf windowと原始Serre/Hodge直線の比較は成立した。鏡側の全変形モジュライ上の導来大域切断との比較と、解消側への移送は未完である。E12中心のα7とβ≠0でのétale C7を同一視せず、局所HH²のZ/7から大域C/Aの重み6,34,38・T0作用を推定しない。
+C/Aは個々のK3圏のHochschild torsionではなく、Weierstrassモジュライ上のH¹(W,λ^k)[7]によるHodge切断の基底変換障害である。鏡側の候補は変形モジュライ上の線束とその導来大域切断の比較。重み6,34,38、T0加群構造、wild locus上の支持を再現するのが成功条件となる。β≠0のwild平面の慣性C7はétaleなので、Lie代数や接Hochschild群だけでは見えない。全G⋊Gmのdg作用、中央形式近傍の同変最小A∞ groupoid比較、weighted stackの普遍Perf windowと原始Serre/Hodge直線の比較は成立した。境界解消へのPerfと原始right CYの移送も成立したが、鏡側の全変形モジュライ上の導来大域切断との比較は未完である。E12中心のα7とβ≠0でのétale C7を同一視せず、局所HH²のZ/7から大域C/Aの重み6,34,38・T0作用を推定しない。
 
-標数7の境界A6点は、z/y=1の切片とy微分=1から [Spf k[[w,x]]/μ7]、作用は重み(1,6)となる。μ7は非被約だが対角化可能・線形簡約的であり、モジュライのC7/α7慣性とは区別する。Liedtke [arXiv:2207.06286v2](https://arxiv.org/abs/2207.06286) §7 Theorem7.1は有限線形簡約的群schemeの二次元商と最小解消の間の完全忠実関手・左随伴を与える。Introduction1.9(3)のequivalenceという記述だけから本質的全射性を引用せず、定理本文の射程を使う。局所核の大域貼合、全射性と族上の適合は未実施である。
+標数7の境界A6点は、z/y=1の切片とy微分=1から [Spf k[[w,x]]/μ7]、作用は重み(1,6)となる。μ7は非被約だが対角化可能・線形簡約的であり、モジュライのC7/α7慣性とは区別する。Liedtke [arXiv:2207.06286v2](https://arxiv.org/abs/2207.06286) §7 Theorem7.1は有限線形簡約的群schemeの二次元商と最小解消の間の完全忠実関手・左随伴を与える。Introduction1.9(3)のequivalenceという記述だけから本質的全射性を引用せず、定理本文の射程を使う。本稿では上記の整数強étale chart、tilting束と大域代数層により、全係数での本質的全射性・族上の適合まで別途証明した。境界のμ7は線形簡約的であるため、全係数のモジュライ慣性がwildであることからこの境界Morita比較の失敗を推論しない。
 
 全ZのJacobi商Z[x,y,z]/(7x6,3y2,2z)を標数零の12次元Jacobi代数として扱わない。p2,p3のHasse係数はweighted Proj schemeのH²(O)に対して証明した。ordinary開集合では楕円曲面からK3の高さを直接確認済み。一般のweighted Proj模型の公式から高さを解釈する際には、正規性・有理特異点・K3解消の仮定を確認する。
 
@@ -917,7 +963,7 @@ Elmer arXiv:1503.07797v3 Theorem1.4に記載されたAlmkvist–Fossumの対称�
 
 ## 検証と未実施事項
 
-切断加群、graded復元の選択独立性、homotopyの持上げとgroupoid比較、全Noether基底のPerf window・42直線束の生成、原始Serre trace、Gm作用と尺度の逆関係には独立の論理点検がある。全族right CY構造についても、局所supertrace、atlasのcoherent cone、基底変換、Serre非退化性との一致を点検した。これらは形式証明器による検証ではない。中心wild慣性の係数ideal・群法の有限検算と、既存cone・Tjurina検算は構造証明を支える別の確認であり、実行・組版・GitHub反映の成否はREADMEにまとめる。一般的なtrace・transfer・完全分解を新規性に数えず、具体的E12比較・全Artin分類・中心群の網羅的先行性確認は未完である。
+切断加群、graded復元の選択独立性、homotopyの持上げとgroupoid比較、全Noether基底のPerf window・42直線束の生成、原始Serre trace、Gm作用と尺度の逆関係には独立の論理点検がある。全族right CY構造についても、局所supertrace、atlasのcoherent cone、基底変換、Serre非退化性との一致を点検した。整数強étale境界chart、全係数の境界解消、臨界代数の有限性・多項式表示と正規化、原始微分形式の指数も直接の論理点検を経た。tilting・Morita・right cyclic一意性の証明は主稿にあり、有限恒等式の検算、組版、保存とは別に扱う。これらは形式証明器による検証ではない。中心wild慣性の係数ideal・群法の有限検算と、既存cone・Tjurina検算は構造証明を支える別の確認であり、実行・組版・GitHub反映の成否はREADMEにまとめる。一般的なtrace・transfer・完全分解を新規性に数えず、具体的E12比較・全Artin分類・中心群の網羅的先行性確認は未完である。
 
 現行の正規化65元は `verify_e12_pure_g_normalization_generators.py` の全313候補・根次数61までの実行で確認した。独立再実行は6.869秒でPASSし、全係数JSONのSHA-256も一致した（値・再生成コマンドはREADME）。`verify_e12_relation_obstructions.py` と `verify_e12_pure_g_relation_bound.py` も独立にPASSした。前者が確かめるのは59変数商・有理tail5・新54torsion方向・324/436・次数110の障害の有限入力であり、高さ・flatness・cotangent retractionは本文の証明である。混合環の十二周期とC深さ・局所コホモロジーは構造証明を独立点検したもので、新たな巨大cochain計算ではない。組版・参照・表示の確認状態はREADMEにまとめる。
 

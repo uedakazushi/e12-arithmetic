@@ -11,6 +11,7 @@
 \newtheorem{lemma}[theorem]{補題}
 \newtheorem{corollary}[theorem]{系}
 \theoremstyle{remark}\newtheorem{remark}[theorem]{注意}
+\newtheorem{example}[theorem]{例}
 \renewcommand{\proofname}{証明}
 \DeclareMathOperator{\Res}{Res}
 \DeclareMathOperator{\Disc}{Disc}
@@ -20,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の整Hodge環と標数七の不変式}
-\author{}\date{2026年12月12日\quad v0.27}
+\author{}\date{2026年12月12日\quad v0.28}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -106,7 +107,16 @@ arityが$84(N-1)+2$以下の最小模型を選べる。
 この構造は任意の導来基底変換と座標作用に両立する。
 Artin基底では、bar lengthを$n$、cyclic変数の冪を$u^{-r}$とすると、
 $n+2r\le84(N-1)$の成分だけを持つcyclic代表を選べる。
-strictly cyclicな最小模型、smooth/left構造、K3解消の圏との同値は別の問題である。
+境界の $\mu_2,\mu_3,\mu_7$ 商を整数上の相対生成束で比較し、
+全係数族で境界解消の perfect 圏との同値を得る。
+固有曲面の Hochschild 複体の最高次数から、原始 right cyclic lift の
+一意性と、この同値による保存を証明する。
+有限臨界代数は整数上の二十変数多項式環であり、
+判別因子の正規化を与える。
+固定した境界解消の最大平滑開集合は、全素数で $F_{504}\ne0$ である。
+この K3 開集合では、対角の整数 Koszul 分解の最低次数から
+原始二形式の一意な smooth/left negative cyclic lift を構成する。
+strictly cyclic な整数最小模型、Hodge filtration・Gauss--Manin 接続の比較は残る。
 基本周期によるframe変更は全整数上で整であり、
 楕円境界への自然な制限は全重みで古典的な整数モジュラー形式を与える。
 その像は$\mathbf Z[c_4,\Delta]\oplus
@@ -209,8 +219,25 @@ schemeの場合の任意基底への拡張には\cite[Theorems~1.2, 4.7]{ChenTuK
 系\ref{cor:ams-finite-cyclic-artin}はArtin基底でのcyclic代表の有限性を示す。
 properな圏の円周不変traceとsmoothな圏のnegative cyclic類は異なる構造である
 \cite[Definitions~1.2, 1.5]{BravDyckerhoffRelative}。
+定理\ref{thm:ams-boundary-resolution-morita}は、三つの対角化可能な境界商について
+整数上の直線束とその全 Hom を計算し、全係数族で境界解消の perfect 圏との
+同値を与える。生成性には Van den Bergh の Noether scheme 上の判定
+\cite[Proposition~3.2.7, Corollary~3.2.8]{VdBFlops}を用いる。
+Liedtke の正標数の二次元商に対する完全忠実な比較
+\cite[Theorem~7.1]{LiedtkeMcKay}を背景としつつ、
+本稿では整数上の明示的な巡回商計算と相対代数層で本質的全射性と貼合せを証明する。
+系\ref{cor:ams-mckay-cyclic-preservation}により、
+固定した原始 binary trace の right cyclic lift は一意であり、この同値はその類を保つ。
+命題\ref{prop:ams-critical-discriminant-normalization}は
+有限臨界代数による判別因子の多項式正規化を与える。
+HU の標数零の判別因子分解\cite[\S6]{HU}と
+本稿の原始整数正規化を組み合わせることで、
+系\ref{cor:critical-discriminant-504}は最大平滑開集合を全素数で $D(F_{504})$ と同定する。
+この開集合における smooth/left 類は定理\ref{thm:boundary-smooth-left-cy}で構成する。
 strictly cyclicな整数最小模型、非形式の最小模型モジュライ分類、
-coarse模型・K3解消の圏への比較、全整数族HMS・原始Betti格子・Frobeniusは未解決である。
+全整数族HMS、Hodge filtration・Gauss--Manin接続・原始Betti格子・Frobeniusの比較は未解決である。
+整数上の一般手法は既知のものを使っており、
+この具体的な全係数比較と判別因子の記述についての網羅的な先行性確認は残る。
 $HH^3$が既に標数零でも非零となるため、比較するmoduli問題の切断を明示する。
 命題\ref{prop:ams-period-normalized-evaluation}は、周期によるframe変更後も
 整性と重み付き評価の単射性が保たれることを示す。
@@ -1830,8 +1857,13 @@ Liedtke \cite[\S7, Theorem~7.1]{LiedtkeMcKay}は、有限線形簡約的群schem
 二次元商とその最小解消の間に、左随伴を持つ完全忠実な導来関手を構成している。
 上の$\mu_7\subset SL_2$の局所模型はその仮定を満たす。
 同論文のTheorem~7.1の結論としてここで用いるのは完全忠実性である。
-この局所比較の大域的な貼合、必要な本質的全射性、および普遍族と可換する核の構成は
-別途必要であり、既存のstack版HMSから全整数族のK3 scheme版HMSが得られたとはしない。
+本稿では補題\ref{lem:ams-integral-boundary-quotient}で整数上の強い étale 商表示を与え、
+補題\ref{lem:ams-integral-cyclic-tilting}で全 Hom と生成性を計算する。
+その相対 Morita 同値を大域化するのが定理\ref{thm:ams-boundary-resolution-morita}である。
+局所 cluster 核も整数上で構成するが、内部が特異な全係数族では
+積上の perfect な大域核を仮定せず、相対代数層を用いる。
+これで境界解消の perfect 圏への比較は得られる一方、
+既存の良標数の stack 版 HMS だけから全整数族の HMS を結論するものではない。
 
 \subsection{整最小\texorpdfstring{$A_\infty$}{A-infinity}模型と幾何学的重み}
 \label{subsec:ams-integral-minimal-model}
@@ -3207,7 +3239,9 @@ full部分圏へのHochschild制限chain mapを得る。
 係数商の接複体からの整数chain map、および全座標群による厳密なdg降下を構成したものである。
 この構成の段階では生成性を使っていない。十二対象の生成部分とweighted Proj stackの
 perfect圏との同値は定理\ref{thm:ams-relative-perfect-window}で証明する。
-coarse模型やK3解消のperfect圏との同定は別の課題である。
+境界解消の perfect 圏との比較は
+定理\ref{thm:ams-boundary-resolution-morita}で行う。
+解消前の特異な coarse 模型の perfect 圏との同一視は主張しない。
 dg模型上の群作用は構成済みであるが、選択した最小$A_\infty$模型で
 その具体的なhigher成分とcoherenceを計算したとはしていない。
 
@@ -3252,6 +3286,7 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-equivariant}
 \input{sections/ams-perfect-window}
 \input{sections/ams-cyclic-trace}
+\input{sections/ams-integral-mckay}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -16699,10 +16734,35 @@ arXiv:2503.23399v3 (2025年11月17日).
 \bibitem{LiedtkeMcKay}
 C.~Liedtke,
 \emph{A McKay correspondence in positive characteristic},
+Forum Math. Sigma \textbf{12} (2024), e116.
+\url{https://doi.org/10.1017/fms.2024.98}.
 arXiv:2207.06286v2 (2024).
 \url{https://arxiv.org/abs/2207.06286}.
 確認箇所：\S2.1、\S4.3、\S7, Theorem~7.1。
 同定理の結論である完全忠実性と、全域の導来同値を区別する。
+\bibitem{VdBFlops}
+M.~Van den Bergh,
+\emph{Three-dimensional flops and noncommutative rings},
+Duke Math. J. \textbf{122} (2004), no.~3, 423--455.
+\url{https://doi.org/10.1215/S0012-7094-04-12231-6}.
+\url{https://arxiv.org/abs/math/0207170}.
+確認箇所：\S2 の Noether scheme に関する規約、
+\S3.1、Proposition~3.2.7、Corollary~3.2.8、Proposition~3.3.1。
+本稿ではこの生成性判定を用い、標数零の flop 定理の一般化を仮定しない。
+\bibitem{StacksTopDegree}
+The Stacks Project Authors,
+\emph{Base change in top degree},
+Lemma~32.19.2, Tag 0EX2.
+\url{https://stacks.math.columbia.edu/tag/0EX2}.
+確認箇所：固有射のファイバー次元による quasi-coherent cohomology の上界。
+\bibitem{StacksProject}
+The Stacks Project Authors,
+\emph{Local complete intersection morphisms; Sheaf of differentials of a morphism}.
+Lemma~37.62.18, Tag 0FDP;
+Lemma~29.33.7, Tag 08S2.
+\url{https://stacks.math.columbia.edu/tag/0FDP};
+\url{https://stacks.math.columbia.edu/tag/08S2}.
+確認箇所：滑らかな射の対角の regular immersion と、その余法束。
 \bibitem{RS21}
 Claudiu Raicu and Steven V. Sam,
 \emph{Hermite reciprocity and Schwarzenberger bundles},
@@ -16848,7 +16908,8 @@ Christopher Brav and Tobias Dyckerhoff,
 \emph{Relative Calabi--Yau structures},
 arXiv:1606.00619v1 (2016).
 \url{https://arxiv.org/abs/1606.00619}.
-確認箇所：Definitions~1.2, 1.5と\S\S3.1--3.2。
+確認箇所：Definitions~1.2, 1.5、\S2.3、(3.7)、Theorem~3.1、
+Lemma~5.10、Lemma~5.11、Proposition~5.12。
 同論文の一般理論は体上であり、本稿の整数Serre対の証明へ無条件に適用しない。
 
 \bibitem[Kel98]{KellerRingedSpaces}

@@ -1,6 +1,6 @@
 # E12 K3の整Hodge環・Fourier整数格子とwildな基底変換
 
-2026-12-12 / v0.27
+2026-12-12 / v0.28
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
@@ -8,7 +8,7 @@
 
 中心は **全整数上の整Hodge環と特殊ファイバーでの基底変換**、および **A6不変式とBPGL7/BPU(7)への応用**。全Zで一般Weierstrass不変式環との比較・有限生成・determinantの原始正規化を証明し、十一個の整数不変式の42飽和と停止する有限表示算法を得た。標数2,3でも一様判別式開集合のK3族と整周期写像を構成し、全垂直一般点を検出する。原始cusp・指数格子・Hodge frameを固定したFourier整数格子との一致も全素数で確定し、τ252を先頭係数一のBorcherds積に同定した。SOの全整数環は二character環の有限正規化であり、差は法4の合同式で決まる。
 
-次の研究固有の主課題は **arithmetic mirror symmetryとHodge理論の比較**。任意のNoether可換基底・全21係数で、十二MFのperfect圏とweighted Proj **stack**のperfect圏を同定した。42個の直線束と相対perfect window、次数付きČech計算により生成性と任意の導来基底変換を証明する。全Artin形式groupoidの比較はGm同変であり、f1=r_sを許すscaled groupoidへ拡張した。原始adjunction線とrelative Serre traceを構成し、中央の符号を固定したhomogeneousな最小模型のcohomology上ではSerre traceが正確にτ(b,f)=f(1)となる。さらにaffine cyclic-barの乗法augmentationをcoherentに降下し、Čech積分へ合成することで、全係数族の原始proper/right S¹-equivariant 2-Calabi–Yau functional θ:HH(Perf X_W)_(hS¹)→D[−2]を構成した。θは任意の導来基底変換・G作用と両立し、共変なtrace直線のGm characterは+1。指定したθの類を保存するscaled射はs=1と同値で、標数2でもG-only groupoidを得る。中心慣性のp2/3での長さ512/81・非可換性、p7のα7も保持する。次はK3解消側への比較核と原始CY classの保存を中心に進め、strictly cyclicな整数最小模型への補正を有限support窓で調べる。HMS側・原始Betti格子・Frobeniusとの比較も独立の課題として保持する。coarse scheme・K3解消の圏との同定、全整数族HMS、非形式A∞分類は未完である。
+次の研究固有の主課題は **arithmetic mirror symmetryとHodge理論の比較**。任意のNoether可換基底・全21係数で、十二MFのperfect圏、weighted Proj stackのperfect圏、および三つの境界だけを解消した射影的scheme Yのperfect圏を同定した。Yは全係数で平坦であり、有限部分には特異点が残り得る。相対Morita同値は任意の導来基底変換と両立し、構造層とその原始H²(O)生成元を保つ。原始proper/right S¹-equivariant 2-Calabi–Yau類も保存する。固有な曲面のHHが次数二以下にあることから、全係数でcyclic functionalの類はD·θ、非退化なものはD×·θであり、原始traceを固定したliftは一意である。固定した境界解消が滑らかなK3族となる最大開集合は正確にF504≠0で、節点のみを許すDisc14(ΔW)≠0より広い。この平滑開集合では、原始二形式の一意なnegative-cyclic liftによるsmooth/left 2-CY構造も構成し、既存のright traceとの一致を証明した。この指定されたleft類は任意のNoether基底変換と両立する。全ArtinのGm同変形式groupoid、原始τ(b,f)=f(1)、中心慣性p2/3の長さ512/81・非可換性とp7のα7、Artin上の有限arity・cyclic支持上界も保持する。次はこの圏とCY classの比較を基盤に、Hodge filtration・de Rham・Gauss–Maninへの具体的な比較を進める。strictly cyclicな整数最小模型、非形式A∞分類、原始Betti格子・Frobenius、全整数Fukaya族のHMSは未完である。
 
 楕円境界像は全整数上で最小五生成元・九関係の完全表示を持ち、正規化・導手・局所コホモロジー・算術的頂点と特殊ファイバーの深さまで決定した。K3 Siegel作用素との同定は未完である。公表監査、重み252のSO欠損、小標数の全特殊ファイバー切断環も有効な課題として保持する。代数側の最小105/65元、正規化・導手、最高次数55/110は独立した公表の核として保持する。全混合環の最小表示は、具体的な応用が必要とする範囲で進める。
 
@@ -74,7 +74,7 @@ pure-gの六パラメータ環P=k[H1,…,H6]上の最小自由分解を決定し
 | 一根被覆・conductor・高次コホモロジー | 全H¹=M、7H^i=0（1≤i≤7）、一様conductorと全Wの385指標障害を保持、§7,10 |
 | 標数2,3のHasseとordinary係数商 | Ha2=u、Ha3=u²+v。C4逆転後はHa3が整持上げを持つ一方、Ha2には奇重み障害が残る。Hasse非零のG商はp3で十一変数Laurent slice、p2で同様のslice×BC2。Gm商はA10×Bμ2／A10×BC2で、p2のみwild慣性を持つ。係数商の完全な証明であり、全偏極K3 stackの同定ではない、§9 |
 | 標数2,3の非空ordinary K3開集合 | 一様Disc14開集合の特殊化は13I1+II*、wild指数1、U⊥E8(-1)は原始。一般境界チャートで族の同時解消・整Hodge比較まで構成。全K3 locus・全特殊ファイバー切断環は未決定、§9,11 |
-| 算術HMSの既知定理とsmall Hodge比較 | GHHPSの整形式mirror mapと、lcm=6による標数≠2,3（7を含む）のNovikov体上stack版HMS。GS25・Tu24でsmall Hodge平坦座標との比較の旧基礎論条件は充足。本稿のweighted Proj stack上の相対生成性は別途証明した。全整数VSHS・解消schemeの全族比較・全整数族HMSは未完、§3 |
+| 算術HMSの既知定理とsmall Hodge比較 | GHHPSの整形式mirror mapと、lcm=6による標数≠2,3（7を含む）のNovikov体上stack版HMS。GS25・Tu24でsmall Hodge平坦座標との比較の旧基礎論条件は充足。本稿のweighted Proj stack上の相対生成性は別途証明した。境界解消schemeとの全族比較は別途証明した。全整数VSHS・全整数族HMSは未完、§3 |
 | 整保型形式の忠実なmirror評価 | 非次数付き核(C4−1)、商はZ平坦。重み付き評価は全Zで単射、Ω/τ_GPへの変更後も整かつ単射。Z[1/42]では商が十変数多項式環。任意の基底変換後の単射性・像の全表示・原始K3 Fourierとの一致は未証明、§3 |
 | 普遍楕円境界の全整数像 | 自然なres_ellの像はB0⊕c6(c4,5Δ,Δ²)B0、B0=Z[c4,Δ]。余核はgraded Z加群としてZ{6}⊕(Z/5){18}で、Δ[c6]=[c6Δ]は非零。全5生成元に明示的持上げ。正規化は全楕円整数環、導手(c4,5Δ,Δ²)、Proj=P¹_Z。K3 Siegel作用素との同定は未証明、§3 |
 | 楕円境界像の最小完全表示と深さ | 五生成元c4,Δ,c4c6,5c6Δ,c6Δ²・九関係を決定。九関係は標数5の算術的頂点で最小。非分解商はZ{4,10,12,18}⊕(Z/5){30}。非CM locusは頂点Spec Z。次元3の算術的閉頂点の深さはp≠5で2、p5で1。次元2の特殊ファイバー頂点では1／0で、p5に平方零の埋め込まれた点がある。全Rの完全表示とは別の境界像の定理、§3 |
@@ -84,11 +84,16 @@ pure-gの六パラメータ環P=k[H1,…,H6]上の最小自由分解を決定し
 | 重み6の長方形部分圏での検出障害 | 十二頂点の真の長方形I×Jでは、内部−12のHH²は任意の可換基底環で零。整数Serre周期と有限初期値から全二項模型を決定した。全十二対象でのκは非零と証明、両軸の全添字を含む非長方形への制限は未決定、§3 |
 | 自然な接比較と全Artin形式groupoid | 全42 twist・切断加群の全Hom・graded/filtered環復元から、自然整数接擬同型と全Artin局所Z基底でのhomotopy gauge groupoid同値を証明。正係数s作用でr_sはB上1・DB[-2]上s⁻¹。全単元sを許すf1=r_sのscaled groupoidとも同値であり、復元のx0固定スカラーはt=s⁻¹。thm:ams-artin-groupoid-equivalence / thm:ams-scaled-artin-groupoid。非形式A∞分類・非切断derived moduliは未完。 |
 | 中心慣性と有限arity | 中心の標数2/3/7の慣性群の長さは512/81/7、高さは2/2/1。標数2・3では非可換だがLie代数は可換、標数7はα7。他の標数は自明。m^N=0のArtin基底ではarity≤84(N−1)+2の代表を選べる。prop:ams-central-wild-stabilizers / cor:ams-finite-arity-artin。上界の最適性は未主張。 |
-| 全係数族の相対perfect window | 任意Noether可換基底と任意21係数についてPerf C(W)≃Perf X_W、X_Wはweighted Proj stack。O(1),…,O(42)が生成し、切断加群windowと有限Čech模型によってdg Morita同値・任意の導来基底変換を証明。thm:ams-relative-perfect-window。全Dsg・coarse・解消の圏への拡張ではない。 |
+| 全係数族の相対perfect window | 任意Noether可換基底と任意21係数についてPerf C(W)≃Perf X_W、X_Wはweighted Proj stack。O(1),…,O(42)が生成し、切断加群windowと有限Čech模型によってdg Morita同値・任意の導来基底変換を証明。thm:ams-relative-perfect-window。全Dsgや未解消coarseの圏への拡張ではない。境界解消との比較は別定理による。 |
 | 原始adjunction・Serre trace・標構 | Čech逆単項式の係数一の対から原始生成元ξ_Wと∫ξ_W=1を得る。binary trace τの対はunimodular。形式的最小模型の幾何Serre traceはu(c)τで、完全性・Gm同変性・正重みから中央符号を合わせてu(c)=1。prop:ams-primitive-serre-trace / cor:ams-binary-trace-framing。全族のproper/right cyclic enhancementは下記で構成した。 |
 | 全係数族の原始right Calabi–Yau構造 | 任意Noether基底・全21係数でθ:HH_D(Perf X_W)_(hS¹)→D[−2]を構成。affineのcyclic-bar乗法augmentationをcoherentに降下し、原始Čech積分へ合成する。非退化性は既存のSerre pairingから従い、任意の導来基底変換と両立。thm:ams-integral-right-cy。HKR分解・巡回群の平均化・標数零の退化定理は使用しない。 |
-| 原始cyclic classの同変性と標構 | θはG作用で保存され、共変なtrace直線のGm characterは+1。scaled formal groupoidで指定したθの類を保存する射はs=1に限られ、G-only groupoidを得る。prop:ams-cyclic-trace-character / cor:ams-cyclic-framed-formal-comparison。保存homotopyを射の追加データとはせず、全CY liftsの一意性も主張しない。strictly cyclic最小模型、smooth/left negative-cyclic class、原始Betti格子・Frobeniusは未構成。 |
-| Artin基底のcyclic functionalの有限支持 | m_D^N=0の係数族のhomogeneous最小模型で、normalized cyclic chains C_HH[u⁻¹]上の代表を、bar length nが偶数、2r≤n、n+2r≤84(N−1)に支持させられる（rはu⁻ʳの指数）。従ってr≤21(N−1)。cor:ams-finite-cyclic-artin。代表の存在上界であり、任意代表の自動打切り・最適性・全liftの一意性は未主張。 |
+| 原始cyclic classの同変性と標構 | θはG作用で保存され、共変なtrace直線のGm characterは+1。scaled formal groupoidで指定したθの類を保存する射はs=1に限られ、G-only groupoidを得る。prop:ams-cyclic-trace-character / cor:ams-cyclic-framed-formal-comparison。保存homotopyを射の追加データとはしない。原始traceを固定したright CY類の一意性と、平滑開集合上のsmooth/left構造は下記で証明した。strictly cyclic最小模型、原始Betti格子・Frobeniusは未構成。 |
+| Artin基底のcyclic functionalの有限支持 | m_D^N=0の係数族のhomogeneous最小模型で、normalized cyclic chains C_HH[u⁻¹]上の代表を、bar length nが偶数、2r≤n、n+2r≤84(N−1)に支持させられる（rはu⁻ʳの指数）。従ってr≤21(N−1)。cor:ams-finite-cyclic-artin。代表の存在上界であり、任意代表の自動打切り・最適性は未主張。原始right CY類の一意性は独立の証明による。 |
+| 全整数の境界解消と相対Morita同値 | μ2・μ3・μ7の重み(1,−1)商への強いétale chartから、全21係数で平坦・射影的な境界解消Yを構成。Perf X_W≃Perf Yは構造層・原始H²(O)を保存し、任意の導来基底変換と両立。thm:ams-boundary-resolution-morita。内部特異点の追加解消は含まない。 |
+| 原始right CY類の保存と一意性 | scheme YのHH≤2かつH²HH≃H²(O)とordinary cyclic filtrationにより、全degree-two functional類はD·θ、非退化類はD×·θ。原始traceを固定したliftは全係数で一意で、Morita比較が全S¹不変類を保存する。lem:ams-top-cyclic-uniqueness / prop:ams-proper-surface-cyclic-uniqueness / cor:ams-mckay-cyclic-preservation。strict cyclic模型の存在とは区別する。 |
+| 平滑K3開集合の原始smooth/left CY類 | D(F504)上の任意Noether基底でHHの振幅は[−2,2]、下端はH⁰(ω)。原始二形式は一意なnegative-cyclic liftを持ち、非退化left 2-CY構造を定める。smooth/proper双対性によるright構造は既存の原始traceに一致する。thm:boundary-smooth-left-cy。指定された類は任意Noether基底変換と両立するが、negative-cyclic複体全体の基底変換同型は主張しない。 |
+| 正確なK3平滑開集合と臨界判別因子 | Q=A[x,y,z]/(f,f_x,f_y,f_z)は32単項式でA上有限生成され、Z上の20変数多項式環となる。Spec Qは原始既約臨界因子の正規化で、δcrit=±F504。固定境界解消の最大平滑開集合はD(F504)。prop:ams-maximal-smooth-open / prop:ams-critical-discriminant-normalization。標数二の平方化と追加RDPの解消後にK3となる範囲を区別し、正規化と特殊化の可換性を仮定しない。 |
+| 全affine Tjurina長さの鋭い上界 | 全特異点のTjurina代数の合計次元は標数2/3/7で24/18/14、それ以外で12以下。各上界を中心z²−y³−x⁷で達成。cor:ams-total-tjurina-bounds。32は普遍A加群の生成元数であり、自由階数や最小生成数ではない。 |
 
 全混合環の生成定理は、巨大な標数7の関係核I7を計算する前に得られる。30868は添字付き候補族の個数であり、最小生成元数ではない。重み608とA83=Rは上界である。trace源による30926候補・644/88も独立な方法として保持する。K/Tの437/467関係は完全な入力表示であり、その最小化が328/358関係である。pure-gの211局所関係は根次数24以下の完全窓である。全関係次数110は構造証明による最適上界であり、全係数の計算ではない。正規化65元とその全係数は指定済みだが、R^g・C_g双方の全関係係数と最小関係本数は未計算。pure-gの24式は一根係数環のHilbertイデアルであってR^gの定義関係ではない。315加群生成元、313有限候補、最小105代数生成元も区別する。
 
@@ -116,7 +121,7 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 全負内部次数の整数HH模型は、Guccione–Guccione Theorem3.2とGroth–Šťovíček Cor5.20/Rem5.21/Thm7.7/Rem7.8を一次本文で照合し、整Serre周期・全冪trace・Smith形で証明した。有限窓の外挿や巡回群の平均化は用いない。真の長方形部分圏の内部−12二項模型にも本文の構造証明と有限初期値の厳密検算がある。これらの消滅を、十二対象全体での比較類の非零性の証明とはしない。全族HMSは未証明であり、網羅的新規性調査も残る。古典的形式gauge比較は下記の独立した証明による。自然な接比較の同型性は新しい切断加群の論証による。
 
-中央MFのHom・積・formalityとκ/γのchain-map恒等式には本文の証明と独立点検がある。全144対象対・二twistの有限Hom窓と48個のClifford恒等式も厳密検算した。全次数のHom消滅は単項式区間と合同条件、formalityは補助重みの純粋切断による。Ueda Hyperplane Theorem1.1のx0²仮定、Markl Theorem5とnon-unital規約を一次本文で照合した。中央formalityはstrict dg zigzag、形式族transferは強い収縮による単位保持を用いる。weighted Proj stackに対する相対perfect windowと十二対象の生成性は独立した定理で証明した。全特異圏・coarse scheme・K3解消との同定ではない。比較射の各成分の単元性は切断加群の論証によって別途証明した。
+中央MFのHom・積・formalityとκ/γのchain-map恒等式には本文の証明と独立点検がある。全144対象対・二twistの有限Hom窓と48個のClifford恒等式も厳密検算した。全次数のHom消滅は単項式区間と合同条件、formalityは補助重みの純粋切断による。Ueda Hyperplane Theorem1.1のx0²仮定、Markl Theorem5とnon-unital規約を一次本文で照合した。中央formalityはstrict dg zigzag、形式族transferは強い収縮による単位保持を用いる。weighted Proj stackに対する相対perfect windowと十二対象の生成性は独立した定理で証明した。全特異圏・未解消coarse schemeとの同定ではない。全係数の境界解消との比較は別に構成した。比較射の各成分の単元性は切断加群の論証によって別途証明した。
 
 全Gの有限座標変換の持上げはClifford関係から直接証明した。Koszul factorizationの基本操作はRasmussen §3.3の既知手法を背景とし、本稿の任意基底への適用・周期的grading・厳密cocycleは本文で証明する。具体的応用の網羅的新規性確認は未完である。Nσ²=0と、異なる変換に対するNσ·σ(Nτ)=σ(Nτ)·Nσ=0を用い、共役式の二次項の相殺とcocycleを整数上で確認する。degree/twist、変換の合成順序、非対角Homのsource/target、一次化の符号を独立点検した。この構造証明は任意の可換基底に有効であり、基底変換後の有限例の検算だけを根拠としない。普遍dg族の降下と、選んだ最小模型へのhomotopy類上の比較関手を構成済み。後者をhomotopyで割る前のstrictな群作用と混同しない。
 
@@ -130,9 +135,15 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 全族right CYの構成では、affineのcyclic objectから定数cyclic objectへの全因子の乗法を使い、trace-to-functionsを導来limitによって降下した。大域HH自体のdescent同値や、通常のČech cup積のstrict cyclicityを仮定しない。KellerのICM論文§2.1・§5.3/Theorem5.2(a),(b)と2021訂正を一次本文で確認し、任意可換基礎環上のmixed-complex/Morita不変性を用いた。Kellerのringed-space traceとChen–Tu Theorems1.2・4.7のscheme上の比較も一次本文で確認し、それぞれの適用範囲を本稿のweighted stackと区別した。非退化性、任意基底変換、群作用との自然性を独立に論理点検した。proper/right functionalはhomotopy orbitsを用い、smooth/left negative-cyclic classや固定pairingに関するstrictly cyclicな最小模型と区別する。有限支持上界は正重みの半自由cyclic模型による構造証明であり、有限窓の計算からの外挿ではない。
 
-新しい `verify_e12_cyclic_trace.py` を実行しPASSした。Z[t]/(t³)のunnormalized bar length 0–5にある1092個の基底tensorでcyclic乗法augmentationのface・degeneracy・rotationとの両立を確認した。normalized length 0–6の381 chainではb²=B²=bB+Bb=εb=εB=0を、次数付きrank 3/2のsupertraceでは625 matrix pairと25 differential commutatorを整数演算で確認した。さらにn≤256・r≤128の次数二support 8385成分で次数・重み条件を確認した。この有限検算は、大域θの構成・coherent descent・非退化性・半自由模型上の代表の存在・全次数の有限支持上界の証明ではない。これらは本文の構造証明による。
+`verify_e12_cyclic_trace.py` には既存の実行PASSがある。Z[t]/(t³)のunnormalized bar length 0–5にある1092個の基底tensorでcyclic乗法augmentationのface・degeneracy・rotationとの両立を確認した。normalized length 0–6の381 chainではb²=B²=bB+Bb=εb=εB=0を、次数付きrank 3/2のsupertraceでは625 matrix pairと25 differential commutatorを整数演算で確認した。さらにn≤256・r≤128の次数二support 8385成分で次数・重み条件を確認した。この有限検算は、大域θの構成・coherent descent・非退化性・半自由模型上の代表の存在・全次数の有限支持上界の証明ではない。これらは本文の構造証明による。
 
-現行v0.27をLuaLaTeX・latexmkで組版し、251ページのPDFとSyncTeXを生成した。最終ログの警告・未定義参照・overfull/underfullは零で、472個のlabelと65件の文献キーに重複・参照切れはない。新しいcyclic trace・形式標構・有限支持の本文表示（65–67ページ）も確認した。PDFのSHA-256は `097d159c82cc458c960804226487a492c075046876660fdc901c996aa145fdbe`。PDFとSyncTeXの出力先はbuild/である。通常の再生成にはLuaLaTeX・latexmk・日本語TeX/font環境を用い、標準lualatex formatが未生成の実行環境では利用可能なTeX runtimeを使用する。
+全係数の整数McKay比較は、強いétale商chart、整数toric tilting束の全Homと生成性、full transformの大域化、構造層cornerの一致を組み合わせた証明である。μnの対角化可能性を用い、nによる除算は使わない。通常の二形式のsliceへの引戻しにはn倍が現れるため、原始規格化はcoarse dualizing frameとH²(O)の双対性で比較する。right CY類の一意性はHHの上方有界性とordinary cyclic filtrationから証明し、負次数に非有界なHHの収束も有限Čech filtrationで確認した。臨界代数の多項式正規化、δcrit=±F504、鋭いTjurina上界には構造証明と独立点検がある。HU §6のD=D1+3D2におけるD1の重複度一を一次本文で確認した。
+
+平滑開集合D(F504)上のsmooth/left CY構造は、整数上の相対対角のKoszul分解によるHHの下端、離散mapping spaceに対するcircle作用、相対Serre双対性を用いて証明した。原始二形式のnegative-cyclic liftの存在・一意性と非退化性、既存right traceとの一致を本文へ統合して論理点検した。大域HKR分解、Hodge–de Rham退化、二による除算は用いない。基底変換は指定された類について証明し、homotopy fixed point複体全体と導来tensor積の可換性を仮定しない。特異な全族にsmooth/left構造を延長したという主張ではない。
+
+新しい `python scripts/verify_e12_integral_mckay.py` を実行しPASSした。n=2,3,7のtoric chart・単項式Hom、1772個の有限単項式Čech複体と30個の符号配置、全12 chartのcluster syzygy 24本、臨界代数の中心関係を整数演算で検算した。さらに独立21係数の方程式から偏微分を生成し、a61,a40,a30,a60のpivot −1,−1,+1,−1による三角消去と元の全四式への再代入を確認した。これは生成性・大域Morita同値・原始CY類保存・判別因子の全域同定の形式証明ではない。全次数の単項式計算、大域化、cyclic一意性は本文の構造証明による。旧大規模計算は今回は再実行していない。
+
+現行v0.28をLuaLaTeX・latexmkで組版し、265ページのPDFとSyncTeXを生成した。最終ログの警告・未定義参照・overfull/underfull・欠字は零で、496個のlabelと68件の文献キーに重複・参照切れはない。追加した整数McKay・判別因子・right/left CYの証明の代表8頁（69,70,72,76,78–81ページ）を表示確認した。PDFのSHA-256は `cffb425a574f52ce3a1b22aa157985b23bffc54909fdc5dc645c3b534fd713ec`。PDFとSyncTeXの出力先はbuild/である。通常の再生成にはLuaLaTeX・latexmk・日本語TeX/font環境を用い、標準lualatex formatが未生成の実行環境では利用可能なTeX runtimeを使用する。
 
 
 ## 再現
@@ -149,6 +160,7 @@ python scripts/verify_e12_tangent_reconstruction.py
 python scripts/verify_e12_central_stabilizers.py
 python scripts/verify_e12_weighted_trace.py
 python scripts/verify_e12_cyclic_trace.py
+python scripts/verify_e12_integral_mckay.py
 ```
 
 境界検算はSymPyを使い、短いWeierstrass係数変換の両方向、PF–Ramanujanの記号恒等式、重み18の飽和係数と指数5、普遍境界の中心化係数、Q30の整数係数・平行移動不変性とc6Δ²の明示持上げ、q_Eと逆級数の4次まで、K_+の障害、九関係の代入・三syzygy・最小性を支える二次初期形を確認する。全次数像と九関係の完全性、最小性、深さは本文の構造証明による。境界検算には既存の独立再実行のPASSがあり、今回このスクリプト全体を再実行していない。
@@ -344,4 +356,4 @@ LuaLaTeX・LuaTeX-ja・mathrsfs・latexmkを用意し、ルートで次を実行
 latexmk
 ```
 
-PDFとSyncTeXは build/ に出力する。現行v0.27の組版・表示の確認状態は上の「現行原稿の論理・組版確認」を参照する。通常の完全なTeX Live環境では同梱設定で再生成できる。この実行環境では不足するTeX資産・formatを補う必要がある。論証と一次文献の適用、厳密計算、組版・参照・表示確認、保存は別々に扱う。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。
+PDFとSyncTeXは build/ に出力する。現行v0.28の組版・表示の確認状態は上の「現行原稿の論理・組版確認」を参照する。通常の完全なTeX Live環境では同梱設定で再生成できる。この実行環境では不足するTeX資産・formatを補う必要がある。論証と一次文献の適用、厳密計算、組版・参照・表示確認、保存は別々に扱う。形式証明器とVS Code UIは未使用。PDF・中間物・キャッシュはGit追跡しない。
