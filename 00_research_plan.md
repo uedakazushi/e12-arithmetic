@@ -1,6 +1,6 @@
 # 現行研究方針
 
-2026-12-12 / v0.32
+2026-12-12 / v0.33
 
 ## 入口・正本・選択した目標
 
@@ -8,31 +8,36 @@
 
 **第一目標は、標識付き圏のモジュライと、標識付き K3 曲面のモジュライを整数上で比較すること。第二目標は、整数係数の族としての HMS を構成すること。** この順序を研究の優先順位とし、Hodge 実現の一般論、Frobenius、巨大な不変式表示を第一目標の先行必須課題へ置き換えない。
 
-十二生成対象・次数零の矩形道代数 $B$・次数0,2の有限射影 Hom・非退化な proper/right CY 類で内在的に定義した圏を、全21係数族の商スタックで分類した。CY 標構版は $[S/G]$、直線版は $[S/(G\rtimes\mathbf G_m)]$ と同値であり、圏が smooth である条件はちょうど $F_{504}$ の可逆性である。比較は Noether fppf site 上で対象・全 Morita 射・基底変換・降下を含む。さらに平滑部分から $H_{30}$ が豊富な原始 $M$ 標識付き K3 モジュライへの射は、全整数上の開埋込みである。従って内在的な平滑圏モジュライを K3 モジュライの開部分と同定できた。次の核心はこの開部分が標的全体かという幾何的本質的全射性であり、全代数閉体上の点の分類へ帰着した。整族 HMS は別に未完である。
+十二生成対象・次数零の矩形道代数 $B$・次数0,2の有限射影 Hom・非退化な proper/right CY 類で内在的に定義した圏を、全21係数族の商スタックで分類した。CY 標構版は $[S/G]$、直線版は $[S/(G\rtimes\mathbf G_m)]$ と同値であり、圏が smooth である条件はちょうど $F_{504}$ の可逆性である。さらに任意の $H_{30}$ 豊富な原始 $M$ 標識付き K3 を全標数でこの係数族から復元した。従って Noether fppf site 上で
+\[
+\mathscr C_B^{\mathrm{line}}\simeq[S_{\mathrm{sm}}/(G\rtimes\mathbf G_m)]\simeq\mathscr P_{M,H_{30}},\qquad
+\mathscr C_B^{\mathrm{fr}}\simeq[S_{\mathrm{sm}}/G]\simeq\mathscr P_{M,H_{30}}^\omega
+\]
+を得た。比較は全整数上で対象・全 Morita 射・基底変換・降下・原始 CY/Hodge 標構を含み、非被約基底と混標数基底も対象とする。第一目標はこの正確な対象と site について到達基準を満たした。次は第二目標の明示的な Novikov 基底と相対生成性であり、整族 HMS は未完である。
 
-元の整 Hodge 環、wild 基底変換、A6 不変式の有効な成果・証明・計算資産は現行原稿とノートに保持する。全混合環の最小表示、全特殊ファイバー切断環、原始整数 Hodge 実現も残る。開部分との比較同値を、全 $M$ 偏極 K3 の分類や第二目標の完成とは扱わない。
+元の整 Hodge 環、wild 基底変換、A6 不変式の有効な成果・証明・計算資産は現行原稿とノートに保持する。全混合環の最小表示、全特殊ファイバー切断環、原始整数 Hodge 実現も残る。今回の同値は $H_{30}$ が豊富な固定標識についてのものであり、任意の chamber、nef にとどまる追加 RDP 解消、全非 Noether 基底の内在的定義や第二目標の完成を含めない。
 
 ## 第一目標：整数上の標識付きモジュライ比較
 
 ### 達成基準と現在の射程
 
-対象と射を独立に定義した圏側の古典的モジュライスタックを、Noether fppf site 上で標識付き K3 スタックの開部分と比較する段階は証明した。全 $H_{30}$ 豊富標識付き K3 への本質的全射性を次の達成基準とする。全可換基底の内在的定義までの拡張は、有限表示・極限との両立を別途示して行う。
+対象と射を独立に定義した圏側の古典的モジュライスタックと、全 $H_{30}$ 豊富標識付き K3 スタックの同値を Noether fppf site 上で証明した。全可換基底の内在的定義までの拡張は、有限表示・極限との両立を別途示して行う。特に第二目標で選ぶ Novikov 環が非 Noether なら、現行の比較定理を無条件には適用しない。
 
-- K3 側では $M=U\oplus E_8(-1)$、$H_n=nO+(2n+1)F-\rho$（$n\ge30$）を用いる。固定境界解消の平滑開集合 $S_{\rm sm}=D(F_{504})$ 全体で、標識は原始的、$H_n$ は相対豊富である。任意の $H_{30}$ 豊富標識からも十境界曲線・切断付き種数一束・他の全ファイバーの整性が従う。$M$ の unimodularity による標的の全整数上の滑らかさと、幾何的完全忠実性から比較射の開埋込みを証明した。全像分類は未完であり、追加 RDP の解消では $H_n$ が豊富でない例がある。
+- K3 側では $M=U\oplus E_8(-1)$、$H_n=nO+(2n+1)F-\rho$（$n\ge30$）を用いる。任意の $H_{30}$ 豊富標識から十境界曲線・切断付き種数一束・指定ファイバー以外の整性が従う。quasi-elliptic なら Euler 公式が $24=12$ を与えるため除外される。Tate の $II^*$ 正規形を $\mathcal O(4),\mathcal O(2),\mathcal O(6)$ の有限 jet で大域化し、係数次数 $(1,2,3,4,7)$ と七次先頭係数の非零性を得る。根抽出なしの正規化と極小正則模型の一意性により全幾何学的点を復元した。既存の全整数上の開埋込みと合わせて全基底の同値を得る。追加 RDP の解消では $H_n$ が豊富でない例があり、これは今回の標的に含まれない。
 - 圏側では十二対象・冪等元・単位・次数零の矩形道代数 $B$ を標識する。proper/right CY 双対性が binary 代数を $B\oplus B^\vee[-2]$ と同定し、最小模型・arity ごとの正規化・実 MF 複体への有限摂動移送が、内在的な全対象を係数族として実現する。係数族の像を定義として本質的全射性を自明化していない。十二標識からの全正列と全 Morita 射の復元により、対象・射・降下を含む同値を得た。
 - CY 標構を固定した proper 圏の商は $[S/G]$、CY 直線版は $[S/(G\rtimes\mathbf G_m)]$ であり、smooth 部分は $S_{\rm sm}$ への制限である。標構忘却の正方形は $2$-cartesian。幾何側の Hodge 標構とも一致し、原始類を固定する射は復元スカラー $t=1$ に対応する。商によって全整数上滑らかな有限型 Artin スタックを得るが、内在的定義との同値を主張する site は Noether 基底である。
 - 中央 Artin 形式比較、非形式の古典的スタック比較、非切断の導来変形問題を区別する。$E_{12}$ 中心は $F_{504}=0$ にある。非形式化では任意形式級数を評価せず、各 cohomological degree の有限補助重みと各 arity の有限計算を用いる。自由な $HH^3$ 方向と、strictly cyclic な整数最小模型の問題は残る。
 
-### 次の Cloud Codex タスク：幾何的開部分の全体性
+### 次の Cloud Codex タスク：比較同値を使う整族 HMS の基底と生成性
 
-研究ノートの「M2：全平滑開集合の標識と幾何的開埋込み」と「M4：全係数の正規形と内在的圏モジュライ同値」、本文 `marked-k3-essential-image.tex` を読む。任意の代数閉体上の $H_{30}$ 豊富な $M$ 標識付き K3 に対し、豊富標識が強制する境界と種数一束から、重み $(1,6,14,21)$・次数42の係数族を復元する。開埋込みが既にあるため、全幾何学的点での実現が示せれば非被約・混標数基底の族の同値も従う。
+研究ノートの「M2：全標数の点復元と整数上の幾何的モジュライ同値」と「第二目標の最初の定理」を読む。第一目標の正本は `marked-k3-essential-image.tex` の `cor:marked-k3-integral-equivalence` と、そこが使う内在的分類である。新たな一般論へ拡張する前に、第二目標 H1 の一つのエネルギー完備な基底、三頂点係数の局所化、完備化の順序、曲率と包絡を具体的に指定する。
 
-まず種数一束が楕円的となる条件を調べ、標数二・三の quasi-elliptic の可能性を扱う。境界の極の濾過から必要な切断環の生成元と関係を得る方法、または各標数の一般 Weierstrass 正規形から重み付き模型を回収する方法で、一つの限定定理または具体的な補集合を決定する。通常の Weierstrass 同型が標識境界の同型へ持ち上がるとは仮定しない。
+その基底上で GHHPS Proposition 3.5 と B 側の比較を合成できることを確認し、Noether 性が失われる場合には必要な有限表示降下または直接の基底変換だけを補う。次に H2 の相対生成性を、係数一の open–closed 単位または相対対角の生成へ帰着する。体ごとの生成性を一般基底へそのまま移さない。第一目標の独立した公表監査・先行性調査も行うが、既に解決した quasi-elliptic 除外や点分類を未解決課題へ戻さない。
 
 | 課題 | 現在の到達点 | 残る終了条件 |
 | --- | --- | --- |
 | M1 | 十二 $B$ 標識の内在的定義、全正列の構成、CY による binary 積の決定、proper 圏の全対象分類 | Noether site では完了。全非 Noether 基底の内在的定義との比較は別途 |
-| M2 | 全 $D(F_{504})$ の原始標識・相対豊富性、全整数上の開埋込み、豊富標識からの境界復元 | 開部分が全 $H_{30}$ 豊富標識付き K3 を尽くすか。全幾何学的点の正規形、とくに標数二・三 |
+| M2 | 豊富標識からの境界復元、quasi-elliptic 除外、全標数の正規形、全幾何学的点の実現、全整数上の幾何的同値 | Noether site では完了。別 chamber・nef 標識への拡張は別問題 |
 | M3 | 十二標識付き全 Morita 射の座標復元、核の消滅、CY スカラー、一意な二同型と fppf 降下 | Noether site の古典的同値では完了。保存 homotopy を追加する高次モジュライは含めない |
 | M4 | 各 cohomological degree の有限摂動移送、全可換環上の arity 正規形、Noether 基底の内在的スタック同値、smoothness と $F_{504}$ の同値 | 古典的非形式比較は完了。derived moduli、全基底の内在的定義への拡張は別途 |
 
@@ -64,7 +69,7 @@ GHHPS Theorem C は本例の $\mathrm{lcm}=6$ により標数 $7$ を既に含�
 | 内在的 proper/smooth 圏の全対象分類 | `prop:marked-intrinsic-proper-realization`、`lem:marked-categorical-smooth-discriminant`、`thm:marked-intrinsic-moduli-equivalence` | Noether fppf site、原始 right CY 類全体と十二 $B$ 標識を保存。strict cyclic 模型や derived moduli の比較ではない |
 | 全 Noether 基底・全21係数の Perf window と境界 McKay | `thm:ams-relative-perfect-window`、`thm:ams-boundary-resolution-morita` | 内部特異点は解消しない。全特異圏・全 Dbcoh の同値ではない |
 | 原始 CY 類・平滑開集合 | `thm:ams-integral-right-cy`、`cor:ams-mckay-cyclic-preservation`、`thm:boundary-smooth-left-cy`、`cor:critical-discriminant-504` | $D(F_{504})$ 上で left/right、全係数では right。指定類の基底変換と全 negative-cyclic 複体の基底変換を区別 |
-| 全平滑開集合の標識・幾何的開埋込み | `thm:marked-boundary-ample`、`thm:marked-k3-full-faithfulness`、`thm:marked-k3-open-immersion`、`cor:marked-geometric-surjectivity-reduction` | 全整数、非被約基底を含む。全像分類は各代数閉体上の点の実現に帰着し、まだ未証明 |
+| 全標数の標識付き K3 復元・モジュライ同値 | `lem:marked-no-quasi-elliptic`、`lem:marked-global-tate-normal-form`、`thm:marked-k3-geometric-surjectivity`、`cor:marked-k3-integral-equivalence` | $H_{30}$ 豊富な固定標識、Noether fppf site、全整数。点での復元を既存の開埋込みと組み合わせ、非被約・混標数基底も含む |
 | 有限窓の座標復元 | `thm:marked-finite-graded-reconstruction`、`cor:marked-finite-categorical-reconstruction`、`prop:marked-window-length-sharp` | 通常 Hom と全圏同値を区別。43 の下限は連続通常 Hom 窓についてのみ |
 | 十二標識からの全正列 | `lem:marked-twelve-hom-all-bases`、`thm:marked-twelve-flag-reconstruction` | 全係数・Noether 基底。内在的列の構成と全対象分類は別の論証で結ぶ |
 | 全 Morita 射の復元・CY 比較 | `thm:marked-twelve-morita-full-faithfulness`、`thm:marked-finite-morita-rigidity`、`cor:marked-morita-cy-scalar` | 全圏・全 twist の高次情報を用いる。43 通常 Hom 最小性、42 Morita 十分性、十二標識を区別 |

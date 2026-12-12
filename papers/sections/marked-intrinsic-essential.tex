@@ -213,9 +213,9 @@ CY直線版は標構をfppf局所で選び、同じ議論を適用するか、
 Noether fppf siteへの制限として表現される。
 相対次元は標構付き版が十一、直線版が十である。
 また$\mathscr C_B^{\mathrm{line}}$と$\mathscr C_B^{\mathrm{fr}}$はそれぞれ、
-定理\ref{thm:marked-k3-full-faithfulness}の$M,H_{30}$標識付きK3の係数族の像、
-およびそのHodge標構付きの像と同値である。
-従って対応する標識付きK3 stackへの完全忠実な比較射がある。
+$H_{30}$が豊富な$M$標識付きK3のstack全体、
+およびそのHodge標構付きのstackと同値である。
+この最後の全射性には、系\ref{cor:marked-k3-integral-equivalence}の幾何的復元を用いる。
 \end{corollary}
 \begin{proof}
 $S$は$\mathbf Z$上相対次元二十一のaffine空間であり、
@@ -225,16 +225,19 @@ smoothな有限表示群である。
 $S_{\mathrm{sm}}$は群不変な主開集合なので同じ主張が成立する。
 これは非Noether基底上での内在的な定義の比較を新たに主張するものではない。
 幾何側の比較は、前定理の逆同値と
-定理\ref{thm:marked-k3-full-faithfulness}の完全忠実な射を合成して得る。
+系\ref{cor:marked-k3-integral-equivalence}の幾何的同値を合成して得る。
+後者は本系を用いず、前定理と全幾何学的点の復元から独立に証明する。
 \end{proof}
 
-\begin{remark}[分類した対象と残る幾何的問題]
+\begin{remark}[分類した対象と残る拡張]
 前定理は、十二生成対象・次数零の$B$標識・Homの次数と射影性・指定CY類を持つ
 内在的な古典的圏モジュライの分類である。
 圏の側に係数族の像であることを定義として課してはいない。
-この結果だけから、全ての$M$標識付きK3が同じ幾何的像に入ることは従わない。
-像が既存の標識付きK3 stackの開部分であることは、
-定理\ref{thm:marked-k3-open-immersion}で独立に証明する。
+圏側の正規形だけから幾何的全射性を推定してはいない。
+定理\ref{thm:marked-k3-open-immersion}で開性を証明し、
+定理\ref{thm:marked-k3-geometric-surjectivity}で全標数の幾何学的点を復元して
+$H_{30}$豊富標識付きK3の全体との同値を得る。
+別chamber・nef標識・全非Noether基底への拡張は別の問題である。
 また非切断のderived moduliに残る$HH^3$、
 strictly cyclicな整数最小模型、整数係数の族としてのHMSは別の問題である。
 \end{remark}

@@ -7,7 +7,7 @@ $M=U\perp E_8(-1)$および$H=H_{30}=30O+61F-\rho$を固定する。
 $(Y,\iota)\in\mathscr P_{M,H}$から出発する。
 豊富性によって境界が既に強制されることと、
 係数商の完全忠実性が全整数上の開埋込みへ強まることを示す。
-全ての幾何学的点が係数族から来るという全射性は、これとは分けて扱う。
+次に全幾何学的点のWeierstrass復元を証明し、開埋込みと合わせて全体との同値を得る。
 
 \begin{proposition}[豊富標識から強制される境界と種数一束]
 \label{prop:marked-ample-forces-boundary}
@@ -211,13 +211,265 @@ $(Y,\iota)\in\mathscr P_{M,H}(k)$が係数族の標識付き境界解消とし�
 従って幾何学的点での全射性は開部分が全体であることを意味する。
 \end{proof}
 
-\begin{remark}[残る幾何学的点の分類]
-命題\ref{prop:marked-ample-forces-boundary}により、
-境界の有効性・既約性、種数一束と切断、指定ファイバー以外の幾何学的整性は
-$H_{30}$の豊富性だけから従う。
-全射性のためには、この配置から重み$(1,6,14,21)$・次数$42$の
-整数Weierstrass係数族の正規形が得られることを、各標数で証明する必要がある。
-特に標数二・三ではquasi-ellipticの可能性と正規形の成立範囲を明示する。
-本小節ではこの最後の点分類を証明済みとはせず、
-開埋込みとその像の全体性を区別する。
+\subsection{全標数のWeierstrass復元と標識付きモジュライの同値}
+\label{subsec:marked-k3-surjectivity}
+
+ここで用いる局所入力は、全剰余標数に適用されるTateの算法である。
+以下では、その$II^*$の正規形を基本線束$\mathcal O_{\mathbf P^1}(2)$の
+全体で実現する有限jetの議論を与える。
+非被約基底の一般Weierstrass同型を境界解消へ持ち上げる主張は用いない。
+
+\begin{lemma}[quasi-ellipticの除外]
+\label{lem:marked-no-quasi-elliptic}
+命題\ref{prop:marked-ample-forces-boundary}の種数一束は、
+標数二・三を含む任意の代数閉体上で楕円束である。
+\end{lemma}
+\begin{proof}
+一般ファイバーが滑らかでない場合は、標数二・三のquasi-elliptic束である。
+$\ell$を標数と異なる素数とし、$e$を$\ell$進Euler--Poincar\'e数とする。
+quasi-elliptic K3のEuler公式\cite[\S5, (5.5), (5.7)]{RamsSchuett24}は
+\[
+ 24=e(Y)=4+\sum_{b\in\mathbf P^1(k)}\bigl(e(Y_b)-2\bigr)
+\]
+である。この場合、全ファイバーはadditive型であり、
+整ファイバーはcuspidal三次曲線なのでEuler数は二である。
+命題\ref{prop:marked-ample-forces-boundary}より、
+唯一の可約ファイバーは指定した$II^*$型の因子である。
+その被約支持は九本の有理曲線を八つの交点で結んだ木なので
+$e(Y_\infty)=2\cdot9-8=10$となる。
+従ってEuler公式の右辺は$4+(10-2)=12$となり矛盾する。
+ここではquasi-ellipticの公式を用いており、
+楕円束の判別式付値に現れるwild conductorを加算しない。
+\end{proof}
+
+\begin{lemma}[基本線束と一般Weierstrass模型]
+\label{lem:marked-global-weierstrass-model}
+$k$を代数閉体とし、命題\ref{prop:marked-ample-forces-boundary}の
+種数一束$\pi:Y\to\mathbf P^1_k$を考える。
+その一般ファイバーが滑らかであるとする。
+指定ファイバーを$\infty$とし、有限底の座標を$x$と選ぶと、
+その全域極小Weierstrass模型は
+\begin{equation}\label{eq:marked-unadapted-weierstrass}
+ z^2+a_1(x)yz+a_3(x)z
+   =y^3+a_2(x)y^2+a_4(x)y+a_6(x),
+ \qquad \deg a_i\le2i
+\end{equation}
+と書ける。有限底上では、この模型は$Y$自身と一致する。
+\end{lemma}
+\begin{proof}
+切断の自己交点は$O^2=-2$だから、その法線束は
+$\mathcal O_O(O)=\mathcal O_{\mathbf P^1}(-2)$である。
+基本線束は従って$\mathcal L=\mathcal O_{\mathbf P^1}(2)$となる。
+全標数の一般Weierstrass構成を、本例では次のように直接実行できる。
+\[
+ \mathcal E_n=\pi_*\mathcal O_Y(nO)
+\]
+とおく。任意のファイバー$F_b$で
+$\omega_{F_b}\simeq\mathcal O_{F_b}$かつ
+$H^0(F_b,\mathcal O_{F_b})=k$である。
+後者は$|F|$について既に得た$h^1(\mathcal O_Y(-F))=0$と
+$0\to\mathcal O_Y(-F_b)\to\mathcal O_Y\to\mathcal O_{F_b}\to0$からも従う。
+切断は各ファイバーの滑らかな点を通るので、$n>0$について
+$\mathcal O_{F_b}(-nO)\hookrightarrow\mathcal O_{F_b}$であり、
+その大域切断は零である。
+曲線のSerre双対性と基底変換から
+$R^1\pi_*\mathcal O_Y(nO)=0$ $(n>0)$、
+$\mathcal E_1=\mathcal O_{\mathbf P^1}$を得る。
+Riemann--Rochにより$h^0(F_b,\mathcal O_{F_b}(nO))=n$なので、
+$\mathcal E_n$は階数$n$の局所自由層である。
+従って$n\ge2$について完全列
+\[
+ 0\longrightarrow\mathcal E_{n-1}
+   \longrightarrow\mathcal E_n
+   \longrightarrow\mathcal O_{\mathbf P^1}(-2n)
+   \longrightarrow0
+\]
+がある。$n=2,3$の列は$H^1(\mathcal O(d))=0$ $(d\ge-1)$により分裂する。
+$\mathcal L^{-2}\to\mathcal E_2$、$\mathcal L^{-3}\to\mathcal E_3$の
+分裂を$y,z$と書く。その極の最高係数は一であり、
+有限底で$\mathcal L$を自明化すると通常のWeierstrass座標となる。
+任意の$n\ge2$は$2i+3j$ $(i\ge0,\ j=0,1)$と一意に書けるので、
+$y^iz^j$の最高極係数を用いる帰納法が全$\mathcal E_n$を生成する。
+極次数六における$z^2-y^3$は五以下の極を持ち、これを上の基底で書けば
+\eqref{eq:marked-unadapted-weierstrass}を得る。
+各係数は$\mathcal L^i$の切断であり、$\deg a_i\le2i$となる。
+平方完成、三次式の二次項の消去は行っていない。
+この構成は通常の全域極小Weierstrass模型である
+\cite[\S\S4.8--4.10, 12.7]{SS}。
+
+指定ファイバー以外は整である。
+その各ファイバー上で$\mathcal O(3O)$は次数三の豊富線束なので、
+有限底上では相対的に豊富である。
+従って上の切断環の相対Projは有限底上で$Y$を回収する。
+一般Weierstrass構成が縮約する、切断と交わらないファイバー成分は
+有限底には存在しない。
+\end{proof}
+
+\begin{lemma}[局所$II^*$正規形の全体での実現]
+\label{lem:marked-global-tate-normal-form}
+補題\ref{lem:marked-global-weierstrass-model}の仮定の下で、
+全体のWeierstrass座標を選び直すことにより
+\begin{equation}\label{eq:marked-tate-degree-bounds}
+ \deg a_1\le1,\quad \deg a_2\le2,\quad
+ \deg a_3\le3,\quad \deg a_4\le4,\quad
+ a_6=cx^7+\sum_{j=0}^6a_{6,j}x^j,\qquad c\in k^\times
+\end{equation}
+を得る。さらに単元の整数冪による座標変換だけで$c=1$とできる。
+この主張は標数二・三・七も含む。
+\end{lemma}
+\begin{proof}
+$s=1/x$、$y_\infty=s^4y$、$z_\infty=s^6z$とする。
+無限遠ファイバーの交点グラフと重複度は
+\eqref{eq:marked-boundary-graph}と\eqref{eq:marked-infinity-divisor}であり、
+楕円束のKodaira型は$II^*$である。
+局所Weierstrass式は$k[[s]]$上で極小である。
+Tateの算法\cite[\S\S7--8, とくに\S8, pp.~51--52, Steps~8--10]{TateAlgorithm}
+により、$u=1$の座標変換
+\[
+ g(r,\sigma,\tau):
+ (y_\infty,z_\infty)=(Y+r,\,Z+\sigma Y+\tau),
+ \qquad r,\sigma,\tau\in k[[s]],
+\]
+の後の係数$b_i$は
+\begin{equation}\label{eq:marked-local-tate-valuations}
+ v_s(b_1,b_2,b_3,b_4,b_6)\ge(1,2,3,4,5),
+ \qquad v_s(b_6)=5
+\end{equation}
+を満たす。極小式から出発し、型が$II^*$なので、
+算法の非極小化を除くための除算は現れない。
+この分岐では二・三による除法をせず、剰余体の根を平行移動する。
+剰余体$k$は代数閉体なので必要な根は存在する。
+
+局所変換を形式級数のまま全体へ延ばすことはしない。
+$r_0,\sigma_0,\tau_0$をそれぞれ$r,\sigma,\tau$の
+次数四・二・六までのTaylor多項式とする。
+これらは$\mathcal O(4),\mathcal O(2),\mathcal O(6)$の全体の切断に対応する。
+具体的には有限底の多項式
+\[
+ R(x)=x^4r_0(1/x),\qquad
+ S(x)=x^2\sigma_0(1/x),\qquad
+ T(x)=x^6\tau_0(1/x)
+\]
+を用いて$y=Y+R(x)$、$z=Z+S(x)Y+T(x)$と変換する。
+これは全体のWeierstrass座標変換である。
+
+その無限遠での変換を$g_0=g(r_0,\sigma_0,\tau_0)$とすると、
+既に正規化した式との比較は
+\[
+ h=g^{-1}g_0=g(\delta r,\delta\sigma,\delta\tau),
+ \quad
+ \begin{cases}
+ \delta r=r_0-r,\\
+ \delta\sigma=\sigma_0-\sigma,\\
+ \delta\tau=\tau_0-\tau-\sigma(r_0-r)
+ \end{cases}
+\]
+であり、
+\[
+ v_s(\delta r)\ge5,\qquad
+ v_s(\delta\sigma)\ge3,\qquad
+ v_s(\delta\tau)\ge5
+\]
+となる。最後の式には群の積の交差項を含めた。
+Tateの整数係数の変換公式\cite[\S2, (2.2)]{TateAlgorithm}は、
+$u=1$の変換$(r,\sigma,\tau)$に対して
+\[
+ \begin{aligned}
+ b'_1-b_1&=2\sigma,\\
+ b'_2-b_2&=3r-\sigma b_1-\sigma^2,\\
+ b'_3-b_3&=rb_1+2\tau,\\
+ b'_4-b_4&=2rb_2-\sigma b_3-(\tau+r\sigma)b_1
+                       +3r^2-2\sigma\tau,\\
+ b'_6-b_6&=rb_4+r^2b_2+r^3-\tau b_3-\tau^2-r\tau b_1
+ \end{aligned}
+\]
+である。ここに$h$のパラメータを代入すると、差の付値は順に
+\[
+ v_s(b'_1-b_1,b'_2-b_2,b'_3-b_3,b'_4-b_4,b'_6-b_6)
+       \ge(3,4,5,6,8)
+\]
+となる。従って全体の変換後も\eqref{eq:marked-local-tate-valuations}が成立し、
+$b_6$の五次の非零係数も保たれる。
+この付値評価は整数係数の各項について成立するので全標数に有効である。
+
+全体での係数を再び$a_i$と書けば、$b'_i(s)=s^{2i}a_i(1/s)$である。
+従って\eqref{eq:marked-local-tate-valuations}は
+\eqref{eq:marked-tate-degree-bounds}を与える。
+最後に新座標
+\[
+ x'=cx,\qquad y'=c^2y,\qquad z'=c^3z
+\]
+を取り、式に$c^6$を掛けると$x'^7$の係数は
+$c\,c^{-7}c^6=1$となる。根の抽出は不要である。
+\end{proof}
+
+\begin{theorem}[全幾何学的点の重み付き係数模型への実現]
+\label{thm:marked-k3-geometric-surjectivity}
+任意の代数閉体$k$と任意の
+$(Y,\iota)\in\mathscr P_{M,H}(k)$に対し、
+$W\in S_{\mathrm{sm}}(k)$と$M$標識を保つ同型$Y\simeq Y_W$が存在する。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:marked-ample-forces-boundary}により、指定された境界、
+切断付き種数一束、指定ファイバー以外の整性を得る。
+補題\ref{lem:marked-no-quasi-elliptic}により、この束は楕円束である。
+補題\ref{lem:marked-global-tate-normal-form}を適用して$c=1$と規格化する。
+得られた一般Weierstrass式を重み$(1,6,14,21)$・次数$42$へ斉次化すれば
+\[
+ W\bmod w=z^2-y^3-x^7
+\]
+となり、係数の自由度は$2+3+4+5+7=21$である。
+従って$W\in S(k)$を得る。
+
+有限底ではWeierstrass模型は元の$Y$自身なので、
+$w=1$のアフィン超曲面は滑らかである。
+既存の境界解消は全係数について境界に沿って滑らかであるから、
+得られた$Y_W$は全体で滑らかであり、
+系\ref{cor:critical-discriminant-504}から$F_{504}(W)\ne0$となる。
+従って$W\in S_{\mathrm{sm}}(k)$である。
+
+$Y$と$Y_W$は同じ切断付き楕円曲線の相対極小正則模型なので、
+底と切断を保つ同型が存在する。
+これは滑らかなK3曲面間の双有理写像の最小性による延長としても得られる。
+同型は無限遠ファイバーと零切断を保つ。
+拡大$E_8$グラフの三本の腕の長さは一・二・五で相異なり、
+グラフの自己同型は自明なので、各$E_i$も個別に保たれる。
+従って$F,O,E_1,\ldots,E_8$の標識が全て一致し、求める$M$標識付き同型を得る。
+\end{proof}
+
+\begin{corollary}[整数上の幾何的モジュライ同値]
+\label{cor:marked-k3-integral-equivalence}
+Noether fppf site上で
+\[
+ [S_{\mathrm{sm}}/(\mathbf G\rtimes\mathbf G_m)]
+       \xrightarrow{\ \sim\ }\mathscr P_{M,H},
+ \qquad
+ [S_{\mathrm{sm}}/\mathbf G]
+       \xrightarrow{\ \sim\ }\mathscr P_{M,H}^{\omega}
+\]
+が成立する。従って定理\ref{thm:marked-intrinsic-moduli-equivalence}と合わせて
+\[
+ \mathscr C_B^{\mathrm{line}}\simeq\mathscr P_{M,H},
+ \qquad
+ \mathscr C_B^{\mathrm{fr}}\simeq\mathscr P_{M,H}^{\omega}
+\]
+を得る。これらは非被約基底・混標数基底と任意のNoether基底変換、
+および標構忘却の$2$-cartesian平方を保つ。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:marked-k3-open-immersion}の開埋込みは、
+前定理により全幾何学的点を含むので全射である。
+系\ref{cor:marked-geometric-surjectivity-reduction}を適用すれば第一の同値を得る。
+Hodge標構版は標構忘却の$2$-cartesian平方による基底変換である。
+圏側の同値は既存の内在的分類との合成から従う。
+\end{proof}
+
+\begin{remark}[既知入力とこの比較の射程]
+全標数のTate算法、一般Weierstrass模型と極小正則模型の一意性は既知の入力である。
+本小節では、豊富な固定$M$標識が強制する配置にこれらを適用し、
+有限jetを全体の座標変換へ延長して、全整数上の比較の幾何的本質的全射性を得た。
+対象は$H_{30}$が豊富な原始$M$標識付きK3に限定される。
+$H_{30}$がnefにとどまる追加RDP解消や任意の格子偏極のchamberを含める結論ではない。
+また本系は古典的stackの同値であり、非切断のderived moduli、
+全非Noether基底の内在的定義、整数係数の族としてのHMSの完成を意味しない。
 \end{remark}

@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の整Hodge環と標数七の不変式}
-\author{}\date{2026年12月12日\quad v0.32}
+\author{}\date{2026年12月12日\quad v0.33}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -133,9 +133,11 @@ Hodge標構の有無は、三角群とその重みトーラス拡大の違いに
 十二標識付きproper圏のモジュライを全係数商と同定する。
 smoothnessは正確に$F_{504}$の可逆性に対応する。
 従って十二標識付きsmooth proper圏のモジュライは、
-$H_{30}$が豊富な$M$標識付きK3のモジュライの開部分と全整数上で同値になる。
-幾何側の開性には、unimodularな格子標識の十個の独立な延長条件を用い、
-標数二も除外しない。幾何的像が標的全体であるかという点分類は残る。
+$H_{30}$が豊富な$M$標識付きK3のモジュライ全体と、
+全整数上のNoether fppf siteで同値になる。
+幾何側の開性には、unimodularな格子標識の十個の独立な延長条件を用いる。
+豊富標識からquasi-ellipticをEuler数で除外し、Tateの局所正規形を
+基本線束の有限jetで大域化することで、全標数の幾何学的点の実現を証明する。
 strictly cyclic な整数最小模型、Hodge filtration・Gauss--Manin 接続の比較は残る。
 基本周期によるframe変更は全整数上で整であり、
 楕円境界への自然な制限は全重みで古典的な整数モジュラー形式を与える。
@@ -314,9 +316,20 @@ $\mathscr P_{M,H_{30}}$への比較が開埋込みであることを示す。
 標的の代数性にはRizovの全整数上の偏極K3スタック\cite{RizovK3Stacks}を、
 全標数の滑らかさにはDeligneの変形理論\cite{DeligneK3Lift}と
 $M$のunimodularな交点行列を用いる。
-従って第一目標の非形式比較は、この開部分について全整数上で得られる。
-幾何的像が$H_{30}$豊富な標識付きK3全体かどうかは、
-系\ref{cor:marked-geometric-surjectivity-reduction}の幾何学的点の実現問題として残る。
+補題\ref{lem:marked-no-quasi-elliptic}では、豊富標識により指定ファイバー以外が整であることを
+quasi-ellipticの既知のEuler公式\cite[\S5, (5.7)]{RamsSchuett24}へ適用して、
+一般ファイバーの滑らかさを全標数で得る。
+補題\ref{lem:marked-global-tate-normal-form}は、Tateの$II^*$正規形
+\cite[\S8, pp.~51--52, Steps~8--10]{TateAlgorithm}を
+$\mathcal O(4),\mathcal O(2),\mathcal O(6)$の有限jetで大域化する。
+局所と大域の変換の交差項も含めて係数誤差の付値を評価し、
+$(1,2,3,4,7)$の次数制約と七次先頭係数の非零性を保つ。
+この全標数の復元により、定理\ref{thm:marked-k3-geometric-surjectivity}と
+系\ref{cor:marked-k3-integral-equivalence}は、第一目標の比較を
+$H_{30}$豊富な固定標識付きK3の全体へ強める。
+Tate算法・一般Weierstrass構成・極小正則模型の一意性は既知の入力であり、
+その具体化と既存の開埋込みを組み合わせて、非被約・混標数基底にも同値を得る。
+別のchamberやnefにとどまる標識、非Noether基底への内在的定義の拡張は含めない。
 strictly cyclicな整数最小模型、非切断のderived moduli、
 全整数族HMS、Hodge filtration・Gauss--Manin接続・原始Betti格子・Frobeniusの比較は未解決である。
 整数上の一般手法は既知のものを使っており、
@@ -13485,7 +13498,7 @@ $s=1/x$, $y_\infty=s^4y$, $z_\infty=s^6z$と置くと、無限遠の係数は
  \operatorname{ord}(a_1,a_2,a_3,a_4,a_6)\ge(1,2,3,4,5),
  \qquad\operatorname{ord}(a_6)=5.
 \]
-Tateの算法\cite[\S7, pp.~47--49, Steps~8--10]{TateAlgorithm}により
+Tateの算法\cite[\S8, pp.~51--52, Steps~8--10]{TateAlgorithm}により
 $II^*$で停止する。この段階では二・三を割らない。
 また$D_{W,\infty}=s^{24}D_W(1/s)$だから、その付値は十一である。
 非極小模型からの極小化が判別式付値を十二の正の倍数だけ減らすことからも、極小性が分かる。
@@ -16713,21 +16726,30 @@ J. Tate,
 in \emph{Modular Functions of One Variable IV}, Lecture Notes in Math. \textbf{476},
 Springer, 1975, pp.~33--52.
 \url{https://doi.org/10.1007/BFb0097582}.
-確認箇所：\S7, pp.~47--49, Steps~8--10。
-\url{https://www.wstein.org/Tables/antwerp/tate/48.jpg}.
+確認箇所：\S8, pp.~51--52, Steps~8--10。
+座標変換は\S2, p.~38, (2.2)。
+\url{https://wstein.org/Tables/antwerp/tate/tate.pdf}。
+\url{https://www.wstein.org/Tables/antwerp/tate/51.jpg}、
+\url{https://www.wstein.org/Tables/antwerp/tate/52.jpg}。
 \bibitem[BM77]{BombieriMumfordII}
 E. Bombieri and D. Mumford,
 \emph{Enriques' Classification of Surfaces in Char. $p$, II},
 in \emph{Complex Analysis and Algebraic Geometry}, 1977, pp.~23--42.
 \url{https://www.dam.brown.edu/people/mumford/alg_geom/papers/1976d--EnrClass-II-NC.pdf}.
 確認箇所：\S1, Theorem~2とProposition~3, p.~27、証明pp.~28--29。
+\bibitem[RS]{RamsSchuett24}
+S. Rams and M. Sch\"utt,
+\emph{24 rational curves on K3 surfaces},
+arXiv:1907.04182v3 (2022).
+\url{https://arxiv.org/abs/1907.04182v3}.
+確認箇所：\S5, p.~7, (5.7)とその直後、全ファイバーのadditive性。
 \bibitem[SS]{SS}
 M. Sch\"utt and T. Shioda,
 \emph{Elliptic surfaces},
 Advanced Studies in Pure Mathematics 60 (2010), 51--160;
 arXiv:0907.0298v3.
 \url{https://arxiv.org/abs/0907.0298}.
-確認箇所：\S4.5 Table 1, \S4.8--4.10, \S6.6 Theorem 6.8.
+確認箇所：\S4.5 Table 1, \S4.8--4.10, \S6.6 Theorem 6.8, \S8.2, \S12.7。
 \bibitem[DK]{DKwild}
 I. Dolgachev and J. Keum,
 \emph{Wild $p$-cyclic actions on K3-surfaces},

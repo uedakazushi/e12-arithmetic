@@ -2,8 +2,9 @@
 """Finite exact inputs for the marked-moduli reconstruction arguments.
 
 2026-12-12.  Checks integer intersection matrices, weighted monomial counts,
-a dual-number example in characteristic three, Koszul cubes, and the fixed
-boundary truncation modules.  The modular ranks are
+a dual-number example in characteristic three, Koszul cubes, the fixed
+boundary truncation modules, and integral Weierstrass coordinate identities.
+The modular ranks are
 computed both by SymPy over GF(3) and by a separate integer-list elimination.
 These checks do not prove geometric reconstruction, relative ampleness,
 descent, or an equivalence of category moduli.
@@ -264,12 +265,82 @@ def check_boundary_truncations():
     print("PASS: all 43 integral boundary truncations, commuting actions and Tate identities; max rank 23")
 
 
+def check_global_weierstrass_normal_form():
+    """Check finite algebraic inputs; Tate's algorithm remains a theorem input."""
+    y, z = sp.symbols("y z")
+    a1, a2, a3, a4, a6 = coefficients = sp.symbols("a1 a2 a3 a4 a6")
+    r, s, q = sp.symbols("r s q")
+    original = z**2 + a1*y*z + a3*z - y**3 - a2*y**2 - a4*y - a6
+    substituted = sp.expand(original.subs({y: y+r, z: z+s*y+q}, simultaneous=True))
+    expected = (
+        a1 + 2*s,
+        a2 - s*a1 + 3*r - s**2,
+        a3 + r*a1 + 2*q,
+        a4 - s*a3 + 2*r*a2 - (q+r*s)*a1 + 3*r**2 - 2*s*q,
+        a6 + r*a4 + r**2*a2 + r**3 - q*a3 - r*q*a1 - q**2,
+    )
+    rebuilt = (z**2 + expected[0]*y*z + expected[2]*z - y**3
+               - expected[1]*y**2 - expected[3]*y - expected[4])
+    require(sp.expand(substituted-rebuilt) == 0,
+            "five coordinate identities from direct integral substitution")
+    variables = (*coefficients, r, s, q)
+    # Section degrees on the original P1: a_i in O(2i), r/s/q in O(4/2/6).
+    degrees = (2, 4, 6, 8, 12, 4, 2, 6)
+    # Relative error after approximating r/s/q modulo pi^(5/3/7).
+    valuations = (1, 2, 3, 4, 5, 5, 3, 5)
+    lower_bounds = []
+    for i, expression in zip((1, 2, 3, 4, 6), expected):
+        polynomial = sp.Poly(expression, *variables, domain=sp.ZZ)
+        require(all(sum(a*b for a, b in zip(powers, degrees)) == 2*i
+                    for powers, _ in polynomial.terms()),
+                f"global section degree for a_{i}")
+        old = coefficients[(1, 2, 3, 4, 6).index(i)]
+        difference = sp.Poly(expression-old, *variables, domain=sp.ZZ)
+        lower_bounds.append(min(sum(a*b for a, b in zip(powers, valuations))
+                                for powers, _ in difference.terms()))
+    require(lower_bounds == [3, 4, 5, 6, 8], "all five jet-error bounds")
+
+    rl, sl, ql, rg, sg, qg = sp.symbols("rl sl ql rg sg qg")
+    dr, ds, dq = rg-rl, sg-sl, qg-ql-sl*(rg-rl)
+    require(sp.expand((y+dr)+rl - (y+rg)) == 0, "relative y-coordinate")
+    require(sp.expand((z+ds*y+dq)+sl*(y+dr)+ql - (z+sg*y+qg)) == 0,
+            "relative z-coordinate including the cross term")
+    er, eq, local_s = sp.symbols("er eq local_s")
+    relative_q = sp.Poly(eq-local_s*er, er, eq, local_s, domain=sp.ZZ)
+    relative_order = min(sum(a*b for a, b in zip(powers, (5, 7, 0)))
+                         for powers, _ in relative_q.terms())
+    require(relative_order == 5, "relative q has order >=5, not necessarily >=7")
+
+    # The complete jets of sections of O(d) at infinity have basis 1,...,pi^d.
+    for degree in (2, 4, 6):
+        matrix = sp.Matrix([[int(row == degree-col) for col in range(degree+1)]
+                            for row in range(degree+1)])
+        require(abs(matrix.det()) == 1, f"integral full-jet matrix for O({degree})")
+
+    coefficient_weights = (7, 14, 21, 28, 42)
+    degree_bounds = (1, 2, 3, 4, 7)
+    require(tuple(2*i-v for i, v in zip((1, 2, 3, 4, 6), (1, 2, 3, 4, 5)))
+            == degree_bounds, "Tate valuations give the five degree bounds")
+    require(tuple(weight//6 for weight in coefficient_weights) == degree_bounds,
+            "weighted homogenisation has nonnegative w-exponents")
+    require(sum(bound+1 for bound in degree_bounds)-1 == 21,
+            "twenty-one parameters after fixing the x^7 coefficient")
+    c, t = sp.symbols("c t", nonzero=True)
+    leading = z**2-y**3-c*t**7
+    normalised = c**6*leading.subs({t: t/c, y: y/c**2, z: z/c**3}, simultaneous=True)
+    require(sp.expand(normalised-(z**2-y**3-t**7)) == 0,
+            "root-free leading-coefficient normalisation")
+    print("PASS: integral Weierstrass substitutions; jet errors (3,4,5,6,8); "
+          "global degree bounds (1,2,3,4,7); root-free normalisation")
+
+
 def main():
     check_boundary_intersections()
     check_monomial_counts()
     check_characteristic_three()
     check_koszul_cubes_and_shift()
     check_boundary_truncations()
+    check_global_weierstrass_normal_form()
     print("Finite checks only; geometric reconstruction and moduli equivalences require the proofs.")
 
 
