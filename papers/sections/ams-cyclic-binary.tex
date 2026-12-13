@@ -1,0 +1,165 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{二の冪を法とする負巡回標構と全分子イデアル}
+\label{subsec:ams-cyclic-binary}
+
+整数上の二十一係数環を $A$ とし、$A_s=A/(p^s)$ へ全係数を一括して移す。
+$C_N$ と $e$ は \S\ref{subsec:ams-cyclic-pole} のものを用いる。
+$A_s$ で $u^{N+1}$ を法として延長可能な先頭項の係数全体を
+$I_{N,s}\subset A_s$、全段への延長のイデアルを $I_{\infty,s}$ とする。
+ここで $s\ge1$、$N\ge0$ とし、局所化前の環で係数を取る。
+$\Delta=F_{504}$ は $A_s$ の非零因子である。
+
+\begin{theorem}\label{thm:ams-cyclic-binary}
+$p=2$ とする。任意の $s,N$ に対して
+\[
+ \Delta^k\in I_{N,s}\quad\Longleftrightarrow\quad k\ge\min(N+1,s).
+\]
+さらに
+\[
+ I_{\infty,s}=(2,\Delta)^s,\qquad
+ I_{N,s}=I_{\infty,s}\quad\Longleftrightarrow\quad N\ge s .
+\]
+最後の安定段は分子を純冪に限ったときより一段遅い。
+安定前の全分子も定理\ref{thm:ams-binary-matrix}の行列の核で判定できる。
+\end{theorem}
+
+\paragraph{一つの完備局所環による検出.}
+ここだけは再び任意の素数で説明する。
+式\eqref{eq:ams-cyclic-edge}は $A_s$ でも成り立つ。
+臨界代数 $Q_s=Q/p^s$ は $\mathbf Z/p^s$ 上の多項式環である。
+$A_s$ の閉点で完備化し、係数体を代数閉包に拡大した
+\S\ref{subsec:ams-node-cover}の環を法 $p^s$ で使う。
+点は判別因子上に取り、内部に一つの通常二重点だけを持つとする。
+この環への基底変更で $Q_s$ の元は検出できる。
+実際、$p$ を法とすれば整域なのでこの点での局所化に単射であり、
+各 $p$ 進逐次商について同じことを使う。局所化の後の準同型は忠実平坦である。
+式\eqref{eq:ams-cyclic-ob}より一段ごとに、元が延びるかどうかを
+この点で判定できる。有限段の像イデアル自体も平坦基底変更と両立する。
+無限段についてはまず有限段の核を取り、前述の鎖の取り直しを使う。
+
+この計算では式\eqref{eq:ams-pd-test}を完備局所方程式に移せる。
+実際、臨界スキームは有限で、この閉点の上の台は一点であるから、
+障害群はこの一点での完備表示で変わらない。有限 PD 区間を
+形式級数へ移したときの各層は同じ三偏微分の Koszul 表示を持ち、
+第二商は臨界イデアルを掛けた双対化層になる。
+従って先頭項の比較と各障害群の比較で足りる。
+方程式に単元を掛ける場合は $\gamma_j(vf)=v^j\gamma_j(f)$ を使い、
+先頭の三形式には随伴公式でこの単元の効果も入れる。
+
+\paragraph{二での座標.}
+標数二で $f=z^2+xy+xyz-y^3-x^7$ を選ぶ。
+$f_z=xy$ と他の二偏微分から $x=y=0$、さらに $z=0$ となり、
+二次部は $xy+z^2$ である。閉点を代数閉体 $k$ 上に取る。
+命題\ref{prop:ams-root-order}により、二十一係数の完備環と方程式は
+\[
+ T=W(k)[[w_1,\ldots,w_{19},t]],\qquad
+ \widehat A=T[[b]],\qquad F=XY+Z^2+bZ-t
+\]
+となる。$F$ はこの小節では局所方程式であり、
+$\Delta$ は $D=b^2+4t$ の単元倍である。
+$e$ は $L\,dX\,dY\,dZ/dF$ と書け、$L$ は単元である。
+以下 $B=b+2Z$ と置く。三偏微分は $Y,X,B$ で、
+\begin{equation}\label{eq:ams-binary-normal}
+ \widehat R=T[[X,Y,B]][Z]/(Z^2-BZ+t-XY),\qquad
+ \widehat Q=T[Z]/(Z^2+t),\qquad D=B^2+4XY
+\end{equation}
+を得る。最後の等式は $\widehat R$ での等式である。
+$L\bmod(X,Y,B)=l_0+Zl_1$ と書くと、
+$l_0$ に加えて $l_1$ も $T$ の単元である。
+これを法二で確かめる。$g$ は $b$ の単元倍であり、
+$be$ の第一障害は $L\,dX\,dY$ の微分から $l_1$ である。
+一方、元の式のまま $b=U f+\sum_i V_i f_i$ と書ける。
+実際、$b$ は臨界環で零になる。閉点で $V$ は Hessian の根基に入る。
+しかも $db$ は係数方向で非零であり、$V(0)=0$ なら
+$F$ の $b$ 方向の一次変形が表す $Z$ の項を検出できない。
+詳しくは、$b$ を微分する余法関係で $V(0)=0$ なら
+$db=U(0)d_A f$ となるが、右辺は $dt$ の倍数である。
+従って $V_z(0)\ne0$ である。
+\S\ref{subsec:ams-cyclic-pole}の標数二の発散計算をこの点で行うと
+$V_z(0)[xyz]f=V_z(0)$ である。障害の生成元の変更は単元倍なので
+$l_1$ が単元となる。
+
+\paragraph{有限行列.}
+$M\in\widehat R$ に対し、式\eqref{eq:ams-binary-normal}の
+$1,Z$ 表示で $T$ 線型写像 $P_n:\widehat R\to\widehat Q$ を定める。
+$X,Y$ の指数が異なる項は零とする。
+$a,m\ge0,\ a+m=n$ で残る項は次の二種類だけである。
+\begin{equation}\label{eq:ams-binary-moments}
+\begin{split}
+ P_n((XY)^a B^{2m}(c+Zd))&=a!\frac{(2m)!}{m!}(c+Zd),\\
+ P_n((XY)^a B^{2m-1}(c+Zd))&=a!\frac{(2m-1)!}{(m-1)!}d\qquad(m>0).
+\end{split}
+\end{equation}
+$c,d$ は $T$ の元とする。完備環の分子 $a'$ に対して
+\begin{equation}\label{eq:ams-binary-test}
+ a'\in I_{N,s}\widehat A/(2^s)
+ \quad\Longleftrightarrow\quad
+         P_n(a'L)=0\bmod 2^s\quad(0\le n\le N)
+\end{equation}
+となる。左辺の分子は法 $2^s$ で読む。
+
+実際、式\eqref{eq:ams-pd-test}で各分割冪の係数に
+$Z$ について一次までの表示をそのまま持ち上げる。
+$X$ があれば $X=F_Y$ で割って $Y$ で微分し、$Y$ だけ残れば
+$Y=F_X$ で割って $X$ で微分する。この操作は $T$ を定数とし、
+等しい指数 $a$ から $a!$ を得る。次に $B=F_Z$ で割り、
+$\partial_Z+2\partial_B$ を施す。各割り振りで
+$Y W_X+XW_Y+BW_Z$ が元の表示に等しいことは
+$F$ を法とする前にも成立し、発散を取っても $Z$ の一次を超えない。
+従って残りの $1,Z$ 係数が零ならそのまま次段に進める。
+$B^d$ の処理で $m$ 回中 $Z$ を微分しなければ $d=2m$ のときだけ
+$2^m(2m-1)!!$ が残る。$Z$ を一回微分する場合の係数 $c_m$ は
+$c_1=1$、$c_m=(2m-2)!/(m-1)!+2(2m-2)c_{m-1}$ となり、
+第二式を得る。各段の符号 $(-1)^n$ は零判定に影響しない。
+
+\begin{theorem}\label{thm:ams-binary-matrix}
+$0\le j\le N$ の $D^j,bD^j$ を列、$0\le n\le N$ の
+$1,Z$ の係数を行とする式\eqref{eq:ams-binary-test}の
+$T$ 上の行列は、可逆な行列の左右からの積で対角化できる。
+対角成分の二進指数の多重集合は
+\[
+           (0,1,\ldots,N),\quad (0,1,\ldots,N-1),\quad(2N+1)
+\]
+である。$N=0$ では中央の列挙を空とする。
+これらの列の係数は $\widehat A/(D^{N+1})$ で一意に取れ、
+残りの $D^{N+1}$ 倍は検査不要である。
+\end{theorem}
+\begin{proof}
+$D^{N+1}$ は $b$ の distinguished 多項式なので表示は一意である。
+$P_n(D^j H)$ は $n<j$ で零、全ての $n$ で $2^j$ の倍数である。
+実際、$D^j$ の $4^i(XY)^i B^{2j-2i}$ からは少なくとも
+$2^{2i+j-i}$ が出る。これは式\eqref{eq:ams-binary-moments}の
+二つの階乗比の付値が $m,m-1$ であることによる。
+$n=j$ では
+\[
+ P_j(D^j H)=2^j u_j\,H|_{\widehat Q},\qquad
+ u_j=2^{-j}\sum_{i=0}^j\binom ji4^i i!\frac{(2j-2i)!}{(j-i)!}
+               \in\mathbf Z_2^\times .
+\]
+従って対角ブロックは $2^j u_j(l_0+Zl_1)$ 倍した $1,-2Z$ であり、
+元の行列式は $2^{(N+1)^2}$ の単元倍である。
+
+各列を $2^j$ で割った行列を法二で見る。$bD^j$ 列の第 $j+1$ ブロックは
+$l_1$ である。実際 $i=0$ だけが残り、$b=B-2Z$ の $B$ と
+$L$ の $Z$ 係数を取るときだけ階乗比の付値が $j$ である。
+従って $D^{j+1}$ 列の $l_0+Zl_1$ と合わせて基底を作る。
+最初のブロックでは $D^0$ 列の定数成分を取ると、最後の $bD^N$ を除く
+全列の正規化後の小行列式が単元になる。
+これらの正規化列を基底へ延長し、元の行列にこの行変換だけを施す。
+最後の列は $2^N$ で割れるので、最終成分以外は先行の列で消せる。
+最後の指数は $(N+1)^2-N^2$ となる。主イデアル整域上での
+標準形の存在は仮定していない。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:ams-cyclic-binary}の証明]
+純冪は対角ブロックで判定できる。$N\ge s$ では最終列と
+$j\ge s$ の列が零で、残りの正規化列は独立な直和因子を張る。
+従って係数がそれぞれ $2^{s-j}$ で割れることが必要十分であり、
+完備環での答えは $(2,D)^s$ である。
+その縮約は $(2,\Delta)^s$ である。実際、この冪の商での
+二進濾過の第 $i$ 商は $0\le i<s$ で
+$A/(2,\Delta^{s-i})$ となる。これは $\Delta$ の法二での正則性から従う。
+$g$ の既約性により各商を選んだ閉点で検出できる。
+一方 $N=s-1$ では $bD^{s-1}$ が完備環の核に入るが $(2,D)^s$ に入らない。
+有限段の核の平坦基底変更により、元の環でもこの段でまだ安定していない。
+\end{proof}

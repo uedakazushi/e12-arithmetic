@@ -1,0 +1,169 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{奇素数冪での全分子の有限判定と最初の相殺}
+\label{subsec:ams-cyclic-numerator}
+
+$p$ は奇素数、$r=(p-1)/2$、$r_b=(p^b-1)/2$ とし、
+$J=(p,\Delta^p)$ と置く。
+定理\ref{thm:ams-node-witt}の純冪の試験を線型に重ねる場合、
+係数ごとに独立に試験できる範囲には限界がある。
+
+\begin{theorem}\label{thm:ams-cyclic-numerator}
+$1\le s\le r$ では
+\[
+               I_{\infty,s}=J^s,\qquad
+   I_{N,s}=I_{\infty,s}\quad\Longleftrightarrow\quad N\ge ps+r-1.
+\]
+$s=r+1$ では $K=pr$ とすると、
+$\Delta^{K+r}$ は全段に延び、$\Delta^K$ は延びない。
+一方、$a,c\in A$ で $ac\notin(p,\Delta)$ を満たすものが存在して
+\[
+                 a\Delta^K+p c\Delta^{K-r}\in I_{\infty,r+1}
+\]
+となる。この二項は個々には延びない。
+従ってこの段で初めて、延長可能な $p^i\Delta^j$ が生成する
+イデアルよりも全分子イデアルが真に大きくなる。
+全ての $s$ に対する判定は以下の有限個の線型合同式で与えられる。
+\end{theorem}
+
+\paragraph{合同式の作り方.}
+法 $p$ の判別因子上で通常二重点が一つ、$H_p\ne0$ の閉点を取る。
+そのような非空開集合があることは
+\S\ref{subsec:ams-cyclic-pole}の双有理性と
+式\eqref{eq:ams-node-hasse}の証明で示した。
+完備係数環を $S[[T]]$ とする。$S$ は他の二十係数を動かす
+Witt 環上の形式冪級数環であり、
+$T=t-t_0$ は $f=h-t$ の $h$ の臨界値からの差である。
+実際、Hessian が可逆なので臨界点とその値を $S$ 上に取れ、
+$\Delta$ は $T$ の単元倍である。
+\S\ref{subsec:ams-cyclic-node}の $q,L$ は $T$ と独立に選べる。
+次の量を一度計算する。
+\[
+ d_n=(2n+1)!!/2^n,\quad
+ \lambda_j=M_j(L_{2j})/d_j,\quad
+ B(n)=\max\{b:r_b\le n\},\quad
+ w(n)=\nu(n)-B(n).
+\]
+ここで $\nu(n)=v_p(d_n)$ である。
+$\lambda_j$ は $S[1/p]$ の元で、計算には
+普遍整数係数を $p$ 進に持ち上げたものを使う。
+
+\begin{proposition}\label{prop:ams-numerator-test}
+$a=\sum a_k T^k$ が延びるための必要十分条件は
+\begin{equation}\label{eq:ams-numerator-convolution}
+      d_n\sum_{k=0}^n a_k\lambda_{n-k}\equiv0\bmod p^s
+           \qquad(0\le n\le N,\quad w(n)<s)
+\end{equation}
+である。
+無限段でも $n<ps+r$ までで十分である。
+先に $a_k$ を任意に持ち上げ、各 $d_n\lambda_{n-k}$ の積を整にしてから還元する。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:ams-node-moment}の線型性から、先行の検査が全て通ったとき
+次の定数項は共通符号を除いて式\eqref{eq:ams-numerator-convolution}の左辺である。
+この操作では代表を $T=q$ により $T$ を含まない形にしている。
+定理\ref{thm:ams-node-witt}の証明から
+\[
+ p^{B(j)}\lambda_j\in S,\qquad
+                   p^b\lambda_{r_b}\in S^\times.
+\]
+後者には選んだ点での $H_p$ の非消滅を用いた。
+従って積は $p^{w(n)}$ で割れる。しかも
+\[
+ w(n)=\sum_{l\ge1}\max(0,\lfloor(n-r_l)/p^l\rfloor)
+\]
+なので $n\ge ps+r$ なら $w(n)\ge s$ となる。
+\S\ref{subsec:ams-cyclic-binary}の検出により元の全係数環でも判定できる。
+\end{proof}
+
+\paragraph{最初の $r$ 段.}
+ここでの段は $p$ の冪の指数である。
+$s\le r$ では $ps+r\le r_2$ なので
+検査範囲の $\lambda$ の分母は高々 $p$ である。
+$n<r$ なら $\nu(n)=0$、$r+pd\le n<r+p(d+1)$
+なら $\nu(n)=d+1$ である（$0\le d<s$）。
+$p^iT^k$ の各検査の値は $p^{i+\lfloor k/p\rfloor}$ で割れる。
+実際、$n-k\ge r$ なら $\nu(n)\ge1+\lfloor k/p\rfloor$、
+そうでなくても $\nu(n)\ge\lfloor k/p\rfloor$ である。
+従って $(p,T^p)^s$ が核に入る。
+
+逆に $a$ がこの冪に入らないとし、
+$m=\min_k(v_p(a_k)+\lfloor k/p\rfloor)<s$ とする。
+最小値を与える最大のブロック $pd\le k<p(d+1)$ を取る。
+$n=r+pd,\ldots,r+p(d+1)-1$ の検査を $p^{m+1}$ を法として見る。
+前のブロックは $v_p(a_k)\ge m-d+1$ なので消え、
+後のブロックは $d$ の選択で消える。
+このブロックに残るのは $p^m$ を除けば
+$(a_{pd+j}/p^{m-d})_{0\le j<p}$ への下三角行列で、
+対角成分は $d_n/p^{d+1}$ と $p\lambda_r$ の積である。
+これは単元だから矛盾する。
+完備環での等式を戻すには、$J^s$ の $p$ 進逐次商が
+$A/(p,\Delta^{p(s-i)})$ ($0\le i<s$) であることを使えばよい。
+最後の検査が必要なことは $\Delta^{ps-1}$ が
+$n=ps+r-1$ で初めて失敗することから従う。
+
+\paragraph{最初の相殺.}
+$s=r+1$ とする。$K+r=r_2$ に注意する。
+以下の多項式を $(S/p)[x]/(x^p)$ で作る。
+\[
+ U=\sum_{j=0}^{p-1}p\lambda_{r+j} x^j,\qquad
+ V=\sum_{j=0}^{r-1}\lambda_j x^j,\qquad E=-V/U.
+\]
+$U,V$ は単元であり、$E$ の $x^r$ 未満の代表の任意の持上げを
+$\widetilde E$ とする。次の等式が成り立つ。
+\begin{equation}\label{eq:ams-numerator-first-relation}
+ I_{\infty,r+1}\widehat A
+   =p(p,T^p)^r+\left(T^K+pT^{K-r}\widetilde E(T)\right)
+                       \pmod {p^{r+1}},\qquad
+                  \widehat A=S[[T]] .
+\end{equation}
+左辺は法 $p^{r+1}$ への拡大である。
+実際、前段の判定から $a\in(p,T^p)^r$ に限れる。
+$n\ge r_2+p$ は自動であり、
+$r_2\le n<r_2+p$ では $\nu(n)\ge r+2$ である。
+ここで $B(n-k)\ge2$ となるのは $k<p$ のときに限られ、
+その場合には $a_k$ が $p^r$ で割れる。よってこの区間も消える。
+$n<r$ は $a_k\in p^{r+1}$ ($k<r$) を要求する。
+残りは $0\le d<r$ のブロックについて
+\[
+ A_d(x)=\sum_{j=0}^{p-1}(a_{pd+j}/p^{r-d})x^j\bmod p
+                  \qquad(0\le d\le r)
+\]
+を使って
+\[
+                U A_d+x^{p-r} V A_{d+1}=0\bmod x^p
+\]
+となる。実際、前のブロックは消え、当該ブロックでは
+$n-k\ge r$ の部分だけ、次のブロックでは $n-k<r$ の部分だけが残る。
+$2(p-r)>p$ より $A_0,\ldots,A_{r-2}$ は零で、
+$A_{r-1}=x^{p-r}E A_r$ である。
+$r=1$ のときも $A_0$ の定数項が消えるので $n<r$ の条件を満たす。
+これが式\eqref{eq:ams-numerator-first-relation}を与える。
+実際、右辺第二生成元を $T^r$ 倍すれば、第一イデアルを法として
+$T^{K+r}$ も得られる。
+
+$\Delta/T$ が単元なので、完備環上で定理の二項の関係が両係数を
+単元として存在する。これを全係数環へ戻す。
+$A^2$ から $A_{r+1}/I_{\infty,r+1}$ へこの二項の和を送る写像を取る。
+命題\ref{prop:ams-numerator-test}の打切りと平坦性により、
+完備環での核は元の核の拡大である。
+従って元の核には選んだ閉点で第一係数が非零の元がある。
+$E(0)$ は単元なので、この元の第二係数も同じ点で非零となる。
+どちらか一項だけでは $n=K$ の検査で失敗する。
+さらに完備環で $T^{K+r}$ は延び、検出により $\Delta^{K+r}$ も延びる。
+$p^i\Delta^j$ が延び、$i=0$ なら $j\ge K+r$ である。
+実際、これより小さい純冪が延びれば $T^{K+r-1}$ も延びるが、
+$A_{r-1}=x^{p-r}E A_r$ に反する。
+従ってこのような単項式の生成するイデアルを法 $p$ で見ても、
+二項の関係の先頭の $\Delta^K$ を作れない。
+これで定理\ref{thm:ams-cyclic-numerator}の全ての主張が従う。
+\hfill$\square$
+
+\begin{example}[法九の補正と Hasse 不変量]
+$p=3$ なら $r=1$ で、式\eqref{eq:ams-numerator-first-relation}の
+第二生成元は $T^3+3T^2\widetilde E(0)$ である。
+$L$ の定数項を $L_0$ とすると
+$E(0)=-L_0/(2 M_1(L_2))$ を法三で取る。
+分母の非消滅は式\eqref{eq:ams-node-hasse}による。
+判別式の三乗にこれだけの補正を許す場合と、純冪に限って
+四乗が必要な定理\ref{thm:ams-node-witt}とは整合する。
+\end{example}

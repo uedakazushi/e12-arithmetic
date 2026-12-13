@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.58}
+\author{}\date{2026年12月13日\quad v0.59}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -300,6 +300,12 @@ smallなHodge平坦座標との比較に必要な基礎論は
 正係数での射程と収縮の取り直しは命題\ref{prop:ams-cap-relative}と
 例\ref{ex:ams-cap-completion}、異なる共通圏での比較は
 定理\ref{thm:ams-cap-apex}で扱う。
+
+\cite[Theorems~5.8, 5.10]{SheridanBig25}の円環による議論と併せて、
+定理\ref{thm:ams-cardy-ordinary-restricted}で二出力と内部の対角の
+摂動を同時に扱い、通常の鎖で空語に制限した Cardy の式を得る。
+系\ref{cor:ams-cardy-cancel}は同じ可逆元を消去し、単位の厳密な同定を経ずに
+原始性と生成を証明する。
 はめ込み模型からの向きの比較は別の入力である。
 命題\ref{prop:ams-flip-conic}では補助直線で安定化して二節の行列式を計算し、
 系\ref{cor:ams-flip-sign}では符号付きの混合比較の下で補正前の符号も決める。
@@ -383,6 +389,9 @@ $P^0$ の計算に対し、ここでは三重対角の四段目から
 \cite[\S\S3.6--3.7]{KellerInfinity}の余代数による記述を使い、
 定理\ref{thm:ams-higgs-five-change}で比較の変更で生じる差の全体を計算する。
 定理\ref{thm:ams-higgs-five-zero}では Hasse 零上の二捩れを分離する。
+さらに定理\ref{thm:ams-higgs-six-invariance}、\ref{thm:ams-higgs-six-three}で
+六入力の類の不変性と三での消滅、定理\ref{thm:ams-higgs-five-six}、
+\ref{thm:ams-higgs-five-square}で五文字の検査の縮小と階数四十四の商を得る。
 定理\ref{thm:ams-higgs-all-forms}では、四入力以降に基底四形式以上の
 補正を許すと、同じ条件で全形式への移送が可能であることを示す。
 積は十二入力で打ち切れる。この移送にも $u=0$ を仮定する。
@@ -440,6 +449,8 @@ $p$ 曲率で判定する。比較の濾過についての条件は不要であ�
 判定する最大入力数の最小値が標数二で四十六、奇標数で八十六であることを示す。
 位数七の作用と高さの制約には
 \cite[Theorem~(2.1)]{NygaardSupersingular}を用いる。
+標数三で高さ六以上のとき、超特異かどうかの判定には
+七十四入力が必要十分である（定理\ref{thm:ams-sixth-ternary}）。
 
 混合積については\cite[(3.12)--(3.13)]{AbouzaidKraghSimple}の
 埋め込みの場合の比較を使う範囲を補題\ref{lem:ams-mixed-local}で指定する。
@@ -548,6 +559,16 @@ Todd類の平方根を整係数で仮定しない。
 奇素数の冪を法とする判定は定理\ref{thm:ams-node-witt}に与える。
 定理\ref{thm:ams-cyclic-weight}でこの結果を語長の上界に変え、
 系\ref{cor:ams-cyclic-twelve}で原始十二本を得る。
+
+定理\ref{thm:ams-cyclic-binary}、\ref{thm:ams-cyclic-numerator}では
+素数冪での全分子を調べ、単項式だけでは見えない相殺を計算する。
+Hasse--Witt 行列と周期の合同には
+\cite[Theorem~1.2, Remark~1.3]{HLYY}があり、
+同文献の指定した退化点での周期の打切りと比較できる。
+ここで使うのは一節点での消滅周期と、法 $p^2$ で二項の差が
+負巡回鎖に延びる条件である。
+定理\ref{thm:ams-cyclic-hasse}では、奇素数でこの条件と原始接続の対から
+標構付き Hasse 多項式全体を復元する。
 この部分はFukaya側の接続定理の監査から独立である。
 さらに命題\ref{prop:ams-mixed-comparison}は指定した負巡回比較を誘導する
 混合複体の導来圏での同型が一意であることを示す。
@@ -869,6 +890,7 @@ $[D(F_{504})/(\mathbf G\rtimes\mathbf G_m)]\to\mathscr P_{M,H_{30}}$
 原始CY標構を保つ射、直線のみを保つ射、fppf降下も比較できる。
 四十三の最小性は通常Homだけの入力に関するものであり、実際の全圏同値については
 四十二対象の保存で十分である。
+定理\ref{thm:ams-eleven-window}は、連続十一個の捻りを各幾何点で集合として保つ同値を、座標同型と基底の直線束で記述する。境界上の二つの離れた台から直和因子を取り出すことで、全二十一係数での厚い生成には十一項で十分となる。命題\ref{prop:ams-eleven-sharp}は三因子の行列因子分解からの射でこの一様な下界を示す。剰余加群の場合にも直和因子を取ることで、系\ref{cor:ams-thirteen-lifts}では独立な比較と反転の排除に使う中央のラベルを十三個にできる。
 Cartier随伴、Koszul完全性、導来Morita理論という一般手法は既知であり、
 本稿ではこれらを本例の整数標識と固定した有限加群へ具体化する。
 補題\ref{lem:marked-degreewise-polynomial-transfer}は、中央MF複体の各次数の
@@ -991,6 +1013,8 @@ determinant形式の全整数での原始正規化は
 準楕円の場合に球面対象の格子の飽和を調べる。
 定理\ref{thm:so-nodal-inertia}では重み二百五十二の平方根の十二節点での
 初期式から、非被約な慣性による局所検査の限界を示す。
+定理\ref{thm:so-trace-precision}で持上げの問題を有限精度に帰着し、
+定理\ref{thm:so-four-stabilizer}で位数四の安定化群に沿う持上げを与える。
 豊富類$H_n=nO+(2n+1)F-\rho$のうち、奇素数では
 $H_{30}^2=1240$と$H_{32}^2=1492$を使い分け、二では
 $(H_{31}+F)^2=1426=2\cdot713$を用いる。
@@ -4235,6 +4259,21 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-higgs-five-zero}
 \input{sections/ams-height-arity}
 \input{sections/ams-root-exceptional}
+\input{sections/ams-cyclic-binary}
+\input{sections/ams-cyclic-numerator}
+\input{sections/ams-cyclic-hasse}
+\input{sections/ams-cardy-matching}
+\input{sections/ams-cardy-ends}
+\input{sections/ams-cardy-relative}
+\input{sections/ams-cardy-stokes}
+\input{sections/ams-cardy-unit}
+\input{sections/ams-window-germs}
+\input{sections/ams-eleven-window}
+\input{sections/ams-higgs-six-invariance}
+\input{sections/ams-higgs-six-three}
+\input{sections/ams-higgs-five-six}
+\input{sections/ams-higgs-five-square}
+\input{sections/ams-sixth-ternary}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -17396,6 +17435,9 @@ $B_{\mathrm{SO}}/C_{\mathrm{char}}$の非零性を推定したりはしない。
 \input{sections/ams-so-constant-line}
 \input{sections/ams-so-height-three}
 \input{sections/ams-so-nodal-inertia}
+\input{sections/ams-so-sixty-four}
+\input{sections/ams-so-residue-field}
+\input{sections/ams-so-four-stabilizer}
 
 \begin{thebibliography}{GHHPS}
 \bibitem[Gan23]{GanCircle}
@@ -17794,7 +17836,7 @@ Lemmas~7.10, 7.14, 7.26, 7.28, \S\S7.1--7.2, 7.6, 8--9.
 \bibitem[She20]{SheridanFormulae}
 N. Sheridan, \emph{Formulae in noncommutative Hodge theory},
 \url{https://arxiv.org/abs/1510.03795v3}.
-確認箇所：Theorem~3.32, Corollary~4.13, Definitions~5.1, 5.19,
+確認箇所：\S3.4 (7), Lemma~5.10 (33), Theorem~3.32, Corollary~4.13, Definitions~5.1, 5.19,
 Propositions~5.20--5.22, 5.24, 5.34--5.36, Lemma~5.38, Corollary~5.39, Appendix~B.
 
 \bibitem[GS25]{GSCyclic25}
