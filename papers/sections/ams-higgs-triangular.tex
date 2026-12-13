@@ -1,0 +1,165 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{全方向で厳密に結合的な Higgs 模型の積}
+\label{subsec:ams-higgs-triangular}
+
+定理\ref{thm:ams-higgs-family}の普遍平滑開集合の主開集合で
+$W$ の順序付き基底 $w_1,\ldots,w_{10}$ を取り、
+$q$ が大きさ一または二の連続する対角ブロックに分かれているとする。
+$H_2$ の任意の持上げを $s$ と書く。
+
+\begin{theorem}\label{thm:ams-higgs-triangular}
+$P\to W$ のこの基底での成分を $\theta_a\in P^\vee$ とする。
+原始三重テンソル
+\[
+       \delta=\sum_{a<b}\theta_a\wedge\theta_b\,[w_a,w_b,f]
+                  \in K^2
+\]
+を交点対で二入力の演算に戻し、原始部分以外からの入力では零とする。
+このとき
+\[
+      \mu_s=\mu+s\delta
+\]
+は重み零で単位と増大を保つ厳密に結合的な微分次数付き代数の積となり、
+$I\mu_s\simeq\smile\circ(I\otimes I)$ が成り立つ。
+法二での補正の係数は $H_2$ そのものである。これらの等式とホモトピーは
+任意の係数変更に保たれる。異なる基底や持上げで得た二つの積は
+共通の定義域で鎖ホモトピックである。
+\end{theorem}
+\begin{proof}
+指定の基底は各点の近傍で取れる。まず局所環で考える。単元の自己対を持つ元があれば
+その直線を直交直和因子として外す。なければ完全性から相互の対が
+単元である二元を選ぶ。自己対がともに極大イデアルに入るので
+二元の Gram 行列は可逆である。その平面を外して繰り返せばよい。有限個の操作なので近傍上に延びる。
+
+\emph{Bockstein の代表.}
+$W$ の元を交点対で線型形式と同一視する。
+$A_i\in W^{\otimes3}$ を後ろ三変数で対称に取り、
+$i<j$ で
+\begin{equation}\label{eq:ams-higgs-ordered}
+ A_i(w_j,v,w)-A_j(w_i,v,w)
+    =q(w_i,v)q(w_j,w)+q(w_i,w)q(w_j,v)
+\end{equation}
+となるようにする。ここで $A_i$ の引数は通常の順の評価である。
+次の規則を四つの基底文字の多重集合ごとに使う。
+\begin{enumerate}
+\item 二つの異なるブロックから二文字ずつの場合、
+先頭が早いブロックにあれば、各ブロック内の二文字の対の積を与える。
+先頭が遅いブロックにあれば零とする。
+\item 全て同じ二次ブロックにあり、その二文字 $w_i,w_j$（$i<j$）を
+ともに含む場合、先頭が $w_i$ なら、残りから $w_j$ を一つ除いて
+得た二文字 $v,w$ を用いて式\eqref{eq:ams-higgs-ordered}の右辺を与える。
+先頭が $w_j$ なら零とする。
+\item 他の場合は零とする。
+\end{enumerate}
+第一の場合、先頭の二文字が同一ブロックなら両辺が零で、
+異なるブロックなら右辺で一方だけを残せば左辺と一致する。
+第二の場合は同じ文字のどの出現を除いても値は同じである。
+残る場合はブロックの直交性で右辺が零になる。
+これで所要の対称性と式を得る。
+
+$h\in K^1$ を $P\to W$ を通して
+$h(w_i)=A_i+[e,w_i,f]$ と定める。
+$dh(w_i,w_j)=N_{w_i}h(w_j)-N_{w_j}h(w_i)$ の
+$e,f,f$ 型の成分は $q$ の対称性から零である。
+$W,W,f$ の順の成分は
+\[
+ A_i(w_j,-,-)-A_j(w_i,-,-)+w_i\otimes w_j-w_j\otimes w_i
+             =2w_i\otimes w_j\qquad (i<j).
+\]
+従って $dh=2\delta$ であり、$K^3$ は局所自由なので $d\delta=0$ である。
+これらの計算は整係数で行った後で係数を変更する。
+法二の $h$ は定理\ref{thm:ams-higgs-torsion}の規格化で
+$B=0,\ C=\mathrm{id}$ である。
+従って $[\delta]=\Delta$ であり、定理\ref{thm:ams-higgs-family}から
+$I\mu_s\simeq\smile\circ(I\otimes I)$ が従う。
+
+\emph{四形式の相殺.}
+$x=\sum_a\theta_a w_a$ とし、この段落に限って二形式を係数とする作用素を
+\[
+      Dv=\sum_{a<b}\theta_a\wedge\theta_b\,q(w_a,v)w_b
+\]
+と書く。随伴を $D^*$ とする。$D^2v$ は
+\[
+ \sum_{a<b,\ c<d}
+ \theta_a\wedge\theta_b\wedge\theta_c\wedge\theta_d\,
+                    q(w_a,v)q(w_b,w_c)w_d
+\]
+である。四文字は異なるとしてよい。
+$q(w_b,w_c)$ が零でないなら $b,c$ は隣り合う二文字なので、
+$b,c$ を交換しても $a<c,\ b<d$ が成り立つ。
+この交換で二項は符号を変えて相殺する。従って $D^2=0$ である。
+さらに
+\[
+       D x=D^* x=0,\qquad (D-D^*)v=q(x,v)\wedge x .
+\]
+実際、差の式は $a<b$ と $a>b$ の和に分ければ分かる。
+一般の $q$ で
+$Dv$ は $q(w_a,v)$ を係数とするので、
+$Dx$ において異なる $a,c$ の寄与は $q(w_a,w_c)$ が零でないとき
+隣接性により対をなし、$a,c$ の交換で消える。
+$D^*x$ でも同じ議論を使う。
+従って $D(D-D^*)=0$ である。また $q(x,Dv)=0$ により $(D-D^*)D=0$ である。随伴も取ると $D^2,DD^*,D^*D,(D^*)^2$ は全て零である。
+
+対で読んだ $\delta$ の零でない可能性のある値は
+\[
+       \delta(e,v)=Dv,\qquad \delta(v,e)=D^*v,\qquad
+       \delta(v,w)=q(Dv,w)f\qquad (v,w\in W)
+\]
+だけである。従って $\delta$ を二重に合成した二通りの項は
+それぞれ零になる。$\mu_s$ の結合則の一次項は、原始三入力では
+$q(\delta(a,b),c)=q(a,\delta(b,c))$ という三巡回不変性であり、
+他の入力では単位、直交性、最高次との積から従う。
+また $d\delta=0$ が微分との両立を与える。
+\end{proof}
+
+この構成で厳密に結合的なのは共通模型上の積である。
+絶対形式への比較で得られるのは二入力のホモトピーであり、
+高次の障害全ての消滅や積の厳密な可換性は主張しない。
+
+\paragraph{補正した積の三入力比較.}
+$W_{\mathrm{all}}$ は境界成分も含む相対二次全体、
+$L_{\mathrm{top}}$ は最高次の直線とする。
+この段落ではさらに三を逆転し、\S\ref{subsec:ams-absolute-koszul}の増大を使い、$m=\mu_s$ には前定理の積を使う。
+
+\begin{proposition}\label{prop:ams-higgs-three}
+$u=0$ で全方向を残しても、$(H,m)$ から絶対形式への
+二入力の比較ホモトピーを調整し、
+三入力の障害の $W_{\mathrm{all}}^{\otimes3}\to L_{\mathrm{top}}$ 成分を消せる。
+従って基底形式の生成元を任意の二方向に制限すれば、
+単位と増大を保つ三入力までの比較が存在する。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:ams-absolute-three}と同じく
+$\partial f=Im-\smile(I,I)$ とし、$D$ の式で $q$ を $m$ に替える。
+結合性から $\partial D=0$ である。
+その最高次成分の類を $\ell$ とし、
+$h=C(I,I)+f-f\gamma$ と置く。全体では
+$\partial h=I(m-m\gamma)$ なので、$h$ の閉性は仮定しない。
+しかし $h|_{L_{\mathrm{top}}\otimes W_{\mathrm{all}}}$ は閉じている。
+従って $h(q(a,b),c)$ の最高次成分の類 $t$ は定義できる。
+ここで $q$ は補正前の最高次への積である。
+
+$\ell,t$ の属する重み零の群
+$H^{-1}\operatorname{Hom}(W_{\mathrm{all}}^{\otimes3},L_{\mathrm{top}})$
+から、基底形式のイデアル $J$ の二乗を法とした同じ群への写像は単射である。
+実際、次数 $-1$ の項は一形式、次数 $-2$ は零形式だけであり、
+この二項とその間の微分は切断しても変わらない。
+比較 $I$ は切断後も各随伴次数で擬同型であるため、
+最高次成分の読取りは切断と可換である。
+法 $J^2$ では $m=\mu$ なので定理\ref{thm:ams-absolute-three}の
+巡回和の計算をそのまま使え、
+$(1+\sigma+\sigma^2)(\ell-t)=0$ が成り立つ。
+単射性からこれは全方向での等式である。
+
+三が単元なので $\ell-t$ は $1-\sigma$ の像に入る。
+前記定理と同様、$W_{\mathrm{all}}^{\otimes2}$ から $W_{\mathrm{all}}$ への閉写像、
+および $L_{\mathrm{top}}\otimes W_{\mathrm{all}}$ から $L_{\mathrm{top}}$ への閉写像を
+$I$ で送って $f$ に加えれば、$1-\sigma$ の像と $t$ とを消せる。
+実際、これらの変更の最高次成分への寄与も法 $J^2$ で計算すればよく、
+同じ単射性を使える。変更に用いるのは全方向で閉じた写像である。
+
+残る三入力の障害は共通模型で少なくとも三形式を要する。
+$W_{\mathrm{all}}^{\otimes3}$ から相対二次への出力では
+$6-1-2=3$、最高次を一つ以上含む入力でも
+$8-1-4=3$ 以上である。従って二方向では全て消える。
+\end{proof}

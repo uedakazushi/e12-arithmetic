@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.49}
+\author{}\date{2026年12月13日\quad v0.50}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -192,6 +192,8 @@ $H_{30}$が豊富な$M$標識付きK3のモジュライ全体と、
 平滑性を外した場合にも、幾何学的ファイバーが整 Gorenstein、
 双対化層が自明、不正則数零という条件の下で、同じ豊富標識を持つ
 曲面のモジュライと全係数の圏のモジュライを同定する。
+この全係数族で、十曲線の多重切断環の十三生成元一関係式と、
+全標識次数でのコホモロジーの任意基底変更も得る。
 幾何側の開性には、unimodularな格子標識の十個の独立な延長条件を用いる。
 豊富標識からquasi-ellipticをEuler数で除外し、Tateの局所正規形を
 基本線束の有限jetで大域化することで、全標数の幾何学的点の実現を証明する。
@@ -313,6 +315,46 @@ smallなHodge平坦座標との比較に必要な基礎論は
 一方、滑らかなアフィン相対曲線基底では整数上、
 滑らかなアフィン相対曲面基底では二を逆転して、全入力の乗法的比較を得る
 （定理\ref{thm:ams-absolute-three}、系\ref{cor:ams-absolute-surface}）。
+
+定理\ref{thm:ams-higgs-family}では $u=0$ での障害を非平坦な係数変更の下でも決定する。
+定理\ref{thm:ams-higgs-triangular}では局所基底と Hasse 係数を使い
+全方向で厳密に結合的な補正積を与える。
+\cite[Theorem~A]{FlynnConnolly}の $E_\infty$ 代数の可換化と区別し、
+定理\ref{thm:ams-higgs-commutativity}では導来圏で二入力の積だけを指定する。
+この意味ですら、法二の Hasse 係数が零であることが
+厳密に可換な模型の存在に必要十分である。
+定理\ref{thm:ams-cup-restriction}により、標数二の通常点で
+方向を制限して補正前の比較が乗法的になる条件は、
+その像が全等方であることと同値である。
+
+\paragraph{多重切断環の先行結果との関係。}
+複素数体上で $\operatorname{NS}(Y)=M$ のとき、
+\cite[\S10.1, Proposition~10.1]{CoxRoulleau}には十本の $(-2)$ 曲線、
+切断を持つ楕円ファイバーと $\mathbb F_4$ 上の二重被覆の記述がある。
+複素 K3 曲面の Cox 環の有限生成と有効錐の多面体性の同値は
+\cite[Theorem~2.7]{CoxAHL}による。
+同論文の Propositions~6.5--6.9 では Picard 数二から五の場合と
+del Pezzo 曲面の二重被覆の特定の族の表示を与える。
+また \cite[\S3, (3.1)--(3.4), Proposition~3.4]{HU} は
+重み四十二の方程式と無限遠の $T_{2,3,7}$ 配置を記述する。
+
+解消グラフの三本の枝から三項式を作る表示には、
+du Val 特異点と表面商特異点の場合の
+\cite[Theorem~5.3]{CoxFGL}、\cite[Construction~3.20, Theorem~5.3]{CoxDontenBury}
+がある。標数零で複雑度一のトーラス作用がある場合の三項式の一般論は
+\cite[Theorem~1.3]{CoxHausenSuess}にある。
+標数零で全変形係数を零にした中心の表示はこの公式からも得られる。
+型 $\mathrm{II}^*$ のファイバーを持つ極大有理楕円曲面 $X_{22},X_{211}$
+でも十三生成元一関係式の例がある
+\cite[Theorem~4.5, Table~4]{CoxAGL}。
+半安定な複素 Jacobian 楕円曲面で $\chi\ge3$ の場合の
+切断とファイバーによる部分環の表示、型 $I_2$ の計算には
+\cite[Theorems~1.5--1.6]{CoxLafaceLi}を参照。
+ここで求めるのは、十本の標識付き境界曲線の整数結合を全て同時に次数とし、
+変形項を含む関係式と基底変換を備えた族の表示である。
+Picard 数が跳ぶときにも固定した次数群 $M$ を用いる。
+定理\ref{thm:ams-boundary-cox}と系\ref{cor:ams-boundary-cox-bc}で
+全係数の十三生成元一関係式と全境界因子のコホモロジーを決定する。
 
 \paragraph{整数係数の算術的実現.}
 \cite[\S\S5--7]{GSCyclic25}の鎖とホモトピーを出発点とし、
@@ -3886,6 +3928,11 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-singleton-walls}
 \input{sections/ams-singleton-fibres}
 \input{sections/ams-line-blocks}
+\input{sections/ams-boundary-cox}
+\input{sections/ams-higgs-family}
+\input{sections/ams-higgs-triangular}
+\input{sections/ams-higgs-commutativity}
+\input{sections/ams-cup-restriction}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -17813,7 +17860,7 @@ A. Ogus,
 \emph{Singularities of the height strata in the moduli of K3 surfaces},
 in \emph{Moduli of abelian varieties}, Progr. Math. 195 (2001), 325--343.
 \url{https://math.berkeley.edu/~ogus/preprints/k3strat.pdf}.
-確認箇所：Lemmas~5, 9, Corollary~10, pp.~333--335, (1)--(2),
+確認箇所：p.~326 の偶性、Lemmas~5, 9, Corollary~10, pp.~333--335, (1)--(2),
 Propositions~11--12, Corollary~13, Proposition~14,
 Theorem~15, Corollary~16, Theorems~17, 19.
 \bibitem[BMS19]{BMSIntegral}
@@ -17973,5 +18020,66 @@ Michiel Hazewinkel,
 arXiv:0804.3888 (2008).
 \url{https://arxiv.org/abs/0804.3888}.
 確認箇所：\S17, (17.1)。整数係数の一変数の単元と necklace 座標。
+\bibitem[FC25]{FlynnConnolly}
+Ois\'in Flynn-Connolly,
+\emph{An obstruction theory for strictly commutative algebras in positive characteristic},
+arXiv:2404.16681v3 (2025).
+\url{https://arxiv.org/abs/2404.16681v3}.
+確認箇所：Theorem~A、\S2.2.1。
+\bibitem[AHL10]{CoxAHL}
+Michela Artebani, J\"urgen Hausen and Antonio Laface,
+\emph{On Cox rings of K3 surfaces},
+Compos. Math. \textbf{146} (2010), 964--998.
+\url{https://arxiv.org/abs/0901.0369v3}.
+確認箇所：Theorem~2.7、Propositions~4.3, 4.6, 6.1, 6.3--6.9。
+複素 K3 の有限生成判定とアーベル被覆に対する計算。
+
+\bibitem[Rou22]{CoxRoulleau}
+Xavier Roulleau,
+\emph{An atlas of K3 surfaces with finite automorphism group},
+\'Epijournal de G\'eom\'etrie Alg\'ebrique \textbf{6} (2022), article 19.
+\url{https://arxiv.org/abs/2003.08985v6}.
+確認箇所：\S10.1、Proposition~10.1、Remark~10.2。
+$U\oplus E_8(-1)$ の十曲線、楕円ファイバーと二重被覆。
+
+\bibitem[HS10]{CoxHausenSuess}
+J\"urgen Hausen and Hendrik S\"u\ss,
+\emph{The Cox ring of an algebraic variety with torus action},
+arXiv:0903.4789v4 (2010).
+\url{https://arxiv.org/abs/0903.4789v4}.
+確認箇所：Theorem~1.3 とその直前の $f_i,g_i$ の定義。
+複雑度一のトーラス作用と三項式。
+
+\bibitem[AGL13]{CoxAGL}
+Michela Artebani, Alice Garbagnati and Antonio Laface,
+\emph{Cox rings of extremal rational elliptic surfaces},
+arXiv:1302.4361v1 (2013).
+\url{https://arxiv.org/abs/1302.4361v1}.
+確認箇所：\S3.1、Theorem~4.5、Tables~1, 4 の $X_{22},X_{211}$。
+型 $\mathrm{II}^*$ のファイバーを持つ有理楕円曲面の十三生成元一関係式。
+
+\bibitem[FGL15]{CoxFGL}
+Laura Facchini, V\'ictor Gonz\'alez-Alonso and Micha\l{} Laso\'n,
+\emph{Cox rings of du Val singularities},
+arXiv:1502.01040v1 (2015).
+\url{https://arxiv.org/abs/1502.01040v1}.
+確認箇所：Definition~2.1、Lemma~5.2、Theorem~5.3、Remark~5.4。
+$E_6,E_7,E_8$ 型の解消と三項式。
+
+\bibitem[DB13]{CoxDontenBury}
+Maria Donten-Bury,
+\emph{Cox rings of minimal resolutions of surface quotient singularities},
+arXiv:1301.2633v2 (2013).
+\url{https://arxiv.org/abs/1301.2633v2}.
+確認箇所：Construction~3.20、式 (3.3.1)、Theorem~5.3。
+商特異点の解消グラフの三本の枝に対応する三項式。
+
+\bibitem[LL26]{CoxLafaceLi}
+Antonio Laface and Sichen Li,
+\emph{Cox rings of Jacobian elliptic surfaces of Kodaira dimension one},
+arXiv:2611.24570v1 (2026).
+\url{https://arxiv.org/abs/2611.24570v1}.
+確認箇所：\S1 の仮定、Theorems~1.5--1.6、Proposition~2.9、Theorems~3.1, 3.5。
+半安定、$\chi\ge3$ の場合の切断とファイバーの次数の部分環、型 $I_2$ の表示。
 \end{thebibliography}
 \end{document}
