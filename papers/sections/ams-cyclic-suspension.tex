@@ -1,0 +1,194 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{一つの消滅周期の係数から整数上の形式群則を作る}
+\label{subsec:ams-cyclic-suspension}
+
+ここでは全係数模型の異なる二方向を使う。
+$z$ が一次で現れる項を別に動かすことにより、
+形式 Brauer 群の対数の全係数が、一つの節点の周期に現れる。
+割算を要するのは標数零での周期からの取出しである。
+取出した後の各項には整数上の式がある。
+\cite[Theorem~1.2]{HLYY}の大複素構造極限での周期の切断と
+Hasse--Witt 行列の比較、\cite[\S1]{VlasenkoHW}、
+\cite[Theorem~1.4, Corollary~1.17]{ZhangFormal}の超曲面の冪と
+形式群則を背景とする。以下で用いる周期は補助族の通常二重点に属する。
+単位根の仮定は使わない。
+
+\paragraph{二方向の指定.}
+定理\ref{thm:ams-critical-metric}と同じ符号で、
+二十一係数全体を独立に残す。$w=1$ での入力を
+\[
+        f=z^2+P_0(x,y)+zP_1(x,y)
+\]
+と書く。$P_0$ は $-x^7-y^3$ を含み、$P_1$ の許される文字は
+$1,x,x^2,x^3,y,xy$ である。この記号は次の係数の代入も表す。
+\begin{equation}\label{eq:ams-suspension-pencil}
+          xy+z^2+rP_0(x,y)+vP_1(x,y)-T .
+\end{equation}
+特に $v$ 方向には、もとの $zM$ の係数を $M$ の場所に置く。
+この代入は普遍模型の添字と係数の線型な演算で指定できる。
+$r=\rho^{21}$ とし $x'=\rho^3 x,\ y'=\rho^7 y,\ z'=z$ とすれば、
+$\rho$ を可逆にしたところで最高二項は $-(x')^7-(y')^3$ となる。
+他の係数には対応する負の冪を掛け、$xy$ と $-T$ も加える。
+原始標構はこの普遍模型から引き戻したものの $\rho^{-10}$ 倍を用いる。
+実際、$dx'\,dy'\,dz'=\rho^{10}dx\,dy\,dz$ である。
+
+標数零で $\nabla_T$ とこの標構 $e$ を取り、
+$q(\nabla_T e,\nabla_T e)$ の極のうち $(r,v)=(0,0)$ の近くで
+$T=0$ に来る枝を $T=\tau(r,v)$ とする。
+$S=T-\tau$、$S=\zeta^2$ と置き、
+\[
+ G=\left.Sq(\nabla_T e,\nabla_T e)\right|_{S=0},\qquad
+ w_j=\left.\frac{q(\nabla_\zeta e,\nabla_\zeta^{2j+1}e)}
+                       {4G(2j+1)!}\right|_{\zeta=0}
+\]
+を取る。$\nabla_\zeta=2\zeta\nabla_T$ である。次の根号は定数項一を選ぶ。
+\begin{equation}\label{eq:ams-suspension-period}
+ \Pi=\sqrt{-2G}\sum_{j\ge0}w_j(T-\tau)^{j+1/2},\qquad
+ J_{h,l}=\frac{2h+1}{4^h}[r^hv^l T^{h+1/2}]\Pi
+             \quad(h,l\ge0).
+\end{equation}
+右辺では $(1-\tau/T)^{j+1/2}$ を $(r,v)$ について先に展開する。
+特に $T$ の負の半整数冪も含める。
+
+\begin{theorem}\label{thm:ams-suspension-period}
+上記の枝と根号は一意に取れる。$J_{h,l}$ は普遍係数の整数多項式である。
+$N=2h+l$ とすると
+\begin{equation}\label{eq:ams-suspension-integral}
+      J_{h,l}=(-1)^{h+l}\binom{N}{l}
+                  [(xy)^N]P_0^hP_1^l .
+\end{equation}
+従って次の式は、整数上の全係数の形式群則を対数で指定する。
+\begin{equation}\label{eq:ams-suspension-log}
+ \begin{split}
+ D_N&=\sum_{2h+l=N}(-1)^h\binom{2h}{h}J_{h,l},\\
+ \mathcal L(a)&=\sum_{N\ge0}D_N\frac{a^{N+1}}{N+1},
+       \qquad \mathcal F(a,b)=\mathcal L^{-1}(\mathcal L(a)+\mathcal L(b)).
+ \end{split}
+\end{equation}
+平滑開でこれは留数に双対な接ベクトルを持つ
+定理\ref{thm:ams-brauer-period}の座標での形式 Brauer 群である。
+$D_N$ の計算には $\tau,G,w_0,\ldots,w_N$ の
+$(r,v)$ について総次数 $N$ までの係数で足りる。
+\end{theorem}
+
+\begin{proof}
+\paragraph{節点の選択.}
+式\eqref{eq:ams-suspension-pencil}の三偏微分は原点の近くで
+ただ一つの解を与える。$r=v=0$ で Hessian 行列式が $-2$ だからである。
+その臨界値は定数項零である。他の臨界値が近づかないことも確かめる。
+$r=\lambda^{11}$ として $x=\lambda^{-3}X,\ y=\lambda^{-7}Y$ と置く。
+$z=0$ を用い、$T$ を引く前の式に $\lambda^{10}$ を掛けると
+$\lambda=0$ で
+\[
+                         XY-X^7-Y^3
+\]
+を得る。実際、$P_0$ の下位項は重み $(3,7)$ で二十一未満、
+$P_1$ の項は十未満である。偏微分の解は原点のほかに
+$Y=7X^6,\ X=3Y^2$ を満たす十一点があり、全て単純である。
+非零点での値は $11XY/21$ である。
+この十二点で全てであることは偏微分の重み初項 $X^6,Y^2$ から従う。
+従って他の値は $\lambda^{-10}$ の位数で発散する。
+定理\ref{thm:ams-critical-metric}または
+式\eqref{eq:ams-split-average}から、選んだ枝で計量は単純極を持ち、
+$-2G$ の定数項は一である。従って接続と対からこの枝と規格化を読める。
+
+\paragraph{近くの球面.}
+この臨界点で標数零の Morse 座標を取ると、式\eqref{eq:ams-split-average}
+により、$\Pi$ は消滅球面上の留数の積分を
+$r=v=0$ で $\sqrt{T}$ となるように定数倍したものである。
+Jacobian の定数項が $\sqrt{-2G}$ であることから、
+変形に依存する倍率も含めてこの表示になる。
+座標を臨界点に合わせてからの二次部の平方完成と、
+それ以後の各次数の消去は $(r,v)=(0,0)$ でも行える。
+従って $\tau,G,w_j$ は有理数上の形式級数であり、
+$\rho$ の選択も残らない。ここで延ばすのは局所周期の係数であり、
+$\rho=0$ で大域の K3 が平滑に延びるとは仮定しない。
+
+$x=u+iw,\ y=u-iw$ として $xy+z^2=T$ の実球面を使う。
+$M_{h,l}(T)$ を $P_0^h P_1^l$ のこの球面での平均とすれば
+\begin{equation}\label{eq:ams-suspension-derivative}
+       [r^h v^l]\Pi=
+        \frac{(-1)^{h+l}}{h!\,l!}\,
+           \partial_T^{h+l}\bigl(\sqrt T M_{h,l}(T)\bigr).
+\end{equation}
+実際、まず $u,w,z$ に関して実の摂動多項式を取り、
+原点の近くに台を切って球面の近くで一とする。
+小さい正の $T$ の区間に台を持つ試験関数をレベル関数と合成して
+体積積分すると、二つの変数による微分は試験関数の $h+l$ 階微分と
+$P_0^hP_1^l$ の積になる。部分積分により上式を得る。
+近くのレベルは同じ消滅サイクルであり、台を切った縁は寄与しない。
+各有限次数は摂動の係数に関する多項式恒等式なので、複素係数に移せる。
+この証明では実の摂動を取る段階で下位項や最高項の係数条件を
+外してから、恒等式を所要の部分空間に制限する。
+
+角方向の平均で $x,y$ の指数の等しい項だけが残る。
+$(xy)^i$ の平均は
+\[
+                  T^i\int_0^1(1-a^2)^i\,da
+                  =T^i\frac{2^i i!}{(2i+1)!!}.
+\]
+従って式\eqref{eq:ams-suspension-derivative}の $T^{h+1/2}$ へは
+$i=N=2h+l$ だけが寄与する。その係数の数因子は
+\[
+ \frac{(-1)^{h+l}}{h!\,l!}\frac{2^N N!}{(2N+1)!!}
+        \frac{(2N+1)!!}{2^{h+l}(2h+1)!!}
+       =\frac{(-1)^{h+l}4^h}{2h+1}\binom Nl .
+\]
+これで式\eqref{eq:ams-suspension-integral}を得た。
+
+\paragraph{整数上の比較.}
+$(-f)^N$ で $z^N$ を作るには $z^2$ と $P_0$ は同じ回数 $h$、
+$zP_1$ は残りの $l$ 回だけ必要である。よって
+\[
+       [(xyz)^N](-f)^N
+          =(-1)^N\sum_{2h+l=N}\binom{2h}h\binom Nl
+                                   [(xy)^N]P_0^hP_1^l
+          =D_N.
+\]
+斉次化での $w$ の指数は重みから $N$ に決まる。
+従って $D_N=B_{N+1}$ である。式\eqref{eq:ams-brauer-coordinate}の
+四開集合の計算を用いる。全係数でも monic 性による平坦性と
+$\mathcal O(-42)$ の消滅があり、冪零係数の単元による座標は
+整数上で取れる。平滑開では境界解消との比較も同じである。
+対数は有理化後の式であり、整数上で先に取るのは群則の係数である。
+その後の特殊化は、非被約な環にも、また係数ごとの完備化にも適用できる。
+
+最後に $\tau$ の定数項は零であるから、
+$(T-\tau)^{j+1/2}$ のうち所要の項に寄与するのは
+$h\le j\le h+(h+l)=N$ に限られる。
+\end{proof}
+
+\paragraph{鎖からの手順.}
+定理\ref{thm:ams-metric-connection}の行列を上の二方向と $T$ に引き戻す。
+または系\ref{cor:ams-cyclic-twelve}の鎖から、
+定理\ref{thm:ams-cyclic-hasse}の末尾と同じく、
+$u^{2N}$ までと $2N+1$ 回までの共変微分を使う。
+$\rho$ は可逆、$T$ は平滑開の変数として有理関数を計算してから、
+極を取り出し、二重被覆での値を取る。$\tau$ は計量の有理関数の
+分母の根のうち上記の枝として、必要な次数まで逐次計算できる。
+積や商で消える次数があれば、その分だけ作業精度を増やす。
+$w_j$ の指数の上限はこの作業精度の上限を意味しない。
+$D_N$ の実行には式\eqref{eq:ams-suspension-period}と
+\eqref{eq:ams-suspension-log}を用い、$f^N$ の計算は要らない。
+入力には指定した二十一係数の斉次模型を用いる。
+一つの平滑ファイバーの接続だけから補助族を得る主張ではない。
+
+\begin{corollary}\label{cor:ams-suspension-height}
+任意の素数で $N=p^i-1$ とする。$p$ 捩れのない局所的な
+$\mathbf Z_{(p)}$ 代数への持上げがあり、還元上で
+$a_1,\ldots,a_{i-1}$ が零なら
+\[
+                   a_i=D_N/p^{i-1}\bmod p .
+\]
+一般の標数 $p$ 基底には、普遍群則から取った
+$[a^{p^i}][p]_{\mathcal F}(a)$ を制限すればよい。
+平滑な幾何点で高さを判定するには $i\le6$ が十分である。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:ams-height-jets}の最低次の加法性の議論は
+標数 $p$ の環上で中間二項係数の一つが単元となることだけを使う。
+従って $p^i$ 次未満の係数は持上げ上で $p$ の倍数である。
+対数の合成における $j\ge2$ の項の $p^i$ 次は
+$p^{j-v_p(j)}$ の倍数なので消える。
+最後の上限は同定理による。Frobenius 持上げは用いていない。
+\end{proof}

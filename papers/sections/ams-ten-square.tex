@@ -1,0 +1,425 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{平方負六の枝を越える二乗の双加群}
+\label{subsec:ams-ten-square}
+
+系\ref{cor:ams-ten-special}の任意の球面対象 $Q$ を固定する。
+基底は幾何点での二十一係数の平滑開の完備局所模型とし、
+$k$ が正標数なら $W(k)$ 上で係数の持上げを原点に取り、
+標数零なら $k$ 上で取る。こうして得る冪級数環を $R$ とし、
+$\mathfrak m$ を極大イデアルとする。
+$Y/R$ が対応する K3 族で、$\mathcal A$ を十二標識による有限自由な
+$A_\infty$ 模型とする。以下 $\Delta$ は恒等双加群、
+双加群の積は関手の合成の順の導来テンソル積である。
+$\lambda=c_1(Q)-D_1-D_{12}$ とし、定理\ref{thm:ams-local-special}の
+$b_\lambda$ の座標を $f\in R$ と書く。$B=R/(f)$ と置く。
+
+\begin{theorem}[偶数冪の持上げと奇数冪の障害]\label{thm:ams-ten-square}
+$Q$ は $B$ 上の球面対象 $Q_B$ に持ち上がる。
+$R$ 上に可逆な完全双加群 $K$ と射 $\iota:\Delta\to K$ があり、
+\[
+             K_B\simeq T_{Q_B}^2,\qquad
+             \iota[1/f]:\Delta[1/f]\xrightarrow{\ \sim\ }K[1/f].
+\]
+添字は導来基底変更、$[1/f]$ は局所化を表す。
+$\iota$ は十標識 $L_2,\ldots,L_{11}$ の厚い閉包で自然同型となり、
+$K$ は原始 right CY 類を保つ。
+
+従って任意の局所 Artin 試験環上で、閉点の $T_Q^m$ を自己同値として
+持ち上げる条件は、$m\in\Z$ が偶数なら無条件、奇数なら $f=0$ である。
+同型類は存在すれば一意である。
+十項における恒等との自然同型と原始 right CY 類の保存も同時に実現できる。
+\end{theorem}
+
+この構成の先行例は Huybrechts--Thomas
+\cite[Propositions~2.7, 2.9, Remark~2.8]{HTProjectiveTwists}
+による、滑らかな曲線上の一次障害が非零の状況での
+$\mathbf P^1$ ツイストとその恒等への変形である。
+以下では一次障害の非消滅を仮定しない。
+冪零元を許す枝上の加群から、両側の bar 演算だけで核を作る。
+
+\begin{lemma}[各標数での Cartier 条件]\label{lem:ams-ten-cartier}
+$f\ne0$ であり、混標数のとき $f\bmod p\ne0$ である。
+特に $B$ はこの場合 $W(k)$ 上平坦である。
+\end{lemma}
+\begin{proof}
+標数零では $\lambda^2=-6$ なので
+定理\ref{thm:ams-local-special}の一次障害でよい。
+係数空間からの接写像は定理\ref{thm:ams-arbitrary-marked}の商表示で全射である。
+
+標数 $p$ で $\bar R=R/p$ 上の $f$ の像が零と仮定する。
+全ての Artin 商で $\lambda$ が延びる。$H^1(\mathcal O)=0$ による一意性と
+射影族に対する \cite[Tag~088E]{Stacks} により
+$\bar R$ 上に直線束として延びる。局所自由性は閉ファイバーに沿う
+完備化で確認し、固有性を使う。
+この族の幾何学的一般点は通常である。
+実際、式\eqref{eq:ams-hasse-products}で $wxyz$ の係数の
+$(p-1)$ 乗が係数一で現れるので、Hasse 不変量は零でない。
+
+この幾何学的一般点でも $\lambda$ の Hodge Chern 類は零となる。
+実際、完備係数環の各変数での偏微分を $\partial$ とし、
+一般点の代数閉体を $K'$ と書くと
+$a\mapsto a+\varepsilon\partial a$ は $\bar R\to K'[\varepsilon]/(\varepsilon^2)$
+の射を与える。各方向に直線束が延び、
+これらは係数空間の接空間を張るので標識を保つ一次障害が零である。
+$\lambda$ は依然として $M$ と直交するので、
+補題\ref{lem:marked-k3-stack-smooth}の双対性から主張が従う。
+
+ところが通常の K3 で Hodge Chern 類が零なら、直線束は
+相対 Frobenius による直線束の引戻しである。
+実際、遷移関数の $d\log$ が余境界なので接続がある。
+その曲率は局所的に完全な大域二形式である。
+通常性により大域二形式上の Cartier 作用は単射
+（$H^2(\mathcal O)$ の Frobenius と双対）だから曲率は零である。
+$p$ 曲率は $p$ 線型で水平な自己準同型に値を取る
+\cite[Proposition~5.2]{KatzNilpotentPD}。
+直線束の水平な自己準同型は局所的に関数の $p$ 乗であり、
+従って $p$ 曲率は Frobenius 捻り上の大域一形式を与える。
+これは零であるから \cite[Theorem~5.1]{KatzNilpotentPD} を適用できる。
+相対 Frobenius の次数は $p^2$ なので $\lambda^2=-6$ に反する。
+これで $\bar R$ でも非零と分かる。
+$\bar R$ が整域なので $f$ で割った後にも $p$ は非零因子である。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:ams-ten-square}の証明]
+\paragraph{枝上の加群.}
+系\ref{cor:ams-ten-special}により $B$ の各 Artin 商で $Q$ が持ち上がる。
+小拡大での選択の差は自己 $\operatorname{Ext}^1=0$ により消える
+\cite[\S1.3]{LieblichOlssonTraces}。
+命題\ref{prop:ams-module-obstruction}の証明により、
+各標識での値が有界有限自由で極小な加群模型を使える。
+隣り合う商での比較は長さ零で可逆な bar 加群射で表せるので、
+次数付きの余加群同型として大きい商へ持ち上げ、共役で
+小さい商の演算に完全に合わせる。これを帰納的に行う。
+各次数の階数は閉点で定まり、各語長で逆極限を取ると $B$ 上の加群を得る。
+各関係式に寄与する項は有限個である。
+対角の完全性からこの加群は完全である。
+こうして得る $Q_B$ の自己 Hom は
+$B\oplus B[-2]$ である。実際、閉点でこの次数にしか項がないので
+有限自由複体の単元の微分を消去すればよい。
+相対 Serre 対は完全であり、評価の錐は閉点での可逆性と
+随伴の基底変更により球面ツイストを与える。
+
+\paragraph{二つの行列.}
+$P$ を $B$ 上で
+$X\mapsto \mathrm R\operatorname{Hom}(Q_B,X)\otimes_B Q_B$
+を表す双加群、$e_B:P\to\Delta_B$ を評価とする。
+両側の表現可能加群の外積である。
+有界有限自由な値を持つ模型を取る。双加群でも
+左右の入力長の和で命題\ref{prop:ams-module-obstruction}の移送ができる。
+
+符号を bar 複体上の通常の合成で書く。
+$P$ の値を次数付き自由加群として $R$ に持ち上げ、
+その bar 余微分と評価を任意に持ち上げて $b,e$ とする。
+両側の圏の余微分には与えられた $R$ 上のものを使い、単位を保つ。
+すなわち加群成分と射の成分を持ち上げて bar 全体に延長する。
+$\Delta$ の余微分を $d$ とすると、双余加群射
+\[
+                  h=b^2/f,\qquad g=(eb-de)/f
+\]
+が定義される。分子は両側の圏の微分に由来する項が相殺し、
+各成分が $f$ の倍数である。自由な値と補題\ref{lem:ams-ten-cartier}により
+割算は一意で、$bh=hb$、$dg+gb=eh$ である。
+$P$ の持上げに使った次数付きの値を $U$ とし、
+$C=U\oplus U[1]$ に余微分を、$K=\Delta\oplus C$ に余微分を
+\begin{equation}\label{eq:ams-ten-matrices}
+  D_C=\begin{pmatrix} b&f\\-h&-b\end{pmatrix},\qquad
+  D_K=\begin{pmatrix}d&g&e\\0&b&f\\0&-h&-b\end{pmatrix}
+\end{equation}
+で与える。ここではシフトを bar 余加群全体の符号付きシフトとし、
+表示ではシフト同型を省いた。
+二つの平方は零であり、$K$ は $\xi=(g,e):C[-1]\to\Delta$ の錐である。
+さらに
+\begin{equation}\label{eq:ams-ten-pair}
+      \iota=(1,0,0)^t:\Delta\to K,\qquad
+      v=(f,-e,0):K\to\Delta,\qquad v\iota=f
+\end{equation}
+が鎖写像として成立する。
+$f-\iota v$ のホモトピーは第三行第二列に恒等だけを置けばよい。
+
+$C$ の第一成分の法 $f$ への射は $P$ を $R$ 上に制限した双加群への擬同型である。
+実際、核の第一成分 $fU$ を $U$ と同定すると、右上が恒等になり、
+左下に恒等だけを置く行列で収縮する。
+従って $C$ は枝の外で消え、十項では既に $R$ 上で消える。
+後者は $Q_B$ との直交性と導来中山による。
+いずれの双加群も値が完全なので $\mathcal A$ の平滑性から完全である。
+全ての持上げは正規化した bar の各語について行い、
+無限直積と基底変更の交換は使わない。
+
+\paragraph{枝への導来制限.}
+$h_B=h\bmod f$ は $P$ の次数二の自己射で、
+$dg+gb=eh$ より評価で零になる。その閉点での類は非零である。
+仮に零なら $P$ は
+\[
+                       B'=R/(\mathfrak m f)\longrightarrow B
+\]
+を越えて持ち上がる。実際、左辺の環で $b^2$ は核 $k f$ に値を取り、
+閉点での $h$ の原始元を次数一の双余加群射として持ち上げ、
+その $f$ 倍を $b$ から引けば平方が零になる。
+これは長さごとの議論なので $B'$ が Artin である必要はない。
+この持上げを $L_1$ に適用し行列式を取ると、
+閉点では $\chi(Q,L_1)=1$ より $\det Q$ になる。
+従って $L_1 L_{12}$ を除いて $\lambda$ が延びる。
+しかし $f$ の像は $B'$ で非零なので、ある Artin 商でも非零であり、
+系\ref{cor:ams-ten-special}の行列式の条件に反する。
+この議論では $f$ の一次項が消えていてもよい。
+
+
+自己 $\operatorname{Ext}^2(Q_B,Q_B)$ の基底を $a$ とする。
+$P=Q_B^\vee\boxtimes Q_B$ と書き、$Q_B^\vee$ は反対圏側の表現可能加群を表す。
+両側の米田によれば
+\[
+ \begin{aligned}
+  \operatorname{Ext}^2(P,P)
+        &= B(a^\vee\boxtimes 1)\oplus B(1\boxtimes a),\\
+  \operatorname{Ext}^2(P,\Delta_B)&=Ba,\qquad
+  \operatorname{Ext}^1(P,\Delta_B)=0 .
+ \end{aligned}
+\]
+評価は二つの基底をいずれも $a$ に送る。
+従って $h_B$ は
+\[
+                   H=1\boxtimes a-a^\vee\boxtimes1
+\]
+の単元倍である。式\eqref{eq:ams-ten-matrices}を法 $f$ で取ると、
+$C_B[-1]$ は $P[-2]\xrightarrow{H}P$ の錐であり、
+$\xi_B$ はその錐からの評価の延長である。
+この延長は $\operatorname{Ext}^1(P,\Delta_B)=0$ により一意である。
+以上は $C$ を自由な値で表した上での還元であり、
+$R$ に制限した $P$ の通常テンソルだけを取ると第二成分を失う。
+
+ここで二乗の計算を $B$ 上でも確かめる。
+$T_{Q_B}=\operatorname{Cone}(P\to\Delta_B)$ の二つの錐を合成すると
+三段の項は
+\[
+          P\otimes_B (B\oplus B[-2])
+          \longrightarrow P\oplus P\longrightarrow\Delta_B .
+\]
+最初の項は $P$ の自己合成で、自己 Hom の単位と $a$ を使った。
+中央の一方の符号を選び、最終射を評価の差とすれば、
+最初の射は単位上で対角、$a$ 上で
+$(1\boxtimes a,a^\vee\boxtimes1)$ である。
+対角の可縮な対を消去すると $H$ と評価が残る。
+より詳しくは最初の射の錐を先に取り、
+中央から最終項への射の延長で全体の錐を作る。
+対角の消去はこの第一の錐での直和分解であり、
+消去後の延長の選択は先の消滅で消える。
+従って $K_B\simeq T_{Q_B}^2$ となる。対角の補空間には片側の成分を使い、
+二で割らない。
+
+\paragraph{可逆性と一意性.}
+完全双加群の随伴は基底変更と両立し、閉点では同値だから
+単位・余単位の錐は導来中山により零である。
+また $\iota$ が $L_2$ 上で同型なので原始 right CY 類を保つ。
+偶数冪は $K$ とその逆から得る。奇数冪が持ち上がれば偶数冪を除いて
+$T_Q$ が持ち上がるので、系\ref{cor:ams-ten-special}を適用する。
+
+同じ閉点の自己同値の二つの持上げの間の導来 Hom は基底上完全である。
+閉点では恒等双加群の自己 Hom に等しく、負次数と次数一は零、
+次数零は $k$ である。実際、対角の局所 Ext から
+次数一では $H^1(\mathcal O)=H^0(T)=0$ を使えばよい。
+従って単元の微分を消去すれば、閉点の同型を持ち上げられる。
+持ち上げた射は導来中山により同型である。
+比較の変更は単元倍なので、$L_2$ 上の比較を固定すれば一意となる。
+これは $R$ 上の $K$ の同型類が諸選択によらないことも示す。
+\end{proof}
+
+\subsection{恒等との自然変換の合成と標数二}
+\label{subsec:ams-ten-composition}
+
+偶数冪の持上げ条件だけでは枝が見えない。
+そこで自己同値と恒等の間の両向きの自然変換を取る。
+任意の可換 $R$ 代数 $D$ について、$f$ の像も $f$ と書く。
+射は完全双加群の導来 Hom の次数零で取る。
+$n\ne0$ のとき
+\[
+ J_n(D)=
+ \operatorname{im}\!\left(
+    \operatorname{Hom}(K_D^n,\Delta_D)\otimes_D
+    \operatorname{Hom}(\Delta_D,K_D^n)
+         \longrightarrow\operatorname{End}(\Delta_D)=D
+                    \right)
+\]
+と置く。
+
+\begin{theorem}[二乗の検出と四乗以後の合成イデアル]\label{thm:ams-ten-composition}
+非平坦な基底変更を含めて
+\begin{equation}\label{eq:ams-ten-composition}
+ J_n(D)=
+ \begin{cases}
+    (f),& |n|=1,\\
+    f\,((f):_D 2),& |n|\ge2 .
+ \end{cases}
+\end{equation}
+特に二乗では特別因子の枝をそのイデアルごと復元できる。
+四乗以後は $R$ 上で $(f^2)$ であり、標数二へ移してから
+自然変換を取り直すと $(f)$ となる。
+\end{theorem}
+
+\begin{proof}
+\paragraph{二乗の両向きの射.}
+まず $R$ 上で計算する。$\mathcal H(X,Y)$ を双加群間の導来 Hom とする。
+\[
+ \begin{aligned}
+    \mathcal H(\Delta,C)&\simeq B[-2]\oplus B[-4],\\
+    \mathcal H(C,\Delta)&\simeq B[-1]\oplus B[-3].
+ \end{aligned}
+\]
+第一式は $C$ が $P$ の制限なので、
+$\mathcal H_B(\Delta_B,P)$ と等しい。
+積圏での相対 Serre 双対性は四シフトで、
+$\mathcal H_B(P,\Delta_B)=B\oplus B[-2]$ に双対性を使った。
+第二式は右随伴で $\mathrm R\operatorname{Hom}_R(B,\Delta)=\Delta_B[-1]$
+となることによる。実際、$R\xrightarrow{f}R$ による分解で
+$B$ の双対は $B[-1]$ である。
+この右随伴で $\xi:C[-1]\to\Delta$ は $e_B$ に対応する。
+実際、連結射は $\Delta\xrightarrow{f}\Delta$ の錐からの射であり、
+$C\to\Delta_B$ をこの錐に持ち上げる行列は
+$\left(\begin{smallmatrix}e&0\\ g&e\end{smallmatrix}\right)$ となる。
+その第二行は式\eqref{eq:ams-ten-matrices}の $\xi$ である。
+
+以下の導来 Hom の計算は全て $D$ に導来基底変更できる。
+実際、基底変更の前に両変数は完全で、圏は proper である。
+$\mathcal H(\Delta,\Delta)$ の有限自由な極小模型には
+次数零に $R$、次数二以上に残りの項がある。
+したがって次数零の自己射は基底変更後にもスカラーだけである。
+$\mathcal H(\Delta,C)$ は $R$ 上で次数一以上の自由複体に表せる。
+ゆえに $\operatorname{Hom}(\Delta_D,K_D)=D\iota$ である。
+逆方向では
+\[
+  \mathcal H(K,\Delta)\longrightarrow \mathcal H(\Delta,\Delta)
+            \longrightarrow B\oplus B[-2]
+\]
+の最後の射は次数零で $R\to B$ である。
+他の部分から $B$ への成分は次数上零である。
+実際、次数二以上の自由複体から次数零の $B$ への鎖写像は零である。
+従ってファイバーは $(f)\simeq R$ と次数二以上の自由複体の和となる。
+式\eqref{eq:ams-ten-pair}より $v$ は前者の基底である。
+よって全ての $D$ について $\operatorname{Hom}(K_D,\Delta_D)=Dv$ となる。
+これで $J_1$ を得る。
+
+\paragraph{高い冪で残る一つの障害.}
+$i\ge1$ とする。$K_B Q_B=Q_B[-2]$ より
+$K^i C\simeq C[-2i]$ である。実際、$P$ は出力側に $Q_B$ を持ち、
+制限した双加群との積は基底変更した核との積の制限に等しい。
+従って三角
+\[
+ C[-2i-1]\xrightarrow{K^i\xi} K^i
+           \xrightarrow{K^i\iota} K^{i+1}\longrightarrow C[-2i]
+\]
+を得る。
+$\mathcal H(\Delta,C[-2i])$ は $R$ 上で次数 $2i+1$ 以上から始まるので、
+基底変更後も $\Delta_D$ からの通常射は $\iota$ の反復だけである。
+
+逆向きの通常射を $K_D^i$ から $K_D^{i+1}$ へ延長する障害は
+$K^i\xi$ との合成である。その値を測る複体は
+\[
+          \mathcal H(C[-2i-1],\Delta)=B[2i]\oplus B[2i-2].
+\]
+$D$ へ導来基底変更しても次数零が残るのは $i=1$ だけであり、
+その群は $D/fD$ である。
+従って $i=1$ で $v$ の障害を $B$ 上で求めれば十分である。
+
+\paragraph{係数二の由来.}
+前述の右随伴で合成 $v\circ K\xi$ は
+\[
+             K_B P\xrightarrow{K_B e_B}K_B
+                               \xrightarrow{v_B}\Delta_B
+\]
+に対応する。右随伴と左からの積の交換は、
+$B$ の二項分解での連結射を核との積に移すことから従う。
+米田によりこれは
+$v_B(Q_B):K_B Q_B\to Q_B$ である。
+以下の計算は全て $B$ 上なので添字を省く。
+式\eqref{eq:ams-ten-pair}より $v$ は
+$K\to C\to P\xrightarrow{-e}\Delta$ の合成であり、
+$C\to P$ は式\eqref{eq:ams-ten-matrices}の第一成分への射影である。
+$P(Q)=Q\oplus Q[-2]$ の表示で評価は $(1,a)$、
+$C(Q)\to P(Q)$ の後の射 $P(Q)\to P(Q)[2]$ は単元倍を除いて
+\[
+                     \begin{pmatrix}a&0\\-1&a\end{pmatrix}
+\]
+である。実際、出力への $a$ の作用から入力の自己 Hom への
+$a$ の積を引くのであり、$a^2=0$ を使う。
+$Q[-2]$ からこの行列への通常 Hom での核は $(a,1)^t$ の自由な直線である。
+$K(Q)=Q[-2]$ から $C(Q)$ を通る射はこの核の基底を与える。
+実際、二つの三角の完全列で核への全射が従う。
+最初の $K(Q)\to C(Q)$ の段で必要なのは
+$\operatorname{Hom}(Q[-2],Q[1])=0$ である。
+従って $v(Q)$ は単元倍を除いて
+\[
+                         -(1,a)(a,1)^t=-2a
+\]
+となる。二が可逆であることは仮定していない。
+
+以上から $r v$ が逆向きに延びる必要十分条件は
+$2r\in fD$ であり、延長した後に恒等からの射と合成すると $fr$ を得る。
+負の冪では両向きの射に逆の核を掛ければよい。
+合成の順を交換した二つのスカラーが同じことは、
+恒等からの射の基底を片方に取って結合律を使えば分かる。
+これで式\eqref{eq:ams-ten-composition}が従う。
+$R$ 上では二が単元であるか、補題\ref{lem:ams-ten-cartier}により
+$B$ 上で二が非零因子なので、コロンイデアルは $(f)$ である。
+\end{proof}
+
+\begin{corollary}[自然変換の跳びの二項表示]\label{cor:ams-ten-jump}
+$n\ge2$ では、選択を固定すると任意の $D$ 上で
+\[
+ \begin{aligned}
+ \operatorname{Hom}(K_D^n,\Delta_D)
+      &\simeq \{(r,s)\in D^2\mid 2r=fs\},\\
+ \operatorname{Ext}^1(K_D^n,\Delta_D)&\simeq D/(2,f).
+ \end{aligned}
+\]
+恒等からの射の基底と合成する写像は $(r,s)\mapsto fr$ である。
+\end{corollary}
+\begin{proof}
+直前の証明で $i=1$ の段の写像は
+\[
+    Rv\oplus A^{\ge2}\longrightarrow B[2]\oplus B
+\]
+である。$A^{\ge2}$ は次数二以上の有界自由複体を表す。
+次数からこの写像は $Rv\to B$ の成分しか持たず、
+これは $B$ 側の基底を選び直せば $2$ 倍して還元する射である。
+そのファイバーのうち $B[1]$ は基底変更後も負次数だけを持つ。
+従って次数零と一は $B$ を二項自由分解で置き換えた
+\[
+              [\,R^2\xrightarrow{(2,-f)}R\,]
+\]
+の基底変更で計算できる。第一座標は $v$ の係数である。
+$i\ge2$ の段では写像の標的は基底変更後も次数 $-2$ 以下であり、
+ファイバーへの移行で次数零と一は変わらない。
+\end{proof}
+
+
+\begin{corollary}[十項を固定する自己同値の非分離な開部分群]\label{cor:ams-ten-open-group}
+$S=\operatorname{Spec}R$、$U=S[1/f]$ とする。
+$S$ 上で十項を番号ごとに保ち原始 right CY 類を保つ
+Morita 自己同値に、$L_2$ での比較同型を一つ指定する。
+これと可換な二同型による同型類の fppf 層を $\mathcal I$ とする。
+$\mathcal I$ は開部分群として、$\Z$ で番号付けた $S$ のコピーを
+全て $U$ 上で恒等で貼り合わせたエタール群スキームを含む。
+従ってこの自己同値の層は分離的でない。
+\end{corollary}
+\begin{proof}
+第 $n$ のコピーに $K^n$ を取り、$L_2$ での比較を
+$\iota$ の反復またはその逆で定める。
+$U$ 上でこれらは規格化した恒等に一致し、加法が群演算を与える。
+異なる二つのコピーの一致する場所は任意の試験スキーム上で
+ちょうど $U$ の逆像である。
+実際、二つの差の冪が恒等と同型なら合成イデアルが単位イデアルなので、
+式\eqref{eq:ams-ten-composition}から $f$ が可逆である。
+この条件は忠実平坦降下する。従って貼合せからの射は単射である。
+
+開性は任意の試験スキーム上で各 $K^n$ との一致を調べればよい。
+fppf 局所で比較相手を完全双加群で表す。
+ある幾何点で同型なら、その点の二つの核の間の導来 Hom は
+次数零に一次元、前後で零である。
+この複体は基底上完全なので、その点の近傍で単元の微分を消せば
+次数零の直線が直和因子となる。
+局所基底による射はその点で同型であり、値の錐の完全性から
+近傍で同型である。$L_2$ 上の指定とのずれは単元倍で取り除ける。
+従って一致する場所は開であり、開部分スキームとして降下する。
+これで貼合せの射が開埋込みと分かる。
+$U$ は真の稠密開なので既に第零と第一のコピーで分離性が破れる。
+ここでは自己同値の層全体の表現可能性は必要ない。
+\end{proof}

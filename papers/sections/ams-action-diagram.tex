@@ -1,0 +1,180 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{共有端と二つのホモトピーを保つ継続}
+\label{subsec:ams-action-diagram}
+
+積と作用の比較を鎖の上に書く。
+単に二つの式を足した後のホモトピーを保つだけでなく、
+$P^{12}$へのホモトピー$P^1,P^2$を別々に残す。
+以下、$C,D$を通常のHochschild鎖とコチェイン、
+$Q$をMorse複体、$T=Q[2]$とし、
+\[
+ U=\mathrm{CO}:Q\to D,\quad O=\mathrm{OC}:C\to T,\qquad
+ \lambda(p,x)=U(p)\cap x
+\]
+と置く。全て次数零の鎖写像である。
+二つの問題を同じ記法にするため次の表を使う。
+\[
+\begin{array}{c|cccc|cc|cc}
+   & A&B&B'&E& f:A\to B&g:A\to B'&b:B\to E&c:B'\to E\\ \hline
+ \text{作用}& Q\otimes C&C&Q\otimes T&T&
+          \lambda&1\otimes O&O&\star\\
+ \text{積}& Q\otimes Q&D\otimes D&Q&D&
+          U\otimes U&\star&\cup&U
+\end{array}
+\]
+必要なら係数濾過でテンソル積を完備化する。
+表の各行の$V:A\to E$を当該の$P^{12}$、
+$H=(P^1,P^2)$を次数$-1$の列とする。
+定理\ref{thm:ams-action-ordinary}の境界式は
+\[
+                 \partial H=(V-cg,bf-V).
+\]
+そこで$B_*=B\oplus B'\oplus A,\ E_*=E\oplus E$として
+\[
+ \begin{split}
+ u(x)&=(fx,gx,x),\\
+ v(y,y',z)&=(Vz-cy',by-Vz),\\
+ \mathcal L&=A[2]\oplus B_*[1]\oplus E_*,
+ \qquad
+ d_{\mathcal L}=
+ \begin{pmatrix} d_A&0&0\\ u&-d_{B_*}&0\\-H&v&d_{E_*}\end{pmatrix}.
+ \end{split}
+\]
+実際、左下の二乗の成分は$vu-\partial H$である。
+
+\begin{theorem}[二つの三段複体での比較]\label{thm:ams-action-diagram}
+命題\ref{prop:ams-action-copies}と系\ref{cor:ams-action-restriction}の
+いずれかの係数で、作用の$\mathcal L$はラベルの包含で共変、
+積の$\mathcal L$は反変である。それらの厳密な比較は、
+以下の意味のホモトピー同値である。
+\begin{enumerate}
+\item 比較は三段を保つ下三角の鎖写像で、
+対角には表の各項ごとの比較を用いる。共通なMorseの項では恒等である。
+逆においても、繰り返し現れる同じ項には同じ比較を、
+テンソル積には比較のテンソル積を用いられる。
+\item ホモトピーも下三角で、対角の各項を混ぜず、
+共通なMorseの項の対角では零とする。
+特に比較の同値関係では、鎖写像の各頂点だけを比較して
+下三角の非対角成分を自由に捨てることはしない。
+\end{enumerate}
+この意味での二ラベル間の比較の類は、純粋な両端の系を保てば
+混合データによらず、合成は経路によらない。
+\end{theorem}
+\begin{proof}
+\paragraph{厳密な写像.}
+作用では$C$に$i$を使い、積では$D$に$r$を使う。
+全ての矢の値は元の対象列の射空間だけを使っており、
+\[
+ r(\varphi\cup\psi)=r\varphi\cup r\psi,\qquad
+            \varphi\cap i x=i(r\varphi\cap x)
+\]
+が鎖で成立する。式\eqref{eq:ams-action-copy-maps},
+\eqref{eq:ams-action-copy-cells}の共有端を含む各成分の等式を使うと、
+表の全ての写像と可換である。よって対角成分だけの比較で足りる。
+
+\paragraph{逆の有限公式.}
+まず非対角項を消して各複体の直和を取る。
+系\ref{cor:ams-action-restriction}の分裂によって、
+小さい系から大きい系への$J$、逆向きの$P$と
+大きい側の$h$を
+\[
+ PJ=1,\qquad d_0h+hd_0=1-JP,\qquad
+                 hJ=Ph=h^2=0
+\]
+となるように取る。$d_0$は各シフトの符号を含む対角微分である。
+実際、残りの直和因子の収縮を$h\,d_0 h$に替えれば二乗零である。
+同じ項には同じ収縮を使い、シフトでは符号を変える。
+二つの同じ複体のテンソル積には
+$h\otimes1+JP\otimes h$を使う。
+前者が共通なMorse複体なら$1\otimes h$だけになる。
+作用では$J$、積では$P$がもとの厳密な比較である。
+
+大きい側の非対角項を$\Delta$、小さい側のものを$\Delta'$とする。
+次の有限の式で元の微分の比較を得る。
+\begin{equation}\label{eq:ams-action-blocks}
+ \widehat J=(1+h\Delta)^{-1}J,\qquad
+ \widehat P=P(1+\Delta h)^{-1},\qquad
+ \widehat h=h(1+\Delta h)^{-1}.
+\end{equation}
+各逆の和は二次までである。
+実際、$R=\Delta(1+h\Delta)^{-1}$と置けば
+$d_0\Delta+\Delta d_0=-\Delta^2$と
+$d_0h+hd_0=1-JP$より
+\[
+        d_0R+Rd_0=-RJP R .
+\]
+両辺に左から$1+\Delta h$、右から$1+h\Delta$を掛ければ確認できる。
+作用では$\Delta J=J\Delta'$、積では$P\Delta=\Delta'P$なので、
+どちらも$PRJ=\Delta'$であり、厳密な比較は変わらない。
+$J-hRJ,\ P-PRh,\ h-hRh$に展開して代入すると
+\[
+ (d_0+\Delta)\widehat J=\widehat J(d'_0+\Delta'),\qquad
+ \widehat P(d_0+\Delta)=(d'_0+\Delta')\widehat P,\qquad
+ \widehat P\widehat J=1,\qquad
+ \partial\widehat h=1-\widehat J\widehat P
+\]
+となる。ここで$d'_0$は小さい側の対角微分である。
+また$\widehat h\widehat J=\widehat P\widehat h=\widehat h^2=0$である。
+これらは指定の下三角の形と対角の条件を保つ。
+
+この構成の情報を明示する。二系の任意の比較の対角成分を
+$a,m,e$、その下の二成分を$s:A\to \widetilde B_*$、
+$t:B_*\to\widetilde E_*$、左下を$w:A\to\widetilde E_*$とする。
+シフトを外して読むと$s,t$は次数$-1$、$w$は次数$-2$であり、
+鎖写像の式の三つの成分は
+\begin{align}
+  \partial s&=\widetilde u a-mu,&
+  \partial t&=ev-\widetilde v m,\label{eq:ams-action-block-one}\\
+  \partial w&=\widetilde H a-eH+t u-\widetilde v s .
+                                    \label{eq:ams-action-block-two}
+\end{align}
+例えば作用の第一式には$\lambda$と$1\otimes O$の比較が、
+次の式には$O$と共有端$V$の比較が入る。
+最後の式が、二つの経路で得られるホモトピーの差を
+さらに埋める式である。したがって$H$を単独で鎖写像と見なしたり、
+各端に別々の符号を導入したりする必要はない。
+
+\paragraph{異なる二ラベルの選択.}
+二系を$a,b$とし、二通りの混合選択を与える。
+第三のラベル$c$を取り、$a,c$と$b,c$での混合データを一度だけ選ぶ。
+各々の$a,b$の選択に対し、これらの三辺を同時に延長できる。
+実際、二辺の共通部分は一頂点であり、そこでは全ての
+一標点、二標点のデータが一致しているので、
+命題\ref{prop:ams-action-copies}が適用できる。
+各辺の複体からさらに三ラベルの複体に至る比較は
+作用では包含、積では制限で、厳密に合成できる。
+これらは上記の同値関係で逆を持つ。
+従って$a$から$b$への比較はどちらの選択でも
+$a$から$c$へ行って$b$に戻る比較と同じである。
+有限個の辺に共通の$c$を使えば中間の往復が消える。
+この議論は系\ref{cor:ams-action-restriction}の第二の場合には
+各延長でもそこでの対象の同型条件を満たす範囲で行う。
+\end{proof}
+
+\begin{corollary}[一つの延長での全ての合成]\label{cor:ams-action-higher}
+一つの共通の混合系で、各ラベルからの
+$\widehat J_i,\widehat P_i,\widehat h_i$を
+式\eqref{eq:ams-action-blocks}で取る。両方の三段複体で
+\[
+          L_{i_m\cdots i_0}
+             =\widehat P_{i_m}\widehat h_{i_{m-1}}\cdots
+                  \widehat h_{i_1}\widehat J_{i_0}\qquad(m\ge1)
+\]
+は次数$1-m$で、
+\[
+ \partial L_{i_m\cdots i_0}=\sum_{j=1}^{m-1}(-1)^{m-1-j}
+ \left(L_{i_m\cdots\widehat i_j\cdots i_0}
+       -L_{i_m\cdots i_j}L_{i_j\cdots i_0}\right)
+\]
+を満たす。隣接する同じラベルで$m=1$なら恒等、
+$m\ge2$なら零である。
+\end{corollary}
+\begin{proof}
+各$\partial\widehat h_{i_j}$を$1-\widehat J_{i_j}\widehat P_{i_j}$
+に置き換える。左にある次数$-1$の因子の個数が符号を与える。
+隣接する重複は前証明の三つの零積で消える。
+\end{proof}
+
+これは固定した混合系の中での合成と、
+異なる混合系の間の比較のホモトピー類に関する主張である。
+全ての高次の比較写像自体が異なる混合系で一致するとは言っていない。

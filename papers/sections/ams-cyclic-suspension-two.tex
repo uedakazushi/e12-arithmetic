@@ -1,0 +1,132 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{標数二の六段を一次と三次の周期係数で測る}
+\label{subsec:ams-cyclic-suspension-two}
+
+定理\ref{thm:ams-height-two}の正規化で
+\[
+ P_0=-y^3-G(x)+f(x)y,\qquad
+ P_1=(Ux+B)y+Vx^3+Hx^2+Ax+K
+\]
+とする。ここだけ $G(x),f(x)$ は同定理の多項式である。
+標数二の係数を代入する前に、
+式\eqref{eq:ams-suspension-period}で整数多項式 $J_{h,l}$ を作る。
+この $l$ が補助族の $v$ の次数である。
+
+\begin{theorem}\label{thm:ams-suspension-two}
+直前までの高さ係数が零である基底での値を次の順に取る。
+\[
+\begin{array}{c|c|c}
+ i &a_i &\text{値の表示}\\ \hline
+ 1&J_{0,1}\bmod2&U\\
+ 2&J_{1,1}\bmod2&V\\
+ 3&J_{3,1}\bmod2&B\\
+ 4&J_{7,1}\bmod2&A\\
+ 5&J_{15,1}\bmod2&Hf_1+Kf_3\\
+ 6&J_{30,3}/2\bmod2&K^3+HK^2g_5+H^2Kg_3+H^3g_1
+\end{array}
+\]
+最終行の割算は $U=V=B=A=0$ を置いた整数多項式で行ってよい。
+その後、第五係数が零である基底に制限する。
+この手順は非被約基底にも使える。
+\end{theorem}
+
+\begin{proof}
+$P_1$ を $bP_1$ に替える。$N=2^i-1$ とすると
+式\eqref{eq:ams-suspension-log}から
+\begin{equation}\label{eq:ams-suspension-graded}
+ [b^l] B_{2^i}=(-1)^h\binom{2h}h J_{h,l},\qquad 2h+l=N .
+\end{equation}
+定理\ref{thm:ams-height-two}の多項式計算では、各段でそれ以前に
+零となる $U,V,B,A$ を順に整数上で零とした後、
+$B_{2^i}$ が $2^{i-1}$ の倍数となる。
+第五、第六の式では四つの変数だけを零とする。
+この主張は係数ごとのものなので $b$ を残せる。
+$i\le5$ では商の法二の式は $b$ の一次である。
+$h=2^{i-1}-1$ で $\binom{2h}h$ の二進付値は $i-1$ だから
+最初の五行を得る。
+
+$i=6$ では商の法二の式は $C=Hf_1+Kf_3$ として
+\[
+       bC(f_4^8+f_2^2+f_1f_3)
+              +b^3(K^3+HK^2g_5+H^2Kg_3+H^3g_1).
+\]
+高さ六以上では一次項は消える。$\binom{60}{30}$ の二進付値は四であり、
+式\eqref{eq:ams-suspension-graded}の三次係数について
+$J_{30,3}$ は既に偶数である。これで最終行の割算と表示が従う。
+これらの商が $a_i$ を与えることは
+系\ref{cor:ams-suspension-height}による。
+最後の段でも四変数を零にした普遍環で $[2]$ の六十四次を計算できる。
+実際、法二で三十二次未満の係数は消えるので、
+対数の非線型項で通常の整除の議論から外れ得るのは
+三十二次を二つ使う場合だけである。この項には $B_2=0$ が掛かる。
+従って商の一致は $C$ で割る前から成り立ち、
+特殊化先を持ち上げる必要はない。
+\end{proof}
+
+一次項だけを採用して最後の判定を行うと、
+$P_0=-y^3-x^7,\ P_1=1$ で $C=0$、三次の値が一になる現象を失う。
+これは命題\ref{prop:ams-height-examples}の高さ六の例である。
+ここでの区別は式\eqref{eq:ams-suspension-graded}の各次数の寄与に関する。
+他の周期計算に必要な微分次数の下界は主張しない。
+
+\begin{corollary}\label{cor:ams-suspension-one}
+第二係数には、一つの固定した補助節点での原始対の変化だけでもよい。
+$U=0$ として
+\[
+       xy+z^2-y^3-x^7+vP_1(x,y)-T
+\]
+を取り、動く臨界値に沿って $w_1$ を計算する。
+標数零で次式が成り立つ。
+\[
+                -\left.\tfrac14\partial_v w_1\right|_{v=0}=V.
+\]
+右辺の法二は定理\ref{thm:ams-hasse-eight}の六球面での値でもある。
+この式には $P_0$ の下位項を入力しない。
+\end{corollary}
+\begin{proof}
+まず $-y^3-x^7$ に $r$ を掛け、
+式\eqref{eq:ams-suspension-derivative}で $vT^{3/2}$ の係数を取る。
+$r^a v$ に寄与するには $-x^7,-y^3$ の個数を $c,d$、
+$P_1$ の文字を $x^i y^j$ として
+\[
+           a=c+d,\qquad 7c+i=3d+j=a+2
+\]
+が必要である。従って $5c+d=4-i-j$、$c=0$ となり、
+$d=1,\ i=3,\ j=0$ だけが残る。
+式\eqref{eq:ams-suspension-integral}より係数は $-4rV$。
+$v=0$ の周期では $7c=3d$ なので $\sqrt T$ の次に現れ得るのは
+$T^{11+1/2}$ である。従って $\sqrt{-2G}=1,\ w_1=w_2=0$ が
+$v=0$ で成り立ち、臨界値の一次の移動も $vT^{3/2}$ に寄与しない。
+これらは原点の Hessian が一定な形式 Morse 計算であり、
+$v$ の一次までの各所要係数は $r$ の多項式である。
+実際、臨界点の移動を求める一次方程式とその後の各有限次で
+定数行列の逆だけが必要である。よって $r=1$ に置ける。
+\end{proof}
+
+\paragraph{動く臨界値での独立な検算.}
+$P_0=-x^7-y^3+axy+c,\ P_1=Uxy+Vx^3+K$ とする。
+$\tau=rc+vK$ である。$x=t\omega,\ y=t/\omega$ を用い、
+\[
+  A(t)=1+ra+vU+(-r\omega^{-3}+vV\omega^3)t-r\omega^7t^5
+\]
+と置く。二変数部分の新しい半径を $b=t\sqrt{A(t)}$ とする。
+$\omega$ を固定した逆級数で
+$[b^{2m}](d(t^2)/d(b^2))=[t^{2m}]A(t)^{-m-1}$ となる。
+実際、左辺を $b$ での留数に直して $t$ に戻せばよい。
+角方向で奇数冪は消え、さらに第三変数で平均すると
+\[
+   \sqrt{-2G}\,w_m=\frac{2^m m!}{(2m+1)!!}
+             [t^{2m}\omega^0]A(t)^{-m-1}
+\]
+を得る。実係数に関する球面の議論から複素係数への移行は
+式\eqref{eq:ams-suspension-derivative}と同じである。
+
+検算には \texttt{verify\_e12\_cyclic\_suspension.py} を用いた。
+次の三例を取る。\[
+(a,c,U,V,K)=(1,2,-3,1,4),(-1,-1,1,-2,3),(0,0,0,1,0).\]
+各例で百二十一個の $J_{h,l}$ の整性と $0\le N\le20$ の全ての $D_N$ を
+直接冪展開と照合した。高さ六の上例では
+$J_{31,1}=0,\ J_{30,3}=-568151233650$ となる。
+また六段の正規化の各々で係数の単項式全てについて
+式\eqref{eq:ams-suspension-derivative}から還元を検査した。
+これは局所周期と整数係数の検算であり、普遍 bar 行列の全展開は行っていない。

@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.60}
+\author{}\date{2026年12月13日\quad v0.61}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -310,6 +310,11 @@ smallなHodge平坦座標との比較に必要な基礎論は
 \cite[\S\S5.3--5.5, Appendix~C]{SheridanBig25}で内部出力の属する枝と
 積の順序を照合し、この模型で通常の全ての語の積と作用の式、
 曲率を含む複体での単位を証明する。
+定理\ref{thm:ams-action-diagram}と\ref{thm:ams-action-edge}は
+異なる積の共通拡大と同じ積での摂動の変更を分けて、
+共有端と二つのホモトピーを比較する。
+定理\ref{thm:ams-action-obstruction}では Morse 複体そのものを替えたときの
+比較障害を与え、局所化後の指定部分圏でその消滅を示す。
 はめ込み模型からの向きの比較は別の入力である。
 命題\ref{prop:ams-flip-conic}では補助直線で安定化して二節の行列式を計算し、
 系\ref{cor:ams-flip-sign}では符号付きの混合比較の下で補正前の符号も決める。
@@ -398,6 +403,9 @@ $P^0$ の計算に対し、ここでは三重対角の四段目から
 \ref{thm:ams-higgs-five-square}で五文字の検査の縮小と階数四十四の商を得る。
 定理\ref{thm:ams-higgs-six-two}は六文字の二捩れの検査を三文字の反復に、
 定理\ref{thm:ams-higgs-five-pairs}は五文字の検査を二入力の原像に帰着する。
+定理\ref{thm:ams-higgs-five-vanish}は Hasse 零上で上記の商への像を消し、
+定理\ref{thm:ams-higgs-six-determinant}は Hasse の仮定なしに
+六文字に残る四形式を階数四十五の部分加群に属する四十個まで減らす。
 定理\ref{thm:ams-higgs-all-forms}では、四入力以降に基底四形式以上の
 補正を許すと、同じ条件で全形式への移送が可能であることを示す。
 積は十二入力で打ち切れる。この移送にも $u=0$ を仮定する。
@@ -459,6 +467,8 @@ $p$ 曲率で判定する。比較の濾過についての条件は不要であ�
 七十四入力が必要十分である（定理\ref{thm:ams-sixth-ternary}）。
 第三係数の計算と高さ四以上の判定の下限を、
 四十三以下と $p\equiv2\bmod3$ で定理\ref{thm:ams-third-septic}に示す。
+定理\ref{thm:ams-third-axis}は位数七の自己同型を持つ二点の同時変形を使い、
+未決の素数を $p\equiv1\bmod42,\ p\ge127$ に絞る。
 
 混合積については\cite[(3.12)--(3.13)]{AbouzaidKraghSimple}の
 埋め込みの場合の比較を使う範囲を補題\ref{lem:ams-mixed-local}で指定する。
@@ -586,6 +596,16 @@ Hasse--Witt 行列と周期の合同には
 定理\ref{thm:ams-binary-zero}は二の冪でも Hasse 零の下で二方向の
 全分子を決定する。系\ref{cor:ams-binary-zero-example}で
 同じイデアルを持つ二族を消滅周期の微分により区別する。
+さらに全係数模型で二方向を指定して一つの補助節点の周期を取れば、
+全素数に共通な群則を直接求めることができる。
+定理\ref{thm:ams-suspension-period}は $z$ の一次の係数を別の変数に移し、
+二つの次数で周期を取り出すと、整数上で各係数が
+\cite[Theorem~1.4]{ZhangFormal}の形式群則を与える対数の項に寄与することを示す。
+定理\ref{thm:ams-suspension-two}では標数二の最初の五段にその一次、
+第六段に三次を使う。
+命題\ref{prop:ams-period-typical}では
+\cite[Theorem~1]{VlasenkoCongruences}の関数等式による再帰を、
+先行する高さ条件で割った非被約基底でも使える形にする。
 この部分はFukaya側の接続定理の監査から独立である。
 さらに命題\ref{prop:ams-mixed-comparison}は指定した負巡回比較を誘導する
 混合複体の導来圏での同型が一意であることを示す。
@@ -913,6 +933,9 @@ $[D(F_{504})/(\mathbf G\rtimes\mathbf G_m)]\to\mathscr P_{M,H_{30}}$
 一様に十一項を要することを示す。系\ref{cor:ams-ten-special}は
 十項に直交する階数二の球面対象の存在を平方 $-6$ の特別因子で特徴付け、
 球面ツイストの持上げの枝まで同定する。
+定理\ref{thm:ams-ten-square}は
+\cite[Propositions~2.7, 2.9]{HTProjectiveTwists}の曲線上の構成に関連して、
+混標数の完備局所環上で枝の一次項が消えても二乗を延長する双加群を与える。
 Cartier随伴、Koszul完全性、導来Morita理論という一般手法は既知であり、
 本稿ではこれらを本例の整数標識と固定した有限加群へ具体化する。
 補題\ref{lem:marked-degreewise-polynomial-transfer}は、中央MF複体の各次数の
@@ -1040,6 +1063,8 @@ determinant形式の全整数での原始正規化は
 定理\ref{thm:so-finite-jets}では五次元成分の生成点で法百二十八と
 二千三百五十二乗による有限判定に帰着し、命題\ref{prop:so-transverse-line}
 では指定した横断直線ごとに持上げを構成する。
+定理\ref{thm:so-hyperplane}は一般の五変数の超平面で共通の持上げを与える。
+定理\ref{thm:so-transfer-obstruction}では六変数での特定の移送法の障害を示す。
 豊富類$H_n=nO+(2n+1)F-\rho$のうち、奇素数では
 $H_{30}^2=1240$と$H_{32}^2=1492$を使い分け、二では
 $(H_{31}+F)^2=1426=2\cdot713$を用いる。
@@ -4311,6 +4336,18 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-higgs-five-pairs}
 \input{sections/ams-third-septic}
 \input{sections/ams-cyclic-even-second}
+\input{sections/ams-cyclic-suspension}
+\input{sections/ams-cyclic-suspension-two}
+\input{sections/ams-cyclic-typical}
+\input{sections/ams-action-copies}
+\input{sections/ams-action-restriction}
+\input{sections/ams-action-diagram}
+\input{sections/ams-action-edge}
+\input{sections/ams-action-morse-change}
+\input{sections/ams-higgs-five-vanish}
+\input{sections/ams-higgs-six-determinant}
+\input{sections/ams-third-axis}
+\input{sections/ams-ten-square}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -17478,6 +17515,8 @@ $B_{\mathrm{SO}}/C_{\mathrm{char}}$の非零性を推定したりはしない。
 \input{sections/ams-so-residue-transfer}
 \input{sections/ams-so-finite-jets}
 \input{sections/ams-so-transverse-line}
+\input{sections/ams-so-hyperplane}
+\input{sections/ams-so-transfer-obstruction}
 
 \begin{thebibliography}{GHHPS}
 \bibitem[Gan23]{GanCircle}
@@ -17920,11 +17959,21 @@ arXiv:1403.2538v4 (2023).
 確認箇所：Propositions~2.4--2.5, 6.17, Exercise~6.18。
 
 
+\bibitem[HT06]{HTProjectiveTwists}
+Daniel Huybrechts and Richard Thomas,
+\emph{$\mathbf P$-objects and autoequivalences of derived categories},
+Math. Res. Lett. \textbf{13} (2006), 87--98.
+\url{https://arxiv.org/abs/math/0507040v2}.
+確認箇所：Propositions~2.7, 2.9, Remark~2.8.
 \bibitem[Vla15]{VlasenkoHW}
 M. Vlasenko,
 \emph{Explicit $p$-adic unit-root formulas for hypersurfaces},
 \url{https://arxiv.org/abs/1501.04280v1} (2015).
 確認箇所：\S1, (1.1)--(1.3), Theorem~1(ii).
+\bibitem[Vla18]{VlasenkoCongruences}
+M. Vlasenko, \emph{Formal groups and congruences},
+\url{https://arxiv.org/abs/1509.06002v5} (2018).
+確認箇所は Theorem~1、(3)--(4)、(12) とその証明。
 \bibitem[Zha20]{ZhangFormal}
 D. Zhang,
 \emph{On Vlasenko's formal group laws},
@@ -18426,7 +18475,7 @@ Nicholas M. Katz,
 \emph{Nilpotent connections and the monodromy theorem: applications of a result of Turrittin},
 Publ. Math. IH\'ES \textbf{39} (1970), 175--232.
 \url{https://www.numdam.org/item/PMIHES_1970__39__175_0/}.
-確認箇所：\S3.4、Theorem~5.10 とその証明（pp.~196--198）。
+確認箇所：\S3.4、Theorem~5.1、Proposition~5.2、Theorem~5.10 とその証明（pp.~196--198）。
 標数 $p$ の相対 de Rham 接続の冪零指数に対する
 \v{C}ech 濾過の議論を用いる。
 \bibitem[Ogus01]{OgusHeight}

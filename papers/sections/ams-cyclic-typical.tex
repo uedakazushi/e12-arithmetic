@@ -1,0 +1,100 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{周期の素数冪部分と高さイデアル上での特殊化}
+\label{subsec:ams-cyclic-typical}
+
+単位根のない所でも、$[p]$ の全次数を作らずに済む。
+以下の $v_i$ の整性と関数等式は
+\cite[Theorem~1, (4), (12)]{VlasenkoCongruences}による。
+ここでは周期から作る $v_i$ を、高さの閉部分スキームに
+Frobenius が降りるという仮定を置かず、係数そのものと比較する。
+
+素数 $p$ を固定し、$R$ を $\mathbf Z_{(p)}$ 上の二十一係数の多項式環、
+$\sigma$ をその上の任意の Frobenius 持上げとする。
+例えば不定元をそれぞれ $p$ 乗する。
+$D_N$ を式\eqref{eq:ams-suspension-log}で計算し、
+$\alpha_i=D_{p^i-1}$ と置く。$\alpha_0=1$ である。
+\begin{equation}\label{eq:ams-period-hazewinkel}
+ v_i=\frac{\alpha_i-\sum_{j=1}^{i-1}p^{j-1}v_j
+                         \sigma^j(\alpha_{i-j})}{p^{i-1}}
+                    \qquad(i\ge1)
+\end{equation}
+とする。
+
+\begin{proposition}\label{prop:ams-period-typical}
+$v_i$ は $R$ に属し、
+$L(t)=\sum_{i\ge0}\alpha_i t^{p^i}/p^i$ に対し
+$\mathcal L^{-1}(L(t))$ は $R$ 上の接写像が恒等の座標変換である。
+$\mathcal F$ の $a_i=[t^{p^i}][p]_{\mathcal F}(t)$ について
+\[
+     (p,a_1,\ldots,a_i)=(p,v_1,\ldots,v_i),\qquad
+     a_i\equiv v_i\pmod{(p,v_1,\ldots,v_{i-1})}.
+\]
+従って標数 $p$ の任意の基底で、先行係数が零なら次の値には
+$\alpha_1,\ldots,\alpha_i$ の普遍式だけで足りる。
+\end{proposition}
+
+\begin{proof}
+係数だけに $\sigma^j$ を施す操作を上付きで書く。
+$\mathcal F$ の整性より同文献の定理を $b_n=D_n$ に適用できる。
+$p^i-1$ の全ての桁が $p-1$ なので、同文献の $p$ 列の最初の
+$j$ 桁を切る再帰は式\eqref{eq:ams-period-hazewinkel}となる。
+従って $v_i$ は整であり、
+\[
+ \mathcal L(t)-\sum_{j\ge1}\frac{v_j}p
+            \mathcal L^{\sigma^j}(t^{p^j})=g(t)\in R[[t]].
+\]
+$p$ の冪の次数だけを残せば左辺は $L$ による同じ式、
+右辺は $t$ となる。
+
+$\gamma=\mathcal L^{-1}\circ L$ を有理化して取ると
+\[
+ g(\gamma(t))=t+\sum_{j\ge1}\frac{v_j}p
+   \left(\mathcal L^{\sigma^j}(\gamma^{\sigma^j}(t^{p^j}))
+              -\mathcal L^{\sigma^j}(\gamma(t)^{p^j})\right).
+\]
+次数ごとの帰納法を使う。括弧内の二つの引数には既に整と分かった
+低い次数しか現れず、両者は法 $p$ で一致する。
+法 $p$ で等しい二元の $m$ 乗の差は $p^{1+v_p(m)}$ で割れる。
+従って括弧全体が $p$ で割れ、$g$ の一次係数は一なので $\gamma$ は整である。
+
+\paragraph{先行する項の消去.}
+$\sigma$ を商に移さずに済むよう、
+自由な不定元 $X_{i,j}$（$i\ge1,j\ge0$）の多項式環を
+$\mathbf Z_{(p)}$ 上で取り、
+$\phi(X_{i,j})=X_{i,j}^p+pX_{i,j+1}$ とする。
+$X_i=X_{i,0}$ と書く。
+$L_*(t)=t+\sum X_i L_*^{\phi^i}(t^{p^i})/p$ で
+有理係数の級数を一意に定める。$p^s$ 次の分母は $p^s$ を割る。
+$W=L_*^{-1}(pL_*)$ と置くと
+\[
+ W(t)=pt+\sum_{j\ge1}\frac{X_j}p
+   \left(L_*^{\phi^j}(W^{\phi^j}(t^{p^j}))
+                      -L_*^{\phi^j}(W(t)^{p^j})\right).
+\]
+従って直前と同じ帰納法で $W$ は整である。
+有理化した式で $X_1,\ldots,X_{i-1}$ を零にすると
+\[
+   W(t)\equiv pt+(1-p^{p^i-1})X_i t^{p^i}\pmod {t^{p^i+1}} .
+\]
+実際、$j=i$ の二つの引数の先頭が $pt^{p^i},p^{p^i}t^{p^i}$ となる。
+不定元を零にした環は $p$ 捩れを持たないので整な式でも成立する。
+$\phi^j(X_k)$ を先に零とする操作は使っていない。
+
+$\delta(x)=(\sigma(x)-x^p)/p$ として
+$X_{i,j}\mapsto\delta^j(v_i)$ と送れば $\phi,\sigma$ が対応し、
+$W$ は対数 $L$ に関する $p$ 倍写像となる。
+先行する $v_j$ と $p$ で割った環への特殊化で、
+この写像は $p^i$ 次まで $v_i t^{p^i}$ である。
+接写像が恒等の $\gamma$ で共役してもこの表示は変わらない。
+これで合同式とイデアルの等式が帰納的に従う。
+\end{proof}
+
+\paragraph{持上げを変えた場合.}
+$p=2$ では $v_1=-U$ である。
+$\sigma(U)=U^2$ を $\sigma'(U)=U^2+2$ に替え、他の変数の像は保つ。
+このとき $v'_2-v_2=-U$ となる。従って $U=0$ での値は一致するが、
+周囲空間での微分は法二でも異なる。
+式\eqref{eq:ams-period-hazewinkel}をそのまま周囲の全方向で微分して
+式\eqref{eq:ams-height-jets}の代りにすることはできない。
+ここでの Frobenius は係数多項式の計算のためのものであり、
+$\mathrm{TP}$ の Frobenius との同定は含まない。

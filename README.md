@@ -1,6 +1,6 @@
 # E12の標識付き圏・K3モジュライと算術的鏡映対称性
 
-2026-12-13 / v0.60
+2026-12-13 / v0.61
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
@@ -30,6 +30,12 @@
 
 第三目標は全素数における算術的Hodge鏡映対称性、第四目標は整保型形式論の圏論的・シンプレクティックな構成。ユーザー指定の課題 A–G は [研究方針](00_research_plan.md) を正本とする。A: 既存定理の監査・公表、B: 整数cyclic homologyとGauss–Manin接続、C: 原始階数12のHodge実現、D: 全素数のHasse不変量・形式Brauer群、E: TC^-・TPとFrobenius、F: Fukaya側の整数周期と保型Fourier展開、G: Borcherds積・special cyclesの圏論的説明。A・B優先、C・D・Fの独立部分を並行。公表前の研究草稿。個々の到達点と未証明箇所は以下の通り。
 
+- **補助節点の周期から整数上の形式 Brauer 群則へ**。[定理3.785](papers/sections/ams-cyclic-suspension.tex) は普遍二十一係数模型で $z$ の一次の係数を別に動かし、原始接続と対から対数の全係数を得る。標数零で計算し、群則の係数を整数に戻してから特殊化する。[定理3.787](papers/sections/ams-cyclic-suspension-two.tex) は標数二の六段を一次と三次の周期係数で読む。[命題3.789](papers/sections/ams-cyclic-typical.tex) は先行する高さ条件の商に Frobenius を仮定せず素数冪の再帰を比較する。
+- **積・作用と継続**。[混合語](papers/sections/ams-action-copies.tex) と [相対複体](papers/sections/ams-action-restriction.tex) で [共有端と二つのホモトピー](papers/sections/ams-action-diagram.tex) を比較。[同じ積での摂動](papers/sections/ams-action-edge.tex) と [Morse 複体の変更](papers/sections/ams-action-morse-change.tex) を区別。後者の同時比較の障害は局所化後の指定部分圏で消える。
+- **対の二捩れ**。$u=0$ で [五文字の階数44の商への像](papers/sections/ams-higgs-five-vanish.tex) が Hasse 零上で消え、二双曲対ごとの四方向で四入力までの比較を得た。[六文字](papers/sections/ams-higgs-six-determinant.tex) の候補は二形式一つと階数45の部分に属する四形式40個に絞った。全体の消滅は未決。
+- **第三係数と入力数**。[定理3.806](papers/sections/ams-third-axis.tex) は平滑幾何点で高さ三以上のとき、第三係数と高さ四以上の判定に必要な最大入力数の未決の素数を $p\equiv1\bmod42,\ p\ge127$ に絞る。
+- **平方負六の枝と二乗の核**。[定理3.809–系3.813](papers/sections/ams-ten-square.tex) は奇数冪と偶数冪の変形の違い、自然変換の合成イデアルと標数二での跳び、十標識を保つ自己同値の非分離な開部分群を与える。
+- **重み252の持上げ**。[五変数の一般の超平面](papers/sections/ams-so-hyperplane.tex) で幾何点固定後の共通解を構成。[六変数での移送の限界](papers/sections/ams-so-transfer-obstruction.tex) は特定の方法に対する障害であり、六変数での解の有無は未決。
 - **消滅周期から形式 Brauer 群の第二係数へ**。[定理3.762](papers/sections/ams-cyclic-second.tex) は奇素数で原始接続、対と Hasse 多項式から Hasse 零上の $[p]$ の $p^2$ 次係数を復元する。節点での二桁目の誤差は $pH_p$ の倍数。混標数で先に割り、得られた斉次式を特殊化する。
 - **延長分子の限界**。[五](papers/sections/ams-cyclic-blind.tex) と [二](papers/sections/ams-cyclic-even-second.tex) に制限後の延長イデアルが全段・全精度で等しく高さが異なる例がある。二での周期の微分による分離は指定した二例で示した。
 - **通常の全語での積と単位**。[二標点の枝](papers/sections/ams-action-flags.tex) を出力に合わせ、[流線](papers/sections/ams-action-flow.tex) と [正の相対類](papers/sections/ams-action-relative.tex) を点検。[積と加群の式](papers/sections/ams-action-stokes.tex) から [曲率を残した HH 単位](papers/sections/ams-action-unit.tex) を導く。絶対符号の別計算は残る。
@@ -258,7 +264,20 @@ Kは代数閉包後に長さ5の単一Jordan blockの線形α7商となる。ter
 .venv/bin/python -B scripts/verify_e12_rational_slopes.py
 ```
 
-v0.60 で Python 146本と C++ 2本の有限検算が通過した。次の7本は第二係数と延長分子、作用と単位、直交補、二捩れ、第三係数、SO の持上げを検査する。
+v0.61 で Python 154本と C++ 2本の有限検算が通過した。次の8本は周期と形式群、素数冪の再帰、二標点の継続、五・六文字、位数七の二点、ツイストの冪、五変数での持上げを検査する。
+
+~~~bash
+.venv/bin/python -B scripts/verify_e12_cyclic_suspension.py
+.venv/bin/python -B scripts/verify_e12_cyclic_typical.py
+.venv/bin/python -B scripts/verify_e12_action_continuation.py
+.venv/bin/python -B scripts/verify_e12_higgs_five_vanish.py
+.venv/bin/python -B scripts/verify_e12_higgs_six_determinant.py
+.venv/bin/python -B scripts/verify_e12_third_axis.py
+.venv/bin/python -B scripts/verify_e12_ten_square.py
+.venv/bin/python -B scripts/verify_e12_so_hyperplane.py
+~~~
+
+続く7本は第二係数と延長分子、作用と単位、直交補、二捩れ、第三係数、SO の持上げを検査する。
 
 ~~~bash
 .venv/bin/python -B scripts/verify_e12_cyclic_second.py
@@ -539,7 +558,7 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 `python scripts/verify_e12_integral_mckay.py` には既存の実行PASSがある。n=2,3,7のtoric chart・単項式Hom、1772個の有限単項式Čech複体と30個の符号配置、全12 chartのcluster syzygy 24本、臨界代数の中心関係を整数演算で検算した。さらに独立21係数の方程式から偏微分を生成し、a61,a40,a30,a60のpivot −1,−1,+1,−1による三角消去と元の全四式への再代入を確認した。これは生成性・大域Morita同値・原始CY類保存・判別因子の全域同定の形式証明ではない。全次数の単項式計算、大域化、cyclic一意性は本文の構造証明による。旧大規模計算は今回は再実行していない。
 
-v0.60 は LuaLaTeX・latexmk で主稿1047頁、短稿56頁と SyncTeX を生成。最終ログで警告・参照切れ・overfull/underfull・欠字なし。両稿の TeX ソース計297個、主稿の label 1791個、書誌キー183件を確認。主稿1–15、785–818、1025–1032、1045–1047頁と短稿全頁を縮小表示で点検した。PDF の SHA-256 は主稿 `3dc2c9c892c572d0af9485b89e26b7b420470897f342878fabfd7d7d8e96ccba`、短稿 `23df413371734e44011b55cceec5b70e40ec5260b8e59bc6b53a85f5f665ea84`。作業用ディレクトリの日本語 TeX 環境で `bash scripts/setup_codex.sh --check` と VS Code 設定の確認、レシピ相当の `latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex` を実行した。VS Code UI と形式証明器は未使用。生成物は Git で追跡しない。
+v0.61 は LuaLaTeX・latexmk で主稿1086頁、短稿56頁と SyncTeX を生成。最終ログで警告・参照切れ・overfull/underfull・欠字なし。両稿の TeX ソース計311個、主稿の label 1857個、書誌キー185件を確認。主稿1–15、816–853、1065–1071、1084–1086頁と短稿全頁を縮小表示で点検した。PDF の SHA-256 は主稿 `16305f3deeddfdcbe4040d49ddca89f47126b25e3f9d86ec1816408009bc2b6f`、短稿 `23df413371734e44011b55cceec5b70e40ec5260b8e59bc6b53a85f5f665ea84`。作業用ディレクトリの日本語 TeX 環境で `bash scripts/setup_codex.sh --check` と VS Code 設定の確認、レシピ相当の `latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex` を実行した。VS Code UI と形式証明器は未使用。生成物は Git で追跡しない。
 
 
 ## 再現
