@@ -15,7 +15,7 @@
 他の $A_i$ は対応する重みの斉次化である。
 $\mathcal X\to X$ を重み付き Proj stack とその coarse 空間の射とする。
 この小節の $X$ は $\operatorname{Proj}A[w,x,y,z]/(F)$ である。
-中央の matrix factorization で用いた $z^2+y^3+x^7$ という符号規約とは、
+符号規約 $z^2+y^3+x^7$ とは、
 $x\mapsto-x,\ y\mapsto-y$ という整数座標変換で同定する。
 この変換は $dx\wedge dy\wedge dz$ を保つので、原始 residue と
 $H^2(\mathcal O)$ の双対生成元の規格化も保つ。
@@ -59,8 +59,10 @@ $[\operatorname{Spec}A[u,t,v^{\pm1}]/\mu_n]$ である。
 
 それぞれ $F$ に $v^3m^{-6},v^7m^{-21},v^7m^{-14}$ を掛けて得る
 重み零の式を $\Psi_7,\Psi_2,\Psi_3$ と書く。
+\ifdefined\ResearchVolume
 補題\ref{lem:uniform-small-prime-open}の三式は、添字を
 $\Psi_6,\Psi_1,\Psi_2$ とした同じ式である。
+\fi
 全て $a,b,c,v^{\pm1}$ の多項式であり、係数を含む項は $(a,b,c)$ に入る。
 具体的に、その境界への制限は
 \[
@@ -109,7 +111,7 @@ $z^2-y^3-x^7$ の偏微分のうち少なくとも一つは各標数で単元な
 次数零局所化で覆われるため、係数基底上平坦である。
 $\rho$ は三切断の外で同型なので、$Y$ は全体として平坦である。
 
-座標群は $w=0$ において恒等であり、初めの三切断を保存する。
+座標群は $w=0$ では重み付きスカラーだけとなり、coarse 境界上で恒等なので初めの三切断を保存する。
 以後の中心は、標数零での唯一の残余特異切断の整閉包である。
 この閉包は上の toric 座標で係数基底上平坦な切断として記述される。
 普遍係数環と座標群は整数上平坦なので、標数零での保存は
@@ -157,7 +159,7 @@ $F=m^6v^{-3}\Psi_7$ を用いて Euler contraction を取る。
 共通の coarse 空間上の双対性は、この crepant な延長と
 $R\rho_*\mathcal O_Y=\mathcal O_X$ により一致する。
 後者は局所補題\ref{lem:ams-integral-cyclic-tilting}の $i=j=0$ の場合である。
-原始な Čech 係数対は補題\ref{lem:ams-projective-cech-duality}で固定済みだから、
+原始な \v Cech 係数対は補題\ref{lem:ams-projective-cech-duality}で固定済みだから、
 Serre trace の規格化も一致する。
 最後に全ての表示と相対 Gorenstein 双対化の基底変換を用いれば、
 任意の Noether 基底上で同じ主張を得る。
@@ -179,7 +181,9 @@ $w=1$ とおいた affine 方程式を $f(x,y,z)$ と書き、
 \]
 $U_{\mathrm{sm}}$ は、前命題の固定した境界解消 $Y$ が滑らかとなる最大の基底開集合である。
 その上の族は射影的 K3 族であり、任意の基底変換と可換する。
+\ifdefined\ResearchVolume
 既存の開集合 $\mathscr D\ne0$ は $U_{\mathrm{sm}}$ に含まれるが、一般に真に小さい。
+\fi
 \end{proposition}
 \begin{proof}
 全二十一係数のイデアルを $\mathfrak c$ とする。
@@ -222,7 +226,9 @@ $H^0(Y,\mathcal O_Y)=k$、$H^1(Y,\mathcal O_Y)=0$ を得る。
 ここで toric 解消の高次消滅は、アフィン toric chart の \v Cech 複体を
 指標ごとに分け、ray における付値が添字の一次関数になることから確認できる。
 したがって $U_{\mathrm{sm}}$ 上の幾何学的ファイバーは K3 曲面である。
+\ifdefined\ResearchVolume
 $\mathscr D\ne0$ の包含は補題\ref{lem:uniform-small-prime-open}から従う。
+\fi
 \end{proof}
 
 \begin{corollary}[全 affine Tjurina 長さの鋭い上界]
@@ -288,6 +294,7 @@ $y=1$ のとき $x=1$、$y=-1$ のとき $x=5/3$ だが後者は $x^6=1$ を満�
 $A/(\delta_{\mathrm{crit}})$ の整閉包に等しい。
 \end{proof}
 
+\ifdefined\ResearchVolume
 \begin{corollary}[原始保型判別式と最大平滑開集合]
 \label{cor:critical-discriminant-504}
 定理\ref{thm:all-integer-determinant-generator}の原始整数多項式 $F_{504}$ に対して
@@ -335,7 +342,7 @@ $\mathbf Z[1/42]$ 上で $f=z^2-y^3-x^7-1$ とする。
 一方、楕円判別多項式は $-432(x^7+1)^2$ であり、その十四次判別式は零である。
 従って $\mathscr D\ne0$ は $U_{\mathrm{sm}}$ より真に小さい。
 \end{example}
-
+\fi
 \begin{remark}[相対平滑性と追加 RDP の区別]
 $U_{\mathrm{sm}}$ の最大性は、境界だけを解消したこの固定模型についての主張である。
 内部にさらに RDP を持つ係数点でも、各ファイバーの最小解消が K3 となることはある。
@@ -453,6 +460,7 @@ $U_0\cup\cdots\cup U_k$ に $U_{k+1}$ を付け加える際、
 $f$ はprojectiveでファイバーの次元は高々一である。
 $T_n$ は大域生成され、$H^1(T_n^\vee)=0$、
 $\mathcal O$ を直和因子に持ち、その行列式は相対豊富である。
+\ifdefined\ResearchVolume
 従って Van den Bergh の projective generator の判定
 \cite[Proposition~3.2.7, Corollary~3.2.8]{VdBFlops}
 が適用できる。同論文のこの部分は Noether scheme 上の命題であり、
@@ -465,6 +473,27 @@ $\operatorname{gl.dim}\mathbb Z[x,y]=3$ から従う。
 従って上の有界導来同値から、$T_{n,\mathbb Z}$ が
 $\operatorname{Perf}(Y_{n,\mathbb Z})$ を生成し、さらに
 $D_{\mathrm{qc}}(Y_{n,\mathbb Z})$ のcompact generatorであることが従う。
+\else
+生成性を確認する。$1\le i\le j<n$ のとき
+$(x^i,y^{n-j})$ は $L_i\oplus L_j$ の各 chart で
+いずれか一成分が frame である。従って
+\[
+ 0\longrightarrow\mathcal O\longrightarrow L_i\oplus L_j
+       \longrightarrow L_i\otimes L_j\longrightarrow0
+\]
+を得る。この列を他の因子で捻り、因子数で帰納すると
+全ての非負冪の積が $T_n$ の厚い閉包に入る。
+$i=j$ の列を捻って一つの指数ずつ下げれば負冪も得る。
+特に $L=\det T_n$ の全ての整数冪を得る。
+$L$ はアフィン基底上相対豊富なので、その正冪の切断 $s$ の
+非消滅集合でアフィンなものが全体を覆う。
+全ての整数冪からの導来 Hom が零の複体は、$s$ による
+順極限を取れば各非消滅集合で導来大域切断が零となる。
+実際、切断の局所化は束の捻りのこの順極限であり、
+有限アフィン被覆とアフィン交叉による計算は順極限と可換する。
+よって複体は零である。$T_n$ は完全でありコンパクトであるから、
+これで生成性が従う。
+\fi
 
 任意の $D$ に対し、$g:Y_{n,D}\to Y_{n,\mathbb Z}$ はaffineである。
 従って $Rg_*$ は保守的であり、
@@ -483,13 +512,14 @@ $\operatorname{Perf}(Y_{n,D})\simeq\operatorname{Perf}(\Lambda_{n,D})$ となる
 
 $\mu_n$ 加群は $\mathbb Z/n$ 次数付き加群に等しい。
 不変部分は次数零への射影なので、$n$ を可逆化せずに完全である。
-$P_j=\mathcal O\otimes\chi_{-j}$ とすれば、
+$P_j=\mathcal O\otimes\chi_{-j}$ は自由生成元が次数 $-j$ の直線である。
+従って $\operatorname{Hom}(P_i,P_j)=D[x,y]_{j-i}$ であり、
 $\bigoplus P_j$ は quotient stack 上のcompact projective generatorであり、
 そのendomorphism環も $\Lambda_{n,D}$ である。
 次数を忘れて射影的な次数付き加群は、持上げ写像の次数零成分を取ることで
 次数付きでも射影的となる。このため、通常のperfect性と
 有限な次数付き射影分解によるperfect性も一致する。
-最後に $\Lambda_{n,D}$ は $D$ 上自由であり、チャートとČech模型も $D$ 上平坦なので、
+最後に $\Lambda_{n,D}$ は $D$ 上自由であり、チャートと\v Cech模型も $D$ 上平坦なので、
 $\Lambda_{n,D}\otimes_D^{\mathbf L}D'=\Lambda_{n,D'}$ と
 同値の任意の導来基底変換が従う。
 \end{proof}
@@ -517,6 +547,17 @@ $1,x,\ldots,x^i,y,\ldots,y^{n-i-1}$ を基底とする階数 $n$ の自由加群
 $q_i(x^{i+1}-p_i y^{n-i-1})+x(y^{n-i}-q_i x^i)
  =y^{n-i-1}(xy-p_iq_i)$ により一致する。
 端のチャートでは一つの関係が冗長になるが、同じ基底を使える。
+$x,y$ にそれぞれ正の重み $n-i,i+1$ を与えると、
+三つの置換はいずれも重みを下げる。
+残る二つの先頭単項式 $x^{i+1},y^{n-i}$ は互いに素であり、
+上の二式と合わせて簡約の一意性を得る。
+隣接交叉で $p_i$ は可逆であり、$q_{i+1}=p_i^{-1}$ により
+$x^{i+1}=p_i y^{n-i-1}$ は次の chart の第三の関係になる。
+これに $x$ を掛けて $xy=p_iq_i$ を用いると次の第二の関係を得る。
+逆向きも同様である。従ってイデアルは交叉上で等しい。
+また $x^n=p_i^{n-i}q_i^{n-i-1}$、
+$y^n=p_i^iq_i^{i+1}$ が商で成り立つので、台は次の
+coarse 空間上のファイバー積に含まれる。
 これらは貼り合わさり、
 $Z_n\subset Y_{n,D}\times_{X_{n,D}}\mathbb A^2_D$ を定める。
 $p:Z_n\to Y_{n,D}$ は有限平坦で、$p_*\mathcal O_{Z_n}$ のcharacter $j$ 部分は $L_j$ である。
@@ -528,7 +569,7 @@ $q:Z_n\to\mathbb A^2_D$ とすれば、
 従って生成性によりperfect圏の同値となる。
 $q^*$ はperfect複体を保ち、$p$ は有限局所自由で、不変部分は直和因子なので、
 この議論に $q$ の有限Tor次元を別途仮定する必要はない。
-核 $\mathcal O_{Z_n}$ 自体も積の上でperfectである。
+核 $\mathcal O_{Z_n}$ 自体も $Y_{n,D}\times_D\mathbb A^2_D$ 上で完全である。
 実際、有限局所自由な $p_*\mathcal O_{Z_n}$ 上の可換な二作用 $x,y$ に対する
 相対Koszul分解は、積の上の長さ二の局所自由分解を与える。
 
@@ -605,9 +646,16 @@ $\widetilde L_0=\mathcal O$ である。
  R^{q}\pi_*\mathcal End(T)=0\quad(q>0),\qquad
  \pi_*\mathcal End(T)=\mathcal A
 \]
-となる。後者は境界外の評価による同定を延長したものであり、
-局所単項式の乗法により積も保存する。
-これらの式は普遍基底から任意の $D$ に引き戻しても成立する。
+となる。普遍基底上で $\mathcal A$ は $\bigoplus_j M_j$ に作用する。
+これを $\pi$ で引き戻すと捩れ部分を保つので、
+捩れ商 $T$ に作用し、代数射
+$\mathcal A\to\pi_*\mathcal End(T)$ を得る。
+各 $B_n$ 上でこの射は単項式の乗法であり、
+式\eqref{eq:ams-local-mckay-hom}により同型である。
+ここで $B_n\to C_n$ はアフィンかつ平坦なので、
+局所の単項式計算は有限 \v Cech 複体の平坦な基底変更で移り、
+生成性はこのアフィン射の引戻しと保守的な順像による。
+従って局所同型は同じ大域射の制限である。
 
 局所compact生成性は、巡回商模型の生成束の引戻しと、
 重複したcharacterの直和から従う。
@@ -626,8 +674,19 @@ $P$ の各直和因子に対応する冪等元は $T$ の対応する因子へ�
 このcorner代数は $\mathcal O_{\overline X_S}$ であり、
 $Rp_*\mathcal O=\mathcal O$ および $R\pi_*\mathcal O=\mathcal O$ との同定は
 このcorner上で恒等である。大域切断を取って主張したendomorphism複体の一致を得る。
-全ての局所模型、束、代数、関手は係数変換と両立するので、
-同値は任意のNoether係数基底変換にも両立する。
+係数変更 $D\to D'$ での比較には、境界 chart の同じ有限 \v Cech
+複体を用いる。各項は $D$ 上平坦であり、交叉上の束の切断も
+係数変更と可換する。商側の代数層は次数付き成分で計算され、
+$D$ 上平坦である。従って上の代数射の導来引戻しは
+$D'$ での同定を与える。特に捩れ商を特殊化後に取り直さない。
+完全な右加群からの逆関手は局所的に自由加群の有限個の錐と
+直和因子で計算でき、導来テンソル積の結合性により
+係数変更と可換する。従って順方向も可換する。
+なお $Y_D$ 上の完全複体間の導来 Hom は、平坦固有有限表示性と
+\cite[Tag~0B91]{Stacks} により任意の係数変更と可換する。
+$Y_{D'}\to Y_D$ はアフィンなので、コンパクト生成系の
+引戻しは再び生成系である。従って完全包絡を取った
+Morita 基底変更も $\Perf(Y_{D'})$ を与える。
 座標作用は境界解消と $\mathcal O(j)$ の標準線型化を保つ。
 普遍 full transform は評価写像の像として定義され、
 平坦な座標群を加えた基底上でも同じ像となる。
@@ -733,15 +792,40 @@ $D$をNoether可換環、$Y\to\operatorname{Spec}D$を平坦な固有schemeと�
 functionalの類は一意である。
 \end{proposition}
 \begin{proof}
-$Y$はschemeなので、任意の可換基礎環上のKeller比較
-\cite[Theorems~1.2, 4.7]{ChenTuKellerBase}が適用できる。
-underlying Hochschild complexは
+ここでは円周作用を忘れた Hochschild 複体だけを計算する。
+$Y$ は準コンパクト、分離的で $D$ 上平坦なので、
+\cite[Theorem~8.9, Lemmas~8.10--8.11]{ToenMorita}
+の積の議論が適用できる。
+$\mathrm D_{\mathrm{qc}}(Y)$ の完全なコンパクト生成元 $P$ を取り、
+$A=\mathrm R\operatorname{End}(P)$、
+$T=P^\vee\boxtimes P$ と置く。
+$T$ は $\mathrm D_{\mathrm{qc}}(Y\times_DY)$ のコンパクト生成元で、
+$B=\mathrm R\operatorname{End}(T)\simeq
+A^{\mathrm{op}}\otimes_D^{\mathrm L} A$ である。
+$\mathrm R\operatorname{Hom}(T,\Delta_*\mathcal O_Y)$ は
+随伴により右 $B$ 加群として対角 $A$ であり、
+$\mathrm R\Gamma(Y,\mathrm L\Delta^*T)$ は左 $B$ 加群として対角 $A$ である。
+実際、両者はそれぞれ
+$\mathrm R\operatorname{Hom}(P^\vee\otimes P,\mathcal O_Y)$ と
+$\mathrm R\Gamma(P^\vee\otimes P)$ で、二つの作用は合成による。
+任意の核 $K$ に対する評価写像
 \[
- \mathrm R\Gamma(Y,\mathcal H_Y),\qquad
- \mathcal H_Y=\mathrm L\Delta^*\Delta_*\mathcal O_Y,
- \quad\Delta:Y\longrightarrow Y\times_DY
+ \mathrm R\operatorname{Hom}(T,K)\otimes_B^{\mathrm L}
+ \mathrm R\Gamma(Y,\mathrm L\Delta^*T)
+ \longrightarrow \mathrm R\Gamma(Y,\mathrm L\Delta^*K)
 \]
-で計算される。
+は $K=T$ で同型であり、両辺は直和と可換なので常に同型である。
+$K=\Delta_*\mathcal O_Y$ を代入し、二側 bar 分解による
+$\operatorname{HH}_D(A)=A\otimes_B^{\mathrm L} A$ と
+Morita 不変性を使えば
+\[
+ \operatorname{HH}_D(\operatorname{Perf}Y)
+ \simeq\mathrm R\Gamma(Y,\mathrm L\Delta^*\Delta_*\mathcal O_Y)
+\]
+を得る。ここで対角層の完全性は仮定していない。
+ここで $P$ には $\mathcal O_Y$ を直和因子として加えておく。
+$\Delta:Y\to Y\times_DY$ は対角であり、
+$\mathcal H_Y=\mathrm L\Delta^*\Delta_*\mathcal O_Y$ と書く。
 平坦性によりここで通常のfiber productを使ってよい。
 局所では可換代数の導来tensor積を計算しているので、
 $\mathcal H_Y$のcohomologyは非正次数に支持され、
@@ -766,9 +850,12 @@ $q$方向が下に非有界でも、各全次数に寄与する$p$は有限個�
 従って全次数二を超える項はなく、全次数二には$(p,q)=(2,0)$だけが残る。
 この項に出入りする高次微分もないので、最高次数の同型を得る。
 
-この同型は$\mathcal H_Y\to\mathcal O_Y$というaugmentationからのものである。
-affine上ではcyclic barの乗法augmentationであり、
-本稿のtrace-to-functionsと一致する。
+この同型は $\mathcal H_Y\to\mathcal O_Y$ による。
+逆向きに構造層の自己射から Hochschild 複体に入る写像は、
+$T$ の $\mathcal O\boxtimes\mathcal O$ 成分から対角層への
+標準射を上の評価で用いたもので、単位
+$\mathcal O_Y\to\mathcal H_Y$ による。増大との合成は恒等であり、
+従って構造層からの写像も最高次数で同型となる。
 前補題を$d=2$として適用すれば一意性が従う。
 ここではHKR分解、Hodge--de Rham退化、smoothnessを用いていない。
 \end{proof}
@@ -836,6 +923,7 @@ coarseのdualizing moduleとtoric解消のprimitiveな形式、
 および共通の$H^2(\mathcal O)$の双対性を通じて比較する。
 \end{remark}
 
+\ifdefined\ResearchVolume
 \subsection{滑らかな開部分の原始left Calabi--Yau構造}
 \label{subsec:ams-integral-left-cy}
 
@@ -1034,3 +1122,4 @@ Morita同値による移送も自然なので、最後の主張が従う。
 またstrictly cyclicな最小 $A_\infty$ 模型の存在、Hodge filtrationの分裂、
 原始Betti格子およびFrobeniusの比較は、これとは別の問題である。
 \end{remark}
+\fi

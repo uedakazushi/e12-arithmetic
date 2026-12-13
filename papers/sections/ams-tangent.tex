@@ -1,9 +1,17 @@
 % !TeX root = ../e12-arithmetic.tex
+\ifdefined\ResearchVolume
 \subsection{切断加群と自然な接比較}
+\else
+\subsection{剰余加群のシフトと切断加群}
+\fi
 \label{subsec:ams-tangent-reconstruction}
 
+\ifdefined\ResearchVolume
 循環gap複体への個々のtree係数の移送を行わずに、
 自然な比較射の全接成分を判定する。
+\else
+まず係数の重みと転送積の入力数を対応させ、次に射の復元を準備する。
+\fi
 鍵は、十二対象の生成する圏の内部に剰余体の全次数シフトと
 剛直な切断加群を構成し、それらの通常のHomと合成から
 $x_0$を固定した次数付き座標環を復元することである。
@@ -156,8 +164,26 @@ $W$は$z$についてmonicなので$R$は$D[x_0,x,y]$上で基底$1,z$を持つ�
 従って各$R_d$は有限自由な$D$加群であり、$x_0$は非零因子である。
 
 matrix factorizationを$W$で還元した周期自由複体とその双対は完全である。
-これは任意の係数環で成り立つ非零因子の議論であり、
-\cite[Theorem~3.4]{BerghJorgensenMF}の完全忠実性を与える。
+実際、$a,b$ の積が $W$ ならば $a v=W u$ から $v=b u$ が従い、双対についても同様である。
+$P$ 上の次数付きの完全忠実性も確認する
+（次数を忘れた比較は \cite[Theorem~3.4]{BerghJorgensenMF}）。
+二つの MF の連続する微分を
+$F^{-1}\xrightarrow{a}F^0\xrightarrow{b}F^{-1}(42)$ および
+$G^{-1}\xrightarrow{a'}G^0\xrightarrow{b'}G^{-1}(42)$ と書く。
+$W$ が非零因子なので $a,a'$ は単射である。
+余核間の次数零の射を $P$ 上の斉次写像 $f^0:F^0\to G^0$ に持ち上げる。
+$a'f^{-1}=f^0a$ となる $f^{-1}$ は一意に存在し、
+$a'(42)$ の単射性と両合成が $W$ 倍であることから
+$b'f^0=f^{-1}(42)b$ も従う。
+余核の射が零なら $f^0=a'h$ と書け、$f^{-1}=ha$ だから零ホモトピックである。
+余核の射が次数付き射影 $R$ 加群を経由すれば、
+有限斉次自由加群を経由する。この自由加群は可縮な
+$K(W,1)$ のシフトの直和の余核だから、両射を持ち上げると
+同じく零ホモトピックとなる。
+逆に零ホモトピーの $F^0$ 上の二項は、一方が $a'$ を経由し、
+他方は $b$ を経由する。$ba=W$ なので後者の余核上の射は
+$F^{-1}(42)\otimes_P R$ を経由する。
+以上により余核関手は安定圏へ完全忠実である。
 この完全複体のcokernelは、全graded projectiveを相対射影対象とする
 Gorenstein-projective対象である。
 \cite[Theorem~2.1]{ChenRelativeSingularity}を
@@ -188,9 +214,13 @@ $\deg W=\sum\deg x_\nu=42$を用いたchange of ringsにより
 を得る。この計算では$D$のGorenstein性を用いていない。
 従って$M_j$は、$R(b)$ ($b>0$)の生成するperfect部分圏の右直交、
 および$R(-a)$ ($a\ge0$)の生成するperfect部分圏の左直交にある。
-前者で先に商を取り、次に後者の像で商を取ると、
-$M_i,M_j$間の全Homは変化しない。
-二つのperfect部分圏は全$\mathrm{Perf}^{\mathrm{gr}}R$を生成する。
+$R(b)$ から $R(-a)$ への全次数の射も
+$R_{-a-b}=0$ により零である。
+従って前者で先に商を取ると、その右直交にある $M_i,M_j$ と
+全ての $R(-a)$ の間の導来 Hom は変化しない。
+商でも $M_i$ は後者の像の左直交にあるから、
+さらに後者の像で商を取っても $M_i,M_j$ 間の全次数の射は保たれる。
+両者は合わせて全ての捻りを含み、次数付き完全圏を厚く生成する。
 
 $M_i$には非負次数の斉次生成元だけからなる自由分解がある。
 $T_j$は負次数に支持を持つので
@@ -208,6 +238,7 @@ perfectなconeを持つroofの中間対象も有限Tor振幅を持つため、
 乗法による同定は基底変更後も同じである。
 \end{proof}
 
+\ifdefined\ResearchVolume
 \begin{proposition}[剛直な対象列からの次数付き座標環復元]
 \label{prop:ams-artin-graded-reconstruction}
 $D$を剰余体$k$を持つArtin局所可換環とし、
@@ -273,7 +304,7 @@ $\theta$はこのfiltrationを保存する。
  t=\frac{c}{ab},\qquad (a,b,c)=(t^6,t^{14},t^{21}).
 \]
 従ってこの自己同型は、$x,y,z$をそれぞれ$t^6,t^{14},t^{21}$倍する
-対角変換と、十次元群$G(D)$の元との積である。
+対角変換と、十次元群$\mathbf G(D)$の元との積である。
 この復元だけから$t=1$は従わない。
 \end{corollary}
 \begin{proof}
@@ -298,10 +329,8 @@ $t=c/(ab)$に対して
 \]
 が整数指数の計算だけで従う。
 対応する対角変換を除くと$x_0$を固定しmodulo $x_0$で恒等となるので、
-残りは$G(D)$の元である。
+残りは$\mathbf G(D)$の元である。
 \end{proof}
-
-
 \begin{lemma}[復元写像の選択独立性と自然同型不変性]
 \label{lem:ams-reconstruction-functorial}
 命題\ref{prop:ams-artin-graded-reconstruction}の次数付き環同型
@@ -351,7 +380,7 @@ $T_\sigma$による対象の表示変更や最小模型への移送は
 
 \begin{corollary}[座標作用のhomotopy類上の忠実性]
 \label{cor:ams-coordinate-faithfulness}
-中央恒等へ還元される二つの$G(D)$の元$\sigma,\tau$が
+中央恒等へ還元される二つの$\mathbf G(D)$の元$\sigma,\tau$が
 同じ二つの係数点の間の座標同型を与えるとする。
 誘導される最小$A_\infty$模型間の写像が、
 strictly unitalなbar homotopyのzigzagで結ばれるなら$\sigma=\tau$である。
@@ -560,3 +589,4 @@ weighted degree $(d-2)/2$の斉次整数多項式である。
 自由方向の $HH^3$ を含む非切断の導来 moduli、
 全整数族 HMS、原始 Betti 格子・Frobenius との比較は引き続き別の問題である。
 \end{remark}
+\fi

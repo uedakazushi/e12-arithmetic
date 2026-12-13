@@ -1,7 +1,7 @@
 """Exact certificates for the third complete 7-saturation kernel.
 
 The complete-kernel proof uses the normal forms and the contraction of one
-hypersurface equation, recorded in papers/e12-arithmetic.tex, Section 8. No inference of kernel
+hypersurface equation, recorded in papers/e12-research-volume.tex. No inference of kernel
 completeness is made from a finite-degree search.
 """
 from pathlib import Path

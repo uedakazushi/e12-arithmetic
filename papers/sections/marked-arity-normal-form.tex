@@ -2,7 +2,7 @@
 \subsection{正のarityによる全基底上の最小模型の標準形}
 \label{subsec:marked-arity-normal-form}
 
-中央Artin比較を非冪零係数へ拡張するため、
+非冪零な係数での正規形を得るため、
 まず転送写像そのものが多項式であることを示す。
 その後、極大idealの冪の代わりにarityを用いて帰納する。
 以下では$D$は任意の可換環でよく、Noether性、係数idealの冪零性、
@@ -64,12 +64,17 @@ $\delta_\alpha$は$\mathcal C$の補助重みを$w_\alpha\ge1$だけ上げる。
 よってperturbationの幾何級数は、各固定次数で有限和となる。
 まず普遍係数環$S=\mathbf Z[c_\alpha]$で考えると、
 perturbation後の$i_c,p_c,h_c$の全行列成分は整数多項式である。
-既存の形式的なperturbation恒等式は$S$の係数ideal完備化上で成立している。
-$S\to\widehat S$は単射であり、各行列成分が多項式であることから、
-同じ恒等式は完備化する前の$S$上で成立する。
-従って$i_c,p_c,h_c$は実際の複体の強い収縮を与える。
-移されたunary differentialは$\mathcal A$上でdegree一を持つが、
-$\mathcal A$は次数零・二に集中するので零である。
+$dh+hd=ip-1$ の規約を用いる。
+$U=(1-h\delta)^{-1},\ T=(1-\delta h)^{-1}$ を次数ごとに
+有限和で定め、$i_c=Ui,\ p_c=pT,\ h_c=Uh=hT$ と置く。
+$(d+\delta)^2=0$ と $hi=ph=h^2=0$ により、
+$p_ci_c=1$、$h_ci_c=p_ch_c=h_c^2=0$ である。
+さらに $(d+\delta)i_c=i_c d_A$、
+$p_c(d+\delta)=d_Ap_c$、
+$(d+\delta)h_c+h_c(d+\delta)=i_cp_c-1$ を得る。
+実際、最初の二式は順に左から $1-h\delta$、
+右から $1-\delta h$ を掛け、最後の式にはその両方を掛ければよい。
+ここで $d_A=p\delta Ui$ は次数により零である。
 
 この収縮に整数上の$A_\infty$ transferを適用する
 \cite[Remark~4, Theorem~5]{MarklTransfer}。
@@ -81,8 +86,13 @@ $\mathcal A$は次数零・二に集中するので零である。
 すべての次数について一様な$N_q$や、一様なarity上界は要求していない。
 
 強い収縮の$hi=ph=h^2=0$および$h(e_i)=0$は、
-unitを含むhigher treeを零とする。
-従ってtransferはstrict unitと十二冪等元を保つ。
+転送積と包含 $I_c$ の単位条件を与える。
+実際、$i(e_i)$ は実際の単位で $\delta i(e_i)=0$ だから $i_c(e_i)=i(e_i)$ である。
+単位が最初に出会う積で単位を除けば、他方の枝は $i_c$ または $h_c$ の像である。
+出力が内部辺なら $h_ci_c=h_c^2=0$、根で高次積なら $p_ch_c=0$ を使う。
+これで高次の木は消える。頂点ごとの相対性は収縮の双加群線型性による。
+逆向きの比較とホモトピーには一般の移送公式を使えるが、
+ここで厳密単位性を要するのは積と包含である。
 次数零のcohomologyの代表には、三因子の自然な商写像に
 $K(w,0)$の恒等写像をtensorしたものを選ぶ。
 これらは$V\epsilon_0$と可換するので$\delta i(B)=0$であり、
@@ -126,7 +136,7 @@ $f^{2w+1}=h$であるnormalized gaugeは、
 符号は選んだbar規約で決まり、$h$の符号を変えればいずれの修正も実現できる。
 \end{lemma}
 \begin{proof}
-二つのbar coderifferentialの平方零の式をarity $2w+3$で引く。
+二つのbar codifferentialの平方零の式をarity $2w+3$で引く。
 低い積だけを含む項は一致して相殺され、残るのは
 binary積と$\Delta_w$とのHochschild微分である。
 従って$\partial\Delta_w=0$となる。
@@ -147,6 +157,63 @@ normalized条件はunitの隣接二項の相殺とstrict unit条件から保た�
 本稿の整数相対bar規約で用いたものである。
 \end{proof}
 
+\ifdefined\ResearchVolume
+\paragraph{転送積の一次項による全射.}
+\else
+\begin{lemma}[転送積の一次項による全射]\label{lem:marked-linear-surjection}
+\fi
+重み $w>0$ の係数変分の自由加群を $L_{W,w}$ とし、
+補題\ref{lem:marked-degreewise-polynomial-transfer}と同じ収縮を使って
+\[
+ \kappa_w(v)=[\eta]\,\mu^{2w+2}(\eta v),\qquad \eta^2=0
+\]
+とする。これは相対正規化 Hochschild 二次コサイクルであり、
+任意の可換環 $D$ に対し
+\[
+ L_{W,w}\otimes D\longrightarrow HH^2(\mathcal A_D)_{-2w}
+\]
+は全射である。
+\ifdefined\ResearchVolume
+
+\else
+\end{lemma}
+\fi
+\begin{proof}
+係数重みの斉次性により、一次で変わるのは表示した入力数だけである。
+平方零の式の一次項がコサイクル条件を与える。まず体 $k$ 上で
+全重みの直和を取り、係数変分の方程式を $W_0+\eta\varphi$ とする。
+一次の類が零なら、補題\ref{lem:marked-arity-correction}の計算により境界の原像の $\eta$ 倍を恒等に加えた相対正規化
+$A_\infty$ 同型により二次以上の $\eta$ の項を生じずに変形を消せる。
+転送の比較は次数零の指定した射を保ち、両端は $\eta=0$ で同じ比較となる。
+よって十二 $B$ 標識を保ち、還元後に恒等と自然同型な Morita 同値を得る。
+系\ref{cor:marked-twelve-coordinate-reconstruction}を
+$k[\eta]/(\eta^2)$ 上で用いると、重み一の斉次座標 $x_0$ を固定し、還元が恒等である
+次数付き環同型を得る。
+
+$x_0=1$ とし $f=z^2-y^3-x^7$ と書く。
+各座標の像を $x+\eta a,y+\eta b,z+\eta c$ として関係式を読むと、
+$\varphi(1,x,y,z)\in(f,f_x,f_y,f_z)$ が必要である。
+このイデアルは標数が $2,3,7$ 以外なら $(x^6,y^2,z)$、
+標数 $2,3,7$ では順に
+$(x^6,y^2,z^2),(x^6,y^3,z),(x^7,y^2,z)$ である。
+通常は $x^j,x^jy$ のうち $0\le j\le5$ で $x^5y$ を除く十一個が残る。
+標数二ではさらに $x^jz$ の四個と $x^jyz$ の二個、
+標数三では $x^jy^2$ の三個、標数七では $x^6$ が残る。
+従って二十一係数のうち商で独立に残る単項式は順に
+$11,17,14,12$ 個であり、一次比較の階数はこれらの数以上である。
+定理\ref{thm:ams-hh-all-negative-internal}と
+系\ref{cor:ams-hh-all-tangent-weights}の表から、各場合の標的の
+次元はこの下界に等しい。よって体上で全射であり、重みごとにも全射である。
+
+固定重みの相対正規化複体は有界な有限自由整数複体である。
+実際、双対因子の個数は出力の次数ごとに固定され、
+その間の頂点以外の道の列は有向性から長さが有界である。
+上記の整数二項模型で非零の捩れを生じる場合、二項の低い方の次数 $q(m)$ は奇数である。
+従って負内部次数の $HH^3$ は自由であり、普遍係数の完全列から
+$HH^2$ の形成は任意の可換環への基底変更と可換する。
+従って整数上の比較の余核は有限生成で全ての剰余体上零となり、零である。
+全射をテンソルすれば主張を得る。
+\end{proof}
 \begin{theorem}[全可換基底上の最小模型の標準形]
 \label{thm:marked-global-minimal-normal-form}
 $D$を任意の可換環とする。
@@ -176,15 +243,14 @@ $c_{<w}$では重み$w$以上の係数を零のままにしておく。
 は相対normalized Hochschild cycleである。
 
 $L_{W,w}$を二十一係数のうち重み$w$の方向の自由加群とする。
-定理\ref{thm:ams-natural-tangent-isomorphism}は、任意の$D$への基底変換後に
+直前に示した転送積の一次項による比較は、任意の$D$への基底変換後に
 \[
  L_{W,w}\otimes D\longrightarrow HH^2(\mathcal A_D)_{-2w}
 \]
 が全射であることを与える。
 従って$\Delta_w$の類を表す係数修正
 $\Delta c_w\in L_{W,w}\otimes D$を選べる。
-具体的なcochainの比較には、中央収縮を通じて最小模型へ移した
-同定理の自然な一次比較$\kappa_w$を用いる。
+ここで $\kappa_w$ は同じ収縮で転送した積そのものの一次係数とする。
 差が境界となるので、ある相対normalized cochain
 $h_w\in CC^1(\mathcal A_D)_{-2w}$によって
 \[

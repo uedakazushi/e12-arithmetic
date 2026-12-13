@@ -133,11 +133,11 @@ cohomology上で同じtraceを与える。
 \label{lem:marked-categorical-smooth-discriminant}
 $D$をNoether可換環、$c\in D^{21}$とする。
 $\mathcal P_{W(c)}$が$D$上smoothであることと、
-$F_{504}(c)\in D^\times$であることは同値である。
+$\delta_{\mathrm{crit}}(c)\in D^\times$であることは同値である。
 \end{lemma}
 \begin{proof}
-$F_{504}(c)$が単元なら、
-系\ref{cor:critical-discriminant-504}により境界解消$Y_c$は$D$上smooth properである。
+$\delta_{\mathrm{crit}}(c)$が単元なら、
+命題\ref{prop:ams-critical-discriminant-normalization}により境界解消$Y_c$は$D$上smooth properである。
 その相対対角はperfectなので$\operatorname{Perf}(Y_c)$は$D$上smoothであり、
 定理\ref{thm:ams-boundary-resolution-morita}から$\mathcal P_{W(c)}$もsmoothである。
 
@@ -151,8 +151,8 @@ $Y_{c,\bar d}$は体上の射影的schemeなので、
 この既知の判定を幾何ファイバー上だけに使っており、
 一般基底上での圏のsmoothnessとschemeのsmoothnessを無条件に同一視していない。
 
-系\ref{cor:critical-discriminant-504}を各幾何ファイバーで使うと、
-$F_{504}(c)$の像は全ての剰余体で非零である。
+命題\ref{prop:ams-critical-discriminant-normalization}を各幾何ファイバーで使うと、
+$\delta_{\mathrm{crit}}(c)$の像は全ての剰余体で非零である。
 従ってこの元はどの極大idealにも属さず、$D$の単元である。
 \end{proof}
 
@@ -164,7 +164,7 @@ $F_{504}(c)$の像は全ての剰余体で非零である。
 標構の単元倍による$\mathbf G_m$商を$\mathscr D_B^{\mathrm{line}}$とする。
 従って$\mathscr C_B^{\mathrm{fr}}$と$\mathscr C_B^{\mathrm{line}}$は、
 それぞれのsmoothな対象を取るfull部分stackである。
-$S=\operatorname{Spec}S_{\mathbf Z}^{W}$、$S_{\mathrm{sm}}=D(F_{504})$と書く。
+$S=\operatorname{Spec}S_{\mathbf Z}^{W}$、$S_{\mathrm{sm}}=D(\delta_{\mathrm{crit}})$と書く。
 
 \begin{theorem}[内在的な十二標識付き圏モジュライの整数上の分類]
 \label{thm:marked-intrinsic-moduli-equivalence}
@@ -203,7 +203,7 @@ CY直線版は標構をfppf局所で選び、同じ議論を適用するか、
 両辺で標構の$\mathbf G_m$商を取れば従う。
 係数の選択や最小模型の選択の関手的な一意性を先に仮定する必要はない。
 
-元の対象がsmoothなら、復元した$c$について前補題から$F_{504}(c)$は単元である。
+元の対象がsmoothなら、復元した$c$について前補題から$\delta_{\mathrm{crit}}(c)$は単元である。
 逆向きも同補題で成立するので、smooth版は表示した開部分への制限と一致する。
 \end{proof}
 

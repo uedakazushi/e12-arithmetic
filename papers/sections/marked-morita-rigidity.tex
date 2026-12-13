@@ -71,24 +71,36 @@ localization
 $q_W$による前合成は自然変換のmapping spaceの同値を与える。
 \end{lemma}
 \begin{proof}
-$\mathcal V=[\operatorname{Spec}R/\mathbf G_m]$とし、
-$\mathcal X\hookrightarrow\mathcal V$を斉次原点の補開部分とする。
-$\mathbf G_m$同変加群は次数付き加群であり、不変部分を取る操作は
-次数零成分への射影なので完全である。
-従って$\mathrm D_{\mathrm{qc}}(\mathcal V)$は
-$\mathrm D(\operatorname{Gr}R)$と同一視でき、$q_W$は開部分への制限である。
+$\mathcal V=[\operatorname{Spec}R/\mathbf G_m]$、
+$j:\mathcal X\hookrightarrow\mathcal V$ を斉次原点の補開部分とする。
+非有界圏での同定を確かめる。
+$\mathcal V$ は準コンパクトかつ準分離的である。
+準連接層のコホモロジーはアフィンなトーサーの降下複体、
+すなわち次数付き加群の不変部分を計算する複体で与えられる。
+不変部分は次数零への射影だから高次コホモロジーは消える。
+従って $\mathcal O(n)$ は全てコンパクトである
+\cite[Lemma~4.4, Remark~4.6]{HallRydhPerfect}。
+これらは生成系でもある。実際、
+$p:\operatorname{Spec}R\to\mathcal V$ はアフィンかつ忠実平坦で、
+$p_*\mathcal O=\bigoplus_n\mathcal O(n)$ である。
+全捻りからの導来 Hom が消える対象 $E$ について、射影公式
+\cite[Corollary~4.12]{HallRydhPerfect} とコンパクト性から
+$\mathrm R\Gamma(\operatorname{Spec}R,p^*E)=0$ となる。
+アフィン上の消滅と忠実平坦性から $E=0$ を得る。
+次数付き加群を同変層と見る完全関手から誘導される
+$\mathrm D(\operatorname{Gr}R)\to\mathrm D_{\mathrm{qc}}(\mathcal V)$
+は直和を保ち、両辺のコンパクト生成系を対応させる。
+その間の全次数の Hom は両辺とも次数零の $R_{m-n}$ のみなので、
+これは同値である。ここで $n$ は始域、$m$ は終域の捻りとした。
 
-四つの斉次座標$u_\nu=x_0,x,y,z$を使った開被覆を取る。
-各交叉は$[\operatorname{Spec}R[u_I^{-1}]/\mathbf G_m]$であり、
-その準連接加群の導来圏も次数付き局所化加群の導来圏である。
-これらの局所化加群の有限\v{C}ech全複体で$J_W$を計算できる。
-同値な記述では、$J_W(E)$の次数$n$の成分は
-$\mathrm R\Gamma(\mathcal X,E(n))$である。
-\v{C}ech方向は有限であり、各局所化と次数成分への射影は完全なので、
-この構成は非有界複体にも適用でき、直和とも両立する。
-各標準開部分に再制限すれば\v{C}echのaugmentationが同型となるから、
-$q_WJ_W(E)\simeq E$である。
-これが右随伴の完全忠実性とlocalizationを与える。
+従って $q_W=j^*$ と取れる。準コンパクトな開埋込み $j$ は
+集中射なので、非有界圏でも $J_W=\mathrm Rj_*$ が定義され、
+直和を保つ。$j$ 自身による平坦基底変更で
+$j^*\mathrm Rj_*\simeq\mathrm{id}$ を得る
+\cite[Lemma~2.5(3), Theorem~2.6]{HallRydhPerfect}。
+この随伴は導来順像と制限の随伴であり、導来関手の単位と余単位を伴う。
+特に $J_W(E)$ の次数 $n$ の成分は
+$\mathrm R\Gamma(\mathcal X,E(n))$ である。
 
 自然変換については、$q_WJ_W\simeq\mathrm{id}$を使い、
 $E_0q_W\Rightarrow E_1q_W$を$J_W$で前合成すれば
@@ -334,7 +346,7 @@ stackの代数性、局所有限表示、内在的対象の分類は、ここで
 
 \begin{corollary}[十二標識付き圏モジュライへの完全忠実な射]
 \label{cor:marked-twelve-moduli-fully-faithful}
-$S_{\mathrm{sm}}=D(F_{504})$上の既存係数族は、自然な完全忠実な射
+$S_{\mathrm{sm}}=D(\delta_{\mathrm{crit}})$上の既存係数族は、自然な完全忠実な射
 \[
  [S_{\mathrm{sm}}/(\mathbf G\rtimes\mathbf G_m)]
        \longrightarrow\mathscr C_B^{\mathrm{line}},

@@ -1,18 +1,28 @@
 # E12の標識付き圏・K3モジュライと算術的鏡映対称性
 
-2026-12-13 / v0.62
+2026-12-13 / v0.63
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
-[主稿](papers/e12-arithmetic.tex) と独立短稿 [正規化した定数項と鏡写像の整性](papers/mirror-map-integrality.tex) は公開研究草稿で、いずれも未投稿。短稿は主稿 §§3.58–3.62 の [証明](papers/sections/ams-ct-integral.tex)、[§§3.78–3.79](papers/sections/ams-denominator.tex)、[§3.86](papers/sections/ams-carry-graph.tex)、[§3.93](papers/sections/ams-carry-finite.tex)、[§3.94](papers/sections/ams-carry-window.tex)、[§§3.106–107](papers/sections/ams-carry-slope.tex)、[§§3.119–120](papers/sections/ams-rational-slopes.tex)、[§3.134](papers/sections/ams-line-power.tex)、[§§3.150–151](papers/sections/ams-singleton-rays.tex)、[§§3.168–170](papers/sections/ams-singleton-walls.tex) と書誌を共有する。Bleau–Sheridan の予想 A(1)・B の証明を提示し、A(2) は一ブロックまたは反射的 Minkowski 和で証明、一般の Fano 配置には対数係数 −2 の反例を与える。さらに Adolphson–Sperber 予想6.3の証明と、非 Fano も含めた成分ごとの整性の有限判定を与える。特別な負指数を動かした逆と、十分大きい各素数での非整係数の最初の次数・分母の増大・収束半径を示す。固定した素数でも全ての対数に対する整性を有限グラフで判定し、全閉路の重みが非負なら指定した有理関数の対数でも整性・最初の非整次数・整にする最小冪を有限決定する。負の閉路がある場合も分母の上界から一定幅を検査できる。例3.318では各成分が整となる素数がちょうど2と3である。独立査読と網羅的な先行性確認は未了。
+## 公表主稿
 
-## 公表準備と再開
+[整数上の十二対象標識付き圏と $U\perp E_8(-1)$ 標識付き K3 曲面のモジュライ](papers/e12-arithmetic.tex) を最初の一編に選んだ。公表判断用の公開研究草稿であり、未投稿。主定理は定理1.1、全基底での証明は [定理9.3](papers/sections/ams-marked-arbitrary.tex) とその直後にある。
 
-**公表前の先行性確認（2026-12-13）。** 鏡写像短稿の核心である正規化 Cartier の整性、Bleau–Sheridan A(1)・B、A(2)反例、一ブロックの非負性には、[Tang の公開草稿](https://aixiv.online/abs/2611.00016)（2026-11-01初版）との重複がある。本文と文献に比較を反映した。これらだけを本研究固有の新規性とはせず、反射的な和での非負性、非Fanoの場合の逆、有限判定と分母の増大を追加の公表候補として監査する。査読済みの先行定理との同一視はせず、[確認箇所・残る比較](01_research_notes.md#鏡写像短稿の先行性と独立な貢献候補)を参照する。
+六行二列の可換な矩形の十二対象が厚く生成し、次数零と二に集中する有限射影 Hom と非退化な right CY 標構を持つ固有圏を分類する。標識付き Morita 同値の二同型類を射とする古典的 fppf スタックを全スキーム上で取る。平滑部分は $H_{30}$ が豊富な $M$ 標識付き K3 曲面のスタックと同値で、標構固定では Hodge 標構も固定する。
 
-**当面の目標は一編の公表準備である。** 十二標識付き圏と $H_{30}$ 豊富な $M$ 標識付き K3 の整数上の古典的モジュライ比較を選ぶ。主定理から対象・全 Morita 射・全標数の実現・任意基底と降下・CY 標構と直線へ遡り、証明と直接の一次資料を検証して主稿を構成する。証明本文の有無、今回の監査、検算、形式検証を区別する。重大な誤りか決定的な先行結果が出た場合だけ選択を再検討する。
+* [依存表](00_research_plan.md#公表主定理からの依存表) と [証明・先行研究の監査](01_research_notes.md#公表主稿の証明と先行研究) に主張の条件、既知の比較、未実施の確認を記した。Lekili–Ueda の標数零での大域的同定と Hashimoto–Ueda の複素数上の実現・同型の記述を踏まえ、全整数上の対象の分類、全ての標識付き同値の復元と降下を扱う。
+* [総合研究稿](papers/e12-research-volume.tex) は整数 HMS、算術、保型形式、不変式を含む既存の有効な成果と証明を保持する。共通の証明は同一の節ファイルから読み込む。本 README の以下の研究記録は特記しない限り総合研究稿の番号を使う。主稿の定理9.3 は総合研究稿の定理3.428 に対応する。
+* [三稿の再現手順](CODEX.md#再開時の確認と短い検算) と [照合スクリプト](scripts/verify_publication.py) を参照。LuaLaTeX・latexmk で主稿を単独で組版できる。独立した外部査読と形式証明は未実施である。
 
-A–G は長期計画として保持し、並行した拡張と新しい命題・計算のノルマを停止する。整数 HMS は正の相対類を含む摂動から Cardy・積・作用の境界公式までの解析的補題一件で区切る。ほかの算術・保型・高次障害の探索を公表の前提に加えない。中心証明が閉じなければ具体的な障害と証明済みの範囲を示す。公表判断ができる状態で止め、探索は自動再開しない。
+**当面の優先順位。** この一編の公表判断で区切る。長期計画 A–G と残る計算資産を保持し、拡張研究は自動再開しない。整数 HMS は [外部二辺の限定監査](01_research_notes.md#整数-hms-公表前点検-外部二辺の比較) で区切った。主稿はこの解析を用いない。
+
+## 独立短稿と先行性
+
+独立短稿 [正規化した定数項と鏡写像の整性](papers/mirror-map-integrality.tex) は公開研究草稿で、未投稿。短稿は総合研究稿 §§3.58–3.62 の [証明](papers/sections/ams-ct-integral.tex)、[§§3.78–3.79](papers/sections/ams-denominator.tex)、[§3.86](papers/sections/ams-carry-graph.tex)、[§3.93](papers/sections/ams-carry-finite.tex)、[§3.94](papers/sections/ams-carry-window.tex)、[§§3.106–107](papers/sections/ams-carry-slope.tex)、[§§3.119–120](papers/sections/ams-rational-slopes.tex)、[§3.134](papers/sections/ams-line-power.tex)、[§§3.150–151](papers/sections/ams-singleton-rays.tex)、[§§3.168–170](papers/sections/ams-singleton-walls.tex) と書誌を共有する。Bleau–Sheridan の予想 A(1)・B の証明を提示し、A(2) は一ブロックまたは反射的 Minkowski 和で証明、一般の Fano 配置には対数係数 −2 の反例を与える。さらに Adolphson–Sperber 予想6.3の証明と、非 Fano も含めた成分ごとの整性の有限判定を与える。特別な負指数を動かした逆と、十分大きい各素数での非整係数の最初の次数・分母の増大・収束半径を示す。固定した素数でも全ての対数に対する整性を有限グラフで判定し、全閉路の重みが非負なら指定した有理関数の対数でも整性・最初の非整次数・整にする最小冪を有限決定する。負の閉路がある場合も分母の上界から一定幅を検査できる。例3.318では各成分が整となる素数がちょうど2と3である。独立査読と網羅的な先行性確認は未了。
+
+**公表前の先行性確認（2026-12-13）。** 鏡写像短稿の核心である正規化 Cartier の整性、Bleau–Sheridan A(1)・B、A(2)反例、一ブロックの非負性には、[Tang の公開草稿](https://aixiv.online/abs/2611.00016)（2026-11-01初版）との重複がある。本文と文献に比較を反映した。これらだけを本研究固有の新規性とはせず、反射的な和での非負性、非Fanoの場合の逆、有限判定と分母の増大を将来の候補として保持する。査読済みの先行定理との同一視はせず、[確認箇所・残る比較](01_research_notes.md#鏡写像短稿の先行性と独立な貢献候補)を参照する。
+
+## 既存成果と長期計画（追加探索は停止）
 
 圏側では十二生成対象、次数零の道代数B、次数0・2の有限射影Hom、非退化なproper/right CY類を指定し、独立に定義した全対象を全21係数族で実現した。各cohomological degreeの有限補助重みが実MF複体への移送を有限和にし、arityごとの正規化が非冪零係数にも適用できる。十二B標識付き全Morita射の座標復元と合わせ、全スキームの fppf site上でCY標構版は `[S/G]`、直線版は `[S/(G⋊Gm)]` と同値となる。圏のsmoothnessはちょうど `F504` の可逆性であり、平滑部分は `S_sm=D(F504)` への制限である。原始CY類全体を保存し、基底変換と降下にも両立する。
 
@@ -27,8 +37,6 @@ A–G は長期計画として保持し、並行した拡張と新しい命題�
 [定理3.188](papers/sections/ams-geometric-transport.tex#L113) は、両端で同じ四十二の次数付き球面を使うなら、補助因子系や相対Kähler形式を変えても、二重化と局所Moser移送で各番号が保たれることを示す。相対Kählerポテンシャルの空間の凸性と、固定した終域での完全同位を用いる。[補題3.191](papers/sections/ams-framed-integral-hms.tex#L176) により同じ規約でこの継続は積分traceも保つ。
 
 対象は補集合で完全なコンパクトbraneを使う相対模型で、十二対象と矢をperfect包絡内に構成する。抽象的な番号のみを共有する別の被覆との比較、任意の継続でのtrace保存、形式中心への延長、負巡回 OC の接続入力の独立検証と混標数基底の cyclotomic Frobenius の比較は残る。解析的入力を含む公表前の証明監査と先行性調査も継続する。
-
-## 既存成果と長期計画（追加探索は停止）
 
 第三目標は全素数における算術的Hodge鏡映対称性、第四目標は整保型形式論の圏論的・シンプレクティックな構成。ユーザー指定の課題 A–G は [研究方針](00_research_plan.md) を正本とする。A: 既存定理の監査・公表、B: 整数cyclic homologyとGauss–Manin接続、C: 原始階数12のHodge実現、D: 全素数のHasse不変量・形式Brauer群、E: TC^-・TPとFrobenius、F: Fukaya側の整数周期と保型Fourier展開、G: Borcherds積・special cyclesの圏論的説明。A・B優先、C・D・Fの独立部分を並行。公表前の研究草稿。個々の到達点と未証明箇所は以下の通り。
 
@@ -125,18 +133,19 @@ A–G は長期計画として保持し、並行した拡張と新しい命題�
 
 ## Cloud Codexで始める
 
-[CODEX.md](CODEX.md) に環境設定、短い確認コマンド、最初の研究依頼文を用意した。研究の正本はmainであり、会話履歴を再開の前提としない。
+[CODEX.md](CODEX.md) に環境設定、短い確認コマンド、公表主稿の検査手順を用意した。研究の正本はmainであり、会話履歴を再開の前提としない。
 
 ```bash
 bash scripts/setup_codex.sh
 bash scripts/setup_codex.sh --check
+.venv/bin/python scripts/verify_e12_hh_sectors.py --check certificates/ams_hh_sectors.json
+.venv/bin/python scripts/verify_e12_central_mf.py
 .venv/bin/python scripts/verify_e12_weighted_trace.py
+.venv/bin/python scripts/verify_e12_integral_mckay.py
 .venv/bin/python scripts/verify_e12_marked_reconstruction.py
-.venv/bin/python scripts/verify_e12_novikov.py
-.venv/bin/python scripts/verify_e12_novikov_leading.py
-.venv/bin/python scripts/verify_e12_continuation.py
-.venv/bin/python scripts/verify_e12_framed_hms.py
-latexmk
+latexmk -norc -r .latexmkrc papers/e12-arithmetic.tex
+latexmk -norc -r .latexmkrc papers/e12-research-volume.tex papers/mirror-map-integrality.tex
+.venv/bin/python scripts/verify_publication.py
 ```
 
 セットアップは `.venv` の固定Python依存と必要なLuaLaTeX環境を準備する。CloudのInstall script（旧画面ではSetup script）から明示的に実行する。リポジトリの更新とCloud環境の作成・公開は別の操作である。
@@ -149,7 +158,7 @@ latexmk
 
 ## 現在の内容
 
-[主原稿](papers/e12-arithmetic.tex) は日本語の公開研究草稿。全Zで、full Γ=O⁺(2U⊥E8(-1))の幾何学的整保型形式環は、自明characterでR_Z^W=S_Z^Gとなる。有限生成・有限表示・正規・平坦であり、十一seedの42飽和として厳密に記述できる。二つのcharacterの直和環はR_Z^W[τ252]/(τ252²−F504)、τ252=s252/(4·3²⁰)、F504=−Δ504/(16·3³⁹)。両characterとも、Betti表示で(2πi)vという原始frameを用いた通常のFourier整数環に一致する。先頭係数一の既知のΦ252はτ252と符号を除いて一致する。SOの全整数環はC_char=R_Z^W⊕R_Z^Wτの正規化で、B_SO={(a+bτ)/2 : a,b∈R_Z^W, a²−Fb²∈4R_Z^W}。k<252では二つの環は一致し、k=252の差は0またはF2であるが、その成否は未決定。B=Z[1/6]へ移ると従来のRとR[s252]/(s252²+3Δ504)を回収する。Hermite相互律により正規化差を全f次数・全保型重みで決定し、残余因子の消滅、正規化の二元添加、導手の完全な有限商、全Veroneseとcoarse Projの正規性を証明した。全根合流によるtransfer評価とその核・判別式作用も全次数で決定した。
+[総合研究稿](papers/e12-research-volume.tex) は日本語の公開研究草稿。全Zで、full Γ=O⁺(2U⊥E8(-1))の幾何学的整保型形式環は、自明characterでR_Z^W=S_Z^Gとなる。有限生成・有限表示・正規・平坦であり、十一seedの42飽和として厳密に記述できる。二つのcharacterの直和環はR_Z^W[τ252]/(τ252²−F504)、τ252=s252/(4·3²⁰)、F504=−Δ504/(16·3³⁹)。両characterとも、Betti表示で(2πi)vという原始frameを用いた通常のFourier整数環に一致する。先頭係数一の既知のΦ252はτ252と符号を除いて一致する。SOの全整数環はC_char=R_Z^W⊕R_Z^Wτの正規化で、B_SO={(a+bτ)/2 : a,b∈R_Z^W, a²−Fb²∈4R_Z^W}。k<252では二つの環は一致し、k=252の差は0またはF2であるが、その成否は未決定。B=Z[1/6]へ移ると従来のRとR[s252]/(s252²+3Δ504)を回収する。Hermite相互律により正規化差を全f次数・全保型重みで決定し、残余因子の消滅、正規化の二元添加、導手の完全な有限商、全Veroneseとcoarse Projの正規性を証明した。全根合流によるtransfer評価とその核・判別式作用も全次数で決定した。
 
 四次式のα7不変式環Kは最小30生成元・最小328関係、全transfer代数Tは最小31生成元・最小358関係を持つ。最大関係重みは484・494。Kの五変数部分環上の最小自由分解は階数30,7,1、頂点の深さはKが3、Tが2である。全混合環Rは30868留数候補・重み608以下で生成され、A83=Rとなる。pure-gは最小105生成元、その正規化C_gは最小65生成元を持ち、どちらも最高生成根次数55・保型重み330は最適。全関係の必要最大根次数も両環で正確に110・保型重み660である。全係数と最小関係本数は残り、pure-gの関係数下界324、全RのN生成元表示の下界N+214（特に436）を得た。
 
@@ -255,7 +264,7 @@ Kは代数閉包後に長さ5の単一Jordan blockの線形α7商となる。ter
 
 先行性比較の反映時（2026-12-13）の重点確認は、鏡写像の中心証明と二つの適用、v0.49 の任意基底の Perf 比較・境界切断環・条件付き符号・杯積と Hasse・高次障害の主要段階である。これらの全依存証明を独立に検証したわけではない。計算は `mirror_integrality` の `test_two_blocks()`・`test_cusp()`、`hasse_support` の全実行、`binary_height` の六段の合同、`cup_hasse`・`absolute_koszul` を実行して通過した。後二者の有限計算だけで幾何的障害の同定が保証されるわけではない。新規引用の共有先と差分も確認した。先行性比較時に日本語 TeX の不足で停止した組版は、別の作業用環境で同じ並行変更を取り込んだ v0.50 の両稿について完了した。全既存検算の再実行、形式証明、包括的査読はこの評価では行っていない。
 
-補題3.132 の自然変換の持上げを双加群の bar 分解で、命題3.147 の trace を普遍多項式環の単元で点検した。曲率のある補助単位の処理を §3.44 で修正した。GS v1 の (31) に $u$ 因子が必要で、(29)–(34) をそのまま加えて接続定理を導くことはできない。定理3.193 の接続部分の最初の証明は同文献の Theorem 7.10 を外部入力とする。定理3.324 にはこの入力が不要である。定理3.348 ではさらに通常の対から巡回の対も導いた。命題3.172 の規格化には (29),(30) の通常の語の零次部分を用いる定理3.224 の別証がある。窓と境界 McKay、Antieau の二倍速の濾過、Vlasenko の素数冪合同、Zhang の共変結晶の適用範囲と先行性を主稿・ノートに記した。
+補題3.132 の自然変換の持上げを双加群の bar 分解で、命題3.147 の trace を普遍多項式環の単元で点検した。曲率のある補助単位の処理を §3.44 で修正した。GS v1 の (31) に $u$ 因子が必要で、(29)–(34) をそのまま加えて接続定理を導くことはできない。定理3.193 の接続部分の最初の証明は同文献の Theorem 7.10 を外部入力とする。定理3.324 にはこの入力が不要である。定理3.348 ではさらに通常の対から巡回の対も導いた。命題3.172 の規格化には (29),(30) の通常の語の零次部分を用いる定理3.224 の別証がある。窓と境界 McKay、Antieau の二倍速の濾過、Vlasenko の素数冪合同、Zhang の共変結晶の適用範囲と先行性を総合研究稿・ノートに記した。
 
 鏡写像については mirror_cartier と mirror_integrality の二本を実行した。前者は六素数の Cartier 合同を次数55まで検算し、E12 の十三成分は変換後の次数8まで確認した。負指数を含む 1,161 項があり、非整な対数係数は88個、指数化後の非零・非定数係数は 1,155 個で全て整数。三ブロックの反例は次数14まで検算した。後者は二ブロックの定数項と階乗式を一変数の次数16まで照合し、Weyl ベクトルと単純根に沿う十通り各三点で、整数の終結式を用いて判別式の比を法101で確認した。既存の mirror_boundary も通過した。
 
@@ -515,7 +524,7 @@ mixed_simplices の既定は 46,582 項。`--length 4 --budget 2` では 6,074,4
 
 他は鏡写像の3本、次の13本、角領域・標数2の Python 検算、標数7の C++ 検算である。C++ は C++17、最適化 O3、assert 有効で行い、第六段の 16,428,883 項の和は法 117649 で零。角の六通りの順序と、懸垂次数の偶奇510通りで曲率を含む46,594項、さらに角の通過数と重みの跳びを405,769本の有向線分で検査した。摂動の存在証明は含まない。
 
-この13本は下記の4本と既存の framed_hms、continuation、novikov、novikov_leading、marked_reconstruction、integral_mckay、weighted_trace、cyclic_trace、fourier_cusp の計13本である。十二標識の基底変換の行列式は −1、Euler 行列は行列式 1。十三方向の169組の積と六素数での78組の行列を照合した。形式群では十単項式の全次数3以下の286項につき座標の次数49まで、周期合同は素数 2,3,5,7,11,13 で順に指数 7,5,4,3,2,2 まで確認した。平滑性・高さ・二十一係数方向の微分は26例。これらは有限計算で、鎖ホモトピーや全素数の証明は主稿にある。
+この13本は下記の4本と既存の framed_hms、continuation、novikov、novikov_leading、marked_reconstruction、integral_mckay、weighted_trace、cyclic_trace、fourier_cusp の計13本である。十二標識の基底変換の行列式は −1、Euler 行列は行列式 1。十三方向の169組の積と六素数での78組の行列を照合した。形式群では十単項式の全次数3以下の286項につき座標の次数49まで、周期合同は素数 2,3,5,7,11,13 で順に指数 7,5,4,3,2,2 まで確認した。平滑性・高さ・二十一係数方向の微分は26例。これらは有限計算で、鎖ホモトピーや全素数の証明は総合研究稿にある。
 
 [Sheridan v1](https://arxiv.org/abs/2511.01656v1) の §4.6 で、Definition 4.11 直前の空の木の条件と同定義のbulk標点の扱いに食い違いがある。補題3.191では同定義と §5.5 に従い、中央で非定数bubbleが出ない理由を示した。基準概複素構造、端点を固定した摂動、出力半直線、Hochschild境界の符号を点検した。これは原稿での論証であり、引用する解析定理の独立した再証明や査読は未完である。
 
@@ -577,7 +586,9 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 `python scripts/verify_e12_integral_mckay.py` には既存の実行PASSがある。n=2,3,7のtoric chart・単項式Hom、1772個の有限単項式Čech複体と30個の符号配置、全12 chartのcluster syzygy 24本、臨界代数の中心関係を整数演算で検算した。さらに独立21係数の方程式から偏微分を生成し、a61,a40,a30,a60のpivot −1,−1,+1,−1による三角消去と元の全四式への再代入を確認した。これは生成性・大域Morita同値・原始CY類保存・判別因子の全域同定の形式証明ではない。全次数の単項式計算、大域化、cyclic一意性は本文の構造証明による。旧大規模計算は今回は再実行していない。
 
-v0.62 は LuaLaTeX・latexmk で主稿1128頁、短稿56頁と SyncTeX を生成。最終ログで警告・参照切れ・overfull/underfull・欠字なし。両稿の TeX ソース計326個、主稿の label 1934個、書誌キー189件を確認。主稿1–15、816–819、840–844、846–893、1109–1112、1126–1128頁と短稿全頁を縮小表示で点検した。PDF の SHA-256 は主稿 `6a0e9ba1a316a6ce8eb46459abfd143da5582b5f7de1474dc2200a5fa83a3f94`、短稿 `ff0676b81f60da3427225288f26ffc9c8f964dbb33e3988c91766adfce499687`。作業用ディレクトリの日本語 TeX 環境で `bash scripts/setup_codex.sh --check` と VS Code 設定の確認、レシピ相当の `latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex` を実行した。VS Code UI と形式証明器は未使用。生成物は Git で追跡しない。
+v0.63 は日本語 LuaLaTeX・latexmk で三稿と SyncTeX を生成した。主稿82頁（参照ラベル143、書誌キー21）、総合研究稿1133頁（1934、190）、短稿56頁（106、22）。総合研究稿は分割前の全ラベルの順序と文献を維持した。最終ログの警告・未定義参照・行超過・欠字はなく、325節ファイルのルート指定を確認した。主稿と短稿は全頁、総合研究稿は冒頭、定理3.428・3.748・3.809、補助節点、命題3.817、末尾を含む抜粋を縮小表示で点検した。環境確認と VS Code の設定検査、レシピ相当のコマンド実行を行った。VS Code の画面操作・形式証明器・独立した外部査読は行っていない。生成物は Git に含めない。
+
+公表主稿の有限検算は上記五件を実行した。整数 Hochschild 複体の証明書は保存値と一致した。幾何的な本質的全射性や降下の根拠は本文の証明である。変更のない大規模探索は公表用の検査に含めない。
 
 
 補助節点の重み10の $xy$ 項と Toda §4 を含む並行変更を保持した。
@@ -684,7 +695,7 @@ python scripts/verify_e12_pure_g_relation_bound.py
 python scripts/verify_e12_pure_g_cohomology.py
 ```
 
-この三本は既存の独立再実行でPASSしている。`alpha7_minimal_relations` は約7.0秒で、437関係の全135候補二重次数を計算して最小328/358、kerπの最小30、m-adic Hilbert初項を確認する。`pure_g_relation_bound` は約0.35秒で1008/315添字・101trace入力と91/93/110の次数算術を検算する。`pure_g_cohomology` は約0.35秒で六つの正規化群持上げ・36合成・norm係数・十二周期characterを検算する。後二者の全次数性・深さ・Bへの下降は主稿の構造証明に依存し、全関係係数や無限cochain複体を計算した結果ではない。
+この三本は既存の独立再実行でPASSしている。`alpha7_minimal_relations` は約7.0秒で、437関係の全135候補二重次数を計算して最小328/358、kerπの最小30、m-adic Hilbert初項を確認する。`pure_g_relation_bound` は約0.35秒で1008/315添字・101trace入力と91/93/110の次数算術を検算する。`pure_g_cohomology` は約0.35秒で六つの正規化群持上げ・36合成・norm係数・十二周期characterを検算する。後二者の全次数性・深さ・Bへの下降は総合研究稿の構造証明に依存し、全関係係数や無限cochain複体を計算した結果ではない。
 
 留数・完全表示の入力・低次数関係商の検算は次による。
 
@@ -792,7 +803,7 @@ python scripts/verify_e12_low_f_defect.py
 
 完了済みの有限窓は、pure-gの根次数24（重み144）までの全格子・Smith型、混合環の重み84までの全格子・二重次数別Smith型、f次数3,4,5の理論上必要な全重みでのcoactionである。これらは厳密計算による証明資産として保持し、今回再実行していない。pure-gの大窓は約16分、混合窓は約7分、低f次数は数分を要する。短い再現には `--limit 18`、mixed_window の引数 `60`、low_f_defect の `--max-f 4` が使えるが、省略した上位窓の検証にはならない。
 
-pure_g_family はRydhの定理による独立な生成族の添字・重み・分母を検査し、各候補の厳密式を必要時に生成する。313候補は trace_reduction の315標準単項式と主稿のtrace公式・整数恒等式で指定する。そこから選ぶ105元と二つの整置換は pure_g_minimal_generators で再現する。R^gの全定義関係の消去計算は行っていない。
+pure_g_family はRydhの定理による独立な生成族の添字・重み・分母を検査し、各候補の厳密式を必要時に生成する。313候補は trace_reduction の315標準単項式と総合研究稿のtrace公式・整数恒等式で指定する。そこから選ぶ105元と二つの整置換は pure_g_minimal_generators で再現する。R^gの全定義関係の消去計算は行っていない。
 
 既存の独立した有限体coaction観察は次で再現できる。
 

@@ -2,7 +2,7 @@
 """Exact coefficient and change-of-variable checks for Hasse invariants at 2, 3, 7.
 
 This checks identities; the Cech and integral non-lifting proofs are in
-papers/e12-arithmetic.tex. Uses SymPy; no floating point or finite sampling.
+papers/e12-research-volume.tex. Uses SymPy; no floating point or finite sampling.
 """
 import sympy as sp
 

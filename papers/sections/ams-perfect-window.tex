@@ -195,14 +195,30 @@ $Q_{ij}$の次数filtrationは$D(r)$を逐次商に持つので、
 従って全ての$M_j$は十二対象の厚い閉包に属する。
 これで二つの像が一致した。
 
-この議論をdg enhancementにおいて読む。
-matrix factorizationは完全な周期自由分解を与える。
-projective resolutionの十分遠いtail上の写像を用いる特異圏のdg模型では、
-周期分解からtailへの自然な関手がMFからdg特異圏への関手を与える。
-Bergh--Jorgensenの完全忠実性とChenの相対特異圏への完全忠実性
-\cite[Theorem~3.4]{BerghJorgensenMF}\cite[Theorem~2.1]{ChenRelativeSingularity}
-は、全cohomological degreeにおけるHomの同型を与えるので、
-このdg関手はquasi-fully-faithfulである。
+これを dg の比較にするため、特異圏の模型を具体的に固定する。
+次数付き有限生成射影 $R$ 加群の上に有界で有界コホモロジーを持つ
+複体 $P,Q$ について、通常の写像複体を
+「十分左で零」の写像からなる部分複体で割る。
+これは合成について両側イデアルであり、得る dg 圏を $\mathcal T$ とする。
+その $H^0$ は次数付き特異圏である。
+実際、有界な複体は零になり、通常の写像の錐はこの商でも錐を表すから、
+射影分解を用いた関手は Verdier 商を経由する。
+逆に、十分左で鎖写像となる族は、十分小さい $r$ で
+両端を $r$ 次以下に単純切断して鎖写像を与える。
+複体からこの切断への射影の核は有界な射影複体である。
+これらの射影を逆転すれば切断の位置に依存しない。
+十分左で鎖ホモトピーがある場合、切断後に生じる端の誤差は
+$P^r\to P^{r+1}\to Q^r$ であり、$r$ 次に置いた
+射影加群 $P^{r+1}$ を経由するので商で零となる。
+これらの構成は合成を保ち、互いに逆である。
+
+MF の周期複体は $W$ で還元し、一つの固定次数以下に単純切断する。
+周期的な斉次写像を十分左で読めば、端の誤差は上のイデアルに入り、
+$\mathcal T$ への dg 関手を得る。
+この比較は $H^0$ で余核を取る関手（切断位置に応じてシフト）である。
+補題\ref{lem:ams-rigid-truncations}の証明で確認した安定射の計算と
+\cite[Theorem~2.1]{ChenRelativeSingularity}の埋込みを
+全てのシフトに適用すると、各 Hom で擬同型を得る。
 同じく上で使った局所化とsheafificationはdg関手であり、
 全次数で確認した同型はHom複体の擬同型である。
 有限coneと直和因子を閉じると、上記の像の一致から
@@ -413,8 +429,10 @@ proper/right Calabi--Yau構造の$S^1$不変なcyclic functionalと、
 smooth/left Calabi--Yau構造のnegative cyclic classも区別する。
 全係数族のproper/rightな円周不変traceは、次小節の
 定理\ref{thm:ams-integral-right-cy}で別途構成する。
+\ifdefined\ResearchVolume
 平滑 K3 開集合上の smooth/left な negative cyclic class は
 定理\ref{thm:boundary-smooth-left-cy}で構成する。
+\fi
 strictly cyclic な最小模型、原始 Betti・de Rham 整数格子、
 Frobenius との比較は本命題の結論に含めない。
 \end{remark}
