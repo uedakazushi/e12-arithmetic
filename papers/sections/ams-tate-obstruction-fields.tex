@@ -1,0 +1,75 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{対の障害の反復 Laurent 級数体による判定}
+\label{subsec:ams-tate-obstruction-fields}
+
+$K_d=\mathbf F_2((T_1))\cdots((T_d))$ とする。
+各 $m\in\Z^{d\times10}$ で最終行 $\lambda$ が全成分で正のものに対し
+\begin{equation}\label{eq:ams-tate-field-map}
+ B_0\longrightarrow K_d,\qquad Q_i\longmapsto\prod_{a=1}^d T_a^{m_{ai}}
+\end{equation}
+を取る。$Q_i$ の指数の下界と $\lambda$ の正値性により
+$T_d$ の各次数には有限個の項しかなく、置換は環準同型である。
+
+\begin{theorem}[四変数による判定]\label{thm:ams-tate-obstruction-fields}
+$B_0$ 上で中間の対と両連結射を同時に規格化できるための
+必要十分条件は、式\eqref{eq:ams-tate-field-map}の $d=4$ の
+全ての置換の後に、前節の意味で同時規格化できることである。
+第一の障害 $\Delta_i$ だけの消滅判定には $d=2$ で十分である。
+一方、$d\le3$ のこの種の置換では、
+$\bar U_3$ のうち全座標が非正の $u\in\mathcal N$
+にのみ支持を持つ成分は全て消える。
+\end{theorem}
+
+\begin{proof}
+$r=1,3$ について、$d\ge r+1$ なら
+\begin{equation}\label{eq:ams-tate-field-test}
+ \bar U_r\longrightarrow\prod_m \bar U_r(K_d)
+\end{equation}
+が単射であることを示す。式\eqref{eq:ams-tate-etale-coker}によって
+標的にも定数項を取る射がある。さらに
+$w\in\Z^d\setminus 2\Z^d$ で $w_d<0$ のとき、
+対数微分の基底で $2^a w$ ($a\ge0$) の係数を足して
+$\bigwedge^r(\mathbf F_2^d/\mathbf F_2\bar w)$ に写す射もある。
+最終座標の下界で有限和であり、完全形式を消し、
+逆 Cartier と恒等射の差では望遠和が零になる。
+
+式\eqref{eq:ams-tate-laurent-high}で、ある $u\in\mathcal N$ の成分
+$\xi\in\bigwedge^r(\bar V/\mathbf F_2\bar u)$ が非零とする。
+係数は $u$ を含む各 $\mathcal N$ の指数そのものと定数にだけ置く。
+まず $\lambda$ を全て正、$\lambda u<0$、
+$\lambda u\equiv1\bmod 2$ と選ぶ。
+実際、$\bar u$ を消さない行の法二の値を指定し、$u$ の負の座標に
+対応する成分を同じ偶奇のまま十分大きくすればよい。
+他の $d-1$ 行のうち $r$ 行には、$\bar u$ を消して
+$\xi$ 上の外積が非零となる一次形式を法二で指定する。
+このとき $w=mu$ は上の条件を満たし、
+$\bar m$ の誘導する商の間の射で $\xi$ の像は非零である。
+
+$\lambda v<0$ となる代表の支持上の $v$ は有限個しかない。
+従って $m v=2^a m u$ となり得る $(v,a)$ も有限個である。
+$(u,0)$ 以外では $v-2^a u\ne0$ だから、
+内側の一行を偶奇を保ったままこの有限個の超平面の外に選んで、
+他の寄与を全て除ける。これで $w$ の係数和から $\xi$ を検出できる。
+定数成分が非零なら、最終行は任意に正として、
+内側の $r$ 行で定数成分を検出するよう法二を指定する。
+やはり $\lambda v=0$ の有限個の非零指数を避ければよい。
+これで式\eqref{eq:ams-tate-field-test}が従う。
+
+同時規格化が置換後にできれば前節の必要性により
+$\Delta_i,\Theta$ がそれぞれの標的で消える。
+従って単射性と定理\ref{thm:ams-tate-obstruction-full}から
+もとの基底上でも同時規格化できる。逆は係数拡大による。
+判定には各体での基底変更の両立性を仮定しない。
+
+最後に $d<3$ では三形式が零である。
+全座標が非正の $u\in\mathcal N$ に限ると、
+支持に下界があるので考える項は有限個である。
+$d=3$ なら、各項の像は指数 $mu$ の最終座標が負なので非零指数を持つ。
+全座標が偶数である限り逆 Cartier の関係でこの指数を半分に移す。
+やがてある座標が奇数になり、このとき三形式は完全である。
+実際、零でないベクトルとの外積は第二外冪から第三外冪へ全射である。
+例えば $u=-\delta_1$ にはもとの $\bar U_3$ で次元 $\binom93$ の
+成分がある。従って四変数という幅は障害群の全ての元を
+この種の置換で検出するには必要である。
+本例の障害類がその成分を持つかどうかは別の問題である。
+\end{proof}

@@ -1,0 +1,119 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{標数二の非完全な有限エタール被覆上での対の規格化}
+\label{subsec:ams-tate-etale-normalization}
+
+$h$ を前節と同じく本例の対から定める。
+$B_0$ 代数 $C$ 上では、まず $X_{B_0}$ の二つの余ファイバー列、
+式\eqref{eq:ams-tate-second}の表示とその対を
+$T_C$ に係数拡大する。ここでの同時規格化は、
+この二列の表示を変えず、$C^{\mathrm{perf}}$ に移すと恒等になる
+中間基底の変更により $g=G_X$ とすることをいう。
+$TC$ がテンソル積による基底変更を満たすことは要らない。
+
+\begin{theorem}\label{thm:ams-tate-etale-normalization}
+$B_0$ 上の高々 $220$ 本の Artin--Schreier 方程式で定まる
+有限エタール忠実平坦な代数 $C$ があり、
+$C$ 上で二つの連結射と対を同時に規格化できる。
+基底の $d\log Q_i$ は拡大後も絶対一次形式の基底であり、
+二つの余ファイバー列はどちらも非分裂のままである。
+一方、奇数階数の有限エタール被覆上で同時規格化ができるなら、
+もとの $B_0$ 上で同時規格化できる。
+\end{theorem}
+
+\begin{proof}
+\paragraph{基底変更での係数.}
+$C$ が有限エタール $B_0$ 代数のとき、または有限個の変数の
+$\mathbf F_2$ 上の反復 Laurent 級数体のとき、
+$S_r(C),U_r(C),E_j(C)$ を
+\S\ref{subsec:ams-tate-coefficients}と同様に定義する。
+これらの環は正則で有限 $2$ 基底を持つ。
+前者ではエタールな射の相対 Frobenius が同型だから
+$Q_i$ が $2$ 基底のままである
+\cite[Lemma~4.28]{CMMHenselian}。
+後者では指数の剰余分解を各変数で繰り返せばよい。
+命題\ref{prop:ams-tate-laurent}の証明で、
+式\eqref{eq:ams-tate-cartier-map}の比較までがそのまま使える
+\cite[Proposition~8.4 の証明、Theorem~8.17]{BMSIntegral}、
+\cite[図式 (12)]{CMMHenselian}。
+従って $S_r(C)/2$ は次数 $r,r+1$ にのみコホモロジーを持ち、
+$S_r(C)$ もそうである。実際、法 $2^n$ でも同じ範囲にあり、
+最上次数の還元が全射なので導来逆極限に移せる。
+この議論にはこれらの群の無捩れ性は要らない。
+
+特に
+\begin{equation}\label{eq:ams-tate-etale-coker}
+ \bar U_r(C)=U_r(C)/2U_r(C)
+ =\operatorname{coker}\bigl(C^{-1}_{\mathrm{Car}}-1:
+     \Omega_C^r\to\Omega_C^r/d\Omega_C^{r-1}\bigr)
+\end{equation}
+である。ここで $C^{-1}_{\mathrm{Car}}$ は逆 Cartier 写像を表す。
+また、式\eqref{eq:ams-tate-coeff-ses}の証明で用いた二次数の議論から
+\[
+ E_{-1}(C)=U_0(C),\qquad
+ \ker(E_0(C)\to E_0(C^{\mathrm{perf}}))=U_1(C),\qquad U_1(C)^2=0
+\]
+を得る。実際、第零商の $H^0$ は局所定数の $\Z_2$ で、
+完全化は連結成分を変えない。完全環上では $U_1$ は零である。
+$k_i$ の像との積は、式\eqref{eq:ams-tate-etale-coker}で
+$d\log Q_i$ の像との外積である。
+従って同時規格化ができれば $\Delta_i(h),\Theta(h)$ の制限は零になる。
+この必要性には定理\ref{thm:ams-tate-obstruction-full}の証明の
+最初のノルムの計算だけを使う。
+
+\paragraph{被覆の構成.}
+定理\ref{thm:ams-tate-obstruction-full}により、基底を一度変更して
+$h$ を
+\[
+ \sum_{i,l}D_{il}(\eta_{il})
+   +\sum_{i<j<l} C_{ijl}(\eta_{ijl})
+ \qquad (\eta_{il},\eta_{ijl}\in U_0)
+\]
+にできる。これは対の差を表す行列の等式である。
+実際、右辺を同じ障害類の代表に取れば、差は
+$A+A^t$ ($A\in\mathcal L$) であって許された変更で除ける。
+各 $\eta$ に対して法二の代表
+\[
+ a_\eta\in B_0,\qquad
+ \bar U_0=B_0/\{x^2-x:x\in B_0\}
+\]
+を選び、$z_\eta^2-z_\eta=a_\eta$ の解を添加する。
+方程式の数は $10^2+\binom{10}{3}=220$ 以下であり、
+法二の代表は式\eqref{eq:ams-tate-obstruction-forms}の
+対数微分の基底での係数から取れる。
+例えば対角の一形式の第 $l$ 係数を $a_{\eta_{il}}$、
+三形式の $i,j,l$ 係数を $a_{\eta_{ijl}}$ とすればよい。
+零や重複する方程式を省いてもよい。
+各方程式はモニックで導関数が単元なので
+この代数 $C$ は有限自由かつエタールである。
+
+式\eqref{eq:ams-tate-etale-coker}の $r=0$ により、
+$C$ 上では各 $\eta$ の像が $2\eta'$ と書ける。
+各 $\eta$ を $\eta'$ に替えた同じ行列の和を $P$ とすると、
+$C$ に移した $h$ は整係数で $2P$ であり、
+$P=P^t$ かつ $P k^t=0$ である。
+実際、式\eqref{eq:ams-tate-obstruction-D}と
+式\eqref{eq:ams-tate-obstruction-C}の各項がこの関係を持つ。
+$k_i^2=0$ はもとの環から移せる。
+従って $1-PG_X$ が所要の基底変更である。
+ここでは $2P k^t=0$ から $P k^t=0$ を推論していない。
+
+拡大後も $d\log Q_i$ は独立であり、$k_i$ の像の
+$\Z_2$ 線型独立性も残る。
+実際、$H^1 S_1(C)$ は
+$H^0(S_1(C)/2)=0$ から無捩れであり、
+$k_i$ の第一商の法二の像は式\eqref{eq:ams-tate-cartier-map}の核で
+$d\log Q_i$ に写る。
+従って $c$ も $b$ も非零のままである。
+これは完全化した基底で両列が分裂することとは異なる。
+
+\paragraph{奇数階数の場合.}
+$C$ が奇数階数の有限エタールなら、
+$\Omega_C^r=C\otimes_{B_0}\Omega^r$ の係数の trace は
+式\eqref{eq:ams-tate-etale-coker}に降りる。
+実際、エタール局所で代数を直積に分けると
+trace は和であり、外微分と可換する。
+逆 Cartier との両立性は、$d\log Q_i$ の外積の係数で
+$\operatorname{Tr}(a^2)=\operatorname{Tr}(a)^2$ を使えばよい。
+従って制限の後に trace を取ると恒等である。
+上で示した必要性と式\eqref{eq:ams-tate-obstruction-full}から結論を得る。
+\end{proof}

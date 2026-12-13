@@ -1,0 +1,367 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{十曲線の切断環と全係数での幾何的比較}
+\label{subsec:ams-boundary-ring}
+
+$\mathscr Y_{M,H}$ の対象から出発する。
+主成分を $C=E_4$ とし、三本の腕を $C$ に近い方から
+\[
+ (C_{2,k})=(E_2),\qquad (C_{3,k})=(E_3,E_1),\qquad
+ (C_{7,k})=(E_5,E_6,E_7,E_8,E_0,O)
+\]
+と番号付けする。$C_{n,0}=C$、$P_n=C\cap C_{n,1}$ と置く。
+$f:Y\to T$ に対し補題\ref{lem:ams-singular-ten}の境界を用いて、
+命題\ref{prop:ams-primitive-k-classes}で捻りの像として現れた因子を
+今度は内在的に定義する。$m\ge0$ に対し
+\begin{equation}\label{eq:ams-boundary-D}
+ \begin{split}
+ D_m&=mC+\sum_{n=2,3,7}\ \sum_{k=1}^{n-1} b_{n,k}(m) C_{n,k},\\
+ b_{n,k}(m)&=(n-k)\lfloor m/n\rfloor+\max(0,(m\bmod n)-k).
+ \end{split}
+\end{equation}
+$D_i+D_j\le D_{i+j}$ である。実際、剰余の和が $n$ 未満なら
+$\max(0,r-k)$ の超加法性を使い、繰上がりがあるときは
+\[
+  \max(0,r-k)+\max(0,s-k)\le
+                  n-k+\max(0,r+s-n-k)
+\]
+を使えばよい。従って標準的な包含を積に用いて
+\[
+ \mathcal R=\bigoplus_{m\ge0}f_*\mathcal O_Y(D_m)
+\]
+は次数付き代数になる。$D_1=C$ の標準切断を $w$ と書く。
+
+\begin{proposition}[主成分に沿う切断環]\label{prop:ams-boundary-ring}
+各 $\mathcal R_m$ は有限局所自由であり、形成は任意の基底変更と可換する。
+局所的に $x\in\mathcal R_6,\ y\in\mathcal R_{14},\ z\in\mathcal R_{21}$
+を選んで
+\[
+                  \mathcal R\simeq\mathcal O_T[w,x,y,z]/(W)
+\]
+とできる。ここで $W$ は本稿の二十一係数の式である。
+特に $W\bmod w=z^2-y^3-x^7$ の規格化に根の添加は要らない。
+\end{proposition}
+\begin{proof}
+$m>0$ とし、$r_n=m\bmod n$、$r_n^+=1+((m-1)\bmod n)$ とする。
+交点グラフから
+\begin{equation}\label{eq:ams-boundary-increments}
+ \begin{split}
+ Z_m:=D_m-D_{m-1}&=C+\sum_{n=2,3,7}\sum_{1\le k<r_n^+} C_{n,k},\\
+ D_m C_{n,k}&=\mathbf 1_{k=r_n}\quad(1\le k<n),\\
+ d_m:=D_m C&=m-\sum_{n=2,3,7}\lceil m/n\rceil .
+ \end{split}
+\end{equation}
+第二式は $b_{n,0}=m,\ b_{n,n}=0$ として列の二階差分を取ったもので、
+第三式は $b_{n,1}=m-\lceil m/n\rceil$ による。
+$Z_m$ は各相対成分を重複度一でつないだ木であり、
+$\mathcal O_{Z_m}(D_m)$ の各腕の成分上の次数は零となる。
+従って $C$ への制限はこの層の相対コホモロジーの同型を与える。
+一番外の成分を一つずつ除くと、制限の核はその射影直線上の
+次数 $-1$ の直線束となるからである。
+$C$ に残る直線束は $N=\mathcal O_C(C)$ を使って
+\[
+ B_m=N^{\otimes m}\Bigl(\sum_{n=2,3,7}
+                    (m-\lceil m/n\rceil)P_n\Bigr)
+\]
+と書ける。剰余環の積もこの表示における自然な包含である。
+
+まず幾何学的ファイバー上で計算する。
+$m=1$ では補題\ref{lem:ams-singular-ten}の証明から
+$h^0(D_1)=1,\ h^1(D_1)=h^2(D_1)=0$ である。
+$m\ge2$ なら
+\[
+ d_m\ge (m-85)/42>-2
+\]
+であり、従って $H^1(C,B_m)=0$ である。
+$Z_m$ の完全列による帰納から
+$H^i(Y,\mathcal O_Y(D_m))=0$ が $i>0,\ m>0$ で成立し、
+全ての $m>0$ で
+\[
+ 0\longrightarrow\mathcal R_{m-1}
+       \xrightarrow{w}\mathcal R_m
+       \longrightarrow (f|_C)_* B_m\longrightarrow0
+\]
+を得る。$m=1$ の右端は零である。
+同じ結論は全基底上で成立する。
+正次数では \cite[Tags~0B91, 0B9S]{Stacks}を使い、
+次数零では $f_*\mathcal O_Y=\mathcal O_T$ とその基底変更
+\cite[Tag~0E62]{Stacks}を使う。
+右端は射影直線上の直線束の切断であり、これも基底変更と可換する。
+完全列の写像はもとの因子の包含と制限であり、
+局所自由加群間の完全性をファイバーで確認している。
+
+局所的に次数 $6,14,21$ の剰余の基底を取り
+$\bar x,\bar y,\bar z$ とする。対応する $B_m$ は全て次数零で、
+これらはどこでも生成元である。$B_{42}$ の次数は一であり、
+$\bar x^7,\bar y^3,\bar z^2$ の零因子は順に
+$P_7,P_3,P_2$ である。
+例えば $\bar x^7$ では $B_6^{\otimes7}\to B_{42}$ の余分な因子が
+$P_7$ だけである。三切断は交わらないので、
+三つの冪のどの二つも切断束の基底をなし
+$\bar z^2=A\bar x^7+B\bar y^3$ と書くと $A,B$ は単元である。
+$\bar x,\bar y,\bar z$ を順に
+\[
+        A B^2,\qquad A^2 B^5,\qquad A^3 B^7
+\]
+倍すれば新しい関係は $\bar z^2=\bar x^7+\bar y^3$ となる。
+
+各 $m\ge0$ で $-m$ の $7,3,2$ による最小非負剰余を
+$a,b,c$ とすれば
+\[
+       m=6a+14b+21c+42d_m
+\]
+である。実際、$\lceil m/n\rceil=(m+((-m)\bmod n))/n$ を用いる。
+$d_m<0$ なら切断はなく、$d_m\ge0$ なら
+\[
+  \bar x^a\bar y^b\bar z^c
+       (\bar x^7)^j(\bar y^3)^{d_m-j},
+             \qquad 0\le j\le d_m
+\]
+が $B_m$ の切断の基底である。
+前の三因子は、対応する直線束の積から
+$B_{6a+14b+21c}$ への包含がともに次数零の間の同型なので
+至る所の生成元である。
+さらに $B_l\otimes B_{42}\to B_{l+42}$ は同型であり、
+射影直線上で次数一の二切断の単項式が基底を与える。
+これはちょうど $z$ 指数が一以下の重み $m$ の三変数単項式である。
+
+この剰余の三元を局所的に $x,y,z$ に持ち上げる。
+先の完全列で帰納すれば、$z$ 指数一以下の四変数斉次単項式が
+各 $\mathcal R_m$ の基底となる。
+$z^2-y^3-x^7$ を次数四十二でこの基底に展開すると
+現れる全項に $w$ が含まれる。従ってただ一つのモニックな関係を得て、
+それを使った簡約と上の基底から求める表示が従う。
+\end{proof}
+
+\begin{lemma}[境界解消での座標]\label{lem:ams-boundary-known-coordinates}
+$Y=Y_{W_D}$ の場合、前命題ではもとの $x,y,z$ を使える。
+すなわち $w=1$ の座標関数をそれぞれ
+$D_6,D_{14},D_{21}$ の切断と解釈すると、得られる次数付き表示は
+もとの $W_D$ を関係式に持つ。
+\end{lemma}
+\begin{proof}
+普遍係数環で計算して引き戻せばよい。
+主成分における極の次数は $6,14,21$ である。
+第 $n$ の腕の toric 座標では、$w$ ともう一つの変数
+\[
+                    u_7=x,\qquad u_3=y,\qquad u_2=z
+\]
+が重み $(1,-1)$ の slice 座標で、他の二つは単元である。
+$C$ から数えて $k$ 番目の ray は
+$((n-k)/n,k/n)$ であるから、重み $d$ の変数を $w^d$ で割った
+関数の極次数は
+\[
+  d(n-k)/n \quad(n\mid d),\qquad
+  \bigl(d(n-k)-k\bigr)/n \quad(d=42/n).
+\]
+これはともに $b_{n,k}(d)$ である。
+ここで使ったのは不変 Laurent 単項式の整数指数である。
+各座標は境界外で正則であり、
+得られた切断は $C$ 上次数零で、三交点以外では消えないから、
+各幾何学的ファイバーで $B_d$ の生成元となる。
+従って前命題の基底の議論をこれらの座標で行える。
+もとの関係式は $w\ne0$ 上で成立し、境界は Cartier なので全体で成立する。
+\end{proof}
+
+\begin{lemma}[腕に沿う極と節点での判定]\label{lem:ams-boundary-poles}
+$T=\operatorname{Spec}D$ として命題\ref{prop:ams-boundary-ring}の
+座標を選ぶ。境界の補集合を $U$ とし、以下 $w=1$ での関数にも
+$x,y,z$ を用いる。このとき
+\[
+             U=\operatorname{Spec} D[x,y,z]/(W(1,x,y,z)).
+\]
+さらに境界の任意の整数係数の結合 $A'$ に対し、
+\[
+   \Gamma(Y,\mathcal O_Y(A'))\subset\Gamma(U,\mathcal O_U)
+\]
+はこの表示と $A'$ の係数から次の方法で復元される。
+\begin{enumerate}
+\item $C$ の条件は、$z$ の指数を一以下とした標準形で
+非零係数を持つ全単項式の重みが $A'$ の $C$ 係数以下であること。
+\item 第 $n$ の腕では $u=u_n$ とし、残りの二変数を $v,v'$、
+各変数の重みを $d_u,d_v,d_{v'}$ とする。
+$v'$ を一つ固定し、その指数が $42/d_{v'}$ 未満になるよう
+関係式で新たに標準形を取る。非零係数を持つ各単項式
+$g=u^a v^b(v')^c$ に対し
+\begin{equation}\label{eq:ams-two-orders}
+ \begin{split}
+ Q(g)&=\frac{(d_u+1)a+d_v b+d_{v'}c}{n},\\
+ P_k(g)&=(n-k)Q(g)-a,\qquad 0\le k<n
+ \end{split}
+\end{equation}
+と置く。$C_{n,k}$ での条件は、全ての $P_k(g)$ が
+$A'$ の $C_{n,k}$ 係数以下であること。
+\end{enumerate}
+これらの判定は冪零係数についても正確である。
+\end{lemma}
+
+\begin{proof}
+$H$ が豊富なので $U$ はアフィンである\cite[Tag~0EKE]{Stacks}。
+境界の全係数が正の $H$ に対し、$D_m$ は上向きに共終であり、
+逆に各 $D_m$ はある $lH$ 以下である。
+従って \cite[Tag~01PW]{Stacks}により
+\[
+ \Gamma(U,\mathcal O_U)
+ =\bigcup_{l\ge0}\Gamma(Y,\mathcal O_Y(lH))
+ =\bigcup_{m\ge0}\Gamma(Y,\mathcal O_Y(D_m))
+ =\mathcal R[w^{-1}]_0 .
+\]
+包含は標準切断による。すなわち境界の外では各因子直線束を
+標準切断で自明化している。境界の局所方程式が非零因子なので制限は単射である。
+
+一つの成分についての極の上界は、他の全成分を除いた開集合で検査できる。
+全成分でこの検査に通れば節点でも延長することを確認する。
+各節点の局所環で、二成分の方程式を $s,t$ とすると、
+これは順序を入れ替えても正則列である。
+$\mathcal O_Y(A')$ を自明化した後、両成分の外での断面は
+$h/(s^i t^j)$、$i,j\ge0$ と書ける。
+二つの検査は $h\in(s^i)$ が $t$ の逆転後に、
+$h\in(t^j)$ が $s$ の逆転後に成立することを意味する。
+$t$ は $s^i$ を法として非零因子で、逆も成立する。
+従って $h\in(s^i)\cap(t^j)=(s^it^j)$ である。
+この段階で正規性や被約性を仮定していない。
+
+主成分の条件には命題\ref{prop:ams-boundary-ring}の
+剰余の基底を使う。非零な最高重み部分は $B_m$ 上で
+非零な切断を与え、三交点を除いた後も非零である。
+実際、三交点は $C$ 上の相対 Cartier 因子なので、
+直線束の切断の制限は単射である。
+従って最高重みが極の最小の上界を与える。
+
+第 $n$ の腕での標準形は一意である。
+$W(1,x,y,z)$ は $v'$ について最高係数が $\pm1$ の多項式だからである。
+各変数は対応する $D_d$ の切断であり、
+\eqref{eq:ams-boundary-D}よりその積 $g$ の各成分での上界は
+ちょうど \eqref{eq:ams-two-orders} となる。
+ここで $d_u\equiv -1\pmod n$、
+$d_v,d_{v'}\equiv0\pmod n$ を用いた。
+$P_0$ は通常の重みである。
+
+各変数の切断は、対応する $D_d$ を用いて見れば、
+腕の全ての節点 $C_{n,k-1}\cap C_{n,k}$ で直線束を生成する。
+実際、$C$ 上では生成元であり、
+\eqref{eq:ams-boundary-increments}から腕の最後の成分を除く全ての
+成分上で次数零である。従って内側の節点で生成すれば
+次の節点でも生成する。最後の成分の外側に条件は要らない。
+特に、節点で $C_{n,k},C_{n,k-1}$ の方程式を順に $s,t$ とすれば
+\[
+                 g=s^{-P_k(g)}t^{-P_{k-1}(g)}\,a_g
+\]
+であり、$a_g$ は単元である。
+
+異なる標準単項式は対 $(P_k,P_{k-1})$ が異なる。
+実際、差から $Q$ が、続いて $a$ が求まり、残る
+$(d_v/n)b+(d_{v'}/n)c$ も求まる。
+$d_v/n$ と $d_{v'}/n$ は互いに素で、
+$0\le c<42/d_{v'}=d_v/n$ なので $b,c$ も決まる。
+従って非零係数の項の中でまず $P_k$、次に $P_{k-1}$ を
+最大にする項は一つである。最初の最大値を $i$ とし、
+和に $s^i$ を掛けて $C_{n,k}$ に制限する。
+この計算はまず $t$ を逆転して行う。
+残った和に第二の最大値を指数として $t$ を掛けると、
+節点での値はただ一つの非零係数と単元との積になる。
+基底環上のその係数が非零となる局所環を一つ取れば、
+節点は切断なのでこの値は非零である。
+$t$ は $C_{n,k}$ 上で非零因子だから、$t$ を逆転しても
+残った和は零ではない。
+従って一つの成分についての実際の上界は最大の $P_k$ である。
+この計算が、各腕で改めて標準形を取り直す理由でもある。
+\end{proof}
+
+\begin{theorem}[全係数にわたる三つの比較]\label{thm:ams-singular-comparison}
+全スキームの古典的 fppf site 上に同値
+\[
+ \begin{aligned}
+ \mathscr D_B^{\mathrm{line}}
+ &\simeq [S/(\mathbf G\rtimes\mathbf G_m)]
+                  \simeq \mathscr Y_{M,H},\\
+ \mathscr D_B^{\mathrm{fr}}
+ &\simeq [S/\mathbf G]\simeq\mathscr Y_{M,H}^{\omega}
+ \end{aligned}
+\]
+があり、標構忘却についての正方形は $2$-cartesian である。
+圏の平滑性、$F_{504}$ の可逆性、曲面族の平滑性は同値であり、
+この開部分への制限は定理\ref{thm:ams-arbitrary-marked}の比較となる。
+さらに全ての対象の幾何学的ファイバーは正規で、
+特異点があればその全ては境界外の孤立超曲面特異点である。
+\end{theorem}
+
+\begin{proof}
+補題\ref{lem:ams-singular-model}により幾何側への関手が定まる。
+逆に $\mathscr Y_{M,H}$ の任意の対象を取り、局所的に
+命題\ref{prop:ams-boundary-ring}で係数 $W$ を選ぶ。
+この曲面と境界解消 $Y_W$ の開部分 $U$ は同じ方程式で与えられる。
+補題\ref{lem:ams-boundary-known-coordinates}により $Y_W$ についても
+もとの座標が切断環の所定の基底を与えるから、
+補題\ref{lem:ams-boundary-poles}により
+両曲面の境界因子の全ての整数結合について切断加群が
+$\Gamma(U,\mathcal O_U)$ の中で一致する。
+特に \eqref{eq:ams-singular-H} の全ての非負倍について一致し、
+積も同じ関数の積である。従って相対豊富な直線束の切断環の
+$\operatorname{Proj}$ による復元\cite[Tag~0C6J]{Stacks}から、
+$U$ 上の同定が曲面の同型に延びる。
+この同型は $U$ 上で指定したものなので分離性と
+境界の Cartier 性から一意である。
+各成分 $B$ のイデアルも、切断環の中で次数 $l$ の部分を
+$\Gamma(Y,\mathcal O_Y(lH-B))$ とする斉次イデアルから復元できる。
+実際、正次数の各斉次切断で局所化し次数零を取れば
+\cite[Tag~01PW]{Stacks}により $\mathcal O_Y(-B)$ を得る。
+従って同型は各成分と $M$ 標識を保つ。これで局所本質的全射性を得た。
+
+係数模型の間の任意の標識付き同型は
+補題\ref{lem:ams-singular-ten}により全境界因子を保ち、
+従って各 $D_m$ と標準切断 $w$ も保つ。
+補題\ref{lem:ams-boundary-known-coordinates}と
+補題\ref{lem:marked-graded-triangular}により、対応する
+次数付き環同型は一意な三角変換から来る。
+その座標変換の持上げはもとの同型と $U$ 上で一致するので、
+やはり全体で一致する。これで全基底の同型層を比較できる。
+局所復元の選択は、この一意な比較によって重なり上で
+コサイクル条件を満たす。従って fppf 降下により第一の幾何的同値を得る。
+
+構造層の $H^2$ の双対の原始標構への引戻し作用は
+定理\ref{thm:marked-k3-full-faithfulness}と同じく $\lambda^{-1}$ である。
+実際、この計算は普遍係数環と座標群の積上の直線の同型であり、
+平滑開集合での等式はこの積が整なので全体に延びる。
+従って任意の基底に引き戻せる。
+標構付きの幾何的同値と忘却の主張が従う。
+圏側には定理\ref{thm:ams-arbitrary-marked}を適用する。
+幾何側の平滑開集合と特異点の主張は
+補題\ref{lem:ams-singular-model}と
+系\ref{cor:critical-discriminant-504}による。
+\end{proof}
+
+\begin{remark}[比較の射程]
+ここで許した特異曲面は、有限部分の特異点をそのまま残す。
+標識を引き戻した追加解消では $H$ が豊富でなくなることがあり、
+そのような族は含めていない。
+全係数側の幾何的標的は一般に Artin スタックであり、
+特異中心の非エタールな慣性が残る。
+従って平滑な K3 の Deligne--Mumford スタックへの延長を
+与えるものではない。
+\end{remark}
+
+\begin{corollary}[特異点をまたぐ境界の十二類]\label{cor:ams-singular-marked-k}
+全係数の $\operatorname{Spec}\Lambda$ 上およびその任意の可換環への
+特殊化について、命題\ref{prop:ams-primitive-k-classes}の
+$K_0(\Perf Y)$ における等式と行列 $W_*$ はそのまま成立する。
+空でない基底上で十二標識は自由階数十二の直和因子を与え、
+その $-\chi$ は $U\perp M$ である。
+\end{corollary}
+\begin{proof}
+普遍係数上の各成分は定数な射影直線で、交点も切断である。
+曲線と交点の押出しは平滑な近傍に台を持つ完全複体となる。
+$\operatorname{Pic}(\Lambda)=0$ なので、
+曲線上での直線束は次数だけで決まり、
+式\eqref{eq:ams-boundary-k-line}の証明は全係数上で成立する。
+また $\Psi_\Lambda(\mathcal O(m))=\mathcal O_Y(D_m)$ の計算も
+命題\ref{prop:ams-primitive-k-classes}と同じである。
+実際、境界の第 $n$ の腕では普遍的な相対生成束の関手が
+重み $m$ を剰余 $r_n$ の束に移し、$w^m$ の像の消滅次数が
+$b_{n,k}(m)$ となる。境界外ではこの切断が自明化を与える。
+従って式\eqref{eq:ams-twelve-k-window}の同じ有限再帰が使える。
+各等式を定理\ref{thm:ams-arbitrary-perf}により
+導来基底変更する。直和因子への左逆は一つの幾何学的ファイバーでの
+十二対象との Euler 数と $G^{-1}$ で与えられる。
+ここで得たのは標識の張る部分であり、特異ファイバーの
+Hochschild 複体全体に平滑な K3 の振幅や階数を課していない。
+\end{proof}

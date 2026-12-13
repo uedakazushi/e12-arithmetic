@@ -1,0 +1,219 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{持上げ式の符号と三次までの比較}
+\label{subsec:ams-mf-signed}
+
+定理\ref{thm:ams-mf-radical-character}の共通定数を決める。
+遷移関数は局所基底で$e_j=e_i g_{ij}$とし、
+\v{C}ech微分は先頭の添字を落とす項を正とする。
+定理\ref{thm:ams-local-special}の連結像そのものを計算するため、
+切断の持上げの可否だけで決まる単元倍の自由を除ける。
+
+\paragraph{切断の差の積分.}
+$k=\mathbf F_{729}$、$W_0=z^2-y^3+y-x^7$とし、
+定理\ref{thm:ams-three-plane}の原点の切断$S=(A,B)$を取る。
+Witt環$W(k)$へ、$S$と方程式を同時に持ち上げる。
+方程式は
+\[
+       \widehat W=z^2-\widehat f,\qquad
+       \widehat f=y^3-y+x^7-cx^5,\qquad c\in3W(k)
+\]
+の形に取れる。実際、未知数を次数四と六の多項式$\widehat A,\widehat B$の
+係数と$c$とした十三式の線型化は
+\[
+             (\dot A,\dot B,\dot c)\longmapsto
+                       \dot A-B\dot B+x^5\dot c
+\]
+である。$B$の次数は六だから、六次以上を上から消せば可逆性が分かる。
+
+$\widehat W+G$を考え、$G$は$z$を含まない係数変形とする。
+$\mathfrak a$を変形変数の生成するイデアルとする。
+$\widehat A_f$は$\widehat B$を固定した有限部分での持上げ、すなわち
+\[
+ (\widehat W+G)(x,\widehat A_f,\widehat B)=0,
+ \qquad \widehat A_f\equiv\widehat A\bmod\mathfrak a
+\]
+の解とする。$Z(\widehat A+v)$は
+$Z^2=\widehat f(x,\widehat A+v)-G(x,\widehat A+v)$の解で、
+$\mathfrak a$と$v$を零とするとき$\widehat B$となる方を取る。
+
+\begin{proposition}[切断の持上げ式の対数]\label{prop:ams-section-integral}
+$W(k)$上で$\widehat S$の$\mathfrak a$に関する持上げ障害を
+定理\ref{thm:ams-brauer-period}の座標で$\widehat b_S$とする。
+方程式$\widehat W+G$の対数$\ell$を用いると
+\begin{equation}\label{eq:ams-section-integral}
+       \ell(\widehat b_S)=
+         [x^{-1}]_\infty
+              \int_{\widehat A_f}^{\widehat A}\frac{dy}{2Z(y)}
+\end{equation}
+が成り立つ。右辺では$y=\widehat A$で展開して項別に積分する。
+各変形次数でまず三進精度を取ってから無限遠でのLaurent係数を取り、
+積分の分母は三進精度の極限で有理化して扱う。
+従って$\ell^{-1}$を施した式は整であり、
+法三で$b_{\lambda(S)}$を全次数で与える。
+\end{proposition}
+
+\begin{proof}
+まず$\mathfrak a$の有限次数と三の有限冪で切る。
+基底の被覆を$U_0=\mathbf A^1_x$と、
+$x=0$および$B=0$を除いた$U_\infty\subset\mathbf P^1$の順に取る。
+$U_0$では$\widehat W_y$が法三で一なので$\widehat A_f$を解ける。
+$U_\infty$では$\widehat A$を固定し$z=Z(\widehat A)$とする。
+無限遠でも$x^{-4}\widehat A,x^{-6}\widehat B$が単元になるから、
+命題\ref{prop:ams-section-obstruction}の座標によりこれは切断である。
+冪零濾過と$H^2(\mathcal O)$の基底変換により
+定理\ref{thm:ams-local-special}の連結像をこの基底でも取れる。
+対数を使う計算では、各係数の分母を払ってから三進極限を取る。
+特に$\widehat W_y^{-1}$を標数零の有理関数として
+先に無限遠で展開することはしない。
+
+\paragraph{基底の符号.}
+方程式を$W'=z^2-f'$と書き、斉次表示に戻す。
+超曲面は$D(w),D(x),D(y)$の三つで被覆される。
+その順序で二次コサイクル
+$\eta=z/(wxy)$は$-\xi_Y$を与える。
+実際、$D(z)$を最後に加えた被覆への延長で、
+$xyz,wyz,wxz$の三面の値を交代和が$f'/(wxyz)$になるように取る。
+$f'$の各項が$w,x,y$のどれかで割れるので、それぞれ該当する面で
+このような持上げを取れる。四重交叉での微分は
+$(f'-z^2)/(wxyz)$となる。これが負号の由来である。
+
+次に、底を第一方向、曲線内の被覆を第二方向とし、
+全微分を$\partial_1+(-1)^i\partial_2$とする。$i$は底での次数である。
+解消への引戻しで、$U_0$上は$D(w),D(y)$、$U_\infty$上は
+$D(x),D(y)$で覆われる。実際、有限部分では$D(w)$の外は零切断で、
+$U_\infty$上で$x=y=0$となる斉次座標の点はない。
+底の重なりでの二重複体の$(1,1)$成分に写すと、
+底方向を先に進む三角形から曲線方向を先に進む三角形を引く。
+実際、一次コチェイン$h$に対して
+$(\partial h)_{wxy}-(\partial h)_{wyy}
+=h_{xy}-h_{wy}-h_{yy}+h_{wx}$となり、指定した全微分である。
+二次コサイクルの像は$\eta_{wxy}-\eta_{wyy}=\eta_{wxy}$である。
+従って$w=1$で$\eta$は$x^{-1}z/y$、すなわち
+零切断$O$に沿う主要部$x^{-1}z/y$を表す。
+ここで曲線内では切断の補集合を先に、切断の近傍を後に取る。
+被覆を必要に応じてアフィン細分しても同じ式を使える。
+
+一般に$H(x)z/y$という主要部を底の重なりに置いたときの
+$\xi_Y$成分は$-[x^{-1}]_\infty H$である。
+実際、$H$の多項式部分は$U_0$へ延び、
+無限遠で二次以上消える部分は$U_\infty$へ延びる。
+後者では$x^{-2}z/y$が$O$の局所方程式の逆数だからである。
+残る$x^{-1}$の符号は上で決めた。
+
+\paragraph{切断の符号.}
+$U_0,U_\infty$で持ち上げた二つの切断の因子束を使う。
+底の重なりで$\widehat S$に沿う局所方程式はそれぞれ
+$y-\widehat A_f,y-\widehat A$と取れる。因子束の基底は方程式の逆数である。
+従って底方向の微分による連結像は、二つの基底を$\mathfrak a=0$で合わせて
+\[
+                  \frac{y-\widehat A_f}{y-\widehat A}
+                      =1+\frac{\Delta}{v},\qquad
+            \Delta=\widehat A-\widehat A_f,\quad v=y-\widehat A
+\]
+を主要部とする。実際、曲線方向の遷移関数の
+$U_\infty$での値を$U_0$での値で割ったものである。
+対数を取れば$\sum_{n\ge1}(-1)^{n-1}\Delta^n/(nv^n)$となる。
+
+$v^{-n}$を切断の主要部とした類を$O$の主要部へ移すには、
+次の有理関数を引けばよい。
+\[
+          \frac{1+z\,\big(1/Z(\widehat A+v)\big)_{<n}}{2v^n}.
+\]
+括弧は$v$の次数$n$未満の打切りである。
+これは指定した切断では$v^{-n}$と同じ主要部を持ち、
+反対の切断では正則である。$O$では$y,z$の極の位数が二、三だから、
+主要部は$[v^{n-1}](1/(2Z(\widehat A+v)))$と$z/y$の積である。
+従って引き算の負号と先の$\xi_Y$の負号が相殺する。
+総和は式\eqref{eq:ams-section-integral}の右辺に一致する。
+
+対数は単元の連結像を加法的なコホモロジーへ送る写像であり、
+この写像を$\xi_Y$で測ったものが
+定理\ref{thm:ams-brauer-period}の$\ell$である。
+よって左辺との一致を得る。$\widehat b_S$自体は整な単元層で
+構成され、$O,F$は常に持ち上がるので、還元についても従う。
+\end{proof}
+
+\begin{theorem}[符号と三次の一致]\label{thm:ams-mf-signed}
+上記の遷移関数の規約では式\eqref{eq:ams-mf-radical-character}の
+$\kappa$は$-1$である。さらに標数三の十変数族
+\[
+ W_0+G,\quad G=P+Qy+Ry^2,\qquad
+ P=\sum_{i=3}^5 P_i x^i,\quad Q=\sum_{i=1}^4 Q_i x^i,\quad
+ R=\sum_{i=0}^2 R_i x^i
+\]
+に制限し、変数のイデアルを$\mathfrak a$と書くと、
+全ての$\delta\in D$に対して
+\begin{equation}\label{eq:ams-mf-cubic}
+          b_\delta\equiv-\sum_{j=1}^6 u(\delta)^{3^{j-1}}a_j
+                       \pmod{\mathfrak a^4}.
+\end{equation}
+ここで同じ精度で
+\[
+\begin{aligned}
+ a_1&=-R_2,& a_2&=-R_1-Q_4^2-Q_4R_2^2,\\
+ a_3&=[x^5](PR-Q^2-QR^2),&
+ a_4&=R_1^3,\qquad a_5=a_6=0 .
+\end{aligned}
+\]
+全ての$\delta$について一様に四次まで延ばすことはできない。
+\end{theorem}
+
+\begin{proof}
+$g=G(x,A)$、$h=G_y(x,A)$と置く。
+前命題から一次項は$[x^{-1}]_\infty g/(2B)$である。
+$G=R_1xy^2$の方向で切断$(A,B)$と$(A+1,B)$の差を取ると、
+分子は$R_1x(A-1)$となり、一次係数は$-1/t$である。
+命題\ref{prop:ams-mf-conormal}の第二曲線では$a_2$の一次係数は$-1$で、
+$u(\delta(t,c))^3=-1/t$だから、共通符号は$-1$と決まる。
+これは二十一係数での結論である。
+
+三次までの計算を記す。法三で
+\[
+ \Delta\equiv g-hg+h^2g+Rg^2+g^3\pmod{\mathfrak a^4}
+\]
+である。実際、$-\Delta+\Delta^3+g-h\Delta+R\Delta^2=0$を解けばよい。
+対数の二次項は零で、三次係数は変形変数を零とすると零になる。
+従って三次までの$\widehat b_S$は対数と等しい。
+積分を展開すると法三で
+\begin{equation}\label{eq:ams-mf-cubic-integral}
+ b_{\lambda(S)}\equiv [x^{-1}]_\infty\left(
+ \frac{\Delta}{2B}+\frac{g^2-hg^2}{8B^3}
+          -\frac{Ag^3}{4B^3}+\frac{g^3}{16B^5}\right)
+                               \pmod{\mathfrak a^4}.
+\end{equation}
+特に積分で三を割る項は、変形次数零での
+$[v^2](1/(2Z(\widehat A+v)))$を先に三で割る。
+これは$-\widehat A/(4\widehat B^3)
+ +(3\widehat A^2-1)^2/(16\widehat B^5)$である。
+
+一方、高さ側では$H=[3](T)$とし、$\ell(H)=3\ell(T)$を用いる。
+$H$の変形次数零の項は三で割れる。
+$n\ge5$では$H^n/n$の変形次数三以下の項は
+$n-3-v_3(n)>0$から三で割れる。偶数次の対数係数は零である。
+$n=3$では$B_3$の変形次数零の項が零で、
+$H^3/3$の変形次数二以下では三が残る。これは三因子のうち
+一つだけ変形次数零を使うとき、多項係数も三で割れるためである。
+従って変形次数三までは$a_j=B_{3^j}/3^{j-1}\bmod3$でよい。
+
+有限計算の手順を示す。十変数の次数一から三の単項式は
+重複を許す添字列として二百八十五個ある。
+各列で高さ側では指定した単項式を使った後の
+$z^2,x^7,y^3,y$の回数を順に決め、多項係数を上の式に入れる。
+これで表示した$a_j$を得る。
+切断側では式\eqref{eq:ams-mf-cubic-integral}の各積に添字の
+相異なる順列を代入して和を取り、分母$B^m$で多項式除算する。
+余りの次数$6m-1$の係数を$B^m$の最高係数で割れば所要の係数である。
+定理\ref{thm:ams-mf-jets}の六つの切断対で差を取ると、
+各列について式\eqref{eq:ams-mf-cubic}の右辺と一致する。
+二切断に異なる$c\in3W(k)$を使ってよい。各々の整な座標を
+法三に落とした後、同じ形式群で比較するからである。
+\texttt{verify\_e12\_mf\_signed.py}がこの全計算を再現する。
+
+この次数まで形式群則は加法である。実際、有理化した対数で
+二次項が零で三次係数が変形変数を含むので、整な群則でも従う。
+また$[3](b_\mu)\in\mathfrak a^4$だから、六つの差の比較は
+$D/3N$の全体に延びる。最後に$\mu=\lambda(S)$として
+$P_5$方向の一次係数を取ると$1/(2t^3)\ne0$である。
+従って$b_{3\mu}$の四次項は$-R_2$と$b_\mu$の一次項の三乗との積で非零だが、
+$u(3\mu)=0$である。これが一様な延長を妨げる。
+\end{proof}

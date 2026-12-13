@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-13 / v0.48
+2026-12-13 / v0.49
 
 
 ## 算術的実現を比較する際の留意点
@@ -160,19 +160,49 @@ GS (32) の $k-1$ は (31) に戻すと $u$ を生む。Definition 7.1 と §2.5
 
 [補題3.438](papers/sections/ams-flat-pair.tex) の積は幾何側のテンソル積を移したもの。Mukai 座標で単位 $(1,0,1)$ のまま通常の杯積に合わせると、二乗の差は標数二でも残る。第三成分から第一成分を引く。福谷側の通常の杯積をそのまま水平に保つことはできない。単位類の像から積の保存だけを判定する最小数は八であり、全作用を決める十とは別である。[Antieau Theorem 1.1, §3](https://arxiv.org/abs/1808.05246v1) の乗法的濾過、[Sheridan §5.4](https://arxiv.org/abs/1510.03795v3) の対と接続の符号を照合した。後者の反線形な変数に注意する。[定理3.445](papers/sections/ams-flat-pair-bar.tex) で課す共役転置の条件は二入力である。
 
-[定理3.446・系3.447](papers/sections/ams-absolute-cup.tex) で境界曲線への制限と楕円反転により、二入力の障害を $Q^r=\Omega^r\otimes F^{4-r}(V_0^{\otimes3})$ の対称な二次の類に帰着した。整数で $2e=\nabla h$。次は $h$ の三巡回和の法二の閉一形式を具体化して閉じた持上げを探す。曲線への制限では二形式そのものが零になるため、一変数試験の成功から普遍基底での消滅を推論できない。§3.148 の標数二の対の障害とは係数も複体も異なる。
+[定理3.446・系3.447](papers/sections/ams-absolute-cup.tex) で境界曲線への制限と楕円反転により、二入力の障害を $Q^r=\Omega^r\otimes F^{4-r}(V_0^{\otimes3})$ の対称な二次の類に帰着した。整数で $2e=\nabla h$。§§3.156–157 で閉じた持上げの障害を決定した。曲線への制限では二形式そのものが零になるため、一変数試験の成功から普遍基底での消滅を推論できない。§3.148 の標数二の対の障害とは係数も複体も異なる。
 
 ### 小標数の最小部分圏と標数三の行列計算（§§3.144–146）
 
 [定理3.448](papers/sections/ams-hasse-support.tex) の入力は標構を固定した全係数側の最小模型の制限。$X_{ij}=E_{5-i,1-j}$ で、下・上・両方を 1,2,3 とする。最大入力数 $2p$ のとき、標数二では 33,132 の平行移動、三では 333,1332,2331,11322 の平行移動が最小。包含順序で極大な失敗例は 40 と 16。検出する列の整数余核における位数は成功例でちょうど $p$、失敗例で一。整数消去後の行を追い、元の全行で再検査する。標数三では $B_4 g=-\mu^4$ を一度解き、$2L(\mu^6+[\mu^4,g]/2)$ を読む。六入力単独では一般の基底変更を扱えない。三で二の逆元を使い、三の逆元は使わない。これらの入力は有限個であり、Hasse 係数が一に規格化された鏡の特殊な標構での下界を述べていない。
 
-[定理3.451](papers/sections/ams-mf-jets.tex) の六行列で $T^2=f$ に対して $W$ を $W+g$ に変えると、$T'^2=f-g$ なので障害の第一項は $+g$。共通次数付き自由項での行列問題に還元するのに必要な完全忠実性は閉点で使う。六曲線を分離する次数は $1,1,2,4,10,28$。行列式の 565 は $\mathbf F_{729}$ の三進符号であり、素体の整数ではない。十三曲線の検算と二十一変数の有限次数帰納を区別する。[定理3.454](papers/sections/ams-mf-conormal.tex) の $u(\delta)^3=-t^{-1}$ は 756 ラベルで検算。共通係数 $\kappa=\pm1$ は未確定。余法空間 $I/\mathfrak m I$ の表示を形式群の全障害級数に置き換えない。
+[定理3.451](papers/sections/ams-mf-jets.tex) の六行列で $T^2=f$ に対して $W$ を $W+g$ に変えると、$T'^2=f-g$ なので障害の第一項は $+g$。共通次数付き自由項での行列問題に還元するのに必要な完全忠実性は閉点で使う。六曲線を分離する次数は $1,1,2,4,10,28$。行列式の 565 は $\mathbf F_{729}$ の三進符号であり、素体の整数ではない。十三曲線の検算と二十一変数の有限次数帰納を区別する。[定理3.454](papers/sections/ams-mf-conormal.tex) の $u(\delta)^3=-t^{-1}$ は 756 ラベルで検算。共通係数 $\kappa=-1$ は §3.162 で決定。余法空間 $I/\mathfrak m I$ の表示を形式群の全障害級数に置き換えない。
 
 ### 標数 p の原始 TC と一文字ブロック（§§3.147–151）
 
-[係数](papers/sections/ams-tate-coefficients.tex) では [BMS Proposition 8.4 の証明](https://arxiv.org/abs/1802.03261v2) と [CMM Proposition 2.26 の証明・(12)](https://arxiv.org/abs/1803.10897v2) を用いる。層上の消滅とアフィンの切断での消滅を分け、Laurent 指数には共通の下界を課す。$J/pJ$ の定数項は次元45、負の座標を持つ各 $p$ 非可除指数の成分は次元36。[二つの連結射](papers/sections/ams-tate-second.tex) は完全化上の基底を保ち、$c=\epsilon k,\ b=-\epsilon G_X^{-1}k^t$ に同時に揃う。第二の射の持上げはホモトピー類だけが一意。二で対まで揃える際の障害群の次元220の商は、障害類の値を計算したものではない。[原始 TC](papers/sections/ams-tate-primitive-tc.tex) は次数 −2 から 12 の外で零、全て無捩れ。法 p の次数零の定数成分は次元54、上の各負の指数では53。混標数での分裂を主張しない。
+[係数](papers/sections/ams-tate-coefficients.tex) では [BMS Proposition 8.4 の証明](https://arxiv.org/abs/1802.03261v2) と [CMM Proposition 2.26 の証明・(12)](https://arxiv.org/abs/1803.10897v2) を用いる。層上の消滅とアフィンの切断での消滅を分け、Laurent 指数には共通の下界を課す。$J/pJ$ の定数項は次元45、負の座標を持つ各 $p$ 非可除指数の成分は次元36。[二つの連結射](papers/sections/ams-tate-second.tex) は完全化上の基底を保ち、$c=\epsilon k,\ b=-\epsilon G_X^{-1}k^t$ に同時に揃う。第二の射の持上げはホモトピー類だけが一意。二で対まで揃える際の障害群の全体は §3.164 を参照。[原始 TC](papers/sections/ams-tate-primitive-tc.tex) は次数 −2 から 12 の外で零、全て無捩れ。法 p の次数零の定数成分は次元54、上の各負の指数では53。混標数での分裂を主張しない。
 
 [特別な変数の判定](papers/sections/ams-singleton-rays.tex) は関係錐の原始端射線を列とする行列の一行を調べる。その行の非零成分が一個で $\ell$ 冪なら、それが $\ell$ 進での最小整冪。その他はどの正整数冪でも整にならない。[Beck–Haase–Sottile Theorem 7 と Lemma 8 の証明](https://arxiv.org/abs/math/0506466v4)、[Dupraz–Monin Lemma 2.6](https://arxiv.org/abs/2610.38674v1) の既知の母関数の分母と、[定理3.464](papers/sections/ams-singleton-limits.tex) の符号付き共通差分による傾きの判定を分ける。全ての一文字配置で傾きは零か一になるが、一般の有理関数での極限の一斉消滅の有限判定は未決である。
+
+### 全係数の標識と中央の符号（§§3.152–155）
+
+[定理3.466](papers/sections/ams-arbitrary-perf.tex) は普遍的な随伴を移す定理3.428と独立に、実際の重み付きスタックと境界解消でコンパクト生成と導来 Hom を別々に検査する。非 Noether でも使えるが、非有界な MF の項別自由性だけを使わず、特異ファイバーの対角核が完全だとも仮定しない。全特異圏や全有界連接導来圏の同値ではない。
+
+[定理3.473](papers/sections/ams-boundary-ring.tex) の幾何側の定義は [§3.153](papers/sections/ams-singular-marked.tex) にある。整 Gorenstein、標準束自明、構造層の一次コホモロジー零は幾何学的ファイバーの仮定。正規性と孤立超曲面特異点は結論。豊富次数一が十曲線を強制し、$D_m-D_{m-1}$ の木の次数が中央で $m-\sum_{n=2,3,7}\lceil m/n\rceil$、腕で零となる。これだけで得る Proj は腕を潰す。各腕で標準単項式を選び直し、節点での二つの極次数で分離して初めて $H_{30}$ の環と境界のイデアルまで復元できる。節点の最高項は係数の単元倍なので冪零係数にも使える。すべての境界線束の大域切断が非平坦な基底変更と可換だと仮定しない。追加解消で nef にしかならない場合や別の chamber は除外する。慣性の非エタール性、DM への指標障害は残る。[系3.475](papers/sections/ams-boundary-ring.tex) の十二類の直和分裂から特異点での原始巡回実現の振幅までは得ない。
+
+[系3.481](papers/sections/ams-sign-stabilization.tex) は完全 Morse 関数に戻り、非向き付け可能な補助直線と自明直線で安定化する。二つの円錐曲線での行列式、流線と定数解の符号を同じ基底で照合する。補正前の $s=-1$ は、符号付き整数混合模型、向きと両立する正則な貼合せ、中央比較との整合を仮定した結論。Sheridan の無符号の計算から直接には出ない。
+
+### 絶対杯積の二捩れと Hasse 係数（§§3.156–161）
+
+[Voisin, Theorem 0.7(i)](https://arxiv.org/abs/1102.1607v3) の複素 K3 族での開集合への制限後の有理係数の乗法的分解と、ここでの整数係数、基底形式を含む Rees 模型への指定した比較を区別する。[Medina-Mardones, §§2.1, 9.1](https://arxiv.org/abs/1810.06505v6) の法二の cup-$i$ と、ここで使う二段の整数上の対角を区別する。新しい論点は、二段目の平方が原始成分の Bockstein のどの座標に入るかである。
+
+[定理3.482](papers/sections/ams-higgs-torsion.tex) では原始階数十二の三重テンソルの三巡回不変部に制限する。標数二の幾何学的点の任意の Witt 持上げで、$u=0$ の後に基底形式の全二十一方向を保つ。一次の元を $A_i+[e,f,B_i]+[e,C_i,f]$ とすると、境界を引いて $B=0$ にできる。法二で閉なら $T=C-B^*=\lambda\,{\rm id}$。$\lambda=0$ なら四変数対称テンソルの係数を持ち上げればよい。非零なら法四で自己対が偶数、相互対が奇数の二元を使うと閉性に反する。従って $H^2(K)[2]$ は剰余体上の直線で法二にも単射で写る。分裂した階数十の例の有限検算では一次の法二コホモロジーは次元715であり、うち714は四変数対称テンソルの商に由来する。
+
+[定理3.483・系3.484](papers/sections/ams-cup-hasse.tex) の要点は、$2E=dh$ の原像を楕円反転から直接選ぶ代わりに、交換の二つのホモトピー $z,y$ を使うこと。$2z-(1-\tau)h-dy$ は反不変で閉じており、標数零の計算と零次からの像の飽和性で整数上の境界となる。従って $\lambda$ は $y$ の $e\otimes e\otimes f$ 係数である。二段目の対角の $[012]\otimes[012]$ が構造層の Čech 二次代表を平方し、残る二項は法二で相殺する。この係数は $H_2$ で、球面の一つの正方形の四入力の十二項でも読める。三巡回平均で三だけを逆転する。これで全方向を残す通常点で二入力の乗法性は不可能になり、普遍基底の差は位数がちょうど二だと分かる。固定曲面の相対杯積、整族 HMS、曲線での消滅と両立する。非通常点で消滅が分かるのは $u=0$ に限る。閉変数上の TC の対の障害と同一視しない。
+
+さらに [系3.485–486](papers/sections/ams-cup-hasse.tex) は、相互対が一で自己対がともに零となる法二の二方向 $i,j$ だけで障害を検出する。反対称化を $i,j,e$ で評価するだけでは任意の境界を消せない。$e,e,f$ での評価を足すと全ての境界が法二で消える。この二方向の外積代数上では、比較の重みや相対同定を固定しなくても、通常点で積をホモトピーまで保つ鎖比較は存在しない。二方向への制限は Higgs 複体上で行い、任意の二次元部分族の交点対が条件を満たすとはしない。
+
+[定理3.487](papers/sections/ams-absolute-koszul.tex) は二入力を解いた後、隣接収縮の共通核の上で $m+2$ 入力までを逐次判定する。$m$ は滑らかなアフィン基底の相対次元の上界。二十一変数での上限二十三は解の存在を意味しない。[定理3.489](papers/sections/ams-absolute-three.tex) と [系3.492](papers/sections/ams-absolute-four.tex) で相対次元一以下は整係数、二以下は二を逆転して全入力数で構成。[命題3.493](papers/sections/ams-absolute-counterexample.tex) は三次元で二入力が解けても三入力が解けない抽象 DGA。実際の K3 の例とはしていない。絶対巡回の標準濾過との同定は別の課題である。
+
+### 小標数の枝、TC の対、鏡写像の有限判定（§§3.162–170）
+
+[定理3.495](papers/sections/ams-mf-signed.tex) の規約は $e_j=e_i g_{ij}$ で、二十一係数での余法空間の共通符号は $\kappa=-1$。標数三の十変数族で全根基類について $b_\delta\equiv-\sum_j u(\delta)^{3^{j-1}} a_j\bmod\mathfrak m^4$。四次では $3\lambda$ が反例になる。切断を伴う Witt 持上げで三進精度を先に切り、各変形次数の Laurent 係数を取る。対数の積分そのものの整性は要らない。逆対数を施した後に還元する。285 単項式と六対の計算は切断の積分と高さ係数の比較であり、符号規約の証明は Čech 計算による。
+
+[定理3.496](papers/sections/ams-partial-radical.tex) は奇標数で独立な根基類 $n\le\min(2\sigma,6)$ の部分交叉を計算する。$\sigma\le n\le5$ での特異台と横断型、Jacobi イデアルとその制限の Frobenius 冪を区別する。標数三、$\sigma=3$ の重複度は順に 1,1,2,8,80,2240、三・四・五対象の特異台の成分数は 1,112,280。Ogus, *Singularities of the height strata in the moduli of K3 surfaces*, Theorem 17 の高さ層の二次項との違いに注意。五対象での二枝は完備化後の話である。
+
+[定理3.497–499](papers/sections/ams-tate-obstruction-full.tex) の標数二の障害群は $(U_1/2)^{10}\oplus U_3/2$。定数で次元220、各負の指数成分で174。支持の共通下界を忘れない。最大220本の Artin–Schreier 方程式で同時規格化できるが、二つの拡大はこの有限エタール被覆上でも非分裂。元の基底での障害は [四変数の反復 Laurent 級数体での判定](papers/sections/ams-tate-obstruction-fields.tex) に帰着し、実際の値は未決。[定理3.500](papers/sections/ams-tate-integral-kernel.tex) は全素数で $E_0\to\pi_0TC^-$ の核を定数十本 $I_*$ と同定。有限精度では $I/p^n I$ 全体であり、差 $I/I_*$ は逆極限の一次導来に入る。個々の持上げに精度間の両立性を課さないことが重要。BMS の定理1.12、8.17、命題8.4、8.7、CMM の (12) と補題4.28 の証明を参照。混標数への外挿をしない。
+
+[定理3.501](papers/sections/ams-singleton-walls.tex) は因子ごとに一度の線型切断で二つの閉錐に分かれる場合に、素数部分と素部分を分け、有限 Fourier 和と整数冪の積の法素数還元に帰着する。非単体的な七列の相殺例は二でのみ整。[定理3.505](papers/sections/ams-singleton-fibres.tex) では次数が分離する場合の実多面体の最小元と分母を使う。[定理3.508](papers/sections/ams-line-blocks.tex) は各ブロックが直線上で連続する場合に基本対称式で還元する。変数の比が原点で未定義になる真の補正にはこのまま適用しない。[Bousquet-Mélou, Lemma 11, Proposition 13(4)](https://arxiv.org/abs/math/0104111v1) は一変数の因子の代数性、[Hazewinkel §17](https://arxiv.org/abs/0804.3888) は一変数の necklace 座標を扱う。多方向で切断を反復した後の代数性は仮定できない。
 
 ## 標識付きモジュライ比較の定式化と着手点
 
@@ -1161,7 +1191,7 @@ Hashimoto–Ueda, *The ring of modular forms for the even unimodular lattice of 
 
 `cor:ams-finite-cyclic-artin` はm^N=0の正重みhomogeneous最小模型で、canonical functionalの有限support代表を与える。nをnormalized Hochschild bar length、rをordinary cyclic chains C_HH[u⁻¹]のu⁻ʳ指数（|u|=2）とすると、非零成分はn偶数、2r≤n、n+2r≤84(N−1)に限られる。従ってr≤21(N−1)であり、中央ではn=r=0のτだけが残る。semi-freeなcyclic模型のfiltration ℓ=n+2rと重みを用いた存在上界であり、任意の代表の自動打切り、最適上界、全higher係数の計算ではない。
 
-次に、strictly cyclicな最小A∞模型への整数strictificationをこの有限窓から調べる余地がある。最小非零重みと小標数のgauge補正を先に調べ、平均化・次数による除算が必要なら、その障害を抽出する。strongなproper/right構造と境界解消へのCY保存比較に加え、下記のU_sm上のsmooth/left構造もあるため、strict化をHodge比較の一律の前提にはしない。現在の第一目標は本ノート冒頭の非形式モジュライ比較である。U_sm上のGauss–Manin、原始Betti格子、Frobeniusは、標識と規格化を精密化する関連課題として保持する。非形式A∞分類は未完である。
+次に、strictly cyclicな最小A∞模型への整数strictificationをこの有限窓から調べる余地がある。最小非零重みと小標数のgauge補正を先に調べ、平均化・次数による除算が必要なら、その障害を抽出する。strongなproper/right構造と境界解消へのCY保存比較に加え、下記のU_sm上のsmooth/left構造もあるため、strict化をHodge比較の一律の前提にはしない。第一目標の達成範囲は本ノート冒頭を参照。U_sm上のGauss–Manin、原始Betti格子、Frobeniusは、標識と規格化を精密化する関連課題として保持する。標識付きの非形式分類は §3.137 を参照。
 
 `prop:ams-proper-surface-cyclic-uniqueness` は平坦固有scheme Y/Dのfiber次元が二以下ならHH_D(Perf Y)∈D^{≤2}、H²HH=H²(Y,O)を与える。局所Hochschild層は非正次数にあり、有限Čech模型と固有射のcohomological dimension二から最高次数を決める。滑らかさは不要で、下方向へ非有界なHHも許す。`lem:ams-top-cyclic-uniqueness` によりhomotopy orbitsの正のcellは上限を二以上下げるため、HH_(hS¹)→D[−2]の類はH²HHへの値で一意に決まり、mapping spaceもdiscreteである。無限積と基底変換の交換やHodge–de Rham退化を使わない。
 

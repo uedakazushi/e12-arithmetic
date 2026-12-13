@@ -1,0 +1,185 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{次数で分離できる対数と格子点の最小元}
+\label{subsec:ams-singleton-fibres}
+
+一文字ブロックのまま、別の有限判定を与える。
+補助変数を $z$ とし、
+$X^a=x^\beta r^\eta z^\gamma$、
+$a=(\beta,\eta,\gamma)$、$|\eta|+|\gamma|>0$ と書く。
+次の線型写像が $h-1$ の台の張る有理ベクトル空間上で単射と仮定する。
+\begin{equation}\label{eq:ams-fibre-grading}
+                a\longmapsto (V(\eta)-\beta,\gamma).
+\end{equation}
+例えば $h$ が $r$ を使わず $x,z$ だけを使えば自動的に満たす。
+有理関数なら分子と分母に現れる指数の張る空間で単射性を確かめてもよい。
+
+$\beta\in\mathbf Z^d$ に対し、実多面体
+\[
+             Q_\beta=\{u\ge0:V(u)=-\beta\}
+\]
+が成分ごとの順序で最小元を持ち、その最小元が
+$\mathbf Z[1/\ell]^I$ に入るとき、$\beta\in\mathcal G$ と書く。
+これは正整数倍で保たれ、$\ell\beta\in\mathcal G$ なら
+$\beta\in\mathcal G$ である。$\mathcal G$ は一般には加法で閉じない。
+
+整数係数で
+\[
+                    h=\prod_a (1-X^a)^{m_a}
+\]
+と一意に書ける。変数 $r,z$ の全次数に関する帰納法で、
+その次数での残余を整数乗で消せばよく、各次数では有限積である。
+一変数の場合の necklace 座標は\cite[(17.1)]{HazewinkelWitt}を参照。
+$\nu$ が成分全ては $\ell$ で割れない指数ベクトルなら
+\[
+                   m(\nu)=\sum_{j\ge0}\ell^j m_{\ell^j\nu}
+                           \in\mathbf Z_\ell
+\]
+と置く。この値は $h\bmod\ell$ だけで定まる。
+実際、法 $\ell$ で $\ell$ 乗を指数の $\ell$ 倍に置き換え、
+順に繰り上げれば、$m(\nu)$ の各桁は各因子の指数を
+$0,\ldots,\ell-1$ に限った一意な積表示で読める。
+
+\begin{theorem}[各次数での幾何的条件]\label{thm:ams-singleton-fibres}
+式\eqref{eq:ams-fibre-grading}の単射性を仮定する。
+$B$ を $V$ の非零な最大小行列式の $\ell$ 進付値の最大とする。
+次の条件は同値である。
+\begin{enumerate}
+\item $E$ は正の整冪を持つ。
+\item $E^{\ell^B}$ は整となる。
+\item 全ての $\nu=(\beta,\eta,\gamma)$ に対し、
+$m(\nu)\ne0$ なら $\beta\in\mathcal G$ である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$q=\ell^k$ とし、
+$L_a=[X^a]\log h$、$R_\beta=P_\beta/P$ と書く。
+積を対数に直すと
+\[
+ q L_{q\nu}
+    =-\sum_{j=0}^k \ell^j\sum_{t\mid\nu}
+                 \frac{m_{\ell^j\nu/t}}{t}
+    \ \longrightarrow\
+       -\sum_{t\mid\nu}\frac{m(\nu/t)}{t}=:c_\nu .
+\]
+$t$ は全成分の正の公約数であり、$\ell\nmid t$ である。
+特に $qL_{q\nu}$ は整で、極限と法 $\ell^{k+1}$ で等しい。
+$\beta\notin\mathcal G$ なら $\beta/t\notin\mathcal G$ だから、
+第三条件はこの範囲で $c_\nu=0$ となることと同値である。
+逆向きには $|\eta|+|\gamma|$ による帰納法を用いればよい。
+
+$\log E$ における $X^{q\nu}$ の寄与は
+$r^{q\eta}z^{q\gamma}L_{q\nu}R_{q\beta}$ である。
+$R_{q\beta}$ の台は $V$ による像が $-q\beta$ の指数からなるので、
+式\eqref{eq:ams-fibre-grading}により異なる指数の寄与は分離される。
+同じ理由で $W$ の対応する部分は、単項式 $r^{q\eta}z^{q\gamma}$ を除くと
+\begin{equation}\label{eq:ams-fibre-W}
+     L_{q\nu}R_{q\beta}
+        -\ell^{-1} L_{(q/\ell)\nu} R_{(q/\ell)\beta}^\sigma
+\end{equation}
+である。$k=0$ では第二項を除く。実際、$\log h$ の台も
+元の有理ベクトル空間内にあり、$\sigma$ により次数も $\ell$ 倍される。
+
+$\beta\in\mathcal G$ なら最小元 $u$ の正の成分に対応する列は
+線型独立である。さもなければ関係の両方向への微小変動が可能である。
+従って列を基底に延長し逆行列を使うと $\ell^B u$ は整数ベクトルとなる。
+$k\ge B$ では $Q_{q\beta}$ の全格子点は $qu+L$ だから
+$R_{q\beta}=r^{qu}$ である。$k>B$ では
+$R_{q\beta}=R_{(q/\ell)\beta}^\sigma$ となり、
+$L_{q\nu}-\ell^{-1}L_{(q/\ell)\nu}$ は整なので
+式\eqref{eq:ams-fibre-W}も整である。
+一方、$c_\nu=0$ なら全ての $k$ で $L_{q\nu}$ が $\ell$ で割れる。
+従って第三条件の下では $\ell^B W$ が整である。
+
+最後に $W$ が有界で $c_\nu\ne0$ とする。
+$L_{q\nu}$ の付値は $k$ とともに負の無限大に向かうから、
+式\eqref{eq:ams-fibre-W}において十分大きい全ての $k$ で
+\[
+                      R_{q\beta}\equiv
+                         R_{(q/\ell)\beta}^\sigma\pmod\ell
+\]
+となる。実際、第二項の $\ell^{-1}L_{(q/\ell)\nu}$ を $L_{q\nu}$
+に替える差は整である。
+$Q_{q\beta}$ の格子点の成分ごとの順序での極小元 $a$ では
+$[r^a]R_{q\beta}=1$ である。$P^{-1}$ の非定数項を使うと
+より小さい格子点が必要になるためである。
+よって極小元は全成分が $\ell$ で割れ、$a/\ell$ も
+$Q_{(q/\ell)\beta}$ の格子点の極小元となる。
+
+この結果を繰り返せば、ある固定した $k_0$ 以上で
+極小元を $q$ で割った点は、$Q_\beta$ の固定有限集合
+$A_0\subset\ell^{-k_0}\mathbf Z^I$ に入る。
+有限性は $\mathbf N^I$ の任意の無限列から各座標について順に
+非減少部分列を取れることから従う。
+一方、$Q_\beta$ は全成分が正の点を持つ。実際、整数右逆で解を取り、
+全成分正の整数関係の倍数を足せばよい。
+任意の正の実点は $Q_{q\beta}$ の格子点を $q$ で割った点で近似できる。
+$q$ 倍を丸め、右逆で有界な補正をすればよい。
+各格子点はある極小元以上であり、正の点は稠密だから
+\[
+                      Q_\beta=\bigcup_{a\in A_0}(a+C)
+\]
+となる。右辺が凸であるためには、$A_0$ の中に最小元が必要である。
+実際、成分全てが正の重みで最小化すると、
+二つの異なる最小点があればその間の線分も最小になるが、
+最小点は有限集合 $A_0$ に属する。従って最小点は唯一で、
+重みの連結な領域上で一定である。
+各座標の重みだけを残す極限を取れば、これが成分ごとの最小元である。
+これで $\beta\in\mathcal G$ が従う。
+\end{proof}
+
+\begin{corollary}[関係錐の双対による有限判定]
+\label{cor:ams-singleton-dual}
+$C$ を $\ker V$ の錐と見て、その双対錐の各端射線を生成する
+座標関数 $a\mapsto a_i$ がそれぞれただ一つと仮定する。
+これらの添字全体を $U$、補集合を $T$ とすると
+\[
+                   \mathcal G=-V_T\bigl(\mathbf Z[1/\ell]_{\ge0}^T\bigr)
+                                      \cap\mathbf Z^d .
+\]
+従って式\eqref{eq:ams-fibre-grading}の単射性の下では
+$E$ に整冪が存在することと、$h\bmod\ell$ に現れる
+$\beta$ が全て $\mathcal G$ に入ることが同値である。
+この場合、有理関数 $h$ の最小冪の有無と値を有限決定できる。
+特に $T=\varnothing$ なら整冪が存在する必要十分条件は
+$h\bmod\ell$ が $x$ に依存しないことであり、このとき $E$ 自身が整である。
+\end{corollary}
+\begin{proof}
+制限された座標関数は双対錐を生成する。
+$u\in Q_\beta$ の零成分に対応する座標関数だけで双対錐を生成すれば、
+任意の $v\in Q_\beta$ の差 $v-u$ は $C$ に入り、$u$ は最小元である。
+逆に生成しないなら、分離によりこれらの座標関数で非負となるが
+$C$ に入らない $w\in\ker V$ がある。
+十分小さい $t>0$ で $u+tw\in Q_\beta$ なので $u$ は最小元でない。
+従って仮定の下では、最小元の条件は $u_i=0$ ($i\in U$) となり、
+所望の表示が従う。特に $V_T$ は単射である。
+実際、$T$ に台を持つ関係は全ての端射線の形式で零となる。
+
+この $\mathcal G$ は加法で閉じるから、法 $\ell$ の一意な積表示で
+現れる $\beta$ が全て $\mathcal G$ に入ることと、
+元の級数の台でそうであることは同値である。
+実際、積と定数項一の級数の逆で台の条件が保たれるので、
+各次数の因子を順に除く操作でも保たれる。
+また $\ell\beta\in\mathcal G$ と $\beta\in\mathcal G$ は同値なので、
+定理\ref{thm:ams-singleton-fibres}が適用できる。
+有理関数なら $h\bmod\ell$ の係数は桁抽出で計算できる。
+$\beta\in\mathcal G$ は $V_T$ の有理左逆による線型等式、
+不等式、分母の $\ell$ と素な部分の整除条件で判定できるので、
+定理\ref{thm:ams-singleton-walls}の末尾と同じく有限状態で検査できる。
+最小冪は定理\ref{thm:ams-singleton-limits}から決まる。
+$T=\varnothing$ なら、許されるのは $\beta=0$ のみで、
+このとき最小元は零である。従って前定理の十分性の証明で $B=0$ とできる。
+\end{proof}
+
+\begin{example}[最小元の分母と素数]\label{exa:ams-fibre-two}
+二次元の四つの一文字ブロック
+\[
+       (-1,0),\quad(-1,-1),\quad(2,-1),\quad(0,1)
+\]
+を取る。関係錐の端射線は $(2,0,1,1),(0,2,1,3)$ だから
+系\ref{cor:ams-singleton-dual}では $U=\{1,2\}$、$T=\{3,4\}$ となる。
+補助変数 $z$ に対し $h=1-z x_1^{-1}$ と置く。
+$Q_{(-1,0)}$ の最小元は $(0,0,1/2,1/2)$ である。
+従って奇素数では整冪がなく、二では最小冪が二を割る。
+実際、最大小行列式の絶対値は $1,2,3$ に限られる。
+$[z^2 r_3 r_4]W=-1/2$ であるから、二での最小冪はちょうど二である。
+\end{example}

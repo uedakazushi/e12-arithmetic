@@ -30,6 +30,7 @@ Adolphson--Sperber の完全交叉に対する予想も得る。
 増大率として零と一の間の任意の有理数を実現する。
 一次元では任意のブロック分けで負の閉路を許して有理関数の整冪を有限判定する。
 一文字ブロックのみなら任意次元で特別な変数の最小冪を関係錐の端射線から決定する。
+特別な変数の任意の積についても、非単体的な関係錐を含めて有限判定する。
 十分大きい素数では以後の分母の増大も決定する。
 特別な変数すべての整性から、生成格子での Fano 条件と
 非零の列を持つブロックの指数 $-1$ が従う。
@@ -98,6 +99,11 @@ Cartier 作用素の反復で定数項零の成分に付値を一つずつ得る
 \cite{BeckHaaseSottile,DuprazMonin}を用い、
 定理\ref{thm:ams-singleton-rays}は特別な変数を原始射線で有限判定し、
 定理\ref{thm:ams-singleton-limits}は一般の対数の傾きが零か一であることを示す。
+定理\ref{thm:ams-singleton-walls}では一度の線型切断で
+閉錐に分かれる対数に対し、\cite{BousquetFactors,HazewinkelWitt}の
+一変数の分解と有限 Fourier 和を使って最小整冪を判定する。
+定理\ref{thm:ams-line-blocks}では直線上で連続する列を持つ
+複数文字のブロックにも傾きの二分法を延ばす。
 
 対数の非負性について、\cite[Theorem~1.14]{BleauSheridan}は
 関係格子の階数一を扱う。
@@ -120,6 +126,9 @@ Cartier 作用素の反復で定数項零の成分に付値を一つずつ得る
 \input{sections/ams-singleton-rays}
 \input{sections/ams-singleton-limits}
 \input{sections/ams-singleton-products}
+\input{sections/ams-singleton-walls}
+\input{sections/ams-singleton-fibres}
+\input{sections/ams-line-blocks}
 
 \section{一つの辺での補正}
 $E_{12}$ の一ブロックの例は $(j-1,-1,-1)$ ($0\le j\le7$)、
@@ -170,5 +179,18 @@ Matthew Dupraz and Leonid Monin,
 arXiv:2610.38674v1 (2026).
 \url{https://arxiv.org/abs/2610.38674v1}.
 確認箇所：Lemma~2.6。後退錐の端射線による分母。
+\bibitem[BM01]{BousquetFactors}
+Mireille Bousquet-M\'elou,
+\emph{Walks on the slit plane: other approaches},
+arXiv:math/0104111v1 (2001).
+\url{https://arxiv.org/abs/math/0104111v1}.
+確認箇所：Lemma~11、Proposition~13(4)。一変数の指数による
+標準分解と多項式の因子の代数性。
+\bibitem[Haz08]{HazewinkelWitt}
+Michiel Hazewinkel,
+\emph{Witt vectors. Part~1},
+arXiv:0804.3888 (2008).
+\url{https://arxiv.org/abs/0804.3888}.
+確認箇所：\S17, (17.1)。整数係数の一変数の単元と necklace 座標。
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,251 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{一度の線型切断で分かれる対数の有限判定}
+\label{subsec:ams-singleton-walls}
+
+定理\ref{thm:ams-singleton-limits}の一斉消滅を有限回で判定できる
+入力を与える。全ブロックを一文字とする。
+$V$ の列から作る全ての可逆な正方行列の逆行列の行を
+線型形式と見て、その集合を $\mathcal H$ とする。
+各形式の符号を弱い不等式で固定して得られる閉錐を考える。
+
+\begin{theorem}[閉錐と有理関数の積]\label{thm:ams-singleton-walls}
+$h$ を $1+JA$ に属する Laurent 多項式の積と商で与える。
+積と商の各因子 $g$ に対し、出現する $x$ の指数が生成する
+実凸錐を $C_g$ とする。
+因子ごとに一つの整数線型形式 $l$ が指定され、
+\[
+        C_g\cap\{l\ge0\},\qquad C_g\cap\{l\le0\}
+\]
+のそれぞれの上で $\mathcal H$ の各形式が符号を変えないと仮定する。
+このとき $E$ の正の整冪の存在と最小値を有限決定できる。
+整冪がなければ最終的な $e_n-n$ の周期表示を計算できる。
+各因子の係数は元の変数 $r_i$ 全てと補助変数を含んでよい。
+\end{theorem}
+
+\begin{corollary}[一方向の因子と特別な変数]\label{cor:ams-singleton-any-products}
+任意の次元で各因子が一つの Laurent 単項式 $x^\beta$ とその逆にだけ
+$x$ を通じて依存するなら、因子ごとに $\beta$ が異なっていても
+定理\ref{thm:ams-singleton-walls}が適用できる。
+特に関係錐が単体的でないときにも、特別な変数の補正の
+任意の整数冪の積について有限判定が成立する。
+\end{corollary}
+\begin{proof}
+$\beta\ne0$ なら $l(\beta)>0$ と取る。
+零なら $l=0$ でよい。特別な変数には
+$g=1-r_i x^{v_i}$ を用いる。
+\end{proof}
+
+証明の要点は、分母を払った対数のうち付値が下に有界な項を除くと、
+有限個の単元の対数に帰着できることである。
+係数に一の冪根が入るため、整数乗の積に戻す手順を先に示す。
+以下「有界」は全係数の $\ell$ 進付値が下に有界という意味で使う。
+
+\begin{proposition}[代数的な還元を持つ単元の対数]
+\label{prop:ams-cyclotomic-logs}
+$(m,\ell)=1$ とし、原始 $m$ 乗根 $\zeta$ を一つ選んで
+$\mathcal O=\mathbf Z_\ell[\zeta]$、$k=\mathcal O/\ell$ と置く。
+$H_i\in1+J\mathcal O[[\mathbf y]]$ の法 $\ell$ の還元
+$\bar H_i$ は $k(\mathbf y)$ 上代数的とする。
+有限和
+\[
+          \sum_b\mathbf y^b \sum_i a_{bi}\log H_i,
+          \qquad b\in\mathbf Z^{\#\mathbf y},
+                   \quad a_{bi}\in\mathbf Q(\zeta)
+\]
+について、$b$ は異なるものだけを並べる。
+$\mathbf Q(\zeta)$ の $\mathbf Q$ 上の基底 $e_j$ を取り、
+$A$ を共通の正整数分母として
+$Aa_{bi}=\sum_j n_{bij}e_j$、$n_{bij}\in\mathbf Z$ と書く。
+上の和が有界であることと
+\begin{equation}\label{eq:ams-cyclotomic-logs}
+                 \prod_i\bar H_i^{n_{bij}}=1
+                       \qquad(\text{全ての } b,j)
+\end{equation}
+は同値である。
+\end{proposition}
+\begin{proof}
+各対数の $y_j\partial_{y_j}$ による微分は整である。
+従って指数の成分が同時に $\ell^s$ で割れなければ
+対数のその係数の付値は $1-s$ 以上である。
+異なる $b$ が法 $\ell^s$ で異なるよう $s$ を固定する。
+各指数でこの下界を使えない $b$ は高々一つなので、
+全体が有界なら $b$ ごとの和も有界である。
+
+$b$ を固定し添字から省く。
+式\eqref{eq:ams-cyclotomic-logs}が成り立てば、
+各積の持上げの対数は $\ell$ で割れ、十分性は明らかである。
+逆に $\sum_i a_i\log H_i$ が有界とする。
+$\mathbf Q_\ell(\zeta)$ は不分岐拡大であり、
+$\tau(\zeta)=\zeta^\ell$ はその Frobenius である。
+$\log H_i-\ell^{-1}\tau(\log H_i)(\mathbf y^\ell)$ は整だから、
+$\sum_i\tau^{-1}(a_i)\log H_i$ も有界となる。
+反復して跡を取れば、任意の $c\in\mathbf Q_\ell(\zeta)$ について
+$d_i=\operatorname{Tr}_{\mathbf Q_\ell(\zeta)/\mathbf Q_\ell}(c a_i)$
+を係数とした和も有界である。
+
+$\ell$ の冪を共通に掛け $d_i\in\mathbf Z_\ell$ としてよい。
+二項展開で $G=\prod_i H_i^{d_i}$ を作ると $\log G$ は有界で、
+十分高い $\ell$ 冪を掛けて指数化すれば $\bar G^{\ell^s}=1$ を得る。
+従って $\bar G=1$ である。
+冪を下げる段階には標数 $\ell$ の被約性しか用いていない。
+
+$K=k(\mathbf y,\bar H_i:i)$ とする。
+$K$ で形式級数の分数として $\ell^s$ 乗根を持つ元は
+すでに $K$ で $\ell^s$ 乗根を持つ。
+実際、$K/k(\mathbf y)$ は有限なので
+$[K:K^\ell]=\ell^{\#\mathbf y}$ である。
+各成分が $\ell$ 未満の非負指数の単項式は、
+形式級数の分数体でも $\ell$ 乗の部分体上線型独立だから
+$K^\ell$ 上の $K$ の基底である。これで一段の場合が従い、反復すればよい。
+
+$d_{i,s}$ を $d_i$ の法 $\ell^s$ での整数代表とすると、
+$\bar G=1$ より $\prod_i\bar H_i^{d_{i,s}}$ は
+形式級数の単元の $\ell^s$ 乗であり、従って $K$ でも $\ell^s$ 乗である。
+よって任意の群準同型 $v:K^\times\to\mathbf Z$ に対し、
+$s$ を無限に大きくすると $\sum_i d_i v(\bar H_i)=0$ を得る。
+全ての $c$ を使い跡の対の非退化性から
+$\sum_i a_i v(\bar H_i)=0$ となり、
+$\mathbf Q$ 上の基底で比較すれば
+$\sum_i n_{ij}v(\bar H_i)=0$ が全ての $j$ で成立する。
+
+このような準同型は $k$ 上超越的な元 $z\in K$ を検出する。
+実際、$z$ を超越基底に延長し、その有理関数体への体ノルムの後に
+$z=0$ での位数を取れば、$z$ で正となる。
+従って式\eqref{eq:ams-cyclotomic-logs}の各積は有限体上代数的であり、
+定数項が一だから一である。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:ams-singleton-walls}の証明]
+\emph{一度の切断。}
+各因子 $g$ の各項 $x^\beta$ に $t^{l(\beta)}$ を掛け、
+$t$ の非負冪と負冪に分ける積の分解を行って $t=1$ に戻す。
+ここで $t$ はこの段階だけの新変数である。
+この分解は\cite[Lemma~11, Proposition~13(4)]{BousquetFactors}、
+\cite[Lemma~2.3]{XinGessel}の形式的分解を用いる。
+定理\ref{thm:ams-singleton-decision}と同じ変数イデアルによる帰納法で、
+整数係数で分解でき、二因子の $t$ 次数は元の両端を越えない。
+従って得られる単元 $G$ は有限の多項式系で記述される。
+積を比較する系の $J=0$ での Jacobian は単位行列である。
+各段の積では Laurent 指数が加わるので、二因子の指数はそれぞれ
+仮定の二つの錐に入る。
+
+\emph{差分の各項の抽出。}
+$G$ ごとに計算して最後に元の積と商の符号で足す。
+$T(G)=\operatorname{CT}((\log G)/F)$ とし、
+定理\ref{thm:ams-singleton-limits}の証明の $D,M$ を用いる。
+ある独立な列集合 $B$ とその外の小さい指数を固定すると、
+$DP_{q\beta}(r^M)$ のその候補は、十分大きい $q=\ell^k$ について
+一定の整数係数と
+\[
+                       r^{b+q w(\beta)}
+\]
+の積である。採用の条件は次の通りであった。
+\begin{enumerate}
+\item $\beta$ に関する等式と符号の条件。これは
+$\mathcal H$ の形式の零・正・負だけで決まり、
+採用されれば $w(\beta)\ge0$ である。
+\item $M$ が $b+q w(\beta)$ の全成分を割る。
+\end{enumerate}
+実際、$w$ の非自明な行は延長した列基底の逆の行の $-M$ 倍で、
+追加した行の等式も同じ種類の条件である。
+
+第一条件について、各形式の符号は弱い意味で固定されているから、
+どれが零であるかで場合を分ける。
+$\log G$ から、いくつかの形式が零になる項だけを残す操作は、
+$G$ に同じ操作を行ってから対数を取ることに等しい。
+実際、その錐上で各形式が符号を変えないため、この射影は積を保つ。
+零でないことも指定するには包除原理を使う。
+従って、第一条件の指定ごとに有限個の単元 $G'$ の対数の和と差にできる。
+各 $G'$ の台で $w(\beta)\ge0$ である。
+実際、採用された符号条件を弱めて等号も許すだけであり、
+$w$ の各行も指定した形式の定数倍だからである。
+この処理は $x,\mathbf y$ の同時の $q$ 乗代入とも可換である。
+
+第二条件について $M=\ell^a m$、$(m,\ell)=1$ と書く。
+$k\ge a$ ではまず $\ell^a$ が $b$ の全成分を割ることが必要である。
+残る条件の指示関数は
+\[
+   m^{-|I|}\sum_{c\in(\mathbf Z/m)^I}
+            \zeta^{c\cdot b}\zeta^{q c\cdot w(\beta)}
+\]
+である。従って $G'$ に対し、単項式を
+\begin{equation}\label{eq:ams-wall-map}
+      x^\beta\mathbf y^\gamma\longmapsto
+        \zeta^{c\cdot w(\beta)}r^{w(\beta)}\mathbf y^{M\gamma}
+\end{equation}
+とする乗法的代入の像を $H$ と置けばよい。
+指数は非負で $\mathbf y$ の全次数は下がらないから、これは定義される。
+
+詳しくは $\Phi(G')=\log G'-\ell^{-1}\log G'(x^\ell,\mathbf y^\ell)$ とし、
+$\log G'=\sum_{k\ge0}\ell^{-k}\Phi(G')(x^{\ell^k},\mathbf y^{\ell^k})$
+と展開する。十分大きい段では上の抽出と式\eqref{eq:ams-wall-map}
+により、各候補の寄与はこの和に代入を行い、
+$\mathbf Q(\zeta)$ の定数と $r^b$ を掛けたものになる。
+特に一の冪根にも $q$ 乗が掛かっているので、低い段を補えば
+代入後の和は厳密に $\log H$ になる。
+有限個の低い段の補正は $\Phi(G')$ の整性により有界である。
+これで $(DT(G))(\mathbf y^M)$ は有界な項を除いて
+命題\ref{prop:ams-cyclotomic-logs}の形となる。
+
+$N=DP$ は多項式であり、
+定理\ref{thm:ams-singleton-limits}で用いた
+$Z=(N^\sigma DT-\ell^{-1}N(DT)^\sigma)(\mathbf y^M)$ も、
+$H(\mathbf y^\ell)$ を単元のリストに加えれば同じ形である。
+同定理の最低重みの議論により、$Z$ の有界性は
+$W$ の有界性と同値である。
+
+\emph{単元の還元と計算。}
+各 $\bar H$ は代数的で、係数を法 $\ell$ で出力する有限オートマトンも構成できる。
+まず切断で得た $G$ について、
+$\mathbf y^\gamma$ の係数で $|\beta_i|\le C|\gamma|$ となる
+整数 $C$ は元の多項式から取れる。実際、初めの台でこの不等式を満たせば
+積でも満たす。各 $y_j$ に $\prod_i x_i^C$ を掛けて
+$\beta$ を非負指数にずらせば、切断の多項式系も非負指数のものとなる。
+式\eqref{eq:ams-singleton-residue}と桁抽出が適用できるので、
+ずらした指数で $G$ の係数が計算できる。
+
+次に式\eqref{eq:ams-wall-map}で所定の出力指数を与える入力を全部足す。
+必要な条件は指数の整数線型等式・不等式と
+$\zeta$ の指数の法 $m$ での剰余であり、桁上がりと剰余を記録して
+下位から有限状態で処理できる。実際、各線型式で一桁の寄与は有界で、
+次の桁への繰り上がりはその寄与と直前の繰り上がりの和を
+$\ell$ で割って床を取るから有界である。
+入力の各指数は出力の全次数の定数倍以下なので、
+出力の桁数に固定の桁数を加えた長さに零を補って列挙できる。
+状態ごとに寄与を有限体上で加えながら遷移すれば、
+$\bar H$ の係数を出力する有限オートマトンを得る。
+
+有限体でのこの自動性から代数性も従う。実際、全状態から得る級数を
+$k(\mathbf y)$ に添加した体を $K$ とすれば、
+$|k|=\ell^f$ として $f$ 桁ごとに分けることで
+$K=k(\mathbf y)K^\ell$ となる。
+有限生成体では超越基底を選んでその上の有限拡大の次数を比較すると
+$[K:K^\ell]=\ell^{\operatorname{trdeg}_k K}$ である。
+従って超越次数は変数の個数を越えない。
+
+以上より命題\ref{prop:ams-cyclotomic-logs}を適用できる。
+式\eqref{eq:ams-cyclotomic-logs}の負冪を移項して積の等式にすれば、
+指数の加法による同じ有限状態の総和で係数を比較できる。
+有限個の全到達状態の出力を調べれば等式の真偽が分かる。
+これで定理\ref{thm:ams-singleton-limits}の二つの場合が区別でき、
+同定理から最小冪または周期表示が得られる。
+\end{proof}
+
+\begin{example}[単体的でない錐での相殺]\label{exa:ams-wall-nonsimplicial}
+まず $e_1,-e_1,e_2,-e_2,e_1+e_2,-e_1-e_2$ の六列を取る。
+四次元の関係錐には、三つの対と二つの三角形
+$\{1,3,6\},\{2,4,5\}$ に対応する少なくとも五つの端射線がある。
+実際、各台上の関係は全成分一の関係の倍数に限られる。
+ここで第一列を $e_1+2e_3$ に替え、第七列 $-e_3$ を加える。
+列は整数格子を生成し、関係錐は $a_7=2a_1$ を付け加えただけなので
+引き続き単体的でない。第一、第七の各特別変数はともに
+複数の端射線で正の成分を持ち、どの素数でも正の整冪がない。
+
+一方、$E_7^2/E_1$ は二進整である。
+実際、その対数を求めると、$P$ で割る前の各係数は
+$\mathsf h_{a_1}-2\mathsf h_{2a_1}$ であり、これは二で割れる。
+奇素数では同じ積に正の整冪がない。実際、
+$\{1,2,7\}$ の外の変数を零とすると関係は $(1,1,2)$ の倍数となり、
+定理\ref{thm:ams-singleton-rays}により第一の補正は整、
+第七の補正はどの正整数冪も整でない。
+\end{example}

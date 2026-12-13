@@ -1,0 +1,112 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{中間の対の差が有限精度で見えないこと}
+\label{subsec:ams-tate-integral-kernel}
+
+ここでは再び全素数を扱う。$\partial_T$ を
+$TC\to TC^-\xrightarrow{\varphi-\mathrm{can}} TP$
+の連結射とし、係数環は $B_0$ とする。
+$\eta_*=\partial_T(1)\in E_{-1}=U_0$、
+$I_*=\sum_i\Z_p k_i\eta_*\subset I$、$\bar U_r=U_r/pU_r$ と置く。
+命題\ref{prop:ams-tate-laurent}により、$I_*$ は階数十の自由加群で
+$I_*/p I_*$ は $\bar U_1$ の定数成分に同型に写る。
+実際、$\eta_*$ の法 $p$ での像は式\eqref{eq:ams-tate-cartier-map}で
+$1$ の類である。
+
+\begin{theorem}\label{thm:ams-tate-integral-kernel}
+任意の $n\ge1$ で次が成り立つ。
+\begin{align*}
+ \ker(E_0\to\pi_0 TC^-)&= I_*,\\
+ \ker(E_0/p^n E_0\to\pi_0(TC^-/p^n))&= I/p^n I .
+\end{align*}
+特に $I/I_*$ は自然に
+$\varprojlim_n^1\pi_1(TC^-/p^n)$ に入る。
+さらに任意の $z\in I$ に対して
+$\ell_n\in\pi_1(TP/p^n)$ を $\partial_T\ell_n=z\bmod p^n$
+となるように取れる。$n=1$ で $\ell_1$ の BMS 第一商
+$H^1(C_*/p)$ の代表を $\omega$ とすれば、
+$z\bmod p$ は式\eqref{eq:ams-tate-cartier-map}の余核で
+$\omega$ の類に等しい。
+\end{theorem}
+
+\begin{proof}
+\paragraph{整係数での連結射.}
+$\pi_1TP$ は第一段から一意に持ち上がり、第一商への像は $H^1 C_*$
+にある。ここで $C_*$ は\S\ref{subsec:ams-tate-kummer}の絶対結晶複体である。
+実際、第零商以下の部分には正のホモトピー群がない。
+$E_0$ の第二段は零なので、$\partial_T$ の像は
+\[
+ H^1 C_* \xrightarrow{\partial_1} H^2 S_1=I
+\]
+の像に含まれる。逆に $k_i\eta_*$ は $\partial_T$ の像に入る。
+これは $TC$ 加群のファイバー列の連結射であることによる。
+これらの元は、式\eqref{eq:ams-tate-kummer-trace}により、
+符号を除き $\partial_1[d\log Q_i]$ である。
+
+$H^1 C_*$ を $B$ 上の閉一次形式で表し、指数零を除いた部分で
+$\partial_1$ が消えることを示す。
+$\sigma_Q(Q_i)=Q_i^p$ の引戻しは絶対 Frobenius $\varphi$ を表す。
+これは絶対 de Rham 模型の持上げの射に関する自然性による。
+一次形式で $\sigma_Q^*=pD$ と書くと、
+$D$ は対数微分の基底で係数の指数を $p$ 倍し、閉形式を閉形式に移す。
+任意の閉一次形式 $\alpha$ について
+\[
+ \partial_1[(D-1)\alpha]=0
+\]
+である。実際、$C_*/N^1=B_0$ より
+$[\alpha]$ は $H^1N^1$ に持ち上がる。
+その像に $\varphi_1-\mathrm{can}$ を施して $p$ 倍すると
+$(\varphi-p)[\alpha]$ となるから、$I$ の無捩れ性を使えばよい。
+$D$ 自体のコホモロジーへの降下は仮定していない。
+従って全座標非負の非零指数だけを持つ閉形式 $\omega$ は、
+$\alpha=\sum_{a\ge0}D^a\omega$ と取れば消える。
+この和は正の全次数について収束し、係数ごとに閉じている。
+
+負の座標のある指数だけを持つ閉形式 $\omega$ を考える。
+各非零指数 $v$ で $s(v)=\max\{s:v\in p^s M_X\}$ と置くと、
+閉性から係数は $v/p^{s(v)}$ の $\Z_p$ 倍である。
+実際、$v$ との外積が零であり、$v/p^{s(v)}$ は $p$ で原始的である。
+$s(v)\le m$ の部分は $p^m$ 倍すると完全形式になる。
+原始関数は各倍率を $p^{m-s(v)}$ 倍したものを係数とするので、
+法 $p^n$ ごとの支持の下界を保つ。
+従ってこの部分の $\partial_1$ は零である。
+一方、各 $n$ を固定すると、法 $p^n$ で残る指数の負の座標には
+共通の下界があり、その $s(v)$ にも上界がある。
+よって $m$ を十分大きくすれば残部は $p^n$ 倍の閉形式である。
+$I$ の分離性により $\partial_1[\omega]=0$ を得る。
+これで整係数の場合が従う。
+
+\paragraph{有限精度での連結射.}
+$\pi_0(TP/p^n)\to\pi_{-1}(TC/p^n)=U_0/p^n U_0$
+は全射である。実際、一変数 $\mathbf F_p[t]$ で
+$t^{p^n}$ は法 $p^n$ の閉関数なので
+定理\ref{thm:ams-tate-finite-image}の証明の一変数計算から
+$\pi_0(TP/p^n)$ の元を与える。
+$t\mapsto a\in B_0$ で移せば、その連結像の法 $p$ 還元は
+$\bar U_0$ で $[a^{p^n}]=[a]$ である。
+従って像は法 $p$ で全体を張り、余核は $p^n$ で消えるから零である。
+この全射に $k_i$ を掛け、
+系\ref{cor:ams-tate-kummer-generators}を使うと
+$I/p^n I$ の全てが連結像に入る。
+$E_{-1}$ が無捩れなので $\pi_0(TC/p^n)=E_0/p^n E_0$ であり、
+残る定数 $\Z/p^n$ は完全環 $R$ への制限で検出される。
+これで第二の核を得た。$TC^-$ の導来 $p$ 完備性と
+逆極限の短完全列から一次導来への単射も従う。
+
+最後に法 $p$ でも $TP/p$ の第零商以下には正のホモトピー群がなく、
+$TC/p$ の第二段の第零ホモトピー群は零である。
+従って第一商での連結射を使えばよく、
+命題\ref{prop:ams-tate-laurent}の連結射の計算から
+$\omega$ の表示を得る。
+\end{proof}
+
+$p=2$ でこれを $z=h_{ij}$ に用いると、
+式\eqref{eq:ams-tate-obstruction-forms}の $\omega_{ij}$ は
+$TP/2$ のループの第一商から計算できる。
+実際、$TC/2$ のファイバー表示において
+$h_{ij}$ の $TC^-/2$ での像に零への道を一つ選ぶと、
+比較のホモトピーと合わせてこのループを与える。
+道の変更による差は連結射で消える。
+特に、各有限精度での $TC^-$ の第零ホモトピー群への像だけでは
+定数成分も負の指数の成分も検出できない。
+整係数でこの像を指定すれば、$h_{ij}$ 自身が $I_*$ を法として決まり、
+二つの障害の非定数成分が決まる。

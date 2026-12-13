@@ -1,0 +1,133 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{二における対の障害の二成分}
+\label{subsec:ams-tate-obstruction-full}
+
+$p=2$ とする。
+\S\ref{subsec:ams-tate-coefficients}と\S\ref{subsec:ams-tate-second}の
+記号を用いる。$k=(k_i)_i$ は単元 $Q_i$ の trace の行である。
+$E_\bullet$ の中で $I=U_1$ とし、$\bar U_r=U_r/2U_r$ と置く。
+以下で $U_r$ に $k_i$ を掛けるときは左から掛けるものとする。
+特に $k_i^2=0$ である。実際、次数一の積は反可換で、
+$E_2$ は無捩れである。
+
+式\eqref{eq:ams-tate-second}を満たす基底に対し
+\[
+ h=G_X^{-1}(g-G_X)G_X^{-1},\qquad
+ \Delta_i(h)=h_{ii}\bmod 2I,\qquad
+ \Theta(h)=\sum_{i<j} k_i k_j h_{ij}\bmod 2U_3
+\]
+と置く。$g$ は積に $J_o$ を施して得られる中間の対である。
+$\Delta_i$ の対角は、交点行列で二つの添字を上げた後に取っている。
+
+\begin{theorem}[障害群の全体]\label{thm:ams-tate-obstruction-full}
+系\ref{cor:ams-tate-second-pairing}の障害群について、固定した基底で
+\begin{equation}\label{eq:ams-tate-obstruction-full}
+ \mathcal H^{\dagger=1}/(1+\dagger)\mathcal H
+   \ \xrightarrow{\ \sim\ }\ (\bar U_1)^{10}\oplus\bar U_3,
+ \qquad [H]\longmapsto
+   \bigl((\Delta_i(HG_X^{-1}))_i,\Theta(HG_X^{-1})\bigr)
+\end{equation}
+が成立する。従って $R$ 上の基底を保って二つの連結射と
+中間の対を同時に規格化できる必要十分条件は、
+$\Delta_i(h)$ と $\Theta(h)$ が全て零となることである。
+障害群の定数項の次元は $220$、
+式\eqref{eq:ams-tate-laurent-high}の各 $u\in\mathcal N$ の
+成分の次元は $174$ である。後者には同式の支持の下界を課す。
+\end{theorem}
+
+\begin{proof}
+右から $G_X^{-1}$ を掛けると $\dagger$ は転置に移る。
+従って左辺を
+\[
+ \mathcal L=\{A\in\operatorname{Mat}_{10}(I):A k^t=A^t k^t=0\},
+ \qquad
+ \{h\in\mathcal L:h=h^t\}/\{A+A^t:A\in\mathcal L\}
+\]
+の後者として扱う。$A+A^t$ では全ての対角が偶数であり、
+$\Theta$ も $k A k^t=0$ により消える。
+
+\paragraph{交代行列の像.}
+$\operatorname{Alt}_{10}(I)$ は対角零の歪対称行列とする。
+次の列が完全である。
+\begin{equation}\label{eq:ams-tate-alt}
+ \operatorname{Alt}_{10}(I)\xrightarrow{\ Z\mapsto Z k^t\ }
+ U_2^{10}\xrightarrow{\ z\mapsto k z\bmod 2\ }\bar U_3
+ \longrightarrow 0 .
+\end{equation}
+実際、合成は反可換性から零であり、最後の全射性は
+系\ref{cor:ams-tate-kummer-generators}による。
+最初の射の余核は $2$ で消える。
+これを見るため、その生成元を
+\[
+ [i,j,l;\eta]=e_i k_j k_l\eta,\qquad
+ 1\le i,j,l\le10,\quad\eta\in U_0
+\]
+と書く。ここで $e_i$ は座標列である。
+隣り合う二添字の交換は、前二者では符号を保ち、後二者では符号を変える。
+前者は $(i,j)$ 成分に $k_l\eta$ を置いた交代行列の像による。
+一番目と三番目を交換する二通りの三回の隣接交換で符号が反対となる。
+
+従って法二で計算すればよい。
+式\eqref{eq:ams-tate-laurent-high}の各成分について
+$W=\bar V$ または $W=\bar V/\mathbf F_2\bar u$ とし、
+$\rho:\bar V\to W$ を射影とする。
+最初の射の余核は $\bar V\otimes\bigwedge^2 W$ を
+\[
+ x\otimes(\rho(y)\wedge z)-y\otimes(\rho(x)\wedge z)
+ \quad (x,y\in\bar V,\ z\in W)
+\]
+で割ったものである。$x\in\ker\rho$ の項は消え、
+残る三因子では任意の互換が可能で、
+同じ二因子があれば最後の二因子に移して零にできる。
+従って外積でちょうど $\bigwedge^3 W$ となる。
+原像は各成分で選び、零成分では零を選べば同じ支持条件を満たす。
+これで式\eqref{eq:ams-tate-alt}を得た。
+
+\paragraph{単射性.}
+全ての $\Delta_i(h)$ が零なら、
+$A_0$ を上三角で $A_0+A_0^t=h$ と取れる。
+対角は $h_{ii}/2$ とする。
+$z=A_0 k^t$ に対し $kz\bmod 2=\Theta(h)$ である。
+従って $\Theta(h)=0$ なら式\eqref{eq:ams-tate-alt}により
+$Z k^t=z$ となる交代行列 $Z$ がある。
+$A=A_0-Z$ とすれば $A k^t=0$ であり、
+$A^t k^t=(h-A)k^t=0$ も成立する。
+よって $h=A+A^t$ は指定した基底変更で除ける。
+
+\paragraph{全射性と代表元.}
+行列単位を $P_{ij}$ とし、$i,l$ および $i<j<l$ に対し
+次の二種類の対称行列を作る。$\eta\in U_0$ を任意とする。
+\begin{align}
+ D_{il}(\eta)
+ &=P_{ii}k_l\eta+
+    \begin{cases}
+      (P_{il}+P_{li})k_i\eta & (i\ne l),\\
+      0 & (i=l),
+    \end{cases}\label{eq:ams-tate-obstruction-D}\\
+ C_{ijl}(\eta)
+ &= (P_{ij}+P_{ji})k_l\eta
+      +(P_{jl}+P_{lj})k_i\eta+(P_{li}+P_{il})k_j\eta .
+      \label{eq:ams-tate-obstruction-C}
+\end{align}
+どちらも $k_i^2=0$ と反可換性より $\mathcal L$ に入る。
+前者の像は第 $i$ 対角にだけ $k_l\eta$ を持ち、
+後者の像は最後の成分にだけ $k_i k_j k_l\eta$ を持つ。
+後者では三項が法二で一項になる。
+再び系\ref{cor:ams-tate-kummer-generators}を使えば全射性が従う。
+最後に次元は $10\cdot10+\binom{10}{3}=220$ と
+$10\cdot9+\binom93=174$ である。
+\end{proof}
+
+式\eqref{eq:ams-tate-obstruction-full}の右辺の計算には
+一形式と三形式だけを使える。
+実際、$h_{ij}$ の法二を式\eqref{eq:ams-tate-cartier-map}の余核で
+一次形式 $\omega_{ij}$ によって表せば、
+$\Delta_i$ と $\Theta$ の代表はそれぞれ
+\begin{equation}\label{eq:ams-tate-obstruction-forms}
+ \omega_{ii},\qquad
+ \sum_{i<j}d\log Q_i\wedge d\log Q_j\wedge\omega_{ij}
+\end{equation}
+である。これらについて定数係数と、
+$u\in\mathcal N$ ごとに $2^a u$ の係数の和を
+$\bar u$ で割った空間の外冪に移したものを取ればよい。
+これは障害群の全座標であり、本例の $h$ の数値を指定したものではない。

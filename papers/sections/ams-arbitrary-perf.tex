@@ -1,0 +1,131 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{任意の係数環と二つの幾何的な完全圏}
+\label{subsec:ams-arbitrary-perf}
+
+\S\ref{subsec:ams-marked-arbitrary}では、普遍局所化の随伴を移して
+標識付き射を復元した。ここでは移した圏と実際の重み付きスタック、
+さらに実際の境界解消の完全圏を直接比較する。
+$\Lambda=\Z[c_\alpha]$ は全二十一係数の普遍環とする。
+
+\begin{theorem}[非平坦な基底変更と幾何的な窓]\label{thm:ams-arbitrary-perf}
+任意の可換 $\Lambda$ 代数 $D$ について
+\[
+ \Perf\mathcal C(W_D)
+   \ \simeq\ \Perf\mathcal X_{W_D}
+   \ \xrightarrow[\ \sim\ ]{\Psi_D}\ \Perf Y_{W_D}
+\]
+という $D$ 線型の Morita 同値がある。
+ここで $\mathcal X_{W_D}$ は $D$ 上で作った重み付き商スタック、
+$Y_{W_D}$ は三つの境界切断だけを解消したスキームである。
+この比較は任意の係数環の変更と両立し、第一の同値の下で
+補題\ref{lem:ams-arbitrary-localization}の $L_n$ は
+$\mathcal O_{\mathcal X_{W_D}}(n)$ となる。
+$\Psi_D$ は構造層とその原始積分を保つ。
+全係数側の原始 right CY 類、さらに $F_{504}$ を可逆とするときは
+定理\ref{thm:boundary-smooth-left-cy}の原始 left 類もこの比較で対応する。
+\end{theorem}
+\begin{proof}
+$\mathcal Z=\mathcal X_{W_\Lambda},Y_{W_\Lambda}$ のそれぞれについて
+$g:\mathcal Z_D\to\mathcal Z$ を射影とする。
+導来引戻しにより、射
+\[
+  \bigl(\Perf\mathcal Z\otimes_\Lambda^{\mathrm L}D\bigr)^{\mathrm{perf}}
+                \longrightarrow \Perf\mathcal Z_D
+\]
+がある。上添字は有限錐、シフト、直和因子による閉包を表す。
+この射が同値であることを示す。
+
+まず重み付きスタックでは、任意の係数環で
+補題\ref{lem:ams-projective-line-generation}の生成の議論が成立する。
+詳しくは、四つの標準開部分の各交叉はアフィンの $\mathbf G_m$ 商であり、
+準連接層の切断は次数零の直和因子を取る完全関手である。
+従って準コンパクト準分離なこのスタックは有限コホモロジー次元を持ち、
+\cite[Lemma~4.4, Remark~4.6]{HallRydhPerfect}から
+$\mathrm D_{\mathrm{qc}}$ のコンパクト対象は完全対象に等しい。
+全捻りからの全次数の Hom が零ならば、
+次数付けを与えるトーラスの torsor に引き戻した対象の
+導来大域切断が零となる。
+実際、このアフィン射の構造層の順像は全捻りの直和であり、
+射影公式と直和との可換性を使える。
+torsor の全空間は準アフィンなので、導来順像の保守性
+\cite[Corollaries~2.8, 4.12]{HallRydhPerfect}と忠実平坦性から
+元の対象も零である。
+従って全捻りはコンパクト生成系であり、四座標の Koszul 複体で
+$1,\ldots,42$ の捻りまで減らせる。
+
+この生成系の間の導来 Hom は
+補題\ref{lem:ams-projective-cech-duality}の有限 \v{C}ech 複体で計算できる。
+各項は $\Lambda$ 平坦な斉次局所化の次数成分なので、
+$D$ との導来テンソル積が $\mathcal Z_D$ 上の同じ複体になる。
+特にこれは合成と可換な自然な比較写像の擬同型性を示す。
+有限錐と直和因子に移って完全忠実性を得る。
+生成系自体が引戻しなので本質的全射性も従う。
+
+次にスキームの場合、命題\ref{prop:ams-universal-boundary-resolution}により
+$\mathcal Z$ は $\Lambda$ 上固有平坦かつ有限表示である。
+従って任意の完全対象 $P,Q$ に対し
+\[
+  \mathrm R\Gamma(\mathcal Z,P^\vee\otimes^{\mathrm L}Q)
+                 \otimes^{\mathrm L}_\Lambda D
+  \xrightarrow{\ \sim\ }
+  \mathrm R\Gamma(\mathcal Z_D,
+         (\mathrm Lg^*P)^\vee\otimes^{\mathrm L}\mathrm Lg^*Q)
+\]
+である\cite[Tag~0B91]{Stacks}。
+これで完全忠実性を得る。$\mathcal Z$ の完全対象は
+$\mathrm D_{\mathrm{qc}}(\mathcal Z)$ をコンパクト生成する
+\cite[Tags~09IS, 09M1, 0GEF]{Stacks}。
+$g$ はアフィンなので、引き戻した生成系の右直交に属する対象 $B$ は
+随伴によって $\mathrm Rg_* B=0$、従って $B=0$ を満たす。
+引き戻した生成系も完全であり、$\mathcal Z_D$ も準コンパクト準分離なので、
+この生成系の厚い閉包は $\Perf\mathcal Z_D$ に等しい。
+
+従って定理\ref{thm:ams-relative-perfect-window}と
+定理\ref{thm:ams-boundary-resolution-morita}を
+$\Lambda$ で用いて導来基底変更し、
+補題\ref{lem:marked-degreewise-polynomial-transfer}を使えば
+表示した二つの同値を得る。いずれの比較も導来引戻しから来るので
+基底変更の合成と両立する。特に構造層とその自己 Hom の同定も移る。
+この証明には、特異なファイバーを持つ積上で同値の核が
+完全複体となることや、非 Noether 環上で有界連接導来圏を用いる
+特異圏の構成は要らない。
+
+普遍環上の系\ref{cor:ams-mckay-cyclic-preservation}の比較を移す。
+命題\ref{prop:ams-arbitrary-arrows}の証明により
+Hochschild 複体は次数二以下で最高次は基底変更と可換である。
+したがって構造層の $H^2$ の生成元に一を与えるという条件が、
+移した right 類を各圏で一意に決める。
+これは原始積分による通常の完全対象のトレースとも一致する。
+実際、自己 Hom の評価から構造層に値を取るトレースと原始積分は
+導来引戻しと両立し、普遍環の構造層で規格化されている。
+平滑な部分では $\Lambda[1/F_{504}]$ 上の left 類を移す。
+下端の基底変更には、コホモロジー全体の局所自由性の代わりに
+次の計算を使う。
+相対対角の正則埋込みは基底変更後も滑らかな曲面の対角である。
+補題\ref{lem:ams-smooth-surface-hh-edges}の相対 Koszul 計算で
+対角の導来自己交叉の層コホモロジーは次数 $-2,-1,0$ の外では零、
+下端は相対最高次形式である。この計算と完全複体の導来順像を
+基底変更できるから、移した Hochschild 複体も次数 $-2$ 以上で、
+下端は $H^0(Y_{W_D},\omega_{Y_{W_D}/D})$ である。
+普遍類はそこに原始二形式を与える。
+補題\ref{lem:ams-bottom-circle-lift}より持上げは一意であり、
+非退化性と right 類との一致も普遍環上の同型を移せば従う。
+ここでも円周のホモトピー固定点複体全体の基底変更は主張していない。
+\end{proof}
+
+\begin{remark}[局所化の確認]
+この比較を使うと、補題\ref{lem:ams-arbitrary-localization}で
+移した $q_D$ は実際の次数付き加群の層化と同定できる。
+両関手は直和を保ち、自由生成対象 $R_D(n)$ 上では
+$\mathcal O(n)$ と斉次元による乗法を与える。
+実際、層化は標準開部分上で斉次局所化により計算できる。
+これらの値の間の負次数 Hom は零なので、
+補題\ref{lem:marked-negative-hom-coherence}と
+\cite[Theorem~7.2(1)]{ToenMorita}により比較は一意に延びる。
+また層化は斉次環のスペクトルの商からの準コンパクト開制限であり、
+その右随伴の完全忠実性は開埋込みの局所化から直接確認できる。
+ここでアフィン側の導来圏を次数付き加群の導来圏と同定するには、
+全自由捻りを使えばよい。これらは商上でコンパクトであり、
+上と同じ torsor の議論で生成し、導来 Hom は
+次数零に集中して所定の斉次成分となる。
+\end{remark}

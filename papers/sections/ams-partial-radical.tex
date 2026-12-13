@@ -1,0 +1,172 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{一部の根基類を指定した交叉の接錐と特異部分}
+\label{subsec:ams-partial-radical}
+
+定理\ref{thm:ams-six-modules}の記号を使う。
+$k$は代数閉体、$s=\sigma$、$r=6-s$とし、標識付きの完備局所環で
+$D/pN$の上で独立な$n$類$\lambda_i\in D$を指定する。ここで
+$1\le n\le\min(2s,6)$とする。
+$K_n=(b_{\lambda_1},\ldots,b_{\lambda_n})$、
+$B_n=R/K_n$と書く。$\mathfrak j_n$はこの交叉のJacobiイデアル、
+すなわち正則パラメータに関する$n$行の微分行列の最大小行列式が
+$B_n$で生成するイデアルとする。偏微分は連続なものを使う。
+
+\begin{theorem}[部分交叉から見たArtin層]\label{thm:ams-partial-radical}
+$B_n$は余次元$n$の完全交叉で、$n<s$なら正則である。
+$n\ge s$では$d=n-s+1$とし、定理\ref{thm:ams-height-local}の座標で
+\[
+ q_0=Q(Y),\qquad q_j=B(Y,\phi^jY)\quad(1\le j\le r)
+\]
+と置く。接錐の座標環とHilbert--Samuel重複度は
+\[
+ \operatorname{gr} B_n\simeq
+ k[z_1,\ldots,z_{s-1},Y_1,\ldots,Y_{2r}]/(q_0,\ldots,q_{d-1}),
+ \qquad e(B_n)=2\prod_{j=1}^{d-1}(1+p^j).
+\]
+さらに$Y$を下の証明のように$B_n$へ持ち上げれば、
+$\mathfrak j_n$は列$Y,\phi Y,\ldots,\phi^{d-1}Y$の
+大きさ$d$の小行列式で生成される。
+$s\le n\le5$では特異部分の台は$\mathcal A_n$の台に等しく、
+$\Sigma$上で次のイデアルの等式が成り立つ。
+\[
+              I(\mathcal A_n\subset\Sigma)
+                    =(\mathfrak j_n\mathcal O_\Sigma)^{[p]} .
+\]
+$n\le5$の交叉は被約であり、$n\le4$では正規でもある。
+$s\le n\le5$のとき、特異部分の各既約成分の生成点での交叉の完備局所環は、
+その剰余体$K$上で
+\[
+          K[[v_1,\ldots,v_{12-2n}]]/
+             \left(\sum_{i=1}^{6-n} v_{2i-1}v_{2i}\right)
+\]
+に同型である。特に$n=5$ならこの完備化は二枝を持つ。
+\end{theorem}
+
+\begin{proof}
+定理\ref{thm:ams-six-modules}の証明にある$g_j$は最初の$j$個で
+$I_j$を生成する。これを、最初の$s-1$個が正則パラメータで
+以後が$q_0,\ldots,q_r$となる生成系に移す。
+実際、$R/I_{s-1}$の$z,Y$を$R$に任意に持ち上げ、
+同じ多項式で$q_j$を定めればよい。両生成系の変換は下三角で、
+対角成分は単元である。各$b_{\lambda_i}$の新しい生成系による
+表示を行に並べると、先頭$n$列は可逆である。
+これは$ I/\mathfrak m I$で各行が非零定数倍のMoore行であったことと
+下三角性から従う。そこで先頭$n$列を単位行列にする。
+$n<s$では正則性が従う。$n\ge s$なら最初の$s-1$変数を消去して
+\begin{equation}\label{eq:ams-radical-tail}
+ B_n=k[[z,Y]]/(h_0,\ldots,h_{d-1}),\qquad
+ h_i=q_i+\sum_{j=d}^{r} c_{ij}(z,Y)q_j
+\end{equation}
+を得る。これが$Y$の持上げを定める。
+各初項は$q_i$であり、これらは同定理と
+定理\ref{thm:ams-height-local}から斉次正則列の先頭部分である。
+従って順に商を取る際、各段で掛け算に対して位数が加法的となり、
+随伴次数環でも初項で商を取ればよい。これで接錐と重複度を得る。
+
+\paragraph{高次の項と小行列式.}
+$B_n$で最初の$a$列$Y,\phi Y,\ldots,\phi^{a-1}Y$の
+大きさ$a$の小行列式のイデアルを$J_a$とし、$J_0=B_n$とする。
+任意の$a$列を使った大きさ$a$の小行列式も$J_a$に入る。
+実際、選んだ$a$個の成分を独立変数とした多項式環で、
+行列式はそれらの任意の非零な$\mathbf F_p$線型結合で割れる。
+最初の$a$列の行列式は零多項式ではなく、
+次数からこれらの因子を比例を除いて一度ずつ取った積の定数倍である。
+従って最初の$a$列以外の選択では商は正次数となる。
+
+$\mathfrak n$を$B_n$の極大イデアルとすると
+\begin{equation}\label{eq:ams-radical-minors}
+         q_jJ_a\subset\mathfrak n J_{a+1}
+                     \qquad(j\ge d,\ 0\le a<d)
+\end{equation}
+が成立する。ただし$j\le r$の範囲で使う。
+$a=0$は明らかなので、最初の$a$列の小行列式$D_a$を取る。
+選んだ行にもう一行を加え、列$\phi^jY$を付けて展開すると
+\[
+ D_a\phi^jY\equiv
+ D_a\sum_{l=0}^{a-1} e_l\phi^lY\pmod{J_{a+1}},\qquad
+ e_l\in\mathfrak n
+\]
+を得る。係数は選んだ$a$行だけで決まる列の置換による
+行列式の商であり、多項式環で先に割ってある。
+$Y$と対を取ると、右辺に現れる$q_l$（$l=0$では$2q_0$）は
+式\eqref{eq:ams-radical-tail}で全て後続の$q_j$の結合に書ける。
+従って固定した$D_a$について$(D_a q_j)_{j=d}^r$は
+$\mathfrak n J_{a+1}$を法として極大イデアルに成分を持つ行列を
+自分自身に掛けたものと等しい。これで包含が従う。
+
+消去と生成系の変換の後もJacobiイデアルは変わらない。
+$Y$方向の微分を$B$でベクトルに戻すと、$dq_i$は$\phi^iY$に対応する。
+$dh_i$の小行列式を展開する。
+$dc_{ij}$を含まず後続の列を使う項は先の整除性から
+$\mathfrak n J_d$に入る。$dc_{ij}$を$t>0$回使った項には
+$d-t$列の小行列式と後続の$q_j$の$t$個の積が現れる。
+これは式\eqref{eq:ams-radical-minors}の反復で
+$\mathfrak n^tJ_d$に入る。従って$\mathfrak j_n\subset J_d$で、
+$\mathfrak n J_d$を法として全生成元が得られる。中山の補題から
+$\mathfrak j_n=J_d$である。
+
+\paragraph{台とFitting構造.}
+$d\le r$とする。$J_d$を含む素点の剰余体では最初の$d$列は従属で、
+最初の従属関係を反復すると全ての列は最初の$d-1$列の張る空間に入る。
+さらにこの素点は全ての$q_j$を含む。
+実際、$J_d$の消滅から$Y$の成分は$\mathbf F_p$上で高々$d-1$個の
+成分で張られる。その基底となる成分で先の列の置換の公式を使えば、
+後続の列は最初の$d-1$列の極大イデアル係数の結合となる
+（零のときは自明）。再び式\eqref{eq:ams-radical-tail}を使えばよい。
+従って特異部分の台は$\Sigma$に含まれる。
+一方、$\Sigma$上で全ての$d$次小行列式の生成するイデアルは
+最初の$d$列だけで生成される。定理\ref{thm:ams-artin-fitting}の証明から
+その$p$乗による表示と台の主張を得る。
+
+ここで完備局所環の任意の素点でJacobi判定を使えることを確かめる。
+$L=k[[x_1,\ldots,x_m]]$では$k$が完全体だから、
+指数が各々$p$未満の単項式を$L^p$上の基底とし、
+$\Omega^1_{L/k}$は$dx_i$を基底とする。
+素点$\mathfrak p$で$e=\dim L/\mathfrak p$とすると、
+剰余体$K$は$e$変数冪級数環の分数体の有限拡大である。
+実際、商のパラメータ系の生成する冪級数環上で、
+パラメータを零にした商の基底の持上げが完備性から有限生成系となり、
+冪級数環の写像は次元から単射である。
+従って$[K:K^p]=p^e$で、$\dim_K\Omega^1_{K/k}=e$
+\cite[Tag~07P2]{Stacks}となる。
+余接完全列で$\mathfrak p L_{\mathfrak p}/\mathfrak p^2 L_{\mathfrak p}$
+から$\Omega^1_{L/k}\otimes K$への写像は次元から単射である。
+よって局所化での正則パラメータへの延長を偏微分で判定できる。
+
+特異部分の次元は$n-1$なので交叉内の余次元は$11-2n$である。
+完全交叉のCohen--Macaulay性から、$n\le5$で被約、
+$n\le4$では正規となる\cite[Tags~031R, 031S]{Stacks}。
+
+\paragraph{生成点での横断方向.}
+定理\ref{thm:ams-artin-fitting}により、特異部分の被約成分は
+次元$a=d-1$の有理全等方空間$W$に対する$Y\in W$である。
+有理な補空間を選び$Y=u+v$、$u\in W$と書く。
+この成分の生成点で局所化して完備化すれば、周囲の環は
+$K[[v]]$、$K=\operatorname{Frac} k[[z,u]]$となる。
+実際、$(v)$の各冪で先に割ればよい。
+$j\ge1$では$q_j\equiv B(v,\phi^ju)\bmod(v)^p$である。
+式\eqref{eq:ams-radical-tail}の$h_1,\ldots,h_a$の線型部は
+$B(v,W)$の全体を張る。
+実際、$\phi u,\ldots,\phi^au$は$W$の$K$上の基底である。
+後続の列をこの基底で表した係数は、先の行列式の整除性を
+$u$の各成分の$p$乗に使えば$k[[z,u]]$の極大イデアルに入る。
+従って補正後も可逆である。
+これら$a$式で変数を消すと、同じ可逆性から
+$B(v,W)$は$(v)^p$に入る。残る$h_0$の二次項は
+$W^\perp/W$上の$Q$であり、次元$2r-2a=12-2n$の非退化形式である。
+この形式は代数閉体$k$の上で分裂する。
+偏微分が一次式の全体を張るので、三次以上の各斉次項を
+その一次式の結合に書き、変数に一つ低い次数の補正を加えて順次消せる。
+極限で表示の完備局所形を得る。
+\end{proof}
+
+例えば定理\ref{thm:ams-mf-jets}の六行から任意に$n$行を選び、
+同時に行列を持ち上げる部分を取る。
+標数三で$s=3$なので、$n=1,\ldots,6$に対し重複度は順に
+$1,1,2,8,80,2240$である。$n=3,4,5$のとき、
+特異部分の被約成分の個数は定理\ref{thm:ams-artin-fitting}で
+$T=0$とすれば順に$1,112,280$である。
+\texttt{verify\_e12\_mf\_signed.py}は六次元の非分裂形式に対して
+行簡約した基底からこれらの個数を数え、上で使った
+小行列式の整除性もこの例で直接検査する。
+二十一係数では自由変数十一個を加える。

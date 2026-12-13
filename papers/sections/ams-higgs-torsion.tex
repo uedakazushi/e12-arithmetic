@@ -1,0 +1,173 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{三重テンソルの二捩れを検出する線型代数}
+\label{subsec:ams-higgs-torsion}
+
+系\ref{cor:ams-absolute-cup-class}の障害を $u=0$ で測る。
+次の二小節で示すのは、変形方向を全て残すと、標数二の
+通常点でこの障害が実際に消えないことである。
+
+$R$ は完全な標数二の体 $k$ の Witt 環とする。
+階数十の自由加群 $W$ に完全対称双線型形式 $q$ を与える。
+$L=Re\oplus W\oplus Rf$ の各部分に順に段数 $2,1,0$ を付ける。
+$e,f$ は双曲平面の基底で、対は一、$W$ に直交する。
+有限自由な $P$ から $W$ への全射を固定する。$x\in P$ の像も $x$ と書き、
+\[
+      N_x e=x,\qquad N_x w=-q(x,w)f,\qquad N_x f=0
+\]
+とする。これらは対に関して歪で互いに可換である。
+$L^{\otimes3}$ 上では三因子への作用の和を取る。
+三巡回置換の群を $C_3$、第一、第二因子の互換を $\tau$ とし、
+\[
+   K^r=\bigwedge{}^r P^\vee\otimes
+             \bigl((L^{\otimes3})_{4-r}\bigr)^{C_3},
+   \qquad d=\sum_i p_i^\vee\wedge N_{p_i}
+\]
+と置く。$p_i$ は $P$ の基底、添字 $4-r$ は段数の和である。
+以下、$[u,v,w]$ は $u\otimes v\otimes w$ の三巡回和である。
+
+\begin{theorem}\label{thm:ams-higgs-torsion}
+$H^2(K)[2]$ は $k$ 上一次元であり、$H^2(K/2)$ に単射で写る。
+$E\in K^2$ が閉じていて
+\begin{equation}\label{eq:ams-norm-obstruction}
+    2E=dh,\qquad (1-\tau)E=dz,\qquad
+                  (1+\tau)z=dy
+\end{equation}
+ならば、後述するこの一次元の座標で $[E]$ は
+$y$ の $e\otimes e\otimes f$ 係数の法二への還元である。
+\end{theorem}
+
+\begin{proof}
+\emph{零次と一次の座標.}
+$K^0$ は $[e,e,f]$ と $[e,u,v]$（$u,v\in W$）で、
+$R\oplus(W\otimes W)$ と同一視される。
+$d:K^0\to K^1$ は法二でも単射である。
+実際、$W^{\otimes3}$ 成分を取ると後者のテンソルに $x$ を付けた巡回和になる。
+基底の各二文字に対して別の第三の文字を $x$ に取れば全ての係数が分かる。
+さらに $d[e,e,f](x)=[e,f,x]+[e,x,f]$ である。
+従って整数上でも単射で像は飽和している。
+
+$K^1$ の元を
+\[
+  h(i)=A_i+[e,f,B_i]+[e,C_i,f],\qquad A_i\in(W^{\otimes3})^{C_3}
+\]
+と書く。$P\to W$ の分裂を取り、まず $i\in W$ とする。
+$B,C$ を $W$ の自己準同型とみる。
+$d[e,u,v]$ による $B_i,C_i$ の変化は
+$-q(i,u)v,-q(i,v)u$ である。従って境界を引いて $B=0$ にできる。
+残った $C$ の値は $T=C-B^*$ で、星は $q$ による随伴である。
+$T$ は $d[e,e,f]$ でも変化しない。
+
+この規格化の下で $dh=0$ を書く。
+$A(i,j,a,l)$ を $A_i$ と $j\otimes l\otimes a$ の対とする。
+$e,f,f$ 型の成分から $t(i,a)=q(Ti,a)$ は対称である。
+$W,W,f$ の順の成分から
+\begin{equation}\label{eq:ams-higgs-index}
+ A(i,j,a,l)-A(j,i,a,l)
+       =q(j,l)t(i,a)-q(i,l)t(j,a).
+\end{equation}
+実際 $N_j h(i)$ のこの成分は
+$-A_i$ の第三因子を $j$ と縮約したものと $j\otimes Ti$ との和である。
+これら二条件で $W$ 上の閉性に十分である。
+また $i\in\ker(P\to W)$ では $N_j h(i)=0$ が全ての $j$ で成り立つ。
+この場合は規格化の前から $h(i)=0$ である。
+実際、上と同じ成分から
+\[
+ A_i(u,v,w)=q(B_i,u)q(v,w)+q(u,w)q(C_i,v)
+\]
+となる。左辺はここでは通常の順での評価である。
+巡回させ、$u$ に直交する $v,w$ で $q(v,w)=1$ とすれば $B_i$ の
+$u$ との対が零となる。$u$ が基底を走れば十分であり、
+完全対の階数からこの選択ができる。同様に $C_i=0$ も得る。
+この議論は $R,k,R/4$ のいずれでも成り立つ。
+
+\emph{法二の閉一形式.}
+この段落では $k$ 上で計算する。
+$A$ の後ろ三変数は巡回不変である。式\eqref{eq:ams-higgs-index}を
+次の道で足す。四文字は変数の並びで、各段では後ろ三文字を巡回させて
+第一、第二文字を交換し、必要ならまた後ろを巡回させる。
+\[
+   abcd\longrightarrow bacd\longrightarrow cabd
+              \longrightarrow dabc\longrightarrow abcd .
+\]
+すると
+\[
+ q(a,d)t(b,c)+q(b,c)t(a,d)+q(a,b)t(c,d)+q(c,d)t(a,b)=0 .
+\]
+任意の $a,b$ に対し、その両者に直交する $c,d$ を $q(c,d)=1$ と
+取れるので $t(a,b)=q(a,b)t(c,d)$ である。
+固定した一対にも直交するよう選べることから、ある共通の
+$\lambda\in k$ について $T=\lambda\,\mathrm{id}$ である。
+実際、四ベクトルの直交補は次元六以上で、全等方ではあり得ない。
+また上の道の第四の並びを $abdc$ に替えてそこで止めると、
+右辺の和は
+\[
+ q(a,b)t(c,d)+q(c,d)t(a,b)+q(a,c)t(b,d)+q(b,d)t(a,c)=0 .
+\]
+従って $A$ は後ろ三変数に関して対称である。特に
+\begin{equation}\label{eq:ams-higgs-transpose}
+             (1-\tau)h=d(\lambda[e,e,f])
+\end{equation}
+が規格化後の代表について成り立つ。
+
+$\lambda=0$ なら式\eqref{eq:ams-higgs-index}から $A$ は
+四変数について対称である。このテンソルは基底の文字の多重集合ごとに
+係数を持ち上げれば、整数上でも対称なまま持ち上がる。
+$B=C=0$ とすると閉一形式の持上げを得る。
+逆に $\lambda=1$ の解も法二で作れる。
+四つの基底文字の各多重集合で一文字を基準にし、それが先頭なら
+$A$ の値を零とする。他の先頭に対しては、基準の文字との交換に
+式\eqref{eq:ams-higgs-index}の右辺を使う。この右辺は残る二文字に関して対称で、
+同じ二文字の交換では零、三つの先頭候補の間で差を足すと零となる。
+最後の等式は $q(j,l)q(i,a)+q(i,l)q(j,a)$ の二つの項が
+それぞれもう一度現れることから分かる。従って重複を許して定義できる。
+
+\emph{法四と標数零.}
+規格化した閉一形式 $h$ について
+$h-\tau h$ は三因子の交代テンソルである。
+実際、巡回不変な元のうち同じ文字を二つ以上含む軌道は
+差で消え、異なる文字の軌道は符号付きの交代和になる。
+交代和による包含で書くと、その値は
+$\alpha_i+e\wedge Ti\wedge f$、$\alpha_i\in\bigwedge^3 W$ である。
+$N_j$ を施し $W,W,f$ 成分を取ると、
+$\alpha_i$ の第三因子の負の縮約と $j\wedge Ti$ との和が
+$i,j$ に関して対称となる。
+$i,j$ を続けて入れると交代部分は消え、残る条件は
+\begin{equation}\label{eq:ams-higgs-four}
+       q(i,i)t(j,j)+q(j,j)t(i,i)-2q(i,j)t(i,j)=0 .
+\end{equation}
+
+法二で自己対が零の部分は余次元一以下であり、
+その中に相互の対が一の $i,j$ がある。実際、完全体上で自己対は
+線型形式の平方である。これらを法四に持ち上げる。
+$t\bmod 2=\lambda q$ なら式\eqref{eq:ams-higgs-four}の前二項は
+法四で零なので $\lambda=0$ が必要となる。
+従って法二の閉一形式の整数持上げと法四での閉じた持上げは
+ともに $\lambda=0$ と同値である。境界の持上げには制約がない。
+
+これで、連結射 $H^1(K/2)\to H^2(K)[2]$ の像を $\lambda$ で同定できる。
+もし像の元 $[dh/2]$ が法二で零なら、ある $b\in K^1$ について
+$dh/2\equiv db\bmod2$ なので $h-2b$ は法四の閉じた持上げとなる。
+従ってこの二捩れ部分は法二でも検出される。
+
+標数零では、$q$ を直交基底で対角化して
+式\eqref{eq:ams-higgs-four}を異なる二基底元で使うと、
+各対角比 $t(i,i)/q(i,i)$ の二つずつの和が零である。
+三つずつ取れば全比が零、さらに基底元の和と第三の基底元で
+非対角成分も零となる。よって $T=0$、
+規格化後の $A$ は四変数について対称となる。
+特に標数零で $H^1(K)$ の反不変部分は零である。
+
+\emph{二段のホモトピーの評価.}
+式\eqref{eq:ams-norm-obstruction}の下で
+\[
+             2z-(1-\tau)h-dy
+\]
+は閉じた反不変元である。実際 $d(y-\tau y)=0$ より $y=\tau y$ である。
+標数零での消滅と最初に示した飽和性から、この元は整数上で $dg$、
+かつ $g=-\tau g$ である。従って法二で $(1-\tau)h=d(y+g)$ を得る。
+$h$ の規格化による $y+g$ の変更は $1-\tau$ の像なので
+$e\otimes e\otimes f$ の係数に影響しない。
+$g$ のこの係数も整数上の反不変性から零である。
+式\eqref{eq:ams-higgs-transpose}と法二での $d$ の単射性により、
+この係数がちょうど $\lambda$ である。
+\end{proof}

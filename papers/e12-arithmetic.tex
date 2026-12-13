@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.48}
+\author{}\date{2026年12月13日\quad v0.49}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -95,6 +95,9 @@ Greene--Plesserの閉変形座標とWeierstrass係数をresidueを保って明�
 全係数族での標構付き Hasse 不変量に必要な最大入力数を決定する。
 標数二と三では四入力と六入力までの演算から直接計算し、
 必要な球面の最小数がそれぞれ四と六であることを示す。
+さらに、標数二の全変形方向を含む Hodge 随伴次数では、
+絶対杯積の差はちょうど Hasse 係数で検出される。
+通常点で残るこの障害は整数上で位数二であり、相対的な整族同値とは両立する。
 命題\ref{prop:ams-one-quartic}では被覆と両立する場合の測定を簡約する。
 両端で同じ次数付き球面を使うとき、補助因子の変更と
 相対Kähler形式の局所Moser移送はこの条件を満たす。
@@ -186,6 +189,9 @@ $H_{30}$が豊富な$M$標識付きK3のモジュライ全体と、
 全整数上のNoether fppf siteで同値になる。
 普遍的な局所化の基底変更により、この古典的スタックの同値を
 非Noether基底を含む全スキームへ延長する。
+平滑性を外した場合にも、幾何学的ファイバーが整 Gorenstein、
+双対化層が自明、不正則数零という条件の下で、同じ豊富標識を持つ
+曲面のモジュライと全係数の圏のモジュライを同定する。
 幾何側の開性には、unimodularな格子標識の十個の独立な延長条件を用いる。
 豊富標識からquasi-ellipticをEuler数で除外し、Tateの局所正規形を
 基本線束の有限jetで大域化することで、全標数の幾何学的点の実現を証明する。
@@ -277,6 +283,8 @@ smallなHodge平坦座標との比較に必要な基礎論は
 内部節点の制御を\S\ref{subsec:ams-oc-neck}で具体化する。
 命題\ref{prop:ams-cap-maximum}は固定した長さ零の挿入で中央の cap を計算する。
 はめ込み模型からの向きの比較は別の入力である。
+命題\ref{prop:ams-flip-conic}では補助直線で安定化して二節の行列式を計算し、
+系\ref{cor:ams-flip-sign}では符号付きの混合比較の下で補正前の符号も決める。
 
 全方向の平坦性については\cite[\S5]{DTTGM}の周期巡回鎖での超接続と
 \cite[Remark~3.6]{AntieauGM}の一般論がある。
@@ -291,6 +299,20 @@ smallなHodge平坦座標との比較に必要な基礎論は
 絶対 de Rham の実際の杯積との二入力の差は原始部分に限られ、
 定理\ref{thm:ams-absolute-cup}により二で消える。
 系\ref{cor:ams-absolute-cup-class}ではこの差を原始三重テンソルの二形式に帰着する。
+
+\cite[Theorem~0.7]{VoisinK3Family}は複素 K3 族で基底を縮めた後の
+有理係数の乗法的分解を与える。本稿は全変形方向を残した絶対形式の
+整数係数での比較を扱う。定理\ref{thm:ams-higgs-torsion}と
+定理\ref{thm:ams-cup-hasse}では、Čech の積を交換する二段の
+ホモトピーと法四への持上げを結び、$u=0$ で差が消えることを
+標数二での非通常性で特徴付ける。
+この座標を決めるのは球面の四入力積の十二項である。
+系\ref{cor:ams-cup-two-directions}と系\ref{cor:ams-cup-change-unweighted}では
+対が一の二方向だけを残しても通常点で障害を検出し、
+比較の取り替えでも消せないことを示す。
+一方、滑らかなアフィン相対曲線基底では整数上、
+滑らかなアフィン相対曲面基底では二を逆転して、全入力の乗法的比較を得る
+（定理\ref{thm:ams-absolute-three}、系\ref{cor:ams-absolute-surface}）。
 
 \paragraph{整数係数の算術的実現.}
 \cite[\S\S5--7]{GSCyclic25}の鎖とホモトピーを出発点とし、
@@ -365,6 +387,9 @@ Todd類の平方根を整係数で仮定しない。
 二と三で必要な部分圏を分類する。
 定理\ref{thm:ams-mf-radical-character}では標数三の一例で
 根基類の持ち上げの一次障害を有限体の冪で記述する。
+定理\ref{thm:ams-mf-signed}はこの共通符号と三次までの係数を決める。
+定理\ref{thm:ams-partial-radical}は奇標数で部分交叉の接錐と
+Jacobi イデアルを扱う。
 定理\ref{thm:ams-height-jets}と命題\ref{prop:ams-height-examples}では
 高さによる層別化\cite{vdGK}について、鏡の開集合を越えて全素数で働く
 六係数の判定と微分公式を与え、標数二・三・五・七で高さ一から六までの
@@ -431,6 +456,9 @@ $TP,TC^-$ について全ての法 $p^n$ で求める。
 混標数への同じ分裂は仮定しない。
 定理\ref{thm:ams-tate-second}では二つの連結射を同じ基底で表し、
 定理\ref{thm:ams-tate-primitive-tc}では完全化前の原始 $TC$ の全次数を記述する。
+定理\ref{thm:ams-tate-obstruction-full}では二における対の障害群を求め、
+定理\ref{thm:ams-tate-etale-normalization}では有限エタール被覆上で
+二つの連結射と対を同時に規格化する。
 
 トーリック鏡の正実周期、$\Gamma$ 格子と消滅サイクル、熱帯的な体積漸近には
 \cite[Theorems~5.7, 6.9--6.10, \S6.6]{IritaniPeriods}、
@@ -506,6 +534,11 @@ Hochschild作用から標構と閉変数を同時に決める。
 \cite{BeckHaaseSottile,DuprazMonin}を用い、
 定理\ref{thm:ams-singleton-rays}は特別な変数を原始射線で有限判定し、
 定理\ref{thm:ams-singleton-limits}は一般の対数の傾きが零か一であることを示す。
+定理\ref{thm:ams-singleton-walls}では一度の線型切断で
+閉錐に分かれる対数に対し、\cite{BousquetFactors,HazewinkelWitt}の
+一変数の分解と有限 Fourier 和を使って最小整冪を判定する。
+定理\ref{thm:ams-line-blocks}では直線上で連続する列を持つ
+複数文字のブロックにも傾きの二分法を延ばす。
 
 補題\ref{lem:ams-gp-weierstrass-bridge}と
 系\ref{cor:ams-integral-modular-evaluation}は、閉変形座標の具体化を通じて
@@ -655,6 +688,9 @@ Tate算法・一般Weierstrass構成・極小正則模型の一意性は既知�
 全可換環上で標識を保つ射を復元する。これは個々の圏同値の近似を要しない。
 定理\ref{thm:ams-grid-fibres}では番号も CY 類も入力せず、
 幾何ファイバーの二項積から矩形の標識を取り戻す。
+定理\ref{thm:ams-arbitrary-perf}で実際の完全圏との比較を全基底に延ばす。
+定理\ref{thm:ams-singular-comparison}では全係数で十曲線の切断環から
+曲面と射を直接復元する。これは平滑部分でも Tate 算法から独立の証明である。
 別のchamberやnefにとどまる標識は含めない。
 strictly cyclicな整数最小模型、非切断のderived moduli、
 次数付きliftを指定しない継続の一意性、一般の結晶格子の降下と混標数基底でのcyclotomic Frobeniusの比較は未解決である。
@@ -3831,6 +3867,25 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-singleton-rays}
 \input{sections/ams-singleton-limits}
 \input{sections/ams-singleton-products}
+\input{sections/ams-arbitrary-perf}
+\input{sections/ams-singular-marked}
+\input{sections/ams-boundary-ring}
+\input{sections/ams-sign-stabilization}
+\input{sections/ams-higgs-torsion}
+\input{sections/ams-cup-hasse}
+\input{sections/ams-absolute-koszul}
+\input{sections/ams-absolute-three}
+\input{sections/ams-absolute-four}
+\input{sections/ams-absolute-counterexample}
+\input{sections/ams-mf-signed}
+\input{sections/ams-partial-radical}
+\input{sections/ams-tate-obstruction-full}
+\input{sections/ams-tate-etale-normalization}
+\input{sections/ams-tate-obstruction-fields}
+\input{sections/ams-tate-integral-kernel}
+\input{sections/ams-singleton-walls}
+\input{sections/ams-singleton-fibres}
+\input{sections/ams-line-blocks}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -17223,7 +17278,8 @@ arXiv:2511.01656v1 (2025).
 確認箇所：\S\S1.1--1.5, 2.5--2.9, 4.1--4.4, 4.6--4.8, 5.4--5.6,
 Definitions~1.4, 4.2--4.4, Lemmas~4.12--4.13, 4.17--4.18,
 Theorems~1.12--1.14, 5.8--5.10, (4), (7), (21), (28),
-Definition~2.10, Appendix~C.2, Lemma~C.3, Appendix~C.5.
+Definition~2.10, \S4.9 (26)--(30), Appendix~B, B.1, B.4, B.5, B.8,
+B.11(1), B.12, (46)--(47), Appendix~C.2, Lemmas~C.1, C.3, Appendix~C.5.
 
 \bibitem[Ant18]{AntieauCyclic}
 Benjamin Antieau,
@@ -17686,7 +17742,7 @@ Jack Hall and David Rydh,
 Compositio Mathematica \textbf{153} (2017), 2318--2367.
 \url{https://doi.org/10.1112/S0010437X17007394}.
 \url{https://arxiv.org/abs/1405.1887v3}.
-確認箇所：Lemma~4.4, Remark~4.6。有限\v{C}ech計算でconcentrated性を確認して用いる。
+確認箇所：Corollaries~2.8, 4.12, Lemma~4.4, Remark~4.6。有限\v{C}ech計算でconcentrated性を確認して用いる。
 
 \bibitem[BS15]{BurkeStevensonGraded}
 Jesse Burke and Greg Stevenson,
@@ -17836,7 +17892,8 @@ J. Differential Geom. \textbf{89} (2011), 271--367,
 \href{https://arxiv.org/abs/1012.3238v3}{arXiv:1012.3238v3}.
 確認箇所：Lemma~2.10, Corollary~2.11, Remark~4.7, \S4.7, Proposition~4.8,
 Definitions~5.2, 5.5--5.8, Propositions~5.1, 5.4--5.5, 5.10--5.11, 5.13,
-Corollary~5.2, Lemmas~5.8--5.9, Remarks~5.4--5.5.
+Corollary~5.2, Lemmas~5.8--5.9, Remarks~5.4--5.5,
+Definition~4.6, Remark~4.4, Propositions~4.3--4.4.
 
 \bibitem[Eb19]{EbelingBases}
 W. Ebeling, \emph{Distinguished bases and monodromy of complex hypersurface singularities},
@@ -17868,7 +17925,7 @@ Andrew J. Blumberg, David Gepner and Gon\c{c}alo Tabuada,
 Dustin Clausen, Akhil Mathew and Matthew Morrow,
 \emph{$K$-theory and topological cyclic homology of henselian pairs},
 \url{https://arxiv.org/abs/1803.10897v2}.
-参照箇所は Definition~2.24、(9)、Proposition~2.26 の証明、(12)、Corollary~6.9。
+参照箇所は Definition~2.24、(9)、Proposition~2.26 の証明、(12)、Lemma~4.28 の証明、Corollary~6.9。
 \bibitem[Xin04]{XinGessel}
 Guoce Xin,
 \emph{Counting lattice paths by Gessel pairs},
@@ -17892,5 +17949,29 @@ Matthew Dupraz and Leonid Monin,
 arXiv:2610.38674v1 (2026).
 \url{https://arxiv.org/abs/2610.38674v1}.
 確認箇所：Lemma~2.6。後退錐の端射線による分母。
+\bibitem[Voi11]{VoisinK3Family}
+Claire Voisin,
+\emph{Chow rings and decomposition theorems for families of K3 surfaces
+and Calabi--Yau hypersurfaces},
+\url{https://arxiv.org/abs/1102.1607v3}.
+確認箇所：(0.1), Theorem~0.7(i)--(iii) とその直後。
+\bibitem[MM26]{MedinaCup}
+Anibal M. Medina-Mardones,
+\emph{An axiomatic characterization of Steenrod's cup-$i$ products},
+\url{https://arxiv.org/abs/1810.06505v6}.
+確認箇所：\S\S1, 2.1, 9.1。法二での単体の演算と交換の式。
+\bibitem[BM01]{BousquetFactors}
+Mireille Bousquet-M\'elou,
+\emph{Walks on the slit plane: other approaches},
+arXiv:math/0104111v1 (2001).
+\url{https://arxiv.org/abs/math/0104111v1}.
+確認箇所：Lemma~11、Proposition~13(4)。一変数の指数による
+標準分解と多項式の因子の代数性。
+\bibitem[Haz08]{HazewinkelWitt}
+Michiel Hazewinkel,
+\emph{Witt vectors. Part~1},
+arXiv:0804.3888 (2008).
+\url{https://arxiv.org/abs/0804.3888}.
+確認箇所：\S17, (17.1)。整数係数の一変数の単元と necklace 座標。
 \end{thebibliography}
 \end{document}
