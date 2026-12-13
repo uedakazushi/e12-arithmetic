@@ -1,0 +1,281 @@
+% !TeX root = ../integral-orthogonal-forms.tex
+\paragraph{一般係数と判別式開集合.}
+本小節では一般Weierstrass係数環を
+\[
+ \begin{gathered}
+ A_W=\mathbf Z[a_{i,j}:i=1,2,3,4,6,\ 0\leq j\leq i],\\
+ A_i(x)=\sum_{j=0}^{i}a_{i,j}x^j\ (i=1,2,3,4),\qquad
+ A_6(x)=x^7+\sum_{j=0}^{6}a_{6,j}x^j.
+ \end{gathered}
+\]
+と書く。これは前節の二十一係数の環と同じ環である。
+方程式の符号は
+\[
+ W=z^2+A_1yz+A_3z-y^3-A_2y^2-A_4y-A_6
+\]
+に固定する。$G_W$は
+$x\mapsto x+\beta$、$y\mapsto y+r(x)$、
+$z\mapsto z+s(x)y+q(x)$
+（$\deg r\le2,\deg s\le1,\deg q\le3$）で生成される座標変換群であり、
+既出の群$G$と同じである。
+重み$(x,y,z)=(6,14,21)$のスケーリングを加えた群を
+$H_W=G_W\rtimes\mathbf G_m$とする。
+
+普遍楕円不変式を
+\[
+ \begin{gathered}
+ b_2=A_1^2+4A_2,\qquad b_4=A_1A_3+2A_4,\qquad
+ b_6=A_3^2+4A_6,\\
+ b_8=A_1^2A_6+4A_2A_6-A_1A_3A_4+A_2A_3^2-A_4^2,\\
+ c_4=b_2^2-24b_4,\qquad
+ c_6=-b_2^3+36b_2b_4-216b_6,\\
+ \Delta_W=-b_2^2b_8-8b_4^3-27b_6^2+9b_2b_4b_6
+ \end{gathered}
+\]
+と置く。従って$c_4^3-c_6^2=1728\Delta_W$であるが、
+$\Delta_W$の定義に二・三による除算は用いない。
+\[
+ \mathscr D=\operatorname{Disc}_{14}(\Delta_W),\qquad
+ U_W=\operatorname{Spec}A_W[\mathscr D^{-1}],\qquad
+ \mathscr W^{\mathrm{gen}}=[U_W/H_W]
+\]
+とする。$\operatorname{Disc}_{14}$は最高次係数の消滅も許す
+十四次の普遍判別式多項式であり、resultantそのものではない。
+この開集合は座標変換とスケーリングで保たれる。
+
+\begin{lemma}\label{lem:uniform-small-prime-open}
+\label{w-geom-uniform-open}
+$\mathscr D\notin pA_W$は全ての素数$p$について成立する。
+$\mathscr D\ne0$上の有限点の特異ファイバーは、$p\ge5$では十四個、
+$p=2,3$では十三個の$\mathrm I_1$である。
+後者では
+\[
+ \operatorname{Ha}_2=a_{1,1}\ne0,\qquad
+ \operatorname{Ha}_3=a_{1,1}^2-2a_{2,2}\ne0
+\]
+である。
+一般係数の重み付き超曲面は全係数空間上で$H_W$同変な射影的境界解消
+$Y_W\to\{W=0\}$を持つ。
+その$U_W$への制限$X_W$は、$O,F,E_1,\ldots,E_8$を標識した
+滑らかな楕円K3族となる。
+係数atlas上のHodge直線は相対residueで生成される。
+\end{lemma}
+\begin{proof}
+まず開集合が全素数の一般点を含むことを示す。
+$[x^{14}]\Delta_W=-432$であり、
+\[
+ \left.\operatorname{Disc}_{14}
+   (a_{14}x^{14}+\cdots+a_0)\right|_{a_{14}=0}
+   =a_{13}^2\operatorname{Disc}_{13}(a_{13}x^{13}+\cdots+a_0).
+\]
+上の$b_i$の式から直接
+\[
+ [x^{13}]\Delta_W=
+ \begin{cases}
+  \operatorname{Ha}_2^6 &(p=2),\\
+  -\operatorname{Ha}_3^3 &(p=3)
+ \end{cases}
+\]
+を得る。二では次数十三に寄与する項は$A_1^6A_6$だけであり、
+三では$b_8$の最高次項が$b_2A_6$の最高次項と等しいことを用いる。
+小標数での非空性は次の二例で確認できる：
+\[
+ \begin{array}{c|c|c}
+ p&\text{方程式}&\Delta_W(x)\\\hline
+ 2&z^2+xyz+z=y^3+x^7&x^{13}+x^3+1\\
+ 3&z^2=y^3+x^2y^2+y+x^7&-x^{13}+x^4-1 .
+ \end{array}
+\]
+双方で$\operatorname{Ha}_p=1$であり、
+$\Delta_W-x\Delta_W'=1$（二）または$-1$（三）だからsquare-freeである。
+$p\ge5,\ p\ne7$では短い式$f=1,\ g=x^7$を使うと
+$4f^3+27g^2=4+27x^{14}$がsquare-freeとなる。
+$p=7$では$f=1,\ g=x^7+x$を使う。その微分は$54g$であり、
+$4+27g^2$と共通零点を持たない。
+これで全ての$p$について$\mathscr D\bmod p\ne0$を得た。
+
+\paragraph{三つの境界chart.}\label{w-geom-boundary-construction}
+重み付き射影空間$\mathbf P(1,6,14,21)$の座標を$w,x,y,z$とする。
+係数を含む項は$w$の冪で次数四十二へ斉次化する。
+$D_+(yz)$では
+\[
+ m=z/y,\quad v=z^2/y^3,\quad
+ W_0=w^7/m,\quad X_0=x^7/m^6,\quad V_0=wx/m
+\]
+を取り、ambientの式は$W_0X_0=V_0^7$である。
+$D_+(xy)$では
+\[
+ m=y/x^2,\quad v=y^3/x^7,\quad
+ W_0=w^2/m,\quad Z_0=z^2/m^{21},\quad V_0=wz/m^{11},
+ \qquad W_0Z_0=V_0^2;
+\]
+$D_+(xz)$では
+\[
+ m=z/x^3,\quad v=z^2/x^7,\quad
+ W_0=w^3/m,\quad Y_0=y^3/m^{14},\quad V_0=wy/m^5,
+ \qquad W_0Y_0=V_0^3
+\]
+となる。以下の式ではchartの下添字$0$を省く。
+超曲面の方程式はそれぞれ
+\[
+\begin{split}
+ \Psi_6={}&v-1-v^3X
+ +v\sum_{j=0}^1a_{1,j}W^{1-j}V^j
+ -v\sum_{j=0}^2a_{2,j}W^{2-j}V^j\\
+ &+v^2\sum_{j=0}^3a_{3,j}W^{3-j}V^j
+ -v^2\sum_{j=0}^4a_{4,j}W^{4-j}V^j
+ -v^3\sum_{j=0}^6a_{6,j}W^{6-j}V^j,\\
+ \Psi_1={}&v^7Z-v-1
+ +\sum_{j=0}^1a_{1,j}VW^{3-3j}v^{5-j}
+ -\sum_{j=0}^2a_{2,j}W^{7-3j}v^{3-j}\\
+ &+\sum_{j=0}^3a_{3,j}VW^{10-3j}v^{7-j}
+ -\sum_{j=0}^4a_{4,j}W^{14-3j}v^{5-j}
+ -\sum_{j=0}^6a_{6,j}W^{21-3j}v^{7-j},\\
+ \Psi_2={}&v-v^7Y-1
+ +\sum_{j=0}^1a_{1,j}VW^{2-2j}v^{4-j}
+ -\sum_{j=0}^2a_{2,j}V^2W^{4-2j}v^{7-j}\\
+ &+\sum_{j=0}^3a_{3,j}W^{7-2j}v^{4-j}
+ -\sum_{j=0}^4a_{4,j}VW^{9-2j}v^{7-j}
+ -\sum_{j=0}^6a_{6,j}W^{14-2j}v^{7-j}.
+\end{split}
+\]
+全ての指数は非負で、係数を含む項は境界原点で消える。
+境界切断$v=1,-1,1$で$\partial\Psi_i/\partial v=1,-1,1$となるので、
+定数な$A_6,A_1,A_2$模型への\'etale射を得る。
+この計算は二・三・七のいずれも反転しない。
+
+$ab=c^{n+1}$の原点切断を爆発すると、唯一残り得る特異chartは
+$a_1b_1=c^{n-1}$であり、他のchartは滑らかである。
+従って$A_1,A_2$は一回、$A_6$は
+$A_6\to A_4\to A_2\to A_0$の三回の点爆発で同時に最小解消される。
+互いに交わらない三つの境界切断と、その後の唯一の境界特異切断を順に爆発すれば、
+全係数空間上の射影的境界解消$Y_W$が得られる。
+一般座標変換の追加項は$w=0$で消え、スケーリングも各境界点を保つ。
+さらに各段階の中心は残った指定特異切断なので、全ての爆発に$H_W$作用が持ち上がる。
+ここでは内部の特異点を解消していない。
+
+\paragraph{楕円束と標識.}
+$t=x/w^6$はこの解消上で$\mathbf P^1$への射になる。
+$A_6$ chartでは$t=V/W$であり、最小toric解消のray上で
+\[
+ (\operatorname{ord}w,\operatorname{ord}x)=(i/7,(7-i)/7),
+ \qquad \operatorname{ord}t=1-i.
+\]
+符号が変わるrayが細分に含まれ、$A_1,A_2$ chartでは$1/t$が既に正則である。
+指標$(-6,1)$は原始的なので、$i=1$の例外曲線は$t$により底へ次数一で写り、
+零切断$O$を与える。これが唯一の水平例外曲線である。
+他の境界成分は$\mathrm{II}^*$ファイバーを構成する。
+これは$s=1/x,\ y_\infty=s^4y,\ z_\infty=s^6z$による
+\[
+ \operatorname{ord}(a_1,a_2,a_3,a_4,a_6)\ge(1,2,3,4,5),
+ \qquad \operatorname{ord}(a_6)=5
+\]
+とTateの算法\cite[\S8, Steps~8--10]{TateAlgorithm}でも確認できる。
+この段階は二・三の除算を用いない。
+$O$と交わる成分を指定した$\mathrm{II}^*$グラフに非自明な自己同型はないので、
+$O,F,E_1,\ldots,E_8$は自然な$H_W$線型化を持つ相対Cartier因子である。
+交点格子は$U\perp E_8(-1)$であり、単模性から埋込みは原始的である。
+
+$U_W$上の有限特異ファイバーは判別式の単純零点に対応する$\mathrm I_1$であり、
+その全空間は滑らかである。従って$X_W$は滑らかな楕円曲面の族となる。
+各幾何学的ファイバー$X$の基本直線束は$\mathcal O_{\mathbf P^1}(2)$で、
+切断を持つからmultiple fiberはない。
+標準束公式\cite[\S1, Theorem~2]{BombieriMumfordII}により
+\[
+ R^1\pi_*\mathcal O_X=\mathcal O_{\mathbf P^1}(-2),\qquad
+ \omega_X=\pi^*(\omega_{\mathbf P^1}\otimes\mathcal O(2))=\mathcal O_X
+\]
+を得る。Lerayから各幾何学的ファイバーで$H^1(\mathcal O)=0$となり、K3である。
+二・三では相対平面三次曲線の\v{C}ech計算から、相対Frobenius係数は
+$H_{\mathrm{rel},2}=A_1$、$H_{\mathrm{rel},3}=A_1^2-2A_2$である。
+$H^2(X,\mathcal O_X)=H^1(\mathbf P^1,\mathcal O(-2))$の基底$x^{-1}$に対し、
+Frobeniusの像は$H_{\mathrm{rel},p}(x)x^{-p}$で表される。
+\v{C}ech商に残る係数は$[x^{p-1}]H_{\mathrm{rel},p}=\operatorname{Ha}_p\ne0$なので、
+この開集合はordinaryである\cite[Theorem~5.1, Corollary~5.2]{vdGK}。
+有限部分では、例えば$\partial W/\partial z$が可逆なchartでの
+$dx\wedge dy/(\partial W/\partial z)$がresidueを表す。
+$A_n$の境界解消はcrepantなので、このresidueは解消上の相対Hodge直線の
+原始生成元へ整係数で延長する。
+\end{proof}
+
+\paragraph{偏極と小標数の変形空間.}
+命題\ref{prop:explicit-ample-1240}--\ref{prop:ample-family-all-odd}を$X_W$に適用する。
+奇素数$p$では$H_{30},H_{32}$から$p\nmid H^2$となるものを選ぶ。
+$p=2$では
+\[
+ H'=H_{31}+F=31O+64F-\rho,\qquad (H')^2=1426=2\cdot713
+\]
+を用いる。$H_{31}$は豊富、$F$はnef、$H'E_i=1$なので、$H'$は原始豊富である。
+選んだクラスを$H$、$H^2=2d$と書く。
+$M=U\perp E_8(-1)$、$T=M^\perp=2U\perp E_8(-1)$とすれば、$T$は全ての$p$で自己双対であり、
+$p=2$の$L_d=H^\perp\subset\Lambda_{\mathrm{K3}}$は階数二十一、
+判別群の二進付値一なのでalmost self-dualである
+\cite[Definition~6.1.1, \S6.3]{HMP}。
+
+全標数のK3変形の標準結果
+\cite[Proposition~1.1, Corollary~1.2, Proposition~1.5, \S\S2.3--2.4]{DeligneK3Lift}
+により、$\operatorname{Def}_X=W(k)[[t_1,\ldots,t_{20}]]$であり、
+線束を保つ変形条件の一次部分はそのHodge Chern類との積である。
+$M$のGram行列は行列式$\pm1$を持つので、その十個のChern類は非退化な空間を張る。
+この空間は$\operatorname{Fil}^2$と交わらず、十個の変形方程式の微分は独立である。
+従って$M$標識の変形空間は二を含む全標数で滑らか、相対次元十である。
+これは\cite[Definition~2.4, Theorem~2.20]{BBVLatticeK3}に
+$L=M,\ \mathcal A=\{H\}$を代入した場合でもある。
+単模格子の等長埋込みはpairingによるretractionを持つのでprimitiveであり、
+同定理の例外素数は存在しない。
+また$HE_1=1$より$c_1^{\mathrm{dR}}(H)\notin\operatorname{Fil}^2$であるから、
+本族は原始偏極K3モジュライのsmooth locusに入る。
+
+\begin{lemma}\label{lem:general-weierstrass-tangent-injection}
+\label{w-geom-tangent}
+$\mathscr W^{\mathrm{gen}}$から$H$偏極K3モジュライへの接写像は、
+全標数の各幾何学的点で単射である。
+\end{lemma}
+\begin{proof}
+$H^1(\mathcal O_X)=0$によりPicard類の持上げは一意なので、
+$M$標識を忘れる射は不分岐である。
+標識された$F$は$h^0(\mathcal O(F))=2$、$h^1=h^2=0$を満たす。
+$O,E_1,\ldots,E_8$および$E_0=F-\sum m_iE_i$は既約な$(-2)$曲線であり、
+それぞれ$h^0=1$、$h^1=h^2=0$を満たす。
+後者は有効因子の一意性とRiemann--Rochから従う。
+従ってコホモロジーと基底変換により、楕円束、その零切断、各境界成分と
+無限遠ファイバーは一次変形上でも標識から復元できる。
+
+K3族として自明な一次係数変形を比較する同型は、
+射影直線上の零切断付きWeierstrass模型の同型になる。
+基本直線束は$\mathcal O_{\mathbf P^1}(2)$なので、一般の一次変換は
+\[
+ x\mapsto x+\epsilon(\alpha x+\beta),\quad
+ y\mapsto(1+2\epsilon\eta)y+\epsilon r(x),\quad
+ z\mapsto(1+3\epsilon\eta)z+\epsilon(s(x)y+q(x))
+\]
+で、初めは$\deg r\le4,\deg s\le2,\deg q\le6$である。
+$\alpha,\beta,\eta$は基底上の定数であり、アフィン底上だけの非定数冪零単元は、
+射影直線上の基本直線束の自己同型ではない。
+
+基底変換と定数スケーリングは既に許された次数を保つ。
+残る高次項は
+\[
+ \delta A_1=2s,\quad
+ \delta A_2=3r-A_1s,\quad
+ \delta A_3=A_1r+2q,\quad
+ \delta A_4=2A_2r-A_3s-A_1q
+\]
+で検出される。
+$p\ne2,3$では順に$\deg s\le1,\deg r\le2,\deg q\le3$を得る。
+$p=2$では$A_1$の一次係数$u=\operatorname{Ha}_2$が非零であり、
+$\deg\delta A_2\le2$から$r_4=0,r_3=us_2$、
+$\deg\delta A_3\le3$から$ur_3=0$を得る。
+従って$r_3=s_2=0$となり、$\deg\delta A_4\le4$から順に$q_6=q_5=q_4=0$を得る。
+$p=3$では二が可逆なので、許された変換で$A_1=A_3=0$にできる。
+このとき$A_2$の二次係数は$\operatorname{Ha}_3\ne0$である。
+$\delta A_1,\delta A_3$から$\deg s\le1,\deg q\le3$、
+$\delta A_4=2A_2r$から$\deg r\le2$を得る。
+
+この次数制限の後では$r,s,q$は$A_6$の最高次係数に寄与しない。
+monic条件は$7\alpha=6\eta$であり、任意の標数で
+$\ell=\eta-\alpha$と置けば$\alpha=6\ell,\eta=7\ell$となる。
+従って自明な一次変形はちょうど$H_W$のLie作用によるものであり、
+商スタック上の接写像は単射である。
+この証明に圏の復元や任意非被約基底での同型分類は用いない。
+\end{proof}

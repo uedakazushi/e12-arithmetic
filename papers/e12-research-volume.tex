@@ -27,7 +27,7 @@
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \def\ResearchVolume{1}
 \title{総合研究稿\\\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.65}
+\author{}\date{2026年12月14日\quad v0.67}
 \begin{document}
 \maketitle
 \noindent 本稿は関連する証明と算術的な研究成果を収める総合研究稿である。
@@ -1119,8 +1119,8 @@ determinant形式の全整数での原始正規化は
 $H_{30}^2=1240$と$H_{32}^2=1492$を使い分け、二では
 $(H_{31}+F)^2=1426=2\cdot713$を用いる。
 平方1240の類は既知の$E_{10}$ Weylベクトルに由来する。
-標数二の周期理論には\cite[Proposition~A.12]{KimMP2}と
-必須の訂正\cite{MP2Erratum}を併用し、偏極モジュライのsmooth locusを明示する。
+標数二の周期理論には\cite[Proposition~A.12]{KM2}と
+必須の訂正\cite{KM2Erratum}を併用し、偏極モジュライのsmooth locusを明示する。
 \cite[Proposition~6.6.1]{HMP}の有限射と垂直付値比較により、
 全境界の分類を先に完成させずに整切断環を決定できる。
 有限生成には\cite[Theorem~5.2.11(2)]{MPCompact}の最小コンパクト化と、
@@ -13036,8 +13036,8 @@ $\mathbb A^{10}$の非空な主開集合に制限して得られる。
 \subsection{小標数の整周期理論の適用範囲}
 \label{subsec:small-period-scope}
 標数三は\cite{MP,HMP}の奇標数の整周期理論に含まれる。
-標数二には\cite[Appendix, Proposition~A.12]{KimMP2}と
-その訂正\cite{MP2Erratum}を併用する。
+標数二には\cite[Appendix, Proposition~A.12]{KM2}と
+その訂正\cite{KM2Erratum}を併用する。
 射程は向き付き原始準偏極K3モジュライのsmooth locus上の\'etale周期写像である。
 \S\ref{subsec:all-integer-vertical-comparison}では、一様な判別式開集合上で
 同時解消・標識・接写像を構成し、この仮定を確認する。
@@ -13545,151 +13545,20 @@ $\mathbf G_a\rtimes\mathbf G_m$同変な同時最小解消を持つ。
 滑らかな楕円K3族が存在する。
 \end{proposition}
 \begin{proof}
-まず境界の三つの特異点を係数の族の中で調べる。
-$D_+(yz)$では$m=z/y$、$v=z^2/y^3$とおく。
-$m$の重みは$7$で、$v$は可逆な重み零の座標である。
-\[
- W=w^7/m,\qquad X=x^7/m^6,\qquad V=wx/m
-\]
-とすれば、このambient chartの座標環は
-\[
- S[W,X,V,v^{\pm1}]/(WX-V^7)
-\]
-である。超曲面の式を$m^6$で割って$v^3$を掛けると
-\[
- \Psi_6=v+1+v^3X
- +v^2\sum_{i=0}^4a_iW^{4-i}V^i
- +v^3\sum_{j=0}^6b_jW^{6-j}V^j=0
-\]
-を得る。境界切断$W=X=V=0,v=-1$で
-$\partial\Psi_6/\partial v=1$なので、超曲面から
-$\operatorname{Spec}S[W,X,V]/(WX-V^7)$への射は、この切断の近傍で\'etaleである。
-この計算には$7$の逆元を使わない。
-
-同様に$D_+(xy)$では$m=y/x^2$、$v=y^3/x^7$、
-\[
- W=w^2/m,\quad Z=z^2/m^{21},\quad V=wz/m^{11}
-\]
-を用いる。ambientの式は$WZ=V^2$であり、超曲面の式は
-\[
- \Psi_1=v+1+v^7Z
- +\sum_{i=0}^4a_iW^{14-3i}v^{5-i}
- +\sum_{j=0}^6b_jW^{21-3j}v^{7-j}=0.
-\]
-$D_+(xz)$では$m=z/x^3$、$v=z^2/x^7$、
-\[
- W=w^3/m,\quad Y=y^3/m^{14},\quad V=wy/m^5
-\]
-を用い、ambientの式は$WY=V^3$、超曲面の式は
-\[
- \Psi_2=v+1+v^7Y
- +\sum_{i=0}^4a_iVW^{9-2i}v^{7-i}
- +\sum_{j=0}^6b_jW^{14-2j}v^{7-j}=0
-\]
-となる。いずれも対応する境界切断で$\partial\Psi_i/\partial v=1$である。
-従って三つの境界特異点は、族として定数な$A_1,A_2,A_6$模型への\'etale射で記述される。
-
-$xy=z^{n+1}$の原点切断を爆発すると、唯一残り得る特異chartは
-$x_1y_1=z^{n-1}$であり、他のchartは滑らかである。
-この公式は整数上成立するので、$A_1,A_2$は一回、$A_6$は
-$A_6\to A_4\to A_2\to A_0$の三回の点爆発で同時に解消される。
-上の\'etale射に沿って引き戻し、互いに交わらない三つの境界切断から順に爆発すれば、
-全体で定義された射影的な同時解消を得る。
-各ファイバーでこれは$A_n$の最小解消である。
-有限部分は$D\ne0$の下で滑らかなので、得られた族は滑らかなK3族である。
-
-爆発中心は、境界の三つの特異切断と、その後に残る唯一の境界特異切断である。
-平行移動とスケーリングはこれらを保存するので、各爆発に$G$作用が持ち上がる。
-中心のスキーム構造は、標数零の対応する特異切断の整閉包としても記述できる。
-これらは係数基底上の平坦な切断であり、$G$と係数基底が$B$上平坦であるため、
-この記述から混標数でも同変性が従う。
-
-$t=x/w^6$はこの解消上で$\mathbf P^1$への射となる。
-$A_6$ chartでは$t=V/W$であり、toric解消のray上で$(\operatorname{ord}w,\operatorname{ord}x)
-=(i/7,(7-i)/7)$なので、$\operatorname{ord}t=1-i$であり、
-符号が変わるrayが細分に含まれている。$A_1,A_2$ chartでは$1/t$が既に正則である。
-指標$(-6,1)$は原始的なので、$i=1$の例外曲線は$t$によって$\mathbf P^1$へ次数一で写り、零切断$O$を与える。
-これは唯一の水平例外曲線である。残る境界成分は$\mathrm{II}^*$ファイバーを構成し、
-$O$と交わる成分を指定したそのグラフに非自明な自己同型はない。
-従って$O,F$および各成分$E_i$は$G$不変な相対Cartier因子であり、
-対応する因子直線束の自然な$G$線型化とともに商スタックへ降下する。
+補題\ref{lem:uniform-small-prime-open}で、一般Weierstrass式の
+三つの境界chart、整数上の点爆発、楕円束と標識の構成を示す。
+本命題はその構成を$\mathbf Z[1/6]$上の短いWeierstrass式へ制限したものである。
+短い式$z^2+y^3+f(x)y+g(x)=0$からは
+$x_{\mathrm{gen}}=-x,\ y_{\mathrm{gen}}=-y,\ z_{\mathrm{gen}}=z$、
+$A_4(X)=f(-X),\ A_6(X)=-g(-X)$と置く。
+$g$は七次monicなので$A_6$もmonicであり、
+標数零に限らず同じ境界解消とresidue直線を得る。
+$D\ne0$上では有限点のファイバーは全て$\mathrm I_1$であるから、
+内部の全空間も滑らかである。
+同変性、零切断、および$\mathrm{II}^*$成分の標識も同補題の構成で与えられる。
 \end{proof}
 
-この偏極の格子類は既知の$E_{10}$ Weylベクトルである。
-Shimada \cite[\S3.1]{Shimada}は$U\perp E_8(-1)$における
-平方$1240$のベクトルと十個の壁との交点数一を明示している。
-以下では同じ類を楕円曲面の因子として書き、
-追加の水平曲線が存在するファイバーも含めて豊富性を直接証明する。
-次数$1240$自体を新しい格子論的結果とはしない。
-
-\begin{proposition}\label{prop:explicit-ample-1240}
-体上の楕円K3曲面$X$が零切断$O$とファイバー類$F$を持ち、
-唯一の可約ファイバーが$\mathrm{II}^*$型であるとする。
-そのうち$O$と交わらない八成分を$E_1,\ldots,E_8$とする。
-正の$E_8$ Cartan行列$C$の辺を
-\[
- (1,3),(3,4),(4,5),(5,6),(6,7),(7,8),(2,4)
-\]
-で固定する。以下の二つのベクトルを用いる：
-\[
- \begin{split}
- r&=C^{-1}(1,\ldots,1)^t=(46,68,91,135,110,84,57,29)^t,\\
- m&=(2,3,4,6,5,4,3,2)^t.
- \end{split}
-\]
-$\rho=\sum r_iE_i$、$H=30O+61F-\rho$とおけば、
-$H$は原始的な豊富因子であり、$H^2=1240$である。
-特にその次数は$7$と素である。
-\end{proposition}
-\begin{proof}
-交点行列は$-C$なので$\rho E_i=-1$、$\rho^2=-620$である。
-零切断と交わる成分を$E_0$とすると
-$F=E_0+\sum m_iE_i$、$\sum m_i=29$である。
-従って
-\[
- H O=1,\qquad HE_i=1\ (1\le i\le8),\qquad HE_0=30-29=1,
- \qquad HF=30.
-\]
-特に$H$は原始的である。また
-\[
- H^2=-2\cdot30^2+2\cdot30\cdot61-620=1240.
-\]
-任意の幾何学的既約曲線$C'$を考える。
-$C'=O,E_i$の場合は上で正値を得た。
-他の垂直曲線は既約なファイバーなので、交点数は$30$である。
-それ以外の水平曲線では$d=FC'>0$であり、異なる既約曲線の交点数の非負性から
-\[
- \sum m_i(E_iC')\le d,\qquad OC'\ge0.
-\]
-$r_i\le23m_i$を各$i$で直接確認できるので、
-\[
- HC'=30(OC')+61d-\sum r_i(E_iC')\ge38d>0.
-\]
-従ってNakai--Moishezonの判定法により$H$は豊富である。
-\end{proof}
-
-\begin{proposition}\label{prop:ample-family-all-odd}
-命題\ref{prop:explicit-ample-1240}の仮定の下で、各整数$n\ge30$に対し
-\[
- H_n=nO+(2n+1)F-\rho
-\]
-は原始豊富因子であり、$H_n^2=2n(n+1)-620$である。
-これらは命題\ref{prop:simultaneous-boundary-resolution}の族上で
-相対豊富な因子として定義される。
-特に$H_{30}^2=1240$、$H_{32}^2=1492$で、両次数の最大公約数は$4$である。
-従って任意の奇素数$p$について、$p$と素な次数の偏極をこの二つから選べる。
-\end{proposition}
-\begin{proof}
-$H_nO=1$、$H_nE_i=1$、$H_nE_0=n-29>0$、$H_nF=n$である。
-それ以外の水平曲線$C'$に対して、前の証明と同様に
-\[
- H_nC'\ge(2n+1-23)(FC')=(2n-22)(FC')>0
-\]
-を得る。平方は$-2n^2+2n(2n+1)-620$であり、$n\ge30$で正である。
-Nakai--Moishezonの判定法と$H_nO=1$から豊富性と原始性が従う。
-相対因子とその$G$線型化は同じ構成で定義され、ファイバーごとの豊富性から
-相対豊富性を得る。最後の主張は$\gcd(1240,1492)=4$による。
-\end{proof}
+\input{sections/wild-polarization}
 
 \begin{corollary}\label{cor:resolved-ample-period-input}
 命題\ref{prop:simultaneous-boundary-resolution}のK3族について、
@@ -14261,287 +14130,10 @@ RDP Weierstrassスタック自体については、定理\ref{thm:weierstrass-ho
 
 \subsection{全整数上の垂直一般点とHodge環}
 \label{subsec:all-integer-vertical-comparison}
-この小節では一般Weierstrass係数環を
-\[
- A=S_{\Z}^{W}=\mathbf Z[a_{i,j}:i=1,2,3,4,6,\ 0\le j\le i\ (i\ne6),\ 0\le j\le6\ (i=6)]
-\]
-と書き、$A_6(x)=x^7+\sum_{j=0}^6a_{6,j}x^j$とする。
-他の$A_i$は$A_i(x)=\sum_ja_{i,j}x^j$である。
-通常の楕円判別式を$\Delta_W(x)$とし、
-\[
- \mathscr D=\operatorname{Disc}_{14}(\Delta_W),\qquad
- U=\operatorname{Spec}A[\mathscr D^{-1}],\qquad
- \mathscr W^{\mathrm{gen}}=[U/(\mathbf G\rtimes\mathbf G_m)]
-\]
-とおく。ここで$\operatorname{Disc}_{14}$は最高次係数の消滅も許す
-十四次の普遍判別式多項式であり、resultantそのものではない。
-
-\begin{lemma}\label{lem:uniform-small-prime-open}
-$\mathscr D\notin pA$は全ての素数$p$について成立する。
-$\mathscr D\ne0$上では、有限点の特異ファイバーは$p\ge5$で十四個の
-$\mathrm I_1$、$p=2,3$で十三個の$\mathrm I_1$である。
-後者では$\operatorname{Ha}_p\ne0$である。
-一般係数の重み付き超曲面は、$U$上で$\mathbf G\rtimes\mathbf G_m$同変な
-射影的同時最小解消を持ち、$O,F,E_1,\ldots,E_8$を標識した
-滑らかな楕円K3族となる。
-\end{lemma}
-\begin{proof}
-$[x^{14}]\Delta_W=-432$である。
-普遍判別式の恒等式
-\[
- \operatorname{Disc}_{14}(a_{14}x^{14}+\cdots+a_0)|_{a_{14}=0}
-   =a_{13}^2\operatorname{Disc}_{13}(a_{13}x^{13}+\cdots+a_0)
-\]
-と、既に計算した十三次係数
-\[
- [x^{13}]\Delta_W=\operatorname{Ha}_2^6\quad(p=2),\qquad
- [x^{13}]\Delta_W=-\operatorname{Ha}_3^3\quad(p=3)
-\]
-から、小標数での開条件は既出のordinary・square-free条件と一致する。
-既出の二つのordinary例は$\mathscr D\bmod p\ne0$を与える。
-$p\ge5$では短い式への変換が可能であり、既存のsquare-free例を使う。
-
-境界の解消も整数上で行えることを明記する。
-一般の斉次式の符号を
-\[
- F=z^2+A_1yz+A_3z-y^3-A_2y^2-A_4y-A_6
-\]
-とする。既出の三つのtoric chartと同じ座標を使うと、その超曲面方程式は
-次のようになる：
-\[
-\begin{split}
- \Psi_6={}&v-1-v^3X
- +v\sum_{j=0}^1a_{1,j}W^{1-j}V^j
- -v\sum_{j=0}^2a_{2,j}W^{2-j}V^j\\
- &+v^2\sum_{j=0}^3a_{3,j}W^{3-j}V^j
- -v^2\sum_{j=0}^4a_{4,j}W^{4-j}V^j
- -v^3\sum_{j=0}^6a_{6,j}W^{6-j}V^j,\\
- \Psi_1={}&v^7Z-v-1
- +\sum_{j=0}^1a_{1,j}VW^{3-3j}v^{5-j}
- -\sum_{j=0}^2a_{2,j}W^{7-3j}v^{3-j}\\
- &+\sum_{j=0}^3a_{3,j}VW^{10-3j}v^{7-j}
- -\sum_{j=0}^4a_{4,j}W^{14-3j}v^{5-j}
- -\sum_{j=0}^6a_{6,j}W^{21-3j}v^{7-j},\\
- \Psi_2={}&v-v^7Y-1
- +\sum_{j=0}^1a_{1,j}VW^{2-2j}v^{4-j}
- -\sum_{j=0}^2a_{2,j}V^2W^{4-2j}v^{7-j}\\
- &+\sum_{j=0}^3a_{3,j}W^{7-2j}v^{4-j}
- -\sum_{j=0}^4a_{4,j}VW^{9-2j}v^{7-j}
- -\sum_{j=0}^6a_{6,j}W^{14-2j}v^{7-j}.
-\end{split}
-\]
-ambientの式は順に$WX=V^7$、$WZ=V^2$、$WY=V^3$である。
-全ての指数が非負で、係数を含む項は境界原点で消える。
-従って境界切断$v=1,-1,1$で$\partial\Psi/\partial v=1,-1,1$となり、
-定数な$A_6,A_1,A_2$模型への\'etale射が得られる。
-既出の点爆発は全て整数上で定義されるので、同じ同時解消が適用できる。
-有限部分は判別式の単純零点のみを持ち、全空間として滑らかである。
-境界の標識と$t=x/w^6$のtoric計算は変わらず、$O,F,E_i$が相対Cartier因子となる。
-各中心は境界の指定された切断であり、一般Weierstrass座標変換もこれを保存する。
-従って解消と標識は同変である。
-各ファイバーは既出の楕円曲面の判定でK3となる。
-Hodge直線の係数atlas上の生成元は相対residueであり、
-$A_n$のcrepant解消により整係数で保存される。
-\end{proof}
-
-\paragraph{偏極と小標数の接写像.}
-$p=2$では
-\[
- H'=H_{31}+F=31O+64F-\rho,\qquad (H')^2=1426=2\cdot713
-\]
-を使う。$H_{31}$は豊富、$F$はnef、$H'E_i=1$なので、$H'$は原始豊富である。
-他の奇素数では既存の$H_{30},H_{32}$から平方が$p$で可逆なものを選ぶ。
-この選択を$H$、その平方を$2d$と書く。
-$p=2$の$L_d=H^\perp\subset\Lambda_{\mathrm{K3}}$は階数二十一、
-判別群位数の二進付値一なのでalmost self-dualである
-\cite[Definition~6.1.1, \S6.3]{HMP}。
-周期格子$T=M^\perp$は全ての$p$で自己双対である。
-
-K3変形の標準結果は二でも成立する。
-DeligneのProposition~1.1、Corollary~1.2、Proposition~1.5および
-\S2.3--2.4\cite{DeligneK3Lift}により、任意の$p>0$で
-$\operatorname{Def}_X=W(k)[[t_1,\ldots,t_{20}]]$であり、
-線束を保つ条件の一次部分はそのHodge Chern類との積である。
-$M$の十個の類のGram行列は行列式$\pm1$を持つので、
-そのde Rham像は非退化な十次元空間で、$\operatorname{Fil}^2$と交わらない。
-従って$M$標識の変形空間は全ての$p$で相対次元十の滑らかな空間となる。
-また$HE_1=1$より$c_1^{\mathrm{dR}}(H)\notin\operatorname{Fil}^2$である。
-ゆえに本族は原始偏極K3モジュライのsmooth locusに入り、
-$p=2$では\cite[Proposition~A.12]{KimMP2}とその修正\cite{MP2Erratum}を適用できる。
-
-\begin{lemma}\label{lem:general-weierstrass-tangent-injection}
-$\mathscr W^{\mathrm{gen}}$から$H$偏極K3モジュライへの接写像は
-各幾何学的点で単射である。
-\end{lemma}
-\begin{proof}
-この主張は定理\ref{thm:marked-k3-full-faithfulness}を本開集合へ制限し、
-Picard標識を忘れる射の不分岐性を用いても得られる。
-以下では、この開集合におけるWeierstrass座標による直接計算を記す。
-$H^1(\mathcal O_X)=0$によりPicard類の持上げは一意なので、
-$M$標識を忘れる射は不分岐である。
-標識された$F$から楕円束、$O,E_i$から指定された有効因子と無限遠ファイバーを
-一次変形上でも復元できる。これは既出の$h^1(\mathcal O(F))=h^1(\mathcal O(O))
-=h^1(\mathcal O(E_i))=0$とコホモロジーの基底変換による。
-従って、K3族として自明な一次係数変形を比較する同型は、
-射影直線上の零切断付きWeierstrass模型の同型である。
-基本直線束$\mathcal O_{\mathbf P^1}(2)$により、一般の一次変換は
-\[
- x\mapsto x+\epsilon(\alpha x+\beta),\quad
- y\mapsto(1+2\epsilon\eta)y+\epsilon r(x),\quad
- z\mapsto(1+3\epsilon\eta)z+\epsilon(s(x)y+q(x))
-\]
-で、最初は$\deg r\le4,\deg s\le2,\deg q\le6$である。
-ここで$\alpha,\beta,\eta$は基底上の定数である。
-アフィン底上だけに存在する非定数の冪零単元は、
-射影直線上の基本直線束の自己同型ではない。
-
-基底変換と定数スケーリングの項は既に許された次数を保つ。
-残る変化のうち高次項を検出する式は
-\[
- \delta A_1=2s,\quad
- \delta A_2=3r-A_1s,\quad
- \delta A_3=A_1r+2q,\quad
- \delta A_4=2A_2r-A_3s-A_1q.
-\]
-$p\ne2,3$では順に$\deg s\le1,\deg r\le2,\deg q\le3$を得る。
-$p=2$では$\mathscr D\ne0$から$A_1$の一次係数$u$が非零である。
-$\deg\delta A_2\le2$は$r_4=0,r_3=us_2$を与え、
-$\deg\delta A_3\le3$は$ur_3=0$を与える。
-従って$r_3=s_2=0$である。
-このとき$\deg(A_3s)\le4$なので、$\deg\delta A_4\le4$から
-$q_6=q_5=q_4=0$を得る。
-$p=3$では二が可逆なので、許された変換で$A_1=A_3=0$にできる。
-$A_2$の二次係数は$\operatorname{Ha}_3$で非零である。
-$\delta A_1,\delta A_3$から$\deg s\le1,\deg q\le3$を得て、
-$\delta A_4=2A_2r$から$\deg r\le2$を得る。
-
-この次数制限の後では$A_6$の最高次係数に$r,s,q$は寄与しない。
-monic条件は$7\alpha=6\eta$であり、任意の標数で
-$\ell=\eta-\alpha$とおけば$\alpha=6\ell,\eta=7\ell$である。
-従って全ての自明な一次変形は、ちょうど指定した
-$\mathbf G\rtimes\mathbf G_m$のLie作用によって生じる。
-これが商スタック上の接写像の単射性である。
-ここでは任意の非被約基底に対する充満忠実性を主張する必要はない。
-\end{proof}
-
-\paragraph{十次元周期写像と全成分.}
-$p$を固定し、compatibleなorientationと十分小さいprime-to-$p$ levelを加えた
-$\mathscr W^{\mathrm{gen}}$の有限\'etale被覆を取る。
-係数atlasは相対次元二十一、変換群は滑らかで次元十一なので、
-商sourceは滑らかで相対次元十である。
-K3の$H^0(T_X)=0$と上の座標変換の忠実性により微小安定化群は零であり、
-十分小さいlevelのsourceは正規な滑らかな空間として扱える。
-$p=2$でもorientationは定数$\mathbf Z/2$による\'etale被覆として扱い、
-$\mu_2$によって代用しない。
-
-$H\in M$なので、整格子として$L_d=N\perp T$である。
-$N$が二で自己双対であるとは主張しない。
-両格子は$p$でmaximalであり、compatibleなlevelを選べる。
-SO模型については\cite[Appendix~A.6]{KimMP2}を直接用い、有限射
-\[
- j:\mathscr S_K(T)\longrightarrow\mathscr S_{K_d}(L_d)
-\]
-を得る。この有限射の構成は、標的格子の$p$での自己双対性を仮定しない。
-Hodge直線を比較するため、$L_d$を$p$で自己双対な格子$L^\diamond$へ
-原始的に埋め込む。$\omega_{L_d}$は、この拡大模型のHodge直線の引戻しとして構成する。
-$T$と$L^\diamond$はともに$p$で自己双対なので、
-\cite[Appendix~A.5]{KimMP2}のcompatibleな有限\'etale GSpin被覆が適用できる。
-この被覆上で\cite[Proposition~6.6.1]{HMP}を合成$T\hookrightarrow L^\diamond$へ適用し、
-標準二次表現の中心自明性と標数零での比較の一意性によって降下すれば
-$j^*\omega_{L_d}\simeq\omega_T$を得る。
-ここでAppendix~A.5は自己双対な二つの端点だけに適用している。
-二でほぼ自己双対にとどまる$L_{713}$への有限射にはAppendix~A.6を用いる。
-
-MPまたは修正済みKMの周期写像との合成を$g$とする。
-標数零で定まる$T$-周期写像のグラフを、$j$を$g$で引き戻した有限空間の中で閉じる。
-各source成分上で有限双有理となり、正規性からsource自身と同型である。
-従って$T$-周期写像は全体へ延長する。
-補題\ref{lem:general-weierstrass-tangent-injection}とMP/KMの\'etale性から$dg$は単射であり、
-$dg=dj\circ d\operatorname{per}_T$なので$d\operatorname{per}_T$も単射である。
-sourceと$\mathscr S_K(T)$はともに滑らかで相対次元十であるから、
-$\operatorname{per}_T$は\'etaleである。
-そのHodge直線の引戻しは、整de Rham比較とresidue直線の一致により
-係数族のHodge直線である。
-
-十分な不分岐係数拡大の後、正規なneat levelトロイダルコンパクト化の
-各幾何学的連結成分は唯一の既約な特殊ファイバー成分を持つ
-\cite[Corollary~8.2.4の証明, Remark~8.2.5]{HMP}。
-これは二も含む。自己双対な$T$のopen Shimura模型が滑らかであることから
-特殊ファイバーは幾何学的に正規で、同文献の連結性と合わせる。
-
-全成分との交わりを確認するため、最大levelから始める。
-$T=2U\perp E_8(-1)$はunimodularでKneser条件を満たすので、
-\cite[Theorem~1.1, Corollary~1.2, Proposition~1.6の証明]{GHS}により
-$SO^+(T)$は二つの$(-2)$反射の積で生成される。
-それぞれは整Clifford単元へ持ち上がるので、full Clifford levelの算術群の像は
-ちょうど$SO^+(T)$である。
-また整双曲平面$U$の存在により、\cite[Lemma~9.1.3]{HMP}は
-full Clifford levelの複素Shimura空間が連結であることを与える。
-従ってそのHodge束を保つSO商は$\mathcal D^+/SO^+(T)$であり、
-一つの反射による商がHUのfull-$O^+(T)$商である。
-小さなlevelの各幾何学的連結成分は、この連結な最大levelへ有限全射する。
-従って標数零ではHU比較の周期openのlevel逆像が全てのtarget連結成分と交わる。
-一方、$\mathscr W^{\mathrm{gen}}$は連結で、
-orientationとlevelの有限\'etale被覆の各連結成分はこれに全射である。
-従って各target成分の特殊ファイバーにもsourceの点が到達する。
-周期射が\'etaleなのでその像は開であり、各特殊ファイバーの一般点を含む。
-全成分を検出するこの議論を、一つのordinary点への到達だけで代用しない。
-
-\begin{theorem}\label{thm:all-integer-trivial-hodge-ring}
-full $O^+(T)$の実際のHodge作用を持つ幾何的整模型について、
-標数零の周期引戻しは次数環の同型
-\[
- M_\bullet^{\mathrm{geom}}(\mathbf Z)
-     \simeq\mathcal R_{\mathbf Z}^{W}=A^{\mathbf G}
-\]
-を与える。左辺は自明characterの環である。
-\end{theorem}
-\begin{proof}
-各$p$で$p$部分をhyperspecialとしたneat levelを用い、
-正規なトロイダルコンパクト化上のHodge切断を有限deck群の等化子で降下する。
-全整数上で一つのneat levelが全ての$p$にhyperspecialであるとは仮定しない。
-局所模型とHodge束は共通の標数零模型を通じて貼り合わさり、
-各重みの整格子はその$\mathbf Z_{(p)}$格子の交叉としても記述される。
-
-$s\in M_k^{\mathrm{geom}}(\mathbf Q)$を、その周期引戻し
-$f\in(A\otimes\mathbf Q)^{\mathbf G}_k$と同一視する。
-標数零のトロイダル模型で$s$は正則だから、水平な余次元一の点には極を持たない。
-正規性により、整延長の残る条件は全垂直一般点での非負付値である。
-前段の周期比較は全てのその一般点を検出し、Hodge束の整同型を保つ。
-係数atlasの垂直DVRは$A_{(p)}$であり、$\mathscr D\notin pA$なので
-開集合への制限はこのDVRを変えない。
-residue frameに関する$f$の付値は係数の$p$進付値の最小値である。
-共通のDVR拡大では付値は正の分岐指数倍しか変わらないので、
-\[
- s\text{ が }\mathbf Z_{(p)}\text{ 上延長する}
- \quad\Longleftrightarrow\quad f\in A\otimes\mathbf Z_{(p)}.
-\]
-$f$の有理係数での不変性と係数coactionのtorsion-freenessから
-\[
- (A\otimes\mathbf Q)^{\mathbf G}\cap
- (A\otimes\mathbf Z_{(p)})
- =(A\otimes\mathbf Z_{(p)})^{\mathbf G}
- =\mathcal R_{\mathbf Z}^{W}\otimes\mathbf Z_{(p)}.
-\]
-よって全ての$p$と$k$で格子が一致し、全$p$の交叉を取れば主張を得る。
-積との両立はHodge束のtensor積との両立から従う。
-
-最後の降下では群の位数による平均化を使わない。
-標数零で不変な切断の正則延長は一意なので、延長後も不変である。
-$p=2$の反射によるfull $O^+$への降下でも同じ議論を使う。
-正しいSO模型は二次形式とDickson invariantにより取り、
-naiveな$\ker(\det)$をその特殊ファイバーに用いない。
-\end{proof}
-
-\begin{remark}
-この比較は全ての非ordinary点や係数境界で周期写像を構成したという主張ではない。
-標数零の水平正則性が既知なので、各$p$の垂直一般点だけを検出すれば十分である。
-また有限な最小生成系・定義関係の列挙、
-特殊ファイバー上の全Hodge切断への基底変換は、
-この自明characterの環同定とは分ける。
-二・三でのdeterminant形式の原始正規化は定理\ref{thm:all-integer-determinant-generator}で扱う。
-証明は$A^{\mathbf G}$のNoether性を先に仮定せず、各重みの有限自由な整数格子を比較する。
-\end{remark}
+\label{cm:vertical-period}
+\input{sections/wild-geometry}
+本章の記号では$A=A_W$、$\mathbf G=G_W$、$\mathcal R_{\mathbf Z}^{W}=\mathcal R_W$である。
+\input{sections/wild-period}
 
 
 \subsection{整Hodge束による有限生成と飽和算法の停止}
@@ -15182,378 +14774,7 @@ $+1$固有部分と$-1$固有部分の和が全体になることは別問題だ
 各characterの等化子を直接使っているので、この問題は影響しない。
 \end{remark}
 
-\subsection{原始line cuspの指数格子とHodge正規化}
-\label{subsec:primitive-cusp-normalization}
-本節では、幾何的な有理切断から通常の指数関数によるFourier級数への写像を固定する。
-Betti座標と代数的Hodge frameとの間の$2\pi i$を明示し、
-整数構造を任意の複素定数倍で選び直すことはしない。
-
-\paragraph{格子とtube座標.}
-\[
- T=U(e,f)\perp L_0,\qquad
- L_0=U(u,v)\perp E_8(-1),\qquad
- (e,f)=(u,v)=1,
-\]
-\[
- e^2=f^2=u^2=v^2=0,\qquad Q_T(x)=\frac{(x,x)}2
-\]
-と固定する。$Q_T$は整数値二次形式である。
-$L_{0,\mathbf R}$の正錐のうち$u+v$を含む成分を$\mathcal C^+$とし、
-$z\in L_{0,\mathbf R}+i\mathcal C^+$について
-\begin{equation}\label{eq:primitive-tube-vector}
- \mathbf v(z)=f+z-Q_T(z)e
-\end{equation}
-と置く。このとき
-\[
- (\mathbf v(z),\mathbf v(z))=0,\quad
- (e,\mathbf v(z))=1,\quad
- (\mathbf v(z),\overline{\mathbf v(z)})=2(\Im z,\Im z)>0.
-\]
-従って$z\mapsto[\mathbf v(z)]$が選んだtype-IV領域のtube表示を与える。
-
-\begin{lemma}\label{lem:integral-eichler-cusp-lattice}
-$a\in L_0$に対して
-\[
- n_a(x)=x+(x,e)a-(x,a)e-Q_T(a)(x,e)e
-\]
-と置くと、$n_a\in SO^+(T)$であり
-\[
- n_a\mathbf v(z)=\mathbf v(z+a),\qquad n_a n_b=n_{a+b}.
-\]
-さらに、$a\in L_{0,\mathbf Q}$に対して$n_a(T)=T$となることと
-$a\in L_0$であることは同値である。
-従って最大levelのunipotent平行移動格子はちょうど$L_0$であり、
-Fourier指数格子は$L_0^\vee=L_0$である。
-この記述に二を反転する必要はない。
-\end{lemma}
-\begin{proof}
-直交分解に関して
-\[
- n_a(e)=e,\qquad n_a(b)=b-(b,a)e\quad(b\in L_0),\qquad
- n_a(f)=f+a-Q_T(a)e.
-\]
-二次形式を保つこと、積の式および行列式一はこの三式から直接従う。
-$a$を実数倍して零へ連続的に動かせるので、選んだ領域の連結成分も保つ。
-$Q_T(z+a)=Q_T(z)+(z,a)+Q_T(a)$からtube座標の式を得る。
-逆に$n_a(f)$の$L_0$成分は$a$なので、格子を保つなら$a\in L_0$である。
-偶格子であることが$Q_T(a)\in\mathbf Z$を保証する。
-
-GSpin levelに移っても指数が二倍されないことを確認する。
-Clifford関係を$xy+yx=(x,y)$とすると
-\[
- g_a=1-ea\in C^+(T),\qquad (ea)^2=0,\qquad
- g_a^{-1}=1+ea=g_a^*
-\]
-である。共役$x\mapsto g_axg_a^{-1}$は$n_a$を与えるので、
-$g_a$は整Spin群の元である。
-従って全ての$a\in L_0$が最大整Clifford levelにも持ち上がる。
-HMPの符号を用いる$V=T(-1)$では$\ell=-e$に取り替え、
-同じ計算を$1-\ell a\in C^+(V)$に適用する。
-$L_0$がunimodularであることから双対格子の主張も従う。
-\end{proof}
-
-\paragraph{通常の三組の指数.}
-$E_8$の正定値形式を$\langle\ ,\ \rangle$とし、
-\[
- z=\tau u+\zeta+\omega v,\qquad
- \xi=m u-r+n v\quad(r\in E_8)
-\]
-と書くと
-\[
- (\xi,z)=n\tau+\langle r,\zeta\rangle+m\omega,\qquad
- Q_T(\xi)=nm-\frac{\langle r,r\rangle}{2}.
-\]
-従って本稿のFourier単項式は
-\begin{equation}\label{eq:standard-integral-fourier-monomial}
- q^\xi=\exp\bigl(2\pi i(\xi,z)\bigr)
- =\exp\bigl(2\pi i(n\tau+\langle r,\zeta\rangle+m\omega)\bigr).
-\end{equation}
-正則な保型形式の指数は$\xi\in L_0\cap\overline{\mathcal C^+}$、すなわち
-$n,m\ge0$かつ$2nm-\langle r,r\rangle\ge0$を満たす。
-幾何的切断については、正錐を覆うトロイダル錐への正則延長と
-正錐の自己双対性から、この支持条件が得られる。
-$E_8$の座標を直交基底で書けば半整数が現れることがあるが、
-指数格子はその座標格子ではなく整数格子$E_8=E_8^\vee$である。
-
-\paragraph{HMPの符号とTate twist.}
-\cite{HMP}はsignature $(10,2)$の格子を用いるので
-\[
- V=T(-1),\qquad [x,y]_V=-(x,y)_T,\qquad
- \ell_{ \mathrm{HMP}}=-e,\qquad \ell_{ \mathrm{HMP}}^*=f
-\]
-とする。すると$[\ell_{ \mathrm{HMP}},\ell_{ \mathrm{HMP}}^*]_V=1$であり、
-同文献のtube vectorは
-\[
- \ell_{ \mathrm{HMP}}^*+z-Q_V(z)\ell_{ \mathrm{HMP}}
-       =\mathbf v(z)
-\]
-と完全に一致する。同文献の(4.4.2)のunipotent変換も$n_a$に一致する。
-また(5.4.4)のcharacter対応を$\alpha_{\mathrm{HMP}}$と書けば、
-本稿の指数$\xi$に対応するcharacterは
-\[
- \alpha(\xi)=\alpha_{\mathrm{HMP}}(-\xi)
-       \in\Gamma_\Phi^\vee(1)
-\]
-である。実際、\cite[Lemma~5.4.4]{HMP}により、identity component上で
-\[
- q^{\alpha(\xi)}(z)
-   =\exp(2\pi i[-\xi,z]_V)
-   =\exp(2\pi i(\xi,z)_T).
-\]
-ここでは(5.4.1)の$(-2\pi i)^{-1}$と(5.4.9)の負号をともに含めている。
-一方だけを省けば指数の符号が逆転する。
-
-\begin{proposition}\label{prop:primitive-cusp-hodge-frame}
-$\lambda$を幾何的整模型の実際の重み一Hodge直線とする。
-$\mathcal D^+$のsimilitude像を$2\pi i$に選ぶと、
-原始cuspの代数的自明化に双対なframeは、identity componentのBetti表示で
-\begin{equation}\label{eq:two-pi-i-integral-hodge-frame}
- h_{\mathrm{cusp}}(z)=(2\pi i)\mathbf v(z)
-\end{equation}
-となる。このframeは全ての$p$、特に$p=2$でHMPの整形式的cusp chartへ延長する。
-$s$を重み$k$の幾何的有理切断とし、Betti表示で
-\[
- s^{\mathrm{an}}(z)=F_{\mathrm{B}}(z)\mathbf v(z)^{\otimes k}
-\]
-と書くと、代数的$q$展開の解析関数は
-\begin{equation}\label{eq:normalized-classical-fourier-function}
- \mathcal F(s)(z)=(2\pi i)^{-k}F_{\mathrm B}(z),\qquad
- s^{\mathrm{an}}(z)=\mathcal F(s)(z)h_{\mathrm{cusp}}(z)^{\otimes k}
-\end{equation}
-である。これを本稿の整数性を論じる古典的Fourier正規化とする。
-\end{proposition}
-\begin{proof}
-\cite[Proposition~3.5.1, Remark~3.5.2]{HMP}は、similitudeの一次元表現の
-代数的自明化を$\operatorname{Lie}(\mathbf G_m)$の生成元$q\partial/\partial q$から定める。
-そのBetti表示は$1/(2\pi i)$である。
-したがって\cite[Proposition~4.6.1の直前の式]{HMP}にある代数的切断は
-\[
- \ell_{\mathrm{dR}}^{\mathrm{an}}=-\frac{e}{2\pi i}
-\]
-であり、Hodge直線の自明化は
-\[
- u\longmapsto[\ell_{\mathrm{dR}},u]_V
-       =\frac{(e,u)_T}{2\pi i}.
-\]
-$(e,\mathbf v(z))=1$なので、その値が一となるframeは
-\eqref{eq:two-pi-i-integral-hodge-frame}である。
-$\ell_{\mathrm{HMP}}$が$I\cap V_{\mathbf Z_{(p)}}$の原始生成元であるため、
-\cite[Proposition~8.2.1]{HMP}はこの代数的自明化の整延長を与える。
-\cite[Proposition~8.2.3]{HMP}の整$q$ chartは、
-標数零でLemma~5.4.4の指数関数を与える射の一意な延長である。
-従って\eqref{eq:standard-integral-fourier-monomial}との一致にも、
-$p=2$で追加の係数や指数の二倍は現れない。
-\end{proof}
-
-\begin{remark}\label{rem:period-pullback-and-two-pi-i}
-$h_{\mathrm{cusp}}$の表示に$2\pi i$が含まれることと、
-その代数的frameが整数上定義されることは矛盾しない。
-$2\pi i$はBetti--de Rham比較に現れる周期であり、整数環の元として扱っていない。
-本稿のK3周期引戻しは、MP/KMの整de Rham比較により
-$\lambda$をK3族の実際のHodge直線と同一視している。
-従って係数側のresidue frame、$\mathcal R_{\mathbf Z}^{W}$および
-$\tau_{252}=s_{252}/(4\cdot3^{20})$の正規化を変更する必要はない。
-変わるのは、同じ切断をBettiのtube vectorで表した係数と、
-代数的cusp frameで表したFourier係数の間を明示することである。
-$\mathbf v(z)$自体を整frameと呼ぶと、ここに重みごとの$(2\pi i)^k$を落とす。
-\end{remark}
-
-
-\subsection{原始cuspの整Fourier展開と垂直付値}
-\label{subsec:integral-fourier-valuation}
-
-ここではFourier係数の規約を、HMPの自動保型束の代数的自明化で固定する。
-以下の付値命題は\cite[Propositions~8.2.1, 8.2.3,
-Corollary~8.2.4とその証明]{HMP}の整$q$展開原理を、
-本稿の格子比較に必要な形で書き直したものである。
-この既知の原理と、係数不変式環への本稿の適用を区別する。
-
-\paragraph{素数ごとのlevelとcuspの指定.}
-$T=2U\perp E_8(-1)$を固定し、$I\subset T_{\Q}$を原始等方直線とする。
-整双曲平面の二つの等方直線を$I,I^*$として取り、
-$I\cap T$の原始生成元を$\ell$とする。
-HMPの二次形式の符号規約を用いるときは、対応する生成元と対の符号も同時に選ぶ。
-各素数$p$で
-\[
- K=K_p^{\max}K^p\subset G(\mathbf A_f),\qquad G=\operatorname{GSpin}(V_{\Q}),\quad V=T(-1)
-\]
-を取り、$K_p^{\max}$は自己双対格子のhyperspecial subgroup、
-$K^p$は十分小さく、$K$はneatとする。
-必要なcone decompositionもprime-to-$p$ levelだけを縮めて選ぶ。
-全素数に共通する一つのneat levelは仮定しない。
-
-cusp labelを$\Phi=(P,\mathcal D^+,1)$とし、$P$は$I$の安定化群、
-$\sigma\in\Sigma_\Phi$は次元十の有理多面錐とする。
-$\Gamma_\Phi=U_\Phi(\Q)\cap K_\Phi$、
-\[
- M_{\Phi,\sigma}
- =\{\alpha\in\Gamma_\Phi^\vee(1):\langle\alpha,\sigma\rangle\ge0\}
-\]
-と置く。$\sigma$が最大次元なので、この半群に非自明な可逆元はない。
-$R[[M_{\Phi,\sigma}]]$は、半群環の非定数単項式イデアルに関する完備化である。
-
-$I^*$から得られる\cite[式~(4.6.6)]{HMP}のsectionを
-$s:\mathbf G_m\to Q_\Phi$とする。
-整双曲平面の存在と\cite[Lemma~9.1.3]{HMP}により、
-$s(\Z_p^\times)\subset K_{\Phi,p}$である。
-従って
-\[
- K_0=\Z_p^\times K_0^p\subset\mathbf A_f^\times,
- \qquad s(K_0)\subset K_\Phi
-\]
-を選べる。相互法則で定まる有限アーベル拡大$F/\Q$と有限集合を
-\[
- \mathcal A=\Q_{>0}^\times\backslash\mathbf A_f^\times/K_0
-       \simeq\operatorname{Gal}(F/\Q)
-\]
-で表し、$\mathfrak p\mid p$を一つ選んで$R=\mathcal O_{F,\mathfrak p}$とする。
-$F/\Q$は$p$で不分岐なので、$R$は一様化元$p$のDVRであり、
-$v_{\mathfrak p}(p)=1$と正規化できる。
-
-$X=\mathscr S_K(T,\Sigma)_R$を整トロイダルコンパクト化とする。
-HMPのHodge直線を本稿の記号で$\lambda$と書く。
-$\ell$が$I\cap T_{\Z_{(p)}}$を生成することから、
-\cite[Proposition~8.2.1]{HMP}は境界stratumに沿う完備化上に整同型
-\begin{equation}\label{eq:fourier-integral-hodge-frame}
- \iota_\ell:\lambda\xrightarrow{\sim}\mathcal O,
- \qquad u\longmapsto[\ell_{\mathrm{dR}},u]
-\end{equation}
-を与える。ここで$\ell_{\mathrm{dR}}$は同文献の代数的切断であり、
-Betti局所系の定数ベクトル$\ell$と規約を区別する。
-
-\cite[Proposition~8.2.3]{HMP}により、各$a\in\mathcal A$に対して形式的cusp chart
-\[
- \operatorname{Spf}R[[M_{\Phi,\sigma}]]\longrightarrow\widehat X
-\]
-があり、対応する点の\'etale局所環の射は忠実平坦である。
-形式近傍への制限、\eqref{eq:fourier-integral-hodge-frame}の$k$乗、
-このchartへの引戻しで、切断$u$の展開を
-\[
- \operatorname{FJ}^{(a)}_\ell(u)
-   =\sum_{\alpha\in M_{\Phi,\sigma}}c_{a,\alpha}(u)q^\alpha
-\]
-と定義する。
-
-\begin{proposition}[垂直付値とFourier係数の付値]
-\label{prop:fourier-componentwise-valuation}
-上の設定で、$C$を$X$の連結成分、$\eta_C$をその特殊ファイバーの一般点とする。
-$a\in\mathcal A$の閉cuspが$C$に属するならば、任意の
-$u\in H^0(X_F,\lambda^k)$に対して
-\begin{equation}\label{eq:fourier-componentwise-minimum}
- \operatorname{ord}_{\eta_C}(u)
-       =\min_{\alpha\in M_{\Phi,\sigma}}
-                   v_{\mathfrak p}(c_{a,\alpha}(u)).
-\end{equation}
-$u|_{C_F}=0$の場合は両辺を$+\infty$とする。
-非零の場合、右辺は有限な整数であり、最小値は達成される。
-
-一つの$\Phi,\sigma$から得られる全$a$のcuspは$X$の全連結成分を検出する。
-従って任意の整数$n$に対して
-\begin{equation}\label{eq:fourier-all-coefficients-divisibility}
- u\in p^n H^0(X,\lambda^k)
- \quad\Longleftrightarrow\quad
- c_{a,\alpha}(u)\in p^nR\quad(\text{全ての }a,\alpha)
-\end{equation}
-である。特に展開射は単射で、その像は$p$飽和である。
-これらは$p=2$を含む全ての素数で成立する。
-\end{proposition}
-\begin{proof}
-$T$は$p$で自己双対なので、open Shimura模型は滑らかで、
-特殊ファイバーは幾何学的に正規である。
-\cite[Corollary~8.2.4の証明, Remark~8.2.5]{HMP}により、
-整トロイダルコンパクト化の各連結成分の特殊ファイバーは
-幾何学的に連結かつ正規であり、従って整である。
-同じ証明および\cite[Proposition~4.6.3の証明]{HMP}の強近似により、
-上の全$a$の閉cuspは全連結成分に到達する。
-
-非零の$u|_{C_F}$について$m=\operatorname{ord}_{\eta_C}(u)$と置く。
-特殊ファイバーは被約なので$\operatorname{ord}_{\eta_C}(p)=1$である。
-$u$は標数零のコンパクト化上で正則なので水平な余次元一の点には極がない。
-従って$p^{-m}u$は$C$の全ての余次元一の点で正則であり、
-$C$の正規性から$C$全体で正則である。
-その特殊ファイバー上への還元は一般点で非零である。
-特殊ファイバーが整であるため、この還元のgermはそのどの点でも零にならない。
-
-選んだ閉cuspの局所環を完備化しても、さらにHMPの形式的cusp chartへ引き戻しても、
-このgermの非零性は保たれる。
-前者はNoether局所環の完備化の忠実平坦性、
-後者はProposition~8.2.3の\'etale局所環の忠実平坦性を使う。
-いずれも$p$による剰余を取った後も忠実平坦である。
-\eqref{eq:fourier-integral-hodge-frame}が整同型なので、
-$\operatorname{FJ}^{(a)}_\ell(p^{-m}u)$は
-$R[[M_{\Phi,\sigma}]]$の元であり、modulo $p$で零ではない。
-従って全係数の付値は非負で、少なくとも一つの係数の付値は零である。
-これが\eqref{eq:fourier-componentwise-minimum}を与える。
-
-ここでは係数の分母が一様に有界であることも従う。
-別の説明として、$X$はquasi-compactかつseparatedで、
-平坦局所化による$H^0$の基底変換から
-\[
- H^0(X,\lambda^k)[1/p]=H^0(X_F,\lambda^k)
-\]
-である。従ってある$p^N$を掛ければ$u$は整切断となる。
-任意の$F[[M_{\Phi,\sigma}]]$の元に一様な分母を仮定しているのではなく、
-大域的有理切断の展開は$R[[M_{\Phi,\sigma}]][1/p]$に入るのである。
-
-全成分について\eqref{eq:fourier-componentwise-minimum}を適用し、
-水平正則性と正規性を再び使えば\eqref{eq:fourier-all-coefficients-divisibility}を得る。
-単射性は各成分の一つの形式近傍で検出できる。
-像の$p$飽和性は$n=1$の場合から従う。
-証明の入力は全て自己双対な$p=2$の場合も含み、群の位数で割る操作は用いていない。
-\end{proof}
-
-\begin{remark}
-連結成分を指定せずに、任意の一つのneat-level cuspだけから全成分の整性を
-結論することはできない。命題では、一つの原始cusp型の全$a$を用いる。
-また$\ell$を$\Z_{(p)}$の単元倍に変えると係数も重み$k$の単元倍となり、
-付値は変わらない。一方、非原始な生成元への変更は付値を変える。
-Betti表示の単なるtube vectorを代数的な整Hodge frameと同一視してもいけない。
-\end{remark}
-
-\begin{lemma}[最大levelの一つの展開への帰着]
-\label{lem:full-level-single-cusp-expansion}
-$K^{\max}=G(\mathbf A_f)\cap C(V_{\widehat\Z})^\times$とし、
-$u$を最大levelのHodge直線の切断で、標数零のトロイダル模型上で正則なものとする。
-$u$を上のneat levelへ引き戻したとき、全ての$a$の展開は、
-最大levelの平行移動格子
-\[
- \Gamma_{\max}=U_\Phi(\Q)\cap K_\Phi^{\max}
-\]
-の双対による共通の指数付けで、一つの同じ展開になる。
-小さなlevelの双対格子に新たに現れる指数の係数は零である。
-$u$が$\Q$上定義されていれば、この共通展開の係数は$\Q$に属す。
-\end{lemma}
-\begin{proof}
-この議論は\cite[Lemma~9.1.3, 式~(9.1.7)の直後]{HMP}にある。
-そこで用いられる展開の一致は、Borcherds積であるという性質を必要としない。
-
-各類$a\in\mathcal A$の代表を$\widehat\Z^\times$に取る。
-整双曲平面に対するLemma~9.1.3から$s(a)\in K_\Phi^{\max}$である。
-従って各成分から最大levelへの複素解析的な射は、いずれも
-\[
- z\longmapsto[z,s(a)K^{\max}]=[z,K^{\max}]
-\]
-となる。よって$\mathcal D^+$上へ引き戻した切断は全て同じである。
-さらに\cite[Proposition~4.6.1の直前の式]{HMP}のHodge自明化に現れる
-$\operatorname{rat}(a)$は$1$である。
-\cite[Lemma~5.4.4]{HMP}の指数座標に現れる同じ因子も$1$なので、
-自明化した解析関数と指数座標の両方が$a$に依存しない。
-
-neat levelの平行移動格子は$\Gamma_{\max}$に含まれるが、
-関数自体は$\Gamma_{\max}$を周期に持つ。
-Fourier展開の一意性により、追加された双対指数の係数は零で、
-残る係数は全て同じである。
-錐やその細分を変えた場合も、同じ周期的な正則関数のFourier係数を使うので、
-共通の指数に対する係数は変わらない。
-これは、実周期に関する積分で与えられるFourier係数が
-正の錐内の虚部の選択に依存しないことからも分かる。
-最後に\cite[Proposition~4.6.3]{HMP}の相互法則は
-\[
- c_{aa_\tau,\alpha}(u)=\tau(c_{a,\alpha}(u))
- \qquad(\tau\in\operatorname{Aut}(\C/\Q))
-\]
-を与える。左辺は$a$に依存しないので、係数は$\Q$に属す。
-\end{proof}
+\input{sections/wild-cusp}
 
 \paragraph{全整数のFourier格子.}
 最大levelの原始cuspと\eqref{eq:fourier-integral-hodge-frame}の代数的frameを固定し、
@@ -16609,14 +15830,14 @@ K. Madapusi Pera,
 arXiv:1301.6326v3 (2014).
 \url{https://arxiv.org/abs/1301.6326}.
 確認箇所：\S4.1, Propositions~4.2, 4.6--4.7, Theorem~4.8, Proposition~4.11, Corollary~4.15.
-\bibitem[KM16]{KimMP2}
+\bibitem[KM16]{KM2}
 W. Kim and K. Madapusi Pera,
 \emph{2-adic integral canonical models},
 Forum Math. Sigma \textbf{4} (2016), e28.
 \url{https://doi.org/10.1017/fms.2016.23}.
 確認箇所：Theorem~1, Appendix~A.5, Proposition~A.12。
 K3周期写像には次の訂正を併用する。
-\bibitem[MP20]{MP2Erratum}
+\bibitem[MP20]{KM2Erratum}
 K. Madapusi Pera,
 \emph{Erratum to appendix to ``2-adic integral canonical models''},
 Forum Math. Sigma \textbf{8} (2020), e14.
@@ -17287,5 +16508,14 @@ M. Abouzaid and T. Kragh,
 Q. Liu and J. Tong, \emph{N\'eron models of algebraic curves},
 \url{https://arxiv.org/abs/1312.4822v1}.
 使用箇所：Definition~2.2, Corollary~1.2(1), Theorem~4.1, Remark~4.5。
+\bibitem[BBV25]{BBVLatticeK3}
+Danny Bragg, Emma Brakkee and Anthony V\'arilly-Alvarado,
+\emph{Moduli of lattice-polarized K3 surfaces and boundedness of Brauer groups},
+arXiv:2510.11477v1 (2025).
+\url{https://arxiv.org/abs/2510.11477v1}.
+参照箇所は Definitions~2.4--2.5, Example~2.9, Theorems~2.11, 2.20。
+相対 Picard 層で定義した $\mathcal P_{(M,\{H_{30}\})/\Z}$ の
+代数性と全整数上の滑らかさに用いる。
+
 \end{thebibliography}
 \end{document}

@@ -1,15 +1,12 @@
-% !TeX root = ../categorical-modular-forms.tex
+% !TeX root = ../integral-orthogonal-forms.tex
 \label{cm:fourier}
 
-本節では、係数環$\Lambda$とその不変式環$R=\Lambda^G$を、
+本節では、一般Weierstrass係数環$S$とその不変式環$R=S^G$を、
 実際のHodge直線に関する整保型形式環と比較する。
-圏側からの入力は、既述の標識付きモジュライ比較と、
-その比較が原始CY直線$\lambda_{\mathrm{CY}}$を
-係数族のresidue Hodge直線へ移すことである。
-算術的な追加入力は、総合研究稿\cite[\S11.6]{E12Volume}の
-全素数での垂直一般点の検出である。
-その適用条件と証明の要点を以下に明記する。
-有限生成性については本稿の商の構成を用い、本節の周期比較には仮定しない。
+必要な幾何的入力は、判別式開集合上の同変な境界解消、
+豊富偏極、全素数での整周期射、および全ての垂直一般点の検出である。
+これらを係数族から直接構成し、原始cuspの代数的frameまで本節内で固定する。
+有限生成性は前節の商の構成によるもので、周期比較の仮定にはしない。
 
 \subsection{格子、Hodge直線、有理比較}
 \label{cm:automorphic-data}
@@ -44,7 +41,7 @@ full levelでは十分小さいneat levelへ引き戻し、有限deck群の等�
 
 \begin{proposition}[有理周期比較]
 \label{cm:rational-comparison}
-residueによるHodge標構と、圏の原始CY標構を対応させる周期引戻しは、
+residueによるHodge標構を用いる周期引戻しは、
 次数を保つ同型
 \begin{equation}\label{cm:eq-rational-comparison}
  \operatorname{per}^*:
@@ -72,318 +69,29 @@ residueによるHodge標構と、圏の原始CY標構を対応させる周期引
 有理構造を選び直す操作は行っていない。
 \end{proof}
 
-素数$p$ごとに、$p$部分をhyperspecialとする十分小さいneat levelを選び、
-その正規な整トロイダル模型を$X_p$とする。
-これは$T$が全ての$p$で自己双対であることから、二でも構成できる
-\cite[\S\S6.3, 8.1]{HMP}。
-必要なら有限な不分岐係数拡大と共通のlevel細分を行う。
-$u\in M_k^{\mathrm{geom}}(\mathbf Q)$が$\mathbf Z_{(p)}$上整であるとは、
-その引戻しが$X_p$上のHodge切断へ延長することをいう。
-この条件は有限\'etaleなlevel変更に関して降下し、錐分割に依存しない。
-こうして得られる格子を$M_k^{\mathrm{geom}}(\mathbf Z_{(p)})$とし、
-\begin{equation}\label{cm:eq-geometric-integral-ring}
- M_k^{\mathrm{geom}}(\mathbf Z)
-   =\bigcap_pM_k^{\mathrm{geom}}(\mathbf Z_{(p)})
-       \subset M_k^{\mathrm{geom}}(\mathbf Q),\qquad
- M_\bullet^{\mathrm{geom}}(\mathbf Z)
-   =\bigoplus_{k\geq0}M_k^{\mathrm{geom}}(\mathbf Z)
-\end{equation}
-と定める。一つのneat levelが全ての素数でhyperspecialであるとは仮定しない。
-
-\subsection{垂直一般点を検出する周期開集合}
+\subsection{全整数上の幾何と垂直一般点}
+\label{subsec:all-integer-vertical-comparison}
 \label{cm:vertical-period}
+\input{sections/wild-polarization}
+\input{sections/wild-geometry}
+以下では$A_W=S$、$G_W=G$、$\mathcal R_W=R$と同一視する。
+\input{sections/wild-period}
 
-一般Weierstrass式の楕円判別式を$\Delta_W(x)$とし、
-\[
- \mathscr D=\operatorname{Disc}_{14}(\Delta_W),\qquad
- S^{\mathrm{gen}}=\operatorname{Spec}\Lambda[\mathscr D^{-1}],\qquad
- \mathscr W^{\mathrm{gen}}
-   =[S^{\mathrm{gen}}/(G\rtimes\mathbf G_m)]
-\]
-とおく。ここで$\operatorname{Disc}_{14}$は十四次の普遍判別式多項式であり、
-最高次係数が消える特殊化も含む。
+\input{sections/wild-cusp}
 
-% E12Volume: lem:uniform-small-prime-open,
-% lem:general-weierstrass-tangent-injection,
-% subsection subsec:all-integer-vertical-comparison.
-\begin{lemma}[全素数での垂直成分の検出]
-\label{cm:vertical-detection}
-上の開集合について、次が成立する。
-\begin{enumerate}
- \item 全ての素数$p$に対して$\mathscr D\notin p\Lambda$である。
- $S^{\mathrm{gen}}$上の係数族は、境界の同変な同時解消によって、
- 原始$M$標識を持つ滑らかなK3族になる。
- \item 各$p$でorientationと適切なprime-to-$p$ levelを加えると、
- $\mathscr W^{\mathrm{gen}}_{\mathbf Z_{(p)}}$から
- $T$の整Shimura模型への周期射は\'etaleである。
- そのHodge直線の引戻しは、residueで生成される係数族のHodge直線と
- 整係数で同型である。
- \item 同じlevelを持つトロイダル模型の各特殊ファイバーの
- 既約成分の一般点は、この周期射の像で検出される。
-\end{enumerate}
-\end{lemma}
-\begin{proof}
-境界の同時解消と係数族の接写像の計算には
-\cite[補題11.21--11.22]{E12Volume}を用いる。
-この入力は全整数上の一般Weierstrass式に対するものであり、
-短いWeierstrass式へ二・三で割って移ることを前提としない。
-適用範囲を確認しておく。
-
-$[x^{14}]\Delta_W=-432$であり、普遍判別式の恒等式
-\[
- \left.\operatorname{Disc}_{14}
-       (a_{14}x^{14}+\cdots+a_0)\right|_{a_{14}=0}
-    =a_{13}^{2}\operatorname{Disc}_{13}
-       (a_{13}x^{13}+\cdots+a_0)
-\]
-から、二・三ではこの開集合がordinaryかつ十三個の単純な有限特異ファイバーを
-持つ開集合となる。同文献の明示的なordinary例は
-$\mathscr D\bmod p\ne0$を与える。五以上では十四個の単純な有限特異ファイバーを
-持つ開集合を使う。境界のtoric解消は全て整数上で定義され、
-原始residueと標識を保存する。
-
-標識格子$M$のGram行列は単模であるから、その十個のde Rham Chern類は
-非退化な空間を張り、Hodge直線と交わらない。
-したがって標識を保つK3変形空間は全素数で滑らかで相対次元十である。
-係数商からこの変形空間への接写像が単射であることは、
-同文献の一般Weierstrass座標変換の計算による。
-二では$A_1$の一次係数、三では平方完成後の$A_2$の二次係数が
-ordinary条件により可逆となり、許された座標変換の次数を強制する。
-
-原始豊富クラス$H\in M$を選び、$H^2=2d$、
-$L_d=H^\perp\subset\Lambda_{\mathrm{K3}}$、$N=H^\perp\cap M$とおく。
-奇素数では$2d$を$p$で可逆に選べ、二では同文献の平方
-$1426=2\cdot713$の原始豊富クラスを使う。
-このクラスは一つの標識曲線との交点が一であり、
-そのde Rham Chern類はHodge直線に入らない。
-したがって族は原始偏極K3モジュライのsmooth locusに入り、
-\cite[Proposition~A.12]{KM2}の周期定理を、
-\cite[Lemma~1.11およびProposition~A.12の修正証明]{KM2Erratum}
-の整de Rham比較とともに適用できる。
-
-ここでは整格子として$L_d=N\perp T$である。
-SO模型の間の有限射
-\[
- j:\mathscr S(T)\longrightarrow\mathscr S(L_d)
-\]
-には\cite[Appendix~A.6]{KM2}を直接用いる。
-これは$L_d$の$p$での自己双対性を要求しない。
-Hodge直線の比較には、$L_d$を$p$で自己双対な格子$L^\diamond$へ
-原始的に埋め込み、$\lambda_{L_d}$を$L^\diamond$のHodge直線の引戻しとして取る。
-$T$と$L^\diamond$に対する\cite[Appendix~A.5]{KM2}の有限\'etale
-GSpin被覆上で\cite[Proposition~6.6.1]{HMP}を用いれば、
-中心が標準二次表現に自明に作用することから
-$j^*\lambda_{L_d}\simeq\lambda_{\mathrm{aut}}$が降下する。
-Appendix~A.5はこの自己双対な二つの格子にだけ適用している。
-$p=2$での$L_{713}$はほぼ自己双対にとどまるので、
-その有限射をAppendix~A.5から直接導くことはしない。
-
-偏極K3周期射を$g$とする。
-標数零の$T$-周期射のグラフを有限空間
-$\mathscr W^{\mathrm{gen}}\times_{\mathscr S(L_d)}\mathscr S(T)$の中で閉じると、
-各正規なsource成分上の有限双有理射を得る。
-これが同型であることから$T$-周期射が延長する。
-$g$の接写像は前述の接写像の単射性とK3周期射の\'etale性により単射であり、
-$dg=dj\circ d\operatorname{per}$から$d\operatorname{per}$も単射である。
-両辺は滑らかで相対次元十なので、周期射は\'etaleである。
-Hodge直線の同型は上述の整de Rham比較から従う。
-
-最後に、一つのordinary点に到達するだけでは全垂直成分の検出にならない。
-最大Clifford levelの連結性は\cite[Lemma~9.1.3]{HMP}による。
-同文献のlevelと全整直交群との照合は
-\cite[\S11.6のClifford持上げの計算]{E12Volume}による。
-その算術群の像は$SO^+(T)$であり、より小さいlevelの各連結成分は
-この最大levelへ有限全射する。
-有理周期像は非空な開集合なので、小さいlevelの全ての標数零の連結成分と交わる。
-一方、係数側のorientation・level被覆の各連結成分は、
-連結な$\mathscr W^{\mathrm{gen}}$へ有限\'etale全射する。
-orientationは二でも定数$\mathbf Z/2$の\'etale被覆として取り、$\mu_2$に置き換えない。
-したがって各target成分の特殊ファイバーにもsourceから点が到達する。
-十分な不分岐係数拡大の後、各連結トロイダル成分の特殊ファイバーは既約である
-\cite[Corollary~8.2.4の証明, Remark~8.2.5]{HMP}。
-周期射の像は開なので、その特殊ファイバーの一般点を含む。
-\end{proof}
-
-\subsection{係数のGauss付値とHodge切断の整性}
-\label{cm:gauss-hodge}
-
-$0\ne f\in\Lambda\otimes\mathbf Q$に対し、係数多項式としての
-Gauss付値を
-\[
- v_p^{\mathrm G}(f)=\min\{v_p(a):a\text{ は }f\text{ の非零係数}\},
- \qquad v_p(p)=1
-\]
-とする。
-
-\begin{proposition}\label{cm:integral-hodge-comparison}
-\eqref{cm:eq-rational-comparison}は次数環の同型
-\begin{equation}\label{cm:eq-integral-hodge}
- M_\bullet^{\mathrm{geom}}(\mathbf Z)\simeq R
-\end{equation}
-へ制限される。より正確には、$u$と$f=\operatorname{per}^*u$が対応するとき、
-各$p$の各連結トロイダル成分$C$の垂直一般点$\eta_C$について
-\begin{equation}\label{cm:eq-gauss-vertical}
- \operatorname{ord}_{\eta_C}(u)=v_p^{\mathrm G}(f)
-\end{equation}
-である。
-\end{proposition}
-\begin{proof}
-$u$は標数零のトロイダル模型上正則なので、水平な余次元一の点には極を持たない。
-正規性により、整延長のために検査すべき点は垂直一般点だけである。
-補題\ref{cm:vertical-detection}は全てのその点を検出し、
-Hodge直線を係数族のresidue直線へ整係数で同定する。
-$\mathscr D\notin p\Lambda$なので、係数atlasの垂直一般点の局所環は
-開集合へ移っても$\Lambda_{(p)}$のままである。
-この離散付値環でresidueに関する$f$の付値は$v_p^{\mathrm G}(f)$である。
-level被覆と滑らかなatlasの垂直一般点では$p$が一様化元であり、
-その引戻しは付値を変えない。これで\eqref{cm:eq-gauss-vertical}を得る。
-
-従って$u$が$\mathbf Z_{(p)}$上整である条件は
-$f\in\Lambda\otimes\mathbf Z_{(p)}$に一致する。
-座標変換群のcoactionの標的は整数上torsion-freeなので、
-有理係数で不変な整係数多項式は整係数でも不変である。
-局所化が等化子と可換することも使うと、
-\[
- (\Lambda\otimes\mathbf Q)^G
-      \cap(\Lambda\otimes\mathbf Z_{(p)})
-   =(\Lambda\otimes\mathbf Z_{(p)})^G
-   =R\otimes\mathbf Z_{(p)}.
-\]
-全素数の交叉を取り、積との両立を使えば\eqref{cm:eq-integral-hodge}を得る。
-
-full levelへの降下では群の位数で平均しない。
-有理切断の正則延長は一意なので、有理的に満たすdeck群の不変条件は
-延長後にも成立する。二での反射による降下にも同じ議論が適用される。
-\end{proof}
-
-\subsection{原始cuspとFourier係数の規約}
-\label{cm:primitive-cusp}
-
-分解
-\[
- T=U(e,f)\perp L_0,\qquad L_0=U\perp E_8(-1),\qquad
- e^2=f^2=0,\quad(e,f)=1
-\]
-を固定し、$\mathbf Qe$を原始line cuspとする。
-$Q(x)=(x,x)/2$とし、$L_{0,\mathbf R}$の選んだ正錐を$\mathcal C^+$とする。
-tube座標$z\in L_{0,\mathbf R}+i\mathcal C^+$に対し
-\[
- \mathbf v(z)=f+z-Q(z)e
-\]
-とおけば、$(e,\mathbf v(z))=1$である。
-
-指数格子はちょうど$L_0$である。実際、$a\in L_0$に対するEichler変換
-\[
- n_a(x)=x+(x,e)a-(x,a)e-Q(a)(x,e)e
-\]
-は整等長変換で、$n_a\mathbf v(z)=\mathbf v(z+a)$を満たす。
-逆に$a\in L_0\otimes\mathbf Q$について$n_a$が$T$を保存すれば、
-$n_a(f)$の$L_0$成分から$a\in L_0$を得る。
-さらにClifford関係$xy+yx=(x,y)$の下で$1-ea$は整Spin群の元として
-$n_a$へ持ち上がるので、GSpin模型へ移っても指数が二倍されることはない。
-$L_0$は自己双対なので、そのcharacter格子も$L_0$である。
-Fourier単項式を
-\begin{equation}\label{cm:eq-fourier-character}
- q^\xi(z)=\exp(2\pi i(\xi,z)),\qquad\xi\in L_0
-\end{equation}
-と固定する。
-
-Hodge frameも代数的に固定する。
-\cite{HMP}の符号規約では$V=T(-1)$、原始生成元は$\ell=-e$とする。
-同文献のsimilitudeの自明化を
-$\operatorname{Lie}(\mathbf G_m)$の生成元$q\partial/\partial q$から取り、
-選んだ複素連結成分のsimilitude像を$2\pi i$とする。
-このとき$\ell_{\mathrm{dR}}$のBetti表示は$-e/(2\pi i)$であり、
-そのpairingによるHodge直線の自明化に双対なframeは
-\begin{equation}\label{cm:eq-cusp-frame}
- h_{\mathrm{cusp}}(z)=(2\pi i)\mathbf v(z)
-\end{equation}
-である。
-これは\cite[Proposition~3.5.1, Remark~3.5.2,
-Proposition~4.6.1直前の式, Proposition~8.2.1]{HMP}の代数的自明化であり、
-全素数の整形式的cusp chartへ延長する。
-% E12Volume: prop:primitive-cusp-hodge-frame, Lemma 11.40 and Proposition 11.41.
-符号とTate twistを含む計算は\cite[\S11.10, 命題11.41]{E12Volume}にある。
-同文献のcharacterとの対応は$\xi\mapsto-\xi$であり、
-\eqref{cm:eq-fourier-character}の指数関数と一致する。
-
-従って、幾何的切断のBetti表示が
-$u^{\mathrm{an}}(z)=F_{\mathrm B}(z)\mathbf v(z)^{\otimes k}$なら、
-本稿のFourier係数を取る関数は
-\begin{equation}\label{cm:eq-normalized-fourier}
- \mathcal F(u)(z)=(2\pi i)^{-k}F_{\mathrm B}(z),\qquad
- u^{\mathrm{an}}(z)=\mathcal F(u)(z)h_{\mathrm{cusp}}(z)^{\otimes k}
-\end{equation}
-である。$2\pi i$はBetti--de Rham比較に現れる周期であり、
-整数環の元として用いているのではない。
-
-このframeで表した自明characterの重み$k$の正則保型関数$F$に対し、
+\paragraph{全整数のFourier格子.}
+上で固定した原始cuspの代数的frameで、自明characterの重み$k$の正則保型関数を
 \[
  F(z)=\sum_{\xi\in L_0\cap\overline{\mathcal C^+}}c_\xi(F)q^\xi(z)
 \]
-と書く。支持条件は境界での正則性に対応する。
+と表す。境界での正則性はこの支持条件に対応する。
 \begin{equation}\label{cm:eq-fourier-integral-ring}
  M_k^{\mathrm{Fourier}}(\mathbf Z)
    =\{F:c_\xi(F)\in\mathbf Z\text{ for every }\xi\},\qquad
  M_\bullet^{\mathrm{Fourier}}(\mathbf Z)
    =\bigoplus_{k\geq0}M_k^{\mathrm{Fourier}}(\mathbf Z)
 \end{equation}
-を本稿のintegral保型形式環と定める。
-この定義では$F$の有理性を先に仮定しない。
-
-\subsection{Fourier係数の最小付値}
-\label{cm:fourier-content}
-
-\begin{lemma}[成分ごとの付値比較]
-\label{cm:fourier-valuation}
-素数$p$を固定し、$X_p$の一つの連結成分$C$を
-十分な不分岐係数拡大の後で取る。
-その特殊ファイバーの一般点を$\eta_C$とし、
-$C$に属する原始line cuspの整形式的chartを一つ取る。
-$C$の標数零ファイバー上で非零かつ正則なHodge切断$u$の、このchartでの展開を
-$\sum_\xi c_\xi q^\xi$とすれば、
-\begin{equation}\label{cm:eq-fourier-valuation}
- \operatorname{ord}_{\eta_C}(u)=\min_\xi v_p(c_\xi)
-\end{equation}
-である。係数環は不分岐なので$v_p(p)=1$の正規化を保つ。
-\end{lemma}
-\begin{proof}
-$C$の特殊ファイバーは整である
-\cite[Corollary~8.2.4の証明, Remark~8.2.5]{HMP}。
-$m=\operatorname{ord}_{\eta_C}(u)$とおき、$v=p^{-m}u$を考える。
-$v$は水平な余次元一の点で正則であり、唯一の垂直一般点でも正則なので、
-$C$の正規性から$C$全体へ延長する。
-そのmod $p$の切断は特殊ファイバーの一般点で非零である。
-特殊ファイバーが整であることから、その切断のgermは
-どの点でも零切断ではない。
-
-原始cusp pairingはHodge直線を整に自明化する
-\cite[Proposition~8.2.1]{HMP}。
-また\cite[Proposition~8.2.3]{HMP}の整形式的cusp chartは、
-対応する\'etale局所環の完備化に対して忠実平坦である。
-従って$v\bmod p$の非零なgermはchart上でも非零であり、
-$v$の$q$展開の少なくとも一つの係数は単元である。
-他の係数は全て整なので、その最小付値は零である。
-再び$p^m$を掛ければ\eqref{cm:eq-fourier-valuation}を得る。
-ここで用いた一様な分母は、有理大域切断$u$から得られたものであり、
-任意の形式級数に分母の有界性を仮定したわけではない。
-\end{proof}
-
-最大levelでは、この判定を固定した一つの原始line cuspの展開にまとめられる。
-その理由を明記する。$T$は整双曲平面を含むので、
-\cite[Lemma~9.1.3]{HMP}により最大Clifford levelは連結であり、
-cuspの有限イデールラベルを整単元で代表できる。
-その単元の像はcusp level群に含まれるため、指数格子と
-\eqref{cm:eq-cusp-frame}のframeを保つ。
-したがってfull-level切断の各ラベルでの展開は一致する。
-neat levelへ引き戻しても、細分された指数格子で新たに現れる添字の係数が
-零になるだけである。
-このcusp型のstratumは各連結成分と交わる
-\cite[Corollary~8.2.4の証明]{HMP}。
-% E12Volume: lem:full-level-single-cusp-expansion.
-以上のlevelとラベルの照合は\cite[補題11.45]{E12Volume}のものである。
-また有理切断については、cuspラベルのGalois作用と同じ一致を用いる
-\cite[Proposition~4.6.3]{HMP}ことで、固定した展開の係数が$\mathbf Q$に属する。
+と定める。この定義では$F$の有理性を先に仮定しない。
 
 \begin{theorem}[全整数上のHodge--Fourier比較]
 \label{cm:integral-fourier-comparison}
@@ -403,10 +111,10 @@ $f=\operatorname{per}^*u$について、全ての素数$p$で
 である。
 \end{theorem}
 \begin{proof}
-有理切断については、補題\ref{cm:fourier-valuation}と
+有理切断については、命題\ref{cm:fourier-valuation}と
 全levelラベルでの展開の一致により、Fourier係数の$p$整性は
 全垂直一般点での正則性と同値である。
-命題\ref{cm:integral-hodge-comparison}と合わせれば
+定理\ref{cm:integral-hodge-comparison}と合わせれば
 \eqref{cm:eq-content}を得る。
 従って有理切断の範囲で\eqref{cm:eq-three-rings}が成立する。
 
@@ -425,13 +133,13 @@ $F$の同じ係数が整数であることから、この行列を用いて解�
 \end{proof}
 
 \begin{remark}\label{cm:period-scope}
-本節の同型は、原始CY/Hodge直線の正規化を固定した整切断環の同型である。
+本節の同型は、原始Hodge直線の正規化を固定した整切断環の同型である。
 長い幾何的入力は補題\ref{cm:vertical-detection}に集約されている。
 その周期射が構成される開集合は、二・三ではordinary条件を満たす。
 全係数境界や全ての非ordinary点で周期射を構成した、という主張は用いていない。
 また$R\otimes\mathbf F_p$を特殊ファイバー上の全Hodge切断環、
-あるいは$(\Lambda\otimes\mathbf F_p)^{G_{\mathbf F_p}}$と
+あるいは$(S\otimes\mathbf F_p)^{G_{\mathbf F_p}}$と
 自動的に同一視することもない。
 \eqref{cm:eq-three-rings}の$\operatorname{Proj}$への帰結は、
-本稿の圏モジュライの粗空間の構成と合わせて得られる。
+前節の係数商の粗空間の構成と合わせて得られる。
 \end{remark}

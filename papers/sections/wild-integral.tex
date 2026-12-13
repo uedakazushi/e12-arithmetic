@@ -1,228 +1,6 @@
 % !TeX root = ../integral-orthogonal-forms.tex
-\section{整係数格子と原始determinant形式}
+\section{原始determinant形式と算術規格化}
 \label{w-int-section}
-
-\subsection{一般Weierstrass係数とHodge直線}
-
-一般Weierstrass式を
-\begin{equation}\label{w-int-weierstrass}
- W=z^2+A_1(x)yz+A_3(x)z-y^3-A_2(x)y^2-A_4(x)y-A_6(x)=0
-\end{equation}
-とし、
-\[
- A_i(x)=\sum_{j=0}^{i}a_{i,j}x^j\quad(i=1,2,3,4),\qquad
- A_6(x)=x^7+\sum_{j=0}^{6}a_{6,j}x^j
-\]
-と置く。二十一係数の多項式環を
-\[
- S=\Z[a_{i,j}],\qquad \operatorname{wt}(a_{i,j})=7i-6j
-\]
-と書く。全ての係数重みは正である。変数の重みを
-$(w,x,y,z)=(1,6,14,21)$として次数$42$へ斉次化する。
-許された座標変換の群$G$は
-\begin{equation}\label{w-int-group}
- x\longmapsto x+r,\qquad
- y\longmapsto y+\rho(x),\qquad
- z\longmapsto z+\sigma(x)y+\eta(x),
- \quad \deg\rho\le2,\quad\deg\sigma\le1,\quad\deg\eta\le3
-\end{equation}
-である。これは$\Z$上の滑らかな十次元の群である。
-重み作用を加えた群を$H=G\rtimes\Gm$、不変式環を
-\begin{equation}\label{w-int-ring}
- R=S^G=\bigoplus_{k\ge0}R_k
-\end{equation}
-とする。係数族のHodge直線$\lambda$はPoincar\'e residueで標構を固定する。
-例えば$\partial W/\partial z\ne0$の座標開集合では
-\[
- \omega_W=\frac{dx\wedge dy}{2z+A_1y+A_3}
-\]
-である。この式の分母を標数二で一律に逆転するのではなく、
-residueの貼合せで定義した直線を使う。
-$G$はこの標構を保ち、重み$k$の不変式は$\lambda^{\otimes k}$の切断になる。
-
-次の有限性だけは、係数商についての伴論文の結果を使用する。
-\begin{proposition}[係数商からの入力]\label{w-int-finiteness}
-$R$は正規な有限生成$\Z$代数で、$\Z$上平坦であり、$R_0=\Z$である。
-各$R_k$は有限自由$\Z$加群である。また
-\begin{equation}\label{w-int-saturation}
- R\cap nS=nR\quad(n\ge1),\qquad
- R=S\cap R_\Q\quad\text{in }S_\Q.
-\end{equation}
-有理化は重み$4,10,12,16,18,22,24,28,30,36,42$の
-十一変数多項式環である。
-\end{proposition}
-\begin{proof}
-有限生成性は\cite[主定理(1)、係数商の構成]{E12CM}を用いる。
-同論文では有限慣性を持つ係数商の粗空間と正重みの収縮から証明され、
-以下の整保型形式との比較には依存しない。
-それ以外の代数的主張は直接確認できる。
-$R_k\subset S_k$であり、$S_k$は有限自由なので$R_k$も有限自由である。
-coactionの値域$S\otimes\mathcal O(G)$が$\Z$ torsion-freeであるため、
-$nf\in R$かつ$f\in S$なら$f\in R$であり、
-\eqref{w-int-saturation}が従う。
-$R$上整な$\operatorname{Frac}(R)$の元は、$S$の正規性から$S$に属し、
-有理関数としての不変性から$R$に属する。従って$R$は正規である。
-有理化では平方・立方完成と$x$の平行移動により、
-短い式の七次項をmonic、六次係数を零にした十一係数が得られる。
-\end{proof}
-
-この命題は$R\otimes\F_p=(S\otimes\F_p)^{G_{\F_p}}$を主張しない。
-両者の差は後に扱う還元問題そのものである。
-
-\subsection{全垂直成分を用いた整比較}
-
-格子と群を
-\[
- M=U\perp E_8(-1),\qquad T=2U\perp E_8(-1),\qquad\Gamma=O^+(T)
-\]
-と固定する。$T$は符号$(2,10)$の偶単模格子で、$M$のK3格子内の直交補である。
-$\Gamma$のHodge直線への実際の作用を使う。
-特に$-\mathrm{id}$はこの直線に$-1$で作用するので奇重みの自明character形式は零である。
-$M_k^{\mathrm{geom}}(\Q)$を、有理Shimura模型のトロイダルコンパクト化上の
-Hodge直線の$k$乗の切断空間とする。
-full levelの切断はneat level上の有限deck群の等化子として定義する。
-各素数$p$ごとに$p$部分がhyperspecialであるneat levelを選び、
-正規な整トロイダル模型上へ延長する切断を
-$M_k^{\mathrm{geom}}(\Z_{(p)})$とする。
-その全ての$p$にわたる共通部分を$M_k^{\mathrm{geom}}(\Z)$と書く。
-一つのneat levelが全ての$p$でhyperspecialであるとは仮定しない。
-
-一般Weierstrass不変式を
-\begin{align}
- b_2&=A_1^2+4A_2,&b_4&=A_1A_3+2A_4,&b_6&=A_3^2+4A_6,\\
- c_4&=b_2^2-24b_4,&
- c_6&=-b_2^3+36b_2b_4-216b_6
- \label{w-int-c-invariants}
-\end{align}
-とし、$\Delta_W\in S[x]$を$c_4^3-c_6^2=1728\Delta_W$で定める。
-ここで$\Delta_W$は整数係数の普遍楕円判別式である。
-\begin{equation}\label{w-int-disc-open}
- \mathscr D=\Disc_{14}(\Delta_W),\qquad
- \mathscr W^{\mathrm{gen}}=[\Spec S[\mathscr D^{-1}]/H]
-\end{equation}
-と置く。$\Disc_{14}$は十四次の普遍判別式多項式を意味する。
-最高次係数が消える場合にもこの多項式を特殊化する。
-
-\begin{proposition}[整周期比較に必要な幾何入力]
-\label{w-int-geometric-input}
-次の性質が成り立つ。
-\begin{enumerate}
- \item $\mathscr D\notin pS$は全ての素数$p$で成立する。
- $\mathscr W^{\mathrm{gen}}$の係数族は境界の同時解消により
- 原始$M$標識付きの滑らかなK3族を定める。
- \item 各$p$でorientationとprime-to-$p$ levelを加えた周期射は
- $T$の整Shimura模型へ\'etaleであり、
- 保型Hodge直線をresidue Hodge直線へ整係数で引き戻す。
- \item 必要な有限不分岐拡大の後、同じlevelのトロイダル模型の
- 特殊ファイバーの\emph{全ての}既約成分の一般点が、この周期開集合で検出される。
-\end{enumerate}
-\end{proposition}
-\begin{proof}[入力の所在と適用条件]
-係数族の境界解消と変形空間の計算は
-\cite[\S11.6、全素数の垂直比較]{E12Volume}、
-この三条件をまとめた形は\cite[整Fourier格子の節、垂直成分検出補題]{E12CM}
-を用いる。ここでは、二・三および全成分性に必要な条件を記す。
-
-$\deg\Delta_W$の形式的な最高次係数は$-432$である。
-二・三で次数が下がるときは
-$\Disc_{14}|_{a_{14}=0}=a_{13}^2\Disc_{13}$を使う。
-標数二の例
-$(A_1,A_2,A_3,A_4,A_6)=(x,0,1,0,x^7)$と、
-標数三の例$(0,x^2,0,1,x^7)$では、還元された楕円判別式はそれぞれ
-$x^{13}+x^3+1$と$-x^{13}+x^4-1$であり、いずれも平方自由である。
-大きい標数での非消滅は、後の補題\ref{w-int-short-discriminant}の二つの特殊化からも従う。
-
-変形論では$M$のGram行列が単模であることにより、十個のChern類が
-非退化な直交直和因子を作る。
-二では$[x]A_1\ne0$、三では$[x^2]b_2\ne0$というordinaryな係数開集合を使って
-三角座標変換の接空間を除くと、残りの変形空間は十次元になる。
-原始偏極$h\in M$の直交補を$L_d$とすると
-$L_d=(M\cap h^\perp)\perp T$は整直交分解である。
-その有限なSO模型間の射は\cite[Appendix~A.6]{KM2}による。
-自己双対性を仮定する同Appendix~A.5を、一般の$L_d$へ直接適用しない。
-Hodge線の整比較には$p$自己双対な共通拡大への埋込みを取り、
-その上でAppendix~A.5と\cite[Proposition~6.6.1]{HMP}を使う。
-二での原始性とfiltered de Rham比較は
-\cite[Lemma~1.11、Proposition~A.12の訂正証明]{KM2Erratum}に従う。
-これと接空間の同定が周期射の\'etale性を与える。
-
-最後の条件にはordinary点の存在だけでは足りない。
-係数開集合上の各連結なorientation・level被覆は有限\'etaleかつ全射である。
-標数零の周期像は各level成分に達し、これらの被覆成分は特殊ファイバーにも点を持つ。
-一方、$T$が自己双対であることから、整トロイダル模型の各連結成分の
-特殊ファイバーは幾何的に正規かつ幾何的に連結、従って既約である
-\cite[Corollary~8.2.4の証明、Remark~8.2.5]{HMP}。
-周期像は\'etale射の像として開なので、その特殊ファイバーの一般点を含む。
-最大Clifford levelの連結性と細分levelでの成分の扱いには
-\cite[\S9.1.3]{HMP}を使う。
-\end{proof}
-
-原始等方直線のcuspを固定して
-\[
- T=U(e,f)\perp L_0,\qquad L_0=U\perp E_8(-1),\qquad
- (e,f)=1,\qquad \mathbf v(z)=f+z-\frac{(z,z)}2e
-\]
-とする。整Eichler変換は$z\mapsto z+a$、$a\in L_0$を与える。
-逆に格子を保つこの形の変換では$a\in L_0$である。
-その整Spin持上げは、Clifford関係$xy+yx=(x,y)$の下で$1-ea$である。
-従って二を反転することなく、Fourier指数格子は
-$L_0^\vee=L_0$、単項式は$q^\xi=\exp(2\pi i(\xi,z))$である。
-代数的なcusp Hodge frameは、Bettiのtube標構を用いると
-\begin{equation}\label{w-int-cusp-frame}
- h_{\mathrm{cusp}}=(2\pi i)\mathbf v(z)
-\end{equation}
-である\cite[Proposition~8.2.1、\S9.1.4]{HMP}。
-例えば$u^{\mathrm{an}}=F_B\mathbf v(z)^{\otimes k}$なら、
-ここでいうFourier係数は$(2\pi i)^{-k}F_B$の係数である。
-整数構造を任意の複素定数倍で選び直すことはしない。
-
-\begin{theorem}[三つの整格子の一致]\label{w-int-comparison}
-residue周期引戻しと\eqref{w-int-cusp-frame}のFourier写像により、各$k\ge0$で
-\[
- R_k=M_k^{\mathrm{geom}}(\Z)=M_k^{\mathrm{Fourier}}(\Z)
-\]
-が成立する。さらに$f\in R_\Q$に対応する有理保型形式$u$について、
-任意の$p$と全ての垂直成分の一般点$\eta$で
-\begin{equation}\label{w-int-valuation}
- \operatorname{ord}_{\eta}(u)
- =\min_\alpha v_p([a^\alpha]f)
- =\min_\xi v_p([q^\xi]u)
-\end{equation}
-である。
-\end{theorem}
-\begin{proof}
-有理周期比較は\cite[\S\S3--5]{HU}と有理K3周期射のHodge比較により
-$M_\bullet^{\mathrm{geom}}(\Q)\simeq R_\Q$を与える。
-有理形式は水平な余次元一の点で既に正則である。
-命題\ref{w-int-geometric-input}のHodge標構を使うと、
-垂直付値は係数環$S_{(p)}$のGauss付値に一致する。
-ここで$S_{(p)}$は素イデアル$(p)\subset S$での局所化であり、
-一様化元は$p$である。周期射の\'etale性と係数atlasの滑らかさにより
-付値の比較に分岐指数は入らない。
-全ての垂直成分を検出するので、正規性による余次元一の延長判定と
-\eqref{w-int-saturation}から最初の一致が従う。
-
-Fourier側では、整cusp chartは忠実平坦であり、
-その完備化は$q^\xi$による展開を与える
-\cite[Proposition~8.2.3]{HMP}。
-一つの連結成分で$m=\operatorname{ord}_{\eta}(u)$とすると、
-$p^{-m}u$の還元はその既約特殊ファイバー上で零でない。
-従ってcuspの局所環でも零でなく、忠実平坦な完備化で
-少なくとも一つのFourier係数は$p$単元となる。
-これが第二の等号を与える。
-固定したcusp型が各連結成分に達することは
-\cite[Corollary~8.2.4の証明]{HMP}に含まれる。
-最大levelでは$\widehat{\Z}^{\times}$のsimilitudeをcusp stabilizerへ持ち上げることにより
-各adelic cusp labelの展開が一致する\cite[\S9.1.3]{HMP}。
-従って一つの通常の展開だけで全成分の条件を検出できる。
-
-最後にFourier整数性を複素形式に対して定義しても同じ環を得る。
-各重みの有理幾何切断の基底を取ると、そのFourier係数は有理数である
-\cite[Proposition~4.6.3]{HMP}。
-展開の単射性により、有限個の係数から可逆な係数行列を選べる。
-Fourier係数が全て整数である複素形式の基底座標は、この有理行列の逆行列によって
-有理数となる。既に証明した有理形式についての判定を適用すればよい。
-\end{proof}
 
 \subsection{短い式の判別式と算術determinant character}
 
@@ -357,7 +135,7 @@ $S$のGauss付値に関して
 \]
 \end{lemma}
 \begin{proof}
-$\mathscr D$については命題\ref{w-int-geometric-input}の平方自由な二つの特殊化を使う。
+$\mathscr D$については命題\ref{cm:vertical-detection}の平方自由な二つの特殊化を使う。
 二のGauss DVRでは$u=[x]A_1$は単元であり、整平行移動によって$A_1=ux$とできる。
 $x=2t/u$、$P=t^2+A_2(2t/u)$と置くと
 \[
@@ -384,6 +162,7 @@ $a_2$の最高次係数と判別式、および$\Res(a_2,a_4)$はGauss DVRで単
 
 \begin{theorem}[全整数上の原始determinant生成元]
 \label{w-int-primitive-determinant}
+\label{thm:all-integer-determinant-generator}
 \begin{equation}\label{w-int-primitive-normalization}
  \tau_{252}=\frac{s_{252}}{4\cdot3^{20}},\qquad
  F_{504}=-\frac{\Delta_{504}}{16\cdot3^{39}}
@@ -412,7 +191,7 @@ $p\ge5$では短い式への変換が整係数で行え、
 これで$F_{504}\in R$と全素数での原始性が従う。
 
 各$p$で正規なneat模型とorientation被覆を取る。
-定理\ref{w-int-comparison}により$F_{504}$は全ての垂直一般点で付値零である。
+定理\ref{cm:integral-fourier-comparison}により$F_{504}$は全ての垂直一般点で付値零である。
 $\varepsilon^2\simeq\mathcal O$は整同型なので
 \[
  2\operatorname{ord}_{\eta}(\tau_{252})
@@ -433,7 +212,7 @@ $-3\Delta_{504}=(4\cdot3^{20})^2F_{504}$なので、
  \frac{E_4^2}{\Delta_{\mathrm{ell}}}=q^{-1}+504+O(q)
 \]
 を入力とする重み$252$、character $\det$のBorcherds形式は、
-\eqref{w-int-cusp-frame}で先頭積係数を$1$とした規格化において
+\eqref{eq:two-pi-i-integral-hodge-frame}で先頭積係数を$1$とした規格化において
 $\tau_{252}$の一方の符号と一致する。
 各$(-2)$反射超平面に沿う消滅次数は一である。
 \end{corollary}
@@ -452,7 +231,7 @@ chamber内のベクトルで高さを測れば、$(\xi,\xi)/2\ge-1$かつ高さ�
 全ての$b(n)$は整数なので、先頭係数$1$の積展開は整Fourier係数を持ち、
 全ての$p$で原始的である。
 cuspとHodgeの算術規格化は\cite[\S\S5.3--5.4, 9.1.3--9.1.4]{HMP}に従う。
-orientation被覆上で定理\ref{w-int-comparison}と同じ係数付値判定を使えば、
+orientation被覆上で定理\ref{cm:integral-fourier-comparison}と同じ係数付値判定を使えば、
 これは整determinant形式である。
 $M_{252}^{\det}(\Z)=\Z\tau_{252}$とその原始性から係数は$\pm1$となる。
 \end{proof}

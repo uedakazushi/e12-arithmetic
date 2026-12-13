@@ -1,0 +1,96 @@
+% !TeX root = ../integral-orthogonal-forms.tex
+\section{十二標識付き圏のCY切断への応用}
+\label{w-categorical-section}
+
+本節だけは、十二標識付き圏の復元定理 \cite{E12Moduli} を入力とする。
+前節までの係数商・整数格子・wild 還元の証明は、この圏論的入力を用いていない。
+
+\subsection{標識と原始CY直線}
+
+$B=\Z[A_6]\otimes\Z[A_2]$ を、十二頂点 $(i,j)$
+（$1\leq i\leq6$, $1\leq j\leq2$）、矢
+$(i+1,j)\to(i,j)$ と $(i,j+1)\to(i,j)$ を持つ矩形箙の道代数を、
+小矩形の可換関係で割ったものとする。
+$\mathscr D_B^{\mathrm{fr}}$ は、任意の可換基底環 $D$ 上で、
+十二対象 $S_{ij}$ が厚く生成する proper な $D$ 線型 dg 圏、
+単位と頂点冪等元を保つ指定同型
+$H^0\End(\bigoplus S_{ij})\simeq B\otimes D$、および非退化な right CY 標構
+\[
+ \vartheta:\HH_D(\mathcal P)_{hS^1}\longrightarrow D[-2]
+\]
+を指定する古典的 fppf スタックである。
+ここで proper は全ての導来 Hom が $D$ 上完全であることを意味する。
+標識対象間の Hom コホモロジーは次数零・二に集中して有限射影とし、
+Hochschild 汎関数と合成から得る二対象間の対は完全とする。
+圏は小さく前三角的かつ冪等完備とする。
+射は十二対象の指定比較同型 $F(S_{ij})\simeq S'_{ij}$ を備え、
+$B$ 標識と CY 類を保つ Morita 同値を、これらと両立する自然同型で割ったものとする。
+CY 類を保つ追加の homotopy はデータに含めない。
+標構の単元倍を忘れたものを $\mathscr D_B^{\mathrm{line}}$、
+その CY 直線を $\lambda_{\mathrm{CY}}$ と書く。
+対角双加群も完全である平滑部分を $\mathscr C_B^{\mathrm{line}}$ とする。
+これは無標識な全ての K3 圏や非切断 derived moduli の定義ではない。
+
+\begin{theorem}[使用する復元定理]\label{cm:categorical-input}
+全スキーム上の古典的 fppf スタックとして
+\[
+ \mathscr D_B^{\mathrm{fr}}\simeq[\mathcal S/G],\qquad
+ \mathscr D_B^{\mathrm{line}}\simeq[\mathcal S/H]
+\]
+が成立し、$\lambda_{\mathrm{CY}}$ は residue 直線 $\lambda$ に対応する。
+圏の平滑性は固定した境界解消 $Y$ の相対平滑性と同値である。
+\end{theorem}
+\begin{proof}[出典と使用する射程]
+内在的な圏の定義、全対象・全 Morita 射、任意基底への降下は
+\cite[主定理および全基底上の標識付き比較の定理]{E12Moduli}による。
+同論文は固定 cohomological degree での有限移送と arity 帰納により非冪零係数を扱う。
+幾何のスカラー $(w,x,y,z)\mapsto(w,t^6x,t^{14}y,t^{21}z)$ に対して
+係数の重みスカラーは $s=t^{-1}$ であり、原始 residue と right CY 標構は
+ともに順方向に $t^{-1}$ 倍される。この規格化で直線束が同定される。
+本稿ではこの復元定理を再証明しない。
+\end{proof}
+
+\begin{corollary}[CY切断環と半安定粗モジュライ]\label{cm:main}
+正次数の CY 切断の少なくとも一つが非零である部分を
+$\mathscr D_B^{\mathrm{ss}}$ と書く。このとき
+\begin{align}
+ \bigoplus_{k\geq0}H^0(\mathscr D_B^{\mathrm{line}},\lambda_{\mathrm{CY}}^k)
+   &\simeq R\simeq M_\bullet^{\mathrm{Fourier}}(\Z),\label{cm:main-ring}\\
+ (\mathscr D_B^{\mathrm{fr}})^{\mathrm{coarse}}&=\Spec R,\qquad
+ (\mathscr D_B^{\mathrm{ss}})^{\mathrm{coarse}}=\Proj R.\label{cm:main-coarse}
+\end{align}
+半安定部分でも各 $k\geq0$ の切断は $R_k$ であり、十分に可除な $d>0$ に対して
+$\lambda_{\mathrm{CY}}^d=\pi^*\mathcal O(d)$ となる。
+平滑 proper 圏の部分 $\mathscr C_B^{\mathrm{line}}$ の粗空間は $D_+(F_{504})$ で、
+\[
+ H^0(\mathscr C_B^{\mathrm{line}},\lambda_{\mathrm{CY}}^k)
+   =\bigl(R[F_{504}^{-1}]\bigr)_k.
+\]
+以上の切断環と粗空間の構成は平坦基底変換と可換である。
+複素ファイバーの $\Proj R$ は $O^+(T)$ の Satake--Baily--Borel compactification である。
+\end{corollary}
+\begin{proof}
+復元定理の下で、重み $k$ の切断は
+$h(g\cdot a)=h(a)$、$h(s\cdot a)=s^kh(a)$ を満たす係数関数であり、正確に $R_k$ である。
+標構を $u\vartheta$ に替えると係数表示は $a\mapsto u^{-1}\cdot a$ に移るため、
+標構上の評価関数が $u^{-k}$ 倍されることとこの正次数の規約は両立する。
+定理\ref{cm:affine-coarse}、\ref{cm:projective-coarse}、
+\ref{cm:integral-fourier-comparison}が環と粗空間を同定する。
+半安定切断と線束降下は命題\ref{cm:semistable-sections}による。
+系\ref{cor:critical-discriminant-504}によって平滑開は $F_{504}$ の非消滅部分であり、
+粗空間の開制限と不変式による局所化から表示を得る。
+平坦基底変換は coaction の等化子と粗モジュライに関する定理を適用する。
+複素ファイバーの記述は \cite[\S\S3--4]{HU}による。
+\end{proof}
+
+$V_+(F_{504})$ 全体が cusp 境界なのではない。
+一般の反射超平面は、内部に有理二重点を持つ Weierstrass 模型に対応し、
+その最小解消はなお K3 曲面である。
+本節の proper 圏は内部特異点を残す模型に対応するので、そこで平滑でなくなる。
+また標数七の重み六の切断は命題\ref{cm:basechange-defect}の
+$H^1(\lambda^6)[7]$ から生じる。これは一つの K3 圏の Hochschild torsion という主張ではない。
+
+標数零での $A_\infty$ モジュライによる保型形式環の解釈は既に
+Lekili--Ueda \cite[Theorem~1.6, \S1.6]{LU}にある。
+ここで用いた復元定理の追加部分は、全整数、内在的な十二標識、
+一般基底、全 Morita 射および降下の比較である。

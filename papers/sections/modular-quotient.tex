@@ -1,4 +1,4 @@
-% !TeX root = ../categorical-modular-forms.tex
+% !TeX root = ../integral-orthogonal-forms.tex
 
 \label{cm:sec-quotient}
 
@@ -46,25 +46,25 @@ $B\to D$ を $x_i\mapsto x_i$、$y_i\mapsto a_i(x,u)$ で与える。
 次数零から始めて全ての次数を尽くすので、$D$ は有限 $B$ 加群である。
 \end{proof}
 
-以下では \eqref{cm:coefficient-ring} の係数空間 $S$ と
-\eqref{cm:coordinate-group} の群 $G$ を用い、$G$ を $\mathbf G$ とも書く。
-係数と群パラメータの正の重みは \eqref{cm:group-weights} の規約とする。
+以下では \eqref{w-int-coefficient-ring} の係数空間 $\mathcal S$ と
+\eqref{w-int-group} の群 $G$ を用い、$G$ を $\mathbf G$ とも書く。
+係数と群パラメータの正の重みは \eqref{w-int-group-weights} の規約とする。
 
 \begin{lemma}[中心安定化群と作用射]
 \label{cm:e12-finite-action}
 $f_0=z^2-y^3-x^7$ に対応する原点の安定化群 $H_0\subset\mathbf G$ は
 $\mathbf Z$ 上有限である。従って
 \[
- \mathbf G\times S\longrightarrow S\times S
+ \mathbf G\times \mathcal S\longrightarrow \mathcal S\times \mathcal S
 \]
-は有限であり、$\mathscr X=[S/\mathbf G]$ の対角射も有限である。
+は有限であり、$\mathscr X=[\mathcal S/\mathbf G]$ の対角射も有限である。
 \end{lemma}
 \begin{proof}
 任意の係数環上で、中心を固定する条件は次の多項式の全係数の消滅である。
 \begin{align}
- g(f_0)-f_0={}&2z(\sigma y+\tau)+(\sigma^2-3\rho)y^2
- +(2\sigma\tau-3\rho^2)y\nonumber\\
- &+\tau^2-\rho^3-\bigl((x+r)^7-x^7\bigr).
+ g(f_0)-f_0={}&2z(\sigma y+\eta)+(\sigma^2-3\rho)y^2
+ +(2\sigma\eta-3\rho^2)y\nonumber\\
+ &+\eta^2-\rho^3-\bigl((x+r)^7-x^7\bigr).
  \label{cm:central-equations}
 \end{align}
 この式から、体 $k$ 上の中心安定化群の座標環は次のようになる。
@@ -74,15 +74,15 @@ $\mathbf Z$ 上有限である。従って
  \notin\{2,3,7\}&k\\[2pt]
  7&k[r]/(r^7)\\[2pt]
  3&k[\rho_0,\rho_1,\rho_2]/(\rho_0^3,\rho_1^3,\rho_2^9)\\[2pt]
- 2&k[\sigma_0,\sigma_1,\tau_0,\tau_1,\tau_2,\tau_3]/
- (\sigma_0^4,\sigma_1^4,\tau_0^2,\tau_1^2,\tau_2^2,\tau_3^4).
+ 2&k[\sigma_0,\sigma_1,\eta_0,\eta_1,\eta_2,\eta_3]/
+ (\sigma_0^4,\sigma_1^4,\eta_0^2,\eta_1^2,\eta_2^2,\eta_3^4).
 \end{array}
 \label{cm:central-fibres}
 \end{equation}
-ここで標数三では $\sigma=\tau=0$、$r=-\rho_2^3$ であり、
-標数二では $\rho=\sigma^2$、$r=\tau_3^2$ である。
+ここで標数三では $\sigma=\eta=0$、$r=-\rho_2^3$ であり、
+標数二では $\rho=\sigma^2$、$r=\eta_3^2$ である。
 計算を確認するため、二が可逆なら \eqref{cm:central-equations} の
-$z$ 係数から $\sigma=\tau=0$ を得る。
+$z$ 係数から $\sigma=\eta=0$ を得る。
 三も可逆なら $\rho=0$ となり、残る条件は $(x+r)^7=x^7$ である。
 標数三では残る係数イデアルが
 \[
@@ -91,8 +91,8 @@ $z$ 係数から $\sigma=\tau=0$ を得る。
 \]
 になる。標数二では $y^2,y$ の係数から $\rho=\sigma^2$、$\rho^2=0$ を得る。
 残る定数部分では $x^6,x^5$ の係数が順に
-$r=\tau_3^2$、$\tau_3^4=0$ を与え、他の係数は
-$\tau_0^2=\tau_1^2=\tau_2^2=0$ を与える。
+$r=\eta_3^2$、$\eta_3^4=0$ を与え、他の係数は
+$\eta_0^2=\eta_1^2=\eta_2^2=0$ を与える。
 従って \eqref{cm:central-fibres} はスキーム論的な計算である。
 
 各幾何学的ファイバーの台は恒等元だけである。
@@ -102,7 +102,7 @@ $\tau_0^2=\tau_1^2=\tau_2^2=0$ を与える。
 その指数より小さい指数の単項式が $\mathcal O(H_0)$ を
 $\mathbf Z$ 加群として生成する。これで $H_0$ の有限性が従う。
 補題~\ref{cm:positive-finite-action} を適用して作用射の有限性を得る。
-商スタックの対角射をアトラス $S\times S$ へ引き戻すと、この作用射になるので、
+商スタックの対角射をアトラス $\mathcal S\times \mathcal S$ へ引き戻すと、この作用射になるので、
 有限性の忠実平坦降下により最後の主張も従う。
 \end{proof}
 
@@ -161,9 +161,9 @@ Theorem~8.3(i) により $Y^+\to Y^0$ はアフィンである。
 
 \begin{theorem}[標構付き商の粗空間]
 \label{cm:affine-coarse}
-$R=\Lambda^{\mathbf G}$ と置く。自然な射
+$R=S^{\mathbf G}$ と置く。自然な射
 \[
- q:\mathscr X=[S/\mathbf G]\longrightarrow Q=\operatorname{Spec}R
+ q:\mathscr X=[\mathcal S/\mathbf G]\longrightarrow Q=\operatorname{Spec}R
 \]
 は粗モジュライ射であり、
 $\mathcal O_Q\simeq q_*\mathcal O_{\mathscr X}$ である。
@@ -173,7 +173,7 @@ $R$ は有限生成の正規な $\mathbf Z$ 代数であり、$\mathbf Z$ 上平
 \end{theorem}
 \begin{proof}
 補題~\ref{cm:e12-finite-action} により $\mathscr X$ は有限対角射を持つ。
-$S$ と $\mathbf G$ は $\mathbf Z$ 上有限表示で、$\mathbf G$ は滑らかであるから、
+$\mathcal S$ と $\mathbf G$ は $\mathbf Z$ 上有限表示で、$\mathbf G$ は滑らかであるから、
 $\mathscr X$ は有限表示の分離的代数的スタックである。
 Keel--Mori の定理 \cite[Theorem~1.1 and Corollary~1.3]{KM} により、
 有限型かつ分離的な代数的空間 $Q'$ と粗モジュライ射
@@ -182,7 +182,7 @@ $\mathbf Z$ は Noether 環なので $Q'$ は有限表示でもある。
 
 正の重みから得るモノイド作用を、アトラスの対象と矢の両方に適用する。
 すなわち $t$ は $a_{i,j}$ を $t^{7i-6j}a_{i,j}$ へ、
-群パラメータを \eqref{cm:group-weights} の重みの冪倍へ送る。
+群パラメータを \eqref{w-int-group-weights} の重みの冪倍へ送る。
 群法と作用の斉次性により、これは作用亜群の自己射、従って
 \[
  \mathbf A^1\times\mathscr X\longrightarrow\mathscr X
@@ -202,8 +202,8 @@ $\mathbf A^1\times\mathbf A^1\times\mathscr X$ へ引き戻した後の等式と
 商の関数の降下により
 \[
  \Gamma(\mathscr X,\mathcal O_{\mathscr X})=
- \ker\bigl(\Lambda\rightrightarrows\mathcal O(\mathbf G)\otimes\Lambda\bigr)
- =\Lambda^{\mathbf G}=R.
+ \ker\bigl(S\rightrightarrows\mathcal O(\mathbf G)\otimes S\bigr)
+ =S^{\mathbf G}=R.
 \]
 粗空間の普遍性を $\mathbf A^1$ への射に適用すれば、
 $\Gamma(Q',\mathcal O_{Q'})=R$ を得る。従って $Q'=\operatorname{Spec}R$ である。
@@ -211,12 +211,12 @@ $\Gamma(Q',\mathcal O_{Q'})=R$ を得る。従って $Q'=\operatorname{Spec}R$ �
 $\mathcal O_Q\simeq q_*\mathcal O_{\mathscr X}$ も従う。
 $Q'$ の有限型性は $R$ の有限生成性を与える。
 
-$R\subset\Lambda$ は整域の包含なので、$R$ は $\mathbf Z$ 上捩れを持たず、従って平坦である。
-$v\in\operatorname{Frac}(R)$ が $R$ 上整なら、$v$ は $\Lambda$ 上も整である。
-多項式環 $\Lambda$ の正規性により $v\in\Lambda$ である。
+$R\subset S$ は整域の包含なので、$R$ は $\mathbf Z$ 上捩れを持たず、従って平坦である。
+$v\in\operatorname{Frac}(R)$ が $R$ 上整なら、$v$ は $S$ 上も整である。
+多項式環 $S$ の正規性により $v\in S$ である。
 さらに $v$ は不変な分数の比として $\mathbf G$ 不変なので、$v\in R$ となる。
 従って $R$ は正規である。正の次数付けと $R_0=\mathbf Z$ は
-$\Lambda$ の次数付けから従う。
+$S$ の次数付けから従う。
 \end{proof}
 
 \subsection{半安定部分の射影化}
@@ -224,13 +224,13 @@ $\Lambda$ の次数付けから従う。
 以下、$R_+=\bigoplus_{d>0}R_d$ と置き、
 \begin{equation}
  V=\operatorname{Spec}R\setminus V(R_+),\qquad
- S^{\mathrm{ss}}=S\setminus V(R_+\Lambda),\qquad
+ \mathcal S^{\mathrm{ss}}=\mathcal S\setminus V(R_+S),\qquad
  P=\operatorname{Proj}R
  \label{cm:semistable-open}
 \end{equation}
-と定める。すなわち、$S$ の幾何学的点が半安定であるとは、
+と定める。すなわち、$\mathcal S$ の幾何学的点が半安定であるとは、
 ある正次数の整数不変式がその点で零でないことをいう。
-これは $S\to\operatorname{Spec}R$ による $V$ の逆像である。
+これは $\mathcal S\to\operatorname{Spec}R$ による $V$ の逆像である。
 $\mathbf H=\mathbf G\rtimes\mathbf G_m$ と置く。
 
 \begin{lemma}[正次数環の射影商]
@@ -282,7 +282,7 @@ $\boldsymbol\mu_d$ は、$d$ が剰余標数で可逆でない場合も対角化
 \label{cm:projective-coarse}
 自然な射
 \[
- \pi:\mathscr M^{\mathrm{ss}}=[S^{\mathrm{ss}}/\mathbf H]
+ \pi:\mathscr M^{\mathrm{ss}}=[\mathcal S^{\mathrm{ss}}/\mathbf H]
        \longrightarrow P=\operatorname{Proj}R
 \]
 は粗モジュライ射である。
@@ -291,7 +291,7 @@ $P$ は $\mathbf Z$ 上射影的、正規かつ平坦であり、
 $\mathscr M^{\mathrm{ss}}$ は有限慣性を持つ。
 \end{theorem}
 \begin{proof}
-$\mathscr X^{\mathrm{ss}}=[S^{\mathrm{ss}}/\mathbf G]$ と置く。
+$\mathscr X^{\mathrm{ss}}=[\mathcal S^{\mathrm{ss}}/\mathbf G]$ と置く。
 定理~\ref{cm:affine-coarse} を開集合 $V$ へ制限すると、
 $q^{\mathrm{ss}}:\mathscr X^{\mathrm{ss}}\to V$ は粗モジュライ射である。
 この射は $\mathbf G_m$ 同変であり、商を取れば
@@ -317,10 +317,10 @@ $[V/\mathbf G_m]\to P$ の普遍性から一意に $P\to E$ を経由する。
 $\mathbf G_m$ の $V$ 上の安定化群 $I_V\to V$ は有限である。
 実際、$f\in R_d$ に対する $D(f)$ 上で、安定化群は
 $t^d=1$ を満たすので $\boldsymbol\mu_d\times D(f)$ の閉部分スキームである。
-$S^{\mathrm{ss}}$ 上の $\mathbf H$ 安定化群は、
-$I_V\times_V S^{\mathrm{ss}}$ 上で $g(ts)=s$ を課したものになる。
+$\mathcal S^{\mathrm{ss}}$ 上の $\mathbf H$ 安定化群は、
+$I_V\times_V \mathcal S^{\mathrm{ss}}$ 上で $g(ts)=s$ を課したものになる。
 この射は補題~\ref{cm:e12-finite-action} の有限作用射の底変換であり、有限である。
-従って $\mathbf H$ 安定化群は $S^{\mathrm{ss}}$ 上有限であり、
+従って $\mathbf H$ 安定化群は $\mathcal S^{\mathrm{ss}}$ 上有限であり、
 商スタックの慣性も有限である。
 Keel--Mori の定理の平坦底変換性と粗空間の一意性により、
 構成した $\pi$ は任意の平坦底変換と両立する。
@@ -337,12 +337,12 @@ $\mathbf G_m$ 不変部分であるから正規である。
 \label{cm:open-flat-basechange}
 $0\ne F\in R_d$、$d>0$ に対し、
 \[
- [D_S(F)/\mathbf H]\longrightarrow D_+(F)\subset\operatorname{Proj}R
+ [D_\mathcal S(F)/\mathbf H]\longrightarrow D_+(F)\subset\operatorname{Proj}R
 \]
 は粗モジュライ射である。さらに任意の平坦な $\mathbf Z$ 代数 $D$ について
 \[
  R\otimes_{\mathbf Z}D
-   \simeq (\Lambda\otimes_{\mathbf Z}D)^{\mathbf G_D},
+   \simeq (S\otimes_{\mathbf Z}D)^{\mathbf G_D},
  \qquad
  (\mathscr M^{\mathrm{ss}})_D^{\mathrm{coarse}}
    \simeq \operatorname{Proj}(R\otimes_{\mathbf Z}D)
@@ -357,16 +357,16 @@ $0\ne F\in R_d$、$d>0$ に対し、
 
 \begin{remark}[粗空間、全スタック、特殊ファイバーの区別]
 \label{cm:scope-of-quotient}
-除くべき集合は $V(R_+\Lambda)$ であり、係数空間の原点一個ではない。
+除くべき集合は $V(R_+S)$ であり、係数空間の原点一個ではない。
 原点と同じ $\mathbf G$ 軌道にある点では全ての正次数不変式が消える。
 定理~\ref{cm:affine-coarse} により、代数閉体上の零錐の点は、
 まさに中心 $f_0$ と同型な標構付き対象を表す。
-全スタック $[S/\mathbf H]$ では中心に $\mathbf G_m$ の自己同型が残り、
+全スタック $[\mathcal S/\mathbf H]$ では中心に $\mathbf G_m$ の自己同型が残り、
 そこでは射影座標が全て零になる。従って本節の射影的粗空間定理は、
 明示した半安定開部分についての定理である。
 
 また、一般の $\mathbf Z$ 代数 $D$ に対して
-$R\otimes D=(\Lambda\otimes D)^{\mathbf G_D}$ と主張してはいない。
+$R\otimes D=(S\otimes D)^{\mathbf G_D}$ と主張してはいない。
 非平坦底変換は共作用の差の核を保存するとは限らない。
 特に、整数上で構成した環の特殊化と、特殊ファイバー上で新たに取る全不変式環は区別する。
 射影化後の二つの粗空間が一致するかどうかも、別途検証すべき主張である。

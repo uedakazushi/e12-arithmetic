@@ -28,6 +28,9 @@
 \DeclareMathOperator{\Spec}{Spec}
 \DeclareMathOperator{\Proj}{Proj}
 \DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\HH}{HH}
+\DeclareMathOperator{\Stab}{Stab}
 \DeclareMathOperator{\Ext}{Ext}
 \DeclareMathOperator{\End}{End}
 \DeclareMathOperator{\Pic}{Pic}
@@ -43,15 +46,17 @@
 \DeclareMathOperator{\Sym}{Sym}
 \title{全整数上の直交保型形式と\\K3 モジュライの wild 還元}
 \author{}
-\date{2026年12月14日\quad v0.1}
+\date{2026年12月14日\quad v0.2}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 符号 $(2,10)$ の偶単模格子に対する整数保型形式と、
 $U\perp E_8(-1)$ 標識付き K3 曲面の Weierstrass モジュライを調べる。
-原始 cusp の Fourier 格子、幾何的 Hodge 格子、一般 Weierstrass 不変式環の
-全整数上の比較を出発点とし、向き付けを保つ群の全切断環を
+座標変換の有限作用射と正の重みによる収縮から、係数商の粗空間と
+不変式環の有限生成性を証明する。小標数の境界解消と整周期比較を用いて、
+原始 cusp の Fourier 格子、幾何的 Hodge 格子、一般 Weierstrass 不変式環を
+全整数上で同定し、向き付けを保つ群の全切断環を
 二つの指標格子の直和の正規化として記述する。
 標数二での差は、判別形式の平方根の整数不変式への持上げ障害の
 零化イデアルに等しい。determinant 被覆の不分岐性により、
@@ -86,7 +91,7 @@ Hodge 標構を保つ三角座標変換群を $\mathbf G$ とし、
 $R=S^{\mathbf G}$ とおく。方程式、作用、次数は次節で定義する。
 各素数で hyperspecial level を用いる幾何的整模型と、
 原始 cusp の代数的 Hodge 標構を固定する。
-この規約の下で、伴論文の全整数比較は
+この規約の下で、第\ref{cm:arithmetic}節の全整数比較は
 \begin{equation}\label{w-main-lattices}
  R\simeq M_\bullet^{\mathrm{geom}}(\Gamma;\Z)
    =M_\bullet^{\mathrm{Fourier}}(\Gamma;\Z)
@@ -98,8 +103,29 @@ Weierstrass 側への引戻しを $f$ とすると、全ての素数で
  \min_\alpha v_p(c_\alpha(v))
    =\min_\beta v_p([a^\beta]f)
 \end{equation}
-が成立する。第\ref{w-int-section}節では、用いる小標数の幾何入力を明示し、
-正規性と垂直付値からこの結論へ至る議論を記す。
+が成立する。第\ref{w-coeff-section}節で係数商を構成し、
+第\ref{cm:arithmetic}節では小標数の幾何、全垂直成分の検出と原始 cusp の
+規約を明示して、この比較を証明する。
+
+
+\begin{theorem}[整切断環と係数商の粗空間]\label{w-main-coarse}
+$R$ は正規な有限表示 $\Z$ 代数で、$\Z$ 上平坦であり、各 $R_k$ は有限自由である。
+標構付き係数商 $[\Spec S/G]$ の粗空間は $\Spec R$ である。
+$\mathcal S^{\mathrm{ss}}=\Spec S\setminus V(R_+S)$ とすると、
+\[
+ [\mathcal S^{\mathrm{ss}}/(G\rtimes\Gm)]\longrightarrow\Proj R
+\]
+は粗モジュライ射で、右辺は $\Z$ 上射影的、正規かつ平坦である。
+この粗空間と不変式環の構成は平坦基底変換と可換である。
+さらに、原始 cusp と residue の規約の下で
+\eqref{w-main-lattices} と \eqref{w-main-valuations} が成立する。
+\end{theorem}
+
+係数原点とその $G$ 軌道では全ての正次数切断が消える。
+従って $\Proj R$ は上記の半安定部分の粗空間であり、全直線版の商ではない。
+非平坦基底変換の下での切断形成については、以下の wild 還元の定理が差を測る。
+この定理の証明は圏の復元定理を必要としない。
+十二標識付き圏への応用は第\ref{w-categorical-section}節にまとめる。
 
 本稿では \eqref{w-main-lattices} をさらに二つの方向で調べる。
 第一は $SO^+(T)$ の切断を二つの指標に分ける操作であり、
@@ -207,9 +233,13 @@ Howard--Madapusi Pera \cite{HMP} は整直交 Shimura 模型、
 標数二の周期入力には Kim--Madapusi Pera \cite{KM2} と
 Madapusi Pera の訂正 \cite{KM2Erratum} を併せて用いる。
 
-全整数の切断環と半安定粗空間の比較は伴論文 \cite{E12CM} の結果である。
-本稿はこの比較の算術的規格化を明示した上で、
-指標直和の正規化、持上げ障害の零化イデアル、標数七の全次数の欠損を中心にする。
+全整数の粗空間は Keel--Mori \cite{KM} と
+Mayeux--Romagny の収縮する代数的空間の定理 \cite[Theorems~6.8, 8.3]{Mayeux}
+を用いて本稿で構成する。有限生成性は周期比較から独立に従う。
+格子偏極 K3 の一般的な定義と変形論には \cite{BBVLatticeK3} を用い、
+本稿では必要な Weierstrass 族の整境界解消、接写像と全垂直成分を具体的に扱う。
+この基礎に基づき、指標直和の正規化、持上げ障害の零化イデアル、
+標数七の全次数の欠損を記述する。
 一般の不変式の長完全列や二次整拡大の trace--norm 判定は標準的な道具であり、
 本稿固有の内容はこの族における障害の同定と、それを幾何的還元に結ぶ計算にある。
 
@@ -218,6 +248,10 @@ Dolgachev--Keum \cite{DK} が体系的に調べている。
 本稿の標数七の結果は、固定した Weierstrass 標識と Hodge 次数を保ち、
 wild な慣性の存在部分で生じる全次数の切断欠損を計算するものである。
 滑らかな K3 曲面の有限自己同型群の分類を新たに主張するものではない。
+巡回 $p$ 群の対称冪の射影性と安定周期性には Almkvist--Fossum の先行理論がある
+（\cite[Theorem~1.4]{Elmer}）。本稿で必要なのは、整数上の Hermite 同型と
+根差環上の作用を保ち、周期を実際の resultant 倍として同定して、
+整モデルからの特殊化像を全次数で決めることである。
 
 Saito \cite[Lemma~4.1, Theorem~4.2]{Saito} は偶数次元超曲面について
 判別式と determinant character の関係、および法四平方合同を証明した。
@@ -230,10 +264,20 @@ Szendr\H{o}i \cite{Szendroi}、球面ツイストには Seidel--Thomas \cite{ST}
 先行研究がある。本稿で比較するのは、小標数を含む整数正規化と
 原始判別因子の尺度、および Artin 基底上の持上げイデアルである。
 
+\input{sections/wild-weierstrass}
+
+\section{整Hodge環と原始Fourier展開}
+\label{cm:arithmetic}
+\input{sections/modular-fourier}
+
 \input{sections/wild-integral}
+\subsection{有限臨界代数と原始判別因子}
+\input{sections/integral-critical-locus}
+\input{sections/integral-critical-discriminant}
 \input{sections/wild-orientation}
 \input{sections/wild-seven}
 \input{sections/wild-nodal}
+\input{sections/wild-categorical-application}
 
 \section{残る問題}
 \label{w-questions}
@@ -259,6 +303,5 @@ $\kappa(g_{252})$ 自身の消滅により決まる。
 局所の二次被覆の計算から、大域的な圏の降下や全 Borcherds 指数の
 列挙的意味までは結論しない。
 
-\clearpage
 \input{sections/wild-bibliography}
 \end{document}

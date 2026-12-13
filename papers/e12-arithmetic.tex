@@ -22,7 +22,7 @@
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{整数上の十二対象標識付き圏と\\
 \texorpdfstring{$U\perp E_8(-1)$}{U+E8} 標識付き K3 曲面のモジュライ}
-\author{}\date{2026年12月13日\quad v0.63}
+\author{}\date{2026年12月14日\quad v0.64}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -80,13 +80,22 @@ $\mathbf G_m$ 商を $\mathscr D_B^{\mathrm{line}}$ とする。
  \rho=46E_1+68E_2+91E_3+135E_4+110E_5+84E_6+57E_7+29E_8,\\
  H=H_{30}=30O+61F-\rho .
 \end{gather*}
-$\mathscr P_{M,H}$ の対象は、滑らか固有で幾何学的ファイバーが
+$\mathscr P_{M,H}$ の対象は、滑らか固有かつ有限表示で幾何学的ファイバーが
 K3 曲面である族 $\pi:Y\to T$ と、各幾何学的点で原始等長埋込みを与える
 $M\to\operatorname{Pic}_{Y/T}(T)$ で、$H$ の像が豊富なものである。
-相対 Picard 層の切断を指定し、各切断の線束代表やその自明化は指定しない。
-エタール局所でスキームとなる K3 空間を許す。射は標識を保つ同型である。
+ここで $\operatorname{Pic}_{Y/T}$ は相対 Picard の fppf 層である。
+その切断を指定し、各切断の線束代表やその自明化は指定しない。
+族 $Y$ は代数空間を許す。射は標識を保つ同型である。
 Hodge 直線 $\pi_*\Omega^2_{Y/T}$ の基底をさらに固定する問題を
 $\mathscr P_{M,H}^{\omega}$ と書く。
+これは Bragg--Brakkee--V\'arilly-Alvarado
+\cite[Definitions~2.4--2.5, Example~2.9]{BBVLatticeK3} の
+$\mathcal P_{(M,\{H\})/\Z}$ と同じモジュライ問題である。
+実際、上の切断の指定は定数層からの射
+$M_T\to\operatorname{Pic}_{Y/T}$ の指定と同値である。
+また $M$ は unimodular なので、各幾何学的ファイバー上の交点対は
+$\operatorname{Pic}(Y_{\bar t})\to M^\vee\simeq M$ という標識の左逆を与える。
+従って標識像は直和因子であり、原始性は等長性から自動的に従う。
 
 \subsection{係数表示と主定理}
 $S=\operatorname{Spec}\Lambda$ を次の式の自由係数の空間とする。
@@ -158,6 +167,25 @@ $s=u^2$ に沿って引き戻したものである
 擬豊富な偏極を持つ曲面の実現、豊富性の判定と
 標識を保つ同型の座標表示を記述した。
 
+格子偏極の室の選択については、Alexeev--Engel
+\cite[Definition~4.2, Remark~4.3]{AlexeevEngelLatticeK3} が
+複素数上の格子擬偏極の定義を small cone によって修正している。
+本稿の $M=U\perp E_8(-1)$ では、同論文の Lemma~4.16 により
+small cone は Weyl chamber に一致する。
+本稿ではさらに固定した $H_{30}$ の豊富性を条件とし、
+nef な標識を持つ曲面や別の室を含めるモジュライ問題とは区別する。
+この複素数上の比較を正標数の周期写像の入力として用いることはない。
+
+任意の基底上の格子偏極スタックは
+Bragg--Brakkee--V\'arilly-Alvarado \cite{BBVLatticeK3} により構成されている。
+その Theorems~2.11, 2.20 は、本稿の $\mathscr P_{M,H}$ が
+全整数上で相対次元十の滑らかな Deligne--Mumford スタックであることを含む。
+ここでは $|\det M|=1$ なので、格子の判別式を割る素数に支えを持つ
+同定理の例外部分は空である。
+幾何側の代数性と滑らかさはこの一般理論の既知の特例であり、
+補題\ref{lem:marked-k3-stack-smooth}には、後に用いる境界類と
+線束の延長障害による直接の証明も与える。
+
 比較の中間に置くのは、一般 Weierstrass 式の二十一係数に
 十次元の座標変換群を作用させた商スタックである。
 二、三、七が可逆なら、平方完成、三次式の二次項の消去、
@@ -167,8 +195,9 @@ $s=u^2$ に沿って引き戻したものである
 曲面側では、境界に沿う極の位数から族の同型を復元し、
 格子標識の変形と各標数での楕円束の構成から本質的全射性を得る。
 
-本稿で加えるのは、この二つの表示の整数上での共通の商と、
-比較同型を備えた全ての射およびその降下の記述である。
+本稿で加えるのは、既知の幾何スタックの二十一係数商による全整数上の表示と、
+この表示を介した十二標識圏との同値である。
+比較は対象、比較同型を備えた全ての Morita 射、その合成と降下を含む。
 特に十一係数の記述で暗に用いる除法を避け、
 標数 $2,3,7$ で新たに現れる高次積の一次方向と座標の安定化群を残す。
 この比較は整数係数のホモロジー的ミラー対称性を仮定しない。
@@ -239,6 +268,23 @@ $\psi^*\Omega_W=t^{-1}\Omega_{W'}$ を満たす。
 \end{proof}
 
 \begin{thebibliography}{GHHPS}
+\bibitem[AE25]{AlexeevEngelLatticeK3}
+Valery Alexeev and Philip Engel,
+\emph{On lattice-polarized K3 surfaces},
+arXiv:2505.22557v4 (2025).
+\url{https://arxiv.org/abs/2505.22557v4}.
+参照箇所は Definition~4.2, Remark~4.3, Lemma~4.16。
+複素数上の small cone と Weyl chamber の比較に用いる。
+
+\bibitem[BBV25]{BBVLatticeK3}
+Danny Bragg, Emma Brakkee and Anthony V\'arilly-Alvarado,
+\emph{Moduli of lattice-polarized K3 surfaces and boundedness of Brauer groups},
+arXiv:2510.11477v1 (2025).
+\url{https://arxiv.org/abs/2510.11477v1}.
+参照箇所は Definitions~2.4--2.5, Example~2.9, Theorems~2.11, 2.20。
+相対 Picard 層で定義した $\mathcal P_{(M,\{H_{30}\})/\Z}$ の
+代数性と全整数上の滑らかさに用いる。
+
 \bibitem[BD16]{BravDyckerhoffRelative}
 Christopher Brav and Tobias Dyckerhoff,
 \emph{Relative Calabi--Yau structures},

@@ -1,0 +1,373 @@
+% !TeX root = ../integral-orthogonal-forms.tex
+\subsection{原始line cuspの指数格子とHodge正規化}
+\label{subsec:primitive-cusp-normalization}\label{cm:primitive-cusp}
+本節では、幾何的な有理切断から通常の指数関数によるFourier級数への写像を固定する。
+Betti座標と代数的Hodge frameとの間の$2\pi i$を明示し、
+整数構造を任意の複素定数倍で選び直すことはしない。
+
+\paragraph{格子とtube座標.}
+\[
+ T=U(e,f)\perp L_0,\qquad
+ L_0=U(u,v)\perp E_8(-1),\qquad
+ (e,f)=(u,v)=1,
+\]
+\[
+ e^2=f^2=u^2=v^2=0,\qquad Q_T(x)=\frac{(x,x)}2
+\]
+と固定する。$Q_T$は整数値二次形式である。
+$L_{0,\mathbf R}$の正錐のうち$u+v$を含む成分を$\mathcal C^+$とし、
+$z\in L_{0,\mathbf R}+i\mathcal C^+$について
+\begin{equation}\label{eq:primitive-tube-vector}
+ \mathbf v(z)=f+z-Q_T(z)e
+\end{equation}
+と置く。このとき
+\[
+ (\mathbf v(z),\mathbf v(z))=0,\quad
+ (e,\mathbf v(z))=1,\quad
+ (\mathbf v(z),\overline{\mathbf v(z)})=2(\Im z,\Im z)>0.
+\]
+従って$z\mapsto[\mathbf v(z)]$が選んだtype-IV領域のtube表示を与える。
+
+\begin{lemma}\label{lem:integral-eichler-cusp-lattice}
+$a\in L_0$に対して
+\[
+ n_a(x)=x+(x,e)a-(x,a)e-Q_T(a)(x,e)e
+\]
+と置くと、$n_a\in SO^+(T)$であり
+\[
+ n_a\mathbf v(z)=\mathbf v(z+a),\qquad n_a n_b=n_{a+b}.
+\]
+さらに、$a\in L_{0,\mathbf Q}$に対して$n_a(T)=T$となることと
+$a\in L_0$であることは同値である。
+従って最大levelのunipotent平行移動格子はちょうど$L_0$であり、
+Fourier指数格子は$L_0^\vee=L_0$である。
+この記述に二を反転する必要はない。
+\end{lemma}
+\begin{proof}
+直交分解に関して
+\[
+ n_a(e)=e,\qquad n_a(b)=b-(b,a)e\quad(b\in L_0),\qquad
+ n_a(f)=f+a-Q_T(a)e.
+\]
+二次形式を保つこと、積の式および行列式一はこの三式から直接従う。
+$a$を実数倍して零へ連続的に動かせるので、選んだ領域の連結成分も保つ。
+$Q_T(z+a)=Q_T(z)+(z,a)+Q_T(a)$からtube座標の式を得る。
+逆に$n_a(f)$の$L_0$成分は$a$なので、格子を保つなら$a\in L_0$である。
+偶格子であることが$Q_T(a)\in\mathbf Z$を保証する。
+
+GSpin levelに移っても指数が二倍されないことを確認する。
+Clifford関係を$xy+yx=(x,y)$とすると
+\[
+ g_a=1-ea\in C^+(T),\qquad (ea)^2=0,\qquad
+ g_a^{-1}=1+ea=g_a^*
+\]
+である。共役$x\mapsto g_axg_a^{-1}$は$n_a$を与えるので、
+$g_a$は整Spin群の元である。
+従って全ての$a\in L_0$が最大整Clifford levelにも持ち上がる。
+HMPの符号を用いる$V=T(-1)$では$\ell=-e$に取り替え、
+同じ計算を$1-\ell a\in C^+(V)$に適用する。
+$L_0$がunimodularであることから双対格子の主張も従う。
+\end{proof}
+
+\paragraph{通常の三組の指数.}
+$E_8$の正定値形式を$\langle\ ,\ \rangle$とし、
+\[
+ z=\tau u+\zeta+\omega v,\qquad
+ \xi=m u-r+n v\quad(r\in E_8)
+\]
+と書くと
+\[
+ (\xi,z)=n\tau+\langle r,\zeta\rangle+m\omega,\qquad
+ Q_T(\xi)=nm-\frac{\langle r,r\rangle}{2}.
+\]
+従って本稿のFourier単項式は
+\begin{equation}\label{eq:standard-integral-fourier-monomial}
+ q^\xi=\exp\bigl(2\pi i(\xi,z)\bigr)
+ =\exp\bigl(2\pi i(n\tau+\langle r,\zeta\rangle+m\omega)\bigr).
+\end{equation}
+正則な保型形式の指数は$\xi\in L_0\cap\overline{\mathcal C^+}$、すなわち
+$n,m\ge0$かつ$2nm-\langle r,r\rangle\ge0$を満たす。
+幾何的切断については、正錐を覆うトロイダル錐への正則延長と
+正錐の自己双対性から、この支持条件が得られる。
+$E_8$の座標を直交基底で書けば半整数が現れることがあるが、
+指数格子はその座標格子ではなく整数格子$E_8=E_8^\vee$である。
+
+\paragraph{HMPの符号とTate twist.}
+\cite{HMP}はsignature $(10,2)$の格子を用いるので
+\[
+ V=T(-1),\qquad [x,y]_V=-(x,y)_T,\qquad
+ \ell_{ \mathrm{HMP}}=-e,\qquad \ell_{ \mathrm{HMP}}^*=f
+\]
+とする。すると$[\ell_{ \mathrm{HMP}},\ell_{ \mathrm{HMP}}^*]_V=1$であり、
+同文献のtube vectorは
+\[
+ \ell_{ \mathrm{HMP}}^*+z-Q_V(z)\ell_{ \mathrm{HMP}}
+       =\mathbf v(z)
+\]
+と完全に一致する。同文献の(4.4.2)のunipotent変換も$n_a$に一致する。
+また(5.4.4)のcharacter対応を$\alpha_{\mathrm{HMP}}$と書けば、
+本稿の指数$\xi$に対応するcharacterは
+\[
+ \alpha(\xi)=\alpha_{\mathrm{HMP}}(-\xi)
+       \in\Gamma_\Phi^\vee(1)
+\]
+である。実際、\cite[Lemma~5.4.4]{HMP}により、identity component上で
+\[
+ q^{\alpha(\xi)}(z)
+   =\exp(2\pi i[-\xi,z]_V)
+   =\exp(2\pi i(\xi,z)_T).
+\]
+ここでは(5.4.1)の$(-2\pi i)^{-1}$と(5.4.9)の負号をともに含めている。
+一方だけを省けば指数の符号が逆転する。
+
+\begin{proposition}\label{prop:primitive-cusp-hodge-frame}\label{cm:cusp-frame}
+$\lambda$を幾何的整模型の実際の重み一Hodge直線とする。
+$\mathcal D^+$のsimilitude像を$2\pi i$に選ぶと、
+原始cuspの代数的自明化に双対なframeは、identity componentのBetti表示で
+\begin{equation}\label{eq:two-pi-i-integral-hodge-frame}
+ h_{\mathrm{cusp}}(z)=(2\pi i)\mathbf v(z)
+\end{equation}
+となる。このframeは全ての$p$、特に$p=2$でHMPの整形式的cusp chartへ延長する。
+$s$を重み$k$の幾何的有理切断とし、Betti表示で
+\[
+ s^{\mathrm{an}}(z)=F_{\mathrm{B}}(z)\mathbf v(z)^{\otimes k}
+\]
+と書くと、代数的$q$展開の解析関数は
+\begin{equation}\label{eq:normalized-classical-fourier-function}
+ \mathcal F(s)(z)=(2\pi i)^{-k}F_{\mathrm B}(z),\qquad
+ s^{\mathrm{an}}(z)=\mathcal F(s)(z)h_{\mathrm{cusp}}(z)^{\otimes k}
+\end{equation}
+である。これを本稿の整数性を論じる古典的Fourier正規化とする。
+\end{proposition}
+\begin{proof}
+\cite[Proposition~3.5.1, Remark~3.5.2]{HMP}は、similitudeの一次元表現の
+代数的自明化を$\operatorname{Lie}(\mathbf G_m)$の生成元$q\partial/\partial q$から定める。
+そのBetti表示は$1/(2\pi i)$である。
+したがって\cite[Proposition~4.6.1の直前の式]{HMP}にある代数的切断は
+\[
+ \ell_{\mathrm{dR}}^{\mathrm{an}}=-\frac{e}{2\pi i}
+\]
+であり、Hodge直線の自明化は
+\[
+ u\longmapsto[\ell_{\mathrm{dR}},u]_V
+       =\frac{(e,u)_T}{2\pi i}.
+\]
+$(e,\mathbf v(z))=1$なので、その値が一となるframeは
+\eqref{eq:two-pi-i-integral-hodge-frame}である。
+$\ell_{\mathrm{HMP}}$が$I\cap V_{\mathbf Z_{(p)}}$の原始生成元であるため、
+\cite[Proposition~8.2.1]{HMP}はこの代数的自明化の整延長を与える。
+\cite[Proposition~8.2.3]{HMP}の整$q$ chartは、
+標数零でLemma~5.4.4の指数関数を与える射の一意な延長である。
+従って\eqref{eq:standard-integral-fourier-monomial}との一致にも、
+$p=2$で追加の係数や指数の二倍は現れない。
+\end{proof}
+
+\begin{remark}\label{rem:period-pullback-and-two-pi-i}
+$h_{\mathrm{cusp}}$の表示に$2\pi i$が含まれることと、
+その代数的frameが整数上定義されることは矛盾しない。
+$2\pi i$はBetti--de Rham比較に現れる周期であり、整数環の元として扱っていない。
+本稿のK3周期引戻しは、MP/KMの整de Rham比較により
+$\lambda$をK3族の実際のHodge直線と同一視している。
+従って係数側のresidue frameと不変式環の整数構造を変更する必要はない。
+原始determinant形式の規格化も、このHodge直線の同定を用いて行う。
+変わるのは、同じ切断をBettiのtube vectorで表した係数と、
+代数的cusp frameで表したFourier係数の間を明示することである。
+$\mathbf v(z)$自体を整frameと呼ぶと、ここに重みごとの$(2\pi i)^k$を落とす。
+\end{remark}
+
+
+\subsection{原始cuspの整Fourier展開と垂直付値}
+\label{subsec:integral-fourier-valuation}\label{cm:fourier-content}
+
+ここではFourier係数の規約を、HMPの自動保型束の代数的自明化で固定する。
+以下の付値命題は\cite[Propositions~8.2.1, 8.2.3,
+Corollary~8.2.4とその証明]{HMP}の整$q$展開原理を、
+本稿の格子比較に必要な形で書き直したものである。
+この既知の原理と、係数不変式環への本稿の適用を区別する。
+
+\paragraph{素数ごとのlevelとcuspの指定.}
+$T=2U\perp E_8(-1)$を固定し、$I\subset T_{\Q}$を原始等方直線とする。
+整双曲平面の二つの等方直線を$I,I^*$として取り、
+$I\cap T$の原始生成元を$\ell$とする。
+HMPの二次形式の符号規約を用いるときは、対応する生成元と対の符号も同時に選ぶ。
+各素数$p$で
+\[
+ K=K_p^{\max}K^p\subset\operatorname{GSpin}(V)(\mathbf A_f),\qquad V=T(-1)
+\]
+を取り、$K_p^{\max}$は自己双対格子のhyperspecial subgroup、
+$K^p$は十分小さく、$K$はneatとする。
+必要なcone decompositionもprime-to-$p$ levelだけを縮めて選ぶ。
+全素数に共通する一つのneat levelは仮定しない。
+
+cusp labelを$\Phi=(P,\mathcal D^+,1)$とし、$P$は$I$の安定化群、
+$\sigma\in\Sigma_\Phi$は次元十の有理多面錐とする。
+$\Gamma_\Phi=U_\Phi(\Q)\cap K_\Phi$、
+\[
+ M_{\Phi,\sigma}
+ =\{\alpha\in\Gamma_\Phi^\vee(1):\langle\alpha,\sigma\rangle\ge0\}
+\]
+と置く。$\sigma$が最大次元なので、この半群に非自明な可逆元はない。
+$\mathcal O_{\mathrm{cusp}}[[M_{\Phi,\sigma}]]$は、半群環の非定数単項式イデアルに関する完備化である。
+
+$I^*$から得られる\cite[式~(4.6.6)]{HMP}のsectionを
+$s:\mathbf G_m\to Q_\Phi$とする。
+整双曲平面の存在と\cite[Lemma~9.1.3]{HMP}により、
+$s(\Z_p^\times)\subset K_{\Phi,p}$である。
+従って
+\[
+ K_0=\Z_p^\times K_0^p\subset\mathbf A_f^\times,
+ \qquad s(K_0)\subset K_\Phi
+\]
+を選べる。相互法則で定まる有限アーベル拡大$F/\Q$と有限集合を
+\[
+ \mathcal A=\Q_{>0}^\times\backslash\mathbf A_f^\times/K_0
+       \simeq\operatorname{Gal}(F/\Q)
+\]
+で表し、$\mathfrak p\mid p$を一つ選んで$\mathcal O_{\mathrm{cusp}}=\mathcal O_{F,\mathfrak p}$とする。
+$F/\Q$は$p$で不分岐なので、$\mathcal O_{\mathrm{cusp}}$は一様化元$p$のDVRであり、
+$v_{\mathfrak p}(p)=1$と正規化できる。
+
+$X=\mathscr S_K(T,\Sigma)_{\mathcal O_{\mathrm{cusp}}}$を整トロイダルコンパクト化とする。
+HMPのHodge直線を本稿の記号で$\lambda$と書く。
+$\ell$が$I\cap T_{\Z_{(p)}}$を生成することから、
+\cite[Proposition~8.2.1]{HMP}は境界stratumに沿う完備化上に整同型
+\begin{equation}\label{eq:fourier-integral-hodge-frame}
+ \iota_\ell:\lambda\xrightarrow{\sim}\mathcal O,
+ \qquad u\longmapsto[\ell_{\mathrm{dR}},u]
+\end{equation}
+を与える。ここで$\ell_{\mathrm{dR}}$は同文献の代数的切断であり、
+Betti局所系の定数ベクトル$\ell$と規約を区別する。
+
+\cite[Proposition~8.2.3]{HMP}により、各$a\in\mathcal A$に対して形式的cusp chart
+\[
+ \operatorname{Spf}\mathcal O_{\mathrm{cusp}}[[M_{\Phi,\sigma}]]\longrightarrow\widehat X
+\]
+があり、対応する点の\'etale局所環の射は忠実平坦である。
+形式近傍への制限、\eqref{eq:fourier-integral-hodge-frame}の$k$乗、
+このchartへの引戻しで、切断$u$の展開を
+\[
+ \operatorname{FJ}^{(a)}_\ell(u)
+   =\sum_{\alpha\in M_{\Phi,\sigma}}c_{a,\alpha}(u)q^\alpha
+\]
+と定義する。
+
+\begin{proposition}[垂直付値とFourier係数の付値]
+\label{prop:fourier-componentwise-valuation}\label{cm:fourier-valuation}
+上の設定で、$C$を$X$の連結成分、$\eta_C$をその特殊ファイバーの一般点とする。
+$a\in\mathcal A$の閉cuspが$C$に属するならば、任意の
+$u\in H^0(X_F,\lambda^k)$に対して
+\begin{equation}\label{eq:fourier-componentwise-minimum}
+ \operatorname{ord}_{\eta_C}(u)
+       =\min_{\alpha\in M_{\Phi,\sigma}}
+                   v_{\mathfrak p}(c_{a,\alpha}(u)).
+\end{equation}
+$u|_{C_F}=0$の場合は両辺を$+\infty$とする。
+非零の場合、右辺は有限な整数であり、最小値は達成される。
+
+一つの$\Phi,\sigma$から得られる全$a$のcuspは$X$の全連結成分を検出する。
+従って任意の整数$n$に対して
+\begin{equation}\label{eq:fourier-all-coefficients-divisibility}
+ u\in p^n H^0(X,\lambda^k)
+ \quad\Longleftrightarrow\quad
+ c_{a,\alpha}(u)\in p^n\mathcal O_{\mathrm{cusp}}\quad(\text{全ての }a,\alpha)
+\end{equation}
+である。特に展開射は単射で、その像は$p$飽和である。
+これらは$p=2$を含む全ての素数で成立する。
+\end{proposition}
+\begin{proof}
+$T$は$p$で自己双対なので、open Shimura模型は滑らかで、
+特殊ファイバーは幾何学的に正規である。
+\cite[Corollary~8.2.4の証明, Remark~8.2.5]{HMP}により、
+整トロイダルコンパクト化の各連結成分の特殊ファイバーは
+幾何学的に連結かつ正規であり、従って整である。
+同じ証明および\cite[Proposition~4.6.3の証明]{HMP}の強近似により、
+上の全$a$の閉cuspは全連結成分に到達する。
+
+非零の$u|_{C_F}$について$m=\operatorname{ord}_{\eta_C}(u)$と置く。
+特殊ファイバーは被約なので$\operatorname{ord}_{\eta_C}(p)=1$である。
+$u$は標数零のコンパクト化上で正則なので水平な余次元一の点には極がない。
+従って$p^{-m}u$は$C$の全ての余次元一の点で正則であり、
+$C$の正規性から$C$全体で正則である。
+その特殊ファイバー上への還元は一般点で非零である。
+特殊ファイバーが整であるため、この還元のgermはそのどの点でも零にならない。
+
+選んだ閉cuspの局所環を完備化しても、さらにHMPの形式的cusp chartへ引き戻しても、
+このgermの非零性は保たれる。
+前者はNoether局所環の完備化の忠実平坦性、
+後者はProposition~8.2.3の\'etale局所環の忠実平坦性を使う。
+いずれも$p$による剰余を取った後も忠実平坦である。
+\eqref{eq:fourier-integral-hodge-frame}が整同型なので、
+$\operatorname{FJ}^{(a)}_\ell(p^{-m}u)$は
+$\mathcal O_{\mathrm{cusp}}[[M_{\Phi,\sigma}]]$の元であり、modulo $p$で零ではない。
+従って全係数の付値は非負で、少なくとも一つの係数の付値は零である。
+これが\eqref{eq:fourier-componentwise-minimum}を与える。
+
+ここでは係数の分母が一様に有界であることも従う。
+別の説明として、$X$はquasi-compactかつseparatedで、
+平坦局所化による$H^0$の基底変換から
+\[
+ H^0(X,\lambda^k)[1/p]=H^0(X_F,\lambda^k)
+\]
+である。従ってある$p^N$を掛ければ$u$は整切断となる。
+任意の$F[[M_{\Phi,\sigma}]]$の元に一様な分母を仮定しているのではなく、
+大域的有理切断の展開は$\mathcal O_{\mathrm{cusp}}[[M_{\Phi,\sigma}]][1/p]$に入るのである。
+
+全成分について\eqref{eq:fourier-componentwise-minimum}を適用し、
+水平正則性と正規性を再び使えば\eqref{eq:fourier-all-coefficients-divisibility}を得る。
+単射性は各成分の一つの形式近傍で検出できる。
+像の$p$飽和性は$n=1$の場合から従う。
+証明の入力は全て自己双対な$p=2$の場合も含み、群の位数で割る操作は用いていない。
+\end{proof}
+
+\begin{remark}
+連結成分を指定せずに、任意の一つのneat-level cuspだけから全成分の整性を
+結論することはできない。命題では、一つの原始cusp型の全$a$を用いる。
+また$\ell$を$\Z_{(p)}$の単元倍に変えると係数も重み$k$の単元倍となり、
+付値は変わらない。一方、非原始な生成元への変更は付値を変える。
+Betti表示の単なるtube vectorを代数的な整Hodge frameと同一視してもいけない。
+\end{remark}
+
+\begin{lemma}[最大levelの一つの展開への帰着]
+\label{lem:full-level-single-cusp-expansion}\label{cm:full-level-expansion}
+$K^{\max}=G(\mathbf A_f)\cap C(V_{\widehat\Z})^\times$とし、
+$u$を最大levelのHodge直線の切断で、標数零のトロイダル模型上で正則なものとする。
+$u$を上のneat levelへ引き戻したとき、全ての$a$の展開は、
+最大levelの平行移動格子
+\[
+ \Gamma_{\max}=U_\Phi(\Q)\cap K_\Phi^{\max}
+\]
+の双対による共通の指数付けで、一つの同じ展開になる。
+小さなlevelの双対格子に新たに現れる指数の係数は零である。
+$u$が$\Q$上定義されていれば、この共通展開の係数は$\Q$に属す。
+\end{lemma}
+\begin{proof}
+この議論は\cite[Lemma~9.1.3, 式~(9.1.7)の直後]{HMP}にある。
+そこで用いられる展開の一致は、Borcherds積であるという性質を必要としない。
+
+各類$a\in\mathcal A$の代表を$\widehat\Z^\times$に取る。
+整双曲平面に対するLemma~9.1.3から$s(a)\in K_\Phi^{\max}$である。
+従って各成分から最大levelへの複素解析的な射は、いずれも
+\[
+ z\longmapsto[z,s(a)K^{\max}]=[z,K^{\max}]
+\]
+となる。よって$\mathcal D^+$上へ引き戻した切断は全て同じである。
+さらに\cite[Proposition~4.6.1の直前の式]{HMP}のHodge自明化に現れる
+$\operatorname{rat}(a)$は$1$である。
+\cite[Lemma~5.4.4]{HMP}の指数座標に現れる同じ因子も$1$なので、
+自明化した解析関数と指数座標の両方が$a$に依存しない。
+
+neat levelの平行移動格子は$\Gamma_{\max}$に含まれるが、
+関数自体は$\Gamma_{\max}$を周期に持つ。
+Fourier展開の一意性により、追加された双対指数の係数は零で、
+残る係数は全て同じである。
+錐やその細分を変えた場合も、同じ周期的な正則関数のFourier係数を使うので、
+共通の指数に対する係数は変わらない。
+これは、実周期に関する積分で与えられるFourier係数が
+正の錐内の虚部の選択に依存しないことからも分かる。
+最後に\cite[Proposition~4.6.3]{HMP}の相互法則は
+\[
+ c_{aa_\tau,\alpha}(u)=\tau(c_{a,\alpha}(u))
+ \qquad(\tau\in\operatorname{Aut}(\C/\Q))
+\]
+を与える。左辺は$a$に依存しないので、係数は$\Q$に属す。
+\end{proof}

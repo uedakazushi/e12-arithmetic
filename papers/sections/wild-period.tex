@@ -1,0 +1,197 @@
+% !TeX root = ../integral-orthogonal-forms.tex
+\paragraph{全素数での周期射.}
+\begin{lemma}[全ての垂直成分の検出]
+\label{cm:vertical-detection}\label{w-period-vertical}
+補題\ref{lem:uniform-small-prime-open}の開集合について、各素数$p$で
+orientationと適切なprime-to-$p$ levelを加えると、
+$\mathscr W^{\mathrm{gen}}_{\mathbf Z_{(p)}}$から
+$T=2U\perp E_8(-1)$の整Shimura模型への周期射は\'etaleである。
+そのHodge直線の引戻しは、residueで生成される係数族のHodge直線と整係数で同型である。
+同じlevelを持つ正規なトロイダル模型の各特殊ファイバー成分の一般点は、
+この周期射の像で検出される。
+\end{lemma}
+\begin{proof}
+compatibleなorientationと十分小さいprime-to-$p$ levelを加えた
+$\mathscr W^{\mathrm{gen}}$の有限\'etale被覆を取る。
+係数atlasは相対次元二十一、$H_W$は滑らかで次元十一なので、
+sourceは滑らかで相対次元十である。
+$H^0(X,T_X)=0$\cite[Corollary~1.1]{Martin}と座標変換の忠実性から
+微小安定化群は零であり、十分小さいlevelのsourceを正規な滑らかな空間として扱える。
+二でもorientationは定数$\mathbf Z/2$の\'etale被覆として取り、
+$\mu_2$によって代用しない。
+
+\paragraph{SOの有限射とHodge直線の比較.}
+前小節で選んだ$H\in M$に対して
+\[
+ N=H^\perp\cap M,\qquad
+ L_d=H^\perp\cap\Lambda_{\mathrm{K3}}=N\perp T
+\]
+は整格子の直交分解である。
+奇素数では$L_d$は自己双対であり、二では$L_{713}$はalmost self-dualである。
+$N$が二で自己双対であるとは主張しない。
+SO模型の有限射
+\[
+ j:\mathscr S_K(T)\longrightarrow\mathscr S_{K_d}(L_d)
+\]
+には\cite[Appendix~A.4, A.6]{KM2}を用いる。
+$T\hookrightarrow L_d$は直和因子への等長埋込みなので、その仮定を満たす。
+この有限射の構成は標的格子の$p$での自己双対性を要求しない。
+
+Hodge直線の比較のためには別に、
+\cite[Lemma~6.2.1]{HMP}により$L_d$を$p$で自己双対な格子$L^\diamond$へ原始的に埋め込む。
+$\lambda_{L_d}$はこの拡大模型のHodge直線の引戻しとして構成する。
+$T$と$L^\diamond$はともに$p$で自己双対なので、
+\cite[Appendix~A.5]{KM2}のcompatibleな有限\'etale GSpin被覆を用いることができる。
+この被覆上で\cite[Proposition~6.6.1]{HMP}を
+$T\hookrightarrow L^\diamond$に適用し、
+標準二次表現への中心作用の自明性と標数零での比較の一意性を使って降下すると、
+\[
+ j^*\lambda_{L_d}\simeq\lambda_T
+\]
+を得る。Appendix~A.5はこの自己双対な二つの端点にだけ適用している。
+二でalmost self-dualにとどまる$L_{713}$への有限射を、
+Appendix~A.5から直接導いてはいない。
+
+原始豊富偏極付きK3の周期定理は、奇素数では
+\cite[Proposition~4.7, Theorem~4.8, Proposition~4.11]{MP}、
+二では\cite[Proposition~A.12]{KM2}と
+\cite[Lemma~1.11およびProposition~A.12の修正証明]{KM2Erratum}を用いる。
+前小節の$HE_1=1$により族は同定理のsmooth locusにあり、
+訂正された整de Rham比較がHodge直線を同定する。
+この周期射との合成を$g$とする。
+標数零で定まる$T$-周期射のグラフを
+$\mathscr W^{\mathrm{gen}}\times_{\mathscr S(L_d)}\mathscr S(T)$の中で閉じると、
+各source成分上の有限双有理射を得る。
+sourceの正規性からこれは同型であり、$T$-周期射が全体へ延長する。
+補題\ref{lem:general-weierstrass-tangent-injection}とMP/KMの\'etale性から$dg$は単射であり、
+$dg=dj\circ d\operatorname{per}_T$なので$d\operatorname{per}_T$も単射である。
+sourceと$\mathscr S_K(T)$はともに滑らかで相対次元十だから、
+$\operatorname{per}_T$は\'etaleとなる。
+Hodge直線の引戻しは、上の整de Rham比較とcrepant解消のresidueにより
+係数族のHodge直線と一致する。
+
+\paragraph{全ての連結成分への到達.}
+HMPの整$q$展開理論を使う際は、自己双対な$T$についてcompatibleな
+有限\'etale GSpin被覆へさらに引き戻す。
+以下の議論はこの被覆上で行い、最後にSO模型へ降下する。
+$T$のopen Shimura模型は二も含めて滑らかなので、
+その特殊ファイバーは幾何学的に正規である。
+\cite[Corollary~8.2.4の証明, Remark~8.2.5]{HMP}は、
+この仮定の下で各連結トロイダル成分の特殊ファイバーが
+幾何学的に連結かつ正規、従って整であることを示す。
+必要な成分を定義するために有限不分岐係数拡大を行ってよい。
+
+次に最大Clifford levelとfull $SO^+(T)$との対応を確認する。
+$T=2U\perp E_8(-1)$はunimodularでKneser条件を満たすから、
+\cite[Theorem~1.1, Corollary~1.2, Proposition~1.6の証明]{GHS}により
+$SO^+(T)$は二つの$(-2)$反射の積で生成される。
+根$v$は$Q(v)=-1$なので整Clifford代数の単元であり、
+二つの根の積は対応する二反射の積を持ち上げる偶Clifford単元となる。
+従ってfull Clifford levelの算術群の像はちょうど$SO^+(T)$である。
+整双曲平面を含むことから\cite[Lemma~9.1.3]{HMP}により
+この最大levelの複素Shimura空間は連結である。
+そのHodge束を保つSO商は$\mathcal D^+/SO^+(T)$であり、
+一つの反射でさらに割るとHUのfull $O^+(T)$商を得る。
+
+小さいlevelの各幾何学的連結成分は連結な最大levelへ有限全射する。
+従って標数零では、HU比較による非空な周期開集合のlevel逆像が
+全てのtarget連結成分と交わる。
+一方、$\mathscr W^{\mathrm{gen}}$は連結で、
+orientation・level被覆の各連結成分はこれに有限\'etale全射する。
+特にそれぞれの特殊ファイバーは非空である。
+よって、標数零で各target成分へ写るsource成分を選べば、
+同じtarget成分の特殊ファイバーにもsourceから点が到達する。
+周期射の像は開であり、その特殊ファイバーは整なので、
+この像は特殊ファイバーの一般点を含む。
+一つのordinary点への到達だけでは、この全成分の議論を代用できない。
+\end{proof}
+
+\paragraph{係数のGauss付値とHodge切断の整性.}
+\label{cm:gauss-hodge}
+$\mathcal R_W=A_W^{G_W}$とする。
+素数$p$ごとに$p$部分をhyperspecialとしたneat levelを用い、
+正規なトロイダルコンパクト化上のHodge切断を有限deck群の等化子で降下する。
+自己双対性によって二でもこの整模型が構成される
+\cite[\S\S6.3, 8.1]{HMP}。
+有理切断が$\mathbf Z_{(p)}$上整であるとは、その引戻しがこの模型上の
+Hodge切断へ延長することをいう。
+この条件は有限\'etaleなlevel変更で降下し、錐分割に依存しない。
+得られる格子を$M_k^{\mathrm{geom}}(\mathbf Z_{(p)})$とし、
+\begin{equation}\label{cm:eq-geometric-integral-ring}
+ M_k^{\mathrm{geom}}(\mathbf Z)
+ =\bigcap_pM_k^{\mathrm{geom}}(\mathbf Z_{(p)})
+ \subset M_k^{\mathrm{geom}}(\mathbf Q),\qquad
+ M_\bullet^{\mathrm{geom}}(\mathbf Z)=\bigoplus_{k\ge0}M_k^{\mathrm{geom}}(\mathbf Z)
+\end{equation}
+と置く。
+一つのneat levelが全ての$p$でhyperspecialであるとは仮定しない。
+また$0\ne f\in A_W\otimes\mathbf Q$に対し
+\[
+ v_p^{\mathrm G}(f)=\min\{v_p(a):a\text{ は }f\text{ の非零係数}\},
+ \qquad v_p(p)=1
+\]
+を係数多項式のGauss付値とする。
+
+\begin{theorem}[全整数上のHodge格子]
+\label{thm:all-integer-trivial-hodge-ring}
+\label{cm:integral-hodge-comparison}
+full $O^+(T)$の実際のHodge作用を持つ幾何的整模型について、
+標数零の周期引戻しは次数環の同型
+\begin{equation}\label{cm:eq-integral-hodge}
+ M_\bullet^{\mathrm{geom}}(\mathbf Z)\simeq\mathcal R_W
+\end{equation}
+を与える。左辺は自明characterの環である。
+より正確には、$u\in M_k^{\mathrm{geom}}(\mathbf Q)$と
+$f=\operatorname{per}^*u$が対応するとき、
+各$p$の各連結トロイダル成分$C$の垂直一般点$\eta_C$について
+\begin{equation}\label{cm:eq-gauss-vertical}
+ \operatorname{ord}_{\eta_C}(u)=v_p^{\mathrm G}(f)
+\end{equation}
+である。
+\end{theorem}
+\begin{proof}
+標数零の同型
+$M_\bullet^{\mathrm{geom}}(\mathbf Q)\simeq\mathcal R_W\otimes\mathbf Q$は、
+HUの複素数上の比較と有理周期射による。
+residueを整de Rham比較で固定するため、有理構造を任意の複素定数倍で選び直さない。
+$u$は標数零のトロイダル模型で正則なので、水平な余次元一の点には極を持たない。
+正規性により、整延長の残る条件は全垂直一般点での非負付値である。
+補題\ref{cm:vertical-detection}は全てのその一般点を検出し、
+Hodge束の整同型を保つ。
+
+$\mathscr D\notin pA_W$なので、係数atlasの垂直DVRは、
+開集合へ制限しても$(A_W)_{(p)}$のままである。
+residue frameで表した$f$のこのDVRにおける付値は$v_p^{\mathrm G}(f)$である。
+sourceの滑らかなatlas、prime-to-$p$ level被覆、整周期射はいずれも、
+対応する垂直一般点で$p$を一様化元に保つ。
+従って両側の付値を$v_p(p)=1$で正規化すると
+\eqref{cm:eq-gauss-vertical}を得る。
+特に
+\[
+ u\text{ が }\mathbf Z_{(p)}\text{ 上延長する}
+ \quad\Longleftrightarrow\quad f\in A_W\otimes\mathbf Z_{(p)}.
+\]
+座標変換のcoactionの標的は整数上torsion-freeであり、
+局所化は不変式を定める等化子と可換するから
+\[
+ (A_W\otimes\mathbf Q)^{G_W}\cap(A_W\otimes\mathbf Z_{(p)})
+ =(A_W\otimes\mathbf Z_{(p)})^{G_W}
+ =\mathcal R_W\otimes\mathbf Z_{(p)}.
+\]
+全素数の交叉を取れば格子が一致し、積との両立はHodge束のtensor積から従う。
+
+full levelへの降下では群の位数による平均を使わない。
+有理的に不変な切断の正則延長は一意なので、延長後も不変である。
+二で反射によりSOからfull $O^+$へ降下する場合も同じである。
+整SO模型は二次形式とDickson invariantにより取り、
+naiveな$\ker(\det)$をその特殊ファイバーに用いない。
+\end{proof}
+
+\begin{remark}\label{w-period-scope}
+ここで比較したのは整模型上のHodge切断の格子である。
+全ての非ordinary点や係数境界へ周期射を延長したとは主張していない。
+標数零での水平正則性が既知なので、各$p$の垂直一般点を検出すれば十分である。
+また$\mathcal R_W\otimes\mathbf F_p$を特殊ファイバー上の全Hodge切断環、
+あるいは$(A_W\otimes\mathbf F_p)^{G_{W,\mathbf F_p}}$と自動的に同一視しない。
+この証明は$\mathcal R_W$のNoether性を先に仮定せず、各重みの整格子を比較している。
+\end{remark}

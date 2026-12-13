@@ -1,0 +1,49 @@
+% !TeX root = ../integral-orthogonal-forms.tex
+\begin{corollary}[原始保型判別式と最大平滑開集合]
+\label{cor:critical-discriminant-504}
+定理\ref{thm:all-integer-determinant-generator}の原始整数多項式 $F_{504}$ に対して
+\[
+ \delta_{\mathrm{crit}}=\pm F_{504},\qquad
+ U_{\mathrm{sm}}=\operatorname{Spec}A_W[F_{504}^{-1}]
+\]
+である。従ってこの同じ一つの多項式が、標数二・三・七を含む全係数族で、
+固定した境界解消 $Y$ の平滑性を判定する。
+\end{corollary}
+\begin{proof}
+有理数上では、平方完成の六パラメータ、立方完成の三パラメータ、
+$x^6$ 係数を消す平行移動の一パラメータによって、
+二十一係数空間は短い十一係数空間と十次元アフィン空間の直積になる。
+この段階だけで $2,3,7$ の逆元を用いる。
+短い式を $z^2=y^3+\phi(x)y+\psi(x)$ と書くと、
+\cite[\S6]{HU} の判別因子の等式は
+\[
+ D=D_1+3D_2,\qquad
+ \Delta_{504}
+ =\frac{\operatorname{Disc}_{14}(4\phi^3+27\psi^2)}
+        {\operatorname{Res}(\phi,\psi)^3}
+\]
+を使う。$D_1$ は追加の曲面特異点を表す被約な素因子であり、
+その一般点は $A_1$ 特異点である。
+$D_2$ の一般点は楕円ファイバーの cusp を表すが、曲面全体は滑らかである。
+特に $\Delta_{504}$ は $D_1$ を重複度一で定義する。
+命題\ref{prop:ams-critical-discriminant-normalization}の臨界像も同じ被約素因子なので、
+$F_{504}=c\delta_{\mathrm{crit}}$、$c\in\mathbf Q^\times$ となる。
+
+同命題の $\delta_{\mathrm{crit}}$ と
+定理\ref{thm:all-integer-determinant-generator}の $F_{504}$ は
+いずれも整数上原始的である。
+有理数倍で一致する二つの原始整数多項式の倍率は $\pm1$ だから、所望の式を得る。
+臨界代数の支持による記述から開集合の等式も従う。
+これは整数上の等式を特殊化する議論であり、
+$F_{504}$ の各特殊ファイバーでの被約性を仮定しない。
+また $\operatorname{Spec}Q_W$ による正規化と標数変換が可換するとは主張しない。
+\end{proof}
+
+\begin{example}[節点判別式開集合より広い範囲]
+\label{ex:ams-smooth-cuspidal-fibres}
+$\mathbf Z[1/42]$ 上で $f=z^2-y^3-x^7-1$ とする。
+相対偏微分の零点では $z=0,y^2=0,x^6=0$ であり、そこでは $f=-1$ となる。
+従って臨界代数は零で、この係数点は $U_{\mathrm{sm}}$ に属する。
+一方、楕円判別多項式は $-432(x^7+1)^2$ であり、その十四次判別式は零である。
+従って $\mathscr D\ne0$ は $U_{\mathrm{sm}}$ より真に小さい。
+\end{example}

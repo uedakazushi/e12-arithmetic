@@ -35,7 +35,7 @@
 \usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \title{整数係数の K3 族に対する\\ホモロジー的ミラー対称性}
 \author{}
-\date{2026年12月13日\quad v0.1}
+\date{2026年12月14日\quad v0.2}
 \begin{document}
 \maketitle
 
@@ -107,12 +107,16 @@ $b_p=r_p\psi_p$、$\psi_p\equiv\pm1\bmod\mathfrak m$ とする。
 \cite[Proposition~3.5, \S3.4]{GHHPS} の一つの選択を固定する。
 open--closed、closed--open と Cardy の鎖データには
 \cite{PSrelative,SheridanBig25,GSCyclic25} の同一の相対模型を用いる。
+このうち一般環上の生成に使うのは、Sheridan の
+\cite[Lemma~2.27, Theorem~5.10]{SheridanBig25}の鎖データと、
+Ganatra--Sheridan の\cite[Corollaries~6.2, 6.5]{GSCyclic25}の対の比較である。
+同論文の接続比較は、その後の CY 周期倍率の決定に用いる。
 必要な鎖恒等式とその係数変更の範囲は
 第\ref{sec:arhms-category}節で明記する。
 境界解消と十二対象の代数的比較には、
 整数上の標識付き圏の比較論文
 \cite[\S\S3--5]{E12Moduli}を用いる。
-これらの外部結果を整数生成性の証明の代用にはしない。
+一般環での生成性は、第\ref{sec:arhms-generation}節の有限 bar の論証で示す。
 
 \begin{theorem}[全素数を残す相対 HMS]\label{thm:arhms-main}
 上記の固定データに対し、$Y_A$ は滑らか固有な K3 族で、

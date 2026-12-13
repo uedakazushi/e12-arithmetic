@@ -1,0 +1,206 @@
+% !TeX root = ../integral-orthogonal-forms.tex
+\section{Weierstrass係数商と粗モジュライ}
+\label{w-coeff-section}
+
+\subsection{一般Weierstrass係数とHodge直線}
+
+一般Weierstrass式を
+\begin{equation}\label{w-int-weierstrass}
+ W=z^2+A_1(x)yz+A_3(x)z-y^3-A_2(x)y^2-A_4(x)y-A_6(x)=0
+\end{equation}
+とし、
+\[
+ A_i(x)=\sum_{j=0}^{i}a_{i,j}x^j\quad(i=1,2,3,4),\qquad
+ A_6(x)=x^7+\sum_{j=0}^{6}a_{6,j}x^j
+\]
+と置く。二十一係数の多項式環を
+\begin{equation}\label{w-int-coefficient-ring}
+ S=\Z[a_{i,j}],\qquad \operatorname{wt}(a_{i,j})=7i-6j.
+\end{equation}
+と書く。全ての係数重みは正である。変数の重みを
+$(w,x,y,z)=(1,6,14,21)$として次数$42$へ斉次化する。
+許された座標変換の群$G$は
+\begin{equation}\label{w-int-group}
+ x\longmapsto x+r,\qquad
+ y\longmapsto y+\rho(x),\qquad
+ z\longmapsto z+\sigma(x)y+\eta(x),
+ \quad \deg\rho\le2,\quad\deg\sigma\le1,\quad\deg\eta\le3
+\end{equation}
+である。これは$\Z$上の滑らかな十次元の群である。
+重み作用を加えた群を$H=G\rtimes\Gm$、不変式環を
+\begin{equation}\label{w-int-ring}
+ R=S^G=\bigoplus_{k\ge0}R_k
+\end{equation}
+とする。係数族のHodge直線$\lambda$はPoincar\'e residueで標構を固定する。
+例えば$\partial W/\partial z\ne0$の座標開集合では
+\[
+ \omega_W=\frac{dx\wedge dy}{2z+A_1y+A_3}
+\]
+である。この式の分母を標数二で一律に逆転するのではなく、
+residueの貼合せで定義した直線を使う。
+$G$はこの標構を保ち、重み$k$の不変式は$\lambda^{\otimes k}$の切断になる。
+
+
+係数空間を $\mathcal S=\Spec S$ と書き、
+標構付き商と直線版の商をそれぞれ
+$\mathscr X=[\mathcal S/G]$、$\mathscr W=[\mathcal S/H]$ とする。
+$\lambda$ は後者上の residue 直線である。
+群座標の重みは
+\begin{equation}\label{w-int-group-weights}
+ (r,\rho_0,\rho_1,\rho_2,\sigma_0,\sigma_1,
+   \eta_0,\eta_1,\eta_2,\eta_3):
+ (6,14,8,2,7,1,21,15,9,3)
+\end{equation}
+で、群法と作用はいずれも斉次である。
+本節では圏の復元や周期比較を使わず、この係数商の粗空間を構成する。
+
+\input{sections/modular-quotient}
+
+\subsection{整数格子と半安定部分の切断}
+\begin{proposition}[不変式の整数格子]\label{w-int-finiteness}
+$R$は正規な有限生成$\Z$代数で、$\Z$上平坦であり、$R_0=\Z$である。
+各$R_k$は有限自由$\Z$加群である。また
+\begin{equation}\label{w-int-saturation}
+ R\cap nS=nR\quad(n\ge1),\qquad
+ R=S\cap R_\Q\quad\text{in }S_\Q.
+\end{equation}
+有理化は重み$4,10,12,16,18,22,24,28,30,36,42$の
+十一変数多項式環である。
+\end{proposition}
+\begin{proof}
+有限生成性、正規性と平坦性は定理\ref{cm:affine-coarse}で証明した。
+ここでは各重みと飽和性を補う。
+それ以外の代数的主張は直接確認できる。
+$R_k\subset S_k$であり、$S_k$は有限自由なので$R_k$も有限自由である。
+coactionの値域$S\otimes\mathcal O(G)$が$\Z$ torsion-freeであるため、
+$nf\in R$かつ$f\in S$なら$f\in R$であり、
+\eqref{w-int-saturation}が従う。
+$R$上整な$\operatorname{Frac}(R)$の元は、$S$の正規性から$S$に属し、
+有理関数としての不変性から$R$に属する。従って$R$は正規である。
+二を逆転して平方完成し、三を逆転して三次式の二次項を消す。
+七を逆転すれば$x$の平行移動で七次式の六次係数を一意に消せる。
+従って$\Z[1/42]$上で作用のsliceは十一係数のアフィン空間となり、
+その重みは$28-6i$ ($0\leq i\leq4$) と$42-6j$ ($0\leq j\leq5$)である。
+有理化も同じ十一変数多項式環となる。
+\end{proof}
+
+この命題は$R\otimes\F_p=(S\otimes\F_p)^{G_{\F_p}}$を主張しない。
+両者の差は後に扱う還元問題そのものである。
+
+
+\begin{corollary}[通常の重みと Hilbert 級数]\label{cm:weightwise}
+$\Z[1/42]$ 上では
+\[
+ R[1/42]=\Z[1/42][u_4,u_{10},u_{12},u_{16},u_{18},u_{22},
+ u_{24},u_{28},u_{30},u_{36},u_{42}]
+\]
+である。従って半安定粗空間は
+\[
+ (\Proj R)_{\Z[1/42]}\simeq
+ \mathbf P_{\Z[1/42]}(4,10,12,16,18,22,24,28,30,36,42).
+\]
+全整数上の各重みの階数は
+\[
+ \sum_{k\geq0}\operatorname{rank}_{\Z}(R_k)t^k
+ =\prod_{w\in\{4,10,12,16,18,22,24,28,30,36,42\}}(1-t^w)^{-1}
+\]
+で与えられる。
+\end{corollary}
+\begin{proof}
+前命題の slice と各 $R_k$ の有限自由性による。
+\end{proof}
+
+\begin{proposition}[半安定部分の切断と直線束の降下]
+\label{cm:semistable-sections}
+全ての $k\geq0$ について
+\[
+ H^0(\mathscr M^{\mathrm{ss}},\lambda^{\otimes k})=R_k.
+\]
+十分に可除な $d>0$ に対し、粗モジュライ射の下で
+$\lambda^{\otimes d}=\pi^*\mathcal O(d)$ となる。
+\end{proposition}
+\begin{proof}
+第\ref{w-coeff-section}節のアフィン粗モジュライを用いる。
+$\Spec R$ の頂点の各幾何学的ファイバーにおいて、
+その $\mathcal S$ への逆像の台は中心 $0$ の一つの $G$ 軌道である。
+$G$ は十次元で、安定化群は有限であるから、この台の次元は十である。
+従って不安定部分の全体の次元は高々十一であり、
+$\dim \mathcal S=22$ だからその余次元は少なくとも十一である。
+$\mathcal S$ は正規なので Hartogs の延長により
+$H^0(\mathcal S^{\mathrm{ss}},\mathcal O)=S$ となる。
+延長は一意であるため $G$ 不変性と重みも保たれ、切断の等式を得る。
+
+有限個の斉次生成元 $h_i$ の次数を割り切る十分大きな $d$ を取る。
+$D_+(h_i)$ では $h_i^{d/\deg h_i}$ が $\mathcal O(d)$ を自明化し、
+その引戻しが $\lambda^{\otimes d}$ を自明化する。
+遷移関数はいずれも同じ次数零の比なので同型が貼り合わさる。
+\end{proof}
+
+\subsection{非平坦な基底変換の障害}
+
+\begin{proposition}[特殊ファイバーの新しい切断]
+\label{cm:basechange-defect}
+任意の素数 $p$ と整数 $k\geq0$ に対し、自然な完全列
+\begin{equation}\label{cm:cohomology-exact}
+ 0\longrightarrow R_k/pR_k\longrightarrow
+ H^0(\mathscr W_{\F_p},\lambda^{\otimes k})
+ \longrightarrow H^1(\mathscr W,\lambda^{\otimes k})[p]
+ \longrightarrow0
+\end{equation}
+がある。
+$B_0=\Z[1/6]$ とすると
+\[
+ R_6\otimes B_0=0,\qquad
+ H^1(\mathscr W_{B_0},\lambda^{\otimes6})=B_0/7B_0,
+\]
+かつ $H^0(\mathscr W_{\F_7},\lambda^{\otimes6})$
+は一次元である。
+\end{proposition}
+\begin{proof}
+$\mathscr W$ は整数上平坦なので
+$0\to\lambda^k\xrightarrow{p}\lambda^k\to i_*\lambda_p^k\to0$
+は完全である。長完全コホモロジー列から
+\eqref{cm:cohomology-exact} を得る。
+
+$B_0$ 上で平方完成と三次式の二次項の消去を行うと、
+$\mathscr W_{B_0}$ は $F=\sum_{i=0}^4f_ix^i$,
+$G_7=x^7+\sum_{j=0}^6b_jx^j$ の十二係数を
+$\Ga\rtimes\Gm$ で割ったスタックになる。
+$c=b_6$ の重みは六で、平行移動のパラメータを $r$ とすれば
+\[
+ c\longmapsto c+7r.
+\]
+他の係数の重みは $4,10,12,16,18,22,24,28,30,36,42$ である。
+従って重み六の正規化 cobar 複体は
+\[
+ B_0c\xrightarrow{\ 7\ }B_0r\longrightarrow0
+\]
+となる。二次以降の正規化共鎖には二つ以上の群変数が必要で、
+その重みは少なくとも十二である。
+$\Gm$ の不変部分を取る操作は整数上でも完全なので、
+これが商スタックの該当するコホモロジーを計算する。
+主張が従い、標数七の新しい切断は $\bar c$ で与えられる。
+\end{proof}
+
+整数上の切断環とその還元、および還元後に全ての対象から得る切断環は
+異なる構成である。粗モジュライの平坦基底変換定理を
+$\Spec\F_p\to\Spec\Z$ に適用することもできない。
+また次数付き環の差だけから、その Proj も必ず異なるとは結論できない。
+Veronese 環や射影化で差が消える可能性は別に判定する必要がある。
+
+\subsection{粗モジュライとスタックを区別する例}
+
+中心 $z^2-y^3-x^7$ では $\Gm$ 全体が安定化群に入る。
+全ての正次数不変式はそこで零なので、この対象は半安定でない。
+従って定理\ref{cm:projective-coarse}の粗モジュライ射を全係数商スタックに
+同じ線束の切断から延長することはできない。
+
+さらに標数七では、$z^2=y^3+y+x^7+x$ は平滑部分の点である。
+平行移動 $x\mapsto x+r$ で $r^7+r=0$ を満たすものは
+代数閉体上で位数七の定数 étale 群をなし、この点の安定化群に含まれる。
+この群は標数七で linearly reductive でない。
+従って \cite[Proposition~12.14]{AlperGood} により、
+この閉点を含むスタックの粗モジュライ射は good moduli space 射ではない。
+有限慣性から存在する粗モジュライとの矛盾はなく、
+本稿の商の証明に群の線型簡約性は用いていない。
+
