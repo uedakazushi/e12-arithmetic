@@ -1,0 +1,120 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{三入力障害の生成元と五方向の双対汎関数}
+\label{subsec:ams-higgs-five}
+
+\S\ref{subsec:ams-higgs-shuffle}の $C(4,r,t)$ と $K(4,r,t)$ を使う。
+$u=0$、基底の十方向を $W$ と同一視し、二を逆転する。
+三を逆転せずに残した障害直線を
+$\mathcal L_3=K(4,3,3)[3]$ とする。
+$W$ の順序付き基底を $w_i$、双対基底を $\theta_i$ とし、
+$q$ は大きさ一または二の連続する完全な直交ブロックに分かれているとする。
+特に双曲基底では各対を隣り合わせる。
+
+\begin{theorem}\label{thm:ams-higgs-five}
+次式は閉じており、$3z$ は境界である。
+\begin{equation}\label{eq:ams-higgs-third-z}
+ z=\sum_{i<j<k}\theta_i\wedge\theta_j\wedge\theta_k\,
+                   w_i\otimes w_j\otimes w_k\otimes f .
+\end{equation}
+その類は基底によらず $\mathcal L_3$ の基底を与える。
+特に四因子の置換はこの類に符号で作用する。
+
+法三で、互いに直交し自己対が単元となる五元 $v_1,\ldots,v_5$ を取る。
+$v^a=v_a/q(v_a,v_a)$、$T\in C(4,3,3)$ とし、
+三形式を方向に代入した後の四重テンソルに、各因子で原始交点対を使う。
+次の式では $y=(v^a,v^b,v^c,e)$ とする。
+\begin{equation}\label{eq:ams-higgs-five-test}
+ \Phi(T)=
+ \sum_{1\le a<b<c\le5}
+ \sum_{\pi\in\mathfrak S_4}\operatorname{sgn}(\pi)
+  \left\langle T(v_a,v_b,v_c),
+       y_{\pi(1)}\otimes y_{\pi(2)}\otimes y_{\pi(3)}\otimes y_{\pi(4)}
+  \right\rangle .
+\end{equation}
+$\Phi$ は境界を殺し、$\Phi(z)=10=1$ である。
+従って $\mathcal L_3$ の元は、その法三の任意の代表 $T$ に対し
+$\Phi(T)[z]$ である。双曲基底では各平面の二基底元の和を
+一本ずつ取ればよい。
+\end{theorem}
+
+\begin{proof}
+\paragraph{交換の境界.}
+ブロック $B$ ごとに
+$x_B=\sum_{i\in B}\theta_i w_i$ と置くと $dx_B=0$ である。
+二文字のブロック $B=\{i,j\}$、$i<j$ に対しては
+$t_B=\theta_i\wedge\theta_j\,w_i\otimes w_j$ と置く。
+これも $d$ で閉じている。従って $z$ は閉じている。
+実際、三つの異なるブロックからは $x_B$ 三つの外積、
+二つのブロックからは $t_B$ と他方の $x_{B'}$ の外積を、
+ブロック順のテンソル因子に置き最後に $f$ を付けたものが現れる。
+
+これらの各項で $f$ と一因子の交換が符号を変えることを、
+境界を法として調べる。
+$x_B$ と $f$ の交換には $q|_B$ の逆テンソル $G_B$ を使う。
+実際、$dG_B=-x_B\otimes f-f\otimes x_B$ である。
+他のブロックの閉じた項はそのまま掛けられる。
+$t_B$ の場合は $\omega_B=\theta_i\wedge\theta_j$ とし、
+$B$ の任意の座標汎関数 $\lambda$ に対して
+$-\sum_{a\in B}(\theta_a\wedge\beta)q(w_a,-)=\omega_B\lambda$
+となる一形式 $\beta$ を取る。これは外積対と $q|_B$ が完全だからできる。
+$u,v,w$ をこのブロックの文字とすれば
+\[
+ d(\beta\,u\otimes v\otimes w)=\omega_B\bigl(
+ \lambda(u) f\otimes v\otimes w+
+ \lambda(v) u\otimes f\otimes w+
+ \lambda(w) u\otimes v\otimes f\bigr).
+\]
+三文字に $w_i,w_j$ とその一方の反復を取り、反復する方の座標を
+$\lambda$ とすれば $f$ とその文字との交換の和が境界になる。
+また反復しない方の座標を取れば、
+$\omega_B\,w_i\otimes w_i\otimes f$ など同じ文字を二つ含むものは境界である。
+これで四因子の置換についての主張を得た。
+さらに一つの二文字ブロック内で基底を変えても、
+二文字のテンソルには境界を法として行列式が掛かり、
+二形式にはその逆が掛かるので、$[z]$ は変わらない。
+
+\paragraph{三倍.}
+$x=\sum_B x_B$、
+$t=\sum_{i<j}\theta_i\wedge\theta_j\, w_i\otimes w_j$
+と置く。$t$ も上と同じ分解から閉じている。
+$t$ の後に $e,f$ を付けて $d$ を取ると、
+$t$ と $x$ の外積に $f$ を付けたものになる。
+三つの異なる添字を小さい順に $1,2,3$ と略記すれば、
+三文字の順は外積の符号を入れて $123-132+231$ である。
+すなわちこの境界は $z$ と二つの符号付き置換の和であるから、
+類は $3[z]$ である。
+
+\paragraph{基底によらないこと.}
+二が単元なら局所的に各二文字ブロックを直交基底にできる。
+直交基底の順序変更は隣接二文字を一つのブロックと見ればよい。
+一般の二つの直交基底の間も、局所環上で各文字の単元倍、
+順序の変更、二文字ずつの直交基底の変更で移れる。
+実際、新しい第一文字 $v$ を元の基底で展開し、
+各成分の自己対の剰余を考える。それらの和は非零である。
+非零の成分が二つ以上なら、和が非零になる二つを選べる。
+二つしかなければ全体の和を使い、三つ以上なら二が単元であることを使う。
+その二方向にある $v$ の成分の和を新しい基底の一文字にし、
+直交する一文字を補えば非零の成分数を減らせる。
+残る剰余零の成分は一文字ずつ単元の自己対を持つ成分に合わせられる。
+これで $v$ 自身を最初の文字とし、直交補で繰り返せばよい。
+この議論は法三の係数上でも通用する。
+
+\paragraph{五方向.}
+基底の独立性により、$v_1,\ldots,v_5$ を含む直交基底で
+$\Phi(z)$ を計算できる。各三組で寄与するのは恒等置換の一項だけである。
+境界については、双対側で
+\[
+    \sum_{a<b<c}(v_a\wedge v_b\wedge v_c)
+           \otimes\operatorname{Alt}(v^a,v^b,v^c,e)
+\]
+の微分を計算する。$\operatorname{Alt}$ は式\eqref{eq:ams-higgs-five-test}
+の符号付きの和であり、階乗による除算を含まない。
+外積から $v_i$ を除くときの作用は全体の符号を除き $N_{v_i}$
+である。$N_{v_i}e$ の寄与は交代和に同じ文字が二つ現れて消える。
+$N_{v_i}v^j=-\delta_{ij}f$ の寄与は、残った二文字ごとに三通りある。
+外積と交代和で同じ位置の文字を先頭に移す符号が相殺するから
+三つの符号は同じで、法三で零になる。
+よって $\Phi$ は境界を殺す。
+定理\ref{thm:ams-higgs-third-line}の直線への単射と局所的な上の計算から
+$[z]$ がその基底であることも分かる。
+\end{proof}

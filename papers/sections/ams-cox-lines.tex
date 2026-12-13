@@ -1,0 +1,497 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{正の列から十本の曲線と標準切断付きの自己同値を作る}
+\label{subsec:ams-cox-lines}
+
+\S\ref{subsec:ams-cox-objects}で得た通常の射の図式を、
+今度は直線束で実現する。そのために同じファイバーを使えるとは限らない。
+また、対象ごとに次数零の射の空間を指定するだけでは、
+全導来 Hom の間の合成は決まらない。以下では十二 $B$ 標識から
+評価と余評価を使って十個の自己同値を作る。
+構成は圏内で行い、その検証に定理\ref{thm:ams-arbitrary-perf}を用いる。
+全係数と任意の可換基底環 $D$ を許す。
+係数表示を選んだ基底では $\mathcal P\simeq\Perf Y$ とし、
+$L_m$ の像を $\mathcal O_Y(D_m)$ と同定する。
+式\eqref{eq:ams-boundary-k-line}の直後と系\ref{cor:ams-singular-marked-k}
+の消滅次数の計算により $w_{m-1}$ は
+$D_m-D_{m-1}$ の標準切断である。
+実際、$w^m$ の像で自明化を指定すれば、境界外でのこの等式は
+境界が Cartier であることから全体で成り立つ。
+
+\begin{proposition}[ファイバーが直線束である条件]\label{prop:ams-cox-line-obstruction}
+$m=A_C\ge0$ とする。式\eqref{eq:ams-cox-objects}の $Z_A$ が
+直線束に対応する必要十分条件は $Q_A=0$ である。
+そのときの像は $\mathcal O_Y(D_{1+m})$ である。
+任意の幾何学的ファイバーと固定した $A$ について、
+$r$ が十分大きければ $Z_{3rH+A}$ は直線束に対応しない。
+\end{proposition}
+\begin{proof}
+三角の層コホモロジーは
+\[
+ \mathcal H^{-1}(Z_A)=\mathcal O_Y(C)\otimes_D T^\vee\otimes_D Q_A,
+ \qquad \mathcal H^0(Z_A)=\mathcal O_Y(D_{1+m})
+\]
+であり、他は零である。$Y$ は基底上忠実平坦なので第一の主張を得る。
+$P=3rH+A$ と置く。式\eqref{eq:ams-boundary-D}から
+$D_{P_C}=(P_C/42)D_{42}+O(1)$、$D_{42}^2=42$ である。
+命題\ref{prop:ams-boundary-ring}の証明の高次消滅と、
+豊富な $H$ に対する Serre 消滅を使うと、
+系\ref{cor:ams-boundary-cox-bc}により
+\[
+ \dim Q_P=\frac{9r^2}{2}\left(\frac{H_C^2}{42}-H^2\right)+O(r).
+\]
+$H_C=231,\ H^2=1240$ なので括弧内は $61/2>0$ となる。
+\end{proof}
+
+曲線 $B$ 上の次数 $d$ の直線束を押し出した対象を $S_B(d)$ と書く。
+以下でこのような対象を作るときは、基底からの直線束のテンソルを許す。
+ここで使う曲線は、普遍係数上の定数な射影直線とその基底変更である。
+対象は全て平滑な境界近傍に台を持ち、内部の特異点にかかわらず完全である。
+
+\begin{lemma}[二つの次数を木に沿って移す操作]\label{lem:ams-cox-node}
+隣接する二曲線 $B,B'$ について $S_B(a),S_B(a+1),S_{B'}(b)$ があれば、
+その三対象から交点切断の構造層の直線倍と $S_{B'}(b+1)$ を構成できる。
+すべての操作は標識付き同値および任意の基底変更と両立する。
+\end{lemma}
+\begin{proof}
+三対象を順に $U,V,W$ と書き、前合成による射の核 $K$ を取る。
+\[
+ \operatorname{Hom}^0(U,V)\longrightarrow
+ \operatorname{Hom}_D\bigl(\operatorname{Hom}^1(V,W),
+                           \operatorname{Hom}^1(U,W)\bigr).
+\]
+左辺は階数二、二つの次数一の射加群は直線である。
+実際、交点 $P$ の近傍で二つの曲線の方程式を $s,t$ とすると、
+一方の二項分解を他方に対して双対化した複体は、
+$\mathcal O_{B'}$ 上の $s$ 倍の複体になる。ただし直線束の因子を省略した。
+従って次数一の層 Ext は $P$ 上の直線、他の次数は零であり、
+前合成は $P$ での値を取る写像となる。
+これは $\mathbf P^1$ 上の一次式の評価なので分裂全射である。
+$K$ は $P$ で消える一次式の直線となり、
+\[
+                 J=\operatorname{cofib}(K\otimes_D U\longrightarrow V)
+\]
+は $P$ の構造層の直線倍である。
+
+次に $N=\operatorname{Hom}^1(J,W)$ は直線である。
+局所的には $s,t$ の Koszul 分解を $\mathcal O_{B'}$ に対して双対化すると、
+次数一と二にのみ $P$ 上の直線が残る。
+特に $B'$ 上で $W$ に一点を加える拡大の類が次数一を生成する。
+実際、$t=0$ 上での $s$ 倍の分解から来るその類は
+Koszul 分解の $s$ に対応する項で $1$、他方で $0$ となる。
+従って恒等元に対応する普遍拡大
+\[
+               W\longrightarrow \operatorname{fib}(J\otimes_D N
+                       \longrightarrow W[1])\longrightarrow J\otimes_D N
+\]
+の中項が求める $S_{B'}(b+1)$ である。
+これらの計算は任意の基底変更後も同じである。
+次数零の評価、次数一の拡大とも、用いた射への持上げの空間は可縮である。
+前者には負次数の消滅、後者にはさらに $\operatorname{Hom}^0(J,W)=0$ を使った。
+\end{proof}
+
+\begin{lemma}[十個の隣接次数対]\label{lem:ams-cox-curve-pairs}
+正の列の最初の八十五項と隣接射から、各 $B$ について
+$S_B(-1), S_B(0)$ を有限操作で得る。
+\end{lemma}
+\begin{proof}
+$F_m=\operatorname{cofib}(w_{m-1})$ $(m\ge2)$ と置く。
+式\eqref{eq:ams-boundary-increments}により $F_{43},F_{85}$ は
+それぞれ $S_C(-1),S_C(0)$ である。
+$n=7,3,2$ ごとに
+\[
+      m_k=43-42k/n,\qquad 0\le k\le n-1
+\]
+を取る。このとき $F_{m_k}$ は鎖
+$C+C_{n,1}+\cdots+C_{n,k}$ 上の多重次数 $(-1,0,\ldots,0)$ の直線束である。
+実際、$m_k-1$ は $j\in\{7,3,2\}\setminus\{n\}$ で割り切れ、
+$42/n\equiv-1\bmod n$ なので $n$ を法として $k$ に等しい。また
+$\sum_{j\in\{7,3,2\}}\lceil m_k/j\rceil=m_k+1$ である。
+
+$k>0$ のとき $\operatorname{Hom}^0(F_{m_k},F_{m_{k-1}})$ は直線で、
+その評価は短い鎖への制限である。長い鎖の直線束から短い鎖上の層への
+写像は制限を経由し、制限後の二直線束の比は基底から来る。
+実際、各成分で次数零の直線束は基底から来て、木の各辺の貼合せは
+根から順に吸収できる。従って
+\[
+ \operatorname{fib}\left(
+   \operatorname{Hom}^0(F_{m_k},F_{m_{k-1}})\otimes_D F_{m_k}
+        \longrightarrow F_{m_{k-1}}\right)
+\]
+は $S_{C_{n,k}}(-1)$ である。核は外端の成分上で付け根の一点だけ消える。
+この記述から射加群の形成も任意の基底変更と可換する。
+補題\ref{lem:ams-cox-node}を $C$ から外側に向けて使えばよい。
+\end{proof}
+
+対象 $S$ の評価の錐を
+\[
+   T_S(X)=\operatorname{cofib}\bigl(
+          S\otimes_D^{\mathrm L}\mathrm R\operatorname{Hom}(S,X)
+                           \longrightarrow X\bigr)
+\]
+とする。$S$ を基底の直線束で捻っても恒等関手からの射を含めて変わらない。
+以下の二つのツイストの積の公式は、複素平滑曲面では
+\cite[Lemma~3.15(i)(2)]{IshiiUeharaCox}にあり、
+超曲面上の充満例外列に対する公式は
+\cite[Corollary~5.6]{CanonacoCox}にある。
+ここでは任意の基底と内部特異点を許し、自然変換も同定する。
+
+\begin{proposition}[標準切断を持つツイストの積]\label{prop:ams-cox-tensor}
+$S_B(a),S_B(a+1)$ に対し
+\[
+       \sigma_B:\mathrm{id}\longrightarrow
+            \mathsf T_B=T_{S_B(a)}\circ T_{S_B(a+1)}
+\]
+を二つの錐への射の合成とする。この組は $Y$ 上で
+$\mathrm{id}\to(-)\otimes\mathcal O_Y(B)$ という標準切断に対応する。
+逆関手も有限操作で得られる。
+\end{proposition}
+\begin{proof}
+$i:B\hookrightarrow Y$、$I=i_*$、
+$R(X)=\mathrm Li^* X\otimes\mathcal O_B(B)[-1]$ とする。
+Cartier の二項分解により $R$ は $I$ の右随伴であり、
+余単位の三角は
+\[
+                      IRX\longrightarrow X\longrightarrow X(B)
+\]
+である。$B$ 上の二直線束を $U,V$ とし、
+$H_V=\mathrm R\operatorname{Hom}_B(V,RX)$、
+$J=\operatorname{cofib}(V\otimes H_V\to RX)$ とする。
+$\mathrm R\operatorname{Hom}_B(V,J)=0$ で、
+$U\otimes \mathrm R\operatorname{Hom}_B(U,J)\to J$ は同型である。
+実際、この評価の錐は $U,V$ の両方の右直交にある。
+$\mathbf P^1_D$ の対角の分解
+$\mathcal O(-1,-1)\to\mathcal O\to\mathcal O_\Delta$ から
+$\mathcal O(-1),\mathcal O$ が生成し、同時に捻っても生成する。
+
+$I(V\otimes H_V)\to IRX\to X$ の三つの錐を取ると
+\[
+                   IJ\longrightarrow T_{IV}(X)\longrightarrow X(B)
+\]
+を得る。この第一射は $IU$ による評価である。実際、
+\[
+ \mathrm R\operatorname{Hom}_B(U,V)
+      \longrightarrow\mathrm R\operatorname{Hom}_Y(IU,IV)
+\]
+の錐は $\mathrm R\operatorname{Hom}_B(U,V\otimes\mathcal O_B(B))[-1]$
+であり、次数差が $1-2=-1$ なので零である。
+この錐の記述は $V\to RIV$ の余ファイバーを
+Cartier の二項分解で計算すれば得られる。
+従って随伴と二つの評価の可換性から
+$\mathrm R\operatorname{Hom}_B(U,J)\simeq
+ \mathrm R\operatorname{Hom}_Y(IU,T_{IV}(X))$ で、
+その随伴射が上の第一射である。
+合成 $X\to T_{IV}(X)\to X(B)$ は初めの三角の射なので、
+標準切断についても結論を得る。
+最後に $T_S$ の左随伴は
+\[
+       X\longmapsto\operatorname{fib}\bigl(
+          X\longrightarrow S\otimes_D^{\mathrm L}
+                          \mathrm R\operatorname{Hom}(X,S)^\vee\bigr)
+\]
+である。積の逆順に左随伴を取れば逆関手となる。
+\end{proof}
+
+\subsection{Cox 環を自然変換で表す十二直線束の図式}
+\label{subsec:ams-cox-transformations}
+
+以下で自然変換は $D$ 線型 Morita 関手の間の導来自然変換を意味する。
+$\operatorname{Nat}^j$ はその次数 $j$ のコホモロジーを表す。
+
+\begin{theorem}[全格子の作用と評価]\label{thm:ams-cox-action}
+$\mathsf T_B$ は標準切断に両立する可換な $M$ の作用
+$A\mapsto\mathsf T_A$ を与える。
+$N_A=\mathsf T_{A-C}(L_1)$ とする。
+各係数模型で $N_A$ は $\mathcal O_Y(A)$ に対応する。
+任意の $A,A'\in M$ について
+\[
+ \mathcal V_{A'-A}
+    \simeq\operatorname{Nat}^0(\mathsf T_A,\mathsf T_{A'})
+    \xrightarrow{\ \sim\ }\operatorname{Hom}^0(N_A,N_{A'})
+\]
+となる。ここで $\mathcal V_{A'-A}=V_{A'-A}$ で、第二射は $N_0$ での評価である。
+合成と作用による移動はそれぞれ Cox 環の積と次数差を保つ移動である。
+これらの同定は標識付き同値および任意の基底変更に自然である。
+また $\operatorname{Hom}^j(N_A,N_{A'})$ の全ては有限射影であり、
+その階数は系\ref{cor:ams-boundary-cox-bc}の $A'-A$ の式で与えられ、
+形成は任意の基底変更と可換する。
+\end{theorem}
+\begin{proof}
+\emph{自然変換.}
+まず各 $\mathsf T_A$ を固定した順序で積と逆を取って定義する。
+幾何側では命題\ref{prop:ams-cox-tensor}によりそれぞれ直線束によるテンソルである。
+二つの積の間の導来自然変換複体は
+\[
+  \mathrm R\operatorname{Hom}_{Y\times_D Y}
+        \bigl(\Delta_*\mathcal O_Y(A),\Delta_*\mathcal O_Y(A')\bigr)
+\]
+と同定できる。ここで対角の押出しには完全性を仮定しない。
+実際、$Y$ は準コンパクト分離かつ $D$ 平坦であり、
+\cite[Theorems~7.2(1), 8.9]{ToenMorita}の準連接加群の比較を使える。
+直接には、$P,Q\in\Perf Y$ に対し $P^\vee\boxtimes Q$ を使う。
+これらの間の射は二つの射複体の導来テンソル積である。
+これはアフィン開被覆の積の \v Cech 計算と平坦性から従う。
+またこれらはコンパクト生成系である。
+実際、豊富な $\mathcal O(H)\boxtimes\mathcal O(H)$ の全ての冪を含み、
+各斉次切断の非消滅アフィン開集合への制限の導来切断は
+冪で捻った導来切断の順極限で検出される。
+従ってこれらへの制限 Yoneda で写像複体が計算できる。
+$\Delta_*L$ に対応する双加群の値は
+$\mathrm R\operatorname{Hom}_Y(Q,P\otimes L)$ であり、
+まさに $L$ によるテンソルの双加群である。
+
+従って自然変換は負次数で零で、次数零では
+$H^0(Y,\mathcal O_Y(A'-A))$ に等しい。後者には閉埋込みの
+層の押出しの完全忠実性だけを使う。その作用は切断の乗法であり、
+$N_0$ での評価は同型である。この議論は高次の自然変換の
+評価が同型になることを意味しない。
+
+\emph{作用の整合性.}
+二つの正の生成元の順序の交換には、恒等関手からの二切断の合成を
+保つ比較を取る。これは存在し一意である。
+実際、幾何側のテンソル積の交換はこの性質を持ち、
+二つの比較の比は $H^0(Y,\mathcal O_Y)^\times=D^\times$ の元である。
+境界の積の切断は非零因子なのでこの比は一である。
+従って正の語の全ての交換が整合する。
+負の生成元には随伴の単位・余単位を用い、交換には正の交換の随伴を使う。
+これらの整合性は幾何側で通常のテンソル積とその逆について検査できる。
+自然変換の負次数消滅により写像空間は離散なので、
+ここでの等式で高次の整合性も決まる。
+全ての比較は基底変更後にも同じ条件を満たす。
+特に基底上の直線の選択や二つの隣接次数の取り方に依存しない。
+この作用による有効な $P$ の標準切断を $\sigma_P$ と書く。
+
+\emph{射の二つの記述の照合.}
+$N_{D_m}\simeq L_m$ $(m\ge1)$ を、
+$L_1$ からの $\sigma_{D_m-C}$ を隣接射の積へ移す同型として取る。
+これは幾何側で存在し、非零因子によって一意である。
+従って各隣接射自体も対応する。
+$m=A_C\ge0$ として $P=D_{1+m}-C$、$K=\max(P,A)$ を成分ごとに取る。
+$R_m=\operatorname{Hom}^0(N_C,N_{D_{1+m}})$ を作用で移して
+$\operatorname{Hom}^0(N_0,N_P)$ と読む。
+$v\in V_A\subset R_m$ に対応する $h:N_0\to N_A$ は、
+\[
+                     \sigma_{K-A} h=\sigma_{K-P}v
+\]
+という式で一意に決まる。実際、幾何側で両辺を境界外の関数として読めば、
+定理\ref{thm:ams-cox-morphisms}の同定になる。
+$m<0$ では両辺の射加群は零である。
+これで正の列による構成と自然変換による構成の比較も、座標を指定せずに得た。
+全次数の射加群については系\ref{cor:ams-boundary-cox-bc}を適用する。
+\end{proof}
+
+\begin{theorem}[十二の直線束による生成と射の復元]\label{thm:ams-cox-line-generation}
+$B_*=C_{7,1}$ と置き、次の十二対象を順序付きで取る。
+\[
+            N_0,\qquad (N_B)_{B=C,C_{n,k}},\qquad N_{C+B_*}.
+\]
+これらは $\mathcal P$ を厚く生成する。
+従ってこの十二対象を含む任意の有限次数集合に対し、
+その\emph{充満 dg 部分圏}の完全包絡から $\mathcal P$ への関手は同値である。
+この図式の導来基底変更は変更後の図式を与える。
+
+さらに、二つの係数模型の間でこの十二対象の集合を同型まで保ち、
+$N_0$ に対する比較同型だけを指定した $D$ 線型 Morita 同値を考える。
+二同型にはこの比較を保つことを要求する。
+その二同型類は $w$ を固定する斉次環同型と一対一に対応し、
+同じ環同型を与える二射の間の二同型は一意である。
+\end{theorem}
+\begin{proof}
+各 $\operatorname{Hom}^0(N_0,N_B)$ は標準切断で生成される直線である。
+評価の錐は $S_B(-2)$ を与える。同様に
+$N_{B_*}$ から $N_{C+B_*}$ への評価の錐から $S_C(-1)$ を得る。
+後者には $(C+B_*)\cdot C=-1$ を使った。
+これで補題\ref{lem:ams-cox-node}を順次適用して、十本の全てに
+$S_B(-2),S_B(-1)$ を得る。
+基底の完全複体によるテンソルは厚い閉包の中で行える。
+従って命題\ref{prop:ams-cox-tensor}から
+この閉包は $\mathsf T_B$ とその逆で保たれ、全 $N_A$ を含む。
+特に $L_1,\ldots,L_{42}$ を含むから定理\ref{thm:ams-arbitrary-perf}
+の生成の証明で結論を得る。
+有限充満部分圏の射複体は完全であり、導来基底変更は合成と両立する。
+次数別の基底変更には前定理を使う。
+
+\emph{番号の検出.}
+空でない基底上で、異なる対象の間に非零の次数零の射があるとき矢を引く。
+系\ref{cor:ams-boundary-cox-iso}により、矢があるのは
+$N_0$ から残る十一対象へ、および $N_C,N_{B_*}$ から
+$N_{C+B_*}$ への場合に尽きる。
+従って出次数十一の $N_0$ と入次数三の $N_{C+B_*}$ は区別できる。
+残る十本では $B\ne B'$ のとき、両方向の次数零の射が消えるため、
+系\ref{cor:ams-boundary-cox-bc}より
+\[
+     \operatorname{rank}_D\operatorname{Hom}^1(N_B,N_{B'})=B\cdot B'.
+\]
+この木は腕の長さが六、二、一であり、恒等以外の自己同型がない。
+従って対象の番号は指定する必要がない。
+
+次に問題の同値は、評価から作った十個の対を保つ。
+選んだ対象の同型の変更は基底の単元倍であり、評価には影響しない。
+特に恒等関手からの射を備えた $\mathsf T_B$ を保存する。
+前定理の一意な交換と $N_0$ 上の比較から全 $N_A$ の比較が得られ、
+正の列の全ての $w_i$ に両立する。
+従って定理\ref{thm:marked-finite-graded-reconstruction}と
+命題\ref{prop:ams-arbitrary-arrows}の証明における正の列からの復元を使える。
+詳しくは、最初の四十三項から斉次環同型を得て、
+Koszul の立方体で全捻りに比較を延長し、
+補題\ref{lem:ams-arbitrary-localization}と
+補題\ref{lem:marked-negative-hom-coherence}で関手の比較へ延ばす。
+この段階で元の十二 $B$ 標識を保つという仮定は使わない。
+逆に斉次環同型による標識付き同値は上の構成を保つので所要の射を与える。
+自然自己同型は前定理の恒等関手の場合から共通スカラーだけであり、
+$N_0$ での比較がこのスカラーを一意に決める。
+\end{proof}
+
+\begin{remark}
+各射複体のコホモロジーが射影であり、単位は次数零の自己射の基底なので、
+この有限図式は補題\ref{lem:marked-intrinsic-minimal-model}の
+射影性を使う最小化の議論で狭義単位的な相対最小模型にも移せる。
+基底変更には一度選んだ模型と比較の導来基底変更を用いる。
+新しい十二直線束の間には次数一の射も現れ、
+この二項代数だけで全ての高次積を指定したことにはならない。
+特に上の復元は既知の係数模型の間の射に関する主張である。
+\end{remark}
+
+\subsection{十一個の自己同値による原始射影の整係数公式}
+\label{subsec:ams-cox-projector}
+
+十個の $\mathsf T_B$ と構造層のツイストの作用だけから、
+命題\ref{prop:ams-primitive-mixed}の原始射影を復元する。
+ここでの固定部分は混合複体の導来圏での通常の射に対するものであり、
+群作用のホモトピー固定点とは区別する。
+
+\begin{lemma}[構造層のツイスト]\label{lem:ams-cox-unit-twist}
+全係数で $T_{N_0}$ は自己同値であり、その形成は任意の基底変更と可換する。
+\end{lemma}
+\begin{proof}
+$S=N_0$、$T=\operatorname{Hom}^2(S,S)$ とする。
+$D\to\mathrm R\operatorname{Hom}(S,S)$ の錐は $T[-2]$ である。
+$V=\mathrm R\operatorname{Hom}(S,X)$、$X'=T_S(X)$ とし、
+$X'\to S\otimes V[1]$ を評価三角の連結射とする。
+$\mathrm R\operatorname{Hom}(S,-)$ を適用し、
+$\mathrm R\operatorname{Hom}(S,S)\to T[-2]$ と合成すると、
+\[
+             \mathrm R\operatorname{Hom}(S,X')
+                        \xrightarrow{\ \sim\ } T\otimes V[-1]
+\]
+を得る。これは評価が単位で分裂することによる。
+全係数の相対 Serre 双対性は
+$\mathrm R\operatorname{Hom}(X',S)^\vee
+ \simeq\mathrm R\operatorname{Hom}(S,X')\otimes T^\vee[2]$
+を与え、写像は合成を $T[-2]$ へ射影する対から来る。
+従って上の連結射は $X'$ の余評価に一致し、
+命題\ref{prop:ams-cox-tensor}の左随伴 $T_S^\ell$ に対して
+$T_S^\ell T_S\simeq\mathrm{id}$ を得る。
+反対圏では双対性により同じ計算ができ、
+評価の錐と余評価のファイバーが交換されるので
+$T_ST_S^\ell\simeq\mathrm{id}$ も従う。
+完全な射複体の双対と評価を使うため、基底変更とも可換する。
+\end{proof}
+
+$J=(B\cdot B')$ を十曲線の交点行列とする。
+$C_{\mathcal P}=HH_D(\mathcal P)$ に円周作用を残し、
+その混合複体上の作用を下付きの $*$ で表す。合成は右から行う。
+\begin{theorem}[原始射影と同時固定部分]\label{thm:ams-cox-projector}
+次の作用素を取る。
+\[
+   d_B=(\mathsf T_B)_*-1,\qquad q=1-(T_{N_0})_*,
+   \qquad r=d_Cd_{B_*},\qquad a_B=d_B+r .
+\]
+このとき混合複体の導来圏で
+\begin{equation}\label{eq:ams-cox-projector}
+ \boxed{\displaystyle
+ \pi_{\mathrm{prim}}=
+   1-\left(qr+rq-2r+
+          \sum_{B,B'}(J^{-1})_{BB'}\,a_B q a_{B'}\right).}
+\end{equation}
+これは全係数で任意の基底変更と両立する整係数公式である。
+任意の混合複体 $K$ から $C_{\mathcal P}$ への射が
+原始直和因子を経由する必要十分条件は、十個の $\mathsf T_B$
+および $T_{N_0}$ の作用で固定されることである。
+さらに、定数項のない $d_B,q$ の整係数多項式の作用には、
+標識側の十二次の全ての整数行列を原始側で零として延ばした作用が現れる。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:ams-primitive-k-classes}の $o,p,e_B$ を使う。
+$K$ 類 $x$ に対応する対象関手と評価関手の混合複体上の作用を
+それぞれ $I_x:D\to C_{\mathcal P}$、
+$J_x:C_{\mathcal P}\to D$ と書く。
+命題\ref{prop:ams-primitive-mixed}の加法性により
+両方とも類に関して加法的である。
+まず普遍係数で計算し、それを任意の環に移す。
+普遍係数では基底上の直線は自明であり、
+$[S_B(-1)]=e_B$、$[S_B(0)]=e_B+p$ である。
+なお基底の直線で捻る操作は $D$ の混合複体に恒等で作用する。
+実際 $\operatorname{End}_{D(D)^{BS^1}}(D)=D$ なので
+円周作用を忘れた後の階数一のトレースで分かる。
+
+十二直線束に対しても
+\[
+ \begin{aligned}
+ o&=[N_0],\\
+ p&=[N_{C+B_*}]-[N_C]-[N_{B_*}]+[N_0],\\
+ e_B&=[N_B]-[N_0]+p
+ \end{aligned}
+\]
+が式\eqref{eq:ams-boundary-k-line}から従う。
+従って系\ref{cor:ams-singular-marked-k}により、
+これらは元の十二標識と同じ格子の整基底を与える。
+順序を $o,p,(e_B)_B$ とすれば、$J_x I_y$ の行列は
+\[
+              \begin{pmatrix}2&1\\1&0\end{pmatrix}\perp(-J)
+\]
+である。この行列は単模なので、標識側の直和因子への射影は
+\begin{equation}\label{eq:ams-cox-split}
+ I_oJ_p+I_pJ_o-2I_pJ_p-\sum_{B,B'}(J^{-1})_{BB'}I_{e_B}J_{e_{B'}} .
+\end{equation}
+基底の取り替えによらず、これは $1-\pi_{\mathrm{prim}}$ である。
+
+評価の錐の加法性から $q=I_oJ_o$ であり、
+命題\ref{prop:ams-cox-tensor}の順序で
+\[
+ \begin{aligned}
+ 1+d_B&=(1-I_{e_B}J_{e_B})
+                    (1-I_{e_B+p}J_{e_B+p}),\\
+ d_B&=I_{e_B}J_p-I_pJ_{e_B}-I_pJ_p,\\
+ d_Bd_{B'}&=(B\cdot B')I_pJ_p
+ \end{aligned}
+\]
+を得る。特に隣接する一対から $r=I_pJ_p$ となる。
+ここで同じ曲線を二度使うと係数が $-2$ となるため、
+隣接対を使うことが標数二で重要である。
+従って
+\[
+ qr=I_oJ_p,\quad rq=I_pJ_o,\quad
+ a_B q=I_{e_B}J_o,\quad q a_B=-I_oJ_{e_B},\quad
+ a_Bq a_{B'}=-I_{e_B}J_{e_{B'}} .
+\]
+式\eqref{eq:ams-cox-split}への代入で所期の公式が従う。
+さらに $a_Bqr=I_{e_B}J_p$、$rqa_B=-I_pJ_{e_B}$ も得られるので、
+単模性から任意の整数行列が実現される。
+
+全ての $d_B,q$ は原始因子を殺す。逆に $K\to C_{\mathcal P}$ が
+全ての $d_B,q$ に殺されれば、表示した多項式により
+$1-\pi_{\mathrm{prim}}$ にも殺される。これで同時固定部分の主張を得る。
+\end{proof}
+
+\begin{corollary}[固定部分を検出する作用の個数]\label{cor:ams-cox-fixed-minimal}
+体上で、$T_{N_0}$ と任意の直線束化 $\mathsf T_{A_i}$ の作用だけを使って
+上の同時固定部分を得るには、少なくとも十個の $\mathsf T_{A_i}$ が必要である。
+また $\mathsf T_A$ だけでは全ての $A$ を使っても十分でない。
+\end{corollary}
+\begin{proof}
+$K=D$ とし、標識側の直和因子の中で計算する。
+全ての $\mathsf T_A$ は $I_p$ を固定する。
+$x=\sum_B x_B e_B$ に対しては
+$(\mathsf T_A)_* I_x=I_x+(A\cdot\sum_B x_B B)I_p$
+であり、$T_{N_0}$ は $I_x$ を固定する。
+十個未満の線型方程式ではこの十次元空間を零にできない。
+\end{proof}
+
+射影の公式と同時固定部分の記述は負巡回・周期巡回へ移しても成り立つ。
+とくに定理\ref{thm:ams-framed-integral-hms}の比較先で、
+同じ十二標識から作った自己同値の作用を使える。
+混合複体の段階で構成した射影の基底変更と、
+円周のホモトピー固定点複体全体の基底変更とは区別する。
+また任意の自己同値の族に対する最小個数は主張していない。
+交点行列、十二直線束の基底変換、式\eqref{eq:ams-cox-projector}の
+整数行列による検算は \texttt{verify\_e12\_cox\_lines.py} による。

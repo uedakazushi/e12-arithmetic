@@ -1,0 +1,77 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{五方向での三入力障害の直接の積分式}
+\label{subsec:ams-higgs-third-trace}
+
+式\eqref{eq:ams-higgs-five-test}を幾何的な比較に適用する。
+標数三の体の上で、定理\ref{thm:ams-higgs-third-line}の
+比較を特殊化する。十方向から
+$v_1,\ldots,v_5$ の張る五方向 $U$ に制限し、
+その上の絶対形式の Čech 模型を $\mathcal A_U$ と書く。
+$Y$ は係数を特殊化した K3 である。
+$x_1,x_2,x_3,x_4$ に対して
+\begin{align*}
+ G(x_1,x_2,x_3,x_4)
+     ={}& F(x_1,x_2)\smile I(x_3)\smile I(x_4)\\
+        &-I(x_1)\smile F(x_2,x_3)\smile I(x_4)
+\end{align*}
+と置く。$F$ はこの五方向上の任意の重み零の解
+$\partial F=I\mu-\smile(I,I)$ である。
+五形式からは、基底三形式の係数を相対二形式として読む射
+\[
+       \rho:\mathcal A_U^{\text{形式次数 }5}
+          \longrightarrow\bigwedge^3U^\vee\otimes\check C^\bullet(\Omega^2_Y)
+\]
+を使う。実際、相対形式が二次までなので、
+全ての五形式は $J^3$ に入り、$J^4$ で割ればよい。
+ここでは基底形式を左に置く。
+
+\begin{proposition}\label{prop:ams-higgs-third-trace}
+各三組に対し $y=(v^a,v^b,v^c,e)$ として
+\[
+ \Xi=\sum_{a<b<c}\ \sum_{\pi\in\mathfrak S_4}\operatorname{sgn}(\pi)
+       \left(\rho\,G(y_{\pi(1)},y_{\pi(2)},y_{\pi(3)},y_{\pi(4)})\right)
+                      (v_a,v_b,v_c)
+\]
+と置く。$\Xi$ は $\Omega^2_Y$ の二次 Čech サイクルであり、
+\begin{equation}\label{eq:ams-higgs-third-trace}
+              o_3(I)\bmod3 = \operatorname{Tr}_Y[\Xi]\, [z]
+\end{equation}
+が特殊化後の十方向で成り立つ。従って $I,F$ の代表からは
+絶対形式への比較の鎖上の逆を作らずに係数を計算できる。
+\end{proposition}
+\begin{proof}
+三入力の欠損を $D$ として、四入力の写像
+$D(x_1,x_2,x_3)\smile I(x_4)$ を取る。これは閉じている。
+指定された四元は相異なる二元の対が全て零だから、
+その任意の並べ替えでこの値は $G$ に等しい。
+入力の通常の次数の和は八、段数の和は五であり、
+写像の次数が負一で重み零だから、値は Čech 次数二の五形式である。
+
+任意の形式次数 $a+2$ で $J^{a+1}$ を法として
+$\bigwedge^a U^\vee\otimes\check C^\bullet(\Omega^2_Y)$ へ射影し、
+二未満の形式を零にする。これは基底の外積代数上の鎖写像である。
+実際、$u=0$ で微分は Čech 微分だけであり、
+基底形式を左に置くとき Čech 次数 $b$ の成分には
+$(-1)^{ab}$ が付く。$b=2$ ではこの符号は一である。
+今の閉写像をこの射影と合成し、
+式\eqref{eq:ams-higgs-five-test}の交代和と方向の代入を施す。
+その Čech 微分は、鎖写像の式により入力の Higgs 微分から来る。
+この寄与は定理\ref{thm:ams-higgs-five}の双対側の計算で零である。
+すなわち $e$ の寄与には文字の重複があり、
+$f$ への寄与は残る二文字ごとに三回現れる。
+従って個別の項の閉性を使わずに $\Xi$ の閉性を得る。
+
+最後に相対二形式の Čech 複体から
+$\operatorname{Tr}_Y$ を誘導する鎖写像を取り、上の射影の後に施す。
+この選択は体上で境界を消す汎関数を延ばせばできる。
+合成の標的は基底の外積代数に最高次の $p$ を掛けたものである。
+これと $I$ の合成は共通模型での最高次への射影に等しい。
+実際、相対次数四未満の生成元には次数から値がなく、
+$p$ では相対の積分の規格化による。
+よって $[D]$ を共通模型で読むと、上の四入力での値は
+原始出力と第四入力の交点対になる。ここでは $I$ が
+$\mu$ と杯積をホモトピーまで保つことを使った。
+その交代和の値は式\eqref{eq:ams-higgs-five-test}であり、
+系\ref{cor:ams-higgs-third-rank}の証明により $F$ の変更にも依存しない。
+これで式\eqref{eq:ams-higgs-third-trace}が従う。
+\end{proof}

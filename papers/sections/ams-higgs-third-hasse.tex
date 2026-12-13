@@ -1,0 +1,187 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{三入力の障害は標数三の Hasse 係数である}
+\label{subsec:ams-higgs-third-hasse}
+
+$u=0$ とし、定理\ref{thm:ams-higgs-third-line}の十方向の比較を使う。
+$f$ は指定した二形式 $e$ に双対な $H^2(\mathcal O)$ の基底であり、
+$H_3$ は法三で $f$ に対する Frobenius の係数である。
+係数環を $R$ と書く。以下では式\eqref{eq:ams-higgs-third-z}の
+$[z]$ を、必要なら二を逆転して $\mathcal L_3$ の基底として使う。
+$\mathcal L_3$ 自身はこの局所化で変化しない。
+
+\begin{theorem}\label{thm:ams-higgs-third-hasse}
+二入力の補正には $s\in3R$ を用いる。このとき
+\[
+                         o_3(I)=H_3[z].
+\]
+任意の $R$ 代数 $A$ に係数を移しても、十方向の外積代数を残すとき
+$I_A$ が単位と増大を保つ重み零の三入力までの比較に延びることと、
+$A/3A$ 上で $H_3=0$ となることは同値である。
+特にこの障害の座標は、方程式を復元することなく
+六つの球面の高次積から式\eqref{eq:ams-hasse-six}で計算できる。
+\end{theorem}
+
+\cite[\S3, Definitions~8--10, Theorem~24]{KMMOperations}では
+巡回群の周期的分解による演算が単体的共鎖上で構成されている。
+また\cite[Propositions~3.10, 6.10]{ScaviaOperations}は
+層係数での $P^0$ と Frobenius の関係、および同文献の仮定での
+de Rham コホモロジーでの分解を与える。
+ここで必要なのは、三重積の四段目で得られるこの係数が、
+一段目にある結合性の欠損をどの符号で決定するかである。
+そのため指定した Čech 模型で対角の規約から計算する。
+
+\paragraph{三重対角の四段.}
+$\sigma$ は演算の引数を $(a,b,c)\mapsto(b,c,a)$ と巡回させる。
+テンソルでは最初の三文字を $abc\mapsto cab$ と置く作用である。
+$N=1+\sigma+\sigma^2$ とし、$L_j$ は $j$ が奇数なら $1-\sigma$、
+偶数なら $N$ とする。置換には常に次数付き符号を含める。
+絶対形式の Čech 模型 $\mathcal A$ での積を並置で記す。次数 $-j$ の三入力演算を
+\[
+     m_0(a,b,c)=abc,\qquad \partial m_j=L_j m_{j-1}
+                                     \quad(1\le j\le4)
+\]
+と取る。$m_j$ はこの段落と次の移送の計算でのみ使う記号である。
+
+実際、単体鎖で三重 Alexander--Whitney 対角 $D_0$ を取り、
+$L_j$ の巡回を最後の鎖を先頭へ送る置換とし、
+$dD_j-(-1)^j D_jd=L_jD_{j-1}$ を解く。
+定理\ref{thm:ams-cup-hasse}と同じく各単体 $a$ で
+$L_jD_{j-1}(a)+(-1)^jD_j(da)$ はサイクルであり、
+先頭頂点への射影 $p$ と錐作用素 $h$ による
+\[
+              h\otimes1\otimes1+p\otimes h\otimes1+p\otimes p\otimes h
+\]
+を作用させればよい。$D_j$ に従い面にある共鎖を制限し、
+形式を後続の Čech 次数の右へ出して外積を取る。
+さらに $j=0,1,2,3,4$ で順に $+,+,-,-,+$ を掛ける。
+双対化での符号 $(-1)^{j+1}$ がこれで相殺される。
+前記定理と同様に基底形式について次数 $-j$ の線型性がある。
+$\Delta=[012]$ とすると錐の式で
+\[
+\begin{aligned}
+ D_3\Delta={}&\Delta\otimes[02]\otimes\Delta
+ -[01]\otimes\Delta\otimes\Delta-\Delta\otimes\Delta\otimes[12],\\
+ D_4\Delta={}&-\Delta\otimes\Delta\otimes\Delta .
+\end{aligned}
+\]
+従って構造層の同じ二次共鎖を三回入れると $m_4$ は各成分の三乗の負である。
+また $m_1(a,b,c)$ は補題\ref{lem:ams-cech-commutator}の $C(a,bc)$ と
+境界を除いて等しい。両者の微分が同じで、差には同補題の正次数の
+単体鎖の縮約が使えるからである。
+
+\begin{proof}[定理\ref{thm:ams-higgs-third-hasse}の証明]
+\emph{一段目.}
+まず二を逆転し、補正前の積 $\mu$ に対して
+$\partial F=I\mu-\smile(I,I)$ とし、三入力の最高次の欠損を消しておく。
+これは定理\ref{thm:ams-absolute-three}による。
+以下 $a,b,c$ は $V$ の入力で、$ab$ は $q(a,b)p$ とする。
+最高次の生成元を再び $p$ と書いた。
+$M_j=m_j(I,I,I)$ とし、
+\[
+   B_l(a,b,c)=F(ab,c)+F(a,b)I(c),\quad
+   B_r(a,b,c)=F(a,bc)+I(a)F(b,c)
+\]
+とする。$\partial B_l=\partial B_r=-M_0$ であり、
+$D=B_l-B_r$ が定理\ref{thm:ams-higgs-shuffle}の欠損である。
+$s_0=-B_l$、$a_0=0$ から始めて
+\[
+  M_j-L_j s_{j-1}=I a_j+\partial s_j,\qquad
+  \partial a_j=L_j a_{j-1}\quad(1\le j\le4)
+\]
+と書ける。実際、前段の式から左辺の微分は $I L_j a_{j-1}$ である。
+$I$ の誘導する写像複体の擬同型の単射性、全射性をこの順で使って
+$a_j,s_j$ を選ぶ。ここでは $s_j$ は比較のホモトピーである。
+
+一段目の左辺は境界を法として
+\[
+ \begin{aligned}
+ M_1+(1-\sigma)B_l
+ &\equiv D+C(Ia,Ib\,Ic)+B_r-\sigma B_l\\
+ &\equiv D+C(Ia,I(bc))+F(a,bc)-F(bc,a).
+ \end{aligned}
+\]
+第二式には $C(Ia,\partial F(b,c))\equiv Ia\,F(b,c)-F(b,c)Ia$ を使った。
+最後の三項は交換の閉写像に $a,bc$ を入れたもので、
+原始出力の類は $K(2,3,1)=0$ により消える。
+従って $a_1$ の原始成分は $[D]$ の原始成分を表す。
+この計算は偶生成元で書き、写像の挿入は Koszul 符号で行っている。
+
+\emph{四段目.}
+法三に移し、$a_j$ の原始出力だけを取り、三入力を対で戻す。
+得られるテンソルを $A_j\in C(4,4-j,2+j)$ と書く。
+$A_4$ での $e\otimes e\otimes e\otimes f$ の係数は $-H_3$ である。
+実際、法 $J$ で $f,f,f$ に入れると $N s_3$ は三倍で消える。
+$If$ は構造層の二次 Čech 共鎖であり、先の $D_4$ の計算を使えばよい。
+一般の標数三の基底でもこの三乗は構造層の絶対 Frobenius の
+半線型作用であり、係数環上線型な Frobenius を仮定していない。
+
+\emph{四段の間の計算.}
+忠実平坦な拡大で双曲基底を取り、
+補題\ref{lem:ams-higgs-shuffle}の五つの整数による重み零に全てを射影する。
+この射影は $d,\sigma$ と可換である。以下 $A_j$ も射影後のものとし、
+$u v w t$ は四重テンソルを表す。
+$A_1,A_2,A_3$ の属する各項では、最初の三文字の巡回が基底に自由に作用する。
+実際、三文字が $e$ なら段数が高すぎ、$f$ なら低すぎる。
+同じ $w_i$ が三つなら最後の一文字と外積の添字では重みを相殺できない。
+外積に同じ文字は二度出ないからである。
+$A_4$ の位置では $E=e e e f$ だけが固定される。
+
+さらに $d(1-\sigma)A_4=(1-\sigma)NA_3=0$ であり、
+$d:C(4,0,6)\to C(4,1,5)$ は分裂単射である。
+実際、$eeWW$ 型の各順序の係数には、
+元の二文字と異なる $w_i$ を選び、一つの $e$ を $w_i$ に替えた
+$eWWW$ 型の $\theta_i$ 係数を使える。
+残る $eee f$ 型の各順序の係数は同じく $eeWf$ 型から読める。
+よって $(1-\sigma)A_4=0$ である。
+長さ三の各軌道では $\ker N=\operatorname{im}(1-\sigma)$、
+$\ker(1-\sigma)=\operatorname{im}N$ が係数環によらず成立する。
+従って $A_4=\lambda E+N b_4$、$\lambda=-H_3$ である。
+次の二つを使う。
+\[
+ \begin{aligned}
+ Y&=\sum_i\theta_i\, w_i e e f,\\
+ X&=\sum_{i<j}\theta_i\wedge\theta_j
+                          (w_j e w_i f-w_i e w_j f).
+ \end{aligned}
+\]
+$\tau$ を最初の二文字の交換とすると
+\[
+             dE=N Y,\qquad dY=(1-\sigma)X,\qquad
+             dX=N(1-\tau)z .
+\]
+第二、第三式で $w_i$ への作用による縮約は対称性から相殺する。
+第三式で $e$ への作用を $i<j<k$ で読むと、
+$ijk+jki+kij-jik-kji-ikj$ に $f$ を付けたものになる。
+
+よって $d A_4=N A_3$ から順に
+\[
+ \begin{aligned}
+ A_3&=\lambda Y+d b_4+(1-\sigma)b_3,\\
+ A_2&=\lambda X+d b_3+N b_2,\\
+ A_1&=\lambda(1-\tau)z+d b_2+(1-\sigma)b_1
+ \end{aligned}
+\]
+と書ける。定理\ref{thm:ams-higgs-five}の $\Phi$ は巡回で不変、
+互換で符号を変えるので
+\[
+                 \Phi(A_1)=2\lambda=-2H_3=H_3 .
+\]
+射影前の類は定理\ref{thm:ams-higgs-third-line}により
+法三の直線から来ており、$z$ は重み零なのでこの射影で情報を失わない。
+同定理の法三への単射性で整数上の等式が従う。
+
+\emph{係数変更.}
+二入力を選んだ後の三入力の全欠損の類は、指定の原始成分だけを残せる。
+従って $A/3A$ で $H_3=0$ なら、$\mathcal L_3$ が三で消えることから
+係数変更後の類は零である。実際、$H_3$ の持上げが $3A$ に入れば
+三倍の境界表示をそのまま使える。逆に比較が存在すれば
+$A/3A$ に移す。二入力の変更で原始成分に入る類は
+$K(2,3,1)$ を経由するので消える。この群の消滅は単元による消去で
+任意の係数環にも成立する。忠実平坦局所で $\Phi$ を使うと $H_3=0$ である。
+最後の計算式は定理\ref{thm:ams-hasse-support}による。
+\end{proof}
+
+この計算では、$H^2(\mathcal O)$ の三乗を $P^0$ と同定するだけでは
+一段目の符号も比較の延長可能性も決まらない。
+三重対角の錐の式、重み零の軌道、$Y,X$ の恒等式の検算を
+\texttt{verify\_e12\_higgs\_third\_hasse.py} に置く。

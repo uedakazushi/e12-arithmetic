@@ -1,0 +1,184 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{SO の法四障害の消滅と標数二の Hasse 非零部分}
+\label{subsec:so-ordinary-conductor}
+
+\begin{theorem}[法二だけによる判定]\label{thm:so-four-zero}
+命題\ref{prop:so-two-linear-congruence-tests}の
+$\beta_k$ は全て零である。
+$g=g_{252}$ を命題\ref{prop:determinant-square-special-coefficients-two}の
+平方根とし、$\bar R\subset\bar A$ に対し
+\[
+   \mathfrak c=\{b\in\bar R: bg\in\bar R\}
+\]
+と置く。これは $\bar R\subset\bar R[g]$ の導手であり、
+\[
+ (B_{\mathrm{SO}})_k/(C_{\mathrm{char}})_k
+       \simeq L_k\simeq\mathfrak c_{k-252}.
+\]
+特に重み $252$ の欠損が非零である条件は $g\in\bar R$ だけである。
+この条件が成立すれば、任意の斉次持上げ $a\in R_{252}$ により
+$B_{\mathrm{SO}}=R\oplus R(a+\tau)/2$ となる。
+\end{theorem}
+\begin{proof}
+$(\bar a,\bar b)\in L_k$ とする。
+定理\ref{thm:ams-flat-fourier}と系\ref{cor:ams-weyl-product}の
+同一の指数格子と標構で $a,b,\tau$ を展開する。
+法二では
+\[
+       (\mathcal F(a)-\mathcal F(b)\mathcal F(\tau))^2
+             =\mathcal F(a^2-Fb^2)=0.
+\]
+この係数環は被約である。実際、標数二で級数を平方すると
+指数が二倍されるだけで、その写像は格子上単射である。
+従って差も和も二で割れ、その積 $\mathcal F(a^2-Fb^2)$ は
+四で割れる。系\ref{cor:two-character-fourier-normalization}を
+自明 character の形式 $(a^2-Fb^2)/4$ に使えば
+$a^2-Fb^2\in4R$ である。
+この議論で法二の SO 全切断への基底変換は用いていない。
+
+$\bar A$ の被約性より $L_k$ の条件は $\bar a=\bar b g$ である。
+従って第二成分への射影が所望の同型を与える。
+$g^2\in\bar R$ だから $\bar R[g]=\bar R+\bar R g$ であり、
+これで導手の記述も従う。$g$ が持ち上がれば導手は単位イデアルとなり、
+各重みでの同型と $2(a+\tau)/2=a+\tau$ から最後の表示を得る。
+\end{proof}
+
+\begin{theorem}[偶数重みの持上げと SO 全環の真の拡大]
+\label{thm:so-ordinary-conductor}
+$U=[x^4]c_4$ とし、$u=[x]\bar A_1$ とする。
+標数二の一般係数環で
+\[
+ \bar R[\bar U^{-1}]
+   =\left((\bar A[u^{-1}])^{\mathbf G_{\mathbf F_2}}\right)_{\mathrm{even}}.
+\]
+特にある $n\ge0$ について $\bar U^n\in\mathfrak c$ であり、
+$B_{\mathrm{SO}}\ne C_{\mathrm{char}}$ である。
+このとき
+\[
+ \operatorname{rank}_{\mathbf Z} R_{k-252-4n}
+ \le \dim_{\mathbf F_2}\bigl((B_{\mathrm{SO}})_k/(C_{\mathrm{char}})_k\bigr)
+ \le \operatorname{rank}_{\mathbf Z} R_{k-252}
+\]
+であり、負の添字の成分は零とする。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:small-ordinary-slices}の標数二の正規形
+\[
+    A_1=ux,\quad A_2=b,\quad A_3=h,\quad A_4=d,\quad
+    A_6=x^7+\sum_{j=0}^6g_jx^j
+\]
+を使う。$u,h$ のみが奇重みなので、
+右辺の環は $u^{\pm2},b,uh,d,g_0,\ldots,g_6$ で生成される。
+$\bar U=u^4,\ \bar I_{10}=u^{10}$ から $u^{\pm2}$ は左辺にある。
+
+$V=[x^3]c_4$ は四で割れる。
+実際 $b_2$ の一次係数は偶数である。
+$L=V/(4U)$ は平行移動 $x\mapsto x+r$ で $L+r$ となるので
+\[
+     C_i=[x^i]c_4(x-L),\qquad
+     D_i=[x^i]\Delta_W(x-L)
+\]
+は $R[U^{-1}]$ の元である。
+$C_2/8,C_1/8,C_0/16$ も同じ環に入る。
+この可除性を確認するには、上の正規形と同じ式を
+$\mathbf Z[u^{\pm1},b,h,d,g_0,\ldots,g_6]$ 上に取って検査すればよい。
+実際、整不変式の制限が偶数なら法二の正規形上で消え、
+同命題により $\bar A[u^{-1}]$ で消える。
+よって二で割った元も整不変式となり、これを反復できる。
+この整数係数の族で $V=0$ であり
+\[
+       c_4=u^4x^4+8bu^2x^2-24uhx+16(b^2-3d)
+\]
+となるから、主張した可除性と、順に整除後の還元 $u^2b,uh,b^2+d$ を得る。
+さらに正規形では
+\[
+ \bar\Delta_W=h^4+u^3h^3x^3+u^4(bh^2+d^2)x^4
+                 +u^5hdx^5+u^6x^6A_6(x).
+\]
+従って $\bar D_{j+6}=u^6g_j$ ($0\le j\le6$) である。
+これで全生成元が得られ、逆の包含は整数環で奇数重みが零なことから従う。
+
+$g$ の重みは偶数なので分母を払えば $\bar U^n g\in\bar R$ を得る。
+$\bar U$ は非零因子であるから、前定理の同型により
+重み $252+4n$ の欠損は非零となり、各重みの下界も従う。
+\end{proof}
+
+\begin{corollary}[閉変数での SO の混合切断]\label{cor:so-mixed-closed}
+$k\ge252$ とし、$\bar a=\bar b g$ となる斉次持上げ $a\in R_k,b\in R_{k-252}$ に対し、
+$Z=(a+b\tau)/2$ の閉変数での展開は
+\[
+  \mathcal F(Z)=
+  \frac{\Phi(\tau_{\mathrm{GP}}^k\theta(a))+
+      q^{w_0} U_{\mathrm{Bor}}\,
+        \Phi(\tau_{\mathrm{GP}}^{k-252}\theta(b))}{2}
+         \in\mathbf Z[[K_+]].
+\]
+ここで $U_{\mathrm{Bor}}$ は系\ref{cor:ams-weyl-product}の定数項一の単元である。
+前定理の $n$ に対して $k=252+4n$、$\bar b=\bar U^n$ と取ればこの表示から
+二つの character の整直和に入らない切断が得られる。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:so-four-zero}の証明が分子の係数ごとの二可除性を与える。
+公式は定理\ref{thm:ams-flat-fourier}と系\ref{cor:ams-weyl-product}より従う。
+$\bar U^n\ne0$ なので最後の主張も同定理より従う。
+\end{proof}
+
+\begin{proposition}[重み三百の具体的な欠損]\label{prop:so-conductor-300}
+定理\ref{thm:so-ordinary-conductor}で $n=12$ と取れる。
+従って SO の全環と二つの character の整直和が異なる最初の重みは
+$252$ 以上 $300$ 以下である。
+\end{proposition}
+\begin{proof}
+小さい重みだけの有限計算を与える。
+前定理で使った正規形でさらに $u=1$ と置き、
+変数を $b,d,h,g_0,\ldots,g_6$ とする。
+各重みを固定すれば、この制限だけで法二での等式と
+整数不変式の二可除性を判定できる。
+実際、$u$ の重みが一なので、斉次性で任意の可逆な $u$ に戻せる。
+
+正規形の $J$ は $h$ である。
+式\eqref{eq:determinant-square-root-characteristic-two}における
+$E,O$ の係数を低い次数から順に書けば
+\[
+ (h^4,0,bh^2+d^2,g_0,g_2,g_4,g_6),\qquad
+ (0,h^3,hd,g_1,g_3,g_5,1)
+\]
+となる。標数二の Sylvester 行列式を展開し、
+$h^{12}$ を取り除くと $1300$ 個の異なる単項式が残る。
+
+各偶数 $4\le j\le54$ について、
+命題\ref{prop:all-integer-seed-saturation}の十一元の重み $j$ の
+全単項式を先の $u=1$ の整数係数の族に制限する。
+これらを行とし、奇数の主係数で行消去する。
+全係数が偶数なら、二で割って引き続き消去できる。
+実際、上記の制限で二可除なら不変式自身が二可除である。
+精度は法 $2^{512}$ から開始し、$2^s$ で割れば残りの精度の指数を $s$ 減らし、
+二行を加えるときは小さい方の精度を用いる。
+各行は精度を使い切る前に主係数を持つことを確認する。
+この操作で得た法二の行空間に単独で入る非定数単項式 $m$ を取り、
+対 $(m,j)$ を集めると $334$ 組を得る。
+必要なのは各対に持上げがあることだけで、ここで全ての持上げを
+尽くすことは必要でない。
+
+これらの積で各単項式を表す際の重みを調べる。
+重みを法四で $2r$ と指定したときの計算値 $c_r(M)$ を
+$c_0(1)=0,c_1(1)=10$ および
+\[
+ c_r(M)=\min_{(m,j),\ m\mid M}
+           \bigl\{j+c_{r-j/2}(M/m)\bigr\}\qquad (M\ne1)
+\]
+で求める。添字は法二で読み、空の最小値は無限大とする。
+初期値には $I_{10}$ が法二で一に制限されることを使った。
+先の $1300$ 項について次の表を得る。
+\[
+ \begin{array}{c|rrrrrrr}
+ c_0(M)&276&280&284&288&292&296&300\\ \hline
+ \text{項数}&12&89&287&451&349&108&4
+ \end{array}
+\]
+従って各項に $U^{(300-c_0(M))/4}$ を掛けて重みを揃え、
+持上げの和を取れば、法二で $u=1$ において $g$ と一致する。
+斉次性によりこれは $\bar U^{12}g$ の持上げである。
+以上の有限計算は \texttt{scripts/verify\_e12\_so\_ordinary.py} で再現できる。
+単項式ごとの表現の最小値から、和の最小重みは結論しない。
+\end{proof}

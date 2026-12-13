@@ -1,0 +1,23 @@
+% !TeX root = ../e12-arithmetic.tex
+\begin{corollary}[Hasse 非零部分の整 SO 全環と分岐]
+\label{cor:so-localized-mixed}
+命題\ref{prop:so-conductor-300}の持上げ $a\in R_{300}$ を取り、
+$R'=R[U^{-1}]$、$c=a/U^{12}$ と置く。
+$T=(c+\tau)/2$ は重み $252$ であり、
+\[
+ B_{\mathrm{SO}}[U^{-1}]
+    =R'[T]/\bigl(T^2-cT+(c^2-F)/4\bigr),
+       \qquad r(T)=c-T .
+\]
+この有限自由二次代数の判別式は $F$ であり、
+標数二での非エタール軌跡の台は $g=0$ である。
+$g\ne0$ 上では $T/c$ の還元が
+$z^2+z=\overline{(c^2-F)/(4c^2)}$ を満たす。
+\end{corollary}
+\begin{proof}
+$\bar c=g$ なので定理\ref{thm:so-four-zero}の導手は局所化後に単位イデアルとなり、
+$T$ の剰余類が商を生成する。$\tau=2T-c$ も生成環に入り、
+有理化後の独立性から二次関係以外の関係はない。
+$1,T$ のトレース形式の行列式は $F$ であり、
+標数二で上式の導関数は $g$ となる。最後の式は $c^2$ で割って得られる。
+\end{proof}

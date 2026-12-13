@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.51}
+\author{}\date{2026年12月13日\quad v0.52}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -43,8 +43,8 @@ $\mathcal R_{\Z}^{W}[\tau_{252}]/(\tau_{252}^2-F_{504})$となる。
 自明characterでは全ての素数でFourier係数の最小付値と係数不変式のGauss付値が一致し、
 $\tau_{252}$は先頭係数一に規格化した既知のBorcherds積に符号を除いて一致する。
 SOの全整数切断環は上の二character環の有限正規化であり、両者の商は二で消える。
-その全要素を法四の一つの合同式で記述し、各重みでは二段階の
-$\mathbf F_2$線型計算に帰着する。重み二百五十二未満では二つの環は一致する。
+整 Fourier 展開を用いて、法四の合同式を法二における導手の条件に帰着する。
+二つの環は重み二百五十二未満では一致し、重み三百では異なる。
 $B=\Z[1/6]$へ移ると短いWeierstrassの平行移動不変式環$\mathcal R$を回収する。
 
 $\mathcal R$は有限生成・正規・平坦で、七を可逆化すれば十一変数多項式環である。
@@ -333,15 +333,38 @@ smallなHodge平坦座標との比較に必要な基礎論は
 十の変形方向で全形式を残すと、三を逆転して三入力までの比較があり、
 整数上では指定した持上げに対する三入力の障害を法三の直線で測れる
 （定理\ref{thm:ams-higgs-shuffle}、\ref{thm:ams-higgs-third-line}）。
+本稿ではこの障害そのものを法三の Hasse 係数と同定する。
+\cite{KMMOperations,ScaviaOperations}の巡回群を用いる演算と
+$P^0$ の計算に対し、ここでは三重対角の四段目から
+一段目の結合性の欠損へ、符号を含めて移す
+（定理\ref{thm:ams-higgs-third-hasse}）。
+五方向での検出と厚化の判定を与え、六球面の積から求めた
+二つの Hasse 係数で二入力と三入力を補正する。
+こうして整数上で全ての恒等式を満たす始域を作り、
+比較を三入力まで構成する（定理\ref{thm:ams-higgs-third-model}）。
+基底の三形式まで残すと、全入力の比較に必要十分な条件は、
+法二の直線にある四入力障害の消滅である
+（系\ref{cor:ams-higgs-cyclic-four-corrected}）。
 また定理\ref{thm:ams-hasse-eight}では、法二で最初の Hasse 係数が零のとき、
 高さ三以上を切り出す次の係数を六球面の八入力までの積から計算する。
+さらにその零点上では、Euler 導分と巡回作用を使って
+高さ四以上を判定する。十六入力で足り、それが最小である
+（定理\ref{thm:ams-hasse-sixteen}）。
 
 混合積については\cite[(3.12)--(3.13)]{AbouzaidKraghSimple}の
 埋め込みの場合の比較を使う範囲を補題\ref{lem:ams-mixed-local}で指定する。
 命題\ref{prop:ams-mixed-five}で四次和の移送に必要な五入力の関係を取り出す。
 この関係を幾何的に実現する仮定と、補正済みの整族同値の依存関係を区別する。
+命題\ref{prop:ams-mixed-five-geometric}と補題\ref{lem:ams-mixed-actions}では
+\cite{SheridanPants}の通常端の仮定を明示し、
+実節での貼合せと必要な交互語を調べる。
 定理\ref{thm:ams-cox-morphisms}と定理\ref{thm:ams-cox-translated}は、
 十二標識から多重切断環の積を圏内の射の合成で実現する。
+\cite{IshiiUeharaCox,CanonacoCox}に現れるツイストの積を
+標準切断とともに整数上で復元し、十一個の自己同値から
+原始射影を計算する（定理\ref{thm:ams-cox-projector}）。
+定理\ref{thm:ams-cox-fibres}は、各幾何点で指定の十二直線束に対応する
+順序のない生成系を持つ族を対象とする別の標識の比較である。
 
 \paragraph{多重切断環の先行結果との関係。}
 複素数体上で $\operatorname{NS}(Y)=M$ のとき、
@@ -803,9 +826,12 @@ determinant形式の全整数での原始正規化は
 規格化Borcherds積との一致は系\ref{cor:tau252-normalized-borcherds}である。
 さらに定理\ref{thm:so-character-normalization-mod-four}は、SOの全整数環を
 二character環の正規化として記述し、法四の合同式を与える。
-命題\ref{prop:so-two-linear-congruence-tests}は各重みの欠損を
-二段階の有限な$\mathbf F_2$線型計算へ帰着する。
-この構造記述と、最初に可能な重み二百五十二の欠損が非零かどうかの実計算は区別する。
+命題\ref{prop:so-two-linear-congruence-tests}の二段階の判定のうち、
+第二の障害は Fourier 展開の整性から常に零となる
+（定理\ref{thm:so-four-zero}）。
+系\ref{cor:so-mixed-closed}は混合切断を Fukaya 側の閉変数で表す。
+命題\ref{prop:so-conductor-300}では重み三百に非零の欠損を与える。
+最初に可能な重み二百五十二での非零性は未決定である。
 豊富類$H_n=nO+(2n+1)F-\rho$のうち、奇素数では
 $H_{30}^2=1240$と$H_{32}^2=1492$を使い分け、二では
 $(H_{31}+F)^2=1426=2\cdot713$を用いる。
@@ -3966,6 +3992,21 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-mixed-finite}
 \input{sections/ams-categorical-cox}
 \input{sections/ams-true-blocks}
+\input{sections/ams-higgs-five}
+\input{sections/ams-higgs-third-hasse}
+\input{sections/ams-higgs-five-support}
+\input{sections/ams-higgs-third-rank}
+\input{sections/ams-higgs-third-jets}
+\input{sections/ams-higgs-third-trace}
+\input{sections/ams-higgs-third-model}
+\input{sections/ams-higgs-cyclic-four}
+\input{sections/ams-mixed-bubbles}
+\input{sections/ams-mixed-five-boundary}
+\input{sections/ams-mixed-index}
+\input{sections/ams-mixed-actions}
+\input{sections/ams-hasse-sixteen}
+\input{sections/ams-cox-lines}
+\input{sections/ams-cox-fibres}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -17017,8 +17058,9 @@ $3211,257784,50696827$である。
 それぞれ$3211,257784$で上から抑える。
 これは有限性と実行可能な判定条件を与えるが、これらの巨大な重みの
 全行列を計算済みであるという意味ではない。
-特に本小節では、式\eqref{eq:so-first-defect-test}の成否も、
-$B_{\mathrm{SO}}\ne C_{\mathrm{char}}$という厳密な不等式も主張しない。
+式\eqref{eq:so-first-defect-test}の成否は未決定である。
+一方、定理\ref{thm:so-ordinary-conductor}は全行列を使わずに
+$B_{\mathrm{SO}}\ne C_{\mathrm{char}}$ を示す。
 \end{remark}
 
 \begin{proposition}\label{prop:determinant-square-special-coefficients-two}
@@ -17089,9 +17131,9 @@ $g_{252}$は重み$252$に斉次である。
 上の命題は特殊ファイバーの係数不変式環
 $(A/2A)^{\mathbf G_{\mathbf F_2}}$における主張である。
 これから$g_{252}\in R/2R$とは結論できない。
-重み$252$の欠損を決定するには、まず$g_{252}$が$R_{252}/2R_{252}$から来ること、
-次にその整数持上げ$a$が$a^2\equiv F\pmod4$を満たすことが必要である。
-後者の障害は$\beta_{252}$であり、$a$を$2R_{252}$だけ変えても変わらない。
+重み$252$の欠損が非零であるには$g_{252}$が$R_{252}/2R_{252}$から来ることが必要である。
+定理\ref{thm:so-four-zero}により、このとき整数持上げ$a$は
+自動的に$a^2\equiv F\pmod4$を満たす。
 
 もしこの合同式が成立すれば、$\theta=(a+\tau)/2$は
 \[
@@ -17110,7 +17152,36 @@ ordinary係数族を正規化する座標変換と楕円反転の慣性に由来
 $B_{\mathrm{SO}}/C_{\mathrm{char}}$の非零性を推定したりはしない。
 \end{remark}
 
+\input{sections/ams-so-ordinary}
+\input{sections/ams-so-localized}
+\input{sections/ams-so-critical-two}
+
 \begin{thebibliography}{GHHPS}
+\bibitem[IU]{IshiiUeharaCox}
+Akira Ishii and Hokuto Uehara,
+\emph{Autoequivalences of derived categories on the minimal resolutions of
+$A_n$-singularities on surfaces}.
+\url{https://arxiv.org/abs/math/0409151v2}.
+確認箇所は Lemma~3.15(i)(2) の隣接する二つの球面ツイストの積。
+
+\bibitem[Can]{CanonacoCox}
+Alberto Canonaco,
+\emph{Exceptional sequences and derived autoequivalences}.
+\url{https://arxiv.org/abs/0801.0173v1}.
+確認箇所は Theorem~4.2 と Corollary~5.6 の超曲面の公式。
+
+\bibitem[KMM]{KMMOperations}
+Ralph M. Kaufmann and Anibal M. Medina-Mardones,
+\emph{Cochain level May--Steenrod operations}.
+\url{https://arxiv.org/abs/2010.02571v4}.
+確認箇所は \S3 の式 (1)--(2)、Definitions~8--10、Remark~11、Theorem~24。
+
+\bibitem[Sca]{ScaviaOperations}
+Federico Scavia,
+\emph{Steenrod operations on the de Rham cohomology of algebraic stacks}.
+\url{https://arxiv.org/abs/2010.04149v1}.
+確認箇所は Proposition~3.10 の $P^0$ と
+Property~5.1 の下での Proposition~6.10。
 \input{sections/ams-mirror-refs}
 \bibitem[Iri11]{IritaniPeriods}
 Hiroshi Iritani,
@@ -17857,7 +17928,7 @@ arXiv:math/0408337v7 (2006).
 \url{https://arxiv.org/abs/math/0408337v7}.
 \url{https://www.math.univ-toulouse.fr/~btoen/mapdgcat.pdf}.
 確認箇所：p.~7の一般可換基礎環の規約、Theorem~7.2(1)の
-導来加群圏への制限・延長の普遍性。対象だけでなく自然変換も比較する。
+導来加群圏への制限・延長の普遍性と Theorem~8.9 の核による表示。対象だけでなく自然変換も比較する。
 
 \bibitem[Kel06]{KellerDGCategories}
 Bernhard Keller,
