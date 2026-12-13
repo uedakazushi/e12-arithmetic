@@ -1,0 +1,278 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{十標識に直交する階数二の束と平方負六の切断}
+\label{subsec:ams-ten-orthogonal}
+
+以下では全圏の自己同値にも十項で検出できないものを作る。
+境界だけを解消した $Y$ 上で $L_i=\mathcal O_Y(D_i)$ と書く。
+定理\ref{thm:ams-arbitrary-perf}によるこの表示では
+$L_0=\mathcal O_Y$、$w=1$ 上では全て標準的に自明である。
+補題\ref{lem:ams-projective-cech-duality}から $0\le i<j\le12$ では
+\[
+ \mathrm R\operatorname{Hom}(L_i,L_j)=R_{j-i},\qquad
+ \mathrm R\operatorname{Hom}(L_j,L_i)=R_{j-i}^\vee[-2].
+\]
+ここで $h_m:=\dim R_m=1+\lfloor m/6\rfloor$ $(0\le m\le12)$ である。
+自己 Hom は $k\oplus k[-2]$、前向きの積は斉次環の積である。
+
+\begin{theorem}[各ファイバーでの厚い生成の下限]\label{thm:ams-ten-bundle}
+全二十一係数族の任意の幾何学的ファイバーで
+$L_2,\ldots,L_{11}$ に両側から直交する単純な階数二のベクトル束 $V$ がある。
+その自己 Ext の次元は順に $1,6,1$ である。
+従って空でない任意のアフィン基底上でも、連続した $L_i$ または
+連続した $K_i$ の厚い生成の最小項数は十一である。
+\end{theorem}
+
+\begin{proof}
+$w=1$ の平滑部分に $x$ 座標の異なる三点 $Z$ を取る。
+実際、頂点外の錐は $w=0$ で平滑である。
+非零な $x,y,z$ のうち少なくとも一つの指数が標数と素だからである。
+従って曲面の特異集合は固有かつアフィンで有限であり、
+各 $x$ の上に点がある。$B=k[Z]$ とし、$1,x,x^2$ を基底とする。
+$x^2$ の係数を取る汎関数 $\ell$ は $1,x$ を殺し、
+三点の各々で非零の成分を持つ。実際、各点の冪等元は
+他の二点で消える二次多項式である。
+
+$J=I_Z L_{12}$ と置くと、
+$\mathrm R\operatorname{Hom}(L_1,J)$ は
+$R_{11}\to B$ の制限を次数零と一に置いた複体である。
+相対積分で規格化した Serre 双対性から
+$\operatorname{Ext}^1(J,L_1)=(B/\langle1,x\rangle)^\vee$ である。
+特異曲面でも $J$ は完全で、定理\ref{thm:ams-arbitrary-perf}の
+right CY 対を使える。$\ell$ による拡大を
+\[
+                 0\longrightarrow L_1\longrightarrow V
+                      \longrightarrow J\longrightarrow0
+\]
+とする。各点で局所拡大類は非零である。
+実際、$J\to L_{12}\to \mathcal O_Z L_{12}$ の三角からの
+$\operatorname{Ext}^2(\mathcal O_Z L_{12},L_1)$ への射は
+双対で $B\to B/\langle1,x\rangle$ になる。
+各点で二つの正則パラメータの Koszul 分解を使えば
+非零な拡大の中項は自由階数二である。
+
+$2\le j\le11$ では
+$\operatorname{Ext}^1(L_j,J)=B/R_{12-j}$ だけが残る。
+拡大による連結写像は
+\[
+ B/R_{12-j}\longrightarrow R_{j-1}^\vee,\qquad
+                       b\longmapsto(a\longmapsto\ell(ab)).
+\]
+これは Serre 対の自然性と切断の積による。
+$R_{12-j},R_{j-1}$ は順不同で $\langle1,x\rangle,\langle1\rangle$ であり、
+$(a,b)\mapsto\ell(ab)$ は $B$ 上完全だから同型である。
+これで両側直交が従う。
+
+同じ連結写像を $j=1$ で使うと
+$\mathrm R\operatorname{Hom}(L_1,V)=k$ となる。
+従って自己準同型は部分層の射をスカラー倍し、商にも作用する。
+$\mathcal E nd(I_Z)=\mathcal O_Y$ は二つのパラメータの関係式から従い、
+同じく $\mathcal H om(I_Z,\mathcal O_Y)=\mathcal O_Y$ である。
+よって商への作用もスカラーで $\operatorname{Hom}(J,L_1)=0$ である。
+拡大が非零だから二つのスカラーは等しい。
+$[V]=[L_1]+[L_{12}]-[\mathcal O_Z]$ と各点の Koszul 分解から
+$\chi(V,V)=8-12=-4$ となり、双対性で自己 Ext を得る。
+
+重み付きスタック上のテンソルで十項を $L_1,\ldots,L_{10}$ に移せる。
+この列と $K_1,\ldots,K_{10}$ の厚い閉包は
+系\ref{cor:ams-eleven-residues}の普遍拡大と逆向きの次数濾過から同じである。
+$K_i$ の列の平行移動には因子分解の内部シフトを使う。
+基底上で生成されるなら全ての $L_i$ がこの閉包に入り、
+幾何点へ移しても同じ包含が成り立つので矛盾する。
+上限は定理\ref{thm:ams-eleven-window}と系\ref{cor:ams-eleven-residues}である。
+\end{proof}
+
+\begin{theorem}[平滑開での同値判定の一様な最小数]\label{thm:ams-ten-twist}
+平滑な幾何学的ファイバーで $M^\perp\cap\operatorname{Pic}(Y)$ に
+$\lambda^2=-6$ の類があるとする。
+十項 $L_2,\ldots,L_{11}$ の充満部分圏への制限が包含と自然同型であり、
+原始 right CY 類を保ちながら、座標同型から来ない
+Morita 自己同値がある。そのようなファイバーは全標数で存在する。
+
+従って平滑開全体で一様に、与えられた同値を座標同型と基底の直線倍に
+限定する連続標識の最小数は十一である。$L_i$ には
+定理\ref{thm:ams-eleven-window}、$K_i$ には
+系\ref{cor:ams-eleven-residues}の各仮定を使う。
+\end{theorem}
+
+\begin{proof}
+$B_\lambda=L_{12}\otimes\mathcal O_Y(\lambda)$ と置く。
+$0\le j\le11$ に対し
+\begin{equation}\label{eq:ams-ten-H}
+ \mathrm R\operatorname{Hom}(L_j,B_\lambda)=V_j[-1],\qquad
+                        \dim V_j=3-h_{12-j}
+\end{equation}
+を示す。命題\ref{prop:ams-section-obstruction}より
+$\lambda=S-O-3F$ となる切断 $S$ がある。
+$D_{12}-D_j+\lambda$ は $j\ge7$ なら一般楕円ファイバー上で
+非自明な次数零の類なので有効でない。
+$j\le6$ なら次数一であり、有効なら水平部分は $S$ そのもので、
+$D_{12}-D_j-O-3F$ が有効な垂直因子と線型同値になる。
+有限のファイバーは既約被約で、その類を無限遠の $F$ で置き換えられる。
+しかし境界成分は独立で、上記の類の $E_4$ 係数は
+$12-j-18<0$ だから不可能である。
+逆の類も豊富な境界標識との交点が負なので有効でない。
+従って次数零と二は消え、Euler 数は
+$\lambda$ の直交性と Riemann--Roch より $h_{12-j}-3$ となる。
+
+$V_1$ は一次元なので、その双対で非零な拡大
+\begin{equation}\label{eq:ams-ten-E}
+           0\longrightarrow L_1\longrightarrow E
+                 \longrightarrow B_\lambda\longrightarrow0
+\end{equation}
+を取る。次が証明の要点である。
+\[
+           V_j\longrightarrow\operatorname{Hom}(L_1,L_j)^\vee,
+     \qquad v\longmapsto(a\longmapsto\langle v a,[E]\rangle)
+                    \quad(2\le j\le11)
+\]
+は同型である。ここで $[E]$ はこの拡大類を表す。
+まず $F_j=\operatorname{cofib}(w:L_{j-1}\to L_j)$ と置く。
+式\eqref{eq:ams-boundary-D}により $F_j$ は被約な部分木上の直線束である。
+$\lambda$ は境界の全成分で次数零なので、木全体上で自明化できる。
+これを一つ固定すれば、$1\le j\le11$ で
+\[
+ \operatorname{Ext}^1(F_j,B_\lambda)
+     \simeq\operatorname{Ext}^1(F_j,L_{12})
+     =R_{13-j}/wR_{12-j}
+\]
+であり、他の次数は零である。実際、木を定める一つの非零因子による分解で
+層 Ext は次数一に集中し、標的の捻りはその木への制限だけで決まる。
+部分木の層の間の射に対しても、層 Ext での自然性と共通の自明化を使える。
+従って $V_j\to V_{j-1}$ は全射で、核はこの商である。
+核は $j=1,7$ のときだけ一次元である。
+
+$x$ 倍の可換正方形から $F_1\to F_7$ を取る。
+逆向きの核の間の射は
+\[
+                    R_6/wR_5\xrightarrow{x}R_{12}/wR_{11}
+\]
+であり、$x$ を $x^2$ に移す同型である。
+従って $V_7\to V_1$ の二つの射 $w^6,x$ は独立である。
+実際、第一の核 $\ker(V_7\to V_6)$ は第二で
+$\ker(V_1\to V_0)=V_1$ に同型に移る。
+他の隣接射はこの範囲では同型なので、
+$j\le6$ では $w^{j-1}$、$j\ge7$ では $w^{j-1},xw^{j-7}$
+との合成で求める完全対を得る。
+
+
+この完全対は拡大の連結写像だから $L_2,\ldots,L_{11}$ と $E$ は両側直交する。
+また $\mathrm R\operatorname{Hom}(L_1,E)=k$ である。
+実際、$V_1\to\operatorname{Ext}^2(L_1,L_1)$ は拡大の選び方から同型である。
+拡大の両端は直線束で相互の通常 Hom が零だから、前定理と同じく $E$ は単純である。
+さらに $\chi(E,E)=2+2-1-1=2$ なので、Serre 双対性から $E$ は二球面対象となる。
+
+評価の錐による球面ツイスト $T_E$ は
+\cite[Definition~2.9, Proposition~2.10]{SeidelThomasTwist}
+により自己同値である。評価と双対評価の錐を完全双加群で取れるので
+Morita 自己同値となる。
+十項に対する恒等からの自然変換は直交性から同型であり、
+原始 right CY 類も保つ。実際、類の直線での作用は $L_2$ の
+次数二の積分で検出でき、同型での共役は積分を変えない。
+一方 $T_E(L_1)$ は $E[-2]\to L_1$ の錐であり、
+コホモロジー層は次数零に $L_1$、次数一に $E$ である。
+全捻りを保つ座標同型からは来ない。
+
+$L_i$ の任意の十項には重み付きスタックのテンソルで共役すればよい。
+まず $L_1,\ldots,L_{10}$ に移せばその厚い閉包で恒等なので
+$K_1,\ldots,K_{10}$ にも使える。$K_i$ の平行移動には内部シフトを使う。
+この場合も座標同型から来ない。もし座標同型から来れば全 $K_i$ を保つので、
+共役を戻しても全 $K_i$ を保ち、系\ref{cor:ams-eleven-residues}から
+$L_1,\ldots,L_{10}$ に移した段階で全 $L_i$ を保つことになる。
+これは移した $L_1$ の像についての計算に反する。
+共役しても CY 類の一次元空間における作用は変わらない。
+
+最後に各標数で $w=1$ の次の式を重み四十二に斉次化する。
+\[
+      W=z^2-y^3+(x+c)(y-x^6)+d(z-x^3y).
+\]
+切断 $y=x^6,\ z=x^9$ は式\eqref{eq:ams-section-system}で
+$A,B$ をそれぞれ $x^6,x^9$ の斉次式、$C$ を無限遠の一次式に取ればよい。
+従って $S\cdot O=1$ である。
+標数二では $d=1$ とすれば $\partial_zW=1$ である。
+他では $d=0$、$c\ne0$ とする。特異点では
+\[
+ z=0,\quad x+c=3y^2,\quad y-x^6=6x^5(x+c),\quad y^2(2y-3x^6)=0 .
+\]
+$y=0$ は $x=-c\ne0$ と第三式に反するので標数三では既に平滑である。
+残りでは $y=3x^6/2$、$81x^{11}=1$、$12c=-11x$ を得る。
+従って有限個の $c$ を避ければよい。
+\end{proof}
+
+\begin{corollary}[直交する球面対象による特別因子の検出]\label{cor:ams-ten-special}
+平滑な幾何学的ファイバーで、$L_2,\ldots,L_{11}$ に直交する
+階数二の球面対象があることは、$M^\perp$ に平方 $-6$ の代数的な類が
+あることと同値である。階数は $Y$ 上の仮想階数を指す。
+このような任意の球面対象 $Q$ に対し
+$\lambda=c_1(Q)-D_1-D_{12}$ は上記の類であり、$Q$ の持上げ条件は
+混標数を含む任意の標識付き局所 Artin 変形で
+定理\ref{thm:ams-local-special}の枝 $(b_\lambda)$ そのものである。
+直交性を持上げにも要求してよい。
+さらに $Q$ を指定せず $T_Q$ だけを Morita 自己同値として持ち上げる条件も同じである。
+十項での自然同型と原始 right CY 類の保存を課してもよい。
+\end{corollary}
+
+\begin{proof}
+必要性を示す。符号を Euler 形式に取る。
+$L_1,\ldots,L_{12}$ の行列を $H$ とすると
+$H_{ij}=1+\lfloor |i-j|/6\rfloor+\mathbf 1_{i=j}$ である。
+整数消去で $\det H=1$、$H^{-1}$ の第一列と最終列は
+\[
+ (0,-2,-1,1,2,1,-1,1,2,1,-1,-2)^t
+          \quad\text{とその逆順}
+\]
+となる。式\eqref{eq:ams-boundary-k-line}と
+命題\ref{prop:ams-primitive-k-classes}からこの十二類は
+標識格子全体の基底である。各列の係数和は一である。
+従って十項に直交する類の標識格子への射影をこの二列の係数 $a,b$ で書くと、
+階数は $a+b$、Euler 自己対は $-4ab$ である。
+実際、曲面の Riemann--Roch による数値的な成分
+$(r,c_1,\chi-r)$ で標識格子は二つの整数成分と $M$ を含む。
+差には $M^\perp\cap\operatorname{Pic}(Y)$ の成分 $\mu$ だけが残る。
+階数二の球面対象なら
+\[
+                    a+b=2,\qquad \mu^2=-2-4ab .
+\]
+豊富標識の直交補は負定値で、平方 $-2$ も Riemann--Roch と豊富性に反する。
+従って $ab>0$、すなわち $a=b=1$ しかない。
+このとき射影は定理\ref{thm:ams-ten-bundle}の $V$ と同じである。
+実際、$\chi(L_1,V)=\chi(L_{12},V)=1$ なので両者とも二列の和に等しい。
+従って $\mu=c_1(Q)-D_1-D_{12}=\lambda$ である。
+十分性は定理\ref{thm:ams-ten-twist}である。
+
+式\eqref{eq:ams-ten-E}の対象が完全複体として持ち上がれば、
+行列式から $L_1 L_{12}$ を除いて $\mathcal O_Y(\lambda)$ が持ち上がる。
+逆に直線束が持ち上がれば、式\eqref{eq:ams-ten-H}の $j=1$ の双対により
+拡大を与える導来 Hom は次数一に自由階数一である。
+実際、完全複体の閉点での計算から単元の微分を消去すればよい。
+従って非零な拡大類も持ち上がる。十項との直交性は導来中山で従い、
+自己 Hom も閉点で次数零と二に分かれるため同じく持ち上がる。
+
+一般の $Q$ も行列式の持上げが必要で、これで十分である。
+実際、Artin 環を極大イデアルに殺される核 $I$ の小拡大に分ける。
+平坦性と完全性から各段の障害群は閉点での
+$\operatorname{Ext}^2(Q,Q)\otimes_k I$ であり、
+\cite[\S1.3, Theorem~1.6(i)]{LieblichOlssonTraces}
+により障害のトレースは行列式の障害に等しい。
+$H^1(\mathcal O_Y)=0$ だから行列式の持上げは同型類として各段で一意である。
+トレースは Serre 双対で $1\mapsto\mathrm{id}_Q$ に対応し、
+階数二が標数で零になっても同型である。従って帰納法が使える。
+
+一方 $T_Q$ だけの持上げでも $T_Q(L_1)$ の持上げが得られる。
+$\chi(Q,L_1)=1$ なので評価三角より
+\[
+        \det T_Q(L_1)=L_1\otimes(\det Q)^{-1}=B_\lambda^{-1}
+\]
+なので、やはり $\lambda$ が持ち上がる。
+逆に持ち上げた $Q$ から評価の錐を取る。完全な Fourier--Mukai 核であり、
+平滑固有な曲面上なので右随伴核も完全で基底変更と両立する。
+閉点で単位と余単位は同型なので、導来中山により自己同値である。
+十項での評価項は零であり自然同型が持ち上がる。
+したがって $L_2$ 上の積分による right CY 類の確認もそのまま通る。
+以上は各 Artin 試験環で成り立つので枝のイデアルが一致する。
+\end{proof}
+
+ここでの十一という判定の下限は平滑開全体での一様な値である。
+平方 $-6$ の類のない点での同値判定や、
+離れた番号を自由に選ぶ場合の最小性は含まない。
+枝の記述で持ち上げる自己同値は一回のツイストである。
+二乗は数値格子で恒等となり、同じ行列式の証明は使えない。

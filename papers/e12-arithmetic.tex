@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.59}
+\author{}\date{2026年12月13日\quad v0.60}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -306,6 +306,10 @@ smallなHodge平坦座標との比較に必要な基礎論は
 摂動を同時に扱い、通常の鎖で空語に制限した Cardy の式を得る。
 系\ref{cor:ams-cardy-cancel}は同じ可逆元を消去し、単位の厳密な同定を経ずに
 原始性と生成を証明する。
+さらに定理\ref{thm:ams-action-ordinary}、\ref{thm:ams-action-hh-unit}では、
+\cite[\S\S5.3--5.5, Appendix~C]{SheridanBig25}で内部出力の属する枝と
+積の順序を照合し、この模型で通常の全ての語の積と作用の式、
+曲率を含む複体での単位を証明する。
 はめ込み模型からの向きの比較は別の入力である。
 命題\ref{prop:ams-flip-conic}では補助直線で安定化して二節の行列式を計算し、
 系\ref{cor:ams-flip-sign}では符号付きの混合比較の下で補正前の符号も決める。
@@ -392,6 +396,8 @@ $P^0$ の計算に対し、ここでは三重対角の四段目から
 さらに定理\ref{thm:ams-higgs-six-invariance}、\ref{thm:ams-higgs-six-three}で
 六入力の類の不変性と三での消滅、定理\ref{thm:ams-higgs-five-six}、
 \ref{thm:ams-higgs-five-square}で五文字の検査の縮小と階数四十四の商を得る。
+定理\ref{thm:ams-higgs-six-two}は六文字の二捩れの検査を三文字の反復に、
+定理\ref{thm:ams-higgs-five-pairs}は五文字の検査を二入力の原像に帰着する。
 定理\ref{thm:ams-higgs-all-forms}では、四入力以降に基底四形式以上の
 補正を許すと、同じ条件で全形式への移送が可能であることを示す。
 積は十二入力で打ち切れる。この移送にも $u=0$ を仮定する。
@@ -451,6 +457,8 @@ $p$ 曲率で判定する。比較の濾過についての条件は不要であ�
 \cite[Theorem~(2.1)]{NygaardSupersingular}を用いる。
 標数三で高さ六以上のとき、超特異かどうかの判定には
 七十四入力が必要十分である（定理\ref{thm:ams-sixth-ternary}）。
+第三係数の計算と高さ四以上の判定の下限を、
+四十三以下と $p\equiv2\bmod3$ で定理\ref{thm:ams-third-septic}に示す。
 
 混合積については\cite[(3.12)--(3.13)]{AbouzaidKraghSimple}の
 埋め込みの場合の比較を使う範囲を補題\ref{lem:ams-mixed-local}で指定する。
@@ -569,6 +577,15 @@ Hasse--Witt 行列と周期の合同には
 負巡回鎖に延びる条件である。
 定理\ref{thm:ams-cyclic-hasse}では、奇素数でこの条件と原始接続の対から
 標構付き Hasse 多項式全体を復元する。
+さらに定理\ref{thm:ams-period-second}では $p^2$ 番目からの奇数次の
+共変微分を用い、Hasse 零上の形式 Brauer 群の第二係数を得る。
+\cite[\S1]{VlasenkoHW}、\cite[Corollary~1.17]{ZhangFormal}の
+超曲面の対数との比較では、二桁目の誤差を第一 Hasse 不変量でくくる。
+系\ref{cor:ams-cyclic-blind-five}では標数五で高さが異なっても、
+定数項方向の全段・全精度で負巡回延長のイデアルが一致する例を与える。
+定理\ref{thm:ams-binary-zero}は二の冪でも Hasse 零の下で二方向の
+全分子を決定する。系\ref{cor:ams-binary-zero-example}で
+同じイデアルを持つ二族を消滅周期の微分により区別する。
 この部分はFukaya側の接続定理の監査から独立である。
 さらに命題\ref{prop:ams-mixed-comparison}は指定した負巡回比較を誘導する
 混合複体の導来圏での同型が一意であることを示す。
@@ -891,6 +908,11 @@ $[D(F_{504})/(\mathbf G\rtimes\mathbf G_m)]\to\mathscr P_{M,H_{30}}$
 四十三の最小性は通常Homだけの入力に関するものであり、実際の全圏同値については
 四十二対象の保存で十分である。
 定理\ref{thm:ams-eleven-window}は、連続十一個の捻りを各幾何点で集合として保つ同値を、座標同型と基底の直線束で記述する。境界上の二つの離れた台から直和因子を取り出すことで、全二十一係数での厚い生成には十一項で十分となる。命題\ref{prop:ams-eleven-sharp}は三因子の行列因子分解からの射でこの一様な下界を示す。剰余加群の場合にも直和因子を取ることで、系\ref{cor:ams-thirteen-lifts}では独立な比較と反転の排除に使う中央のラベルを十三個にできる。
+定理\ref{thm:ams-ten-bundle}は各幾何点で十項の直交補に単純束を作る。
+定理\ref{thm:ams-ten-twist}は全標数で、平滑開での同値判定にも
+一様に十一項を要することを示す。系\ref{cor:ams-ten-special}は
+十項に直交する階数二の球面対象の存在を平方 $-6$ の特別因子で特徴付け、
+球面ツイストの持上げの枝まで同定する。
 Cartier随伴、Koszul完全性、導来Morita理論という一般手法は既知であり、
 本稿ではこれらを本例の整数標識と固定した有限加群へ具体化する。
 補題\ref{lem:marked-degreewise-polynomial-transfer}は、中央MF複体の各次数の
@@ -1015,6 +1037,9 @@ determinant形式の全整数での原始正規化は
 初期式から、非被約な慣性による局所検査の限界を示す。
 定理\ref{thm:so-trace-precision}で持上げの問題を有限精度に帰着し、
 定理\ref{thm:so-four-stabilizer}で位数四の安定化群に沿う持上げを与える。
+定理\ref{thm:so-finite-jets}では五次元成分の生成点で法百二十八と
+二千三百五十二乗による有限判定に帰着し、命題\ref{prop:so-transverse-line}
+では指定した横断直線ごとに持上げを構成する。
 豊富類$H_n=nO+(2n+1)F-\rho$のうち、奇素数では
 $H_{30}^2=1240$と$H_{32}^2=1492$を使い分け、二では
 $(H_{31}+F)^2=1426=2\cdot713$を用いる。
@@ -4274,6 +4299,18 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-higgs-five-six}
 \input{sections/ams-higgs-five-square}
 \input{sections/ams-sixth-ternary}
+\input{sections/ams-cyclic-second}
+\input{sections/ams-cyclic-blind}
+\input{sections/ams-action-flags}
+\input{sections/ams-action-flow}
+\input{sections/ams-action-relative}
+\input{sections/ams-action-stokes}
+\input{sections/ams-action-unit}
+\input{sections/ams-ten-orthogonal}
+\input{sections/ams-higgs-six-two}
+\input{sections/ams-higgs-five-pairs}
+\input{sections/ams-third-septic}
+\input{sections/ams-cyclic-even-second}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -17438,6 +17475,9 @@ $B_{\mathrm{SO}}/C_{\mathrm{char}}$の非零性を推定したりはしない。
 \input{sections/ams-so-sixty-four}
 \input{sections/ams-so-residue-field}
 \input{sections/ams-so-four-stabilizer}
+\input{sections/ams-so-residue-transfer}
+\input{sections/ams-so-finite-jets}
+\input{sections/ams-so-transverse-line}
 
 \begin{thebibliography}{GHHPS}
 \bibitem[Gan23]{GanCircle}
@@ -17677,7 +17717,7 @@ Alexander Petrov and Vadim Vologodsky,
 Matthias Schwarz,
 \emph{Equivalences for Morse homology},
 \url{https://arxiv.org/abs/math/9905152v1}.
-参照箇所は (4.19), Corollaries~4.12--4.13 とその直後。
+参照箇所は Theorem~3.1, Lemmas~4.2--4.5, (4.19), Corollaries~4.12--4.13 とその直後。
 \bibitem[HM25]{HMSpecial}
 B. Howard and K. Madapusi,
 \emph{Kudla's modularity conjecture on integral models of orthogonal Shimura varieties},
@@ -17836,7 +17876,7 @@ Lemmas~7.10, 7.14, 7.26, 7.28, \S\S7.1--7.2, 7.6, 8--9.
 \bibitem[She20]{SheridanFormulae}
 N. Sheridan, \emph{Formulae in noncommutative Hodge theory},
 \url{https://arxiv.org/abs/1510.03795v3}.
-確認箇所：\S3.4 (7), Lemma~5.10 (33), Theorem~3.32, Corollary~4.13, Definitions~5.1, 5.19,
+確認箇所：\S3.4 (7), Lemma~4.4 (16)--(17), Lemma~5.10 (33), Theorem~3.32, Corollary~4.13, Definitions~5.1, 5.19,
 Propositions~5.20--5.22, 5.24, 5.34--5.36, Lemma~5.38, Corollary~5.39, Appendix~B.
 
 \bibitem[GS25]{GSCyclic25}
@@ -17851,11 +17891,11 @@ Nick Sheridan,
 \emph{Constructing the big relative Fukaya category, and its open--closed maps},
 arXiv:2511.01656v1 (2025).
 \url{https://arxiv.org/abs/2511.01656}.
-確認箇所：\S\S1.1--1.5, 2.5--2.9, 4.1--4.4, 4.6--4.8, 5.4--5.6,
-Definitions~1.4, 4.2--4.4, Lemmas~4.12--4.13, 4.17--4.18,
-Theorems~1.12--1.14, 5.8--5.10, (4), (7), (21), (28),
+確認箇所：\S\S1.1--1.5, 2.5--2.9, 4.1--4.4, 4.6--4.8, 5.1, 5.3--5.6,
+Definitions~1.4, 2.18, 4.2--4.4, Lemmas~4.12--4.13, 4.17--4.18,
+Theorems~1.12--1.14, 5.7--5.10, (4), (5), (7), (9), (21), (28), (35)--(36),
 Definition~2.10, \S4.9 (26)--(30), Appendix~B, B.1, B.4, B.5, B.8,
-B.11(1), B.12, (46)--(47), Appendix~C.2, Lemmas~C.1, C.3, Appendix~C.5.
+B.11(1), B.12, (46)--(47), Appendix~C.2, Lemmas~C.1, C.3, C.4, C.6, Appendices~C.3, C.5.
 
 \bibitem[Ant18]{AntieauCyclic}
 Benjamin Antieau,
@@ -17889,7 +17929,7 @@ M. Vlasenko,
 D. Zhang,
 \emph{On Vlasenko's formal group laws},
 \url{https://arxiv.org/abs/2009.10512v1} (2020).
-確認箇所：Remark~0.2, (1.2)--(1.3), Lemma~1.13, Corollary~1.17,
+確認箇所：Remark~0.2, (1.2)--(1.3), Theorem~1.4, Lemma~1.13, Corollary~1.17,
 (2.1), Theorem~2.14.
 
 \bibitem[Tu24]{TuBModel24}

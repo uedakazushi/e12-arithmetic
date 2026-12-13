@@ -1,0 +1,139 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{負巡回延長の全イデアルが一致し高さが異なる二族}
+\label{subsec:ams-cyclic-blind}
+
+\begin{proposition}\label{prop:ams-cyclic-blind}
+$p$ は奇素数、$\mathcal O$ は完全体の Witt 環とする。
+他の二十係数を $\mathcal O$ で固定し、還元した定数項の一点において
+唯一の内部特異点が通常二重点であるとする。
+三偏微分によって点を持ち上げ、その臨界値を $t_0$ とする。
+$T=t-t_0$ とし、$\mathcal O[[T]]/(p^s)$ 上に移した族自体の
+負巡回延長のイデアルを $I'_{N,s}$ と書く。
+$\nu(k)=v_p((2k+1)!!)$ とする。次の二条件は同値である。
+\begin{enumerate}
+\item $H_p(t_0+T)$ が法 $p$ で多項式として零である。
+\item 全ての $s\ge1,N\ge0$ に対し
+\begin{equation}\label{eq:ams-blind-ideal}
+ I'_{N,s}=\left\{\sum_{k\ge0} a_kT^k:
+      a_k\in p^{\max(0,s-\nu(k))}\mathcal O/(p^s)\quad(k\le N)\right\}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+基底変更した後の臨界環は $\mathcal O[[T]]/(p^s,T)$ である。
+実際、有限性と閉ファイバーでの一点性からこの点で完備化してよく、
+Hessian が可逆であるから三偏微分を解き、最後に $T=0$ を得る。
+三偏微分は超曲面で正則列となる。これは完備局所表示で
+超曲面の式により $T$ を消去でき、三偏微分が形式座標になることによる。
+従ってこの基底でも式\eqref{eq:ams-cyclic-edge}、
+\eqref{eq:ams-pd-test}の証明を適用できる。
+ここでは $w_j$ を式\eqref{eq:ams-split-average}で全ての $j$ に定める。
+定理\ref{thm:ams-node-witt}の証明で得た分母の上界と
+式\eqref{eq:ams-numerator-convolution}の線型計算は、
+$H_p$ の非消滅を使わずに成り立つ。よって
+\[
+              d_k[T^k]\left(\left(\sum a_iT^i\right)W(T)\right)=0\bmod p^s
+             \quad(0\le k\le N),\qquad W(T)=\sum_{j\ge0}w_jT^j
+\]
+が判定式である。$d_k=(2k+1)!!/2^k$ とし、$a_i$ は先に持ち上げる。
+普遍環の像イデアルと特殊化後の像イデアルの一致は使っていない。
+
+まず $0\le j\le r$ で
+\begin{equation}\label{eq:ams-short-correction}
+ p w_{r+j}\equiv L_0^{p-1}[T^j]H_p(t_0+T)\pmod p
+\end{equation}
+である。実際、補題\ref{lem:ams-second-error}の $D,C$ において
+$n=p,R=r$ に取り替えれば、$a\ge j$ の三積は法 $p$ で一、
+$a<j$ の $D$ は $p$ の倍数である。あとは一度の Cartier を使えばよい。
+$H_p\ne0$ ならその次数は $\lfloor(p-1)/42\rfloor$ 以下なので、
+この範囲に非零係数がある。$a=T^r$ は式\eqref{eq:ams-blind-ideal}の
+右辺に $s=1$ で入るが、$k=2r+j$ の検査では
+$\nu(k)=1$ で失敗する。
+
+逆に $H_p=0$ とする。$j<p$ では $w_j$ は整である。
+$j<r$ では分母の上界、他は式\eqref{eq:ams-short-correction}による。
+全ての $j$ で $j!w_j$ は整となることを示す。
+$j\ge p$ では $b=\max\{l:(p^l-1)/2\le j\}$ とすれば
+$p^bw_j$ は整である。$b=1$ なら $v_p(j!)\ge1$、
+$b\ge2$ なら $\lfloor j/p\rfloor\ge(p^{b-1}-1)/2$ を使う。
+この下界が $b$ 未満なのは $p=3,b=2$ に限る。
+残る $j=4,5$ では補題\ref{lem:ams-second-error}を $m=1$ で使う。
+$H_p=0$ より $(Q-T)^{p^2-1}L$ の最上係数は法 $p$ で零であり、
+$9w_j$ は三で割れる。これで主張を得る。
+
+$W$ の定数項は一であるから $W^{-1}$ も同じ階乗の条件を満たす。
+実際この条件は二項係数の整性により積、従って逐次逆に保たれる。
+さらに
+\[
+ \nu(k+j)-\nu(k)\ \ge\ v_p(j!)
+\]
+である。奇数の等差数列の連続 $j$ 項には $p^l$ の倍数が
+少なくとも $\lfloor j/p^l\rfloor$ 個あるからである。
+ゆえに $W,W^{-1}$ の乗法はともに
+$\sum_{k=0}^N p^{s-\nu(k)}\mathcal O T^k$ を法 $T^{N+1}$ で保つ。
+この格子と整な級数との交わりが答えを与える。
+\end{proof}
+
+\begin{corollary}\label{cor:ams-cyclic-blind-five}
+$\mathbf Z_5[[T]]$ 上で二つの族
+\[
+ f=z_{\mathrm{aff}}^2+xy-y^3-x^7+d x^3-T,\qquad d=0,1
+\]
+を取る。全ての $N,s$ で $I'_{N,s}$ は一致するが、
+標数五の幾何学的一般点では $d=0$ の高さは三以上、
+$d=1$ の高さは二である。
+\end{corollary}
+\begin{proof}
+標数五、$T=0$ で特異点を取ると、$z_{\mathrm{aff}}=0$、
+$x=3y^2$、$xf_x-3f=0$ より $xy+4x^7=0$ となる。
+$x\ne0$ なら $y=x^6,\ x^{11}=2,\ d=2x^4$ である。
+$d=0$ は不可能で、$d=1$ でも $3^{11}\ne2^4\bmod5$ となり矛盾する。
+原点は通常二重点であり、$T$ が局所平滑化座標となる。
+$H_5$ は重み四の項がなく零なので前命題を適用できる。
+
+ここで $-2G=1$ である。消滅周期の係数は
+\begin{equation}\label{eq:ams-septic-period}
+ w_m=\frac{2^m}{(2m+1)!!}\sum_{0\le v\le m/11}
+       \frac{(-d)^i(3l)!}{i!(3v)!\,l!},\qquad
+                    i=m-11v,\quad l=i+7v .
+\end{equation}
+実際 $Q=xy+z_{\mathrm{aff}}^2$、$U=dx^3-y^3-x^7$ と書き、
+$Q+\epsilon U$ のレベル $T$ での周期を $\epsilon$ で展開する。
+$k$ 次は $Q=T$ 上で重み $U^k$ を付けた周期に
+$(-\partial_T)^k/k!$ を施したものである。
+これはまず実球面の小さな近傍で $U$ を実多項式とし、
+球の近くの劣位集合の体積を $T$ で微分した分布を
+試験関数に適用して、$\epsilon$ 微分を積分の中で行えばよい。
+必要な各次数は係数について多項式なので複素座標でも成立する。
+$x,y$ の指数が一致するには $x^7,x^3,y^3$ の個数が
+$3v,i,l$ となり、$l=i+7v$ である。
+$(xy)^{3l}$ の平均は $2^{3l}(3l)!/(6l+1)!!$ で、
+$T^{3l+1/2}$ を $k=3v+i+l$ 回微分すると
+$m=3l-k=i+11v$ の項を得る。よって各次数で和は有限であり、
+$\epsilon=1$ として上式を得る。
+
+$m=12$ では
+\[
+ 5w_{12}=\frac{5\cdot2^{12}}{25!!}
+ \left(\frac{d^{12}36!}{(12!)^2}-\frac{d\,24!}{3!\,8!}\right)
+             \equiv 4d\pmod5 .
+\]
+重み二十四なので第二係数は $T$ に依存せず、
+式\eqref{eq:ams-period-second}で結論を得る。
+\end{proof}
+
+\paragraph{非定数の検算.}
+直線全体で $H_p=0$ の場合、補題\ref{lem:ams-second-error}の
+$m$ を $\lfloor(p^2-1)/42\rfloor$ まで取れば $V_p$ の全係数が読める。
+二つの補題の局所計算は指定した点で Hessian が可逆ならよく、
+同じ臨界値を持つ他の臨界点の有無を問わない。
+\texttt{verify\_e12\_cyclic\_second.py} では上の二族と、
+$p=3,7,11,19,29$ で $d=1$、$p=53$ で $d=0$ の例を検査した。
+最後の例では $T^4,T^{15},T^{26},T^{37},T^{59}$ の係数が順に
+$30,12,49,49,26$ で、他は零となる。
+これらは式\eqref{eq:ams-septic-period}と多項式の冪の別計算で一致する。
+さらに三から十九までの奇素数で補題\ref{lem:ams-second-error}の
+全ての $j\le R$ と単項式について補正前後の係数を照合した。
+同じイデアルを与える例が否定するのは、一方向に制限した後の
+延長の可否だけからの高さの復元である。全係数の変形や
+混合複体そのものの情報までは否定しない。

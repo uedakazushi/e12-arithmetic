@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-13 / v0.59
+2026-12-13 / v0.60
 
 
 ## 算術的実現を比較する際の留意点
@@ -553,14 +553,14 @@ $I$ は差のイデアル、位数は $\tau_{252}$ の $I$ 進位数。標数七
 \]
 $n\le 2j$ なので $j<r$ なら還元できる。
 
-**非定数の検算。** $p=43$ では $xyz$ も $cx^2y^2$ も除いた。法1849で $T^{42},T^{43},43T^{21}$ を両方の順序で勾配で割り、$u^{43}$ まで検査すると $R=13T\bmod(43,T^2)$。$R(0)=0$ なので $W$ の一次項が不要になり $H_{43}=13T$ を得る。$-42!/(6!14!21!)$ と一致する。これは局所の別計算であり、普遍 bar 行列全体の実行はしていない。次はこの比のさらに一桁を取る際に、代表の変更が形式群の第二係数に与える影響を調べる。
+**非定数の検算。** $p=43$ では $xyz$ も $cx^2y^2$ も除いた。法1849で $T^{42},T^{43},43T^{21}$ を両方の順序で勾配で割り、$u^{43}$ まで検査すると $R=13T\bmod(43,T^2)$。$R(0)=0$ なので $W$ の一次項が不要になり $H_{43}=13T$ を得る。$-42!/(6!14!21!)$ と一致する。これは局所の別計算であり、普遍 bar 行列全体の実行はしていない。第二係数では相殺の前の周期と二桁分の精度を使う（§3.292）。
 
 ## 二出力の Cardy と十一連続捻りの公表監査
 
 - [Sheridan v1, §§4.1–4.6, Theorems 5.8, 5.10, Appendix C.6](https://arxiv.org/abs/2511.01656v1) の円環、向き、(40)–(42) と [Perutz–Sheridan v2, §§3–5](https://arxiv.org/abs/2203.15482v2) の円板の解析を入力とした。$H^1,H^2$ の両方の境界を足し共通端を消す。Definition 4.11 直前に加え、Definition 4.3 の内点なしの場合の台条件に注意。$V$ 上で零でも $W$ に台を持つとは限らない。[命題3.743](papers/sections/ams-cardy-relative.tex) の補助円環と内部極限で台条件を緩め、面積と正の交数を使う。通常の積・帯と既定の OC は保つ。
-- [補題3.739–命題3.742](papers/sections/ams-cardy-matching.tex) では内部円筒の零モードを平均で扱い、接合パラメータ一つで二本の帯を貼る。内部節点の同じ接触条件を二度引かない。[定理3.744](papers/sections/ams-cardy-stokes.tex) と [系3.746](papers/sections/ams-cardy-unit.tex) は bulk 零、指定した系と正の有界コチェインで、空語の作用 $U_K$ の可逆性を還元から持ち上げる。第一球面で同じ可逆元を消去して $a_0\nu=\pm1$ を得る。有限 bar 生成でも各 $K$ でこの消去が使える。文字通りの単位の同定には従来の仮定を残す。全次数の OC と対・接続には Theorem 5.9 の加群公式の監査、絶対符号には独立な向きの照合が残る。[検算](scripts/verify_e12_cardy_neck.py) はモード、分配、接触、可逆元の消去を扱う。
+- [補題3.739–命題3.742](papers/sections/ams-cardy-matching.tex) では内部円筒の零モードを平均で扱い、接合パラメータ一つで二本の帯を貼る。内部節点の同じ接触条件を二度引かない。[定理3.744](papers/sections/ams-cardy-stokes.tex) と [系3.746](papers/sections/ams-cardy-unit.tex) は bulk 零、指定した系と正の有界コチェインで、空語の作用 $U_K$ の可逆性を還元から持ち上げる。第一球面で同じ可逆元を消去して $a_0\nu=\pm1$ を得る。有限 bar 生成でも各 $K$ でこの消去が使える。通常の全語と単位は §§3.294–298 を参照。高次の対・接続と独立な絶対符号の照合は残る。[検算](scripts/verify_e12_cardy_neck.py) はモード、分配、接触、可逆元の消去を扱う。
 - [補題3.747](papers/sections/ams-window-germs.tex) の有限台で割る複体は [Bergh–Jorgensen, Theorem 3.4](https://arxiv.org/abs/1509.04204v1)、[Chen, Theorem 2.1](https://arxiv.org/abs/0709.1762v1) の完全忠実性と照合した。無限直積とテンソルの交換は使わない。関手と変換の延長については [Toën, Theorem 7.2](https://arxiv.org/abs/math/0408337v7) と [Keller, Theorems 4.5–4.6](https://arxiv.org/abs/math/0601185v5) の仮定を使う。
-- [定理3.748–命題3.752](papers/sections/ams-eleven-window.tex) は任意の可換環で境界上の離れた鎖を直和因子に分ける。全二十一係数で一様な厚い生成には $L_j$、$K_j$ とも連続十一項が必要十分。下界は特異中心の行列因子分解から得た。各幾何点で十一個の $L_j$ を集合として保つ Morita 同値の亜群は $w$ 固定の斉次座標同型と基底の Picard 亜群の積で、一つの比較同型を固定すると直線束が消える。平滑族だけ、または同値の判定だけの最小性は主張しない。[検算](scripts/verify_e12_eleven_window.py) は十一列から直和因子を加えた単模性と下界の検出を確認。中央の lift は別の添字で、反射を除く八個に五個を加えれば十分。十三の一般的な最小性は未決。
+- [定理3.748–命題3.752](papers/sections/ams-eleven-window.tex) は任意の可換環で境界上の離れた鎖を直和因子に分ける。全二十一係数で一様な厚い生成には $L_j$、$K_j$ とも連続十一項が必要十分。下界は特異中心の行列因子分解から得た。各幾何点で十一個の $L_j$ を集合として保つ Morita 同値の亜群は $w$ 固定の斉次座標同型と基底の Picard 亜群の積で、一つの比較同型を固定すると直線束が消える。平滑開での一様な下限は §3.299 を参照。[検算](scripts/verify_e12_eleven_window.py) は十一列から直和因子を加えた単模性と下界の検出を確認。中央の lift は別の添字で、反射を除く八個に五個を加えれば十分。十三の一般的な最小性は未決。
 
 
 ## 原始対の高次比較、標数三での高さと向きの持上げ
@@ -571,7 +571,30 @@ $n\le 2j$ なので $j<r$ なら還元できる。
 
 [定理3.760](papers/sections/ams-sixth-ternary.tex) は標数三で高さ六以上を仮定する。高さ六の接空間から臨界値の重複度と Hessian の逆数和を制限し、第五係数の微分を使って定数項だけが異なる平滑な二点の高さが六と無限大に分かれないことを示す。第六係数の値には86入力を要するが零判定には74で十分であり、下界もある。[検算](scripts/verify_e12_sixth_ternary.py) は三場合の式と下界を検査する。定理3.723 の高さを仮定しない結論は変わらない。
 
-[定理11.87–88](papers/sections/ams-so-sixty-four.tex) では [Stacks, Lemma 39.23.2](https://stacks.math.columbia.edu/tag/03BH) のノルムの一次項と、始点を固定して終点の符号を変える対合を使う。重み252の持上げの二進精度は大域で法512、$Z_0$ の生成点の新しい完備切片で法64で十分。形式次数は依然無限。[定理11.89](papers/sections/ams-so-residue-field.tex) では切片の等化子の体と生成点の体について $K_*^{64}\subset K_0\subset K_*^4$ を得た。右の四を八には一様に強められない。[定理11.90](papers/sections/ams-so-four-stabilizer.tex) で $Y$ の生成点を含む位数四の部分で局所持上げを証明し、障害の支持は $Z_0$ と高々三次元の閉集合の和集合に入る。[検算](scripts/verify_e12_so_short.py) は六方程式、四次までの特殊化で351列中345のピボット、固定点の差商を検査する。$Z_0$ での持上げと最初の欠損重みは未決。複素上の背景は [Hashimoto–Ueda, (6.7)](https://arxiv.org/abs/1406.0332v2)、[Dieckmann–Krieg–Woitalla, Corollary 5.3, Theorem 5.5](https://arxiv.org/abs/1707.05029v4)。
+[定理11.87–88](papers/sections/ams-so-sixty-four.tex) では [Stacks, Lemma 39.23.2](https://stacks.math.columbia.edu/tag/03BH) のノルムの一次項と、始点を固定して終点の符号を変える対合を使う。重み252の持上げの二進精度は大域で法512、$Z_0$ の生成点の新しい完備切片で法64で十分。法64での形式次数は無限。法128での有限判定は §11.33 を参照。[定理11.89](papers/sections/ams-so-residue-field.tex) では切片の等化子の体と生成点の体について $K_*^{64}\subset K_0\subset K_*^4$ を得た。右の四を八には一様に強められない。[定理11.90](papers/sections/ams-so-four-stabilizer.tex) で $Y$ の生成点を含む位数四の部分で局所持上げを証明し、障害の支持は $Z_0$ と高々三次元の閉集合の和集合に入る。[検算](scripts/verify_e12_so_short.py) は六方程式、四次までの特殊化で351列中345のピボット、固定点の差商を検査する。$Z_0$ での持上げと最初の欠損重みは未決。複素上の背景は [Hashimoto–Ueda, (6.7)](https://arxiv.org/abs/1406.0332v2)、[Dieckmann–Krieg–Woitalla, Corollary 5.3, Theorem 5.5](https://arxiv.org/abs/1707.05029v4)。
+
+## 節点の周期に残る第二係数と延長イデアルの限界
+
+**比較の入力。** 十二対象の二十一係数斉次模型で標構 $e$、原始対 $q$ と接続、§3.278 の $H_p$ を使う。[Vlasenko, §1](https://arxiv.org/abs/1501.04280v1)、[Zhang, Theorem 1.4, Corollary 1.17](https://arxiv.org/abs/2009.10512v1) の係数と形式群対数、[Huang–Lian–Yau–Yu, Theorem 1.2, Remark 1.3](https://arxiv.org/abs/1801.01189v1) の Hasse と周期の比較が背景。通常部分の単位根公式は Hasse 零上で使えない。[定理3.762](papers/sections/ams-cyclic-second.tex) の比較対象は $(B_{p^2}-B_p^{p+1})/p$ を Hasse 零に制限した $V_p$。各比較は指定の接ベクトルに関する。新規性の網羅的な確定は未了。
+
+**奇素数での方法。** 一節点で $T=t-t_0=z^2$、$R=(p^2-1)/2$、$h=\lfloor(p^2-1)/504\rfloor$。標数零で $w_m=q(\nabla_z e,\nabla_z^{2m+1}e)|_0/(4G(2m+1)!)$ を計算し $P=\sum_{j=0}^h p^2w_{R+j}T^j$ を作る。$T^{h+1}$ と $H_p$ の持上げで割った混標数の環で $P$ を $p$ で割る。法 $p$ の $(-2G)^{-R}P/p$ が求める値になる。$H_p$ が可逆な判別式の関数体に先に移すと全情報を失う。交叉の各極小素点を一節点の開集合で捉え、重み $504(h+1)>p^2-1$ によって普遍多項式の剰余類を一意に延ばす。非被約な基底への特殊化はこの後に行う。
+
+- 補題3.763 の二桁目の誤差には $pH_p$ が掛かる。座標変換の Jacobian の $(XY)^aZ^{2b}$ 項では、$a<j$ で比較する多項式側に項がなくても階乗側の繰上りを含める。補題3.764 で座標変更の差を相対完全形式と $p\beta$ に分け、前者には微分の指数 $p^2$、後者には法 $p$ の Cartier 二回を使う。逆 Frobenius は使わない。
+- [命題3.765・系3.766](papers/sections/ams-cyclic-blind.tex) では一変数に制限後に計算した延長分子 $I'_{N,s}$ を扱う。$H_p$ が恒等的に零のとき、$k\le N$ に対する $v_p([T^k]a)\ge s-v_p((2k+1)!!)$ だけが条件となる。$p=5$、$z^2+xy-y^3-x^7+d x^3-T$ の $d=0,1$ は全ての分子が等しく $V_5=0,4$。従って幾何学的一般点の高さはそれぞれ三以上と二に分かれる。普遍環のイデアルを先に計算してから引き戻す操作とは区別する。
+- [定理3.783・系3.784](papers/sections/ams-cyclic-even-second.tex) で二の一節点 $XY+Z^2+bZ-t$ と $D=b^2+4t$ を使う。$H_2=0$ が基底の法二で恒等的なら $I'_{\infty,s}=(2,D)^s+b(2,D)^{s-1}$、初めて安定するのは $N=s-1$。$z^2+xy-y^3-x^7+(b+x^2+d x^3)z-t$ の $d=0,1$ で同じ現象が起きる。この二例では標数零で $T=t+b^2/4$ を一定として $\partial_b w_1(0)/2=d$ が区別する。一般の二進公式は未決。
+- [検算](scripts/verify_e12_cyclic_second.py) は奇素数 $3$ から $19$ まで二桁の誤差の係数を照合。指定族で $3,5,7,11,19,29,53$ の直接冪展開と比較した。$p=53,d=0$ で $V_{53}=30T^4+12T^{15}+49T^{26}+49T^{37}+26T^{59}$。二では正規化した66行列と二例の微分、$B_4$ を確認。普遍 bar 行列全体は未実行。
+
+## 通常の全語の作用と十標識の直交補
+
+[Sheridan v1, §5.5, pp.55–56, Appendix C](https://arxiv.org/abs/2511.01656v1) は出力と入力集合を固定して読む。C.5 の出力 $p_1$、入力 $\{2\}$ に対して $p_1=-t$ 側が OC、$p_2=t$ 側が CO となるよう §5.5 の枝を入れ替える。C.3 の二入力とは区別する。[旗と端](papers/sections/ams-action-flags.tex)、[流線](papers/sections/ams-action-flow.tex)、[相対類](papers/sections/ams-action-relative.tex) で [Schwarz, Theorem 3.1, Lemmas 4.2–4.5](https://arxiv.org/abs/math/9905152v1)、[Perutz–Sheridan, §§3–5](https://arxiv.org/abs/2203.15482v2)、[Sheridan, Lemma 4.4](https://arxiv.org/abs/1510.03795v3) と照合した。[定理3.771](papers/sections/ams-action-stokes.tex) は bulk 零で正の類を含む通常の全語について積と加群のホモトピーを与える。[定理3.773・系3.774](papers/sections/ams-action-unit.tex) では入力長と係数次数の二倍の和を用い、曲率があるときにも還元で可逆な冪等作用を恒等に結ぶ。従来の原始性は保たれる。[検算](scripts/verify_e12_action_unit.py) の外に解析の仮定、異なる摂動系の間の継続、高次の巡回比較、絶対符号の別計算を区別して残す。
+
+[定理3.775–系3.777](papers/sections/ams-ten-orthogonal.tex) では十項 $L_2,\ldots,L_{11}$ に直交する階数二の束を作る。厚い生成に必要十分な連続数十一は各幾何点で成立。平滑開で同値を判定する一様な下限には十項と right CY を保つ非幾何的な球面ツイストを使う。十項に直交する仮想階数二の球面対象がある条件は $M^\perp$ に平方 $-6$ の代数的な類があること。$T_Q(L_1)$ の行列式から一回のツイストを持ち上げる枝が分かる。二乗、任意の非連続な標識、一般点だけでの下限は別問題。[Seidel–Thomas, Proposition 2.10](https://arxiv.org/abs/math/0001043v2)、[Lieblich–Olsson, Theorem 1.6(i)](https://arxiv.org/abs/2104.12736v2) と [格子の検算](scripts/verify_e12_ten_orthogonal.py) を参照。
+
+## 対の二捩れ、第三係数と直交群の有限判定
+
+- [定理3.778–系3.780](papers/sections/ams-higgs-six-two.tex) は十方向、$u=0$ で六文字の $[Y]$ を三文字の反復で調べる。分裂後に法二の二形式一個と四形式480個からの像に帰着し、独立性を仮定しない。[定理3.781](papers/sections/ams-higgs-five-pairs.tex) の五文字では $\epsilon_2$ に必要な法四の値と法二の四補正を八つの代表と二入力の Čech 共鎖61個（零次12、一次37、二次12）で計算できる。幾何的な値は残る。[六文字](scripts/verify_e12_higgs_six_two.py) と [五文字](scripts/verify_e12_higgs_five_pairs.py) の検算は線型代数と共鎖の式を扱う。
+- [定理3.782](papers/sections/ams-third-septic.tex) の平滑幾何点で高さ三以上を仮定した第三係数と高さ四以上の判定には、二で16、三で46、43で74、残りの $p\le43$ または $p\equiv2\bmod3$ で86入力が必要十分。下界に七次式の二点の微分を使う。[検算](scripts/verify_e12_third_septic.py) を参照。一般の高さ判定の下界とは分ける。
+- [剰余体への移送](papers/sections/ams-so-residue-transfer.tex) と [定理11.93](papers/sections/ams-so-finite-jets.tex) で重み252の $g$ の $Z_0$ の生成点での持上げを法128と $(2,v)^{2352}$ の有限線型合同式に帰着。[命題11.94](papers/sections/ams-so-transverse-line.tex) は指定した横断直線ごとの解を与える。六変数で共通の解があるかは未決。[検算](scripts/verify_e12_so_transfer.py) はこの帰着の有限計算を扱う。
 
 ## 標識付きモジュライ比較の定式化と着手点
 
@@ -1709,7 +1732,7 @@ Elmer arXiv:1503.07797v3 Theorem1.4に記載されたAlmkvist–Fossumの対称�
 | 特殊ファイバー | $C/A=T_0(-6)\oplus T_0(-34)\oplus T_0(-38)$ は大域切断の差。Hasse 一元の添加や一つの圏の HH torsion としない。$7H^i=0$ の W 上の範囲は $1\le i\le7$。代数非分解商の49/343 torsionとは別 | 「Hasse非持上げとコホモロジー」「wild降下と解消scheme」 |
 | 商と慣性 | graded cone、$\mathbf G_m$ 商スタック、coarse Proj、解消 K3 を区別。$\operatorname{Proj}A=\operatorname{Proj}C$ は正規。p2 ordinary の定数 étale $C_2$ と $\mu_2$、orientation の $C_2$ を混同しない。p3 の $\mathrm{Ha}_3$ 局所持上げから全基底変換同型を推定しない | 「Cone、商stack、coarse Proj」「標数2・3：ordinary係数商と整Hodgeへの接続」 |
 | 標識付き幾何 | 全 D(F504) の係数商と全 H30 豊富 M 標識 K3 は §3.137 により全スキームの fppf site 上で同値。quasi-elliptic の除外、局所 II* 正規形の有限 jet による大域化と点実現を用いる。冪零な高次数 Weierstrass 同型の持上げは仮定しない。追加 RDP では H_nD=0 であり豊富標的の外 | 「M2：全標数の点復元と整数上の幾何的モジュライ同値」 |
-| 十二標識と Morita 復元 | 十二 B 標識から全正列を構成し、全 Morita 射と座標同型を完全比較。核は零、CY 固定は t=1。43 は通常 Hom 方式の最小値、11 は全係数の厚い生成の最小値で全圏 Morita の判定には十分。対象分類は M4 の独立した証明と結ぶ | 「M1・M3：十二標識と全Morita射の復元」 |
+| 十二標識と Morita 復元 | 十二 B 標識から全正列を構成し、全 Morita 射と座標同型を完全比較。核は零、CY 固定は t=1。43 は通常 Hom 方式の最小値、連続11は各幾何点での厚い生成と平滑開全体での一様な Morita 判定の最小値。対象分類は M4 の独立した証明と結ぶ | 「M1・M3：十二標識と全Morita射の復元」 |
 | 内在的対象と非形式化 | 各次数の有限補助重みで実 MF へ移送し、arity 帰納で全最小構造を分類。proper 圏全体は S の商、smooth 部分は D(F504) の商。全基底の古典的同値であり、derived moduli・strict cyclic 模型とは区別 | 「M4：全係数の正規形と内在的圏モジュライ同値」 |
 | 圏と基底変換 | Perf window は全 Dsg/Dbcoh・未解消 coarse の Perf の同定ではない。任意導来基底変換は有限 D-Tor 振幅・有界 D-flat Čech 模型で扱い、非有界 MF Hom の項別自由性だけから K-flat 性を推定しない | 「普遍21係数族のweighted stackとPerf window」 |
 | 整数 McKay | $\mu_2,\mu_3,\mu_7$ の chart は coarse の étale 射による Cartesian 引戻し。有限群の平均化や n の除算を使わない。full transform は普遍整域上で作って引き戻し、非被約基底で torsion 商/reflexive hull を取り直さない。相対生成束を通常の大域 tilting 束としない | 「全整数の境界McKayと全係数の相対Perf比較」 |

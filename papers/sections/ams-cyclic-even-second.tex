@@ -1,0 +1,106 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{二での Hasse 零と判別式の二つの方向}
+\label{subsec:ams-cyclic-even-second}
+
+標数二の節点では $b^2$ と $b$ の差を保つ必要がある。
+式\eqref{eq:ams-binary-normal}の記号で $D=b^2+4t$、$B=b+2Z$ とする。
+完備基底を $\mathcal O[[t,b]]$ とし、$\mathcal O$ は完全体の Witt 環上の
+形式冪級数環とする。二十一係数をここへ移し、
+閉ファイバーで内部の特異点は通常二重点一つ、
+その点での完備方程式が単元倍を除いて $F=XY+Z^2+bZ-t$ と仮定する。
+$e=L\,dX\,dY\,dZ/dF$ とし、$L$ は単元である。
+法 $2^s$ のこの族に対する負巡回延長の分子を $I'_{N,s}$ と書く。
+
+\begin{theorem}\label{thm:ams-binary-zero}
+$H_2$ がこの基底の法二で恒等的に零なら、
+分子を一意に $\sum_{j\ge0}(c_j+b d_j)D^j$ と表示して
+\[
+ I'_{N,s}:\qquad
+    2^j c_j=2^{j+1}d_j=0\bmod 2^s\quad(0\le j\le N)
+\]
+が必要十分である。ここで $c_j,d_j$ は $\mathcal O[[t]]/(2^s)$ の元である。
+従って $I'_{\infty,s}=(2,D)^s+b(2,D)^{s-1}$ で、$N=s-1$ で初めて
+安定する。$H_2$ を変数として残す定理\ref{thm:ams-cyclic-binary}の
+全係数での答えを単に制限したものとは異なる。
+\end{theorem}
+\begin{proof}
+式\eqref{eq:ams-binary-normal}より、三偏微分 $Y,X,B$ は
+完備局所環で正則列となる。この点での計算で十分なこと、
+$P_n$ が判定を与えることは命題\ref{prop:ams-cyclic-blind}、
+式\eqref{eq:ams-binary-test}と同様である。
+表示の一意性は $D^{N+1}$ での Weierstrass 除法と完備性による。
+
+法二で $b=0$ とし、まだ $F$ で割る前の $L$ を使う。
+$f$ が元の式で $f=vF$、座標変更の Jacobian が $J$ なら
+$L=J/v$ を取れる。$H_2=0$ より $f$ と体積形式の積は相対完全形式である。
+実際、三つの指数が全て奇数の項は $xyz$ のほかには重みから現れない。
+座標変更後に $v^2$ で割っても完全なので $FL$ の奇・奇・奇の係数は全て零である。
+$L$ の $X^iY^i$ 係数の $Z$ についての奇部分を $Z l_i(Z^2)$ とすると、
+$XY$ の係数を読むことで
+\[
+                        l_0(u)+(u-t)l_1(u)=0
+\]
+となる。$F$ で割って $Z^2=t+XY$ を代入すると、$1,Z$ 表示で
+$Z$ と $XYZ$ の両係数が零となる。実際、前者は $l_0(t)$、
+後者は $l'_0(t)+l_1(t)$ である。
+
+定理\ref{thm:ams-binary-matrix}の証明により
+$P_n(D^jL)$ は $2^j$ で割れる。
+$P_n(bD^jL)$ に対しては $2^{j+1}$ で割れることを示す。
+$b=B-2Z$ の第二項と、$D^j$ で一度でも $4XY$ を使う項は
+式\eqref{eq:ams-binary-moments}の階乗比の付値からこれを満たす。
+残る $B^{2j+1}L$ について、$L$ に含まれる $B$ の次数が正なら
+やはり十分である。次数零では $(XY)^a Z$ の係数だけが寄与し、
+$a\ge2$ なら $a!$ が偶数、$a=0,1$ なら直前に証明した消滅を使える。
+$B=0$ の法二での表示は $b=0$ と同じである。
+
+従って $D^j,bD^j$ の二列を $2^j,2^{j+1}$ で割った行列が整である。
+第 $j$ 対角ブロックは単元 $u_j$ と臨界環での $L$ を掛けた
+$1,-Z$ であり、上のブロックは零だから可逆である。
+これが判定式を与える。全段の表示は $b^2=D-4t$ によりイデアルになり、
+$s>1$ では $D^{s-1}$ により安定段も分かる。
+\end{proof}
+
+\begin{corollary}\label{cor:ams-binary-zero-example}
+$\mathbf Z_2[[t,b]]$ 上の
+\[
+ f=z_{\mathrm{aff}}^2+xy-y^3-x^7+
+          (b+x^2+d x^3)z_{\mathrm{aff}}-t,\qquad d=0,1
+\]
+は全ての $I'_{N,s}$ が一致する。
+法二の幾何学的一般点で $d=0$ の高さは三以上、$d=1$ の高さは二である。
+標数零で $z_{\mathrm{aff}}$ の中心を $-b/2$ に取り、
+$T=t+b^2/4$ とする。式\eqref{eq:ams-split-average}の規格化で
+\begin{equation}\label{eq:ams-binary-derivative}
+                      \tfrac12\partial_b w_1(0)=d
+\end{equation}
+となる。ここでは $w_1$ を節点 $T=0$ に沿って $b$ の関数とした。
+\end{corollary}
+\begin{proof}
+閉点で $\partial_z f=x^2(1+dx)$ だから $x=0$ なら原点のみ、
+$d=x=1$ なら偏微分から $y=1,z_{\mathrm{aff}}=0$ となり
+$f=0$ に反する。$x,y$ の二次部は
+$x(y+xz_{\mathrm{aff}})$ で、$z_{\mathrm{aff}}$ を固定して
+二変数の高次項を整数上で消せる。実際、線型置換の後の各次数の
+誤差を $X A+Y B'$ と分けて消せばよい。
+従って所要の $F$ が得られ、$D$ は法二で $b^2$ となる。
+$H_2=0$ かつ定理\ref{thm:ams-hasse-eight}の係数は $d$ である。
+この族で $b$ を可逆化すれば法二で平滑だから高さの主張を得る。
+
+最後に二変数の変換の Jacobian を $\mathcal L$ とする。
+定数項は $z_{\mathrm{aff}}$ によらず一に取れる。
+$[XY]\mathcal L$ の $z_{\mathrm{aff}}$ に関する一次項は
+$-6d z_{\mathrm{aff}}$ である。これを確かめるため
+$u=x,\ v=y+xz_{\mathrm{aff}}$ と取る。
+二変数の三次部は $-(v-u z_{\mathrm{aff}})^3+d u^3 z_{\mathrm{aff}}$
+で四次部は零である。二変数の消滅円で
+$u^a v^b$ の平均は $a=b$ のときだけレベルの $a$ 乗である。
+式\eqref{eq:ams-septic-period}と同じ微分で、レベルの一次項は
+三次部の平方の $u^3v^3$ 係数に $3!/2!$ を掛けたものとなる。
+一次の $z_{\mathrm{aff}}$ を与えるのは $-2d u^3v^3 z_{\mathrm{aff}}$ だけである。
+式\eqref{eq:ams-split-average}より
+$w_1=\tfrac23[XY]\mathcal L|_{z_{\mathrm{aff}}=-b/2}$ であるから
+式\eqref{eq:ams-binary-derivative}を得る。
+これは標数零で二で割り整数に戻して初めて還元できる。
+法二の判別式の被約方向だけで座標 $-b/2$ を作ってはいない。
+\end{proof}

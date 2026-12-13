@@ -1,6 +1,6 @@
 # E12の標識付き圏・K3モジュライと算術的鏡映対称性
 
-2026-12-13 / v0.59
+2026-12-13 / v0.60
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
@@ -30,13 +30,19 @@
 
 第三目標は全素数における算術的Hodge鏡映対称性、第四目標は整保型形式論の圏論的・シンプレクティックな構成。ユーザー指定の課題 A–G は [研究方針](00_research_plan.md) を正本とする。A: 既存定理の監査・公表、B: 整数cyclic homologyとGauss–Manin接続、C: 原始階数12のHodge実現、D: 全素数のHasse不変量・形式Brauer群、E: TC^-・TPとFrobenius、F: Fukaya側の整数周期と保型Fourier展開、G: Borcherds積・special cyclesの圏論的説明。A・B優先、C・D・Fの独立部分を並行。公表前の研究草稿。個々の到達点と未証明箇所は以下の通り。
 
+- **消滅周期から形式 Brauer 群の第二係数へ**。[定理3.762](papers/sections/ams-cyclic-second.tex) は奇素数で原始接続、対と Hasse 多項式から Hasse 零上の $[p]$ の $p^2$ 次係数を復元する。節点での二桁目の誤差は $pH_p$ の倍数。混標数で先に割り、得られた斉次式を特殊化する。
+- **延長分子の限界**。[五](papers/sections/ams-cyclic-blind.tex) と [二](papers/sections/ams-cyclic-even-second.tex) に制限後の延長イデアルが全段・全精度で等しく高さが異なる例がある。二での周期の微分による分離は指定した二例で示した。
+- **通常の全語での積と単位**。[二標点の枝](papers/sections/ams-action-flags.tex) を出力に合わせ、[流線](papers/sections/ams-action-flow.tex) と [正の相対類](papers/sections/ams-action-relative.tex) を点検。[積と加群の式](papers/sections/ams-action-stokes.tex) から [曲率を残した HH 単位](papers/sections/ams-action-unit.tex) を導く。絶対符号の別計算は残る。
+- **十標識の直交補**。[定理3.775–系3.777](papers/sections/ams-ten-orthogonal.tex) により、厚い生成には各幾何点で、Morita 同値の判定には平滑開全体で一様に連続十一が最小。直交する仮想階数二の球面対象とそのツイストが平方 $-6$ の枝を検出する。
+- **二捩れと第三係数**。$u=0$ の [六文字](papers/sections/ams-higgs-six-two.tex) を反復語に、[五文字](papers/sections/ams-higgs-five-pairs.tex) を八代表と61個の共鎖に帰着。[定理3.782](papers/sections/ams-third-septic.tex) は高さ三以上の平滑幾何点で第三係数と高さ四以上の判定の最小入力数を $p\le43$ または $p\equiv2\bmod3$ で決定。
+- **重み252の有限判定**。[移送](papers/sections/ams-so-residue-transfer.tex) で $Z_0$ の生成点での持上げを [法128と $(2,v)^{2352}$ の合同式](papers/sections/ams-so-finite-jets.tex) に帰着。[指定横断直線](papers/sections/ams-so-transverse-line.tex) ごとには解がある。共通の解は未決。
 - **法 $p^2$ の負巡回鎖からの Hasse 復元**。[全分子](papers/sections/ams-cyclic-binary.tex) と [最初の相殺](papers/sections/ams-cyclic-numerator.tex) を計算。[定理3.737・系3.738](papers/sections/ams-cyclic-hasse.tex) は奇素数で全係数の斉次模型、原始接続と対を使い $u^{p-1+\lfloor(p-1)/504\rfloor}$ までの検査から標構付き Hasse 多項式を定める。
-- **二出力の Cardy**。[内部節点の接合](papers/sections/ams-cardy-matching.tex) と [二本の帯](papers/sections/ams-cardy-ends.tex) を [共通の摂動](papers/sections/ams-cardy-relative.tex) で扱い、[空語の式](papers/sections/ams-cardy-stokes.tex) と [可逆元の消去](papers/sections/ams-cardy-unit.tex) から原始性と生成を示す。全語の加群公式は監査中。
+- **二出力の Cardy**。[内部節点の接合](papers/sections/ams-cardy-matching.tex) と [二本の帯](papers/sections/ams-cardy-ends.tex) を [共通の摂動](papers/sections/ams-cardy-relative.tex) で扱い、[空語の式](papers/sections/ams-cardy-stokes.tex) と [可逆元の消去](papers/sections/ams-cardy-unit.tex) から原始性と生成を示す。通常の全語は定理3.771 を参照。
 - **十一連続捻り**。[補題3.747](papers/sections/ams-window-germs.tex) と [定理3.748–命題3.752](papers/sections/ams-eleven-window.tex) で全係数での厚い生成の最小長と、同値の降下に残る直線束を決定。通常 Hom と合成だけの復元には43が必要。
 - **高次の比較と高さ**。$u=0$ で [六文字の選択独立性](papers/sections/ams-higgs-six-invariance.tex) と [三での消滅](papers/sections/ams-higgs-six-three.tex)、[五文字の六方向による検査](papers/sections/ams-higgs-five-six.tex) と [核の階数44の商](papers/sections/ams-higgs-five-square.tex) を得た。[標数三で高さ六以上](papers/sections/ams-sixth-ternary.tex) のとき超特異性の判定は74入力が必要十分。
-- **SO の重み252**。[二進精度](papers/sections/ams-so-sixty-four.tex) を大域で法512、生成点で法64に縮め、[四乗の制約](papers/sections/ams-so-residue-field.tex) と [位数四での局所持上げ](papers/sections/ams-so-four-stabilizer.tex) を証明。形式変数の有限次数での判定は残る。
+- **SO の重み252**。[二進精度](papers/sections/ams-so-sixty-four.tex) を大域で法512、生成点で法64に縮め、[四乗の制約](papers/sections/ams-so-residue-field.tex) と [位数四での局所持上げ](papers/sections/ams-so-four-stabilizer.tex) を証明。有限次数を使う別の判定は定理11.93 を参照。
 - **原始 left 類を表す負巡回鎖**。[§3.263](papers/sections/ams-cyclic-pole.tex) では $u^{N+1}$ を法とした全係数族の最小共通分母は整数上 $\Delta^{N+1}$。正標数では被約判別式の $p$ 乗で全段に延びる。[§3.264](papers/sections/ams-cyclic-node.tex) は奇素数冪での判定、[§3.265](papers/sections/ams-cyclic-weight.tex) は語長上界と原始十二本の鎖を与える。
-- **右の負巡回 trace**。[§§3.266–270](papers/sections/ams-cap-bar.tex) は通常の Hochschild 鎖での補正を自由出力と切れ目から全次数で与え、正の挿入後の完備化と異なる共通圏を比較する。二出力の Cardy の独立監査は残る。
+- **右の負巡回 trace**。[§§3.266–270](papers/sections/ams-cap-bar.tex) は通常の Hochschild 鎖での補正を自由出力と切れ目から全次数で与え、正の挿入後の完備化と異なる共通圏を比較する。二出力の Cardy は §§3.279–283 を参照。
 - **五文字と六文字の差**。[§3.271](papers/sections/ams-higgs-five-change.tex) と [§3.272](papers/sections/ams-higgs-five-zero.tex) は三次までの比較を替えたときの像、Hasse 零上の二捩れの自然性と法四での消去判定を与える。残る二捩れの幾何的な値は未決。
 - **幾何点の高さ判定**。[§3.273](papers/sections/ams-height-arity.tex) により、十二標識と trace を固定したとき必要十分な最大入力数は標数二で46、奇標数で86。通常性の判定だけなら全標数で Hasse 値の最小入力数と一致。
 - **根の交叉と SO の持上げ**。[§§3.274–275](papers/sections/ams-root-exceptional.tex) は六配置全ての垂直交叉と準楕円二配置の部分交叉、[§11.28](papers/sections/ams-so-nodal-inertia.tex) は十二節点での初期式と非被約な慣性による検査を扱う。
@@ -252,7 +258,19 @@ Kは代数閉包後に長さ5の単一Jordan blockの線形α7商となる。ter
 .venv/bin/python -B scripts/verify_e12_rational_slopes.py
 ```
 
-v0.59 で Python 139本と C++ 2本の有限検算が通過した。次の8本は負巡回延長と Hasse、二出力の接合、十一項、六・五文字、標数三の高さ、SO の完備切片を検査する。
+v0.60 で Python 146本と C++ 2本の有限検算が通過した。次の7本は第二係数と延長分子、作用と単位、直交補、二捩れ、第三係数、SO の持上げを検査する。
+
+~~~bash
+.venv/bin/python -B scripts/verify_e12_cyclic_second.py
+.venv/bin/python -B scripts/verify_e12_action_unit.py
+.venv/bin/python -B scripts/verify_e12_ten_orthogonal.py
+.venv/bin/python -B scripts/verify_e12_higgs_six_two.py
+.venv/bin/python -B scripts/verify_e12_higgs_five_pairs.py
+.venv/bin/python -B scripts/verify_e12_third_septic.py
+.venv/bin/python -B scripts/verify_e12_so_transfer.py
+~~~
+
+続く8本は負巡回延長と Hasse、二出力の接合、十一項、六・五文字、標数三の高さ、SO の完備切片を検査する。
 
 ~~~bash
 .venv/bin/python -B scripts/verify_e12_cyclic_numerator.py
@@ -521,7 +539,7 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 `python scripts/verify_e12_integral_mckay.py` には既存の実行PASSがある。n=2,3,7のtoric chart・単項式Hom、1772個の有限単項式Čech複体と30個の符号配置、全12 chartのcluster syzygy 24本、臨界代数の中心関係を整数演算で検算した。さらに独立21係数の方程式から偏微分を生成し、a61,a40,a30,a60のpivot −1,−1,+1,−1による三角消去と元の全四式への再代入を確認した。これは生成性・大域Morita同値・原始CY類保存・判別因子の全域同定の形式証明ではない。全次数の単項式計算、大域化、cyclic一意性は本文の構造証明による。旧大規模計算は今回は再実行していない。
 
-v0.59 は LuaLaTeX・latexmk で主稿1012頁、短稿56頁と SyncTeX を生成。最終ログで警告・参照切れ・overfull/underfull・欠字なし。両稿の TeX ソース計282個、主稿の label 1732個、書誌キー183件を確認。主稿1–12、744–788、989–996、1010–1012頁と短稿全頁を縮小表示で点検した。PDF の SHA-256 は主稿 `01935a809d017f465aae430bda304d592ddc16c14ad6653678cf8309d94865ed`、短稿 `23df413371734e44011b55cceec5b70e40ec5260b8e59bc6b53a85f5f665ea84`。作業用ディレクトリの日本語 TeX 環境で `bash scripts/setup_codex.sh --check` と VS Code 設定の確認、レシピ相当の `latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex` を実行した。VS Code UI と形式証明器は未使用。生成物は Git で追跡しない。
+v0.60 は LuaLaTeX・latexmk で主稿1047頁、短稿56頁と SyncTeX を生成。最終ログで警告・参照切れ・overfull/underfull・欠字なし。両稿の TeX ソース計297個、主稿の label 1791個、書誌キー183件を確認。主稿1–15、785–818、1025–1032、1045–1047頁と短稿全頁を縮小表示で点検した。PDF の SHA-256 は主稿 `3dc2c9c892c572d0af9485b89e26b7b420470897f342878fabfd7d7d8e96ccba`、短稿 `23df413371734e44011b55cceec5b70e40ec5260b8e59bc6b53a85f5f665ea84`。作業用ディレクトリの日本語 TeX 環境で `bash scripts/setup_codex.sh --check` と VS Code 設定の確認、レシピ相当の `latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex` を実行した。VS Code UI と形式証明器は未使用。生成物は Git で追跡しない。
 
 
 ## 再現

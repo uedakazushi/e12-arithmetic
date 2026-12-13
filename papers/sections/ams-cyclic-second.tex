@@ -1,0 +1,260 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{節点の消滅周期から形式 Brauer 群の第二係数を読む}
+\label{subsec:ams-cyclic-second}
+
+定理\ref{thm:ams-cyclic-hasse}の相殺に使ったモーメントを、
+次の $p$ の冪の位置まで取る。一桁の階乗の計算を
+法 $p^2$ に移すと誤差がある。その全体に $p$ と第一 Hasse 不変量の
+積が現れることを示す。
+超曲面の係数による形式群対数には
+\cite[\S1]{VlasenkoHW}、\cite[Theorem~1.4, Corollary~1.17]{ZhangFormal}
+がある。ここでの入力は退化点での原始接続と対であり、
+通常部分での単位根の存在を使わない。
+
+$p$ を奇素数とし、次の記号を使う。
+\[
+ n=p^2,\qquad r=(p-1)/2,\qquad R=(n-1)/2,\qquad
+ h=\lfloor(n-1)/504\rfloor .
+\]
+$A$ を二十一係数環、$B_m$ を式\eqref{eq:ams-second-polynomial}
+の直前の全係数での多項式とし、$H_p=B_p\bmod p$ とする。
+$H_p$ は既に負巡回延長と対から既知とする。
+$\Delta=0$ のうち内部にただ一つの通常二重点を持つ所で
+$T=t-t_0$、$T=z^2$ を用いる。$G$ は定理\ref{thm:ams-cyclic-hasse}
+のものであり、その $W$ の式を次の次数まで延ばす。
+\[
+ w_m=\left.\frac{q(\nabla_z e,\nabla_z^{2m+1}e)}
+                    {4G(2m+1)!}\right|_{z=0},
+ \qquad 0\le m\le R+h,\qquad
+ P(T)=\sum_{j=0}^h p^2 w_{R+j}T^j .
+\]
+
+\begin{theorem}\label{thm:ams-period-second}
+$P(T)$ の各係数は $p$ で整である。
+$T^{h+1}=0$ かつ $B_p(t_0+T)=0$ とした混標数の環では
+$P(T)$ は $p$ で割れ、次式が成り立つ。
+\begin{equation}\label{eq:ams-period-second}
+     V_p(t_0+T)=(-2G)^{-R}\frac{P(T)}p
+                  \pmod{p,B_p,T^{h+1}} .
+\end{equation}
+割算は法 $p$ へ移す前に行う。$V_p$ は
+$(A/p)/(H_p)$ の重み $p^2-1$ の元としてこの式から一意に定まる。
+平滑な K3 の Hasse 零上では、非被約な基底を含め、
+これは指定した接ベクトルに関する $[p]$ の $p^2$ 次の係数である。
+\end{theorem}
+
+消滅周期は標数零の有理関数で計算し、
+通常二重点の開集合上で整にしたものを使う。
+$H_p$ が単元になる判別因子の関数体だけに移すと
+式\eqref{eq:ams-period-second}の情報を失う。
+
+\paragraph{分裂した二次式.}
+$p$ で整な係数環を取り、必要ならエタール局所的に
+\[
+ f=Q-T,\quad Q=XY+Z^2,\qquad
+ dx\,dy\,dz_{\mathrm{aff}}=L(X,Y,Z)\,dX\,dY\,dZ
+\]
+とする。ここだけ元のアフィン座標の第三変数を $z_{\mathrm{aff}}$ とした。
+他の二十係数と臨界点を固定し、座標変更には $T$ を使わない。
+Hessian の非退化性と二の可逆性によりこれは形式級数でできる。
+$L_{a,b}=[(XY)^a Z^{2b}]L$、$L_0=L_{0,0}$ とすると
+\begin{equation}\label{eq:ams-split-average}
+ L_0^2=-2G,\qquad
+ L_0w_m=\sum_{a+b=m}\frac{2^a a!(2b-1)!!}{(2m+1)!!}L_{a,b}.
+\end{equation}
+第一式は Hessian 行列式の変換である。第二式は
+式\eqref{eq:ams-cyclic-vanishing}と同じ実球面の平均から得る。
+$X=u+iv,Y=u-iv$ とすれば、角積分で指数の異なる項が消え、
+単位球面で残る平均は $\int_0^1(1-s^2)^a s^{2b}\,ds$ である。
+部分積分で表示式を得る。規格化は定数項一である。
+この計算は任意有限次までの代数的な等式を与える。
+
+\begin{lemma}\label{lem:ams-second-error}
+$0\le m\le R$ とする。次式の左辺は $p$ で整であり、
+\[
+\begin{split}
+ &\sum_{j=0}^m n L_0 w_{R+j}T^j
+             -[(XYZ)^{n-1}](Q-T)^{n-1}L\\
+ &\quad\equiv
+   p B_p(t_0+T)\sum_{J=0}^{\lfloor m/p\rfloor}
+    \sum_{c=0}^{r+J} E(c,J)L_{c,r+J-c}^p T^{pJ}
+                                  \pmod{p^2,T^{m+1}} .
+\end{split}
+\]
+$H_k^*=\sum_{\ell=1}^k1/\ell$、$H_0^*=0$ とし、係数は
+\[
+ E(c,J)=
+ \begin{cases}
+ (-1)^{c-J}\binom cJ
+       (H_c^*+(H_{c-J}^*-H_J^*)/2)& c\ge J,\\
+ c!(J-c-1)!/(2J!)&c<J.
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+$j\le m$ を固定する。$a+b=R+j$ における二つの係数は
+\[
+ D=n\,\frac{2^a a!(2b-1)!!}{(2R+2j+1)!!},
+ \qquad C=(-1)^j\binom{n-1}a\binom aj .
+\]
+後者は $a<j$ のとき零である。
+$a=pc+d,\ j=pJ+i$ とし $0\le d,i<p$ とする。まず
+\begin{equation}\label{eq:ams-second-digits}
+ D-C\equiv
+ \begin{cases}
+ p(-1)^{d-i}\binom di E(c,J)&d\ge i,\\
+ 0&d<i
+ \end{cases}
+ \pmod {p^2}
+\end{equation}
+を示す。
+
+$a\ge j$ なら各因子を取り出すと
+\[
+ \frac CD=
+ \prod_{\ell=1}^a(1-n/\ell)
+ \prod_{\ell=1}^{a-j}(1-n/(2\ell))
+ \prod_{\ell=1}^j(1+n/(2\ell)).
+\]
+全て括弧内は法 $p$ で一なので $D$ は整である。
+$d<i$ なら $\binom aj$ が $p$ で割れ、差は法 $p^2$ で零になる。
+$d\ge i$ では最初の積のうち $p$ の倍数の添字だけを残して
+$1-pH_c^*$、同様に残り二積から
+$1-pH_{c-J}^*/2,\ 1+pH_J^*/2$ を得る。
+$C$ を法 $p$ で二桁に分ければ
+$(-1)^{c-J+d-i}\binom cJ\binom di$ で、所望の差になる。
+
+$a<j$ なら
+\[
+ D=\frac{n\,a!}{2\prod_{\ell=j-a}^j(\ell+n/2)} .
+\]
+従って付値は $2+c-J+\lfloor(j-a-1)/p\rfloor$ であり、
+$d<i$ の場合は二となる。$d\ge i$ のときは一で $c<J$ である。
+$p$ を一つ除いた値を求めるには、分母の $n/2$ を外せる。
+$0\le pu+v<n,\ 0\le v<p$ に対し
+$(pu+v)!/p^u\equiv(-1)^u u!v!\bmod p$ を
+$a!,(j-a-1)!,j!$ に使い、
+$(p-1-d+i)!\equiv(-1)^{d-i+1}/(d-i)!\bmod p$
+とすると式\eqref{eq:ams-second-digits}を得る。
+この $a<j$ の寄与は一桁の比較には現れない。
+
+最後に法 $p$ の三形式のうち、各指数が $p-1\bmod p$ の項だけを取る。
+元の座標で $f^{p-1}dx\,dy\,dz_{\mathrm{aff}}$ にこの操作を行うと、
+重みの上界により $H_p(t_0+T)$ だけが残る。
+相対 Cartier の座標不変性により、変換後の
+$(Q-T)^{p-1}L$ の
+\[
+ X^{pc+p-1}Y^{pc+p-1}Z^{2pB+p-1}
+\]
+の係数は $H_p(t_0+T)L_{c,B}^p$ となる。
+これは基底では $T$ を固定し、相対変数を Frobenius で捻った
+微分の係数を読む式であり、基底の元の $p$ 乗根は取らない。
+逆 Cartier の式は定理\ref{thm:ams-node-witt}の証明の通りである。
+
+$B=r+J-c$ とする。直前の係数の $T^i$ の項を直接計算すると
+\[
+ \sum_{d=i}^{p-1}(-1)^{d-i}\binom di
+                   L_{pc+d,pB+r+i-d}
+\]
+を得る。負の添字は零とする。実際、選ぶ項の指数は
+$XY,Z^2,-T$ の順に $p-1-d,d-i,i$ である。
+$d\ge i$ かつ $b\ge0$ なら $B\ge0$ であるから、
+式\eqref{eq:ams-second-digits}の全寄与がここに含まれる。
+$H_p(t_0+T)$ は $T$ の次数が $p$ 未満で、
+$i$ を全て動かしてから $T^{pJ}$ を掛ければ補題を得る。
+\end{proof}
+
+\begin{lemma}\label{lem:ams-second-coordinates}
+$B_p(t_0+T)=0$ とした環で
+\[
+ [(XYZ)^{n-1}](Q-T)^{n-1}L \equiv L_0^n B_n(t_0+T)\pmod{p^2}.
+\]
+\end{lemma}
+\begin{proof}
+微分はアフィン三変数で取る。元の三形式
+$\omega=f^{n-1}dx\,dy\,dz_{\mathrm{aff}}$ のうち、ある指数が
+$p-1\bmod p$ でない項をその変数で積分して引く。
+分母は $p$ と互いに素である。残りは法 $p$ で零である。
+実際 $f^{n-1}=f^{p-1}(f^{p-1})^p$ の第一因子に対する
+直前の Cartier 計算で $H_p=0$ を用いればよい。
+従って $\omega=d\alpha+p\beta$ と書け、$\beta$ の係数多項式の
+変数の重みは $42(n-1)$ 以下に保たれる。これは元の変数で
+単項式ごとに $p$ の倍数を表せばよいからである。
+
+完全形式は任意の座標で最上単項式の係数に $n$ の倍数しか与えない。
+$\beta$ は法 $p$ で二度の相対 Cartier によって比較できる。
+元の指数が全て $n-1\bmod n$ なら三変数だけで
+$41(n-1)$ の重みを使い、どれもさらに $n$ は増やせない。
+従って二度の Cartier の像は係数が定数の三形式である。
+平行移動に続く形式座標変更後の定数項には $L_0^n$ が掛かる。
+$p$ を掛け戻せばよい。これにより法 $p^2$ での座標変更を、
+標数 $p$ の Cartier の二回の適用だけで済ませる根拠が得られた。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:ams-period-second}の証明]
+まず法 $p$ で $(\Delta,H_p)$ の全ての極小素点が
+一節点の開集合に入ることを示す。
+$\Delta$ は既約であり $H_p$ はその上で恒等的には消えない。
+実際 $z_{\mathrm{aff}}^2-y^3-x^7+xyz_{\mathrm{aff}}$ の原点で $H_p=1$ となる。
+従ってこの二式は正則列である。
+
+命題\ref{prop:ams-critical-discriminant-normalization}の有限な臨界スキーム上で、
+Hessian 退化は既約因子である。実際、点を固定して一次までを消去し、
+$z_{\mathrm{aff}}$ で平方完成すると、残る二変数の二次部の三係数は
+$x^2,xy,y^2$ の三係数から独立に選べる。二次形式の行列式の零点は既約で、
+先の $H_p=1$ の例を含む。
+相異なる二特異点を持つ軌跡の閉包も既約で次元は高々十九である。
+二点の $x$ が同じなら平方完成後のモニックな三次式が
+異なる二つの重根を持つことになり、これは不可能である。
+$x$ が異なれば、二点を固定して各点の値と三つの偏微分を指定する
+八条件は独立である。$y,xy,z_{\mathrm{aff}},xz_{\mathrm{aff}}$ の係数で四条件、
+$x$ の三次までの多項式による二点での一次補間で残り四条件を扱う。
+従って二点を番号付けした接続関係は次元 $6+21-8$ のアフィン空間束となる。
+先の例の $-x^7$ を $-x^5(x-s)^2$ に替えれば
+$s\ne0$ で二点を得るので、閉包も $H_p=1$ の例を含む。
+以上の各像の閉包に $H_p=0$ を加えれば次元は高々十八となる。
+
+一節点の所では、臨界点を選ぶエタール近傍で三偏微分を先に解き、
+$T=t-t_0$ が $\Delta$ の単元倍となる。
+実際、完備局所環で臨界代数は $T$ で割った環となり、
+他の特異点はない。判別式の像イデアルの平坦基底変更を使えばよい。
+ここで $A$ を $p$ で局所化した整数上で考える。
+$p,\Delta^{h+1},B_p$ が正則列なので、該当する完備局所環では
+後二式で割っても $p$ 捩れはない。
+補題\ref{lem:ams-second-error}と\ref{lem:ams-second-coordinates}を
+この商で合わせると
+\[
+                    P(T)\equiv L_0^{n-1} B_n(t_0+T)\pmod{p^2}.
+\]
+$B_n-B_p^{p+1}$ は係数ごとに $p$ で割れるから、
+式\eqref{eq:ams-second-polynomial}と $L_0^{n-1}=(-2G)^R$ より
+式\eqref{eq:ams-period-second}が従う。
+
+最後に $(A/p)/(\Delta^{h+1},H_p)$ は完全交叉で埋込み素点がない。
+従ってこの全ての極小素点での比較は、この商での比較を与える。
+重み $n-1$ の二つの候補の差が $H_p$ を法として
+$\Delta^{h+1}$ で割れれば $504(h+1)>n-1$ より差は零である。
+式\eqref{eq:ams-second-polynomial}が存在と特殊化を保証する。
+特異な一節点への高さの定義を必要としない。
+\end{proof}
+
+\paragraph{鎖からの実行手順.}
+定理\ref{thm:ams-cyclic-hasse}と同じく重み五百三の鎖の評価の像から
+$\Delta$ を得る。$\partial_t\Delta$ が可逆な判別因子上で $t=t_0+T$ とし、
+平滑部の原始対を計算してから極限を取る。
+共変微分は $n+2h$ 回までであり、定理\ref{thm:ams-metric-connection}の
+行列の微分と積を繰り返すか、系\ref{cor:ams-cyclic-twelve}で
+$u\nabla_z$ を鎖に施し、対の定数項用に $u^{2(R+h)}$ までを保持する。
+後者は定理\ref{thm:ams-cyclic-weight}の長さ上界で有限になる。
+両者とも標数零で行い、$P$ の係数を先に整にする。
+$H_p$ の重み付き斉次持上げを一つ選び、その上で
+式\eqref{eq:ams-period-second}を読む。持上げを $p$ の倍数だけ変えても
+答えは同じである。実際、誤差補題の右辺は法 $p^2$ で零、
+座標補題の証明では $H_p=0$ だけを使い、
+$B_p^{p+1}$ も法 $p^2$ で消える。商の $p$ 捩れのなさも変わらない。
+局所化での等式は分母を払い、必要なら $\partial_t\Delta$ による
+飽和を計算する。極小素点での単射により、重み $n-1$ の
+多項式の係数について素体上の有限線型計算となる。
+実行時に $B_{p^2}$ を入力する必要はない。
+特殊化後の任意の鎖比較を混標数へ持ち上げられることも仮定しない。
