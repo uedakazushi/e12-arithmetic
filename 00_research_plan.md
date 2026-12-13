@@ -1,23 +1,39 @@
 # 現行研究方針
 
-2026-12-13 / v0.63
+2026-12-13 / v0.64
 
 ## 入口・正本・選択した目標
 
-最初に本方針と [AGENTS.md](AGENTS.md) を読む。正本は [uedakazushi/e12-arithmetic](https://github.com/uedakazushi/e12-arithmetic) の main、主原稿は [papers/e12-arithmetic.tex](papers/e12-arithmetic.tex)。詳細は [研究ノート](01_research_notes.md) の「公表主稿の証明と先行研究」と、そこが指定する本文を必要な範囲で読む。Cloud Codex の環境・起動手順は [CODEX.md](CODEX.md)。公開研究草稿・未投稿であり、網羅的新規性確認は未完である。
+最初に本方針と [AGENTS.md](AGENTS.md) を読む。正本は [uedakazushi/e12-arithmetic](https://github.com/uedakazushi/e12-arithmetic) の main。主原稿 [papers/e12-arithmetic.tex](papers/e12-arithmetic.tex) は十二標識のモジュライ比較として保持し、現在の執筆対象は独立した公表用論文 [papers/arithmetic-hms.tex](papers/arithmetic-hms.tex) である。再開時は下の「算術HMS稿の依存と次の着手」と [研究ノートの確認範囲](01_research_notes.md#算術hms稿の証明と確認範囲) を読む。Cloud Codex の環境・起動手順は [CODEX.md](CODEX.md)。各稿は公開研究草稿・未投稿であり、網羅的新規性確認は未完である。
 
-**当面の目標は一編の公表準備である。** 十二標識付き圏と $H_{30}$ 豊富な $M$ 標識付き K3 の整数上の古典的モジュライ比較を選ぶ。主定理から対象・全 Morita 射・全標数の実現・任意基底と降下・CY 標構と直線へ遡り、主稿の証明と直接の一次資料を確認する。証明本文の有無、今回の監査、検算、形式検証を区別する。重大な誤りか決定的な先行結果が出た場合だけ選択を再検討する。
+**当面の優先課題は、ユーザー指定の arithmetic HMS 論文の公表準備である。** 固定した相対幾何データと鏡写像に対する全素数の全圏比較を中心とし、周期による CY 標構と形式 Brauer 群の乗法座標までを一編にまとめる。有限 bar 生成と単項式開集合の平滑性を本文で直接証明し、引用した解析的入力・代数的入力と区別する。主張を確実にするために必要な補修と簡潔な概念的改良を優先し、命題や検算の件数を目標にしない。
 
-A–G は長期計画として保持し、並行した拡張と新しい命題・計算のノルマを停止する。整数 HMS は、正の相対類を含む摂動から Cardy・積・作用への依存のうち、総合研究稿の命題3.817 に関する外部二辺の限定監査で区切った。ほかの算術・保型・高次障害の探索を公表の前提に加えない。中心証明が閉じなければ具体的な障害と証明済みの範囲を示す。公表判断ができる状態で止め、探索は自動再開しない。
+モジュライ稿の公表判断は独立に保持する。HMS 稿は同稿 v0.63 の境界解消、相対 window、十二対象と原始 dualizing 類の比較を明示的に引用する。A–G のその他の拡張探索、全階数の Frobenius、非 ordinary 高さ層、保型不変式の巨大な表示は再開せず、今回の公表条件に加えない。中心証明に障害があれば仮定・証明済みの範囲を本文へ反映し、未証明の結論を完成済みとしない。
 
 十二生成対象・次数零の矩形道代数 $B$・次数0,2の有限射影 Hom・非退化な proper/right CY 類で内在的に定義した圏を、全21係数族の商スタックで分類した。CY 標構版は $[S/G]$、直線版は $[S/(G\rtimes\mathbf G_m)]$ と同値であり、圏が smooth である条件はちょうど $F_{504}$ の可逆性である。さらに任意の $H_{30}$ 豊富な原始 $M$ 標識付き K3 を全標数でこの係数族から復元した。主稿では臨界代数から平滑開を直接定義し、保型判別式との同定を使わない。従って [主稿定理9.3](papers/sections/ams-marked-arbitrary.tex) により全スキームの fppf site 上で
 \[
 \mathscr C_B^{\mathrm{line}}\simeq[S_{\mathrm{sm}}/(G\rtimes\mathbf G_m)]\simeq\mathscr P_{M,H_{30}},\qquad
 \mathscr C_B^{\mathrm{fr}}\simeq[S_{\mathrm{sm}}/G]\simeq\mathscr P_{M,H_{30}}^\omega
 \]
-を得た。比較は全整数上で対象・全 Morita 射・基底変換・降下・原始 CY/Hodge 標構を含み、非被約基底と混標数基底も対象とする。第一目標はこの正確な対象と site について到達基準を満たした。第二目標についても、鏡写像を固定した完備モノイド環の平滑開集合全体で、全素数を残す整族 HMS の証明を本文に加えた。
+を得た。比較は全整数上で対象・全 Morita 射・基底変換・降下・原始 CY/Hodge 標構を含み、非被約基底と混標数基底も対象とする。第一目標はこの正確な対象と site について到達基準を満たした。第二目標は独立した HMS 稿に構成した。同稿では全単項式を逆転した明示的な基底を採り、保型判別式との比較を使わず平滑性を証明する。総合研究稿のより広い比較の記述は詳細参照として保持する。
 
 元の整 Hodge 環、wild 基底変換、A6 不変式の有効な成果・証明・計算資産は現行原稿とノートに保持する。全混合環の最小表示、全特殊ファイバー切断環、原始整数 Hodge 実現も残る。今回の同値は $H_{30}$ が豊富な固定標識についてのものであり、任意の chamber、nef にとどまる追加 RDP 解消を含めない。
+
+## 算術HMS稿の依存と次の着手
+
+公表用の独立稿は [arithmetic-hms.tex](papers/arithmetic-hms.tex)。主結果は同稿の三つの序論定理であり、総合研究稿の番号をそのまま公表定理の番号として使わない。
+
+| 主張 | 本文・直接の入力 | 射程と確認の要点 |
+| --- | --- | --- |
+| 全素数の平滑な共通基底 | [幾何と境界入力](papers/sections/arithmetic-hms-geometry.tex)、[直接平滑性](papers/sections/arithmetic-hms-smooth.tex) | $A=\mathbb Z[[\mathrm{NE}]][(\prod r_p)^{-1}]$。pair-support、順序群値の付値、積項の微分で全幾何点を扱う。$F_{504}$ の初期形や保型形式環は不使用。指定開集合の平滑性を示し、平滑部分全体との一致は要求しない |
+| 全圏比較と整数上の生成 | [部分圏](papers/sections/arithmetic-hms-category.tex)、[有限 bar 判定](papers/sections/arithmetic-hms-generation.tex)、[全圏と OC](papers/sections/arithmetic-hms-full.tex) | GHHPS Prop. 3.5・§3.4 の固定した形式比較、PS の相対圏、Sheridan の単位・Cardy、GS の対、モジュライ稿 v0.63 の境界/window 比較を使う。原始両端のスカラーから単位を得て、基底環上の有限 bar で生成する |
+| 任意の導来基底変更と新対象 | [基底変更](papers/sections/arithmetic-hms-basechange.tex) | 逆双加群の基底変更には Noether 性・平坦性は不要。新しい正の bounding cochain には完備環、有限射影 Hom 模型、収束と同じ鎖ホモトピーを指定する。正の挿入を局所化後に取り直さない |
+| 周期による原始 CY 規格化 | [周期](papers/sections/arithmetic-hms-period.tex) | GS Theorem 7.10 の接続比較を外部入力として $\theta_A\leftrightarrow\tau^{-1}\theta_W$ を得る。符号補正は整数上で一度行う。生成性にはこの接続比較を使わない |
+| 形式 Brauer 群と原始射影 | [算術的帰結](papers/sections/arithmetic-hms-arithmetic.tex)、共有する [形式群の証明](papers/sections/ams-formal-brauer.tex) | $E(t)=\exp(\ell(t)/\tau)$ の整性を普遍係数で示してから鏡代入。全正標数ファイバーは ordinary。十二標識の Euler 行列から円周同変な原始分裂を得るが、全結晶や cyclotomic Frobenius の比較は主張しない |
+
+**確認状態。** 上の主張には本文の証明がある。今回の重点点検は、直接平滑性の零座標・高階付値、生成性の有限性と係数環、非平坦基底変更、形式群の整性帰納と一次文献の適用条件である。`verify_e12_novikov.py`、`verify_e12_framed_hms.py`、`verify_e12_formal_brauer.py`、`verify_e12_primitive.py` の四本は今回の有限検算を通過した。これは外部解析全体の独立再証明、形式証明、外部査読を意味しない。組版の最終頁数・警告・保存の状態は [README](README.md) で別に報告する。
+
+**次の着手。** 新稿の主定理からこの依存表を一巡し、接続比較を使う箇所と使わない箇所、固定データと対象範囲、companion の引用先を確認する。その後に最終組版・参照・必要な検算の整合を確認し、著者の公表判断に供する。解析的入力の全再構成や他の算術枝を公表準備の完了条件として追加しない。
 
 ## 公表主定理からの依存表
 
@@ -31,7 +47,7 @@ A–G は長期計画として保持し、並行した拡張と新しい命題�
 | 標構と平滑性 | [3.4–3.10](papers/sections/ams-perfect-window.tex)、[3.14](papers/sections/ams-cyclic-trace.tex)、[4.4–4.16](papers/sections/ams-integral-mckay.tex)、7.9、9.2。境界だけを解消。平滑開は有限臨界代数の台の補集合 | 3.3 の次数付き計算は [切断加群](papers/sections/ams-tangent.tex) で Chen Thm. 2.1 を使用。Toën 8.9–8.11 は平坦な積、Orlov Prop. 3.31 は体上のみ。標構固定は $t=1$、直線版は単元倍の商 |
 | 幾何側の全同型と全標数の像 | [5.2](papers/sections/marked-boundary.tex)、[5.5–5.7](papers/sections/marked-k3-moduli.tex)、[8.1–8.9](papers/sections/marked-k3-essential-image.tex)。極の濾過、単模格子、開埋込み、準楕円の排除、切断環、極小式、有限 jet | Rizov 3.1.1, 4.3.3、Deligne 1.1–1.5、Rams–Schütt §5、Liu–Tong Thm. 4.1、Tate §2, §8。対角射を有限型アトラスで降下。豊富性と標識を逐点的に保つ条件は必須 |
 
-**公表判断。** 主定理の上記依存を本文・一次資料で点検し、必要な局所補足を統合した。具体的な先行結果との差、検算の範囲と未実施の確認は [公表監査](01_research_notes.md#公表主稿の証明と先行研究) にまとめた。整数 HMS、保型判別式との同定、十一連続捻りによる判定、平方負六の自然変換は依存に入らない。重大な新しい障害は見つからず、先行候補を算術論文へ変更しない。主稿一編を著者の公表判断に渡し、追加探索を停止する。
+**公表判断。** 主定理の上記依存を本文・一次資料で点検し、必要な局所補足を統合した。具体的な先行結果との差、検算の範囲と未実施の確認は [公表監査](01_research_notes.md#公表主稿の証明と先行研究) にまとめた。整数 HMS、保型判別式との同定、十一連続捻りによる判定、平方負六の自然変換は依存に入らない。モジュライ稿は著者による公表判断の対象として保持する。別稿の HMS に必要な境界/window 入力は引用先を明示し、モジュライ比較そのものの結論と HMS の解析的入力を混同しない。
 
 以下の長期計画・研究記録で特記のない番号は [総合研究稿](papers/e12-research-volume.tex) のもの。主稿の定理9.3 と総合研究稿の定理3.428 は同一の証明を共有する。
 
@@ -97,11 +113,11 @@ Novikov 基底では全単項式を逆転しているので、任意の有限体
 
 四十三の最小性は「連続する切断加群の通常 Hom と合成だけ」に限る。全圏の Morita 同値では四十二対象から Koszul 立方体で全 twist へ延長できる。直和因子を許せば十一連続捻りが全係数での厚い生成の最小長となる。厚い生成の最小性は各幾何点で、同値判定の最小性は平滑開全体で一様に成立する。非連続な標識を許す場合は未決。十二標識からの列の構成には全圏の評価写像と有限 fiber を使う。特異中心の $\alpha_7$・標数 $2,3$ の慣性と、平滑 wild 部分の étale $C_7$ を区別する。全係数の proper 圏スタックと平滑 K3 部分を分け、全係数スタックから DM への Hodge 保存射にある $385$ の指標障害を消したとしない。
 
-## 整数係数の族としての HMS（限定監査以外は保留）
+## 整数係数の族としての HMS（総合研究稿の詳細参照）
 
 第一目標の比較を用い、実際の relative Fukaya 圏と $\operatorname{Perf}(Y_{\Psi(q)})$ を、原始 CY 類・指定標識・基底変換を保つ族として比較する。B 側の MF/stack/解消間の Morita 同値と、A–B の HMS を区別する。
 
-原稿に証明がある範囲は次の通り。選んだ相対模型は補集合で完全なコンパクト brane と正の bounding cochain の全体を使う。十二標識は指定 lift の perfect 包絡に構成する。
+独立 HMS 稿の現在の主張と依存は上の表を正本とする。次の表は総合研究稿に証明がある関連結果の詳細参照であり、全項目を新稿の必須入力にしない。選んだ相対模型は補集合で完全なコンパクト brane と正の bounding cochain の全体を使い、十二標識は指定 lift の perfect 包絡に構成する。
 
 | 課題 | 到達した範囲 | 本文 |
 | --- | --- | --- |
@@ -119,7 +135,7 @@ Novikov 基底では全単項式を逆転しているので、任意の有限体
 
 **到達判定**。指定した相対圏と全単項式の局所化上では、標識、相対生成性、原始 CY 類、基底変換を備えた整族 HMS の証明を原稿に統合した。補正の選択は整数上で行う。標数二では trace だけで反転を検出できない。
 
-**HMS の限定監査。** 通常端で tame 性から自己共役性を導いた議論の訂正を保持する。正の相対類の補助族一件で整合性・正則性・コンパクト性・接合・向き、生成と単位の循環の有無を確認する。[命題3.817](papers/sections/ams-action-exterior.tex) で既設の解析に対する追加部分を確認し、[研究ノート](01_research_notes.md) に条件と未再検証の入力を記録した。この点検で区切る。
+**解析的入力の扱い。** 通常端で tame 性から自己共役性を導いた議論の訂正と、[命題3.817](papers/sections/ams-action-exterior.tex) の外部二辺に関する限定的な点検を保持する。その結果は [研究ノート](01_research_notes.md#整数-hms-公表前点検-外部二辺の比較) の対象範囲に限る。独立稿では外部の相対圏・単位・Cardy・対・接続の各定理を明示して用い、既存解析全体を再証明したとはしない。
 
 GHHPS Theorem C は標数 7 を既に含む。今回の族比較に使うのは同論文の Proposition 3.5 と §3.4 の指定部分圏、PS の相対圏、Sheridan の整数 Cardy ホモトピーと Ganatra–Sheridan の対・接続である。全形式中心、非切断 derived moduli、拡大した絶対 Fukaya 圏、大域的な全整数 VSHS・cyclotomic Frobenius を結論に含めない。原始 Betti 格子の比較は定理3.221 の領域で得た。
 
@@ -146,7 +162,7 @@ GHHPS Theorem C は標数 7 を既に含む。今回の族比較に使うのは�
 
 **鏡写像短稿の先行性と公表判断。** [Qiyue Tang, aiXiv:2611.00016v2](https://aixiv.online/abs/2611.00016)（v1 2026-11-01、v2 2026-11-17）の本文を確認した。Theorems 1.1, 3.4、Lemma 4.1、§5 は正規化 Cartier の核心、Bleau–Sheridan A(1)・B、A(2)の反例、一ブロックの非負性と重なる。査読済みとは扱わず、著者の優先権を主張しない旨と数学的な重複の存在を区別する。これらだけを本研究固有の新規性とせず、反射的な和での非負性、非Fanoの場合の必要十分条件、有限判定、分母・最小整冪の増大について差分を監査する。Adolphson–Sperber 6.3への明示的適用も、核心定理との依存を明示する。詳細な対照と確認範囲は [研究ノート](01_research_notes.md#鏡写像短稿の先行性と独立な貢献候補)。
 
-[主稿](papers/e12-arithmetic.tex) は十二対象のモジュライ比較一編とする。[総合研究稿](papers/e12-research-volume.tex) は整数 HMS・算術・保型形式・不変式を含む成果と証明の参照先である。共通の節は同じソースを用いる。[鏡写像短稿](papers/mirror-map-integrality.tex) は独立候補として保持する。公表判断まで他稿の全面改稿は行わない。
+[主稿](papers/e12-arithmetic.tex) は十二対象のモジュライ比較として保持し、[arithmetic HMS 稿](papers/arithmetic-hms.tex) を独立した公表単位とする。[総合研究稿](papers/e12-research-volume.tex) は関連する整数 HMS・算術・保型形式・不変式の有効な成果と証明の参照先であり、共通の証明は同じ節ソースを使う。[鏡写像短稿](papers/mirror-map-integrality.tex) も保持するが、今回の HMS 執筆を理由に他稿の全面改稿や新しい拡張探索を行わない。
 
 **球面ツイストの二乗の先行性。** Huybrechts–Thomas に加え、[Toda, arXiv:math/0603050v1, §4](https://arxiv.org/abs/math/0603050v1) は一次障害が零の曲線族を同節の仮定 $(\star)$ の下で扱う。一次障害の非消滅を不要にすることだけを新規性とはせず、多変数・混標数の構成、非平坦基底変更での導来 Hom と通常射、合成イデアルを具体的な差分として監査する。詳細はノートの「平方負六の枝の自然変換、第三係数と五変数での持上げ」を参照する。
 

@@ -1,0 +1,261 @@
+% !TeX root = ../arithmetic-hms.tex
+\subsection{環上の有限な bar 因子化}
+\label{arhms-gen-setup}
+
+ここでは相対生成性に用いる代数的な議論を取り出す。
+係数を体に特殊化することも、特殊化した圏の生成性を降下させることも
+必要ない。\cite[Lemma~2.26]{SheridanBig25} の定理文では係数が体である。
+以下では射複体の有限性を仮定し、有限な bar 加群を直接構成する。
+この補題そのものの一般的な優先性は主張せず、整数係数の族への
+適用に必要な仮定と因子化を明記する。
+
+$R$ を可換環とし、$\mathcal F$ を $R$ 線型の非曲率的な
+$A_\infty$ 圏とする。射複体は有界な有限射影 $R$ 加群の複体とし、
+コホモロジー圏は単位を持つとする。
+以下の加群は右 $A_\infty$ 加群であり、対象ごとの擬同型を
+逆転した導来加群圏で考える。
+表現可能加群を
+\[
+     Y_K(U)=\operatorname{hom}_{\mathcal F}(U,K)
+\]
+と書き、その厚い閉包、すなわち有限直和、shift、有限個の錐および
+直和因子で閉じた部分圏を $\Perf\mathcal F$ とする。
+射複体の有限性にはコホモロジー加群の射影性を含めない。
+
+記法を短くするため $M(U,V)=\operatorname{hom}_{\mathcal F}(U,V)$、
+$sM=M[1]$ と置く。bar の符号は、射を合成順に右から並べ、
+内部の射を懸垂したときの Koszul 符号を用いる。
+例えば長さ $s$ の語の次数は、射の次数の和から $s$ を引いたものである。
+
+$\mathcal B\subset\mathcal F$ を有限個の対象からなる充満部分圏とし、
+$K\in\mathcal F$ を固定する。
+右加群 $P_{\mathcal B,K}^{\le N}$ を
+\begin{equation}
+\label{arhms-gen-finite-bar}
+\begin{split}
+ P_{\mathcal B,K}^{\le N}(U)
+  =\bigoplus_{0\le s\le N}\ \bigoplus_{B_0,\ldots,B_s\in\mathcal B}
+  &M(B_s,K)\otimes_R sM(B_{s-1},B_s)\otimes_R\cdots\\[-2pt]
+  &\hspace{12mm}\cdots\otimes_R sM(B_0,B_1)\otimes_R M(U,B_0)
+\end{split}
+\end{equation}
+と定める。$s=0$ では内部の懸垂された因子はない。
+これは制限した米田加群と $\mathcal B$--$\mathcal F$ 双加群の
+通常の bar テンソル積の長さ $N$ 以下の部分である。
+全てのテンソル積と直和は通常のものであり、語長の完備化は行わない。
+
+微分は、内部の連続した射に $\mu^j$ を施す項と、左端又は右端の
+加群作用を施す項の和である。
+右加群の高次作用は右端の双加群作用によって定まる。
+非曲率性により、いずれの演算も内部語長を増やさない。
+従って式\eqref{arhms-gen-finite-bar}は右加群として閉じている。
+曲率を残したままこの有限切断を用いることはしない。
+
+積を取る augmentation を
+\[
+       \varepsilon:P_{\mathcal B,K}^{\le N}\longrightarrow Y_K
+\]
+と書く。その外部入力 $t$ 本の成分は、式\eqref{arhms-gen-finite-bar}の
+語に外部入力をつなぎ、$\mu^{s+t+2}$ を施すものである。
+懸垂を戻した際の次数は $-t$ となる。
+連続部分への積の全ての分配を足した式は $A_\infty$ 方程式なので、
+これは閉じた右加群射である。
+
+\begin{lemma}[有限 bar 加群の完全性]
+\label{arhms-gen-perfect}
+$P_{\mathcal B,K}^{\le N}$ は $\{Y_B:B\in\mathcal B\}$ の厚い閉包に入る。
+\end{lemma}
+\begin{proof}
+内部語長による有限濾過を取る。
+長さ $s$ の逐次商は
+\[
+   \bigoplus_{B_0,\ldots,B_s\in\mathcal B}
+   V_{B_0,\ldots,B_s;K}\otimes_R Y_{B_0},
+\]
+ただし
+\[
+ V_{B_0,\ldots,B_s;K}
+   =M(B_s,K)\otimes_R sM(B_{s-1},B_s)
+       \otimes_R\cdots\otimes_R sM(B_0,B_1)
+\]
+である。逐次商では語長を減らす全ての積が消え、
+$V$ 上のテンソル積微分と $Y_{B_0}$ の右加群作用だけが残る。
+有限個の有界有限射影複体のテンソル積であるから、$V$ は
+有界有限射影 $R$ 複体である。
+各有限射影加群は有限自由加群の直和因子であり、
+複体の各次数からの有限個の錐によって
+$V\otimes_RY_{B_0}$ を構成できる。
+従って全ての逐次商が所要の厚い閉包に入る。
+濾過は有限であり、次数付き右加群として分裂しているので、
+順次錐を取ることで $P_{\mathcal B,K}^{\le N}$ についても従う。
+この議論で $H^*V$ の自由性や K\"unneth 分解は使わない。
+\end{proof}
+
+\begin{lemma}[有限 bar による直和因子]
+\label{arhms-gen-retract}
+$c\in P_{\mathcal B,K}^{\le N}(K)^0$ を閉じた元とする。
+$\varepsilon_K^0(c)$ の類が
+$H^0M(K,K)$ で可逆なら、$Y_K$ は
+$P_{\mathcal B,K}^{\le N}$ の直和因子である。
+特に $K$ は $\mathcal B$ によって split-generate される。
+\end{lemma}
+\begin{proof}
+$P=P_{\mathcal B,K}^{\le N}$ と略記する。
+閉じた元 $c\in P(K)^0$ を加群演算の加群入力に置くことで
+右加群射
+\[
+       g_c:Y_K\longrightarrow P
+\]
+を得る。具体的には、$a:U\to K$ を $Y_K$ の入力とし、
+その前に外部入力を $t$ 本並べた成分を、$c$ に続けて
+$a$ とその $t$ 本を作用させる $P$ の加群演算とする。
+この成分は次数 $-t$ を持つ。懸垂した記法で加群方程式の
+加群入力を $c$ に固定すると、$dc=0$ によって残る式は
+ちょうど $g_c$ が閉じた加群射であるという式になる。
+この構成は加群の単位による bar 収縮を使わない。
+
+合成 $T=\varepsilon g_c:Y_K\to Y_K$ を考える。
+augmentation の加群射の式を、加群入力 $c$ と
+一つの射 $a:U\to K$ に適用すると、零次成分について
+\[
+        H^*(T_U^0)([a])
+           =[\varepsilon_K^0(c)]\circ[a]
+\]
+となる。実際、二項の作用との可換性からの差は
+$\varepsilon$ の外部入力一本の成分が与える境界であり、
+それ以外の項は $dc$ と $da$ を含む。
+ここで右辺の積はコホモロジー圏の合成であり、
+懸垂を戻す標準の符号を含めている。
+
+仮定より右辺は任意の $U$ と任意の次数で同型である。
+従って $T$ は対象ごとの擬同型であり、導来加群圏で逆を持つ。
+そこで
+\[
+       i=g_cT^{-1}:Y_K\longrightarrow P,
+       \qquad r=\varepsilon:P\longrightarrow Y_K
+\]
+と置けば $ri=1$ である。
+前補題により $P$ は $\mathcal B$ の厚い閉包に属し、
+直和因子を取れば結論を得る。
+特にこの証明は、一般の環上でコホモロジーだけから
+鎖ホモトピーを選べるという主張に依存しない。
+必要なのは最後に現れる対象ごとの擬同型を導来圏で逆転することだけである。
+\end{proof}
+
+\subsection{Cardy 恒等式からの相対生成}
+\label{arhms-gen-cardy}
+
+通常の Hochschild 鎖を $CC(\mathcal C)$ と書く。
+これは有限語の\emph{直和}であり、任意の一つの鎖に現れる対象と
+語長は有限である。有限射影な射複体により各 bar 項は $K$-flat なので、
+この模型のテンソル積を用いて導来 Hochschild 鎖を計算できる。
+以下では次数 $d$ の開閉写像を
+$\mathrm{OC}:CC(\mathcal C)[-d]\to Q$ と書く。
+従って $CC(\mathcal C)$ の次数 $-d$ の元は
+$CC(\mathcal C)[-d]$ の次数零の元である。
+
+\begin{theorem}[環上の相対生成判定]
+\label{arhms-gen-criterion}
+$\mathcal C\subset\mathcal F$ を充満部分圏とする。
+次の鎖レベルのデータを仮定する。
+\begin{enumerate}
+\item $R$ 複体 $Q$、閉じた元 $e\in Q^0$、および鎖写像
+\[
+  \mathrm{OC}:CC(\mathcal C)[-d]\to Q,
+  \qquad \mathrm{CO}_K^0:Q\to M(K,K)
+\]
+がある。全ての $K\in\mathcal F$ について
+$[\mathrm{CO}_K^0(e)]$ はコホモロジー圏で可逆である。
+\item 有限充満部分圏 $\mathcal B\subset\mathcal C$ ごとに、
+Cardy の鎖写像
+\[
+  T_K:CC(\mathcal B)[-d]
+       \longrightarrow P_{\mathcal B,K}^{<\infty}(K),
+  \qquad
+  P_{\mathcal B,K}^{<\infty}=\bigcup_NP_{\mathcal B,K}^{\le N}
+\]
+があり、ある単元 $\epsilon_K\in R^\times$ について
+\[
+    \varepsilon_K^0T_K
+       \simeq \epsilon_K\,\mathrm{CO}_K^0\mathrm{OC}
+\]
+である。右辺の $\mathrm{OC}$ は $\mathcal B$ への制限である。
+\item $[e]$ は $H^0(\mathrm{OC})$ の像に属する。
+\end{enumerate}
+このとき $\mathcal C$ は $\mathcal F$ を split-generate する。
+さらに、$[e]$ の一つの通常の Hochschild サイクル代表に現れる
+有限個の対象だけで $\mathcal F$ を split-generate する。
+\end{theorem}
+\begin{proof}
+$[e]$ の原像を表す閉じた元 $z\in CC(\mathcal C)[-d]^0$ を選び、
+それに現れる有限個の対象の充満部分圏を $\mathcal B$ とする。
+充満性により同じ $z$ は $CC(\mathcal B)[-d]$ のサイクルである。
+$K$ を固定すると、$T_K(z)$ は通常の直和の元なので、
+ある有限な $N=N(K,z)$ について
+\[
+             c_K=T_K(z)\in P_{\mathcal B,K}^{\le N}(K)^0
+\]
+となる。$T_K$ が鎖写像なので $c_K$ は閉じている。
+Cardy のホモトピーから
+\[
+ [\varepsilon_K^0(c_K)]
+   =\epsilon_K[\mathrm{CO}_K^0(e)]
+\]
+であり、これは可逆である。
+補題\ref{arhms-gen-retract}を各 $K$ に適用すればよい。
+$N$ を全対象に対して一様に取る必要はない。
+\end{proof}
+
+\begin{remark}
+\label{arhms-gen-invertible-unit}
+この定理は $\mathrm{CO}(e)$ が Hochschild コホモロジーの単位に
+等しいことを要求しない。各 $K$ の空語成分が可逆なら十分である。
+また $\mathrm{OC}(z)=a e$ がコホモロジーで成り立ち、
+$a\in R^\times$ なら、$z$ を $a^{-1}z$ に替えれば適用できる。
+従って両端の原始元の対によって $a$ の可逆性を得た後に、
+生成性を証明する順序を取れる。生成性を用いて単位を証明し、
+その単位を用いて生成性を証明する循環は生じない。
+\end{remark}
+
+\subsection{完備係数、局所化と新しい対象}
+\label{arhms-gen-base-change}
+
+相対 Fukaya 圏への適用では、まず完備分離な正の係数環 $R^+$ 上で
+曲率を許す圏と開閉写像、Cardy ホモトピーを構成する。
+正のイデアルに属する bounding cochain を挿入し、非曲率化した後に
+所定の単項式を逆転して $R$ へ移す。
+\cite[Lemmas~2.21--2.23, 2.27, Theorem~5.10]{SheridanBig25} の
+挿入と Cardy の構成はこの順序で用いる。
+Cardy ホモトピーは同文献の二つの区間の和であり、
+一方だけを取ると内部評価を照合する共通の端が残る。
+
+挿入前には曲率により語長が増えるので、
+補題\ref{arhms-gen-perfect}の有限切断をまだ用いない。
+各固定語への挿入和を正の濾過で収束させた後、
+非曲率化した圏の通常の直和の鎖を使う。
+Cardy の係数双加群射を $K$ の空語に評価すると、
+両側の米田因子を持つ $T_K$ が得られる。
+この写像は入力にない $\mathcal B$ の対象を追加せず、
+固定語からの分割の数は有限である。
+係数側の無限積からは指定された空語の成分を一つ取るだけであり、
+Hochschild コチェインの無限積と局所化を交換する必要はない。
+
+得られた直和因子の図式は導来加群圏内の図式なので、
+任意の係数変更に対する導来テンソル積で保たれる。
+これは既存の対象とその生成関係についての主張である。
+正の完備係数変更 $R^+\to S^+$ の後に新しい bounding cochain を許す場合は、
+新対象に対する $\mathrm{CO}_K^0$ と Cardy の式も
+$S^+$ 上で挿入してから局所化する。
+旧部分圏の同じサイクル $z$ が $[e]$ に写り、
+新対象についても空語成分が可逆なら、
+定理\ref{arhms-gen-criterion}をその新対象に適用できる。
+新対象の生成性は基底変換という語だけからは従わず、
+この Cardy 因子化によって従う。
+
+この節の結論は Floer 計数そのものの構成を代用しない。
+開閉写像、向き付き Cardy ホモトピー、正の挿入の収束および
+空語成分の可逆性が幾何側の入力である。
+その入力から相対環上の生成性を得る代数的な部分には、
+体の仮定、非平坦な基底変換におけるコホモロジーの交換、
+又は無限語長の鎖の有限化は使っていない。
+\par

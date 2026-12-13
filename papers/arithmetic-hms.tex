@@ -1,0 +1,264 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[margin=25mm]{geometry}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\newtheorem{example}[theorem]{例}
+\renewcommand{\proofname}{証明}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\HH}{HH}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\CT}{CT}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\fib}{fib}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\OC}{\mathrm{OC}}
+\newcommand{\CO}{\mathrm{CO}}
+\newcommand{\id}{\mathrm{id}}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\title{整数係数の K3 族に対する\\ホモロジー的ミラー対称性}
+\author{}
+\date{2026年12月13日\quad v0.1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+重み $(1,6,14,21)$ の Greene--Plesser 鏡対について、
+完備モノイド環の正の係数から定まる相対 Fukaya 圏と、
+その鏡の境界解消 K3 族の perfect 圏を比較する。
+全ての係数単項式を逆転した領域で、標数 $2,3$ を含む
+整数上の全圏 Morita 同値を構成する。
+既知の形式的な部分圏比較を出発点とし、
+原始 Hochschild 類の対から open--closed 単位の整係数の逆像を取り、
+有限 bar 分解によって体への特殊化を経ずに生成性を証明する。
+基本周期で正規化した Calabi--Yau 標構、
+任意の導来基底変換、および正の係数変更後に増える対象を扱う。
+同じ周期は形式 Brauer 群の整数上の乗法座標を与え、
+この領域の全正標数ファイバーは ordinary である。
+\end{abstract}
+
+\tableofcontents
+
+\section{序論}
+\label{sec:arhms-intro}
+
+係数を体に移す前のホモロジー的ミラー対称性では、
+部分圏の高次積の比較と、その部分圏による全体の生成を
+同じ整数係数環の上で成立させる必要がある。
+さらに Calabi--Yau 標構の倍率と、係数変更の後に許される
+bounding cochain を制御すると、圏の同値は幾何的な算術不変量の
+規格化にも情報を与える。
+本稿はこの問題を、$E_{12}$ 型の格子標識を持つ K3 鏡対について扱う。
+係数環に素数の逆元を加えず、演算の収束のための完備化と
+鏡を平滑にするための単項式の局所化を順に行う。
+
+\subsection{基底と対象}
+
+幾何データの具体的な定義は第\ref{sec:arhms-geometry}節に置く。
+$P$ は反射的単体の辺上の十三点であり、
+$\mathcal N\subset\mathbb R^P$ は指定した有効な amb-nice 錐である。
+$\operatorname{NE}=\mathcal N^\vee\cap\Z^P$ とし、
+非零単項式のイデアルを $\mathfrak m$ と書く。
+本稿の基底は
+\begin{equation}\label{eq:arhms-main-base}
+ A^+=\Z[[\operatorname{NE}]],\qquad
+ A=A^+\left[\left(\prod_{p\in P}r_p\right)^{-1}\right].
+\end{equation}
+$r_p$ は標準基底ベクトルに対応する単項式である。
+この $A$ は通常の可換環であり、$\mathfrak m A=A$ である。
+演算を $A^+$ 上で定義した後に $A$ へ移す。
+
+相対 Fukaya 圏には、固定した Liouville 領域内の compact exact
+graded spin brane と、
+$\mathfrak m$ に属する Maurer--Cartan 解を持つものを取る。
+曲率を零にしてから局所化した圏を $\mathcal F_A$ と書く。
+指定した鏡写像の下で
+$b_p=r_p\psi_p$、$\psi_p\equiv\pm1\bmod\mathfrak m$ とする。
+重み $(1,6,14,21)$ の $(w,x,y,z)$ に対する式
+\begin{equation}\label{eq:arhms-F-intro}
+ F=-wxyz+az^2+by^3+cx^7+
+ \sum_{j=0}^{6}g_jw^{42-6j}x^j+
+ dw^{28}y+ew^{14}y^2+hw^{21}z
+\end{equation}
+の十三係数に $b_p$ を入れ、境界だけを解消した族を $Y_A$ とする。
+その標識格子は $M=U\perp E_8(-1)$ である。
+追加の Greene--Plesser 商はこの例では自明である。
+
+\subsection{主結果}
+
+ここでの鏡写像と部分圏の関手は GHHPS
+\cite[Proposition~3.5, \S3.4]{GHHPS} の一つの選択を固定する。
+open--closed、closed--open と Cardy の鎖データには
+\cite{PSrelative,SheridanBig25,GSCyclic25} の同一の相対模型を用いる。
+必要な鎖恒等式とその係数変更の範囲は
+第\ref{sec:arhms-category}節で明記する。
+境界解消と十二対象の代数的比較には、
+整数上の標識付き圏の比較論文
+\cite[\S\S3--5]{E12Moduli}を用いる。
+これらの外部結果を整数生成性の証明の代用にはしない。
+
+\begin{theorem}[全素数を残す相対 HMS]\label{thm:arhms-main}
+上記の固定データに対し、$Y_A$ は滑らか固有な K3 族で、
+$\Spec A$ は全ての素数の上に点を持つ。
+指定された部分圏 $\mathcal L_A\subset\mathcal F_A$ は
+$\mathcal F_A$ を split-generate し、$A$ 線型 Morita 同値
+\[
+ \Phi:\Perf\mathcal F_A\xrightarrow{\sim}\Perf(Y_A)
+\]
+がある。
+比較で移した十二対象と矩形の次数零の矢は、
+幾何側の $M$ 標識に対応する。
+通常の open--closed 写像は
+\[
+ \OC:\HH_A(\mathcal F_A)[-2]\xrightarrow{\sim}QC^*(X;A)
+\]
+という擬同型である。
+この同値と標識は、任意の可換 $A$ 代数への導来基底変換に両立する。
+\end{theorem}
+
+十二標識は指定された lift の有限 twisted complex と直和因子として
+構成する。十二個の埋込み Lagrangian を別に与える主張ではない。
+また、基底変換した圏と、変更後に全ての正の Maurer--Cartan 解を
+新たに取る圏は区別する。後者についても
+第\ref{sec:arhms-basechange}節の完備性と正値性の条件の下で
+同じ生成対象が全体を生成する。
+
+基本周期を
+\begin{equation}\label{eq:arhms-period-intro}
+ J=-F(1,x,y,z)/(xyz)=1-L,\qquad
+ \tau=\CT_{x,y,z}J^{-1}
+     =\sum_{m\ge0}\CT_{x,y,z}L^m\in1+\mathfrak m
+\end{equation}
+とする。級数は局所化前に取る。
+$\Omega_W$ は代数的 residue、
+$\theta_W$ はこれに対応する proper/right Calabi--Yau 汎関数である。
+
+\begin{theorem}[周期と原始標構]\label{thm:arhms-frame}\label{thm:ams-framed-integral-hms}
+$\theta_A=\int_X\OC$ は原始的な proper/right cyclic lift を一意に持つ。
+Ganatra--Sheridan の接続比較
+\cite[Theorem~7.10]{GSCyclic25}を用いると、
+定理\ref{thm:arhms-main}の比較を整数上で一度正規化して
+\[
+ \widehat\Phi_*(\theta_A)=\tau^{-1}\theta_W
+\]
+とできる。
+対応する smooth/left 類は $\tau^{-1}\eta_W$ であり、
+Hodge 標構は $\Omega_W/\tau$ である。
+この類を値 $1$ に送る円周同変な周期汎関数がある。
+標構と分裂は非平坦な導来基底変換でも保たれる。
+\end{theorem}
+
+接続比較はこの定理の周期倍率の決定に用い、
+定理\ref{thm:arhms-main}の生成性には用いない。
+また、正規化に残る二つの符号の選択は整数上で行う。
+標数二で二を割る操作はない。
+指定した負巡回類の基底変換と、
+負巡回複体全体の無限積を基底変換と交換する主張は異なる。
+
+\begin{theorem}[算術的な帰結]\label{thm:arhms-arithmetic}
+$B_n=\CT J^{n-1}$ と置く。
+$Y_A$ の形式 Brauer 群の対数と、形式乗法群への同型を
+\[
+ \ell(t)=\sum_{n\ge1}B_n\frac{t^n}{n},\qquad
+ E(t)=\exp\bigl(\ell(t)/\tau\bigr)\in1+tA^+[[t]]
+\]
+で与えられる。
+単位元での $d\log E$ は $\Omega_W/\tau$ に対応する。
+各素数 $p$ について全ての幾何学的標数 $p$ ファイバーは ordinary であり、
+$\Omega_W$ に対する Hasse 係数は
+\[
+ \operatorname{Ha}_p=B_p=\tau^{1-p}\pmod p
+\]
+である。従って $\Omega_W/\tau$ に対する係数は $1$ となる。
+\end{theorem}
+
+これはこの Novikov 領域の幾何についての主張である。
+全二十一係数族の非 ordinary な高さ層は、本稿の基底には入らない。
+形式 Brauer 群の座標と Calabi--Yau 標構の一致が、
+本稿で全整数上の比較に付け加える算術的な規格化である。
+
+\input{sections/arithmetic-hms-literature}
+
+\subsection{論証の分担}
+
+幾何側の全標数での平滑性を示した後、
+既知の形式的比較から指定部分圏の perfect 圏を識別する。
+その Hochschild ホモロジーの両端の原始元を用いると、
+open--closed 写像の二つの係数の積は $\pm1$ となる。
+ここで正の標数零特殊化を使うのは係数の恒等式の検出だけである。
+生成性は基底環そのものの上の有限 bar 分解で証明する。
+最後に周期と形式群の整数性を比較する。
+補助的な算術情報として、十二標識による階数十二の
+円周同変な原始射影も構成する。
+
+\section{鏡の幾何と全標数の平滑性}
+\label{sec:arhms-geometry}
+\input{sections/arithmetic-hms-geometry}
+
+\section{相対圏と既知の部分圏比較}
+\label{sec:arhms-category}
+\input{sections/arithmetic-hms-category}
+
+\section{係数環上の生成判定}
+\label{sec:arhms-generation}
+\input{sections/arithmetic-hms-generation}
+
+\section{全圏比較と open--closed の原始性}
+\label{sec:arhms-full}
+\input{sections/arithmetic-hms-full}
+
+\section{周期による Calabi--Yau 標構の正規化}
+\label{sec:arhms-period}
+\input{sections/arithmetic-hms-period}
+
+\section{基底変換と新たな Maurer--Cartan 解}
+\label{sec:arhms-basechange}
+\input{sections/arithmetic-hms-basechange}
+
+\section{形式 Brauer 群と原始射影}
+\label{sec:arhms-arithmetic}
+\input{sections/arithmetic-hms-arithmetic}
+
+\section{比較の範囲と残る問題}
+\label{sec:arhms-scope}
+
+主定理の A 側は、補集合の固定 Liouville 領域内で完全な brane を
+正の係数で変形した相対圏である。
+単項式を逆転した後の任意の環には新たなエネルギー濾過を指定していない。
+従って任意の絶対 Fukaya 圏の同値や、非完全な全 Lagrangian の生成性は
+別の問題として残る。
+また、一つの鏡写像と幾何データからの基底変換は整合するが、
+独立に選んだ全ての継続写像について同じ自然性を主張しない。
+
+積単項式 $wxyz=0$ の形式中心は、局所化した基底にはない。
+一般 Weierstrass 形への座標同型には三頂点係数の逆転が必要であり、
+この中心を $E_{12}$ の準斉次特異点と同一視できない。
+全素数を残すことと全ての高さの K3 を扱うことも異なる。
+本稿の形式群は全域で乗法型である。
+全係数族の高さ層を Fukaya 側で直接記述するには、
+別の幾何学的領域または変形問題が必要になる。
+
+原始射影は円周作用付き Hochschild 複体で定まる。
+これに対して、原始階数十二の整結晶と cyclotomic Frobenius の比較、
+周期と保型 Fourier 展開の同定、特異中心を含む延長には追加の構成が必要である。
+形式 Brauer 群の比較だけからこれらを推論することはしない。
+
+\input{sections/arithmetic-hms-bibliography}
+\end{document}

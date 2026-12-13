@@ -1,0 +1,207 @@
+% !TeX root = ../arithmetic-hms.tex
+\subsection{単体、相対対と係数錐}
+
+三次元格子 $N_\Delta=\Z^3$ で
+\[
+ \Delta=\operatorname{conv}\{(-6,-14,-21),(1,0,0),(0,1,0),(0,0,1)\}
+\]
+とする。次の整対称行列は行列式一であり、
+$\Delta$ をその極双対へ送る。
+\[
+ T=\begin{pmatrix}6&-1&-1\\-1&2&-1\\-1&-1&1\end{pmatrix}.
+\]
+頂点を順に $A_0,B_0,C_0,D_0$ と書く。
+$P$ は四頂点と辺 $A_0B_0,A_0C_0,A_0D_0$ 上の
+それぞれ六、二、一個の内点からなる。
+係数と点の対応は
+\[
+\begin{array}{c|c}
+c&(1,0,0)\\ b&(0,1,0)\\ a&(0,0,1)\\
+g_j&(-6+j,-14+2j,-21+3j)\quad(0\le j\le6)\\
+d&(-4,-9,-14)\\ e&(-2,-4,-7)\\ h&(-3,-7,-10)
+\end{array}
+\]
+である。
+
+本稿ではこの単体に付随する一つの MPCS 細分と、
+その複素 K3 超曲面 $X$、境界因子 $D_X$ を固定する
+\cite[\S\S1.3,2.3]{SSgp}。
+辺の双対辺は原始的であり、境界成分を分割する補正項はない。
+従って相対因子の添字は $P$ である。
+具体的には、係数の順を $(a,b,c,g_0,\ldots,g_6,d,e,h)$ として
+\begin{equation}\label{eq:arhms-height}
+ \lambda=(11,7,11,8,2,1,1,2,4,7,6,6,9)
+\end{equation}
+を細分の高さに取れる。
+支持三角形は二十二個であり、原点と張る錐の正規化体積は
+$1,2,3$、個数はそれぞれ $8,8,6$ である。
+これらは三点の支持平面を解き、残りの十点の厳密不等式と
+facet の被覆を有理数演算で調べる有限証明書で確認できる。
+再現コードは \texttt{verify\_e12\_novikov.py} と
+\texttt{verify\_e12\_triangulation.py} である。
+
+全次元の有効な有理多面体的 amb-nice 錐 $\mathcal N$ を
+\cite[Lemma~2.1, \S2.3]{SSgp} の構成で取り、
+$\lambda\in\operatorname{Int}\mathcal N$ とする。
+この条件は相対圏の構成と全素数での平滑性の双方に使う。
+必要な組合せ的帰結を述べておく。
+元の六辺を全ての格子点で分けた隣接二点の組を $B$ とし、
+\begin{equation}\label{eq:arhms-pair-support}
+ \mathcal H=\left\{h\in\mathbb R_{>0}^P:
+ \begin{array}{l}
+ \text{各 }B\text{ に対し }\ell_B\in N_\Delta^\vee\otimes\mathbb R
+ \text{ があり、}\\
+ \ell_B(p)=h_p\ (p\in B),\quad \ell_B(p)<h_p\ (p\notin B)
+ \end{array}\right\}
+\end{equation}
+と定める。
+
+\begin{lemma}\label{lem:arhms-support}
+$\operatorname{Int}\mathcal N\subset\mathcal H$ である。
+$\mathcal H$ は凸な開錐であり、$\lambda$ を含む。
+\end{lemma}
+\begin{proof}
+細分の隣接二点は二つの境界三角形に共通する。
+両方の支持形式の平均がその二点だけで等号となるので、
+$\lambda\in\mathcal H$ である。凸性は支持形式も足すことから従う。
+二点は線型独立なので、その二点での等式を保って微小変更でき、
+開性も従う。
+
+一般に、隣接二点 $B$ の錐の軌道は $X$ に会う。
+双対辺の二つの端の指標がこの軌道上に残るためである。
+amb-nice 条件
+\cite[Definition~3.39]{SheridanVersality}によれば、
+$\mathcal N$ の各元は、絶対 ambient 類を変えずに、
+$B$ 上で零となる有効な元で表せる。
+同じ絶対類を持つ係数ベクトルの差は、
+トーラスの指標の実線型結合の各 ray での位数である。
+これはトーラスと境界の相対コホモロジー完全列、
+またはトーリック因子の完全列から従う。
+
+$h\in\operatorname{Int}\mathcal N$ について
+$h-\epsilon\mathbf1_{P\setminus B}\in\mathcal N$ と取る。
+これを $B$ 上で零となる有効な代表へ替えた差の線型形式は、
+$B$ 上では $h$ と一致し、それ以外では $h$ より真に小さい。
+これが求める $\ell_B$ である。
+\end{proof}
+
+係数環 \eqref{eq:arhms-main-base} は、
+有限生成の強凸な格子点モノイドの単項式イデアルでの完備化である。
+従って $A^+$ と $A$ は Noether 環である。
+係数級数の展開は一意であり、$\Z$ 捩れを持たない。
+$\mathbf1=(1,\ldots,1)$ は $\mathcal N^\vee$ の内点なので、
+任意の $v\in\operatorname{NE}$ に対して、
+十分大きい $n$ で $n\mathbf1-v\in\operatorname{NE}$ となる。
+従って $A$ では全ての単項式 $r^v$ が可逆である。
+
+\input{sections/ams-gp-bridge}
+
+\subsection{境界解消で用いる代数的入力}
+
+以下では $Z$ を $F=0$ の重み付き射影 coarse scheme、
+$\mathcal Z$ を対応する quotient stack とする。
+$a,b,c$ を可逆にした後、前補題の一般 Weierstrass 表示を用いる。
+境界解消 $\rho:Y\to Z$ は $w=0$ の三本の腕だけを解消する。
+内部に特異点がある係数でも、この操作と係数変更は定義される。
+
+\begin{theorem}[境界と perfect 圏の比較]\label{thm:arhms-B-input}
+\label{prop:ams-boundary-primitive-dualizing}
+この族について次が成り立つ。
+\begin{enumerate}
+\item 境界は整数上の $A_1,A_2,A_6$ 型の巡回商の模型であり、
+明示的なトーリック解消と tilting 束により
+$\Perf(\mathcal Z)\simeq\Perf(Y)$ である。
+比較は係数変更と両立する。
+\item 原点の剰余加群の次数付き安定化 $K_j$ の全内部 twist が張る
+perfect 部分圏は、相対 window を通じて $\Perf(Y)$ と同値である。
+この圏は十二対象 $S_{ij}$、$1\le i\le6$, $1\le j\le2$ で厚く生成される。
+その次数零の代数は可換矩形の道代数 $B$、
+次数二の部分は $B^\vee$ であり、他のコホモロジーは零である。
+\item $R\rho_*\mathcal O_Y=\mathcal O_Z$ であり、この比較は
+任意の係数加群との導来 tensor 後にも成り立つ。
+residue は相対 dualizing sheaf を生成し、
+$H^2(Y,\mathcal O_Y)$ に trace 一の双対基底 $\xi_Y$ を指定する。
+\item $w=1$ 上に幾何学的特異点がなければ $Y$ は K3 族である。
+境界の格子標識は $M=U\perp E_8(-1)$ で、
+比較論文の $H_{30}$ が豊富である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+ここは整数上の代数的比較 \cite[\S\S3--4, \S5]{E12Moduli}の入力である。
+適用する範囲を確認する。
+同論文は一般 Weierstrass 式の全二十一係数を許すので、
+上記の十係数の代入はその基底変換である。
+境界の局所不変式環は $UV=W^n$、$n=2,3,7$ であり、
+局所関手は整数指数の単項式と有限直和の線束からなる。
+従って群の位数を逆転する条件はない。
+内部の特異点を追加解消する操作も含まない。
+
+相対 window の生成対象は剰余加群の有限単項式濾過から作る。
+逆にその全 twist は十二対象の切断加群の有限完全列から得る。
+このため任意基底上の全ての coherent matrix factorization の
+生成性を暗に仮定していない。
+第三項の比較は同論文の dualizing 類を含む境界解消の比較である。
+アフィン被覆上では基底上平坦な有界複体で計算でき、
+任意の係数加群への拡張も同じ比較から得られる。
+最後の項は境界曲線と極の濾過による格子標識・豊富性の結果を適用する。
+本稿の全標数での平滑性は次に独立に示す。
+\end{proof}
+
+\begin{lemma}[斉次成分と dualizing 類の平坦性]
+\label{lem:ams-tate-cech-sign}
+十三係数を独立に取った整数多項式環 $D$ 上で、
+$D[w,x,y,z]/(F)$ の各斉次成分は有限射影である。
+標準被覆の連結写像で $[(wxyz)^{-1}]$ に移る
+$H^2(Z,\mathcal O_Z)$ の元は、解消後の $\xi_Y$ に一致する。
+\end{lemma}
+\begin{proof}
+$F$ の積単項式の係数は $-1$ なので、
+任意の剰余体上で $F$ 倍写像は斉次成分ごとに単射である。
+従って有限自由加群間のこの写像の最大 minor は単位イデアルを生成し、
+余核は有限射影である。
+重み付き射影空間では
+$H^3(\mathcal O(-42))=D[(wxyz)^{-1}]$、
+$H^{>0}(\mathcal O)=0$ を標準四開集合の複体で計算できる。
+連結写像はこの生成元を $H^2(\mathcal O_Z)$ の生成元へ送る。
+解消後の規格化は定理\ref{thm:arhms-B-input}(3)による。
+\end{proof}
+
+\input{sections/arithmetic-hms-smooth}
+
+\subsection{正の多変数特殊化}
+
+$\lambda^{(1)},\ldots,\lambda^{(r)}\in\operatorname{Int}\mathcal N\cap\Z^P$
+を取ると、
+\begin{equation}\label{eq:arhms-rays}
+ A^+\longrightarrow R^+=\Z[[q_1,\ldots,q_r]],\qquad
+ r^v\longmapsto\prod_i q_i^{\langle\lambda^{(i)},v\rangle}
+\end{equation}
+は連続である。非零 $v$ の各指数は正であり、
+高さの有界な部分には有限個の格子点しかない。
+全単項式を逆転すると
+$A\to R=R^+[(q_1\cdots q_r)^{-1}]$ を得る。
+各係数単元 $\psi_p$ の像も単元である。
+一変数では $R=\Z((q))$ となる。
+多変数では支持が $\mathbb N^r$ の一つの平行移動に含まれる級数を扱い、
+反復 Laurent 級数環と同一視しない。
+
+この設定での鏡は $Y_R$ である。
+従って定理\ref{thm:arhms-main}は一変数の特殊な曲線だけに限られない。
+実際、$(G_0,\ldots,G_6,D_0,E_0,H_0)$ の
+$\lambda$ に関する次数は
+\[
+ (403,339,280,222,165,109,54,267,133,201)
+\]
+である。
+最後の十係数方向の単位ベクトルを $f_0,\ldots,f_9$ とすると、
+$N\gg0$ に対して
+\[
+ \lambda,\quad N\lambda-170f_0-143f_1,\quad
+ N\lambda+f_2,\ldots,N\lambda+f_9
+\]
+を全て同じ開錐の中に取れる。
+十閉単項式の指数行列は、
+$403(-143)-339(-170)=1$ により行列式 $\pm1$ を持つ。
+鏡写像の単元補正後も対数微分の行列式は定数項 $\pm1$ である。
+従って十の独立方向を標数二、三でも失わずに扱える。
+\par

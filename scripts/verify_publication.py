@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Check the three current TeX roots and their final latexmk outputs.
+"""Check the current TeX roots and their final latexmk outputs.
 
-Run from the repository root after building all three documents. Only the
-standard library is needed. This checks editorial consistency, not proofs.
+Run from the repository root after building the selected documents. With no
+arguments, check all four roots and the ownership of all section files. Only
+the standard library is needed. This checks editorial consistency, not proofs.
 """
 from collections import Counter
 from pathlib import Path
 import re
+import sys
 
 PAPERS = Path("papers")
-ROOTS = ("e12-arithmetic", "e12-research-volume", "mirror-map-integrality")
+ROOTS = ("e12-arithmetic", "e12-research-volume", "mirror-map-integrality",
+         "arithmetic-hms")
 INPUT = re.compile(r"\\input\{(sections/[^}]+)\}")
 VOLUME = re.compile(r"\\ifdefined\\ResearchVolume\n(.*?)\\fi\n", re.S)
 
@@ -20,20 +23,22 @@ def require(ok, message):
 
 
 def expanded_source(name):
-    source = (PAPERS / (name + ".tex")).read_text()
     inputs = set()
 
-    def expand(match):
-        path = PAPERS / (match[1] + ".tex")
-        inputs.add(path)
-        return path.read_text()
+    def read(path, stack):
+        require(path not in stack, (name, "cyclic input", path))
+        def expand(match):
+            child = PAPERS / (match[1] + ".tex")
+            inputs.add(child)
+            return read(child, stack + (path,))
+        return INPUT.sub(expand, path.read_text())
 
-    source = INPUT.sub(expand, source)
+    source = read(PAPERS / (name + ".tex"), ())
     # Current shared sections have a single level of these conditionals.
     side = 0 if name == "e12-research-volume" else 2
     source = VOLUME.sub(lambda m: m[1].partition("\\else\n")[side], source)
     require(r"\ifdefined\ResearchVolume" not in source, "Unparsed conditional")
-    require(not INPUT.search(source), "Nested input requires review")
+    require(not INPUT.search(source), "Unexpanded input")
     return source, inputs
 
 
@@ -71,7 +76,12 @@ def check(name):
 
 
 def main():
-    roots = {name: check(name) for name in ROOTS}
+    selected = tuple(sys.argv[1:]) or ROOTS
+    require(set(selected) <= set(ROOTS), ("Unknown root", selected))
+    for name in selected:
+        check(name)
+    # Source ownership is inexpensive and is checked even for a partial build.
+    roots = {name: expanded_source(name)[1] for name in ROOTS}
     sections = set((PAPERS / "sections").glob("*.tex"))
     require(set.union(*roots.values()) == sections, "Unaccounted section files")
     for path in sorted(sections):

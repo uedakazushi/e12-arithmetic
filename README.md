@@ -1,6 +1,6 @@
 # E12の標識付き圏・K3モジュライと算術的鏡映対称性
 
-2026-12-13 / v0.63
+2026-12-13 / v0.64
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
@@ -12,9 +12,22 @@
 
 * [依存表](00_research_plan.md#公表主定理からの依存表) と [証明・先行研究の監査](01_research_notes.md#公表主稿の証明と先行研究) に主張の条件、既知の比較、未実施の確認を記した。Lekili–Ueda の標数零での大域的同定と Hashimoto–Ueda の複素数上の実現・同型の記述を踏まえ、全整数上の対象の分類、全ての標識付き同値の復元と降下を扱う。
 * [総合研究稿](papers/e12-research-volume.tex) は整数 HMS、算術、保型形式、不変式を含む既存の有効な成果と証明を保持する。共通の証明は同一の節ファイルから読み込む。本 README の以下の研究記録は特記しない限り総合研究稿の番号を使う。主稿の定理9.3 は総合研究稿の定理3.428 に対応する。
-* [三稿の再現手順](CODEX.md#再開時の確認と短い検算) と [照合スクリプト](scripts/verify_publication.py) を参照。LuaLaTeX・latexmk で主稿を単独で組版できる。独立した外部査読と形式証明は未実施である。
+* [四稿の再現手順](CODEX.md#再開時の確認と短い検算) と [照合スクリプト](scripts/verify_publication.py) を参照。LuaLaTeX・latexmk で各稿を単独で組版できる。独立した外部査読と形式証明は未実施である。
 
-**当面の優先順位。** この一編の公表判断で区切る。長期計画 A–G と残る計算資産を保持し、拡張研究は自動再開しない。整数 HMS は [外部二辺の限定監査](01_research_notes.md#整数-hms-公表前点検-外部二辺の比較) で区切った。主稿はこの解析を用いない。
+## Arithmetic HMS の公表用別稿
+
+ユーザーが選択した次の論文は [整数係数の K3 族に対するホモロジー的ミラー対称性](papers/arithmetic-hms.tex)（v0.1）である。最初のモジュライ主稿を保ち、その境界解消・window 比較を明示的な入力として、固定した相対対・錐・鏡写像に対する全圏の族同値を扱う。公開研究草稿であり、未投稿。
+
+中心結果は $A^+=\mathbf Z[[\mathrm{NE}]]$ と全係数単項式の局所化 $A$ 上の $\operatorname{Perf}\mathcal F_A\simeq\operatorname{Perf}(Y_A)$ である。全ての素数の上に点を持ち、標数2・3を含む。GHHPS の整数部分圏比較から、原始 Hochschild 対で OC 単位の整数上の逆像を取り、有限 bar 複体により全相対圏を生成する。
+
+- [平滑性](papers/sections/arithmetic-hms-smooth.tex) は任意階数の付値と積の項の微分から直接示す。保型判別式や、その開集合との一致はこの別稿の依存に含めない。
+- [一般環上の生成定理](papers/sections/arithmetic-hms-generation.tex) と [基底変更](papers/sections/arithmetic-hms-basechange.tex) は、任意の導来係数変更と、正の完備環で新たな bounding cochain を許す場合を区別する。
+- [周期と CY 類](papers/sections/arithmetic-hms-period.tex) では、left/right の対応を整数対角の Koszul 双対性から証明する。$\Omega_W/\tau$ という倍率の決定には GS Theorem 7.10 の接続比較を外部入力として使う。
+- [算術的帰結](papers/sections/arithmetic-hms-arithmetic.tex) は、周期で規格化した形式 Brauer 群の整乗法座標、全正標数ファイバーの ordinary 性、十二標識からの円周同変な原始因子である。全整数の Hodge 実現や混標数 cyclotomic Frobenius の比較を主張しない。
+
+数学的な重点監査と主要四検算を行った範囲は [研究ノート](01_research_notes.md) に記す。通常の Floer 理論の全解析を独立に再証明したものではない。[先行研究との比較](papers/sections/arithmetic-hms-literature.tex) は LP、SS、GHHPS、Hacking–Keating、Sheridan、Ganatra–Sheridan の適用範囲を区別する。標数7の体上 HMS は GHHPS の既知の範囲に入る。
+
+**現在の優先順位。** 別稿の主張と証明を著者が確認できる形に仕上げる。モジュライ主稿の公表判断と長期計画 A–G は保持する。別稿に不要な追加探索は自動再開しない。
 
 ## 独立短稿と先行性
 
@@ -38,7 +51,7 @@
 
 対象は補集合で完全なコンパクトbraneを使う相対模型で、十二対象と矢をperfect包絡内に構成する。抽象的な番号のみを共有する別の被覆との比較、任意の継続でのtrace保存、形式中心への延長、負巡回 OC の接続入力の独立検証と混標数基底の cyclotomic Frobenius の比較は残る。解析的入力を含む公表前の証明監査と先行性調査も継続する。
 
-第三目標は全素数における算術的Hodge鏡映対称性、第四目標は整保型形式論の圏論的・シンプレクティックな構成。ユーザー指定の課題 A–G は [研究方針](00_research_plan.md) を正本とする。A: 既存定理の監査・公表、B: 整数cyclic homologyとGauss–Manin接続、C: 原始階数12のHodge実現、D: 全素数のHasse不変量・形式Brauer群、E: TC^-・TPとFrobenius、F: Fukaya側の整数周期と保型Fourier展開、G: Borcherds積・special cyclesの圏論的説明。A・B優先、C・D・Fの独立部分を並行。公表前の研究草稿。個々の到達点と未証明箇所は以下の通り。
+第三目標は全素数における算術的Hodge鏡映対称性、第四目標は整保型形式論の圏論的・シンプレクティックな構成。ユーザー指定の課題 A–G は [研究方針](00_research_plan.md) を正本とする。A: 既存定理の監査・公表、B: 整数cyclic homologyとGauss–Manin接続、C: 原始階数12のHodge実現、D: 全素数のHasse不変量・形式Brauer群、E: TC^-・TPとFrobenius、F: Fukaya側の整数周期と保型Fourier展開、G: Borcherds積・special cyclesの圏論的説明。これらは長期計画であり、現在の別稿に必要な範囲を除いて追加探索は保留する。個々の到達点と未証明箇所は以下の通り。
 
 - **捻りの積による算術計算**。[定理3.827](papers/sections/ams-koszul-moments.tex) の四項積と CY trace、[三開集合の整数座標](papers/sections/ams-koszul-units.tex)、[有限長 Witt 加法](papers/sections/ams-koszul-witt.tex) で高さ係数を計算する。
 - **自己同値と因子**。[§§3.330–334](papers/sections/ams-ten-global.tex) で十標識の自己同値空間と二つのツイストによる自由群の延長を扱う。
@@ -145,6 +158,7 @@ bash scripts/setup_codex.sh --check
 .venv/bin/python scripts/verify_e12_marked_reconstruction.py
 latexmk -norc -r .latexmkrc papers/e12-arithmetic.tex
 latexmk -norc -r .latexmkrc papers/e12-research-volume.tex papers/mirror-map-integrality.tex
+latexmk -norc -r .latexmkrc papers/arithmetic-hms.tex
 .venv/bin/python scripts/verify_publication.py
 ```
 

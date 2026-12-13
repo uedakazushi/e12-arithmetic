@@ -1,0 +1,264 @@
+% !TeX root = ../arithmetic-hms.tex
+\subsection{二つの Calabi--Yau 構造}
+
+\begin{lemma}\label{lem:arhms-CY-lift}
+$\Omega_W\in H^{-2}\HH_A(\Perf Y_A)$ は
+smooth/left negative-cyclic 類 $\eta_W$ へ一意に持ち上がる。
+対応する Serre 汎関数 $\theta_W$ にも proper/right cyclic lift が一意にある。
+定理\ref{thm:arhms-main}の下で
+$\theta_A=\int_X\OC$ は $\nu\theta_W$ に対応し、
+原始的かつ非退化である。
+\end{lemma}
+\begin{proof}
+$\pi:Y_A\to\Spec A$、$\mathcal C=\Perf(Y_A)$、
+$C=\HH_A(\mathcal C)$ と置く。
+補題\ref{lem:arhms-HH-edges}の perfect 性に加え、
+同じ対角の Koszul 濾過を各幾何学的ファイバーに適用すると、
+$R\pi_*\Omega^q[q]$ の次数は $[-q,2-q]$ にある。
+従って $C$ の Tor 振幅は $[-2,2]$ であり、
+完全双対 $C^\vee=R\Hom_A(C,A)$ も同じ Tor 振幅を持つ。
+
+\paragraph{通常の類と双加群の対応.}
+対角の局所正則列の順序を
+$(x_1\otimes1-1\otimes x_1,x_2\otimes1-1\otimes x_2)$
+とし、その Koszul 生成元を $(e_1,e_2)$ とする。
+bar への比較では
+\[
+ e_1\wedge e_2\longmapsto1[x_1|x_2]-1[x_2|x_1]
+\]
+と取る。したがって $\Omega_W=f\,dx_1\wedge dx_2$ の局所代表は
+この右辺の $f$ 倍である。Koszul 双対の最高次数の生成元を
+$e_1\wedge e_2$ に値 $1$ を取るものに固定すると、
+この類は $\omega^{-1}\to\mathcal O$ の写像
+\[
+      \partial_{x_1}\wedge\partial_{x_2}\longmapsto f
+\]
+を与える。この計算は二で割る交代化を用いない。
+座標変更における行列式とその逆が相殺するので大域化できる。
+
+実際、対角 Koszul 双対性と相対 Serre 双対性により、
+恒等、逆双対化、Serre の双加群は核としてそれぞれ
+\[
+ \mathcal C_\Delta\leftrightarrow\Delta_*\mathcal O,
+ \qquad
+ \mathcal C^!\leftrightarrow\Delta_*\omega^{-1}[-2],
+ \qquad
+ \mathcal C^*\leftrightarrow\Delta_*\omega[2]
+\]
+で表される。ここで $\mathcal C^*$ は proper な双加群双対であり、
+$C^\vee$ という Hochschild 複体の双対とは区別する。
+上の局所計算は、$\Omega_W$ に対応する smooth/left の写像が
+\[
+       \varphi_{\Omega_W}:\mathcal C^!
+                   \xrightarrow{\sim}\mathcal C_\Delta[-2]
+\]
+であることを示す。
+この写像に Serre 双加群を tensor し、評価
+$\mathcal C^!\otimes_{\mathcal C}^{\mathbf L}\mathcal C^*
+\simeq\mathcal C_\Delta$ を使うと、
+\[
+       \mathcal C_\Delta\longrightarrow\mathcal C^*[-2]
+\]
+を得る。核の上ではこれは
+$\mathcal O\xrightarrow{\Omega_W}\omega$ である。
+従って対応する汎関数は
+\[
+ \theta_W(a)=\operatorname{Tr}_{Y_A/A}
+       \bigl(\Omega_W\,\operatorname{str}(a)\bigr),
+       \qquad a\in\operatorname{Ext}^2(E,E),
+\]
+という Serre trace である。
+shift した対象では $\operatorname{str}$ の通常の符号を用い、
+全体の符号は
+$\operatorname{Tr}_{Y_A/A}(\Omega_W\xi_Y)=1$ で固定する。
+ここで双加群に付く shift は $-2,2$ であり、
+この評価にはそれらの交換による奇数次の符号は現れない。
+特に $\Omega_W$ を単元 $c$ 倍すると、
+left 写像と right 汎関数はともに $c$ 倍される。
+両者の非退化性は、$\Omega_W$ が $\omega$ を生成することから従う。
+
+\paragraph{円周同変な持上げ.}
+$|u|=2$ とする。
+left 類の $u^j$ の係数の次数は $-2-2j$ であり、
+$j\ge1$ の持上げの障害と曖昧さは下端より小さい
+Hochschild 次数にある。よって全て消える。
+有限の $u$ 進商を順に持ち上げ、その導来逆極限を取ると
+一意な negative-cyclic 類 $\eta_W$ を得る。
+right 汎関数は、反傾的な円周作用を持つ $C^\vee$ の
+次数 $-2$ の類として同じ議論により一意に持ち上がる。
+これは $C$ の円周ホモトピー軌道から $A[-2]$ への汎関数である。
+通常の類の対応と倍率は上で計算した通りであり、
+持上げの一意性により円周同変な類でも変わらない。
+
+最後に $H^2C=A\xi_Y$ への評価から、
+移した $\int_X\OC$ は $\nu\theta_W$ である。
+次数二より上のコホモロジーがないので、
+$C\to A[-2]$ の射の同値類はこの端での値で決まる。
+命題\ref{prop:arhms-unit}の $\nu$ は単元であるから、
+その trace は完全な対を与え、値のイデアルは単位イデアルである。
+\end{proof}
+
+ここで right 類は円周ホモトピー軌道からの汎関数、
+left 類は円周ホモトピー固定点に属する類である。
+strict cyclic な最小 $A_\infty$ 模型を選ぶこととは区別する。
+また、持上げとその分裂を先に構成して基底変換するのであり、
+非平坦な tensor と全てのホモトピー固定点の交換を仮定しない。
+
+\subsection{順序付き定数項汎関数}
+
+\begin{proposition}\label{prop:arhms-period-summand}
+円周作用と両立する射
+\[
+ P_A:\HH_A(\Perf Y_A)\longrightarrow A[2]
+\]
+があり、$P_A(\Omega_W)=-\tau$ である。
+従って $\tau^{-1}\eta_W$ と $-P_A$ は
+自明な円周作用を持つ $A[2]$ の直和因子を与える。
+\end{proposition}
+\begin{proof}
+\[
+ \mathcal T^+=\varprojlim_n(A^+/\mathfrak m^n)[x^{\pm1},y^{\pm1}],
+ \qquad \mathcal T=\mathcal T^+\otimes_{A^+}A
+\]
+とする。Noether 環上の Laurent 多項式環のイデアル進完備化なので
+$\mathcal T^+$ は $A^+$ 上平坦である。
+$f=F(1,x,y,z)$ と置くと $f_z\equiv-xy\bmod\mathfrak m$ である。
+従って $f(x,y,Z)=0$、$Z\equiv0\bmod\mathfrak m$ を
+$\mathcal T^+$ の中で逐次一意に解ける。
+$w=1$ 上では境界解消は恒等なので、
+$z=Z$ は $\Spec\mathcal T\to Y_A$ を定める。
+
+引戻しの後、通常の正規化 Hochschild 鎖の長さ二に
+\begin{equation}\label{eq:arhms-ordered-period}
+ P_{xy}(a_0[a_1|a_2])
+ =\CT_{x,y}\bigl(a_0D_x(a_1)D_y(a_2)\bigr),\qquad
+ D_x=x\partial_x,\quad D_y=y\partial_y
+\end{equation}
+を施し、他の長さでは零とする。
+各有限係数商で定数項を取り、その後で逆極限と局所化を行う。
+Leibniz 則から $P_{xy}b=0$ であり、
+\[
+ P_{xy}B(a_0[a_1])
+ =\CT_{x,y}\bigl(D_x(a_0D_y a_1)-D_y(a_0D_x a_1)\bigr)=0
+\]
+である。よって mixed 複体の射を得る。
+正規化複体も導来鎖を計算する。
+実際、定数項抽出が $\mathcal T$ の中の $A$ を分裂させるので
+$\mathcal T/A$ も $A$ 上平坦である。
+
+Koszul 代表 $1[x|y]-1[y|x]$ に
+\eqref{eq:arhms-ordered-period}を適用すると、
+$\Omega_W=dx\wedge dy/f_z(x,y,Z)$ の値は
+$\CT_{x,y}(xy/f_z(x,y,Z))$ となる。
+$f=(z-Z)U(z)$、$U\equiv-xy\bmod\mathfrak m$ と書くと、
+正の係数に関する形式的展開で
+\[
+ [z^{-1}]\,f^{-1}=U(Z)^{-1}=f_z(x,y,Z)^{-1}
+\]
+である。従って
+\[
+ P_A(\Omega_W)
+ =\CT_{x,y,z}\frac{xyz}{f}
+ =-\CT_{x,y,z}(1-L)^{-1}=-\tau .
+\]
+各有限精度では有限和の計算であり、収束領域の選択を隠していない。
+$\tau$ は $1+\mathfrak m$ の元である。
+最後に補題\ref{lem:arhms-CY-lift}の類と合成する。
+自明な円周対象 $A[2]$ の次数零自己射は係数で決まるので、
+合成は恒等射である。ホモトピー固定点を取れば
+負巡回複体にもこの分裂を得る。
+\end{proof}
+
+\subsection{trace の倍率の決定}
+
+\begin{lemma}\label{lem:arhms-horizontal-period}
+正の特殊化 $A\to\C((T))=Q$ の後、
+$P_A$ が誘導する負巡回汎関数 $P$ は
+$D=T\partial_T$ について
+\[
+ P(u\nabla_D^{\mathrm{GGM}}s)=uD\,P(s)
+\]
+を満たす。
+\end{lemma}
+\begin{proof}
+形式トーラス $\mathcal T$ の射複体には各係数を $D$ で微分する接続を取る。
+$D$ は積の導分なので、Getzler 接続の高次積の微分項は零となる。
+$D,D_x,D_y$ と定数項抽出は可換するから、表示式が成立する。
+
+この接続の選択を、幾何側からの引戻しに用いた接続と比較する必要がある。
+射複体の接続 $\widetilde\nabla$ に対し
+$\dot\mu=\widetilde\nabla_{\mathrm{out}}\mu
+-\mu\widetilde\nabla_{\mathrm{in}}$、
+関手に対し同様に $\dot F$ を取る。
+挿入積を微分すると内部辺の二つの接続項が相殺する。
+従って基底微分を用いた接続自然性の証明
+\cite[Theorem~3.32, Corollary~4.13, Appendix~B]{SheridanFormulae}で、
+$\dot\mu,\dot F$ をそのまま使える。
+同所の鎖ホモトピーは
+$F_*u\nabla_1-u\nabla_2F_*=(b+uB)H^u+H^u(b+uB)$
+を与える。各語長で有限和である。
+異なる接続を置いた恒等関手に適用することで、
+上で選んだ $D$ 自身の接続へ移せる。
+この議論は $\mathcal T$ の有限型性や HKR 擬同型を使わない。
+\end{proof}
+
+\begin{proposition}\label{prop:arhms-period-normalization}
+命題\ref{prop:arhms-Floer-input}(4)の接続比較を用いると
+$\nu\tau\in\{1,-1\}$ である。
+\end{proposition}
+\begin{proof}
+まず一つの正の $Q=\C((T))$ 特殊化を固定する。
+命題\ref{prop:arhms-OC-iso}から、負巡回 open--closed は
+$u$ の各有限商で擬同型になる。
+その導来逆極限も擬同型なので、
+逆を $\Phi_{\mathcal L}$ で B 側へ移したものを $J_Q$ とする。
+ここでは整数上の負巡回複体全体を $Q$ と tensor していない。
+
+正の方向の絶対コホモロジー類を $\kappa\in H^2(X;\Q)$ とする。
+$L_Q=P\circ J_Q$ と置くと、接続比較と前補題から、
+一定のコホモロジー類 $a$ について
+\[
+ uD L_Q(a)=\epsilon L_Q(\kappa\star a),\qquad \epsilon\in\{1,-1\}
+\]
+となる。符号のどちらを採っても以下の結論は同じである。
+$c_1(X)=0$、単位と Frobenius 対により
+\[
+ \kappa\star1=\kappa,\qquad
+ \kappa\star\kappa=\left(\int_X\kappa^2\right)\mathrm{pt},\qquad
+ \kappa\star\mathrm{pt}=0 .
+\]
+従って $u^3D^3L_Q(1)=0$ である。
+$Q[[u]]$ は $u$ 捩れを持たず、
+Laurent 級数上の $D^3$ の核は定数なので、
+$L_Q(1)\in\C[[u]]$ となる。
+
+$J_Q(1)\bmod u=h\Omega_W$ と書く。
+Mukai 対と式\eqref{eq:arhms-OC-pair}から
+$\nu=\pm h$ である。
+一方、命題\ref{prop:arhms-period-summand}は
+$L_Q(1)\bmod u=-h\tau$ を与える。
+従って $\nu\tau$ は $T$ に依存しない。
+それとその逆はともに $\Z[[T]][T^{-1}]$ に属するので、
+この定数は $\pm1$ である。
+全ての正の特殊化で同じ議論を行い、
+補題\ref{lem:arhms-detect}を使えば $A$ 上で結論を得る。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:arhms-frame}の証明]
+$s=\nu\tau\in\{1,-1\}$ とする。
+一般 Weierstrass 形の反転
+\[
+ \iota:\zeta\longmapsto-\zeta+w\xi\eta-H_0w^{21}
+\]
+は境界の格子標識と十二 $B$ 標識を保ち、residue を負にする。
+この標識に関する主張は座標変換による比較
+\cite[\S6, \S9]{E12Moduli}に含まれる。
+従って $\widehat\Phi=(\iota^*)^{(1-s)/2}\Phi$ とすれば
+$\widehat\Phi_*\theta_A=\tau^{-1}\theta_W$ となる。
+指数は整数 $0$ または $1$ であり、係数環で二を逆転していない。
+left 類は補題\ref{lem:arhms-CY-lift}により決まり、
+周期一の分裂は命題\ref{prop:arhms-period-summand}による。
+整数上で選んだ同値と円周同変な射を引き戻せば、
+命題\ref{arhms-bc-circle-splitting}により所要の基底変換を得る。
+\end{proof}
+\par

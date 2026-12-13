@@ -1,0 +1,114 @@
+% !TeX root = ../arithmetic-hms.tex
+\subsection{形式群の計算で使う二つの入力}
+
+\begin{lemma}\label{prop:hasse-coefficient}
+$J=-F(1,x,y,z)/(xyz)$ とする。
+各素数 $p$ で、$\Omega_W$ に双対な
+$H^2(Y,\mathcal O_Y)$ の基底に関する Frobenius 係数は
+$\CT J^{p-1}\bmod p$ である。
+\end{lemma}
+\begin{proof}
+四標準開集合の連結写像の下で、
+$H^2(\mathcal O_Z)$ の生成元は
+$[(wxyz)^{-1}]\in H^3(\mathcal O(-42))$ に対応する。
+その Frobenius は、分母を $p$ 乗して $F^{p-1}$ を掛けたもので計算できる。
+元の生成元の係数は
+$[(wxyz)^{p-1}]F^{p-1}$ である。
+$(-1)^{p-1}=1\bmod p$ なので、これは表示した定数項である。
+定理\ref{thm:arhms-B-input}(3)により境界解消前後の
+$H^2(\mathcal O)$ とその Frobenius は同一である。
+\end{proof}
+
+\begin{proposition}\label{thm:ams-full-monomial-open}
+各素数 $p$ について
+$\sigma(r^v)=r^{pv}$、$\sigma(n)=n$ は $A^+$ の連続な
+Frobenius 持上げを定め、$A$ とその $p$ 進完備化へ延びる。
+$A$ は Noether で $\Z$ 捩れを持たない。
+\end{proposition}
+\begin{proof}
+全単項式の像は局所化後に可逆である。
+$\sigma(\mathfrak m)\subset\mathfrak m$ なので級数にも連続に作用し、
+法 $p$ で Frobenius に一致する。
+Noether 性と捩れの不存在はモノイド環の構成による。
+$p$ 進完備化は Noether 環の平坦な完備化なので $p$ 捩れも生じない。
+\end{proof}
+
+普遍十三係数で整性を示してから、鏡写像を代入する。
+Frobenius 持上げと鏡写像が可換するとは仮定しない。
+
+\input{sections/ams-formal-brauer}
+
+\begin{proof}[定理\ref{thm:arhms-arithmetic}の証明]
+定理\ref{thm:ams-brauer-period}と系\ref{cor:ams-brauer-hasse}を適用する。
+微分の規格化は定理\ref{thm:arhms-frame}の
+$\Omega_W/\tau$ と一致する。
+\end{proof}
+
+\subsection{十二標識が決める原始部分}
+
+形式 Brauer 群は階数一の情報である。
+これと別に、十二標識だけから全 Mukai 実現の原始部分を指定できる。
+この構成には Frobenius 比較や積分 HKR 分解を使わない。
+
+\begin{proposition}[円周同変な原始射影]\label{prop:arhms-primitive}
+主定理の十二対象を $S_\alpha$、
+$\alpha=(i,j)$、$1\le i\le6$, $1\le j\le2$ とする。
+Euler 行列は
+\[
+ G_{\alpha\beta}
+ =\mathbf1_{i\ge k,\ j\ge l}+\mathbf1_{i\le k,\ j\le l},
+ \qquad \beta=(k,l),\qquad \det G=1
+\]
+である。
+$C=\HH_A(\mathcal F_A)$ に対し、対象関手と Hom 関手が
+円周同変な射
+\[
+ I:A^{12}\longrightarrow C,\qquad
+ J_S:C\longrightarrow A^{12}
+\]
+を定める。このとき
+\[
+ J_SI=G,\qquad
+ \pi_{\mathrm{prim}}=1-IG^{-1}J_S,\qquad
+ C\simeq A^{12}\oplus\fib(J_S)
+\]
+である。原始因子のコホモロジーの階数は
+次数 $-2,0,2$ でそれぞれ $1,10,1$ である。
+この分裂は標識付き HMS と任意の導来基底変換に両立する。
+\end{proposition}
+\begin{proof}
+$B$ の道の基底とその次数二の双対から表示した Euler 行列を得る。
+行を
+\[
+ (1,1),\ldots,(6,1),(1,2),\ldots,(6,2)
+\]
+の順に置いて
+整数の行列消去を行うと $\det G=1$ となる。
+同じ計算は \texttt{verify\_e12\_primitive.py} に含まれ、
+逆行列の成分は $0,1,-1$ である。
+
+$I$ の第 $\alpha$ 成分は
+$V\mapsto V\otimes S_\alpha$、
+$J_S$ の第 $\alpha$ 成分は
+$E\mapsto R\Hom(S_\alpha,E)$ が誘導する射である。
+$\HH_A(\Perf A)=A$ と同定する。
+第 $(\alpha,\beta)$ 合成は完全複体
+$R\Hom(S_\alpha,S_\beta)$ との tensor による自己射である。
+mixed 複体の加法性
+\cite[\S5.1, Theorem~5.2(a)]{KellerDGCategories}から、
+これは Euler 数 $G_{\alpha\beta}$ 倍である。
+よって $G^{-1}J_S$ が $I$ を分裂させる。
+
+対角評価の第一因子に $S_\alpha$ の Chern 類を入れると
+$J_S$ の第 $\alpha$ 成分になるので、第二因子は標識の直交補である。
+命題\ref{prop:arhms-OC-iso}により $C$ のコホモロジーの階数は
+$1,22,1$、$A^{12}$ は次数零に集中するので、原始因子の階数が従う。
+全ての射は完全双加群から作るため、
+命題\ref{arhms-bc-circle-splitting}によって基底変換と両立する。
+\end{proof}
+
+この射影は加法的不変量の上の分裂である。
+K3 圏の半直交分解や、階数十二の独立した admissible 部分圏の存在を
+意味しない。幾何側の $M^\perp\subset H^2$ と同じ階数を持つことを、
+各種の整数 Hodge・結晶実現の比較済みという主張に置き換えない。
+\par

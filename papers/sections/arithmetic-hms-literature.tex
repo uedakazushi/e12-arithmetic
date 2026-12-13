@@ -1,0 +1,117 @@
+% !TeX root = ../arithmetic-hms.tex
+\subsection{先行研究と本稿の位置}
+\label{subsec:arithmetic-hms-literature}
+
+整数係数のホモロジー的ミラー対称性では、
+係数を標数零の体へ移す前に Fukaya 圏と代数幾何側の圏を比較する。
+この視点の基本例は Lekili--Perutz による二次元トーラスと Tate 曲線の比較である。
+\cite[Theorem~A]{LP} は $\mathbb Z[[q]]$ 上の相対圏の同値を与え、
+中央ファイバーへの特殊化を含む。
+同定理の直後の注意と同文献\S2.1では、比較が trace を保つことも述べられている。
+従って整数上の族や trace の規格化それ自体が新しい問題設定なのではない。
+本稿では、この問題を $U\perp E_8(-1)$ 標識付き K3 曲面の具体的な族について扱う。
+
+K3 曲面の複素係数の HMS には、
+Sheridan--Smith による一般化 Greene--Plesser 鏡対の比較\cite{SSgp}がある。
+さらに Hacking--Keating は、整 K\"ahler 類を持つ任意の projective K3 に対し、
+$\mathbb C((q))$ 上の全圏比較を証明した
+\cite[Theorem~1.2, Theorem~4.2]{HackingKeatingK3}。
+同論文で構成される鏡は Picard 階数十九の K3 曲面である。
+本稿で調べるのは、指定した多変数の族について、
+整数係数環上の同値、正標数への特殊化、原始 Calabi--Yau 標構を
+同時に保持する問題である。
+
+このための A 側の基礎は Perutz--Sheridan による相対 Fukaya 圏の構成である
+\cite[\S\S1.1--1.4]{PSrelative}。
+同文献は半正値性の仮定の下で、
+整数係数の多変数完備環上に曲率付き相対圏を構成する。
+本稿ではその構成を用い、対象となる exact brane、次数、spin 構造、
+正の bounding cochain、および係数の完備化を固定する。
+摂動の選択による比較には
+\cite[Theorem~2.12, Corollary~2.13]{PSrelative}を用いる。
+
+形式的な鏡比較の入力は
+Ganatra--Hanlon--Hicks--Pomerleano--Sheridan の結果である。
+\cite[Proposition~3.5]{GHHPS} は
+\[
+ R_A=\mathbb Z[[\operatorname{NE}_A]],\qquad
+ \Psi^*(r_p)=r_p\psi_p,\qquad
+ \psi_p\equiv\pm1\pmod{\mathfrak m_A}
+\]
+を満たす鏡写像と、指定された代数の間の
+curved filtered quasi-isomorphism を構成する。
+この部分圏の整係数比較と、鏡写像の整数性は本稿の既知入力である。
+同文献\S3.4ではこの比較を Novikov 体へ移し、
+幾何側の生成性と automatic split-generation を組み合わせる。
+その全圏比較である Theorem~C は
+\[
+ \operatorname{char}k\nmid\operatorname{lcm}(\lambda)
+\]
+を仮定する。ここで $\operatorname{lcm}(\lambda)$ は
+分割に現れる格子単体の正規化体積の最小公倍数である。
+K3 の場合には、同定理に付された Fukaya 圏の基礎的性質に関する仮定を
+外せることも、定理直後に明記されている。
+
+本稿で用いる分割では $\operatorname{lcm}(\lambda)=6$ である。
+従って標数七の体上の HMS は上記の Theorem~C の射程に入る。
+本稿の全素数を残す比較において追加の議論を要するのは、
+その十分条件からは除かれる標数二、三と、
+体への特殊化前の係数環上の全圏生成性である。
+分割の体積による条件が適用できないことを、
+鏡の実際のファイバーが特異であることと同一視しない。
+本稿では具体的な方程式の積単項式を使って平滑性を確認する。
+
+全圏生成性には、整数上で単位の逆像を構成する段階と、
+その逆像から有限な生成証明を得る段階がある。
+closed--open、open--closed、HH 単位と Cardy ホモトピーには
+Sheridan の構成を用いる
+\cite[Theorems~1.12--1.14, 5.8, 5.10]{SheridanBig25}。
+ただし同文献 Lemma~2.26 の生成判定は係数環が体であることを仮定する。
+本稿で必要な一般の係数環への適用は、この補題の引用だけでは済まない。
+有限な Hochschild 鎖の Cardy 像を有限 bar 複体で因子化し、
+その評価で各対象の恒等射を分裂させる議論を本文で与える。
+この有限性は、正の完備係数変更後に新しく現れる対象も扱う際に必要になる。
+
+対の比較には Ganatra--Sheridan の cyclic open--closed 写像の構成を用いる。
+同文献の導入にある主定理は $\mathbb C$ 上の Novikov 体で述べられているが、
+\cite[\S1.2]{GSCyclic25} は本文の鎖レベルの命題が
+より一般の係数環上で定義されることを明記している。
+整数上の通常の対を得るには、
+\cite[Corollaries~6.2, 6.5]{GSCyclic25} の二つのホモトピーを合わせ、
+$u=0$ とする。
+本稿ではまず正の bulk divided power を零にし、
+正の bounding cochain を挿入してから係数を局所化する。
+こうして得る鎖の恒等式と、体上のコホモロジーの等式を区別する。
+また、接続と高次の対を含む VSHS 比較そのものは
+\cite[Theorems~1.13--1.16]{GSCyclic25} の主題であり、
+その一般的な存在を本稿の新規性とはしない。
+
+本稿の標構の精密化は、
+B 側の residue と基本周期による原始類の規格化を、
+A 側の積分 trace と比較することにある。
+同値から残る符号は整数上で指定し、その後で標数二にも引き戻す。
+proper/right Calabi--Yau functional と
+smooth/left negative-cyclic class を区別し、
+指定した類とその分裂について基底変換を行う。
+negative-cyclic 複体全体の無限積と非平坦な基底変換の交換を
+この手順の前提にはしない。
+
+$E_{12}$ という名称は、
+$x^2+y^3+z^7$ に付随する十二対象の代数模型に由来する。
+Lekili--Ueda は、重み付き特異点の変形と
+自明拡大代数上の $A_\infty$ 構造のモジュライを比較し、
+$U\perp E_8$ 標識付き K3 の場合をその中に位置づけた
+\cite[Theorem~1.6, \S1.6, Example~2.2, \S3.5]{LU}。
+本稿の相対 Fukaya 圏の完備化は Greene--Plesser 側の
+積単項式の中心で行い、この $E_{12}$ 特異点の中心とは区別する。
+両方の表示の間では、本文で明示する頂点係数の逆転と座標変換を用いる。
+
+以上の関係を踏まえ、本稿の中心は、
+既知の整数形式部分圏比較から、指定した平滑開集合上の
+全相対圏の同値を構成し、原始標構と基底変換を保つことにある。
+ここで全相対圏とは、固定した Liouville 領域内の compact exact brane に
+正の bounding cochain を付けた圏である。
+任意の絶対 Fukaya 圏、特異な形式中心への延長、
+cyclotomic Frobenius の直接のシンプレクティック構成は、
+この同値だけから従うとは主張しない。
+\par

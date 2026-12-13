@@ -1,0 +1,155 @@
+% !TeX root = ../arithmetic-hms.tex
+\subsection{Hochschild 複体の両端と原始的な対}
+
+\begin{lemma}\label{lem:arhms-HH-edges}
+$C_Y=\HH_A(\Perf Y_A)$ は $A$ 上 perfect であり、
+Tor 振幅は $[-2,2]$ にある。
+両端は基底変換と両立する同定
+\[
+ H^{-2}C_Y=H^0(Y_A,\omega_{Y_A/A})=A\Omega_W,\qquad
+ H^2C_Y=H^2(Y_A,\mathcal O_{Y_A})=A\xi_Y
+\]
+を持つ。$\theta_W(\xi_Y)=1$ と規格化できる。
+標数零に移した Mukai 対で、
+$\Omega_W$ と $\xi_Y$ の対は符号を除いて $1$ である。
+\end{lemma}
+\begin{proof}
+相対対角の Koszul 分解の局所コホモロジー層は
+$\Omega^q_{Y_A/A}[q]$、$0\le q\le2$ である。
+局所から大域への濾過を用いると、総次数の両端は表示した二つの群であり、
+そこに入出力する微分は次元の理由で存在しない。
+各幾何学的ファイバーは K3 であり、
+$R\pi_*\mathcal O_{Y_A}$ の次数零と二は自由階数一、次数一は零である。
+residue と相対 Serre 双対性によって両端の基底が全域で決まる。
+局所的な外積の生成元には
+$1[x|y]-1[y|x]$ という鎖代表を用いる。
+二で割る HKR 分解はここでは用いない。
+
+対角は perfect で、$Y_A/A$ は smooth proper なので
+その導来自己交叉の順像も perfect である。
+同じ Koszul 濾過を各幾何学的ファイバーに適用すると、
+$R\pi_*\Omega^q[q]$ の振幅は $[-q,2-q]$ にある。
+従って $C_Y$ の Tor 振幅も $[-2,2]$ に入る。
+Mukai 対は opposite への鎖反転と対角評価の合成である
+\cite[\S5]{SheridanFormulae}。
+最高外積の鎖反転は符号を掛けるだけであり、
+対角評価は $\Omega_W$ に対応する Serre trace である。
+従って規格化した二元の対は $\pm1$ となる。
+\end{proof}
+
+\begin{lemma}[正の曲線による係数の検出]\label{lem:arhms-detect}
+$R=\Z[[q_1,\ldots,q_r]][(q_1\cdots q_r)^{-1}]$ とする。
+全ての正整数 $(n_1,\ldots,n_r)$ に対する
+$q_i\mapsto T^{n_i}$、$R\to\C((T))$ は、
+合わせて $R$ の元を検出する。
+これら全ての像が定数なら、元は整数である。
+さらに $A$ は適当なこの形の $R$ に単射で写る。
+\end{lemma}
+\begin{proof}
+まず単項式を掛けて指数を非負にする。
+非零級数の全次数が最低の斉次部分は有限和である。
+$(1,\ldots,1)$ に十分近い正の有理重みを選ぶと、
+その有限個の指数を分離でき、より高い全次数の項は最低項に追いつかない。
+重みの分母を払えば、打消しのない最低項を持つ正の特殊化を得る。
+定数性については、元の定数項を除いて同じ議論を行い、
+選んだ最低指数の重みが零になる超平面も避ければよい。
+
+最後の単射には、$\lambda$ の十分近くで
+一次独立な十三本の正の整高さを取る。
+例えば十分大きい $N$ について $N\lambda+e_i$ を使える。
+その行列式は $1+N\sum\lambda_p\ne0$ である。
+指数の写像は単射で、全ての非零単項式は正の多指数へ移る。
+各有界高さの格子点は有限個なので級数の代入が定義され、
+異なる指数が衝突しないため単射である。
+局所化後も全 $r_p$ の像が可逆なので $A\hookrightarrow R$ となる。
+\end{proof}
+
+\begin{proposition}[単位の整数上の原像]\label{prop:arhms-unit}
+命題\ref{prop:arhms-subcategory}で移した
+$\Omega_W,\xi_Y$ の類を $\alpha,\beta\in H^*C(\mathcal L_A)$ とする。
+ある $a_0,\nu\in A$ により
+\[
+ \OC(\alpha)=a_0\,1,\qquad
+ \OC(\beta)=\nu\,\mathrm{pt},\qquad
+ a_0\nu=\pm1
+\]
+となる。ここで $\int_X\mathrm{pt}=1$ であり、
+特に $a_0$ と $\nu$ は $A$ の単元である。
+\end{proposition}
+\begin{proof}
+両端の次数と $X$ の連結性から、最初の二式の係数は $A$ に定まる。
+この段階では $\mathcal L_A$ に対する写像しか使わない。
+全相対圏の生成性を先に仮定する必要はない。
+
+$A\hookrightarrow R$ と各正の $\C((T))$ 特殊化の下で、
+式\eqref{eq:arhms-OC-pair}を $\beta,\alpha$ に適用する。
+右辺は補題\ref{lem:arhms-HH-edges}により $\pm1$、
+左辺は $a_0\nu$ である。
+従って $(a_0\nu)^2-1$ の全ての像が零となる。
+補題\ref{lem:arhms-detect}と $A$ の整域性から $a_0\nu=\pm1$ を得る。
+これは二つのスカラーの等式を検出したのであり、
+体上の生成性を基底へ降下させたのではない。
+
+同じ幾何データと関手を全ての係数変更で使っているため、
+ここで比較した $\alpha,\beta,a_0,\nu$ は全て元の $A$ 上の元の像である。
+正の曲線ごとに新しい Fukaya 圏や新しい鏡関手を選んでいない。
+\end{proof}
+
+\subsection{全次数比較と全圏生成性}
+
+\begin{proposition}\label{prop:arhms-OC-iso}
+$\OC:C(\mathcal L_A)[-2]\to QC^*(X;A)$ は擬同型である。
+\end{proposition}
+\begin{proof}
+始域は $\Perf(Y_A)$ の Hochschild 複体の shift なので perfect、
+終域は有限 Morse 複体である。
+任意の剰余体 $k$ へ導来基底変換する。
+smooth proper 圏 $\Perf(Y_k)$ の Mukai 対は非退化である
+\cite[Propositions~5.22,5.24]{SheridanFormulae}。
+式\eqref{eq:arhms-OC-pair}は鎖ホモトピーとして基底変換されるので、
+$\OC_k$ はコホモロジー上単射である。
+
+対角の Koszul 濾過から
+\[
+ \chi\HH(\Perf Y_k)
+ =\chi(\mathcal O_{Y_k})-\chi(\Omega^1_{Y_k})+\chi(\omega_{Y_k})
+ =24
+\]
+となる。最後の等号は K3 の $\chi(\mathcal O)=2$、
+$c_1=0$、$\deg c_2=24$ と曲面の Riemann--Roch から従う。
+終域のコホモロジーは、整数上で捩れのない複素 K3 の
+次数零、二、四のコホモロジーであり、全次元は $24$ である。
+単射と Euler 数を合わせると全次数で同型となる。
+従って perfect な錐は全剰余体で消滅し、元の環上でも消滅する。
+この証明には小標数の HKR 直和分解を必要としない。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:arhms-main}の証明]
+幾何側の平滑性と全素数の上の非空性は
+第\ref{sec:arhms-geometry}節による。
+命題\ref{prop:arhms-unit}で、
+$a_0^{-1}\alpha$ の通常の Hochschild 鎖代表 $z$ を取る。
+その像はコホモロジーで $1$ である。
+命題\ref{prop:arhms-Floer-input}の単位と Cardy のデータを使うと、
+定理\ref{arhms-gen-criterion}の全条件を係数環 $A$ 自身の上で満たす。
+従って $\mathcal L_A$ は $\mathcal F_A$ を split-generate する。
+命題\ref{prop:arhms-subcategory}を全 perfect 包絡へ延ばして $\Phi$ を得る。
+
+十二標識は同じ代数的対象と次数零の矢を通じて移しているため、
+境界からの $M$ 標識と一致する。
+全相対圏の Hochschild 複体は生成部分圏のものと Morita 同値であり、
+open--closed の制限と両立するので、命題\ref{prop:arhms-OC-iso}を適用できる。
+導来基底変換については命題\ref{arhms-bc-inverse-bimodules}を使う。
+正の係数変更後の新対象については、
+同じ有限サイクル $z$ と新対象上の鎖ホモトピーを使い、
+命題\ref{arhms-bc-positive-objects}を適用する。
+\end{proof}
+
+\begin{remark}
+この証明で単位に届くサイクルは有限個の対象だけを含む。
+その最大語長は一度固定できるが、各対象を直和因子として示す
+bar 加群の係数複体や必要な表示を全対象について一様にする必要はない。
+新対象を扱える理由は、既存対象の基底変換だけから生成性を推論したためではなく、
+同じ $z$ に対する Cardy の式を新対象にも適用したためである。
+\end{remark}
+\par

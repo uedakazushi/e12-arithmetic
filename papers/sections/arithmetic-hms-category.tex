@@ -1,0 +1,171 @@
+% !TeX root = ../arithmetic-hms.tex
+\subsection{正の非曲率化と鎖の模型}
+
+相対対 $(X,D_X)$ とその Liouville 領域を固定し、
+正則体積形式による $\Z$ 次数、向きと spin 構造を取る。
+Perutz--Sheridan の相対圏 \cite{PSrelative}を
+$A^+$ 上に移した曲率付き filtered 圏を $\mathcal F_{\mathrm{rel}}$ とする。
+対象 $L$ の bounding cochain は
+\[
+ b_L\in\mathfrak m CF^1(L,L;A^+),\qquad
+ \sum_{j\ge0}\mu^j(b_L,\ldots,b_L)=0
+\]
+を満たすものとする。各固定入力の挿入和は $\mathfrak m$ 進に収束する。
+曲率を残す弱い Maurer--Cartan 解は取らない。
+c-unital な非曲率化の後、
+\[
+ \mathcal F_A=(\mathcal F_{\mathrm{rel}})^{\mathrm{bc}}
+                  \otimes_{A^+}A
+\]
+と定義する。各 Hom は有限個の弦の向きの直線からなる
+有界有限自由複体である。
+$\Perf$ は有限 twisted complex と冪等完備化による包絡を表す。
+
+非曲率化の後の Hochschild 鎖には有限語の直和を用いる。
+語長濾過の商は有限自由複体の tensor の直和なので $K$-flat であり、
+この bar 模型は導来 Hochschild 鎖を計算する。
+一つの鎖の評価に現れる bounding cochain の挿入は、
+先に $A^+$ 上で収束させてある。
+従って通常の鎖の語長に関する直和と、
+各演算の正のエネルギーに関する完備化は両立する。
+
+big 模型の全ての正の bulk divided power を零にして、
+small 係数を $A^+$ に送る。
+異なる模型を比較するときには
+\cite[Theorem~2.12, Corollary~2.13]{PSrelative}の一つの関手の列を固定する。
+後で独立に選んだ幾何データ間の自然性をこの定義に含めない。
+
+\subsection{本稿で使用する Floer の鎖恒等式}
+
+以下は生成の代数的議論への解析的入力である。
+その存在には \cite{SheridanBig25,GSCyclic25} の構成を用いる。
+文献の体上の生成定理と、ここで引用する鎖恒等式の係数環を区別する。
+
+\begin{proposition}[固定した相対模型の入力]\label{prop:arhms-Floer-input}
+上記の非曲率化と局所化の後、次のデータがある。
+\begin{enumerate}
+\item 鎖写像
+\[
+ \OC:C(\mathcal F_A)[-2]\longrightarrow QC^*(X;A),\qquad
+ \CO_K^0:QC^*(X;A)\longrightarrow CF^*(K,K;A)
+\]
+があり、$\CO_K^0(1)$ の類は各対象の単位である。
+ここで $C=\HH_A$ の通常の bar 模型とする。
+\item 任意の充満部分圏への制限で、
+Mukai 対と量子積分対の間に
+\begin{equation}\label{eq:arhms-OC-pair}
+ \langle\OC(b),\OC(a)\rangle=-\langle b,a\rangle_{\mathrm{Muk}}
+\end{equation}
+を与える鎖ホモトピーがある。
+\item 各有限充満部分圏と各対象 $K$ に対して、
+定理\ref{arhms-gen-criterion}の有限語の Cardy 射とホモトピーがある。
+これらは正の完備係数変更と両立し、
+変更後に新たな bounding cochain を持つ対象にも適用できる。
+\item 標数零の正の一変数特殊化の後には、
+negative cyclic open--closed がある。
+その $u=0$ の射は第一項の射であり、
+Ganatra--Sheridan の接続比較
+\cite[Theorem~7.10]{GSCyclic25}の入力の下で
+Getzler 接続と量子接続を保つ。
+\end{enumerate}
+\end{proposition}
+\begin{proof}[出典と係数変更の確認]
+第一・第三項には
+\cite[Theorems~1.12--1.14, 5.8, 5.10]{SheridanBig25}を用いる。
+第二項には \cite[Corollaries~6.2,6.5]{GSCyclic25}の
+二つの鎖ホモトピーを加え、$u=0$ としたものを用いる。
+符号は $(-1)^{2(2+1)/2}=-1$ である。
+右辺の Mukai 対は対象間の Hom の supertrace を使うため、
+充満部分圏への制限と一致する。
+その Morita 不変性と対角評価による記述は
+\cite[Definitions~5.1,5.19, Propositions~5.20--5.24]{SheridanFormulae}による。
+
+これらを big 係数環上の鎖ホモトピーとして用い、
+bulk を零にし、各有限係数商で正の bounding cochain を挿入する。
+挿入公式は
+\cite[Lemmas~2.21--2.23,2.27]{SheridanBig25}および
+\cite[Lemmas~2.5--2.6]{GSCyclic25}である。
+固定した語と係数の精度では有限和なので鎖の式を保ち、
+逆極限の後に係数単項式を逆転できる。
+Hochschild cochain の無限積全体を局所化する必要はない。
+単位と Cardy の式では各 $K$ の空語成分を先に取る。
+Cardy 射の係数双加群の変更は、新しい部分圏の対象を語に追加しない。
+従って普通の有限語の bar 鎖に値を持つ。
+
+第四項の射には \cite[Corollary~5.3]{GSCyclic25}を使う。
+正の一変数方向を補助因子方向の有理線型結合に書き、
+同文献の Lemmas~2.11--2.14 と Theorem~7.10 を引き戻す。
+単項式 $r^v$ の微分を
+$r^v\langle\lambda,v\rangle$ としてから係数を変え、
+bounding cochain 自身を微分する項も残す。
+この段階は標数零だけで使うため、因子方向の分母を払う問題はない。
+
+接続比較は同文献の定理の主張を外部入力とする。
+v1 の \S2.5 と (3) の符号、Example~2.7 の単項式微分、
+(31) の $B^{1|1}$ 項には表示上の不一致がある。
+本稿では Definition~7.1 の接続規約を用い、
+微分には上記の $r^v$ を残し、
+母関数の $B^{1|1}$ 項には $u$ を含める。
+印刷された (29)--(34) をそのまま加えて独立に解析的比較を
+再証明したとはしない。
+第一から第三項、および主定理の生成性はこの接続部分に依存しない。
+\end{proof}
+
+\subsection{形式的部分圏から代数的鏡へ}
+
+\begin{proposition}\label{prop:arhms-subcategory}
+GHHPS の指定された lift と shift の像の充満部分圏を
+$\mathcal L_A$ とする。この部分圏に十二標識を移すことができ、
+\[
+ \Phi_{\mathcal L}:\Perf\mathcal L_A\xrightarrow{\sim}\Perf(Y_A)
+\]
+という $A$ 線型 Morita 同値を得る。
+\end{proposition}
+\begin{proof}
+\cite[Proposition~3.5]{GHHPS}の filtered 関手の向きは B 側から A 側である。
+次数を体積形式の $\Z$ 次数へ変えた後、
+B 側の原点安定化の全内部 twist には零 bounding cochain を取れる。
+その像の bounding cochain は関手の定数成分であり、
+$\mathfrak m$ に入り Maurer--Cartan 式を満たす。
+twist した一次成分の錐は、$\mathfrak m$ を法として
+有界有限自由 $\Z$ 複体の非輪状複体であり、可縮である。
+収縮を $h$ に持ち上げると、
+$dh+hd\equiv1\bmod\mathfrak m$ は $d$ と可換な可逆写像になる。
+従って $h(dh+hd)^{-1}$ が収縮を与え、
+局所化前から像上の擬完全忠実性が得られる。
+
+次数と有限性を確認する。$Q_0=(1,6,14,21)$ とすると、
+自己双対性と追加商の自明性により、関係格子は
+$L_0=\{v\in\Z^4:Q_0v\in42\Z\}$ である。
+\cite[\S4.4, (4--21)--(4--34)]{SSgp}の次数群の比較は
+\[
+ \frac{\Z\oplus\Z^4}{\langle(2Q_0v/42,-v):v\in L_0\rangle}
+ \xrightarrow{\ (k,v)\mapsto(k,Q_0v)\ }
+ \frac{\Z\oplus\Z}{\langle(2,-42)\rangle}
+\]
+という同型となる。従って通常の graded matrix factorization の
+全 Hom 成分と、四十二の内部 twist が現れる。
+これは格子の同定であり、群の位数で割る操作ではない。
+
+B 側の Koszul 収縮
+\cite[\S3.1, Lemmas~3.2--3.4]{GHHPS}は整係数である。
+変数の contraction を主微分に取ると、
+摂動の残りの wedge 項は交換後の contraction 数を下げるので、
+各固定 arity の転送は有限和である。
+さらに固定した cohomological degree で、
+正の内部重みにより二周期自由項間の単項式の数は有限である。
+従って完備係数を移した後も通常の多項式環上の安定化の
+充満部分圏を計算している。
+
+補題\ref{lem:ams-gp-weierstrass-bridge}の座標変換で方程式を
+$\kappa$ 倍した影響も、二周期複体を展開して処理できる。
+次数 $n$ の射の第 $j$ 成分を
+$\kappa^{\lfloor(j+n)/2\rfloor-\lfloor j/2\rfloor}$ 倍する。
+指数の加法性により合成と Hom 微分を保ち、
+微分の平方だけを $\kappa$ 倍する。
+原点の正則列の単元倍と Koszul 関係は同じ剰余加群の
+Tate 分解を与える。
+最後に定理\ref{thm:arhms-B-input}(2)の相対 window と境界解消を合成する。
+十二対象と次数零の矢は、この有限拡大と直和因子の構成を通して移す。
+\end{proof}
+\par

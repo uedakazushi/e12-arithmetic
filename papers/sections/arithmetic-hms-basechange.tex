@@ -1,0 +1,149 @@
+% !TeX root = ../arithmetic-hms.tex
+\subsection{逆双加群による任意の導来基底変更}
+\label{arhms-bc-morita}
+
+本節では、構成済みの圏を係数変更することと、新しい正の
+bounding cochain を許して対象を増やすことを区別する。
+前者には係数環の Noether 性も平坦性も要らない。
+後者では局所化前の完備環と、そこでの収束を指定する。
+圏のテンソル積は導来テンソル積とし、最後に perfect 包絡を取る。
+
+\begin{proposition}[Morita 同値の基底変更]
+\label{arhms-bc-inverse-bimodules}
+$R$ を可換環、$\mathcal C,\mathcal D$ を小さい $R$ 線型 dg 圏とし、
+$P,Q$ を互いに逆の Morita 双加群とする。
+任意の可換 $R$ 代数 $T$ に対し
+\[
+ P_T=P\otimes_R^{\mathbf L}T,\qquad
+ Q_T=Q\otimes_R^{\mathbf L}T
+\]
+は $\mathcal C_T,\mathcal D_T$ の間の互いに逆の Morita 双加群である。
+従って
+\[
+ \Perf(\mathcal C_T)\simeq\Perf(\mathcal D_T).
+\]
+指定された有限個の対象と射、評価と双対、および円周同変な
+Hochschild 類を含む図式も導来引き戻しで保たれる。
+複数回の基底変更はテンソル積の結合律に関する標準の同型で両立する。
+\end{proposition}
+
+\begin{proof}
+双加群の向きを、合成が次の式になるように取る。
+\[
+ P\otimes_{\mathcal D}^{\mathbf L}Q\simeq\Delta_{\mathcal C},
+ \qquad
+ Q\otimes_{\mathcal C}^{\mathbf L}P\simeq\Delta_{\mathcal D}.
+\]
+半自由な解消と bar テンソル積で計算すれば、係数変更は各項と
+その幾何学的実現に可換する。従って最初の式の引き戻しは
+\[
+ P_T\otimes_{\mathcal D_T}^{\mathbf L}Q_T
+ \simeq
+ (P\otimes_{\mathcal D}^{\mathbf L}Q)\otimes_R^{\mathbf L}T
+ \simeq\Delta_{\mathcal C_T}
+\]
+であり、もう一方も同様である。三角恒等式を含めて引き戻せる。
+perfect 加群は表現可能加群の有限な錐、shift、直和因子からなるので、
+この同値は perfect 包絡に制限する。perfect な対象の双対と評価も
+有限な双対可能性の図式であるから同じ議論を適用できる。
+Hochschild 複体の円周作用については
+命題\ref{arhms-bc-circle-splitting}で詳しく述べる。
+\end{proof}
+
+特に $Y/R$ が滑らかで proper な scheme なら、右辺を
+$\Perf(Y_T)$ と書いてよい。この通常の perfect 圏の基底変更で
+$Y_T$ は導来ファイバー積であり、$Y/R$ が平坦なので通常の
+ファイバー積と一致する。有限個の生成対象を用いる場合、この主張は
+その導来自己 Hom の基底変更からも分かる。滑らかな proper 射上の
+perfect 複体の導来順像は任意の導来基底変更と両立し、
+生成性はアフィン射 $Y_T\to Y$ の随伴と直像の忠実性で保たれる。
+
+\subsection{有限生成証明と正の係数変更}
+\label{arhms-bc-finite-witness}
+
+定理\ref{arhms-gen-criterion}の有限サイクルと
+補題\ref{arhms-gen-retract}の直和因子の図式は、導来基底変更で保たれる。
+このことは既存対象に対する主張である。
+新たな bounding cochain を持つ対象には、同じ Cardy の鎖恒等式を
+その対象上で適用する必要がある。
+
+\begin{proposition}[正の係数変更後の新対象]
+\label{arhms-bc-positive-objects}
+$(R^+,I)$ と $(S^+,J)$ を完備分離な可換環とし、
+$R^+\to S^+$ を $I$ を $J$ に送る連続準同型とする。
+$R^+$ 上の同じ filtered 相対圏の演算、単位、open--closed と
+Cardy の鎖ホモトピーを用いる。各固定入力について、正の挿入の和は
+各 $J^n$ を法として有限であるとする。Hom には有界有限射影な
+係数模型を用いる。
+
+$d\in R^+$ を取り $R=R^+[d^{-1}]$、
+$S=S^+[d^{-1}]$ と置く。$R$ 上の指定部分圏に有限な
+Hochschild サイクル $z$ があり、上記の鎖ホモトピーにより
+open--closed 単位の証明書を与えるとする。
+このとき $S^+$ 上で $J$ に属する全ての bounding cochain を
+新しく許してから $S$ に移した圏も、指定部分圏の像により
+split-generate される。旧対象上の部分圏比較が基底変更と両立するなら、
+新対象を含む perfect 包絡にもその Morita 比較が延びる。
+\end{proposition}
+
+\begin{proof}
+演算と鎖ホモトピーに bounding cochain を挿入する和を、
+まず $S^+/J^n$ で取り、次に逆極限を取る。
+仮定により各有限商では有限和であり、元の恒等式を保つ。
+その後で $d$ を逆転する。新しい対象 $K$ に対しても、同じ
+Cardy ホモトピーを $z$ と $K$ の空の入力に適用できる。
+$z$ の対象と最大長は変わらないので、
+補題\ref{arhms-gen-retract}から $K$ は指定部分圏の厚い閉包に入る。
+旧対象の Hom の比較と新しい生成性を合わせて最後の主張を得る。
+この議論に Noether 性は使わないが、表示した係数模型、連続性と
+鎖ホモトピーを使うことは必要である。
+\end{proof}
+
+この命題は局所化後の任意の環に新しいエネルギー濾過を
+付ける主張ではない。例えば $R^+=\Z[[q_1,\ldots,q_r]]$ から
+$R=R^+[(q_1\cdots q_r)^{-1}]$ へ移ると $IR=R$ である。
+従って局所化後の $I$ 進完備化では元の圏を回復できない。
+正の挿入、完備化、局所化はこの順序で行う。
+
+\subsection{円周同変な分裂の係数変更}
+\label{arhms-bc-circle}
+
+\begin{proposition}[分裂と有限巡回商]
+\label{arhms-bc-circle-splitting}
+$C=\mathrm{HH}_R(\mathcal C)$ を円周作用付きの導来 Hochschild 複体とする。
+任意の $R$ 代数 $T$ に対し、円周作用付きで
+\[
+ C\otimes_R^{\mathbf L}T\simeq\mathrm{HH}_T(\mathcal C_T)
+\]
+となる。従って円周同変な直和分裂や射影は基底変更で保たれる。
+例えば自明な円周作用を持つ有限射影複体 $V$ と射
+$i:V\to C$、$p:C\to V$ が $pi=1$ を満たせば、
+基底変更した後でホモトピー固定点を取って
+\[
+ (V\otimes_R^{\mathbf L}T)^{hS^1}
+ \quad\text{を}\quad
+ \mathrm{HH}_T(\mathcal C_T)^{hS^1}
+ \text{の直和因子として得る。}
+\]
+特に $V=R^m$ ならこの因子は $T[[u]]^m$ である。
+\end{proposition}
+
+\begin{proof}
+導来 cyclic bar の各項を基底変更すると、$T$ 上の同じ
+cyclic bar の項になる。導来テンソル積は幾何学的実現に可換するので
+円周作用まで含む比較を得る。引き戻した $p_Ti_T=1$ は
+ホモトピー固定点を取っても保たれる。
+\end{proof}
+
+ここで $C^{hS^1}\otimes_R^{\mathbf L}T$ と
+$(C\otimes_R^{\mathbf L}T)^{hS^1}$ の同型は主張していない。
+mixed 模型 $(C,b,B)$ では、まず有限複体
+\[
+ C^{-,n}=(C[u]/u^n,b+uB),\qquad |u|=2,
+\]
+を導来基底変更し、その後 $n$ に関する導来逆極限を取ればよい。
+有限商は $C$ の有限個の shift の逐次拡大だから係数変更と両立する。
+こうして得る $u$ 進完備な比較は、無限積と非平坦な
+テンソル積を無条件に交換することとは異なる。
+原始 CY 類と周期汎関数が与える直和因子、および十二標識の
+整数 Euler 行列から得る原始射影には、この順序で同じ議論を適用する。

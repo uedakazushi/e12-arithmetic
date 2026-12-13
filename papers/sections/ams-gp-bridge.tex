@@ -1,0 +1,125 @@
+% !TeX root = ../e12-research-volume.tex
+\subsection{Greene--Plesser族から一般Weierstrass族への明示的な比較}
+\label{subsec:ams-gp-weierstrass-bridge}
+
+この小節は圏の同値を新たに主張するものではなく、
+\cite[\S1.4]{GHHPS}の$E_{12}$のB側超曲面と、本稿の一般Weierstrass係数族との
+基礎環および代数的residueの具体的な比較を与える。
+特に、係数を逆転する範囲を明示する。
+
+重み$(1,6,14,21)$の座標を$(w,x,y,z)$とする。
+本稿の反射的単体の境界点集合$P$に対応する十三単項式は
+\[
+ z^2,\ y^3,\ x^7,\quad
+ w^{42-6j}x^j\ (0\le j\le6),\quad
+ w^{28}y,\ w^{14}y^2,\ w^{21}z
+\]
+である。追加のGreene--Plesser群は自明なので、同文献のB側多項式は
+\begin{equation}\label{eq:ams-gp-polynomial}
+ \mathcal F=-wxyz+a z^2+b y^3+c x^7
+   +\sum_{j=0}^{6}g_jw^{42-6j}x^j
+   +d w^{28}y+e w^{14}y^2+h w^{21}z
+\end{equation}
+と書ける。ここで$a,b,c,g_0,\ldots,g_6,d,e,h$が十三個の係数である。
+
+\begin{lemma}\label{lem:ams-gp-weierstrass-bridge}
+任意の可換環$D$上で式\eqref{eq:ams-gp-polynomial}を考え、$a,b,c\in D^\times$を仮定する。
+\begin{align*}
+ \alpha&=a^{-3}b^{-2}c^{-1},&
+ \beta&=a^{-7}b^{-5}c^{-2},&
+ \gamma&=a^{-11}b^{-7}c^{-3},\\
+ \kappa&=(\alpha\beta\gamma)^{-1}=a^{21}b^{14}c^6,&&&
+\end{align*}
+および
+\begin{align*}
+ G_j&=\kappa\alpha^jg_j
+       =a^{21-3j}b^{14-2j}c^{6-j}g_j\quad(0\le j\le6),\\
+ D_0&=\kappa\beta d=a^{14}b^9c^4d,\qquad
+ E_0=\kappa\beta^2e=a^7b^4c^2e,\qquad
+ H_0=\kappa\gamma h=a^{10}b^7c^3h
+\end{align*}
+とおく。座標変換
+\[
+ x=\alpha X,\qquad y=\beta Y,\qquad z=\gamma Z,
+\]
+の後に方程式を$\kappa$倍し、さらに$X=-\xi,Y=-\eta,Z=\zeta$とすれば、
+同じ超曲面は
+\begin{equation}\label{eq:ams-gp-normalized-weierstrass}
+ \zeta^2-w\xi\eta\zeta+H_0w^{21}\zeta
+ =\eta^3-E_0w^{14}\eta^2+D_0w^{28}\eta
+   +\xi^7-\sum_{j=0}^{6}(-1)^jG_jw^{42-6j}\xi^j
+\end{equation}
+で与えられる。従って$w=1$上では
+\[
+ A_1=-\xi,\qquad A_2=-E_0,\qquad A_3=H_0,\qquad
+ A_4=D_0,\qquad
+ A_6=\xi^7-\sum_{j=0}^{6}(-1)^jG_j\xi^j
+\]
+という一般Weierstrass族である。この変換に根の添加も整数の逆転も不要であり、
+$abc$の逆転だけで任意の基底変換と可換する。
+
+さらに$w=1$上の代数的Poincar\'e residueを
+\[
+ \Omega_{\mathcal F}=\operatorname{Res}\frac{dx\wedge dy\wedge dz}{\mathcal F}
+\]
+の規約で取ると、この座標同型による引戻しは、
+式\eqref{eq:ams-gp-normalized-weierstrass}を左辺へ移した多項式$\mathcal F_W$に対して
+\[
+ \Omega_{\mathcal F}=\Omega_{\mathcal F_W}
+\]
+を与える。ここでは同じ順序の座標を用い、符号も含めて等しい。
+\end{lemma}
+\begin{proof}
+直接計算により
+\[
+ \kappa a\gamma^2=\kappa b\beta^3
+   =\kappa c\alpha^7=\kappa\alpha\beta\gamma=1.
+\]
+従って三つのFermat項の係数は一となり、積の項の係数は$-1$のままである。
+残る係数は表示した$G_j,D_0,E_0,H_0$である。
+$X,Y$の符号を同時に変えると、積の項は$-w\xi\eta\zeta$のままで、
+$Y^3,X^7$はそれぞれ$-\eta^3,-\xi^7$となる。
+各項を移項すれば式\eqref{eq:ams-gp-normalized-weierstrass}を得る。
+全座標倍率は$D$の単元なので、これは重み付き射影stack上の同型である。
+
+residueについて、最初の座標変換のJacobianは$\alpha\beta\gamma$であり、
+新しい方程式は$\kappa\mathcal F(w,\alpha X,\beta Y,\gamma Z)$である。
+従って分子と分母の倍率の積は
+$\kappa\alpha\beta\gamma=1$となり、residueは保存される。
+次の二つの符号変更のJacobianも一である。
+例えば$\partial\mathcal F/\partial z$が可逆なchartでは、この等式は
+\[
+ \frac{dx\wedge dy}{\partial\mathcal F/\partial z}
+ =\frac{d\xi\wedge d\eta}{\partial\mathcal F_W/\partial\zeta}
+\]
+として直接読める。
+相対dualizing sheafのresidueとして解釈すれば、同じ等式はその定義域全体で成立する。
+本稿のK3・RDP開部分では、crepant解消後のHodge直線の生成元も一致する。
+\end{proof}
+
+\begin{remark}[基礎環と形式的中心]\label{rem:ams-gp-bridge-base}
+局所化した係数環には
+\[
+ \mathbf Z[a^{\pm1},b^{\pm1},c^{\pm1},g_0,\ldots,g_6,d,e,h]
+ \simeq
+ \mathbf Z[a^{\pm1},b^{\pm1},c^{\pm1},G_0,\ldots,G_6,D_0,E_0,H_0]
+\]
+という同型があり、正規化した超曲面は右辺の十変数だけに依存する。
+これは指定した対角座標変換による族の比較であり、
+一般Weierstrass係数商全体とのmoduli同型を主張してはいない。
+
+特に、$R_B=\mathbf Z[[\mathbf N^P]]$の形式的中心では$a,b,c$は非単元である。
+補題の同型は$R_B$全体や$R_A$全体の上で定義されず、
+通常の係数局所化、または$a,b,c$が非零となるNovikov体への特殊化後に適用する。
+元の単項式イデアルによる形式中心を含む族の同型として解釈してはいけない。
+$G_j,D_0,E_0,H_0$の表示自体は係数の多項式なので、
+それらを代入する基礎写像は局所化前にも書けるが、座標同型は延長しない。
+実際、全十三係数を零にした元の中心は$wxyz=0$である一方、
+この多項式代入後の中心は
+\[
+ \zeta^2-w\xi\eta\zeta=\eta^3+\xi^7
+\]
+となる。これらは本稿の$E_{12}$中心
+$\zeta^2=\eta^3+\xi^7$とも区別する必要がある。
+\end{remark}
+
