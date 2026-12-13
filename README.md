@@ -1,16 +1,18 @@
 # E12の標識付き圏・K3モジュライと算術的鏡映対称性
 
-2026-12-13 / v0.61
+2026-12-13 / v0.62
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
 [主稿](papers/e12-arithmetic.tex) と独立短稿 [正規化した定数項と鏡写像の整性](papers/mirror-map-integrality.tex) は公開研究草稿で、いずれも未投稿。短稿は主稿 §§3.58–3.62 の [証明](papers/sections/ams-ct-integral.tex)、[§§3.78–3.79](papers/sections/ams-denominator.tex)、[§3.86](papers/sections/ams-carry-graph.tex)、[§3.93](papers/sections/ams-carry-finite.tex)、[§3.94](papers/sections/ams-carry-window.tex)、[§§3.106–107](papers/sections/ams-carry-slope.tex)、[§§3.119–120](papers/sections/ams-rational-slopes.tex)、[§3.134](papers/sections/ams-line-power.tex)、[§§3.150–151](papers/sections/ams-singleton-rays.tex)、[§§3.168–170](papers/sections/ams-singleton-walls.tex) と書誌を共有する。Bleau–Sheridan の予想 A(1)・B の証明を提示し、A(2) は一ブロックまたは反射的 Minkowski 和で証明、一般の Fano 配置には対数係数 −2 の反例を与える。さらに Adolphson–Sperber 予想6.3の証明と、非 Fano も含めた成分ごとの整性の有限判定を与える。特別な負指数を動かした逆と、十分大きい各素数での非整係数の最初の次数・分母の増大・収束半径を示す。固定した素数でも全ての対数に対する整性を有限グラフで判定し、全閉路の重みが非負なら指定した有理関数の対数でも整性・最初の非整次数・整にする最小冪を有限決定する。負の閉路がある場合も分母の上界から一定幅を検査できる。例3.318では各成分が整となる素数がちょうど2と3である。独立査読と網羅的な先行性確認は未了。
 
-## 研究目標と再開
+## 公表準備と再開
 
 **公表前の先行性確認（2026-12-13）。** 鏡写像短稿の核心である正規化 Cartier の整性、Bleau–Sheridan A(1)・B、A(2)反例、一ブロックの非負性には、[Tang の公開草稿](https://aixiv.online/abs/2611.00016)（2026-11-01初版）との重複がある。本文と文献に比較を反映した。これらだけを本研究固有の新規性とはせず、反射的な和での非負性、非Fanoの場合の逆、有限判定と分母の増大を追加の公表候補として監査する。査読済みの先行定理との同一視はせず、[確認箇所・残る比較](01_research_notes.md#鏡写像短稿の先行性と独立な貢献候補)を参照する。
 
-**第一目標は、標識付き圏のモジュライと標識付きK3曲面のモジュライを整数上で比較すること。第二目標は、整数係数の族としてのHMSである。** 第一目標は、全スキームの fppf site上で内在的な平滑圏モジュライとH30豊富な原始M標識付きK3の全体との同値として証明した。標数2・3を含む全整数、非被約・混標数基底を扱う。既存HMSの公表前監査と、新たな整数Hodge実現の研究を主課題とする。通常の完備モノイド環の平滑開集合上で、相対Fukaya圏と境界解消K3族の標識付き同値を構成し、その選択独立性を中央の次数付き対象を保つ継続について証明した。
+**当面の目標は一編の公表準備である。** 十二標識付き圏と $H_{30}$ 豊富な $M$ 標識付き K3 の整数上の古典的モジュライ比較を選ぶ。主定理から対象・全 Morita 射・全標数の実現・任意基底と降下・CY 標構と直線へ遡り、証明と直接の一次資料を検証して主稿を構成する。証明本文の有無、今回の監査、検算、形式検証を区別する。重大な誤りか決定的な先行結果が出た場合だけ選択を再検討する。
+
+A–G は長期計画として保持し、並行した拡張と新しい命題・計算のノルマを停止する。整数 HMS は正の相対類を含む摂動から Cardy・積・作用の境界公式までの解析的補題一件で区切る。ほかの算術・保型・高次障害の探索を公表の前提に加えない。中心証明が閉じなければ具体的な障害と証明済みの範囲を示す。公表判断ができる状態で止め、探索は自動再開しない。
 
 圏側では十二生成対象、次数零の道代数B、次数0・2の有限射影Hom、非退化なproper/right CY類を指定し、独立に定義した全対象を全21係数族で実現した。各cohomological degreeの有限補助重みが実MF複体への移送を有限和にし、arityごとの正規化が非冪零係数にも適用できる。十二B標識付き全Morita射の座標復元と合わせ、全スキームの fppf site上でCY標構版は `[S/G]`、直線版は `[S/(G⋊Gm)]` と同値となる。圏のsmoothnessはちょうど `F504` の可逆性であり、平滑部分は `S_sm=D(F504)` への制限である。原始CY類全体を保存し、基底変換と降下にも両立する。
 
@@ -26,14 +28,17 @@
 
 対象は補集合で完全なコンパクトbraneを使う相対模型で、十二対象と矢をperfect包絡内に構成する。抽象的な番号のみを共有する別の被覆との比較、任意の継続でのtrace保存、形式中心への延長、負巡回 OC の接続入力の独立検証と混標数基底の cyclotomic Frobenius の比較は残る。解析的入力を含む公表前の証明監査と先行性調査も継続する。
 
-## 統合長期目標
+## 既存成果と長期計画（追加探索は停止）
 
 第三目標は全素数における算術的Hodge鏡映対称性、第四目標は整保型形式論の圏論的・シンプレクティックな構成。ユーザー指定の課題 A–G は [研究方針](00_research_plan.md) を正本とする。A: 既存定理の監査・公表、B: 整数cyclic homologyとGauss–Manin接続、C: 原始階数12のHodge実現、D: 全素数のHasse不変量・形式Brauer群、E: TC^-・TPとFrobenius、F: Fukaya側の整数周期と保型Fourier展開、G: Borcherds積・special cyclesの圏論的説明。A・B優先、C・D・Fの独立部分を並行。公表前の研究草稿。個々の到達点と未証明箇所は以下の通り。
 
+- **捻りの積による算術計算**。[定理3.827](papers/sections/ams-koszul-moments.tex) の四項積と CY trace、[三開集合の整数座標](papers/sections/ams-koszul-units.tex)、[有限長 Witt 加法](papers/sections/ams-koszul-witt.tex) で高さ係数を計算する。
+- **自己同値と因子**。[§§3.330–334](papers/sections/ams-ten-global.tex) で十標識の自己同値空間と二つのツイストによる自由群の延長を扱う。
+- **生成重みの下限**。[系11.98](papers/sections/ams-so-arc-algebra.tex) で整数不変式環は重み119以下では生成されない。
 - **補助節点の周期から整数上の形式 Brauer 群則へ**。[定理3.785](papers/sections/ams-cyclic-suspension.tex) は普遍二十一係数模型で $z$ の一次の係数を別に動かし、原始接続と対から対数の全係数を得る。標数零で計算し、群則の係数を整数に戻してから特殊化する。[定理3.787](papers/sections/ams-cyclic-suspension-two.tex) は標数二の六段を一次と三次の周期係数で読む。[命題3.789](papers/sections/ams-cyclic-typical.tex) は先行する高さ条件の商に Frobenius を仮定せず素数冪の再帰を比較する。
-- **積・作用と継続**。[混合語](papers/sections/ams-action-copies.tex) と [相対複体](papers/sections/ams-action-restriction.tex) で [共有端と二つのホモトピー](papers/sections/ams-action-diagram.tex) を比較。[同じ積での摂動](papers/sections/ams-action-edge.tex) と [Morse 複体の変更](papers/sections/ams-action-morse-change.tex) を区別。後者の同時比較の障害は局所化後の指定部分圏で消える。
-- **対の二捩れ**。$u=0$ で [五文字の階数44の商への像](papers/sections/ams-higgs-five-vanish.tex) が Hasse 零上で消え、二双曲対ごとの四方向で四入力までの比較を得た。[六文字](papers/sections/ams-higgs-six-determinant.tex) の候補は二形式一つと階数45の部分に属する四形式40個に絞った。全体の消滅は未決。
-- **第三係数と入力数**。[定理3.806](papers/sections/ams-third-axis.tex) は平滑幾何点で高さ三以上のとき、第三係数と高さ四以上の判定に必要な最大入力数の未決の素数を $p\equiv1\bmod42,\ p\ge127$ に絞る。
+- **積・作用と継続**。[混合語](papers/sections/ams-action-copies.tex) と [相対複体](papers/sections/ams-action-restriction.tex) で [共有端と二つのホモトピー](papers/sections/ams-action-diagram.tex) を比較。[同じ積での摂動](papers/sections/ams-action-edge.tex) と [Morse 複体の変更](papers/sections/ams-action-morse-change.tex) を区別。[定理3.818](papers/sections/ams-action-integral.tex) では共通の直接評価を使って局所化前から同時に消去する。
+- **対の二捩れ**。$u=0$、法 $J^5$。[五文字](papers/sections/ams-higgs-five-edges.tex) は高さ三以上で消滅。[定理3.804](papers/sections/ams-higgs-six-determinant.tex) の基底変更の項を訂正し、[六文字](papers/sections/ams-higgs-six-coordinates.tex) の消滅判定を法二の901座標に絞った。幾何的な値は未決。
+- **第三係数と入力数**。[定理3.830](papers/sections/ams-third-four.tex) は高さ三以上の平滑幾何点で標数二・三・四十三に16・46・74、その他に86入力を得る。斉次環と粗商の差に標数421の例がある。
 - **平方負六の枝と二乗の核**。[定理3.809–系3.813](papers/sections/ams-ten-square.tex) は奇数冪と偶数冪の変形の違い、自然変換の合成イデアルと標数二での跳び、十標識を保つ自己同値の非分離な開部分群を与える。Huybrechts–Thomas と [Toda §4](https://arxiv.org/abs/math/0603050v1) の曲線上の先行構成を踏まえ、多変数・混標数と非平坦基底変更での差分を監査する。
 - **重み252の持上げ**。[五変数の一般の超平面](papers/sections/ams-so-hyperplane.tex) で幾何点固定後の共通解を構成。[六変数での移送の限界](papers/sections/ams-so-transfer-obstruction.tex) は特定の方法に対する障害であり、六変数での解の有無は未決。
 - **消滅周期から形式 Brauer 群の第二係数へ**。[定理3.762](papers/sections/ams-cyclic-second.tex) は奇素数で原始接続、対と Hasse 多項式から Hasse 零上の $[p]$ の $p^2$ 次係数を復元する。節点での二桁目の誤差は $pH_p$ の倍数。混標数で先に割り、得られた斉次式を特殊化する。
@@ -264,7 +269,21 @@ Kは代数閉包後に長さ5の単一Jordan blockの線形α7商となる。ter
 .venv/bin/python -B scripts/verify_e12_rational_slopes.py
 ```
 
-v0.61 で Python 154本と C++ 2本の有限検算が通過した。次の8本は周期と形式群、素数冪の再帰、二標点の継続、五・六文字、位数七の二点、ツイストの冪、五変数での持上げを検査する。
+探索を区切るまでに Python 161本と C++ 3本の有限検算が通過した。全件の再実行を通常手順にしない。局所課題に対応する追加検算は符号、五・六文字、整数座標と高さ、ツイスト、制限像を調べるもの。必要なものだけ選ぶ。
+
+~~~bash
+.venv/bin/python -B scripts/verify_e12_action_incidence.py
+.venv/bin/python -B scripts/verify_e12_higgs_five_edges.py
+.venv/bin/python -B scripts/verify_e12_higgs_six_auxiliary.py
+.venv/bin/python -B scripts/verify_e12_koszul_witt.py
+.venv/bin/python -B scripts/verify_e12_third_four.py
+.venv/bin/python -B scripts/verify_e12_ten_global.py
+.venv/bin/python -B scripts/verify_e12_so_arc.py
+c++ -std=c++17 -O3 scripts/verify_e12_higgs_six_coordinates.cpp -o build/check-six
+build/check-six
+~~~
+
+続く8本は周期と形式群、素数冪の再帰、二標点の継続、五・六文字、位数七の二点、ツイストの冪、五変数での持上げを検査する。
 
 ~~~bash
 .venv/bin/python -B scripts/verify_e12_cyclic_suspension.py
@@ -558,10 +577,10 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 `python scripts/verify_e12_integral_mckay.py` には既存の実行PASSがある。n=2,3,7のtoric chart・単項式Hom、1772個の有限単項式Čech複体と30個の符号配置、全12 chartのcluster syzygy 24本、臨界代数の中心関係を整数演算で検算した。さらに独立21係数の方程式から偏微分を生成し、a61,a40,a30,a60のpivot −1,−1,+1,−1による三角消去と元の全四式への再代入を確認した。これは生成性・大域Morita同値・原始CY類保存・判別因子の全域同定の形式証明ではない。全次数の単項式計算、大域化、cyclic一意性は本文の構造証明による。旧大規模計算は今回は再実行していない。
 
-v0.61 は LuaLaTeX・latexmk で主稿1086頁、短稿56頁と SyncTeX を生成。最終ログで警告・参照切れ・overfull/underfull・欠字なし。両稿の TeX ソース計311個、主稿の label 1857個、書誌キー185件を確認。主稿1–15、816–853、1065–1071、1084–1086頁と短稿全頁を縮小表示で点検した。PDF の SHA-256 は主稿 `16305f3deeddfdcbe4040d49ddca89f47126b25e3f9d86ec1816408009bc2b6f`、短稿 `23df413371734e44011b55cceec5b70e40ec5260b8e59bc6b53a85f5f665ea84`。作業用ディレクトリの日本語 TeX 環境で `bash scripts/setup_codex.sh --check` と VS Code 設定の確認、レシピ相当の `latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex` を実行した。VS Code UI と形式証明器は未使用。生成物は Git で追跡しない。
+v0.62 は LuaLaTeX・latexmk で主稿1128頁、短稿56頁と SyncTeX を生成。最終ログで警告・参照切れ・overfull/underfull・欠字なし。両稿の TeX ソース計326個、主稿の label 1934個、書誌キー189件を確認。主稿1–15、816–819、840–844、846–893、1109–1112、1126–1128頁と短稿全頁を縮小表示で点検した。PDF の SHA-256 は主稿 `6a0e9ba1a316a6ce8eb46459abfd143da5582b5f7de1474dc2200a5fa83a3f94`、短稿 `ff0676b81f60da3427225288f26ffc9c8f964dbb33e3988c91766adfce499687`。作業用ディレクトリの日本語 TeX 環境で `bash scripts/setup_codex.sh --check` と VS Code 設定の確認、レシピ相当の `latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex` を実行した。VS Code UI と形式証明器は未使用。生成物は Git で追跡しない。
 
 
-現行ソースには、補助節点の縮尺で $[xy]P_1$ を残す局所訂正と、Toda §4 との先行性比較を反映している。上記の全体組版・頁数・PDF ハッシュはこの差分の反映前の v0.61 に対する記録である。局所訂正の重み、臨界値、Hessian の恒等式、追加引用の定義と参照、`git diff --check` は確認済み。差分反映後の再組版は未実行で、今回の確認環境には `lualatex.fmt` と `ltjsarticle.cls` がない。既存の組版環境で再生成する必要がある。
+補助節点の重み10の $xy$ 項と Toda §4 を含む並行変更を保持した。
 
 ## 再現
 

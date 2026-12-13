@@ -1,6 +1,6 @@
 # 現行研究ノート
 
-2026-12-13 / v0.61
+2026-12-13 / v0.62
 
 
 ## 算術的実現を比較する際の留意点
@@ -620,15 +620,16 @@ $n\le 2j$ なので $j<r$ なら還元できる。
 |---|---|---|
 | 積と円板データ | [命題3.790](papers/sections/ams-action-copies.tex) と [相対鎖の収縮](papers/sections/ams-action-restriction.tex) でラベル付き共通圏に拡大。鎖の包含とコチェインの制限の向きは逆。[定理3.794](papers/sections/ams-action-diagram.tex) は二つの三段複体で共有端と両ホモトピーの比較を与える。 | 基準構造、内部の球面のない構造、台の制限、Morse 対と三流線を共通にする。両側で指定した解の比較には球面の剛性を使う。 |
 | 同じ積での二標点の摂動 | [定理3.796](papers/sections/ams-action-edge.tex) では四段階に分けて一枝ずつ動かす。 | 二つの CO に同じパラメータを一斉に入れると同一解の自己横断性が問題になる。比較の合成交差項を落とすと整数行列で誤差 $\pm1$ が残る。 |
-| Morse 複体 | [定理3.799・系3.800](papers/sections/ams-action-morse-change.tex) では一標点の OC・CO は局所化前から比較可能。二標点には積、作用それぞれの写像複体の次数 $-1$ に一つずつ障害が残る。 | 指定部分圏を局所化した後の偶数性で同時に消える。この消滅を先に使って OC の比較を証明する循環を避ける。 |
+| Morse 複体 | [定理3.799・系3.800](papers/sections/ams-action-morse-change.tex) では一標点の OC・CO は局所化前から比較可能。二標点には積、作用それぞれの写像複体の次数 $-1$ に一つずつ障害が残る。 | 局所化後の偶数性のほか、[定理3.818](papers/sections/ams-action-integral.tex) の直接評価を通せば局所化前から同時に消える。この消滅を先に使って OC の比較を証明する循環を避ける。 |
 | 被覆、球面、枝の対応、次数原点 | [定理3.632](papers/sections/ams-mixed-weighted-sign.tex) の指定で補正前の符号は $-1$。[定理3.656](papers/sections/ams-pants-reindex.tex) と系3.800 で指定継続における trace の保存を扱う。 | 指定を保ったときの相対符号の一致と絶対符号の独立検証を分ける。 |
 
 [Perutz–Sheridan v2, Theorem 2.12, Lemmas 2.19, 4.4, §§7.2, 7.6](https://arxiv.org/abs/2203.15482v2) の選択とラベル、[Sheridan v1, (7)–(9), Theorems 5.7, 5.9, Appendix C](https://arxiv.org/abs/2511.01656v1) の向きと積、[Schwarz, (4.19), Corollaries 4.12–4.13](https://arxiv.org/abs/math/9905152v1) を照合した。二重化を二標点の区間に延ばす条件と共有端の比較を明記した。[検算](scripts/verify_e12_action_continuation.py) では濾過417280件と収縮160例等を確認した。有限検算の対象に正則性の解析は含まれない。
 
 ## 四方向の比較と反復語に残る二捩れ
 
-- $u=0$ として [定理3.801–命題3.803](papers/sections/ams-higgs-five-vanish.tex) では、平方の原像を辺と三角形で明示する。跡の前に残る四乗を Hasse 零で消し、階数44の商への像を零とした。[van der Geer–Katsura, Theorems 5.1, 5.7](https://ems.press/content/serial-article-files/31479) の Frobenius の役割は長さ一で使う。普遍 Hasse 零環での切断の等式を任意の基底に移す。二双曲対の四方向ごとには整数上で四入力まで比較できる。比較を全方向に貼ることは未証明。六方向の一組の $a,b$ を二次の変化まで取れば $\epsilon_2 V$ を読める。一般の二捩れには一次までで足りない。[検算](scripts/verify_e12_higgs_five_vanish.py) の証拠列11265が曲面で実現されるか、幾何的な $\epsilon_2$ の値と階数726の残りの成分は未決。
-- [定理3.804](papers/sections/ams-higgs-six-determinant.tex) では十方向、法 $J^5$、$u=0$ の比較における四入力 $L$ の挿入を残す。頂点の階数 $1,6,1$ の行列検査で、六入力の二捩れは法二の二形式一つと四形式40個からの像になる。各四形式は $\Omega\wedge\bigwedge^2+\langle\gamma_2(\Omega)\rangle$ の階数45の部分に入る。独立性は主張しない。[検算](scripts/verify_e12_higgs_six_determinant.py) の外に二形式の問題がある。法二で平坦な $D=\sum\theta_iD_i$ に対する交換子を同じ行列 $A$ で二つ作ると、積の跡は $\mathrm{tr}((D_iD_j+D_jD_i)A^2)=0$。同型の行列検査の階数を増やしてもこの項は検出できない。
+- $u=0$、法 $J^5$ とする。[定理3.801–命題3.803](papers/sections/ams-higgs-five-vanish.tex) の平方の原像により、Hasse 零で階数44の商への像は零。[定理3.822](papers/sections/ams-higgs-five-edges.tex) では、整数上で交換ホモトピーを交代化してから二入力の原像を対称に取り、三双曲対に制限した六方向の六行を全て法二の Čech 境界とした。[検算](scripts/verify_e12_higgs_five_edges.py) は各辺の多項式で原像を構成する。$\mathcal L=V(2\epsilon_2[Z_4]+\epsilon'_2\Omega)$ なので高さ三以上で全十方向の四入力までの比較が存在する。高さ二の例 $z^2+y^3+x^7+x^3z+x$ で、三対の法四の一行と四対の法二の一行が必要。八方向で全ての対称性を課すと検査行列の階数が $\Omega$ の列を追加しても5572のままである。六方向の議論をそのまま延ばして消滅を推論しない。一般の二捩れの検出の限界は [検算の証拠列11265](scripts/verify_e12_higgs_five_vanish.py) に残す。
+- **定理3.804 の訂正。** [第二行列の検査](papers/sections/ams-higgs-six-determinant.tex) で固定基底の分割平方から来る $\beta\wedge R(z)$ を落とせない。双曲基底の最初の五文字の張る $P$ で $z=v_1+v_2+v_3$、$\beta=\theta_4\theta_5$ とすると $P\cap\ker(\theta_1+\theta_2+\theta_3)$ 上で非零になる。これは任意の候補に対する反例である。極大全等方五方向で異なる三変数の積の係数を比較して $\beta=b\Omega$ を得てから、四形式の制限が消える。平坦な行列の交換子の跡が零という計算は固定基底での分割平方の消滅を与えない。$K_0$ には五次以上であることだけを使う。
+- [定理3.823–825](papers/sections/ams-higgs-six-coordinates.tex) では隣接対を除く射影と法二の十一軌道の消去で8445列の分裂単射を確認。さらに $b=\epsilon_4 H_2^4$、二次の補正矢印で $\lambda=\lambda'$ を得た。従って六文字の消滅は $b$ と階数45の部分にある20個の四形式、計901座標の消滅と同値。$\epsilon_4$ とこれらの幾何的な値は未決。各座標が独立に実現するとの主張は含まない。[Schedler, Theorem 1.1.4, §1.2, Appendix A](https://arxiv.org/abs/0704.3278v3) の巡回商と書換えに対し、ここでは内部微分を保つ長さ六の射影を使う。[階数](scripts/verify_e12_higgs_six_coordinates.cpp) と [補正・反例](scripts/verify_e12_higgs_six_auxiliary.py) を別々に検算できる。
 
 ## 平方負六の枝の自然変換、第三係数と五変数での持上げ
 
@@ -638,9 +639,29 @@ $n\le 2j$ なので $j<r$ なら還元できる。
 
 任意の $R$ 代数 $D$ で恒等と $K^n$ の間の両向きの自然変換の合成イデアルは $n=1$ で $(f)$、$n\ge2$ で $f((f):_D2)$。後者は元の環では $(f^2)$、標数二で通常射を取り直すと $(f)$ になる。[検算](scripts/verify_e12_ten_square.py) で $(\mathbf Z/4)[t]/(t^3)$、$f=t$ のときは8元。十項を保ち一つの比較で規格化した自己同値の層には、枝外で整数枚を貼った非分離なエタール群が開部分群として入る。十二標識のモジュライ同値は保たれる。
 
-[定理3.806](papers/sections/ams-third-axis.tex) は位数七の軸上の二点を同時に変形する。$p\bmod7$ が3、5のときは四次、三次までの差を使い、6のときは Artin 不変量一の二点で初項を比較する。[Ogus, Lemma 5, Proposition 11, Theorem 17](https://math.berkeley.edu/~ogus/preprints/k3strat.pdf) の高さ層の二次項と本稿の完備局所形の役割を区別する。[検算](scripts/verify_e12_third_axis.py) で $p=61,73$ の補正後の値は $(60,39),(7,3)$。第三係数と高さ四以上の判定の最小入力数は、平滑幾何点で高さ三以上のとき $p\equiv1\bmod42,\ p\ge127$ に残る。
+[定理3.806](papers/sections/ams-third-axis.tex) は位数七の軸上の二点を同時に変形する。$p\bmod7$ が3、5のときは四次、三次までの差を使い、6のときは Artin 不変量一の二点で初項を比較する。[Ogus, Lemma 5, Proposition 11, Theorem 17](https://math.berkeley.edu/~ogus/preprints/k3strat.pdf) の高さ層の二次項と本稿の完備局所形の役割を区別する。[検算](scripts/verify_e12_third_axis.py) で $p=61,73$ の補正後の値は $(60,39),(7,3)$。残る $p\equiv1\bmod42,\ p\ge127$ は [定理3.830](papers/sections/ams-third-four.tex) で扱う。
 
 [定理11.95](papers/sections/ams-so-hyperplane.tex) は幾何点固定後の一般の五変数の超平面で、偶数次の項だけで位数十二以上の全ての級数を持ち上げる。[定理11.96](papers/sections/ams-so-transfer-obstruction.tex) は $Z_0$ の生成点で移送の和と $P_{36}$ の不変関数倍だけでは $g$ を得られないことを示す。第二切片の $V=0,\ H=t x^3$ で移送像は $t^{14}k[[t^2]]$、$P_{36}=t^{12}$、$g=c^6t^{12}$。剰余体での四乗条件を使う。$P_{36}$ は持ち上がるので、一般の非存在は従わない。[検算](scripts/verify_e12_so_hyperplane.py) は次数十二で1819から1820への階数増加と、次数十四の3060、直線での十五次までを含む。
+
+## 整数 HMS 公表前点検　外部二辺の比較
+
+**判定　成立を確認（既設の解析を前提とする追加部分）。** 対象は [外部の二辺を順に有限区間に替える命題3.817](papers/sections/ams-action-exterior.tex) 一件。正の相対類を含め bulk は零、固定した因子系・帯・通常の積・球面のない J_*、対称な安定化標点、通常の語での総次元 0、1 に限る。Cardy の二出力自体と全ての円板の共通正則化を再証明した判定ではない。
+
+- **正則性**　合流時の同じ曲面との自己交叉は第二条件のみ同位でずらす。カットオフ χ は 0<χ<1 で χ′<0 と取れば、同位全体の因子層横断性を t に引き戻せる。t=1 でずれはなく、長さ L が動くのは一枝だけなので二解のパラメータへの対角横断性は不要。L>0 では短時間の場を動かせる。
+- **コンパクト性**　prop:ams-cardy-relative と prop:ams-action-relative の曲率上界・交数・内部木の縮約、縮約後の特別な点での台の指定を使用。Cardy の二円板の対角とは違い、合流時は一評価を横断交叉 Z に入れる。因子接触はさらに実二次元以上を失う。外部長と中央長の二破断は臨界点を固定して次元が二つ下がる。t=1 の二帯には共通法線が一つ、外部の破断を加えて初めて二つになる。
+- **接合・向き**　t=1 では動く枝にだけ L の列を残す。t=0 は埋めた円板で二階以上の Sobolev 評価、Morse 無限長は安定・不安定方向のグラフを用いる。通常端で tame 性から自己共役性は従わないという既訂正を確認した。lem:ams-cap-strip-inverse、lem:ams-cap-neck、prop:ams-cap-tame-collar の両側逆を使い、固定した適合模型以外のスペクトル分解は用いない。内部点を含む厚い部分で残る変数について一階まで収束する既定の襟が必要。外部区間を先に取ると基本の法線の交換が一回入り、二式の端の符号はともに ΔP − B の継続 + A l。交叉の法余次元は偶数。これは既定の向き線に対する相対符号である。
+- **射程**　入力の末尾を先頭へ移す通常の Hochschild 符号と零入力を含む境界に限る。負巡回の全次数の比較は含めない。Morse 系が異なるときは共通の直接評価を経る選択に対し、局所化前から二つの障害の原像がある。障害群自体の消滅を使えるのは別途指定された局所化後の部分圏。任意に固定した比較、次数 −2 の原像の一意性、反転側の絶対符号には拡張しない。
+
+
+**依存の向き。** 通常端では tame 性から自己共役性を導かない。境界の鎖公式が先にあり、原始性・生成性・HH 単位による検出に使う。この長方形の比較にはそれらや局所化後の Hochschild 群の偶数性を使わない。同じ Morse 系では積を固定した辺の変更と混合系への包含を区別する。異なる系では上記の直接評価を通す。Cardy の既存の解析的入力の全再証明を行ったとの結論は取らない。これで限定監査を区切る。
+
+## 局所課題の区切りと確認の範囲
+
+- [定理3.818–命題3.821](papers/sections/ams-action-integral.tex) では二標点の積・作用に同じ直接評価の一標点の比較を使う。外部の辺を一本ずつ有限区間にし、交点条件の差を道で補正する。奇次数の消滅を使う場所は K3 の有限 Morse 複体と双対。一般の比較を指定すると交叉形式による条件が要る。次数 −2 の原像の一意性は含まない。[46生成元の検算](scripts/verify_e12_action_incidence.py) は符号計算に限る。
+- [定理3.827](papers/sections/ams-koszul-moments.tex) では捻り列の Koszul 複体に対する四項積で trace を規格化し、六つの長方形の最高項から $z^*=S-z$ を得る。元の球面上の四入力までで十分との主張は含まない。[定理3.828](papers/sections/ams-koszul-units.tex) で $s=wxy$、$u=U(t/s)$、$P=zz^*$ として $(1-tS/s-tuP/s)u=t/s$。分子での代入には総次数 $n$ の項を $s^{n-1}$ 倍する。$s=7$ で分母や次数を落とすと破れる。[定理3.829](papers/sections/ams-koszul-witt.tex) の三つの部分群で割る表示は、標数 $p$ で $F$ を冪、次の係数を Witt 加法の繰り上がりとして記述する。[Hazewinkel §§5.25–5.40, (7.4)](https://arxiv.org/abs/0804.3888) の演算と [van der Geer–Katsura 5.1, 5.7](https://ems.press/content/serial-article-files/31479) の高さ判定に基づく。[検算](scripts/verify_e12_koszul_witt.py) は周期の最初の12項、標数二の六段と三・五・七の例を含む。非平坦な係数変更は各有限段で行う。
+- [定理3.830](papers/sections/ams-third-four.tex) の結果は高さ三以上の平滑幾何点で標数二・三・四十三に順に16・46・74、その他86入力。位数四の逆引戻しを使う。高さの微分は解消の抽象一次変形で計算してから偏極条件を課す。完全交叉は斉次環での主張。標数421で $b_2=1$ のチャートは粗商に降ろすと余次元三で四生成元以上を要する。[検算](scripts/verify_e12_third_four.py) の一次係数は225。二点の分離では常に $U(C+\delta)=0$ を課す。
+- [§§3.330–334](papers/sections/ams-ten-global.tex) は十標識を保つ自己同値空間上に自然変換で因子を与える。[Lieblich 4.2.1](https://arxiv.org/abs/math/0502198v2) の表現可能性、[Volkov 2.7(4), 3.4](https://arxiv.org/abs/1901.10904v2) の二つのツイストの自由群を使い、全変形に延びる部分群と点ごとに残る自由基底を求めた。群全体の生成や全ての回転は含めない。[検算](scripts/verify_e12_ten_global.py) は回転分解3321組等。
+- [§11.37](papers/sections/ams-so-arc-algebra.tex) は三重根の族で重み96までの生成部分の像を $\mathbf F_2[t^4,f^4,t^8e^4]$ と決める。[1461行の検査](scripts/verify_e12_so_arc.py) は [積の添字](scripts/e12_so_arc_products.txt) から再計算し最小精度は22ビット。整数環は重み119以下では生成されない。重み252の持上げには120・144・228・240・252のいずれかで指定の項が必要であり、存在の結論はない。
 
 ## 標識付きモジュライ比較の定式化と着手点
 
