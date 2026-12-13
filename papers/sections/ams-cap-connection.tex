@@ -1,0 +1,93 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{元の語上の接続の二次項と挿入の比較}
+\label{subsec:ams-cap-connection}
+
+定理\ref{thm:ams-cap-bar}は接続についても有限の式を与える。
+係数方向$\lambda$と水平な弦の基底を固定する。
+$\widetilde D_\lambda$は各語の係数に作用し、
+$\mathcal I_\lambda,\mathcal J_\lambda$は$D_\lambda\mu$の挿入とする。
+以下では\S\ref{subsec:ams-integral-cyclic}の核上の接続の
+\emph{鎖写像の式}を使い、閉側との比較は使わない。
+ブロックを
+\[
+ \mathcal I_\lambda=\begin{pmatrix}I_\lambda&E_\lambda\\0&0\end{pmatrix},
+ \qquad
+ \mathcal J_\lambda=\begin{pmatrix}0&0\\U_\lambda&0\end{pmatrix},
+ \qquad
+ T_\lambda=u\widetilde D_\lambda-\mathcal I_\lambda-u\mathcal J_\lambda
+\]
+と書く。曲率零で挿入後の演算を使うときは、
+bounding cochainの係数微分も含める。
+
+\begin{proposition}[補助単位の消去と接続]\label{prop:ams-cap-connection}
+$K$を上のいずれかの収縮とする。
+$T_\lambda$が$D_\nu$と可換なら、元の語上で$D$と可換な接続作用素は
+\begin{equation}\label{eq:ams-cap-connection}
+ \begin{aligned}
+ T^C_\lambda&=P T_\lambda J\\
+  &=-I_\lambda+
+   u\bigl(\widetilde D_\lambda+E_\lambda K N+hK U_\lambda\bigr)
+       +u^2 hK[\widetilde D_\lambda,K]N .
+ \end{aligned}
+\end{equation}
+特に$u^3$以上の項はない。
+命題\ref{prop:ams-cap-filtered}の完備化上で
+中央の$K_0$を整数係数で取れば二次項も零である。
+\end{proposition}
+\begin{proof}
+$D_\nu J=JD$、$P D_\nu=DP$により可換性を得る。
+$PJ=1$だから係数に対するLeibniz則も保たれる。
+$N$は係数に依存せず、$K^2=0$なので
+\[
+      P\widetilde D_\lambda J
+          =\widetilde D_\lambda+u hK[\widetilde D_\lambda,K]N .
+\]
+二つの挿入との積はそれぞれ
+$I_\lambda-u E_\lambda KN$と$-hK U_\lambda$である。
+完備化上の$K$の式を微分すると
+\[
+        [\widetilde D_\lambda,K]
+          =-K[\widetilde D_\lambda,\Delta]K
+\]
+だから左からもう一度$K$を掛ければ消える。
+これは完備化での特定の収縮の性質であり、
+長さ直和に取り直した任意の$K_{\mathrm{bc}}$の性質とはしていない。
+\end{proof}
+
+\paragraph{接続ホモトピーの移送.}
+二つの補助単位の核の間の次数零の鎖写像を$f$とし、
+始域と終域を下添字$1,2$で区別する。
+写像複体の微分を$\delta$とし、
+$fT_1-T_2 f=\delta L$が成り立つとする。
+$L$は係数線型とする。このとき
+\[
+ \begin{aligned}
+ f_C&=P_2 f J_1,\\
+ f_C T_1^C-T_2^C f_C
+     &=\delta\bigl(P_2 (L-fH_1T_1+T_2 H_2 f)J_1\bigr).
+ \end{aligned}
+\]
+実際、$J_iP_i=1-\delta H_i$を二箇所に代入すればよい。
+$H_1J_1=P_2 H_2=0$により右辺のホモトピーは係数線型である。
+この式で$f=1$、$L=0$とすれば、収縮の選び直しでの接続比較となる。
+正の挿入には補題\ref{lem:ams-oc-insertion}の$f,L$を使える。
+この場合、比較写像は
+\[
+    f_C=\mathscr F_C+u h_2 K_2\mathscr F_W K_1 N_1
+\]
+であり、$\mathscr F_C$だけを機械的に延長する必要はない。
+この比較は各$\mathfrak m$進有限商で行い、係数の極限を取る。
+
+さらに、二方向に対して核上での曲率が
+$[T_\lambda,T_{\lambda'}]=\delta R_{\lambda,\lambda'}$と書けるとき、
+元の語上では
+\[
+ [T^C_\lambda,T^C_{\lambda'}]=
+ \delta\Bigl(P\bigl(
+ R_{\lambda,\lambda'}-T_\lambda H T_{\lambda'}
+                       +T_{\lambda'}H T_\lambda\bigr)J\Bigr)
+\]
+となる。これも同じ恒等式の代入である。
+$R_{\lambda,\lambda'}$が係数線型なら右辺で選んだホモトピーも
+$PH=HJ=0$により係数線型である。
+個々の演算には除法がなく、係数変更は導分が延びる範囲で行える。

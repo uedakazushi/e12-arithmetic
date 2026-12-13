@@ -1,0 +1,177 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{全係数族での負巡回標構の分母}
+\label{subsec:ams-cyclic-pole}
+
+ここでは平滑開集合の外へどの倍数が延びるかを計算する。
+$A$ を整数上の二十一係数環またはその素体への還元、
+$\Delta=F_{504}$、$Q=A[x,y,z]/(f,f_x,f_y,f_z)$ とする。
+$f$ は \S\ref{subsec:ams-integral-boundary-charts} の $w=1$ の式で、
+$t=a_{6,0}$ として $f=h(x,y,z)-t$ と書く。
+$C$ は補題\ref{lem:marked-degreewise-polynomial-transfer}の十二対象の
+相対 Hochschild 鎖、$e$ は留数標構とする。上付きはコホモロジー次数である。
+\[
+ C_N=(C[u]/u^{N+1},b+uB),\qquad |u|=2,\qquad
+ I_N e=\operatorname{im}\big(H^{-2} C_N\to H^{-2}C[\Delta^{-1}]\big)
+ \quad(N\ge0).
+\]
+ここで右辺の標的は Hochschild ホモロジーを局所化したものである。
+標数二の $g$ は定理\ref{thm:so-critical-two}の被約判別式である。
+
+\begin{theorem}\label{thm:ams-cyclic-pole}
+この写像は単射であり、像を次の表で与える。奇素数では $r=(p-1)/2$ とする。
+\[
+\begin{array}{c|c}
+\text{係数}& I_N\\ \hline
+\mathbf Z,\ \mathbf Q&(\Delta^{N+1})\\
+\mathbf F_2&(g^{\min(N+1,2)})\\
+\mathbf F_p,\ p>2&
+ (\Delta^{\min\{N+1,\ \max(r,N-r+1),\ p\}})
+\end{array}
+\]
+従って全係数で無限に持ち上がる先頭項のイデアルは、整数上では零、
+各標数 $p>0$ で被約判別式の $p$ 乗である。
+これは全係数環またはその一括還元での主張であり、
+特異な一曲面への基底変更で像が保たれるとは主張しない。
+\end{theorem}
+
+\paragraph{鎖の下端と障害群.}
+定理\ref{thm:ams-relative-perfect-window}、
+\ref{thm:ams-boundary-resolution-morita}と
+\cite[Theorems~1.2, 4.7]{ChenTuKellerBase}で
+$Y$ 上に移す。平滑性を要しない。
+命題\ref{prop:ams-critical-discriminant-normalization}の消去から、
+どの係数でも $f$ を法とした三偏微分は正則列であり、$Q$ は有限 $A$ 加群、
+かつ素環上の多項式環である。$J\subset\mathcal O_Y$ をその臨界イデアルとする。
+HKR 濾過の第 $i$ 商は $L\!\bigwedge^i L_{Y/A}[i]$
+\cite[\S4, pp.~6--7]{AntieauCyclic}である。
+超曲面上での二項表示 $[\mathcal O\xrightarrow{df}\mathcal O^3]$ の
+導来外積は、左項に分割冪を用いた $df\wedge$ の Koszul 複体である。
+後述の二側 bar 計算でもこの表示を確かめる。
+従って第零、第一、第二商の層はそれぞれ
+$\mathcal O,\Omega^1,J\omega$ のシフトである。
+第二商では $df\wedge$ で三形式へ送り、随伴公式を使った。
+$i\ge3$ の商は臨界部分上に支持され、
+次数 $3-2i$ にだけ $Q$ が残る。生成元は順に
+$\gamma_{i-3}(f)\,dx\,dy\,dz$ と書く。
+臨界部分は affine であり、濾過は完備で各次数には有限項しか寄与しない。
+以上の次数では異なる商を結ぶ微分はなく、
+命題\ref{prop:ams-boundary-primitive-dualizing}と
+$\Gamma(Y,\mathcal O)=A$ より
+\begin{equation}\label{eq:ams-cyclic-edge}
+ H^{-2}C=\ker(A\to Q)e,\quad
+ H^{-2n-1}C=Q,\qquad H^{-2n-2}C=0\quad(n\ge1).
+\end{equation}
+実際、次数 $-2$ から後続の商の次数 $-1$ への微分はなく、
+$-2n-1$ には先行の商の次数 $-2n-2$ がない。
+同じ計算で臨界部分を含む affine chart へ制限しても障害群は変わらない。
+
+$\ker(A\to Q)$ は整数上では $(\Delta)$、法二では $(g)$ である。
+奇標数でも $(\Delta)$ になることを確かめる。
+被約像は整で、係数環は多項式環なので、その方程式を $D$ とすると
+$\Delta\bmod p$ は $D$ の冪の単元倍である。
+一般臨界点では Hessian が可逆である。実際、原点で二次部分を
+$z^2+xy$ にできる。$D$ の微分は非零なので、
+$Q$ 上で $dD$ を $df,df_x,df_y,df_z$ の一次結合として書き、
+三変数方向を見ると $dD$ は $df$ の非零倍である。
+定数項と三つの一次項の係数方向で比を取れば $x,y,z$ が得られ、
+像への射は双有理である。整数上の $A/(\Delta)\to Q$ について
+定理\ref{thm:so-critical-two}の長さの議論を使うと、$D$ の冪指数はこの次数一に等しい。
+ここで $Q/p$ は整域なので一般点で複数の素点を加える必要はない。
+
+式\eqref{eq:ams-cyclic-edge}より $H^{-2}C_N$ の元は先頭項で一意に決まる。
+$N=n-1$ から一段延長する障害は
+\begin{equation}\label{eq:ams-cyclic-ob}
+ o_n:I_{n-1}\longrightarrow Q,\qquad
+ a\longmapsto[Bz_{n-1}],\qquad \sum_{j<n}u^j z_j\ \text{は }ae\text{ の持上げ}
+\end{equation}
+である。これは $A$ 線型であり、$I_n$ はその核となる。
+従って各段で被約方程式の冪指数は高々一だけ増し、
+障害の非零性は $Q$ の分数体で検出できる。無限段の像は交叉に一致する。
+実際、全段で類が持ち上がれば、差の境界を持ち上げて引くことにより
+同じ鎖の続きを選べる。無限積と局所化の交換は使わない。
+
+\paragraph{有限段で必要な de Rham 比較.}
+$P=A[x,y,z],\ R=P/f$ とし、$D_f$ を $(f)$ の PD 包絡とする。
+$\Omega^\bullet_{P/A}\otimes_P D_f$ は
+$d\gamma_j(f)=\gamma_{j-1}(f)df$ の微分を持ち、
+形式次数と PD 次数の和で減少濾過 $F$ を入れる。
+この chart で $ae$ が $N$ 段まで延びる必要十分条件は、
+\begin{equation}\label{eq:ams-pd-test}
+ \alpha\in D_f\otimes_P\Omega^2_{P/A},\quad
+ df\wedge\alpha\equiv a\,dx\,dy\,dz\bmod(f)_{\mathrm{PD}},\quad
+ d\alpha\equiv0\bmod(f)_{\mathrm{PD}}^{[N]}
+\end{equation}
+を満たす元が存在することである。零番の PD 冪は全体である。
+$n$ 段目の障害は前段の $d\alpha$ の $\gamma_{n-1}(f)$ 係数を
+$Q$ で読む。全体の符号は境界写像の規約に従う。
+
+まず \cite[Theorem~4.5 とその証明]{AntieauCyclic}の
+CW 濾過を第 $N+1$ 段で割る。
+Beilinson 濾過の第 $i$ 商は
+$(F^i L\Omega/F^{i+N+1}L\Omega)[2i]$ である。
+実際、第 $s$ の CW 部分がこの商を取る前の
+$F^{i+s}\widehat{L\Omega}[2i]$ に対応する。
+各 $0\le s\le N$ の CW 逐次商において、第 $i$ 商は
+$L\!\bigwedge^{i+s} L_{R/A}[i-s]$ である。
+上の Koszul 計算により $i<2$ では次数 $-1$ 以上、
+$i>2$ では $-3$ 以下である。よって次数 $-2$ は第二区分商だけで計算できる。
+有限 CW 列での完全性は各層の HKR 濾過からも分かる。
+この議論は $N$ の変更と両立し、一層の障害群にも同じ第二区分商が寄与する。
+
+次に Hodge 濾過を有限区間に切った $L\Omega$ を上の PD 複体で計算する。
+Hodge 完備化後の比較は \cite[Remark~3.33]{BhattDerivedDR}も参照。
+ここでは任意標数で必要な区間について直接証明する。
+二側 bar の第 $m$ 項に
+\[
+ P_m=P[v_1,\ldots,v_m,T],\qquad R_m=P_m/(T)
+\]
+を取る。中間は $A[v]$ の乗法、両端は $v\mapsto f$ と $v\mapsto T$
+で与える。$R_\bullet$ は $f$ の正則性により $R$ の多項式分解となる。
+$P_m$ の $(T)$ に関する PD 複体から $R_m$ の de Rham 複体への射は、
+$\gamma_{j-1}(T)dT\mapsto\gamma_j(T)$ ($j>0$) を使う縮約により
+各濾過商で擬同型である。
+一方、増大 $P_m\to P$ は全ての $v_i,T$ を $f$ に送る。
+この増大から来る PD 複体の射も、実現を取った後、各濾過商で擬同型になる。
+実際、和次数を固定し、さらに形式次数で分ければ、各 $\gamma_j(T)$ の係数は
+次数付き代数の二側 bar
+\[
+  \Omega^*_{P/A}\otimes^{\mathbf L}_{\Omega^*_{A[v]/A}}
+                    (\Omega^*_{A[v]/A}/v)
+\]
+の対応する形式次数である。右端で $dv$ は残る。
+$v$ と左端の $f$ が正則なので高次 Tor はなく、
+$\Omega^*_{P/A}/f$ が残る。$D_f$ の PD 次数 $j$ の商も
+$(P/f)\gamma_j(f)$ である。これは $f=h-t$ を絶対環で変数に取れば直ちに従う。
+残る微分は $df\wedge$ である。これで有限区間での比較と Koszul 表示の両方を得た。
+$F^2/F^{N+3}$ の次数二の元には PD 次数 $0,\ldots,N$ があり、
+次数三では $0,\ldots,N-1$ が残る。先頭の次数二を $df\wedge$ で読めば
+式\eqref{eq:ams-pd-test}となる。
+
+\paragraph{標数二.}
+$g=U f+\sum V_i f_i$ を $P$ に取り、$f_i$ は三変数での偏微分とする。
+$g^2 e$ には $\alpha=\sum V_i^2 f_i\,\iota_i(dx\,dy\,dz)$ が使える。
+$\iota_i$ は座標ベクトルによる縮約であり、
+$f_{ii}=0$ から $d\alpha=0$ である。
+一方 $ge$ の $o_1$ は $\sum\partial_i V_i$ の臨界点での値である。
+これが非零であることを確かめる。
+
+一般臨界点で代数閉体に延長して平行移動と線型変換を行い、
+$f=XY+Z^2+C_3+\cdots$ とする。ここで $C_3$ は三次部である。
+この形は Hessian の階数二と、その根基での二次形式の非消滅から従う
+（原点で二次部を $xy+z^2$ とできる）。
+$V$ をベクトル場として変換すれば発散は変わらず、
+式\eqref{eq:so-root-differential}により $V(0)=(0,0,v)$、$v\ne0$ である。
+$g$ の表示の $XY$ 係数から
+\[
+ 0=U(0)+(\partial_X V_X+\partial_Y V_Y)(0)+v[XYZ]C_3 .
+\]
+さらに係数の変化で $f$ をちょうど $Z$ だけ動かす。
+係数微分は変換を固定して行い、上の点を中心に $Z$ 方向の一次まで見ると、
+$f$ と三偏微分はその方向で二次以上だから
+$0=U(0)+\partial_Z V_Z(0)$ となる。
+従って発散は $v[XYZ]C_3$ である。
+平方を含む三次単項式はこの係数に寄与せず、
+平行移動前の $xyz$ 係数に線型変換の行列式を掛けたものが残る。
+実際、三変数を同時に含む項は $xyz$ 一つである。
+この自由係数は一般点で非零であり、ちょうど $H_2$ である。
+これで標数二の行が従う。

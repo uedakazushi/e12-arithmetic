@@ -1,6 +1,6 @@
 # E12の標識付き圏・K3モジュライと算術的鏡映対称性
 
-2026-12-13 / v0.57
+2026-12-13 / v0.58
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
@@ -30,6 +30,11 @@
 
 第三目標は全素数における算術的Hodge鏡映対称性、第四目標は整保型形式論の圏論的・シンプレクティックな構成。ユーザー指定の課題 A–G は [研究方針](00_research_plan.md) を正本とする。A: 既存定理の監査・公表、B: 整数cyclic homologyとGauss–Manin接続、C: 原始階数12のHodge実現、D: 全素数のHasse不変量・形式Brauer群、E: TC^-・TPとFrobenius、F: Fukaya側の整数周期と保型Fourier展開、G: Borcherds積・special cyclesの圏論的説明。A・B優先、C・D・Fの独立部分を並行。公表前の研究草稿。個々の到達点と未証明箇所は以下の通り。
 
+- **原始 left 類を表す負巡回鎖**。[§3.263](papers/sections/ams-cyclic-pole.tex) では $u^{N+1}$ を法とした全係数族の最小共通分母は整数上 $\Delta^{N+1}$。正標数では被約判別式の $p$ 乗で全段に延びる。[§3.264](papers/sections/ams-cyclic-node.tex) は奇素数冪での判定、[§3.265](papers/sections/ams-cyclic-weight.tex) は語長上界と原始十二本の鎖を与える。
+- **右の負巡回 trace**。[§§3.266–270](papers/sections/ams-cap-bar.tex) は通常の Hochschild 鎖での補正を自由出力と切れ目から全次数で与え、正の挿入後の完備化と異なる共通圏を比較する。二出力の Cardy の独立監査は残る。
+- **五文字と六文字の差**。[§3.271](papers/sections/ams-higgs-five-change.tex) と [§3.272](papers/sections/ams-higgs-five-zero.tex) は三次までの比較を替えたときの像、Hasse 零上の二捩れの自然性と法四での消去判定を与える。残る二捩れの幾何的な値は未決。
+- **幾何点の高さ判定**。[§3.273](papers/sections/ams-height-arity.tex) により、十二標識と trace を固定したとき必要十分な最大入力数は標数二で46、奇標数で86。通常性の判定だけなら全標数で Hasse 値の最小入力数と一致。
+- **根の交叉と SO の持上げ**。[§§3.274–275](papers/sections/ams-root-exceptional.tex) は六配置全ての垂直交叉と準楕円二配置の部分交叉、[§11.28](papers/sections/ams-so-nodal-inertia.tex) は十二節点での初期式と非被約な慣性による検査を扱う。
 - **通常端の証明の訂正**。引用先の tame 性だけでは漸近作用素の自己共役性が出ない。[補題3.684–命題3.687](papers/sections/ams-cap-tame-strip.tex) で帯の逆と接合を証明し直し、[定理3.688](papers/sections/ams-cap-free.tex) で相対類零の自由な出力を使う。[定理3.690](papers/sections/ams-cap-transport.tex) は一つの拡大圏内で全長の Hochschild 鎖の継続と trace の合成を比較。
 - **原始接続の計算**。[定理3.673・系3.674](papers/sections/ams-critical-metric.tex) は原始留数の微分の対を臨界代数で表し、十次小行列式と原始判別式を結ぶ。[定理3.675・系3.676](papers/sections/ams-metric-connection.tex) は対・標構を含む原始周期群の接続を、全標数で最大86入力から計算し、下界も示す。鎖の長さの上界は主張しない。
 - **四入力と Hasse の三乗**。[定理3.677–命題3.680](papers/sections/ams-higgs-five-line.tex) は五文字の四捩れに標準直線を構成し、三次比較による法四の不定性を示す。[定理3.681・系3.683](papers/sections/ams-higgs-five-hasse.tex) は普遍族で $2[L]=H_2^3\,2[Z_4]$、標数二で指定した双曲基底と二入力の下に $\Psi_s(b_4)=H_2^3$ を与える。
@@ -242,7 +247,19 @@ Kは代数閉包後に長さ5の単一Jordan blockの線形α7商となる。ter
 .venv/bin/python -B scripts/verify_e12_rational_slopes.py
 ```
 
-v0.57 で Python 124本と C++ 2本の有限検算が通過した。次の7本は通常端と合成の符号、五文字の直線と幾何的な検出式、計量と原始接続の四例、第二係数の根、複数点の変形、SO の持上げを調べる。有限検算の範囲には解析的な接合そのもの、任意の族での円板計数、全ての高次鎖比較は含まない。
+v0.58 で Python 131本と C++ 2本の有限検算が通過した。次の7本は節点での分割冪の再帰、円周作用、五文字の差と消去、幾何点の高さ、根の交叉、十二節点での向きを検査する。
+
+~~~bash
+.venv/bin/python -B scripts/verify_e12_cyclic_pole.py
+.venv/bin/python -B scripts/verify_e12_cap_circle.py
+.venv/bin/python -B scripts/verify_e12_higgs_five_change.py
+.venv/bin/python -B scripts/verify_e12_higgs_five_zero.py
+.venv/bin/python -B scripts/verify_e12_height_arity.py
+.venv/bin/python -B scripts/verify_e12_root_exceptional.py
+.venv/bin/python -B scripts/verify_e12_so_nodal.py
+~~~
+
+続く7本は通常端と合成の符号、五文字の直線と幾何的な検出式、計量と原始接続の四例、第二係数の根、複数点の変形、SO の持上げを調べる。有限検算の範囲には解析的な接合そのもの、任意の族での円板計数、全ての高次鎖比較は含まない。
 
 ~~~bash
 .venv/bin/python -B scripts/verify_e12_cap_transport.py
@@ -486,7 +503,7 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 `python scripts/verify_e12_integral_mckay.py` には既存の実行PASSがある。n=2,3,7のtoric chart・単項式Hom、1772個の有限単項式Čech複体と30個の符号配置、全12 chartのcluster syzygy 24本、臨界代数の中心関係を整数演算で検算した。さらに独立21係数の方程式から偏微分を生成し、a61,a40,a30,a60のpivot −1,−1,+1,−1による三角消去と元の全四式への再代入を確認した。これは生成性・大域Morita同値・原始CY類保存・判別因子の全域同定の形式証明ではない。全次数の単項式計算、大域化、cyclic一意性は本文の構造証明による。旧大規模計算は今回は再実行していない。
 
-v0.57 は LuaLaTeX・latexmk で主稿925頁、短稿56頁と SyncTeX を生成。最終ログで警告・参照切れ・overfull/underfull・欠字なし。両稿の TeX ソース計251個、主稿の label 1605個、書誌キー179件を確認。主稿1–12、148–153、200–205、566–569、672–708、905–910、923–925頁と短稿全頁を縮小表示で点検した。PDF の SHA-256 は主稿 `12643e4503d6cd801c50bd19f5639a33bcec86687e661d1b9957b87ec8cba75f`、短稿 `23df413371734e44011b55cceec5b70e40ec5260b8e59bc6b53a85f5f665ea84`。作業用ディレクトリの日本語 TeX 環境で `bash scripts/setup_codex.sh --check` と VS Code 設定の確認、レシピ相当の `latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex` を実行した。VS Code UI と形式証明器は未使用。生成物は Git で追跡しない。
+v0.58 は LuaLaTeX・latexmk で主稿965頁、短稿56頁と SyncTeX を生成。最終ログで警告・参照切れ・overfull/underfull・欠字なし。両稿の TeX ソース計264個、主稿の label 1666個、書誌キー183件を確認。主稿1–12、705–745、945–951、963–965頁と短稿全頁を縮小表示で点検した。PDF の SHA-256 は主稿 `075d709d3bb62c6379f3cb5814fc9165fb4de05a1c21d1cc6c374c72a91f8d29`、短稿 `23df413371734e44011b55cceec5b70e40ec5260b8e59bc6b53a85f5f665ea84`。作業用ディレクトリの日本語 TeX 環境で `bash scripts/setup_codex.sh --check` と VS Code 設定の確認、レシピ相当の `latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex` を実行した。VS Code UI と形式証明器は未使用。生成物は Git で追跡しない。
 
 
 ## 再現

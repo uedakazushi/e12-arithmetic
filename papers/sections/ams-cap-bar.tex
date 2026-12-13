@@ -1,0 +1,166 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{補助単位を除いた鎖での円周作用と最初の補正}
+\label{subsec:ams-cap-bar}
+
+厳密な単位があるときの $(1-r)sN$ 型のConnes作用素は
+\cite[Remark~27]{GanCircle}にもある。
+ここで$r$は懸垂符号を付けて末尾から読む回転である。
+以下では厳密な単位を選ぶ操作をせず、$A_\infty$演算を保ち、
+元のHochschild鎖の直和上で計算する。
+まず曲率零で、射複体が可換環$R$上の有界有限自由複体である場合を扱う。
+中央では$R=\Z$である。
+
+\begin{lemma}[左端での有限計算]\label{lem:ams-cap-bar}
+コホモロジー圏に単位があるとする。
+$W$に次数$-1$の写像$K$を取り、
+\[
+                 dK+Kd=1,\qquad K^2=0
+\]
+とできる。元の射の個数が$m$の語の像は、各項の文字数が$m+2$以下の有限和に取れる。
+各対象の単位の代表と、各順序対の射複体上の一つの
+ホモトピーを選べば、構成は充満部分圏への制限と可換である。
+\end{lemma}
+\begin{proof}
+$W$では補助単位の後に元の射が並んでいる。
+最初の射の直前にその始点の単位の閉代表$e$を挿入する写像を$E$とする。
+符号は$d$でこの二文字を掛ける項が正の左単位作用$U$になるように取る。
+すなわち、$d$の先頭の積の線は$p$と補助単位の二本を越え、
+$\mu^2(e,x)=e*x$を与える。
+挿入位置を含まない積は$dE+Ed$で消える。
+$d$の一文字の部分を$d_1$とすると、残る長さ保存項は
+先頭の因子の$U$であり、三文字以上をまとめる項は長さを下げる。
+
+補題\ref{lem:ams-cap-retract}の証明の通り$U$は
+ホモトピー圏で可逆な冪等元だから恒等である。
+ここでは$R$が体である必要はなく、
+$U$の錐が有界な射影複体で非輪状なら可縮であることを使う。
+従って先頭の因子だけに作用する次数$-1$の写像$R_1$を選び、
+$d_1R_1+R_1d_1=U-1$とできる。
+他の因子への微分はこの式で対消滅する。
+\[
+ L=E-R_1,\qquad M=dL+Ld-1,\qquad
+ K'=L\sum_{j\ge0}(-M)^j,\qquad K=K'dK'
+\]
+と置く。$M$は長さを真に下げるので$m$文字には$j<m$だけで足りる。
+$M$は$d$と可換であり、$dK'+K'd=1$となる。
+$dK'$と$K'd$は和が一、積が零の冪等元である。
+これで$K$の二式が従う。$K'$は文字数を高々一つ増やす。
+$d$は増やさないので、主張した上界を得る。
+\end{proof}
+
+\begin{theorem}[元の鎖での負巡回trace]\label{thm:ams-cap-bar}
+元の$C$上に
+\begin{equation}\label{eq:ams-cap-bar-circle}
+       B_C=-hKN,\qquad
+       t_0=t,\qquad t_k=F_k-G_{k-1}KN\quad(k\ge1)
+\end{equation}
+と置くと
+\[
+ B_C^2=0,\qquad bB_C+B_Cb=0,\qquad
+ t_k b=-t_{k-1}B_C \quad(k\ge1).
+\]
+特に$t_1$は円板パラメータによる計数と、
+回転して左端の収縮を施した語での切れ目の計数との差である。
+この結果は、補助単位の核上の巡回写像を、
+同じ円周作用を表す元の鎖に移したものである。
+\end{theorem}
+\begin{proof}
+混合複体の等式をブロックで書くと
+\[
+ bh=-hd,\qquad dN=-Nb,\qquad hN=0,\qquad Nh=0 .
+\]
+従って$B_C^2=0$であり、
+$bB_C+B_Cb=h(dK+Kd)N=hN=0$である。
+さらに
+\begin{align*}
+ t_k b
+    &=-G_{k-1}N+G_{k-1}KdN
+      =-G_{k-1}dKN\\
+    &=F_{k-1}hKN=-t_{k-1}B_C .
+\end{align*}
+最後の等号には$Nh=0$を使った。
+特に$t-F_0=L b$となる通常の比較から始めた場合には、
+式\eqref{eq:ams-cap-bar-circle}で補正前の$F_1,G_0$を使って
+$t_1=F_1-G_0KN+LB_C$である。
+
+より詳しく、$D=b+uB_C$、$D_\nu=b_{\mathrm{tot}}+uB_{\mathrm{tot}}$
+として次の三写像を使う。
+\begin{equation}\label{eq:ams-cap-bar-transfer}
+ P=\begin{pmatrix}1&-hK\end{pmatrix},\qquad
+ J=\begin{pmatrix}1\\-uKN\end{pmatrix},\qquad
+ H=\begin{pmatrix}0&0\\0&K\end{pmatrix}.
+\end{equation}
+$P$は$b$と$B$をそれぞれ保つ。
+直接の積により
+\[
+ D_\nu J=JD,\quad P J=1,\quad D_\nu H+H D_\nu=1-JP,
+ \qquad HJ=PH=H^2=0
+\]
+を得る。
+実際、$D_\nu H+H D_\nu$の非零ブロックは
+右上の$hK$、左下の$uKN$と右下の恒等である。
+従って$P$は混合複体の擬同型であり、
+負巡回複体上の逆は$u$の一次だけで書ける。
+幾何的な級数を$\mathcal O=\sum_{j\ge0}u^j(F_j,G_j)$とすれば、
+求める写像は$\mathcal O J$である。
+\end{proof}
+
+\paragraph{選んだ収縮の比較.}
+$K_i$を異なる選択とし、対応する写像に下添字$i$を付ける。
+二つの通常の鎖の比較は
+\[
+     P_j J_i=1+u hK_jK_iN,\qquad
+     \mathcal O J_i-\mathcal O J_j P_j J_i
+             =(\mathcal O H_j J_i)D_i
+\]
+となる。$P_iJ_j$が逆となるのは鎖ホモトピーまでの主張である。
+合成については中間に$H_j$を置いて
+$\delta(P_\ell H_j J_i)=P_\ell J_i-P_\ell J_j P_j J_i$を得る。
+同様に全ての長さで定理\ref{thm:ams-cap-transport}の式を得る。
+$H_j$自体は$u$を含まないため、
+収縮の変更の高次写像$P_m H_{m-1}\cdots H_1 J_0$も
+$u$の一次以下である。比較で$t$の値は変わらない。
+
+\paragraph{円周同変性の向き.}
+上記の級数は右Calabi--Yau汎関数に必要な型の同変射を与える。
+実際、$\Lambda=R[\varepsilon]/(\varepsilon^2)$、$|\varepsilon|=-1$
+とし、$\varepsilon$を$B_C$で作用させる。
+自明な右加群の自由分解に、次数$-2j$の$\xi_j$、$j\ge0$と、
+$d\xi_0=0,\ d\xi_j=\xi_{j-1}\varepsilon$を用いる。
+これは各段階で自由な一項を足してでき、
+$\xi_j$と$\xi_{j-1}\varepsilon$が対をなすから確かに分解である。
+従って導来余不変量は
+$(C((u))/uC[[u]],D)$で表される。
+$u^{-j}x$を$t_j(x)$に送れば$\Z[-2]$への射が得られる
+（係数環が$R$なら$R[-2]$）。
+このことは負巡回ホモロジーの元である左類の構成とも、
+各入力上で$tB_C=0$となる主張とも異なる。
+
+\begin{example}[長さ零の値と一次の補正]\label{ex:ams-cap-primitive-defect}
+厳密単位的な整数の例でも、通常の汎関数を境界で動かすと
+$tB_C$に原始的な係数が現れ得る。
+$A=\operatorname{Mat}_2(\bigwedge_\Z(y,z))$、$|y|=|z|=1$、
+$x=yz$とし、内部微分零、通常の結合積を用いる。
+行列単位を$E_{ij}$とする。
+$x$の係数の行列traceを長さ零だけで取ったものを$f$とすれば、
+$f b=fB_C=0$であり、その対は完全である。
+次の語を取る。
+\[
+ a=xE_{12},\quad b'=xE_{21},\quad c=xE_{11},\qquad
+ w=a[b'|yE_{11}|zE_{11}].
+\]
+$bw=\pm a[b'|c]$である。$E$に実際の単位の挿入を使うと
+$dE+Ed=1$であり、$K=EdE$は$d$で閉じた語では$E$と一致する。
+従って$B_C b w=-hEN b w$である。
+$1=E_{11}+E_{22}$とし、$\chi$を
+$E_{22}[a|b'|c]$の係数を取る汎関数とする。
+三回転のうち一つだけからこの語が一回現れ、
+$h$の他端の項は先頭が次数二なので寄与しない。
+よって$t=f+\chi b$は長さ零において$f$と一致するが、
+\[
+               tB_C(w)=-\chi B_C b(w)=\pm1
+\]
+である。特に二や三で還元してもこの補正は必要である。
+これは鎖代表を変更した代数例であり、
+特定の球面の特定の摂動に非零の計数を主張するものではない。
+\end{example}
