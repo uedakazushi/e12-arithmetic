@@ -1,0 +1,45 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{混合複体が指定された場合の負巡回継続}
+\label{subsec:ams-cap-negative}
+
+ここで合成の式のうち$T$については次の条件付きの強化がある。
+使用するのは通常のホモロジー摂動の公式である。
+
+\begin{corollary}\label{cor:ams-cap-negative}
+補題\ref{lem:ams-cap-retract}の収縮に加えて、
+各複体に混合複体の構造があり、$Bi_a=i_a B_a$とする。
+すると定理\ref{thm:ams-cap-transport}の$T$とその合成ホモトピーは
+負巡回複体へ同時に持ち上がる。
+$u$進の各有限商で係数変更と両立し、
+極限の後に$u$を逆転しても同じ式が使える。
+\end{corollary}
+\begin{proof}
+一つの$a$について$i=i_a$、$p=p_a$、$h=h_a$、
+$\Delta=uB$、$\Delta_a=uB_a$とする。
+\[
+ V=1+\Delta h,\qquad
+ p'=pV^{-1},\qquad h'=hV^{-1},
+ \qquad V^{-1}=\sum_{j\ge0}(-\Delta h)^j
+\]
+と置く。$Vi=i$、$Vh=h$であり、
+混合複体の等式と収縮の式を使うと
+\[
+           (b+\Delta)V=Vb+i\Delta_a p
+\]
+となる。従って$p'(b+\Delta)=(b_a+\Delta_a)p'$であり、
+\[
+ (b+\Delta)h'+h'(b+\Delta)
+   =(1-ip+\Delta h)V^{-1}=1-ip'
+\]
+を得る。$p'i=1$及び三つの零積は保たれる。
+従って同じ積の式に$p',h'$を使えばよい。
+各$u$次数では有限和であり、係数ごとの長さ直和を保つ。
+ここでは係数変更は各有限商で行ってから逆極限を取る。
+\end{proof}
+
+特に$B$と個々の$p,h$との交換を仮定する必要はない。
+一方、幾何的な自由出力の$t$を$u$について定数のまま使えば、
+新たな鎖写像の条件に$u\,tB$が残る。
+次数零から順に$t+ut_1+\cdots$で直せるための最初の条件は
+$t_1 b=-t B$である。
+従ってこの系だけで負巡回traceを構成したことにはならない。

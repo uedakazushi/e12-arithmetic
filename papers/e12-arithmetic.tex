@@ -286,6 +286,13 @@ smallなHodge平坦座標との比較に必要な基礎論は
 解析側では\cite{PSrelative,SheridanBig25}の通常の帯と円板の条件に加えて、
 内部節点の制御を\S\ref{subsec:ams-oc-neck}で具体化する。
 命題\ref{prop:ams-cap-maximum}は固定した長さ零の挿入で中央の cap を計算する。
+通常の端については \cite[\S3.3]{PSrelative} の tame 性のみでは
+漸近作用素の自己共役性が出ない。この点を補題\ref{lem:ams-cap-strip-inverse}と
+命題\ref{prop:ams-cap-tame-collar}で訂正し、自由な内部出力で
+相対類零の Hochschild 鎖の全長を扱う。
+定理\ref{thm:ams-cap-free}、\ref{thm:ams-cap-transport}では
+\cite[Definition~4.11]{SheridanBig25}の木の条件に依存せず、
+同じ拡大圏の中で trace と継続の合成を鎖で比較する。
 はめ込み模型からの向きの比較は別の入力である。
 命題\ref{prop:ams-flip-conic}では補助直線で安定化して二節の行列式を計算し、
 系\ref{cor:ams-flip-sign}では符号付きの混合比較の下で補正前の符号も決める。
@@ -359,6 +366,12 @@ $P^0$ の計算に対し、ここでは三重対角の四段目から
 四形式では原始五文字の補正の類は四で消えるが、
 指定した二、三入力を保って四入力の積を省けない例がある
 （定理\ref{thm:ams-higgs-five-cyclic}、\ref{thm:ams-sphere-four-residual}）。
+定理\ref{thm:ams-higgs-five-line}、\ref{thm:ams-higgs-five-hasse}で
+位数四の直線を内在化し、原始補正の倍の座標が
+法二の Hasse 不変量の三乗となることを示す。
+三次比較を変えると法四の座標には曖昧さが残る。
+標数二で四入力の積そのものを検出する式も得る
+（系\ref{cor:ams-higgs-five-essential}）。
 定理\ref{thm:ams-higgs-all-forms}では、四入力以降に基底四形式以上の
 補正を許すと、同じ条件で全形式への移送が可能であることを示す。
 積は十二入力で打ち切れる。この移送にも $u=0$ を仮定する。
@@ -386,6 +399,12 @@ $p$ 曲率で判定する。比較の濾過についての条件は不要であ�
 高さの測定と de Rham 類への射影を踏まえ、全素数で切断単元群の式を使い、
 先行する係数が消えた環上で、次の高さ係数そのものを
 十個の $p$ 曲率行列から反復計算する。
+この行列に必要な原始接続についても入力数が決まる。
+\cite[Definition~2.2]{CoxToricResidue}の留数の考え方と
+\cite[(22)]{CurryGoverTractor}の共形接続の公式を踏まえ、
+定理\ref{thm:ams-critical-metric}では計量の小行列式を原始判別式で表す。
+定理\ref{thm:ams-metric-connection}では分母を普遍環で消し、
+対と標構付きの原始接続を各標数でちょうど八十六入力までから求める。
 定理\ref{thm:ams-rees-transfer}では積自体の補正を許して
 幾何側から Rees 複体へ比較を移送する。
 また定理\ref{thm:ams-hasse-eight}では、法二で最初の Hasse 係数が零のとき、
@@ -403,6 +422,9 @@ $p$ 曲率で判定する。比較の濾過についての条件は不要であ�
 この計算から Artin 不変量三の部分を求める（系\ref{cor:ams-fortysix-artin}）。
 定理\ref{thm:ams-hasse-split}で正方形の積を調整して四定数を決め、
 定理\ref{thm:ams-hasse-second}で各素数の第二係数を十二標識で八十六入力以内に求める。
+定理\ref{thm:ams-second-projection}でこの素数別の入力数が全て最小と分かる。
+定理\ref{thm:ams-second-all-roots}は所定の範囲で、第二係数により
+一般の Hasse 方程式の根から定数項を復元する。
 
 混合積については\cite[(3.12)--(3.13)]{AbouzaidKraghSimple}の
 埋め込みの場合の比較を使う範囲を補題\ref{lem:ams-mixed-local}で指定する。
@@ -932,6 +954,11 @@ determinant形式の全整数での原始正規化は
 整数上で向き付けが二次有限エタールになることを示す。
 標数二、三の特殊不変式環の正規化と非正規部分も決める
 （定理\ref{thm:so-wild-support}、\ref{thm:so-three-slice}）。
+定理\ref{thm:so-constant-line}では定数項の平行移動から
+重み二百五十二の局所持上げの存在範囲を広げる。
+また内部の複数の A 型点について
+定理\ref{thm:ams-root-several}、\ref{thm:ams-root-several-cover}で
+同時変形が全射でない六配置を求め、根の順序付き被覆の正則性を示す。
 豊富類$H_n=nO+(2n+1)F-\rho$のうち、奇素数では
 $H_{30}^2=1240$と$H_{32}^2=1492$を使い分け、二では
 $(H_{31}+F)^2=1426=2\cdot713$を用いる。
@@ -4153,6 +4180,17 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-hasse-split}
 \input{sections/ams-hasse-second}
 \input{sections/ams-root-arrangement}
+\input{sections/ams-critical-metric}
+\input{sections/ams-metric-connection}
+\input{sections/ams-higgs-five-line}
+\input{sections/ams-higgs-five-hasse}
+\input{sections/ams-cap-tame-strip}
+\input{sections/ams-cap-tame-collar}
+\input{sections/ams-cap-free}
+\input{sections/ams-cap-transport}
+\input{sections/ams-cap-negative}
+\input{sections/ams-second-projection}
+\input{sections/ams-root-several}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -17310,8 +17348,24 @@ $B_{\mathrm{SO}}/C_{\mathrm{char}}$の非零性を推定したりはしない。
 \input{sections/ams-so-finite-slice}
 \input{sections/ams-so-norm-support}
 \input{sections/ams-so-three-slice}
+\input{sections/ams-so-wild-components}
+\input{sections/ams-so-constant-line}
+\input{sections/ams-so-height-three}
 
 \begin{thebibliography}{GHHPS}
+\bibitem[CoxTR]{CoxToricResidue}
+D.~A. Cox, \emph{Toric residues},
+\url{https://arxiv.org/abs/alg-geom/9410017v1}.
+
+\bibitem[CuGo]{CurryGoverTractor}
+S.~Curry and A.~R. Gover, \emph{An introduction to conformal geometry and
+tractor calculus, with a view to applications in general relativity},
+\url{https://arxiv.org/abs/1412.7559v2}.
+
+\bibitem[ConO]{ConradOrthogonal}
+B.~Conrad, \emph{Algebraic Groups I. Properties of orthogonal groups},
+\href{https://math.stanford.edu/~conrad/252Page/handouts/O(q).pdf}{Stanford lecture notes}.
+
 \bibitem[LM95]{LadaMarkl}
 T.~Lada and M.~Markl,
 \emph{Strongly homotopy Lie algebras},

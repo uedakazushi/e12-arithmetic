@@ -1,0 +1,182 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{八十六入力からの原始接続の計算}
+\label{subsec:ams-metric-connection}
+
+古典的な共形幾何では、Schouten テンソルを曲率の縮約で書き、
+計量の選択の下で標準トラクター接続を三段の行列で与える
+\cite[p.~11, (22)]{CurryGoverTractor}。
+以下では二十一方向を残し、符号と小標数で必要になる整除を
+原始実現から証明する。平坦接続の計算に周期の逆関数は要らない。
+
+\begin{theorem}\label{thm:ams-metric-connection}
+定理\ref{thm:ams-hasse-arity}と同じ二種類の入力のいずれでも、
+十二標識付きの平滑な族で、二項積、trace と最大八十六入力までの積から、
+原始階数十二の濾過、標構、対と接続を局所基底の行列で求められる。
+係数は族上で取り、接続には係数の一階微分も用いる。
+普遍演算は式\eqref{eq:ams-critical-metric}の $g$ の二階微分までを使い、
+$\det B_{I^c}$ が単元の開集合で整数上定義される。
+この計算は非平坦な基底変更を許す。
+定理\ref{thm:ams-horizontal}の比較の下でこれは
+周期巡回ホモロジー上の原始 Getzler 接続である。
+この組を与える最大入力数の上界は各標数で鋭い。
+\end{theorem}
+
+\begin{proof}
+\emph{基底.}
+定理\ref{thm:marked-global-minimal-normal-form}の帰納を重み四十二まで
+適用し、二十一係数を取る。球面からは補題\ref{lem:ams-grid-arity}を使う。
+まず普遍的な留数標構で計算し、最後に trace に合わせる。
+$G=(g_{ij})_{i,j\in I}$ が可逆な開集合で、添字 $i,j,k,l$ は $I$、
+$a,b$ は全係数を走る。繰返しの上下添字は和とする。
+$e_i=\nabla_i e$ とすれば $e,e_i$ は $F^1$ の基底である。
+これらに $n$ を加えて Gram 行列を
+\[
+   \begin{pmatrix}0&0&1\\0&G&0\\1&0&0\end{pmatrix}
+\]
+にする。実際、$e$ と対が一になる切断を取り、
+$e_i$ に直交させ、自己対の半分だけ $e$ を引く。
+定理\ref{thm:ams-higgs-commutativity}の証明による偶性を使った。
+普遍環は二捩れを持たないのでこの $n$ は一意である。
+標数二への特殊化でも、整二次形式 $q(v,v)/2$ の特殊化を保って選ぶ。
+
+\emph{一階の式.}
+対の水平性から接続は
+\begin{equation}\label{eq:ams-metric-connection}
+\begin{split}
+ \nabla_a e &=\beta_a e+A_a^i e_i,\qquad A_a^i=g_{aj}G^{ji},\\
+ \nabla_a e_i &= P_{ai} e+\Gamma_{ai}^j e_j-g_{ai} n,\\
+ \nabla_a n &=-P_{ai}G^{ij}e_j-\beta_a n
+\end{split}
+\end{equation}
+の形で、$G^{ij}$ は逆行列の成分である。
+$\nabla_a\nabla_b e=\nabla_b\nabla_a e$ より
+\[
+ 2\Gamma_{ai}^j=(\partial_a g_{il}+\partial_i g_{al}
+                              -\partial_l g_{ai})G^{lj}.
+\]
+さらに $\nabla_i\nabla_a e$ の中段から
+\[
+   \beta_a\delta_i^j=\Gamma_{ai}^j-\partial_i A_a^j-A_a^k\Gamma_{ik}^j
+\]
+となる。右辺の対角一箇所で十分である。$i,j\in I$ なら
+$\beta_i=0$、$A_i^j=\delta_i^j$、$P_{ij}=P_{ji}$ である。
+
+\emph{二階の式.}
+以下では $j$ で縮約する。
+\[
+ T_{bi}=\partial_j\Gamma_{bi}^j-\partial_b\Gamma_{ji}^j
+             +\Gamma_{bi}^k\Gamma_{jk}^j-\Gamma_{ji}^k\Gamma_{bk}^j .
+\]
+$[\nabla_j,\nabla_b]e_i=0$ の中段の第 $j$ 成分を足すと
+\[
+   T_{bi}=-9P_{bi}+P_{ji}A_b^j-g_{bi}\rho,\qquad
+                    \rho=G^{ij}P_{ij}.
+\]
+従って次の順序で求まる。
+\[
+ 18\rho=-G^{ij}T_{ij},\qquad
+ 8P_{li}=-T_{li}-g_{li}\rho,\qquad
+ 9P_{bi}=-T_{bi}+P_{ji}A_b^j-g_{bi}\rho\quad(b\notin I).
+\]
+二、十八、八、九の整除は、普遍環の局所化に存在する実際の
+行列成分と比較して証明された。従って $\Delta$ と $\det B_{I^c}$ の
+冪を共通分母にして、分子多項式の係数を整数で正確に割ればよい。
+実際、用いる小行列式がある素数で多項式として零ならその標数で
+この開集合は空である。そのような素数は開集合で既に可逆なので、
+分母の冪を増やしてよい。それ以外の素数では Gauss の補題による。
+この計算を済ませてから任意の係数環に移す。
+還元後の計量の二階微分だけから割算の答えが決まるとは仮定しない。
+
+\emph{係数変更.}
+係数を $c_a(r)$ とした族の接続行列は
+式\eqref{eq:ams-metric-connection}の各行列に $dc_a(r)$ を掛けて足す。
+標構の単元倍 $se$ には $\nabla(se)$ の Leibniz 則を使う。
+二つの十方向の選択の間では、第一式で新しい十列を表し、
+対と整二次形式から最後の列を決める。座標変換を伴うときも
+普遍係数上で微分して同じ方法を使う。
+従って遷移は普遍族の原始実現における基底変換そのものである。
+最小模型の帰納で異なる係数を用いても、標識を保つ比較を通じて同じ
+濾過と接続を表す。任意の導分の持上げを係数変更先に求める必要はない。
+完備基底では局所化の定義域を保ち、連続微分を使えば同じ式になる。
+
+上の計算は、幾何側で整性を証明した固定の有理式に
+積から読み取った有限個の係数を代入する手順である。
+定理\ref{thm:ams-horizontal}から原始周期群の行列が得られる。
+逆に接続、対と標構が決まればその族で $g$ も決まるので、
+系\ref{cor:ams-critical-metric-arity}により下界が従う。
+\end{proof}
+
+\begin{corollary}\label{cor:ams-metric-height}
+普遍係数上で接続と $w=\Phi(1\otimes f_{\mathrm{dual}})$ を計算してから
+引き戻せば、八十六入力で定理\ref{thm:ams-curvature-height}の
+反復を全て実行できる。ここで $f_{\mathrm{dual}}$ は $e$ に双対な
+$H^2(\mathcal O)$ の生成元である。
+\end{corollary}
+\begin{proof}
+普遍環上で先に還元し、定理\ref{thm:ams-frobenius-jet}で
+Hasse 多項式の二階までの微分と上の基底を用いる。
+$p$ 曲率には行列の $p-1$ 階までの微分を使う。
+いずれも変数は二十一個のままで、さらに高い積を必要としない。
+$\Delta$ の逆元は使うが Hasse 多項式の逆元は使わない。
+\end{proof}
+
+ここでは周期鎖の長さや、高い積を含む鎖上の Getzler 作用素を
+八十六で打ち切ることはしていない。また閉点だけを入力とするときは、
+係数を読んでから普遍族の方向を用いる。これを閉点上の接続の
+$p$ 曲率と取り違えてはならない。
+
+\paragraph{小標数での有限精度.}
+普遍多項式の全展開も避けられる。
+例えば $\Z/p^N$ の係数点で上の局所行列を求めるとき、
+$p=2,3,7$ でそれぞれ
+\[
+                   N+509,\qquad N+506,\qquad N+504
+\]
+桁の補助計算で足りる。他の素数では $N$ 桁でよい。
+これは計算量を抑えるための粗い上界である。入力自体には $N$ 桁あればよい。
+
+実際、$J$ で重み $u$ の単項式を重み $v$ の基底ベクトルまで
+簡約するとき、各段で重みは少なくとも一減り、
+係数の分母は $42^{u-v}$ を割る。従って $\det[f]$ の各積の
+分母は $42^{504}$ を割る。$x^5y$ に対応する列を
+$M_aM_b$ の剰余に替えた行列式では、入力の重みの総和が
+$86-\deg M_a-\deg M_b\ge4$ だけ減る。
+ゆえに Cramer の公式の外側の $1/42$ を含めても同じ上界で足りる。
+具体的には各簡約係数に $42^{u-v}$ を掛けた整数を保持して再帰し、
+行列式の各積を同じ分母に揃える。
+$\Delta,\Delta g_{ab}$ の分子を係数の任意の持上げと
+二次までの形式変数で計算すれば、ここで失う精度は高々五百四桁である。
+整数多項式への復元後に $\Delta$ を逆転する。
+
+残りの計算では $\Gamma$ とその一階微分に二の整除を一回使い、
+$\rho$ と $P_{li}$ に順に十八と八の整除を使う。
+最後の九の整除は
+$\nabla_i\nabla_b e$ の最上段から得る
+$P_{bi}=\partial_i\beta_b+A_b^j P_{ij}$ で省ける。
+従って追加で必要な桁数は二で五、三で二である。
+二次式の係数から二階微分を取る際に階乗を掛けることによる
+精度の損失はない。最後の $N$ 桁は普遍公式の還元なので、
+途中の持上げに依存しない。
+
+\paragraph{四つの整数切断での検算.}
+$f=z^2-y^3-x^7+L$ において $L=z,y,x,1$ とし、
+対応する素数を $2,3,7,43$ とする。
+\texttt{verify\_e12\_metric\_connection.py} は
+$\ell$ と $m\mapsto\ell(m/f)$ の二階までの微分を、
+三つの偏微分による簡約と
+$f=\sum_a(d_a/42)c_a M_a$ という $J$ 内での式から計算する。
+有理数上で式\eqref{eq:ams-metric-connection}の
+各成分の分母が $p$ 進単元であることを確認する。
+重みの大きい方から独立な十列を順に選ぶと、$G$ は反対角だけが非零で、
+その共通値は順に
+\[
+                -1/21,\qquad -1/28,\qquad -1/36,\qquad -1/42 .
+\]
+$[\nabla_j,\nabla_b]e_i$ の中段の全成分を有理数上で検査した。
+また $H_p$ の直接展開から $H_p=0,0,0,30$ を得て、
+法 $p$ の全ての $b,i$ について
+\[
+ \partial_b\partial_i H_p=P_{bi}H_p+\Gamma_{bi}^j\partial_j H_p
+                               -g_{bi}q(w,n)
+\]
+と照合した。この四例では $q(w,n)$ は全て零である。

@@ -1,0 +1,406 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{Hasse 方程式の異なる根と全素数での第二係数の入力数}
+\label{subsec:ams-second-projection}
+
+\begin{theorem}\label{thm:ams-second-projection}
+定理\ref{thm:ams-hasse-second}の $N_2(p)$ は全ての素数で最小である。
+すなわち $H_p=0$ 上で第二係数 $V_p$ を常に求めるために必要十分な
+最大入力数は、$p=2,3,5$ で順に $8,18,50$、
+$p=7,43$ で $74$、その他で $86$ である。
+\end{theorem}
+
+残るのは $p\ge127,\ p\equiv1\bmod6$ での下界である。
+重み四十二の係数だけが異なる二例を探す。
+ここでは $H_p$ が定数項の高次の多項式になり、
+$V_p$ の式に定数項が実際に現れるだけでは下界を示せない。
+代わりに $H_p$ の全ての根で $V_p$ が同じなら、
+ある部分族で $V_p$ が恒等的に零になることを示す。
+この含意には $y$ の一次の項による三階微分と、
+定数項の異なる三つの根を使う。最後に二項係数の合同式で矛盾を得る。
+
+\paragraph{定数項を忘れる射.}
+以下では
+\[
+ k=\overline{\mathbf F}_p,\qquad
+ m=(p-1)/6,\qquad M=(p^2-1)/6=(p+1)m,\qquad r=\lfloor m/7\rfloor
+\]
+とする。特に $r\ge3$ である。
+$w=1$ で方程式を
+\[
+ W=z^2-y^3-P(x)+Q(x)y,\qquad
+ P(x)=\sum_{i=0}^7 a_i x^i,\qquad Q(x)=\sum_{s=0}^4 b_s x^s
+\]
+と書く。ここでは計算のため $C=a_0$ とし、
+方程式には $-C$ として入れる。$a_7\ne0$ とする。
+整数多項式
+\[
+ A_l=[(xyz)^{6l}]W^{6l},\qquad
+ H=A_m,\qquad D=\frac{A_M-H^{p+1}}p
+\]
+を用い、法 $p$ でも同じ記号で書く。
+斉次化後の $w$ 指数は他の三指数で決まる。
+従って式\eqref{eq:ams-second-polynomial}と同じく分子は $p$ で割れる。
+
+\begin{proposition}\label{prop:ams-second-separate}
+$a_1,\ldots,a_7,b_0,\ldots,b_4$ を一般に取ると、
+$H$ は $C$ に関する次数 $r$ の多項式で、
+相異なる $r$ 根を持つ。全ての根で模型は平滑となり、
+少なくとも二根で $D$ の値が異なる。
+\end{proposition}
+
+\begin{proof}[命題から定理\ref{thm:ams-second-projection}の導出]
+$x$ に $ux+t$ を代入し、$a_7u^7=1,\ t=-a_6/(7a_7)$ と取る。
+この操作は二例で共通であり、最高項を規格化して $x^6$ 項を消す。
+このとき $H$ は法 $p$ で $u^{p-1}$ 倍され、
+$H=0$ 上で $D$ は $u^{p^2-1}$ 倍される。
+
+実際、$A_l$ に対して平行移動で加わる項は、
+$x^{6l+j}y^{6l}z^{6l}$ の係数に
+$\binom{6l+j}{6l}t^j$ を掛けたもので、$1\le j\le l$ である。
+$6l=p^s-1$ なら二項係数の $p$ 進付値は $s-v_p(j)$ である。
+これは $(p^s/j)\prod_{i=1}^{j-1}(p^s+i)/i$ から分かる。
+$s=2,\ p\mid j$ のときは斉次化した四指数が全て法 $p$ で $-1$ となる。
+$W^{p^2-1}\equiv W^{p-1}(W^{p-1})^p$ の第一因子で
+各指数がちょうど $p-1$ となることから、この係数も法 $p$ で $H$ の倍数である。
+よって平行移動による $A_M$ の変化は $(p^2,pH)$ に入り、
+$H^{p+1}$ の変化も同じイデアルに入る。これで二つの倍率が従う。
+
+従って規格化後に $H_p=0$ で $V_p$ の異なる平滑な二例を得る。
+異なる係数は重み四十二の一つだけであるから、
+定理\ref{thm:ams-hasse-arity}の下界と同じく
+八十五入力までと trace は揃えられる。
+\end{proof}
+
+\paragraph{根の単純性と微分の方向.}
+$Q=0$ への制限を縦線 $|_0$ で表す。
+\[
+ K_l=\frac{(6l)!}{(3l)!(2l)!l!},\qquad
+ A_l|_0=(-1)^lK_l[x^{6l}]P^l .
+\]
+$K_m$ は法 $p$ で非零である。重みから $H$ の $C$ 次数は高々 $r$ である。
+$e=m-7r$ とすると $H|_0$ に
+$C^r a_6^e a_7^{6r}$ が単元係数で現れ、次数は $r$ である。
+
+\begin{lemma}\label{lem:ams-second-gradient}
+$Q=0$ とし、$a_1,\ldots,a_7$ を独立変数とする。
+その有理関数体の代数閉包で $H|_0$ は $C$ に関して単根のみを持ち、
+どの根でも $P$ に重根はない。
+根ごとに $h_i=\partial_{a_i}H|_0$ をその根で評価したものとすると、
+$h_0\ne0$ で、異なる二根に対応する
+$(h_0,\ldots,h_5)$ は比例しない。
+\end{lemma}
+\begin{proof}
+まず七次多項式 $P$ に重根がない点では
+$H|_0$ の八つの偏微分が同時に零になることはない。
+もし同時に零なら $B=P^{m-1}$ の
+$p-8$ 次から $p-1$ 次の係数が全て零になる。
+従って $B=B_<+x^pB_>$、$\deg B_<\le p-9$ と書ける。
+$PB'-(m-1)P'B=0$ において $B_<$ から来る項は次数 $p$ 未満、
+残る項は $x^p$ の倍数であるから $B_<$ も同じ式を満たす。
+$B_<\ne0$ なら $P$ の各単根での消滅次数は法 $p$ で $m-1$ になる。
+従って $P^{m-1}$ が $B_<$ を割るが $7(m-1)>p-9$ である。
+$B_<=0$ も $P^{m-1}$ が $x^p$ で割れないことに反する。
+
+$a_7\ne0$ における七次多項式の重根の軌跡は既約な因子である。
+実際、$(x-t)^2$ と五次式の積で表示できる。
+$P=x^6(x-1)$ では $H|_0\ne0$ なのでこの因子は $H|_0$ を割らない。
+以上から $H|_0$ はこの開集合で重複因子を持たず、
+$C$ 以外の変数で有理化しても重根の軌跡と共通の因子を持たない。
+$C$ 次数が $p$ 未満なので非分離因子もない。これで最初の主張を得る。
+
+$h_0$ は単根での微分だから非零である。
+$P^m$ の $x$ 微分の $p-1$ 次係数が零であることと、
+係数 $a_i$ に重み $7-i$ を与えた斉次性から
+\[
+       \sum_{i=0}^6(i+1)a_{i+1}h_i=0,\qquad
+       7C h_0+\sum_{i=1}^6(7-i)a_i h_i=0 .
+\]
+第一式で $h_6/h_0$、次に第二式で $C$ が
+$h_i/h_0$（$1\le i\le5$）から決まる。
+\end{proof}
+
+よって $Q$ も動かしたとき、一般の係数で根は単純かつ平滑な模型を与える。
+実際、$Q=0$ での平滑性は $P$ に重根がないことによる。
+$H$ の最高係数を逆転した後の根の族は有限であり、
+平滑開集合の補集合の像を除けばよい。
+
+
+\paragraph{三階微分による制約.}
+$D$ を $C$ の多項式として $H$ で割る。除法には
+$a_1,\ldots,a_7,b_0,\ldots,b_4$ の多項式環で
+$H$ の $C$ についての最高係数だけを逆転すればよい。
+特に、除法の後でも $Q=0$ に制限できる。
+
+\begin{lemma}\label{lem:ams-second-remainder}
+余りが $C$ を含まないなら、その余りは $Q=0$ で零である。
+\end{lemma}
+\begin{proof}
+余りを $v$ として $D=v+HU$ と書く。
+$\partial_i=\partial_{a_i}$、$\partial'_s=\partial_{b_s}$ と置く。
+$i+j=s+t+u$、$0\le i,j\le7$、$0\le s,t,u\le4$ のとき
+\[
+  \left.\partial'_s\partial'_t\partial'_u A_l\right|_0
+         =-2l\left.\partial_i\partial_j A_l\right|_0 .
+\]
+実際、左辺では $-y^3$ を $2l-1$ 個、右辺では $2l$ 個取る。
+また $b$ に関する一階と二階の微分は $Q=0$ で零である。
+この三階の等式を $D$ に移すと、$Q=0$ かつ $H=0$ の上で
+\begin{equation}\label{eq:ams-second-third}
+           \partial'_s\partial'_t\partial'_u D=-2m\partial_i\partial_j D .
+\end{equation}
+ここでは $p$ で割る前に確認する必要がある。
+実際、$Q=0$ で $\partial'_s\partial'_t\partial'_u D+2M\partial_i\partial_j D$ は
+\[
+ \frac{2(p+1)(m-M)}p H^p\partial_i\partial_j H
+       -2M(p+1)H^{p-1}(\partial_i H)(\partial_j H)
+\]
+であり、$M-m=pm$ である。
+
+式\eqref{eq:ams-second-third}に除法の結果を代入する。
+$H$ 自身の三階の式で $U$ の掛かる項が消えるので
+\begin{equation}\label{eq:ams-second-bilinear}
+ h_i\,\partial_j U+h_j\,\partial_i U
+     =-\partial_i\partial_j v-\frac1{2m}\partial'_s\partial'_t\partial'_u v .
+\end{equation}
+右辺は全ての根で共通である。
+特に $0\le i,j\le5$ では和が十二以下なので右辺を常に作れる。
+この範囲の左辺を対称行列として変数 $Z_0,\ldots,Z_5$ の
+二次形式を作ると、各根について
+\[
+                 2\left(\sum h_i Z_i\right)\left(\sum(\partial_i U)Z_i\right)
+\]
+と書ける。補題\ref{lem:ams-second-gradient}と $r\ge3$ により、
+この共通の二次形式は互いに比例しない三つの一次式で割れる。
+よって零であり、各根で $\partial_i U=0$（$0\le i\le5$）となる。
+$j=6,7$ でも $0\le i\le5$ とすれば $i+j\le12$ である。
+従って式\eqref{eq:ams-second-bilinear}の左辺
+$(h_i\,\partial_j U)_{0\le i\le5}$ が根によらない。
+同じ非比例性により $\partial_6 U=\partial_7 U=0$ も従う。
+
+$\bar v=v|_0$ とする。$i+j=i'+j'$ なら
+$\partial_i\partial_j A_l=\partial_{i'}\partial_{j'} A_l$ であり、
+$D$ についても二つの微分の差は $H^{p-1}$ の倍数である。
+実際、$H^{p+1}$ の二階微分の交差項には $p(p+1)$ が掛かる。
+$D=v+HU$ において今示した $\partial_i U$ の消滅を使えば
+\[
+                       \partial_i\partial_j\bar v
+                         =\partial_{i'}\partial_{j'}\bar v .
+\]
+さらに重み $7-i$ の Euler 等式を $D|_0$ に適用し、
+$H=0$ に制限すると
+\[
+                    \sum_{i=0}^6(7-i)a_i\partial_i\bar v=M\bar v .
+\]
+ここで両式は $C$ を含まないので $a_1,\ldots,a_7$ の有理関数の恒等式である。
+$\partial_0\bar v=0$ から順に $\partial_j\bar v=0$ を示す。
+$j$ 未満で分かっていれば $i\le6$ に対して
+$\partial_i\partial_j\bar v$ の第一添字を
+$\max(0,i+j-7)<j$ に替えられるので、これは零である。
+従って Euler 等式を微分して
+\[
+                         (M-7+j)\partial_j\bar v=0 .
+\]
+法 $p$ で $M\equiv m>7$ なので $1\le j\le7$ でこの係数は単元となる。
+最後に Euler 等式自体から $\bar v=0$ となる。
+\end{proof}
+
+\paragraph{二項係数の特殊化.}
+$\theta=t\,d/dt$ とし、
+\[
+ \begin{aligned}
+ F_l(t)&=\sum_{j=0}^l\binom lj^2t^j,\qquad F=F_m,\\
+ G(t)&=\sum_{j=0}^m\binom mj^2(L_j-L_{m-j})t^j,\qquad
+              L_j=\sum_{\nu=1}^j\frac1\nu
+ \end{aligned}
+\]
+と置く。以下では
+\begin{equation}\label{eq:ams-second-special}
+                  Q=0,\qquad P=x^5(x-1)(x-t)
+\end{equation}
+とする。$[x^{6l}]P^l=(-1)^l F_l(t)$ より $A_l=K_l F_l(t)$ である。
+この特殊化は多項式を調べるためのもので、平滑性を要しない。
+
+\begin{lemma}\label{lem:ams-second-binomial}
+式\eqref{eq:ams-second-special}の下で、
+$F$ は法 $p$ で $m$ 個の相異なる根を持ち、どの根でも
+\[
+                       D=-K_m^2(1-t)^{2m}(\theta F)^{p-1}\ne0 .
+\]
+\end{lemma}
+\begin{proof}
+まず $\mathbf Z_{(p)}$ 上で
+\begin{equation}\label{eq:ams-second-wronskian}
+          F^2-2(F\theta G-G\theta F)=(1-t)^{2m}.
+\end{equation}
+実際、$\mathcal L=\theta^2-t(\theta-m)^2$ とすると
+\[
+            \mathcal L F=0,\qquad
+            \mathcal L G=\theta F-t(\theta-m)F
+\]
+である。後者は係数の差 $1/j+1/(m-j+1)$ を取ると分かる。
+従って式\eqref{eq:ams-second-wronskian}の左辺 $R$ は
+$(1-t)\theta R=-2mtR,\ R(0)=1$ を満たし、等式を得る。
+$F(0)=1,\ F(1)=\binom{2m}{m}$ は法 $p$ で非零なので、
+各根で $2G\theta F=(1-t)^{2m}\ne0$ であり、根は全て単純である。
+
+次に $M=mp+m$ に対する二項係数を法 $p^2$ で計算する。
+$0\le a,b\le m$ に対し
+\[
+ \binom{M}{ap+b}\equiv
+ \binom ma\binom mb
+  \left(1+p\left(mL_m-aL_b-(m-a)L_{m-b}\right)\right)\pmod{p^2}.
+\]
+実際、$\binom{mp}{ap}\equiv\binom ma\bmod p^2$ は、
+各区間で $p$ の倍数を除いた積が $(p-1)!$ に合同になることから従う。
+ここでは $L_{p-1}\equiv0\bmod p$ を使う。残りの因子の積を
+一次まで展開すればよい。下の桁 $b>m$ なら二項係数は
+$p$ の倍数なので二乗すると消える。
+従って $J=\sum_{b=0}^m\binom mb^2 L_{m-b}t^b$ として
+\[
+ \begin{aligned}
+ F_M(t)\equiv {}& F(t^p)F(t)+2pmF(t^p)(L_mF(t)-J(t))\\
+                 &-2p(\theta F)(t^p)G(t)\pmod{p^2}.
+ \end{aligned}
+\]
+$K_M\equiv K_m^2\bmod p$ は各桁の多項係数から分かる。
+$K_M F(t^p)F(t)-K_m^{p+1}F(t)^{p+1}$ は
+$pF(t)$ で割れるので、$D$ を法 $(p,F)$ で見ると
+$-2 K_m^2(\theta F)^pG$ だけが残る。
+先の等式でこれが主張した値となる。
+\end{proof}
+
+\begin{proof}[命題\ref{prop:ams-second-separate}の証明]
+全ての根で $D$ が同じならば、根の単純性と余りの次数から
+補題\ref{lem:ams-second-remainder}の仮定が成り立つ。
+従って $Q=0$ で、$H$ の最高係数を逆転した環では $D$ は $H$ の倍数である。
+式\eqref{eq:ams-second-special}でその最高係数は、
+単元倍を除き
+\[
+                [s^e]\,(1-(1+t)s+t s^2)^{m-r},\qquad e=m-7r ,
+\]
+となる。$t^e$ の係数は $(-1)^e\binom{m-r}{e}\ne0$ で、
+$0\le e<7<m$ である。従って補題\ref{lem:ams-second-binomial}の
+$m$ 根のうち少なくとも一つではこの逆元が存在する。
+そこで $H=0$ かつ $D\ne0$ となり矛盾する。
+よって余りの正次数の係数の少なくとも一つが非零であり、
+その非消滅開集合で結論を得る。
+\end{proof}
+
+
+\paragraph{平滑な例での検算.}
+例えば $Q=0$、
+$P=P_0+C$、$P_0=x^7+6x^6+5x^5+4x^4+3x^3+2x^2+x$
+とする。$p=127$ で $H$ をモニックにしたものと
+$D$ の余りは順に
+\[
+ C^3+85C^2+57C+93,\qquad 118C^2+18C+99
+\]
+となる。\texttt{verify\_e12\_second\_projection.py} は
+$127\le p\le241$、$p\equiv1\bmod6$ の十二素数で
+$H$ の単根性、$H(-P_0(x))$ と $P'_0(x)$ が互いに素であること、
+余りの非定数性を確かめる。計算は
+$(\mathbf Z/p^2)[C]/(H)$ で行う。
+$P_\sigma=P_0(x^p)+C^p$ と置くと
+$(P^p-P_\sigma)^2=0$ より
+\[
+ P^M=mP^{p+m}P_\sigma^{m-1}-(m-1)P^mP_\sigma^m .
+\]
+$7m<2p-1$ と $[x^{p-1}]P^m=0$ から
+第二項の $x^{p^2-1}$ 係数は零となる。
+第一項では $P^{p+m}$ の $x^{(j+1)p-1}$ 係数
+（$0\le j\le7$）だけが必要で、同じ理由でいずれも法 $p$ で零となる。
+商環は $\mathbf Z/p^2$ 上自由であるから、これらを $p$ で割った法 $p$ の値が定まり、
+$P_\sigma^{m-1}$ との積と $mK_m^2$ の乗算で余りを得る。
+
+
+\paragraph{全ての根の識別と定数項の復元.}
+実は一般の係数で第二係数から失われた定数項を復元できる。
+上の命題と同じ $p,m,r$ を使う。
+
+\begin{theorem}\label{thm:ams-second-all-roots}
+命題\ref{prop:ams-second-separate}で、一般の係数では
+$r$ 個の根での $D$ の値は全て相異なる。
+従って係数空間のある稠密開集合上で
+$H=0$ の代数は $1,D,\ldots,D^{r-1}$ を基底とする。
+特に残る方程式の係数を固定すると、定数項 $C$ は
+$D$ の次数 $r$ 未満の多項式で復元できる。この開集合内での基底変換を許す。
+\end{theorem}
+\begin{proof}
+まず $Q=0$ で $H|_0$ が $k(a_1,\ldots,a_7)[C]$ で既約なことを示す。
+$a_7=1$ で考える。
+超曲面の特異点なら $h_0,\ldots,h_6$ が零であり、
+通常の全次数 $m$ の Euler 等式から $h_7$ も零である。
+補題\ref{lem:ams-second-gradient}の $B_<$ の議論は、
+$P$ の全ての根の重複度が六以下の場合にも使える。
+実際、重複度 $d$ の根での $B_<\ne0$ の消滅次数は
+法 $p$ で $d(m-1)$ に等しく、$d(m-1)\le6(m-1)<p$ なので
+やはり $P^{m-1}$ が $B_<$ を割る。
+$B_<=0$ も原点での消滅次数から排除できる。
+従って特異点は $P=(x-t)^7$ の一次元の集合に限られる。
+他方、正の重み $7-i$ で斉次な $H|_0$ が
+非定数の二因子に分かれるなら、両因子も斉次であるから原点を通る。
+その共通零点は次元五以上で、全て特異点となるので矛盾する。
+$a_7$ を戻すには全係数を $a_7$ で割って独立変数 $a_7$ を付加すればよい。
+さらに $C$ 以外を有理化しても既約である。
+
+$K$ を $k(a_1,\ldots,a_7)$ の分離閉包とする。
+$H$ の根は単純なので $K[[b_0,\ldots,b_4]]$ へ一意に持ち上がる。
+一般に全ての値が相異なるのでなければ、
+この整域で二根 $\alpha,\beta$ が同じ値 $v$ を与える。
+実際、値の差の積の二乗が恒等的に零となるからである。
+$U=(D-v)/H$ は分子と分母の共通因子
+$(C-\alpha)(C-\beta)$ を除けば、両根の近傍で正則である。
+係数体への各偏微分の延長は分離性から一意であり、
+$v$ は $C$ に依らないので式\eqref{eq:ams-second-bilinear}が両根で成立する。
+
+ここから $Q=0$ に制限し、二根を引き続き $\alpha,\beta$ と書く。
+$h^\alpha,h^\beta$ をそれぞれでの勾配、
+$u^\alpha,u^\beta$ を同じく $U$ の $a_i$ に関する勾配とする。
+添字 $0,\ldots,5$ の共通の二次形式は
+$h^\alpha,h^\beta$ の定める非比例な二一次式で割れる。従って
+\[
+                  u^\alpha=\lambda h^\beta,\qquad
+                  u^\beta=\lambda h^\alpha
+\]
+がこの範囲で同じ $\lambda$ について成立する。
+添字 $0,\ldots,5$ と $j=6,7$ の混合成分を比較すれば
+\[
+          (u^\alpha_j-\lambda h^\beta_j)h^\alpha_i
+          =(u^\beta_j-\lambda h^\alpha_j)h^\beta_i
+                   \qquad(0\le i\le5)
+\]
+から全成分に延びる。
+
+$E=\sum_{i=0}^6(7-i)a_i\partial_i$ とする。
+$H|_0(\alpha)=0$ の微分と斉次性から $E\alpha=7\alpha$ なので、
+$\bar v=D|_0(\alpha)$ は $E\bar v=M\bar v$ を満たす。
+よって $E(U|_0)=(M-m)U|_0=0$ である。
+$\alpha$ においてこれを評価し、$\beta$ における $EH|_0=0$ を使うと
+\[
+                 0=7\lambda(\alpha-\beta)h^\beta_0
+\]
+となる。従って $\lambda=0$ である。
+補題\ref{lem:ams-second-remainder}の後半の二階微分の恒等式と
+Euler 等式による帰納が $K$ でもそのまま成り立ち、$\bar v=0$ となる。
+今度は $H|_0$ の既約性により一根での消滅から $H|_0$ が $D|_0$ を割る。
+最高係数だけを逆転して除算できるので、
+再び補題\ref{lem:ams-second-binomial}の特殊化に反する。
+
+最後に $1,D,\ldots,D^{r-1}$ を根で評価した行列の行列式は
+値の差の積である。従って元のべき基底からの変換行列の行列式は
+非零であり、これと $H$ の最高係数を逆転して結論を得る。
+\end{proof}
+
+上の十二素数の検算では $1,D,\ldots,D^{r-1}$ の基底性も
+$\mathbf F_p[C]/(H)$ で直接確かめられる。
+例えば同じ $p=127$ の例で $D^2=11C^2+36C+26$ なので
+\[
+                           C=96+28D+46D^2 .
+\]
+また $p=157$ の同じ係数では、最高係数を一にした $H$ と $D$ の剰余は
+\[
+ C^3+71C^2+119C+43,\qquad 84C^2+22C+94
+\]
+である。$C=14,24,48$ の三根で $V_p$ は順に $67,22,6$ を取る。
+三点とも高さは二である。従ってこの例で区別しているのは
+標構を固定した第二係数である。

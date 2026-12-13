@@ -1,0 +1,118 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{標数二の二つの非正規成分とその交わり}
+\label{subsec:so-wild-components}
+
+定理\ref{thm:so-wild-support}の三族の間の包含を決定する。
+この小節では標数二で
+$(A_1,A_2,A_3,A_4,A_6)=(V,B,H,D,C)$ と書き、
+係数空間から不変式スペクトルへの射を
+$\pi:\operatorname{Spec}\bar A\to\operatorname{Spec}\bar R$ とする。
+閉集合については被約構造を取る。
+
+\begin{theorem}\label{thm:so-wild-components}
+$\operatorname{Spec}\bar R$ の非正規部分の幾何的既約成分は
+次元六の $Z_x$ と次元五の $Z_0$ の二つである。
+より詳しくは
+\[
+ \begin{split}
+ Z_y&\subset Z_x,\qquad Z_x=\pi(W_x)\cup Z_y,\\
+ Z_x\cap Z_0&=Z_y\cap Z_0=\pi\{V=H=D'=0\}.
+ \end{split}
+\]
+最後の交わりは幾何的に既約で次元三である。
+\end{theorem}
+\begin{proof}
+代数閉体上で考える。以下、変換のパラメータを
+$r,p,s,q$ とし、$P^+=P(x+r),\ \Delta P=P^++P$ と置く。
+閉じた不変部分集合の像は閉である。実際、
+定理\ref{thm:so-finite-slice}の切片 $\Sigma$ との交わりが同じ像を持ち、
+この切片からの射は有限である。
+また係数空間上で慣性は有限である。
+これは $\mathbf G\times\Sigma$ への忠実平坦な基底変換後には
+$\Sigma$ 上の有限な慣性の引戻しになるからである。
+従って固定対の族を閉包してから係数点へ射影すれば
+係数点の族の閉包を得る。
+
+$r\ne0$ の固定対では定理\ref{thm:so-stabilizer-vanishing}の証明より
+\[
+ \begin{aligned}
+ &V=v=r[x]s,\qquad
+ p=\Delta B+s^2+vs,\qquad H=\Delta q+s^+p,\\
+ &\Delta D=p^2+Hs+vq,\qquad
+ \Delta C=p^3+B^+p^2+D^+p+q^2+Hq .
+ \end{aligned}
+\]
+これは $r=1$ への拡大縮小を戻した式であり、
+特に $[x]s$ は二乗した変換による $z$ の変化の $y$ 係数を
+$r$ で割った値である。
+$r=0$ に退化した点では
+\[
+      V=0,\qquad p=s^2,\qquad H=s^3,\qquad
+                 q^2+s^3q=s^6+B s^4+D s^2 .
+\]
+$s\ne0$ なら $W_y$ の点である。
+$s=0$ なら $q=0$ であり、さらに $D'=0$ が必要である。
+これを示すため、一般点が $r\ne0$ にある離散付値環での特殊化を取る。
+有限型の固定対の閉包では、閉点を通り開集合に出る曲線を取り
+正規化すればこの検査で十分である。
+$\ell=\operatorname{ord}r>0$、
+$m=\min(\operatorname{ord}s,\operatorname{ord}q)>0$ とする。
+多項式の位数は係数の位数の最小値である。上式から
+\[
+ \operatorname{ord}p\ge\min(\ell,2m),\qquad
+ \operatorname{ord}H\ge\min(\ell+m,3m).
+\]
+特殊点で $D'\ne0$ なら $\Delta D$ の位数は $\ell$ である。
+その右辺の位数は $\min(2\ell,4m,\ell+2m)$ 以上なので
+$\ell\ge4m$、特に $m$ は有限となる。
+一様化元の $m$ 乗で $s,q$ を割った還元を $s_*,q_*$ とすると、
+$p$ の位数 $2m$ の係数は $s_*^2$ である。
+$\Delta C$ の式の位数 $2m$ を取ると
+$Ds_*^2+q_*^2=0$ を得る。少なくとも一方が非零なので
+$D$ は有理関数の平方となり、$D'\ne0$ に反する。
+
+次に $W_y$ の全てが $W_x$ の閉包に入ることを示す。
+$W_y$ の稠密な部分で $s$ は一次なので、
+平行移動と重みによる拡大縮小で $s=x$ とできる。
+このまま $r$ を動かして、$v=r$ とし、
+$p,H$ を上の最初の行で定める。
+$r,B,D,C,q$ の $1+3+5+7+4=20$ 変数に次の六条件を課す。
+\begin{enumerate}
+\item $(\Delta D+p^2+Hx+rq)/r$ の定数項と二次係数が零。
+\item $\Delta C+p^3+B^+p^2+D^+p+q^2+Hq$ の零、二、四、六次係数が零。
+\end{enumerate}
+最初の分子は $r=0$ で恒等的に消えるので多項式の条件である。
+$r\ne0$ なら、第一の分子は $\Delta$ で消え、
+四次係数が相殺されるので二次以下である。
+従って第一条件により $\Delta D$ の式が成り立つ。
+これを代入すると第二の多項式も $\Delta$ で消える。
+実際 $\Delta p=0,\ \Delta H=rp,\ \Delta q=H+s^+p$ を使えばよい。
+$x\mapsto x+r$ で不変な多項式は $x^2+rx$ の多項式なので、
+偶数次係数の消滅から第二の多項式も零となる。
+以上の恒等式は \texttt{verify\_e12\_so\_components.py} でも検査できる。
+
+$r=0$ のとき第二条件の定数項から $q(0)=0$ を得る。
+$q=xl$ と置けば、二、四、六次の条件から $D$ の偶数次係数三つが定まる。
+第一条件では $\Delta D/r$ が $D'$ に還元するので、
+奇数次係数二つも定まる。実際、得られる式は
+\[
+            D=l^2+x^2l+x^4+Bx^2,\qquad \deg l\le2 .
+\]
+従って $r=0$ の部分の次元は $3+3+7=13$ である。
+他方、六条件で定める全体の各既約成分の次元は十四以上である。
+従って $r=0$ に含まれる成分はなく、所望の特殊化が従う。
+
+最後に $W_y$ の表示
+\[
+   V=0,\qquad H=s^3,\qquad D=l^2+s^2l+s^4+Bs^2
+\]
+に $s=0$ も許すと、これが係数空間での閉包である。
+実際、$s,l,B,C$ による写像は正の重みで斉次であり、
+原点の逆像は台が原点なので有限である。
+$H=0$ では $s=0$ となり、$D=l^2$ はちょうど $D'=0$ を意味する。
+この条件は $W_0$ 上で座標変換によって保たれる。
+幾何的ファイバーが一軌道であることと閉集合の像の性質より
+主張した包含と交わりを得る。
+交わりは係数空間で $3+3+7=13$ 次元の既約集合の像であり、
+十次元の軌道を除けば次元三である。
+\end{proof}
