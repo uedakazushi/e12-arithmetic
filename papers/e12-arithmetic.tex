@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.53}
+\author{}\date{2026年12月13日\quad v0.54}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -44,7 +44,7 @@ $\mathcal R_{\Z}^{W}[\tau_{252}]/(\tau_{252}^2-F_{504})$となる。
 $\tau_{252}$は先頭係数一に規格化した既知のBorcherds積に符号を除いて一致する。
 SOの全整数切断環は上の二character環の有限正規化であり、両者の商は二で消える。
 整 Fourier 展開を用いて、法四の合同式を法二における導手の条件に帰着する。
-二つの環は重み二百五十二未満では一致し、重み二百八十八では異なる。
+二つの環は重み二百五十二未満では一致し、二百八十四以上の全ての偶数重みで異なる。
 $B=\Z[1/6]$へ移ると短いWeierstrassの平行移動不変式環$\mathcal R$を回収する。
 
 $\mathcal R$は有限生成・正規・平坦で、七を可逆化すれば十一変数多項式環である。
@@ -356,6 +356,17 @@ $P^0$ の計算に対し、ここでは三重対角の四段目から
 定理\ref{thm:ams-higgs-all-forms}では、四入力以降に基底四形式以上の
 補正を許すと、同じ条件で全形式への移送が可能であることを示す。
 積は十二入力で打ち切れる。この移送にも $u=0$ を仮定する。
+四入力の積の具体式と正規形を
+命題\ref{prop:ams-higgs-four-term}、定理\ref{thm:ams-higgs-four-normal}で与える。
+定理\ref{thm:ams-higgs-four-sphere}では一つの退化から定数を調べる。
+\cite{GSLogII}の対数的退化との関係、特に標数二で必要な検査をそこで述べる。
+定理\ref{thm:ams-rees-diagonal}と系\ref{cor:ams-rees-divisor}では
+$u$ を戻すと法 $u$ で消える積の差も法 $u^2$ で位数二を持ち得ることを示す。
+共役濾過と $p$ 曲率の比較には \cite[Theorem~3.2]{KatzSolutions} を使う。
+本稿では Hasse 不変量の二階までの導関数から共役直線の生成元を計算する
+（定理\ref{thm:ams-frobenius-jet}）。
+定理\ref{thm:ams-rees-transfer}では積自体の補正を許して
+幾何側から Rees 複体へ比較を移送する。
 また定理\ref{thm:ams-hasse-eight}では、法二で最初の Hasse 係数が零のとき、
 高さ三以上を切り出す次の係数を六球面の八入力までの積から計算する。
 さらにその零点上では、Euler 導分と巡回作用を使って
@@ -364,6 +375,8 @@ $P^0$ の計算に対し、ここでは三重対角の四段目から
 法三では \cite[Theorem~3.2]{GuccioneSquareZero} の二列の模型を使い、
 高さ三以上の判定に必要な入力の最小上界を十八と定める
 （定理\ref{thm:ams-hasse-eighteen}）。
+定理\ref{thm:ams-hasse-kappa}ではその極小の台を四十三個に確定する。
+法五の第一係数も同じ台から十入力までで計算できる（定理\ref{thm:ams-hasse-five}）。
 
 混合積については\cite[(3.12)--(3.13)]{AbouzaidKraghSimple}の
 埋め込みの場合の比較を使う範囲を補題\ref{lem:ams-mixed-local}で指定する。
@@ -376,6 +389,8 @@ $P^0$ の計算に対し、ここでは三重対角の四段目から
 \cite[Proposition~4.2.6]{WWMixed}の端の分離を用いて二つの符号変化を追跡し、
 命題\ref{prop:ams-mixed-downstairs}と補題\ref{lem:ams-mixed-one-boundary}では
 必要な摂動と境界関係の範囲を狭める。
+命題\ref{prop:ams-pants-lift}、\ref{prop:ams-pants-central}では
+被覆上で通常の円板と中央の積を比較し、残る仮定を系\ref{cor:ams-pants-central}に記す。
 定理\ref{thm:ams-cox-morphisms}と定理\ref{thm:ams-cox-translated}は、
 十二標識から多重切断環の積を圏内の射の合成で実現する。
 \cite{IshiiUeharaCox,CanonacoCox}に現れるツイストの積を
@@ -388,6 +403,10 @@ $P^0$ の計算に対し、ここでは三重対角の四段目から
 全標数での三入力の非自明性を示し、有限個の錐と射の検査により
 幾何的表示の仮定を外す（命題\ref{prop:ams-cox-binary}、
 \ref{prop:ams-cox-triple}、定理\ref{thm:ams-cox-recognition}）。
+さらに \cite{BlancTop,MoulinosTop,PerryTop} の位相的 $K$ 理論を用い、
+一つの自己同値の整係数多項式で原始部分を射影する（命題\ref{prop:ams-cox-cyclotomic}）。
+複素係数空間での十二の周回を用いてモノドロミーと整格子を調べる
+（定理\ref{thm:ams-cox-meridians}、系\ref{cor:ams-cox-betti-integral}）。
 
 \paragraph{多重切断環の先行結果との関係。}
 複素数体上で $\operatorname{NS}(Y)=M$ のとき、
@@ -855,6 +874,8 @@ determinant形式の全整数での原始正規化は
 系\ref{cor:so-mixed-closed}は混合切断を Fukaya 側の閉変数で表す。
 命題\ref{prop:so-conductor-300}では重み三百に非零の欠損を与える。
 命題\ref{prop:so-conductor-288}は相殺を用いてこの上界を二百八十八に下げる。
+命題\ref{prop:so-conductor-284}ではさらに二百八十四以上の全偶数重みを扱う。
+命題\ref{prop:so-extra-root}は法二の平方根に由来する別の重み二十八の類を与える。
 別に、定理\ref{thm:so-normalization}、\ref{thm:so-normalization-restriction}では
 法二の臨界像の正規化を求め、制限と正規化の順序を比較する。
 最初に可能な重み二百五十二での非零性は未決定である。
@@ -4047,6 +4068,16 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-cox-triple}
 \input{sections/ams-cox-recognition}
 \input{sections/ams-higgs-all-forms}
+\input{sections/ams-higgs-four-term}
+\input{sections/ams-higgs-four-sphere}
+\input{sections/ams-rees-diagonal}
+\input{sections/ams-frobenius-jet}
+\input{sections/ams-rees-transfer}
+\input{sections/ams-mixed-cover}
+\input{sections/ams-mixed-comparison}
+\input{sections/ams-hasse-kappa}
+\input{sections/ams-hasse-five}
+\input{sections/ams-cox-betti}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -17197,8 +17228,50 @@ $B_{\mathrm{SO}}/C_{\mathrm{char}}$の非零性を推定したりはしない。
 \input{sections/ams-so-critical-two}
 \input{sections/ams-so-288}
 \input{sections/ams-so-normalization}
+\input{sections/ams-so-284}
 
 \begin{thebibliography}{GHHPS}
+\bibitem[Bla16]{BlancTop}
+A. Blanc, \emph{Topological K-theory of complex noncommutative spaces},
+Compos. Math. \textbf{152} (2016), 489--555.
+\url{https://arxiv.org/abs/1211.7360v4}.
+確認箇所：Propositions~4.15, 4.32.
+
+\bibitem[Mou19]{MoulinosTop}
+T. Moulinos, \emph{Derived Azumaya algebras and twisted K-theory},
+Adv. Math. \textbf{351} (2019), 761--803.
+\url{https://arxiv.org/abs/1710.05810v2}.
+確認箇所：Proposition~7.8.
+
+\bibitem[Per20]{PerryTop}
+A. Perry, \emph{The integral Hodge conjecture for two-dimensional Calabi--Yau categories},
+\url{https://arxiv.org/abs/2004.03163v3}.
+確認箇所：Lemma~5.2, Propositions~5.4, 5.7, Definition~6.4.
+
+\bibitem[Cho07]{ChoCyclic}
+Cheol-Hyun Cho,
+\emph{Strong homotopy inner product of an $A_\infty$-algebra},
+arXiv:0709.4189v1 (2007).
+\url{https://arxiv.org/abs/0709.4189v1}.
+確認箇所：Definition~2.5、式 (2.4)--(2.5) の移動した巡回性。
+
+\bibitem[She15c]{SheridanCover}
+Nick Sheridan, \emph{Homological mirror symmetry for Calabi--Yau
+hypersurfaces in projective space},
+\url{https://arxiv.org/abs/1111.0632v4}.
+確認箇所は同版の Condition~3.4.1、Proposition~3.4.2。
+
+\bibitem[Kat72]{KatzSolutions}
+Nicholas M. Katz, \emph{Algebraic solutions of differential equations
+($p$-curvature and the Hodge filtration)}, Invent. Math. \textbf{18} (1972), 1--118.
+\url{https://web.math.princeton.edu/~nmk/old/algsoln.pdf}.
+確認箇所は Proposition~1.4.1.7、Proposition~2.3.2、Theorem~3.2。
+
+\bibitem[GS10]{GSLogII}
+M. Gross and B. Siebert, \emph{Mirror symmetry via logarithmic degeneration data II},
+\url{https://arxiv.org/abs/0709.2290v2}.
+確認箇所は Theorems~3.21, 3.22, 4.2。
+
 \bibitem[WW]{WWMixed}
 Katrin Wehrheim and Chris Woodward,
 \emph{Orientations for pseudoholomorphic quilts}.
@@ -17412,7 +17485,7 @@ K. Hashimoto and K. Ueda,
 \emph{The ring of modular forms for the even unimodular lattice of signature (2,10)},
 arXiv:1406.0332v2 (2020).
 \url{https://arxiv.org/abs/1406.0332}.
-確認箇所：Corollary 1.2, \S3, \S5, Lemma~6.1, \S6.
+確認箇所：Corollary 1.2, \S3, \S4, \S5, Lemma~6.1, \S6.
 \bibitem[Goe03]{GoettschePoints}
 Lothar G\"ottsche, \emph{Hilbert Schemes of Points on Surfaces},
 \url{https://arxiv.org/abs/math/0304302v1} (2003).
@@ -17432,13 +17505,13 @@ arXiv:1707.05029v4 (2017).
 \bibitem[She19]{SheridanVersality}
 Nick Sheridan, \emph{Versality of the relative Fukaya category},
 \url{https://arxiv.org/abs/1709.07874v2}.
-確認箇所：Definitions~3.2, 3.38--3.39, Lemmas~3.40--3.44, 4.11.
+確認箇所：Definitions~3.2, 3.38--3.39, Lemmas~3.40--3.44, 4.11, Definition~4.16, Lemma~4.17.
 
 \bibitem[SS21]{SSgp}
 N. Sheridan and I. Smith,
 \emph{Homological mirror symmetry for generalized Greene--Plesser mirrors},
 \url{https://arxiv.org/abs/1709.08937v2}.
-確認箇所：\S1.3, Definition~1.8, Remark~1.4, Lemma~2.1, Remark~2.2, \S2.3, Lemma~3.7, \S4.4.
+確認箇所：\S1.3, Definition~1.8, Remark~1.4, Lemma~2.1, Remark~2.2, \S2.3, Lemma~3.2, (3--40), Lemma~3.7, \S4.4.
 
 \bibitem[PS15]{PSauto}
 T. Perutz and N. Sheridan,
@@ -18099,7 +18172,7 @@ Definition~4.6, Remark~4.4, Propositions~4.3--4.4.
 
 \bibitem[Eb19]{EbelingBases}
 W. Ebeling, \emph{Distinguished bases and monodromy of complex hypersurface singularities},
-\url{https://arxiv.org/abs/1905.12435v1}. 確認箇所：Theorem~34 とその直前。
+\url{https://arxiv.org/abs/1905.12435v1}. 確認箇所：\S4、Theorem~34 とその直前。
 
 \bibitem[SS20]{SSK3}
 N. Sheridan and I. Smith, \emph{Symplectic topology of K3 surfaces via mirror symmetry},

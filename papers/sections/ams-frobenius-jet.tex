@@ -1,0 +1,175 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{球面の二階までの変形から読む de Rham Frobenius}
+\label{subsec:ams-frobenius-jet}
+
+$D$ の標数 $p$ のファイバー上で $V_0,e,f,W$ を前小節の記法とする。
+$F_{\mathrm{abs}}^*$ はこの基底の絶対 Frobenius による引戻し、
+$\Phi$ は相対 Frobenius が誘導する線型写像である。
+標構を保った最小模型で定理\ref{thm:ams-hasse-arity}の方法により
+$H_p$ を計算する。$e$ に双対な $f$ に対する係数を使う。
+$\kappa_X=\nabla_X e\bmod F^2$ とする。
+
+\begin{theorem}\label{thm:ams-frobenius-jet}
+全ての素数で $\Phi(1\otimes v)=q(e,v)^p w$ である。
+局所的に $\kappa_{X_i}$ が $W$ の基底をなす十方向と
+$q(\kappa_X,\kappa_Y)$ が単元の二方向を選ぶ。このとき
+\begin{equation}\label{eq:ams-frobenius-jet}
+ \begin{split}
+ q(w,e)&=H_p,\\
+ q(w,\nabla_{X_i}e)&=X_i H_p,\\
+ q(w,\nabla_X\nabla_Y e)&=X(Y H_p)
+ \end{split}
+\end{equation}
+で $w$ が一意に計算できる。従って接続、対、標構のほかに、
+この右辺には定理\ref{thm:ams-hasse-arity}の入力上界までの積と
+その二階までの変形で足りる。
+標数二と三ではこの部分に同じ六球面を使える。
+$H_p$ の逆元は使わない。
+\end{theorem}
+\begin{proof}
+相対 Frobenius の引戻しは相対正次数の形式を殺す。
+次数二の構造層の Čech 代表の $p$ 乗は絶対形式に移しても閉じている。
+従って $\Phi$ は表示した形で、$w$ は水平である。
+構造層への射影で第一式を得て、対の水平性で残り二式を得る。
+Griffiths の横断性と $q(e,F^1)=0$ より
+\[
+            q(e,\nabla_X\nabla_Y e)=-q(\kappa_X,\kappa_Y) .
+\]
+接写像の全射性と $W$ の完全対により、左辺の十二個の試験ベクトルは
+整除を要せず基底となる。この論証では標数二でも
+対角成分を二で割らない。
+
+各 $X$ に対し平方零変数 $s$ で $1+sX$ を取り、
+二方向では別の平方零変数 $t$ で $(1+sX)(1+tY)$ を施す。
+ここでは $X$ は $t$ を殺すよう延長する。
+これは環準同型であり、混合係数は $XY$ である。
+積と標構にこの置換をして定理\ref{thm:ams-hasse-arity}を用いると、
+基底変更との両立から右辺を得る。
+定理\ref{thm:ams-hasse-support}の $333$ は $33$ を含む。
+左辺には定理\ref{thm:ams-horizontal}の比較と
+式\eqref{eq:ams-pd-word}の二階までの鎖作用を使える。
+ゆえに原始基底を周期的な類で与えても計算できる。
+この入力上界は Hasse 係数とその微分に対するもので、
+周期的な接続の全演算をこの数で打ち切るとは主張しない。
+\end{proof}
+
+すべての特殊化では、まず普遍族で上式を計算してから係数を移せる。
+点だけの最小模型に任意の導分が与えられるわけではない。
+この区別は $D'$ 上の法二の零関数 $H_2$ と
+系\ref{cor:ams-rees-divisor}の横方向の微分の差にも現れる。
+
+\paragraph{共役濾過の三段.}
+以下、$C_i$ は原始部分の共役濾過を昇順に書いたものである。
+$\mathsf C_i$ は逆 Cartier による
+$F_{\mathrm{abs}}^*\operatorname{gr}^i_F\to C_i/C_{i-1}$ とする。
+$C_{-1}=0$ とする。$\psi_X=\nabla_X^p-\nabla_{X^{[p]}}$ と書く。
+
+\begin{corollary}\label{cor:ams-frobenius-curvature}
+$C_0=\langle w\rangle$、$C_1=w^\perp$、$C_2=V_0$ である。
+局所的に $q(w,b)=1$ と取れば、$\mathsf C_0(1\otimes f)=w$ のほか
+\[
+ \mathsf C_1(1\otimes\kappa_X)=-\psi_X b\bmod C_0,\qquad
+ \mathsf C_2(1\otimes e)=b\bmod C_1 .
+\]
+さらに
+\[
+            \psi_X\psi_Y(v)
+             =-q(\kappa_X,\kappa_Y)^p q(w,v)w .
+\]
+従って全方向の $p$ 曲率の像の和は $C_1$、二つの積の像の和は
+$C_0$ である。これらの和は普遍族で取ってから任意の基底へ移せる。
+\end{corollary}
+\begin{proof}
+逆 Cartier と Hodge 数から両濾過の逐次商は局所自由で、
+$\mathsf C_i$ は同型である。実際、Hodge コホモロジーの局所自由性と
+Hodge スペクトル系列の退化により
+\cite[Proposition~2.3.2]{KatzSolutions}が使える。
+境界の $d\log$ は逆 Cartier により同じ $d\log$ に移り、
+最高次の trace は隣接する二つの境界類の積で確認できる。
+従って共役濾過とその対は原始部分に制限できる。
+最初の射は関数の $p$ 乗なので $\mathsf C_0$ の式と
+$w$ の原始性が従い、対から $C_1$ と $\mathsf C_2$ の式を得る。
+
+ここで使う随伴次数での $p$ 曲率と Kodaira--Spencer 射の比較は
+Katz \cite[Proposition~1.4.1.7, Theorem~3.2]{KatzSolutions}の定理である。
+上と同じ仮定で対数因子を空とし、$p$ 曲率は共役濾過を一下げる。
+逆 Cartier で戻した随伴次数は Higgs 射の Frobenius 引戻しの負である。
+符号は同文献の式 (3.2.0) の $(-1)^{b+1}$ と
+Hodge 側での Čech 次数 $b$ の符号の比であり、
+本稿の閉座標でも $\nabla_l f'=-v'(l)$、$\psi_l f'=v'(l)$
+（系\ref{cor:ams-pd-sharp}）である。
+従って $\mathsf C_1$ の式が従う。もう一度作用させると
+Higgs 射の二つ目は $v_1\mapsto-q(\kappa_X,v_1)f$ なので
+表示した積を得る。これ以上低い共役次数はないためこの等式は
+加群上の等式である。像については $\kappa$ の全射性と
+対の完全性で十分である。
+\end{proof}
+
+\paragraph{普遍係数上の整除と逆 Cartier.}
+系\ref{cor:ams-crystalline-lifts}の閉座標での計算を用いると、
+非通常点も含む全係数で小標数の整除を確認できる。
+
+\begin{theorem}\label{thm:ams-frobenius-chart}
+$\widehat D_p=\varprojlim D/p^n$ とし、その任意の Frobenius 持上げ
+$\sigma$ を取る。原始結晶 Frobenius $\mathcal B_\sigma$ について
+\[
+ \mathcal B_\sigma(F^i)\subset p^i V_0,\qquad
+ \sum_{i=0}^2 p^{-i}\mathcal B_\sigma(F^i)\,\widehat D_p=V_0
+\]
+が成り立つ。ここでは $V_0$ も完備化している。$\mathcal B_\sigma$ は
+$\sigma$ 半線型で、生成の式ではその像の張る部分加群を取る。
+$p^{-i}\mathcal B_\sigma$ の $F^i$ での値を法 $p$ に移すと
+$C_i$ に入り、$C_{i-1}$ を法として
+$\mathsf C_i$ と一致する。特にこの最後の式は $\sigma$ によらない。
+\end{theorem}
+\begin{proof}
+\S\ref{subsec:ams-crystalline-frobenius}の $S$ の十変数と、
+$G\rtimes\mathbf G_m$ の座標十一個を使う。
+群の単位の近くで十個の平行移動の係数と一つの可逆な伸縮係数を取り、
+$S$ にこれらを添加する。十係数 $\mathbf U$ の曲面に
+この座標変換を施すことで $D$ からの準同型 $g$ を得る。
+
+二十一の変数に関する $g(c_i)$ の Jacobian は法 $p$ で
+恒等変換のところで可逆である。実際、群の接写像は
+\S\ref{subsec:ams-higgs-shuffle}の横断切片の証明により
+Kodaira--Spencer 写像の核を同型に覆う。
+残る十方向は $\nabla_l f'=-v'(l)$ と系\ref{cor:ams-intrinsic-frame}
+から商の基底を与える。対数微分を使えるのは $Q_i$ が可逆だからである。
+Jacobian の行列式も逆転し、得た環を $p$ 進完備化して $B$ とする。
+これは $p$ 捩れのない Noether 環である。
+$D/p\to B/p$ は単射である。実際、最小全次数の非零な多項式関係を
+微分すると全ての偏導関数も関係になるので零多項式である。
+従ってその関係は $p$ 乗で、$B/p$ の被約性に反する。
+ゆえに $D/p^n\to B/p^n$ も帰納的に単射である。
+この議論に $g$ の忠実平坦性は使わない。
+
+次に $B$ 上で $\rho g=g\sigma$ を満たす Frobenius 持上げ $\rho$ を作る。
+まず各変数を $p$ 乗に送る。法 $p^n$ で一致したら、
+各変数の像に $p^n$ 倍の未知数を加えて法 $p^{n+1}$ で一致させる。
+線型係数は Jacobian の成分を $p$ 乗した行列だから解ける。
+この代入は形式級数でも意味を持つ。
+実際、$Q_i\mapsto Q_i^p+p X_i$ は法 $p^m$ で
+$X_i$ に関し有限な二項展開を与え、各係数は $S/p^m$ に属する。
+初めに変数の像を定め、これに代入してから局所化と完備化を取れる。
+
+$B$ 上では座標同型により同じ族である。
+結晶比較の自然性により系\ref{cor:ams-crystalline-lifts}の
+$n_{d_\rho}\operatorname{diag}(p^2,p\,1,1)$ が使える。
+従って各 $F^i$ 上の整除は成立し、有限射影性と上の
+法 $p^i$ の単射により $\widehat D_p$ に戻る。
+閉座標での標構を $f'$ と書くことに注意する。
+法 $p$ で共役濾過は、順に $e'$、さらに $v'(M_X)$ を加えたもの、
+全体となる。実際 $\Phi$ は $e'$ を $e'$ に送るので最初の直線が分かり、
+中段はその直交補である。閉座標に対の規約 $q(f',e')=1$ を使う。
+$F^2$ の基底 $f'$ には $\mathsf C_2$ が $f'$ の類を対応させ、
+$-\nabla_l f'=v'(l)$ には $\mathsf C_1$ が $v'(l)$ の類を対応させる。
+後者は前系と $\psi_l f'=v'(l)$ による。
+$n_{d_\rho}$ はこの共役濾過の各商に自明に作用する。
+従って求める値域と各商での等式が $B/p$ で成り立つ。
+濾過の商は有限射影なので、再び単射により $D/p$ でも成り立つ。
+各商の同型から法 $p$ の生成性が従い、完備環上の中山の補題で結論を得る。
+\end{proof}
+
+この定理は $p$ 進完備化上での結晶の計算である。
+一般の不完全基底上で絶対 $TC^-$ と $TP$ をこの結晶に同定したり、
+$D'$ に $\sigma$ が自動的に降りるとしたりはしない。

@@ -1,0 +1,315 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{固定条件と十二本の節点周回による整 Betti 格子の復元}
+\label{subsec:ams-cox-betti}
+
+複素数上、二十一係数の平滑開集合 $S_{\mathrm{sm}}$ と、
+式\eqref{eq:ams-gp-polynomial}の十三個の係数を全て非零とした
+平滑開集合 $S_{\mathrm{GP}}$ を用いる。後者から前者への写像は
+補題\ref{lem:ams-gp-weierstrass-bridge}のものである。
+特異点の消滅格子の単周群については Pinkham らの結果
+（\cite[Theorem~34 とその直前]{EbelingBases}）がある。
+また \cite[\S4]{HU} はこの偏極型の周期写像と判別因子に沿う反射を扱う。
+ここでは十三係数の中で、実トーラスに対する双曲基底を固定したまま
+周回を指定する。十二直線束の Euler 行列が消滅サイクルの
+交点行列を符号を除いて与えることを示し、複素接続と対から整数格子を取り出す。
+
+\begin{proposition}[二つの実現での同時固定部分]\label{prop:ams-cox-betti}
+普遍十二対象の完全包絡を $\mathcal P$ とする。
+$\mathcal P$ の相対位相 $K$ 理論の
+$\mathbb K=K^{\mathrm{top}}_0(\mathcal P/S_{\mathrm{sm}})(-1)$ に
+負の Euler 対を入れる。十個の $\mathsf T_B$ と $T_{N_0}$ の同時固定部分は、
+整 Hodge 構造の変動として $T_{\mathrm B}=M^\perp$ に等長同型である。
+射影は式\eqref{eq:ams-cox-projector}であり、任意の可換環への
+局所系の係数変更後にも同時固定部分を与える。
+一方、同じ十一作用の $HP_0$ での同時固定部分を $\mathcal V$ とすると、
+その Getzler 接続の水平切断について
+\begin{equation}\label{eq:ams-cox-solution}
+  \Phi=(2\pi i)^{-1}\operatorname{comp}_{\mathrm B}\kappa:
+  \mathcal V^\nabla \xrightarrow{\ \sim\ } T_{\mathrm B}\otimes\C
+\end{equation}
+は対を保ち、正則束上の $L^j$ を $F^{j+1}$ に移す。
+\end{proposition}
+\begin{proof}
+ここで用いるのは複素代数多様体上の滑らかで固有な幾何的表示を持つ族である。
+\cite[Propositions~4.15, 4.32]{BlancTop},
+\cite[Proposition~7.8]{MoulinosTop},
+\cite[Lemma~5.2, Propositions~5.4, 5.7, Definition~6.4]{PerryTop}
+により、各ファイバーで通常の位相 $K^0(Y)$ による計算ができ、
+Chern 指標は有理 Hodge 構造の変動を同定する。
+具体的に、点の類を最高次の基底として
+\[
+       v(x)=(r,c,s)=(\operatorname{rk}x,c_1(x),r+\operatorname{ch}_2(x))
+\]
+と書けば、位相的 Riemann--Roch により
+$-\chi^{\mathrm{top}}(x,x')=c\cdot c'-rs'-r's$ である。
+これは整数上で
+$H^0(-1)\oplus H^2\oplus H^4(1)$ への同型である。
+実際 $c^2$ は偶数であり、Atiyah--Hirzebruch スペクトル系列は
+奇次数の消滅により退化し、全ての逐次商は自由である。
+階数一の自明束、任意の整二次類を第一 Chern 類に持つ位相的直線束、
+および点の類で三成分を順に指定できる。
+よって階数の一致から同型であり、式の自然性から局所系でも同型である。
+
+標識側を $\mathbb D$ と書く。$o,p,e_B$ の像は
+$(1,0,1),(0,0,1),(0,[B],0)$ であり、
+$\mathbb D^\perp$ は中成分の $T_{\mathrm B}$ である。
+対象 $A$ の評価の錐の作用は
+$x\mapsto x-[A]\chi^{\mathrm{top}}([A],x)$ となる。
+実際、関手の三角の加法性は矢の圏を始点と余ファイバーで
+二つに分解して得られ、評価関手は Euler 対の定義に現れる。
+従って定理\ref{thm:ams-cox-projector}の $I_x,J_x$ による計算が
+そのまま働く。固定条件と射影の相互含意は整数係数の恒等式なので
+係数変更に平坦性を要しない。
+
+$HP_0$ では同定理と定理\ref{thm:ams-horizontal}を使う。
+$\kappa$ は原始成分で水平な等長同型である。
+通常の積分比較では de Rham の点の類は Betti の点の類の
+$(2\pi i)^2$ 倍になるため、式\eqref{eq:ams-cox-solution}の係数で対が合う。
+濾過は定理\ref{thm:ams-hp-middle}による。
+\end{proof}
+
+
+以下の固有値は $x^7+y^3+z^2$ の Sebastiani--Thom の公式で現れるものと
+同じである（歴史と文献は \cite[\S4]{EbelingBases}）。
+ここでは標識の反射積を直接計算し、任意標数の混合複体に適用する。
+\begin{proposition}[一つの自己同値による原始射影]\label{prop:ams-cox-cyclotomic}
+元の十二標識を $S_{11},\ldots,S_{61},S_{12},\ldots,S_{62}$ の順に取り、
+この順に左から並べた球面ツイストの積を $\mathsf W$ とする。
+$\Psi_{42}(X)$ を第四十二円分多項式とする。
+全係数の混合複体の導来圏で、また上の複素平滑族の $\mathbb K$ で、
+\[
+      \Psi_{42}(\mathsf W_*)=\pi_{\mathrm{prim}},\qquad
+      (\mathsf W_*)^{42}=1 .
+\]
+特に一つの $\mathsf W_*$ の固定条件だけで原始部分を検出できる。
+混合複体では任意の基底変更後の任意の混合複体からの射について成立する。
+さらにこの固定条件を与える標識の球面ツイストの語として、長さ十二は最小である。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:marked-twelve-hom-all-bases}により各標識の自己 Hom は
+次数零と二に直線を持つ。相対 Serre 双対性で合成対は完全であり、
+補題\ref{lem:ams-cox-unit-twist}の証明を各標識に適用できる。
+任意の基底へは普遍係数から移す。
+命題\ref{prop:ams-primitive-mixed}の分裂で各作用は
+原始側で恒等、標識側で第 $i$ 座標から Euler 行列 $G$ の第 $i$ 行による
+評価値を引く。$U_n$ を対角以上が全て一の上三角行列とすると、
+$U=U_2\otimes U_6$ に対し $G=U+U^t$ である。
+積の作用を $x\mapsto y$ とし、右端から順に作用させると
+\[
+ y_i+\sum_{j>i}U_{ij}y_j=-x_i-\sum_{j<i}U_{ji}x_j ,
+ \qquad y=-U^{-1}U^t x .
+\]
+$U_n^{-1}U_n^t$ は最終行が全て一、その上では直上対角だけが
+$-1$ で他は零なので、$-U_n^{-1}U_n^t$ の特性多項式は
+$1+X+\cdots+X^n$ である。
+従って $-U^{-1}U^t$ の固有値は
+$-\zeta_3^i\zeta_7^j$ ($1\le i\le2,\ 1\le j\le6$)、
+すなわち原始四十二乗根全体となる。
+Cayley--Hamilton と $\Psi_{42}(1)=1$ により整数上で両式が従う。
+特に $\mathsf W_*$ が固定する射は $\pi_{\mathrm{prim}}$ も固定する。
+十一個以下のツイストの積では、有理数上で標識側に全ての反射超平面の
+共通部分として非零の固定ベクトルが残る。従って語の長さも最小である。
+ここでは四十二で割らず、関手自体の位数も主張しない。
+系\ref{cor:ams-cox-fixed-minimal}の下界は直線束化と構造層ツイストに
+検出操作を限定したものである。
+\end{proof}
+
+
+\paragraph{同じ多項式による cyclotomic 射影.}
+\S\ref{subsec:ams-cyclotomic}の完全な標数 $p$ の基底と圏に限ると、
+$\Psi_{42}(\mathsf W_*)$ は cyclotomic $\mathrm{THH}(R)$ 加群の
+ホモトピー圏で $X=\operatorname{fib}J_S$ への射影である。
+実際、同小節の加法性と $J_S I=G$ により、上の二直和因子での行列計算が
+そのまま成立する。従って $p$ 完備化した $TC^-,TP$ でもこの射影は
+$\mathrm{can},\varphi$ と可換であり、各ホモトピー群で
+$\mathsf W_*$ に固定される部分が原始群である。
+特に定理\ref{thm:ams-cyclotomic}により次数 $-2$ のこの固定部分では
+$\varphi\,\mathrm{can}^{-1}$ が整結晶 Frobenius を与える。
+次数零での定義域はこの議論で広がらない。
+
+\begin{lemma}[正実球面を消す周回]\label{lem:ams-cox-meridian}
+定理\ref{prop:ams-betti-tube}の領域で $\sum b_p<1$ を満たす
+正実基点から出る $S_{\mathrm{GP}}$ 内のループで、
+一つの通常二重点に横断的な小円の共役となり、$T_{\mathrm B}$ 上で
+$e,f$ を交換し $L_{\mathrm B}=U(e,f)^\perp$ を各点で固定するものがある。
+\end{lemma}
+\begin{proof}
+$w=1$ で、終点の方程式を $G/231=0$ とする。ここで
+\[
+ G=30x^7+76y^3+115z^2+\sum_{j=0}^6 x^j+y+y^2+z-231xyz .
+\]
+$(1,1,1)$ で値と一階微分は零、Hessian の行列式は $7766920$ である。
+他の特異点がないことを小さな有限計算で確かめる。
+重み $(6,14,21)$ で三偏微分の最高項は
+$210x^6,228y^2,230z$ である。先頭単項式が互いに素なので
+$\Z_{(13)}$ 上でそれぞれをモニックにすれば Gr\"obner 基底となる。
+従って三偏微分による商は $x^iy^j$ ($0\le i<6,\ 0\le j<2$) の
+順、$j$ を先に動かして自由階数十二である。
+$G$ 倍の行列の定数行と定数列を除いた小行列式は法十三で $9$ である。
+再計算には各基底元に $G$ を掛け、次の置換を重みが下がる順に行う。
+\[
+  x^6\mapsto (231yz-\sum_{i=1}^6 i x^{i-1})/210,\qquad
+  y^2\mapsto (231xz-2y-1)/228,\qquad z\mapsto(231xy-1)/230 .
+\]
+像を行に並べた小行列の最初の二行を交換した後、法十三で
+順に消去したピボットは $4,12,11,2,9,12,10,11,9,7,9$ である。
+従って複素数上でさらに $G$ で割った商の次元は高々一であり、
+既知の一点で尽きる。無限遠は $abc\ne0$ と境界解消により平滑である。
+
+正実基点からこの終点まで係数を線分で補間し、径数を $0\le t\le1$ とする。
+補題\ref{lem:ams-real-tube}の対数座標で関数を $g_t$ と書くと、
+$g_t(0)<1$ ($t<1$)、$g_1(0)=1$、$\nabla g_1(0)=0$ である。
+Hessian は至る所で正定値であり、全係数の一様な正の下界から
+無限遠で一様に発散する。従って実球面 $\{g_t=1\}$ は終点で原点に縮む。
+$\partial_t g_t(0)=1-g_0(0)>0$ なので節点の変形は横断的である。
+途中にある有限個の特異値は小さな複素半円で迂回する。
+その値でも実球面の周囲では射は滑らかであるから、
+この迂回は実球面の輸送を変えない。
+実際、球面のコンパクトな管状近傍を取り、境界でも沈め込みとなる
+小円板上で自明化すればよい。
+
+最小点の近くで径数付き実解析的 Morse 座標を複素化すると
+$\sum_{j=1}^3 z_j^2=1-\min g_t$ であり、右辺は単純零点を持つ
+実解析関数の複素化である。従って実球面が消滅球面である。
+小円の一周はこの球面に反対点写像として作用する。
+Milnor 球の外は円板上で自明化でき、内側のファイバーは
+実球面に収縮するので、単周と恒等の差はその類の整数倍である。
+交点対の保存と $[S]^2=-2$ より単周は
+$s_{[S]}(v)=v+(v,[S])[S]$ となる。
+$[S]=f-e$ だから結論を得る。
+\end{proof}
+
+交点格子 $M$ から $L_{\mathrm B}$ への整等長同型
+$\iota$ を一つ選ぶ。両者は符号数 $(1,9)$ の偶単模格子である。
+以下では $M$ の元を $\iota$ で移したものにも同じ文字を使う。
+$\mathcal A$ を $0$、十個の $B$、隣接和 $C+B_*$ の集合とし、
+$Q(z)=z^2/2$ と置く。等方元 $e$ に沿う Eichler 変換を
+\[
+ t(e,z)v=v+(e,v)z-\bigl((z,v)+Q(z)(e,v)\bigr)e
+\]
+と書く。これは定理\ref{prop:ams-betti-tube}の $n_z$ である。
+$z\in\mathcal A$ ごとに補題\ref{lem:ams-cox-meridian}の周回を
+単周 $t(e,z)$ を持つループで共役したものを $\gamma_z$ とする。
+平行移動と周期の解析接続の逆の規約は、必要に応じて共役に使うループの
+向きを逆にすることで合わせる。
+
+\begin{theorem}[十二本の生成と十二直線束]\label{thm:ams-cox-meridians}
+$S_{\mathrm{GP}}$ と $S_{\mathrm{sm}}$ のどちらでも、
+原始整単周の像は $O^+(T_{\mathrm B})$ 全体であり、
+十二本の $\gamma_z$ の作用で生成される。
+これは一つの通常二重点に対する周回の共役だけで生成する場合の最小本数である。
+その消滅根は、向きを選べば
+\[
+ u_z=f+z-(1+Q(z))e,\qquad
+ (u_z,u_{z'})=-2-Q(z-z')=-\chi(N_z,N_{z'})
+\]
+である。これらは整基底をなし、
+$[N_z]\mapsto u_z$ は標識部分 $\mathbb D$ から原始部分への整等長同型で、
+各 $N_z$ の球面ツイストの標識部分での行列を、
+$\gamma_z$ の原始部分での単周行列に移す。
+\end{theorem}
+\begin{proof}
+共役による消滅根は $t(e,z)(f-e)=u_z$ である。
+$\mathbb D$ の基底を
+\[
+          o\longmapsto f-e,\qquad p\longmapsto-e,\qquad
+          e_B\longmapsto\iota(B)
+\]
+で移すと、これは整等長同型であり、
+式\eqref{eq:ams-boundary-k-line}から $[N_z]\mapsto u_z$ を得る。
+十二の $[N_z]$ は定理\ref{thm:ams-cox-projector}の証明により整基底である。
+各直線束は構造層の直線束化なので球面的であり、
+負の Euler 対を用いたツイストの公式から行列の主張が従う。
+
+生成を確かめる。$a=C,\ b=B_*$ と略記し、
+$z\in\mathcal A\setminus\{0\}$ では $u_z=f+z$ である。
+$(u_a,u_b)=1$ と $u_a+u_b=u_{a+b}+f$ より
+\begin{equation}\label{eq:ams-cox-first-translation}
+ s_{u_a}s_{u_b}s_{u_a}s_{u_{a+b}}
+   =s_{u_{a+b}+f}s_{u_{a+b}}=t(f,a+b).
+\end{equation}
+十反射 $s_{u_B}$ は $f$ を固定し、
+$f^\perp/\Z f$ では $s_B$ である。従って上の平行移動をこれらで共役して、
+方向 $a+b$ の反射軌道全体の平行移動を得る。
+実際 $t(f,z)$ は $z\bmod\Z f$ のみに依存する。
+$s_a(a+b)=b$ であり、木の隣接頂点 $B,B'$ に対して
+$s_{B'}(B)-B=B'$ となる。木の連結性と平行移動の加法性で
+全ての $t(f,z)$、さらに $s_{u_0}$ で共役して全ての $t(e,z)$ を得る。
+$T_{\mathrm B}\simeq 2U\perp E_8(-1)$ は単模で $2,3$ での単模階数は十二なので、
+\cite[Proposition~3.4, (14)]{GHS} によりこれらは $SO^+(T_{\mathrm B})$ を生成する。
+行列式が負の $s_{u_0}$ を加えれば $O^+$ 全体になる。
+逆に、単周は周期二平面の向きの成分を保つ。
+$S_{\mathrm{GP}}$ から $S_{\mathrm{sm}}$ への写像により両基底で等号を得る。
+十一個以下の反射には有理数上で非零の共通固定ベクトルがあり、
+整基底の十二反射にはない。これで最小性も従う。
+\end{proof}
+
+\begin{corollary}[行列環と水平切断からの復元]\label{cor:ams-cox-betti-integral}
+十二個の $s_{u_z}-1$ の定数項のない整数係数多項式は
+$\operatorname{End}_{\Z}(T_{\mathrm B})$ 全体を与える。
+特に $\mathbb K$ 上で、単周の差作用素の作る環と
+定理\ref{thm:ams-cox-projector}の $d_B,q$ の作る環を合わせると
+\[
+            \operatorname{End}_{\Z}(T_{\mathrm B})\oplus
+            \operatorname{End}_{\Z}(\mathbb D)
+\]
+を得る。この主張は任意の可換環への係数変更後にも成り立つ。
+
+$\mathcal V^\nabla$ の一つのファイバーで、単周 $g$ と対 $b$ だけから
+\begin{equation}\label{eq:ams-cox-betti-intrinsic}
+ \mathbb T=\sum_{\substack{g\ \text{は単周}\\
+                     \operatorname{rank}_{\C}(g-1)=1}}
+  \ \sum_{\substack{v\in\operatorname{im}(g-1)\\ b(v,v)=-2}}\Z v
+\end{equation}
+を作ると、これは式\eqref{eq:ams-cox-solution}で $T_{\mathrm B}$ に移る。
+$\mathbb T$ はこの複素局所系で、$b$ が符号数 $(2,10)$ の
+整単模対となる唯一の全階数の整局所系である。
+\end{corollary}
+\begin{proof}
+全ての $z\in\mathcal A\setminus\{0\}$ について $(u_0,u_z)=-1$ である。
+$R_z=s_{u_z}-1=u_z(u_z,-)$ とすると
+$R_zR_0R_{z'}=u_z(u_{z'},-)$ が $z,z'\ne0$ で成立し、
+添字零を含む場合にも $R_0,-R_zR_0,-R_0R_{z'}$ が使える。
+整基底と単模性から全行列を得る。
+単周は $\mathbb D$ を各点で固定し、$d_B,q$ は原始側を殺して
+標識側の全行列を与えるから、直和の主張を得る。
+
+式\eqref{eq:ams-cox-solution}で移して、$g-1$ の像直線上に
+原始整ベクトル $u$ を取る。直交性から $\ker(g-1)=u^\perp$ で、
+$g-1=c\,u(u,-)$ である。単模性と $u$ の原始性より
+$c$ は非零整数で、直交性より $cu^2=-2$ である。
+偶性から $u^2=\pm2$ であり、正の場合は正二平面の向きを逆にする。
+従って規格化されたベクトルは $\pm u$ に尽きる。
+逆に十二本だけで整基底が得られるので復元式が従う。
+この式は共役で不変であり、局所系を定める。
+
+最後に任意の単周不変な整格子は全整数行列で安定である。
+行列単位によりそれはある共通の部分群 $I\subset\C$ の十二個の直和となる。
+階数十二かつ有限生成なので $I=\alpha\Z$ である。
+対の整数性と単模性から $\alpha^2=\pm1$、符号数から $\alpha^2=1$ となる。
+\end{proof}
+
+従って複素係数族では、十一作用で取り出した巡回接続の水平切断に
+式\eqref{eq:ams-cox-betti-intrinsic}を適用すれば、幾何的な格子を
+入力に含めずに原始整 Hodge 構造の変動が得られる。
+十二行列の同定には基点と $\iota$ を使った。
+標識側の局所系は定数であり、この同定は局所系同士の同型でも、
+節点周回を圏の自己同値に持ち上げる構成でもない。
+小さい多重円板の平行移動だけでは全単周の仮定を満たさない。
+また形式的な Fukaya 族の複素点への収束や、
+正標数での Frobenius をこの復元式から結論しない。
+
+\paragraph{原始 cusp で必要な追加情報.}
+平行移動と原始元 $e$ だけでは格子は一意でない。
+任意の $\alpha\in L_{\mathrm B}\otimes\Q$ に対し
+$t(e,\alpha)T_{\mathrm B}$ は同じ平行移動群で安定な自己双対格子である。
+$e$ は依然原始的であり、$e^\perp/\Z e$ の格子も変わらないが、
+$f$ の像を見ると $\alpha\bmod L_{\mathrm B}$ ごとに異なる。
+一方、$f$ の平行移動軌道は格子全体を張る。実際 $(z,w)=1$ のとき
+$(t(e,z)-1)(t(e,w)-1)f=-e$ であり、さらに
+$t(e,z)f-f+Q(z)e=z$ により全方向を得る。
+実際、式\eqref{eq:ams-betti-normalized-tube}の左辺を対数被覆上で
+平坦に表示し、$T$ の零次かつ対数の零次を取ると
+$H(0)=0$ により $f$ を得る。ここでは同式の周期の規格化と
+対数の枝を使う。従って全単周を使う復元では不要だったこの規格化を
+別に与えれば、cusp の局所的な計算でも格子を指定できる。

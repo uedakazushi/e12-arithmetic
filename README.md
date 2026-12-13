@@ -1,6 +1,6 @@
 # E12の標識付き圏・K3モジュライと算術的鏡映対称性
 
-2026-12-13 / v0.53
+2026-12-13 / v0.54
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
@@ -30,17 +30,19 @@
 
 第三目標は全素数における算術的Hodge鏡映対称性、第四目標は整保型形式論の圏論的・シンプレクティックな構成。ユーザー指定の課題 A–G は [研究方針](00_research_plan.md) を正本とする。A: 既存定理の監査・公表、B: 整数cyclic homologyとGauss–Manin接続、C: 原始階数12のHodge実現、D: 全素数のHasse不変量・形式Brauer群、E: TC^-・TPとFrobenius、F: Fukaya側の整数周期と保型Fourier展開、G: Borcherds積・special cyclesの圏論的説明。A・B優先、C・D・Fの独立部分を並行。公表前の研究草稿。個々の到達点と未証明箇所は以下の通り。
 
-- **基底の全形式での有限な比較**。$u=0$、十方向で [定理3.577](papers/sections/ams-higgs-four-model.tex) は三入力の類を保ち代表を変えることで、基底三形式まで全入力を比較する。[定理3.592](papers/sections/ams-higgs-all-forms.tex) では全形式を残し、四入力以降に基底四形式以上の補正を許す。始域の積は十二入力までで足りる。二十一方向にはエタール局所で移す。高次補正には幾何側を用い、$u$ 方向は未了。
-- **元の代表での障害**。[定理3.578](papers/sections/ams-higgs-four-directions.tex) と [定理3.579](papers/sections/ams-higgs-four-fixed.tex) は比較の一次・二次を固定すると標数二で五方向が検出に必要十分となる条件を与える。[定理3.580](papers/sections/ams-higgs-four-basis.tex) と [定理3.582](papers/sections/ams-higgs-four-scalar.tex) は $o_4=\epsilon H_2^2$ を示す。未決の $\epsilon\in\mathbf F_2$ は一つの通常点で決まる。
-- **通常の端と混合積**。[命題3.584](papers/sections/ams-mixed-closure.tex) で対の順序と出力への換算による二つの符号変化は相殺。[左作用](papers/sections/ams-mixed-downstairs.tex) と [境界の条件](papers/sections/ams-mixed-relations.tex) を絞った。通常端の非線形解析と中央模型との同定は依然条件である。
-- **標数三の高さ三以上**。[定理3.587](papers/sections/ams-hasse-eighteen.tex) は $H_3=0$ なら $V_3=-a^2-c$ を最大十八入力の積から求める。十八が最小。十頂点で十分、八頂点でよいかは一つの定数に帰着。
+- **杯積と Frobenius**。[定理3.596・系3.598](papers/sections/ams-rees-diagonal.tex) は整数上の積の差から標数二の原始 de Rham Frobenius を復元。法 $u$ で消える差が法 $u^2$ では位数二となる例を得た。[定理3.599–601](papers/sections/ams-frobenius-jet.tex) は全素数で Hasse 関数の二階までの微分、対、標構と接続を使う復元式と、普遍係数の $p$ 進完備化での結晶整除を扱う。混標数の cyclotomic 比較は別の問題。
+- **原始整格子**。[§3.225](papers/sections/ams-cox-betti.tex) は十二標識のツイストの積に第四十二円分多項式を施し原始射影を計算。複素十三係数族で十二周回から全単周像を生成し、原始接続の水平切断と対から整格子を復元。局所的な平行移動だけでは一意性は成り立たない。
+- **基底の全形式での有限な比較**。$u=0$、十方向で [定理3.577](papers/sections/ams-higgs-four-model.tex) は三入力の類を保ち代表を変えることで、基底三形式まで全入力を比較する。[定理3.592](papers/sections/ams-higgs-all-forms.tex) では全形式を残し、四入力以降に基底四形式以上の補正を許す。始域の積は十二入力までで足りる。二十一方向にはエタール局所で移す。[定理3.602](papers/sections/ams-rees-transfer.tex) は積も補正して $u$ の全次数へ延長する。高次補正に幾何側を使い、標準濾過との同定は未了。
+- **元の代表での障害**。[定理3.578](papers/sections/ams-higgs-four-directions.tex) と [定理3.579](papers/sections/ams-higgs-four-fixed.tex) は比較の一次・二次を固定すると標数二で五方向が検出に必要十分となる条件を与える。[定理3.580](papers/sections/ams-higgs-four-basis.tex) と [定理3.582](papers/sections/ams-higgs-four-scalar.tex) は $o_4=\epsilon H_2^2$ を示す。未決の $\epsilon\in\mathbf F_2$ は一つの通常点で決まる。[命題3.593](papers/sections/ams-higgs-four-term.tex) で始域の四次式を与え、[定理3.595](papers/sections/ams-higgs-four-sphere.tex) で定数の評価を半安定退化上の有限代数に移す。
+- **通常の端と混合積**。[命題3.584](papers/sections/ams-mixed-closure.tex) で対の順序と出力への換算による二つの符号変化は相殺。[左作用](papers/sections/ams-mixed-downstairs.tex) と [境界の条件](papers/sections/ams-mixed-relations.tex) を絞った。[面積公式](papers/sections/ams-cap-mixed.tex) の負の端の符号を訂正し、収束後の結論を確認した。[被覆](papers/sections/ams-mixed-cover.tex) と [中央比較](papers/sections/ams-mixed-comparison.tex) は同じ球面・被覆・次数原点を使う。補正前の絶対符号には通常端の解析と反転側の計数などが残る。
+- **標数三の高さ三以上**。[定理3.587](papers/sections/ams-hasse-eighteen.tex) は $H_3=0$ なら $V_3=-a^2-c$ を最大十八入力の積から求める。十八が最小。[定理3.608](papers/sections/ams-hasse-kappa.tex) で $\kappa=1$ を決定。十分な180集合のうち極小の43集合は全て八頂点で、[標数五の十入力](papers/sections/ams-hasse-five.tex) と共通。
 - **十二直線束の判定**。二項積だけの [反例](papers/sections/ams-cox-binary.tex) と全標数での [三入力の非消滅](papers/sections/ams-cox-triple.tex) を与え、[定理3.591](papers/sections/ams-cox-recognition.tex) で各幾何点での同値を有限個の錐と合成で判定する。十二対象による生成を仮定。入力数552は上界である。
 - **標数二の判別因子**。[定理11.63–系11.65](papers/sections/ams-so-normalization.tex) は正規化を二十変数多項式環上の五生成元一関係の加群として表示し、余次元三の特異軌跡と余次元四の非 Cohen–Macaulay 部分、制限との整合範囲を決める。
 - **三入力と Hasse 係数**。$u=0$、十の変形方向で [定理3.545](papers/sections/ams-higgs-third-hasse.tex) は $o_3(I)=H_3[z]$ を示す。標数三の体上では [系3.547](papers/sections/ams-higgs-third-rank.tex) により $H_3$ が非零のとき制限した対の階数五以上で検出。[定理3.549](papers/sections/ams-higgs-third-jets.tex) で一変数の厚化の判定も得る。一次成分を法 $J$ の擬同型にする以外に固定せず、重みと増大を外しても結論は同じ。
 - **二つの補正**。六つの標識球の積から求めた法二と法三の Hasse 係数を使い、[定理3.551](papers/sections/ams-higgs-third-model.tex) は整数上で始域の全恒等式と三入力までの比較を与える。全二十一方向でもエタール局所で同時に選べる。[系3.555](papers/sections/ams-higgs-cyclic-four.tex) の十方向・基底三形式までの全入力比較は法二の四入力障害の消滅が必要十分。値は定理3.582で二択。
 - **標数二の高さ四以上**。[定理3.562](papers/sections/ams-hasse-sixteen.tex) は $U=V=0$ 上で第三の高さ係数を入力数十六までの積から計算する。これが最小で、十分な台は271集合、極小は七頂点30と十頂点8。
 - **混合積・原始射影・別の標識**。[命題3.560](papers/sections/ams-mixed-five-boundary.tex) は五入力の関係を通常端などの仮定の下で扱う。[定理3.573](papers/sections/ams-cox-lines.tex) は十一の自己同値から混合複体上の原始射影を復元。[定理3.576](papers/sections/ams-cox-fibres.tex) は各幾何点で指定の十二直線束に対応する順序なし生成系の族を比較する。
-- **整 SO 切断**。[定理11.56–命題11.59](papers/sections/ams-so-ordinary.tex) は法四の障害が全重みで消えることを示し、閉変数での混合切断を与える。二つの指標の整直和との差が初めて現れる重みは252以上288以下（[命題11.62](papers/sections/ams-so-288.tex)）。[定理11.61](papers/sections/ams-so-critical-two.tex) は標数二の被約判別因子の正規化を導分の核として与える。
+- **整 SO 切断**。[定理11.56–命題11.59](papers/sections/ams-so-ordinary.tex) は法四の障害が全重みで消えることを示し、閉変数での混合切断を与える。二つの指標の整直和との差が初めて現れる重みは252以上284以下（[命題11.66–67](papers/sections/ams-so-284.tex)）。[定理11.61](papers/sections/ams-so-critical-two.tex) は標数二の被約判別因子の正規化を導分の核として与える。
 - **絶対形式への高次比較**。$u=0$。局所的な補正積について [定理3.523](papers/sections/ams-higgs-four.tex) は基底二形式までを残し整数上で全入力を比較する。[定理3.524・3.526](papers/sections/ams-higgs-shuffle.tex) は十変形方向で全形式を残すとき、三を逆転して三入力まで比較。三の倍数の持上げでの障害は下記の法三の Hasse 係数。[定理3.518](papers/sections/ams-cup-minor-derivative.tex) は補正前の非被約な判定、[定理3.520](papers/sections/ams-cup-short-directions.tex) は対称な代表、[例3.522](papers/sections/ams-cup-nonsaturated.tex) は検出精度の下界。
 - **標数二の高さ**。[定理3.527](papers/sections/ams-hasse-eight.tex) は Hasse 零の閉部分で形式 Brauer 群の第二係数を球面の四・六・八入力から読む。八入力までなら六球面が最小。[実装](scripts/verify_e12_hasse_eight.py) は1331配置で係数方程式を復元せず計算する。
 - **混合符号と標識の乗法**。[§3.182](papers/sections/ams-mixed-finite.tex) で四次和の移送を五入力の境界関係の一係数に帰着。通常端の向きと左作用の整合は §§3.208–209 で扱う。通常の貼合せの解析、中央模型と cap の同定は入力。[§§3.183–184](papers/sections/ams-categorical-cox.tex) は Cox 環の積を平行移動後の対象の全通常 Hom によって実現する。
@@ -137,7 +139,7 @@ pure-gの六パラメータ環P=k[H1,…,H6]上の最小自由分解を決定し
 | 全Zの幾何的整環・有限生成 | 自明characterはR_Z^W=S_Z^G。整周期比較を先に示し、λ²⁰⁴⁸≅ω_KS²と最小コンパクト化から有限生成・有限表示を得る。Noether性の循環はない、§9,11 |
 | 全Zの両character直和 | R_Z^W[τ252]/(τ252²−F504)、τ252=s252/(4·3²⁰)、F504=−Δ504/(16·3³⁹)。全素数でprimitive。両characterのFourier整数格子とも一致、§11 |
 | 原始cusp・Fourier整数格子・Borcherds積 | 指数格子U⊥E8(-1)、代数的frameのBetti表示(2πi)v。全素数でmin Fourier付値＝垂直付値＝係数Gauss付値。一つの最大levelのcuspで全成分を検出。τ252は先頭係数一のΦ252と符号を除いて一致、§11 |
-| SO全整数環の正規化・法4記述 | C_charの有限正規化B_SO、2B_SO⊂C_char、B_SO={(a+bτ)/2 : a²−Fb²∈4R}。各重みの差は法二の導手。k<252では零、k=252では0またはF2、k=288で非零、§§11.13–16 |
+| SO全整数環の正規化・法4記述 | C_charの有限正規化B_SO、2B_SO⊂C_char、B_SO={(a+bτ)/2 : a²−Fb²∈4R}。各重みの差は法二の導手。k<252では零、k=252では0またはF2、284以上の全ての偶数重みで非零、§§11.13–18 |
 | 標数二のdeterminant平方根 | Δ̄_W=E(x²)+xO(x²)、J=Res1,3(A1,A3)に対しsqrt(F̄)=Res6,6(E,O)/J^12。特殊係数環では不変多項式に延長する。絶対既約。R252/2への持上げは未決定、法4障害は零、§§11.14–15 |
 | 十一seed・42飽和・停止算法 | N=6048、D=[x⁶]c6による中心化。整数核/Smith標準形で指定重みを完全計算。42飽和（またはB生成族からの6飽和）は有限段階で停止し全関係も消去可能。具体的停止上界・最小表示は未計算、§9,11 |
 | 重み20以下の完全整数格子 | U,I10,K12,K16,K18,K20による全基底と飽和証明書。Q(R_Z^W)_20=Z/(48,771,072)=Z/(2¹²3⁵7²)。古典c4,c6,Δ係数の不変式は重み12で指数6だけ不足、§9 |
@@ -225,7 +227,20 @@ Kは代数閉包後に長さ5の単一Jordan blockの線形α7商となる。ter
 .venv/bin/python -B scripts/verify_e12_rational_slopes.py
 ```
 
-v0.53 で Python 91本と C++ 2本の有限検算が通過した。追加分は次の8本。四入力の生成元と原像、五方向への制限、持上げの二つの差、通常端の符号516通り、標数三の台、十二対象の次数・木と入力数の上界、重み288の持上げ、導分と正規化の式を検査。幾何的計数や十八入力・552入力の全成分の列挙は含まない。
+v0.54 で Python 99本と C++ 2本の有限検算が通過した。次の8本は、四入力の恒等式、退化の球面の格子遷移、双曲加群上の二階微分と曲率の式、被覆での次数、標数三の定数と標数五の台、原始射影と反射積、SO の導手を検査する。幾何的な円板の計数、退化上の四入力障害の値、全接続の独立計算は含まない。
+
+~~~bash
+.venv/bin/python -B scripts/verify_e12_higgs_four_term.py
+.venv/bin/python -B scripts/verify_e12_higgs_four_sphere.py
+.venv/bin/python -B scripts/verify_e12_frobenius_jet.py
+.venv/bin/python -B scripts/verify_e12_mixed_cover.py
+.venv/bin/python -B scripts/verify_e12_hasse_kappa.py
+.venv/bin/python -B scripts/verify_e12_hasse_five.py
+.venv/bin/python -B scripts/verify_e12_cox_betti.py
+.venv/bin/python -B scripts/verify_e12_so_284.py
+~~~
+
+次の8本では四入力の生成元と原像、五方向への制限、持上げの二つの差、通常端の符号516通り、標数三の台、十二対象の次数・木と入力数の上界、重み288の持上げ、導分と正規化の式を検査。幾何的計数や十八入力・552入力の全成分の列挙は含まない。
 
 ~~~bash
 .venv/bin/python -B scripts/verify_e12_higgs_four_model.py
@@ -416,7 +431,7 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 `python scripts/verify_e12_integral_mckay.py` には既存の実行PASSがある。n=2,3,7のtoric chart・単項式Hom、1772個の有限単項式Čech複体と30個の符号配置、全12 chartのcluster syzygy 24本、臨界代数の中心関係を整数演算で検算した。さらに独立21係数の方程式から偏微分を生成し、a61,a40,a30,a60のpivot −1,−1,+1,−1による三角消去と元の全四式への再代入を確認した。これは生成性・大域Morita同値・原始CY類保存・判別因子の全域同定の形式証明ではない。全次数の単項式計算、大域化、cyclic一意性は本文の構造証明による。旧大規模計算は今回は再実行していない。
 
-v0.53 は LuaLaTeX・latexmk で主稿780頁、短稿56頁と SyncTeX を生成。最終ログで警告・参照切れ・overfull/underfull・欠字なし。両稿の TeX ソース計198個、主稿の label 1362個、書誌キー159件を確認。主稿1–8、439–444、553–581、757–766、779–780頁と短稿全頁を縮小表示で点検した。PDF の SHA-256 は主稿 `c41dd82bcdaeadcb5bfb519fdd9914c3fa106acb4f86b0d9896d7348977f304e`、短稿 `23df413371734e44011b55cceec5b70e40ec5260b8e59bc6b53a85f5f665ea84`。作業用ディレクトリの日本語 TeX 環境で `bash scripts/setup_codex.sh --check` と VS Code 設定の確認、レシピ相当の `latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex` を実行した。VS Code UI と形式証明器は未使用。生成物は Git で追跡しない。
+v0.54 は LuaLaTeX・latexmk で主稿809頁、短稿56頁と SyncTeX を生成。最終ログで警告・参照切れ・overfull/underfull・欠字なし。両稿の TeX ソース計209個、主稿の label 1408個、書誌キー166件を確認。主稿1–8、359–362、569–574、581–609、792–795、808–809頁と短稿全頁を縮小表示で点検した。PDF の SHA-256 は主稿 `c1400da8f7a39d8acff9b6a76b4e7693975910d939c5f2fd3c818f8f3c273e9f`、短稿 `23df413371734e44011b55cceec5b70e40ec5260b8e59bc6b53a85f5f665ea84`。作業用ディレクトリの日本語 TeX 環境で `bash scripts/setup_codex.sh --check` と VS Code 設定の確認、レシピ相当の `latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex` を実行した。VS Code UI と形式証明器は未使用。生成物は Git で追跡しない。
 
 
 ## 再現
