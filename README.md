@@ -34,7 +34,7 @@
 - **積・作用と継続**。[混合語](papers/sections/ams-action-copies.tex) と [相対複体](papers/sections/ams-action-restriction.tex) で [共有端と二つのホモトピー](papers/sections/ams-action-diagram.tex) を比較。[同じ積での摂動](papers/sections/ams-action-edge.tex) と [Morse 複体の変更](papers/sections/ams-action-morse-change.tex) を区別。後者の同時比較の障害は局所化後の指定部分圏で消える。
 - **対の二捩れ**。$u=0$ で [五文字の階数44の商への像](papers/sections/ams-higgs-five-vanish.tex) が Hasse 零上で消え、二双曲対ごとの四方向で四入力までの比較を得た。[六文字](papers/sections/ams-higgs-six-determinant.tex) の候補は二形式一つと階数45の部分に属する四形式40個に絞った。全体の消滅は未決。
 - **第三係数と入力数**。[定理3.806](papers/sections/ams-third-axis.tex) は平滑幾何点で高さ三以上のとき、第三係数と高さ四以上の判定に必要な最大入力数の未決の素数を $p\equiv1\bmod42,\ p\ge127$ に絞る。
-- **平方負六の枝と二乗の核**。[定理3.809–系3.813](papers/sections/ams-ten-square.tex) は奇数冪と偶数冪の変形の違い、自然変換の合成イデアルと標数二での跳び、十標識を保つ自己同値の非分離な開部分群を与える。
+- **平方負六の枝と二乗の核**。[定理3.809–系3.813](papers/sections/ams-ten-square.tex) は奇数冪と偶数冪の変形の違い、自然変換の合成イデアルと標数二での跳び、十標識を保つ自己同値の非分離な開部分群を与える。Huybrechts–Thomas と [Toda §4](https://arxiv.org/abs/math/0603050v1) の曲線上の先行構成を踏まえ、多変数・混標数と非平坦基底変更での差分を監査する。
 - **重み252の持上げ**。[五変数の一般の超平面](papers/sections/ams-so-hyperplane.tex) で幾何点固定後の共通解を構成。[六変数での移送の限界](papers/sections/ams-so-transfer-obstruction.tex) は特定の方法に対する障害であり、六変数での解の有無は未決。
 - **消滅周期から形式 Brauer 群の第二係数へ**。[定理3.762](papers/sections/ams-cyclic-second.tex) は奇素数で原始接続、対と Hasse 多項式から Hasse 零上の $[p]$ の $p^2$ 次係数を復元する。節点での二桁目の誤差は $pH_p$ の倍数。混標数で先に割り、得られた斉次式を特殊化する。
 - **延長分子の限界**。[五](papers/sections/ams-cyclic-blind.tex) と [二](papers/sections/ams-cyclic-even-second.tex) に制限後の延長イデアルが全段・全精度で等しく高さが異なる例がある。二での周期の微分による分離は指定した二例で示した。
@@ -560,6 +560,8 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 v0.61 は LuaLaTeX・latexmk で主稿1086頁、短稿56頁と SyncTeX を生成。最終ログで警告・参照切れ・overfull/underfull・欠字なし。両稿の TeX ソース計311個、主稿の label 1857個、書誌キー185件を確認。主稿1–15、816–853、1065–1071、1084–1086頁と短稿全頁を縮小表示で点検した。PDF の SHA-256 は主稿 `16305f3deeddfdcbe4040d49ddca89f47126b25e3f9d86ec1816408009bc2b6f`、短稿 `23df413371734e44011b55cceec5b70e40ec5260b8e59bc6b53a85f5f665ea84`。作業用ディレクトリの日本語 TeX 環境で `bash scripts/setup_codex.sh --check` と VS Code 設定の確認、レシピ相当の `latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex` を実行した。VS Code UI と形式証明器は未使用。生成物は Git で追跡しない。
 
+
+現行ソースには、補助節点の縮尺で $[xy]P_1$ を残す局所訂正と、Toda §4 との先行性比較を反映している。上記の全体組版・頁数・PDF ハッシュはこの差分の反映前の v0.61 に対する記録である。局所訂正の重み、臨界値、Hessian の恒等式、追加引用の定義と参照、`git diff --check` は確認済み。差分反映後の再組版は未実行で、今回の確認環境には `lualatex.fmt` と `ltjsarticle.cls` がない。既存の組版環境で再生成する必要がある。
 
 ## 再現
 
