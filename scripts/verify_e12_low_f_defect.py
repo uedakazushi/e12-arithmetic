@@ -6,7 +6,9 @@ Checks the f-degree-two splitting and full coaction windows for f-degrees
 finite computation alone does not.  An independent integral tilting proof now
 proves vanishing for all m=3,...,6; see verify_e12_tilting.py for its character
 identities.  Default max-f=5 takes several minutes;
---max-f=4 omits the f-degree-five verification.  No claim for f>=7 is made.
+--max-f=4 omits the f-degree-five verification.  --linear-only checks the
+polarization, splitting, and representative certificates without the coaction
+windows.  No claim for f>=7 is made.
 """
 import sympy as s
 x,y,X,Y=s.symbols('x y X Y')
@@ -94,7 +96,8 @@ if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--max-f',type=int,choices=(3,4,5),default=5)
+    parser.add_argument('--linear-only',action='store_true')
     args=parser.parse_args()
-    for m in range(3,args.max_f+1):
+    for m in (() if args.linear_only else range(3,args.max_f+1)):
         run(m)
         b.coact.cache_clear(); mons.cache_clear(); count.cache_clear()

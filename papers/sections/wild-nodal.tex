@@ -1,0 +1,213 @@
+% !TeX root = ../integral-orthogonal-forms.tex
+\section{一節点の向き付けと原始判別因子}
+\label{w-nodal-section}
+
+この節では、指標格子の差と分岐の意味を局所方程式で説明する。
+まず二次式の整数論を記し、その後、内部に一つの通常二重点を持つ
+Weierstrass 曲面の同時解消へ適用する。
+複素数上の同時解消と Weyl 作用は既知である \cite{Szendroi}。
+ここでは二を反転せず、原始判別形式の零因子の重複度まで比較する。
+
+\subsection{二次整拡大と二つの固有格子}
+
+\begin{proposition}\label{w-node-quadratic-order}
+$D=\Z[b,c]$ とし、
+\[
+ Q=D[r]/(r^2+br+c),\quad d=2r+b,\quad
+ C=D[d]\subset Q
+\]
+とおく。対合を $\sigma(r)=-b-r$ とすると、
+\begin{gather}
+ Q^\sigma=D,\quad Q^{\sigma=-1}=Dd,\quad
+ C=D\oplus Dd\cong D[t]/(t^2-b^2+4c),\label{w-node-eigenlattices}\\
+ Q/C\cong D/2D,\qquad (C:Q)=2Q.\label{w-node-order-conductor}
+\end{gather}
+$Q\cong\Z[b,r]$ は $C$ の正規化であり、
+\begin{equation}\label{w-node-different}
+ \Omega^1_{Q/D}=Q/(d)\,dr,\qquad
+ \Fitt_0\Omega^1_{Q/D}=(d)
+\end{equation}
+である。
+\end{proposition}
+\begin{proof}
+各元を一意に $u+vr$ と書く。
+不変条件は $2v=0$ なので $v=0$ である。
+反不変条件は $2u=bv$ であり、$D/2D$ で $b$ が非零因子なので
+$v=2w$, $u=bw$ を得る。よって反不変元は $wd$ に限る。
+$C=D\oplus2Dr$ であるから商の式が従う。
+元 $u+vr\in C$ に $r$ を掛けても $C$ に入る条件は
+$v\in2D$ に加えて $u-bv\in2D$、すなわち $u,v\in2D$ である。
+これが導手を与える。
+$c=-r^2-br$ により $Q$ は正規な多項式環であり、
+$r$ は $C$ 上整、かつ $r=(d-b)/2$ は同じ分数体に属す。
+従って $Q$ が正規化である。
+最後の式はモニック方程式を微分すれば得られる。
+\end{proof}
+
+\begin{corollary}\label{w-node-inseparable-branch}
+標数二で、$b\ne0$ 上の被覆は
+\[
+ (r/b)^2+(r/b)=c/b^2
+\]
+という Artin--Schreier 被覆である。
+被約判別因子 $b=0$ 上では $c=r^2$ となり、
+その一般点における離散付値環の拡大は、分岐指数一、
+剰余体の純非分離次数二を持つ。
+\end{corollary}
+\begin{proof}
+最初の式は方程式を $b^2$ で割ったもので、$r/b$ に関する微分は一である。
+次に $\F_2[b,c]_{(b)}\to\F_2[b,r]_{(b)}$ を取る。
+両環の一様化元は同じ $b$ で、剰余体は
+$\F_2(c)\subset\F_2(r)$、$c=r^2$ である。
+従って主張を得る。これは剰余体拡大が分離的な不分岐被覆ではない。
+\end{proof}
+
+\subsection{K3 族の通常二重点}
+
+境界だけを解消した一般 Weierstrass 族の幾何学的ファイバーが、
+内部にちょうど一つの通常二重点を持つとする。
+剰余体を代数閉体 $k$ とし、係数の持上げのまわりで完備化する。
+正標数では係数環に $W(k)$、標数零では $k$ を用い、
+二十一係数の独立な形式変形を残す。
+その完備正則局所環を $D_0$ と書く。
+
+\begin{proposition}\label{w-node-primitive-form}
+通常二重点の形式近傍は
+\[
+ XY=Z^2+bZ+c
+\]
+と書ける。剰余標数二では $b,c$ は独立な変形変数であり、
+他の標数では $b=0$ として $c$ を変形変数に取れる。
+\[
+ Q_0=D_0[r]/(r^2+br+c),\quad s=-b-r,\quad d=r-s
+\]
+とおくと、$Q_0$ および $Q_0/(d)$ は正則である。
+向きを選べば、ある単元 $\eta\in D_0^\times$ に対して
+\begin{equation}\label{w-node-primitive-equality}
+ F_{504}=\eta^2(b^2-4c),\qquad
+ \tau_{252}=\eta d,\qquad
+ (\tau_{252})=\Fitt_0\Omega^1_{Q_0/D_0}
+\end{equation}
+となる。命題\ref{w-or-coefficient-order}の係数上の二次代数を $D_0$ へ
+基底変換すると $Q_0$ を得る。これは $D_0[\tau]$ の正規化である。
+\end{proposition}
+\begin{proof}
+通常二重点の二次接錐の射影化は滑らかである。
+二変数に関する相異なる二因子を選び、その偏微分を Hensel の補題で解く。
+残る二次形式を二因子へ持ち上げ、その二因子を新座標 $X,Y$ とする。
+一変数の残余項には Weierstrass 準備定理を適用する。
+方程式の単元を $X$ に吸収すれば表示を得る。
+この議論は形式近傍で行い、エタール近傍の収束を仮定しない。
+
+閉ファイバーの方程式と三偏微分による商は、標数二で $k[Z]/(Z^2)$、
+他の標数で $k$ である。
+元の係数による変形には $1,x,y,z$ の項が含まれ、その像はこの商を張る。
+よって標数二の $db,dc$、他の標数の $dc$ は変形の余接空間で独立である。
+$c=-r^2-br$ を消去すると $Q_0$ の正則性が分かり、
+さらに $b=-2r$（二が可逆なら $r=0$）を消去すると $Q_0/(d)$ も正則である。
+
+原始判別因子と臨界点の像の比較は
+\cite[第11節の臨界判別因子、および第3.235節]{E12Volume} による。
+ここで必要な局所消去は直接計算できる。
+臨界代数は
+\[
+ D_0[Z]/(Z^2+bZ+c,2Z+b)
+\]
+であり、$D_0$ からの核は $(b^2-4c)$ である。
+二が可逆なら $Z$ を消去する。
+標数二の混標数模型では $b=-2Z$, $c=Z^2$ と代入し、
+$b^2-4c$ で割った余りの偶数次と奇数次を比較する。
+従って $F=u(b^2-4c)$、$u\in D_0^\times$ である。
+
+二が可逆なら、代数閉剰余体と Hensel の補題で $u$ の平方根を取れる。
+剰余標数二では第\ref{w-or-section}節の法四合同を使う。
+$h^2-F\in4D_0$ と $\bar h^2=\bar u\bar b^2$ から $h=bv+2w$ と書ける。
+従って $b^2(u-v^2)\in4D_0$ である。
+$b$ は独立な形式変数で $D_0/4D_0$ 上も非零因子なので、
+$u=v^2+4a$ となり、$v$ は単元である。
+$q^2+vq=a$ の剰余体上の根は導関数 $v$ が単元なので Hensel 持上げでき、
+$\eta=v+2q$ とおけば $\eta^2=u$ を得る。
+向きを変えれば $\tau=\eta d$ とできる。
+半和による向き付け被覆の生成元は
+\[
+ \frac{h+\tau}{2}=\frac{h+\eta b}{2}+\eta r
+\]
+であり、その定数項は $D_0$ に属す。
+従って係数上の二次代数の基底変換は正則な $Q_0$ と一致する。
+$Q_0$ は $D_0[\tau]$ と同じ分数体を持つ有限整拡大なので、その正規化である。
+粗商上の $B_{\mathrm{SO}}$ の形成と任意基底変換の可換性はここでは使わない。
+微分加群の式は命題\ref{w-node-quadratic-order}と同じである。
+\end{proof}
+
+\subsection{球面対象の持上げイデアル}
+
+二根を順序付けた局所式 $XY=(Z-r)(Z-s)$ において、
+イデアル $(X,Z-r)$ を爆発する。二つのチャートは
+\begin{equation}\label{w-node-resolution-charts}
+ \begin{array}{ll}
+ Z=r+Xt,&Y=t(Xt+d),\\
+ Z=s+vY,&X=v(vY-d)
+ \end{array}
+\end{equation}
+で、重なりは $v=t^{-1}$ である。
+通常二重点以外ではこの操作は同型である。
+次の球面対象についての主張には、以下の幾何入力を用いる。
+\begin{assumption}[同時解消の存在・代数化]\label{w-node-resolution-input}
+局所同時解消 \eqref{w-node-resolution-charts} は、
+滑らか固有な K3 代数空間の族 $\mathcal Y^+\to\Spec Q_0$ に貼り合わさる。
+その完備局所表示は上記の二つのチャートと両立する。
+\end{assumption}
+この入力は \cite[第3.235節]{E12Volume} の同時解消を用いる箇所である。
+全標数・coefficient ring 上の同時解消の一般理論については
+\cite[Theorem~2.10, Corollary~2.13]{SB} を参照する。
+本稿では形式正規形からの代数化を再証明せず、
+以下の定理をこの入力の下で証明する。
+一般の多節点の場合に determinant の自明性だけから
+同文献の全 $H^2$ モノドロミー条件を推論することはしない。
+$d=0$ 上の例外曲線を $i:E\hookrightarrow\mathcal Y^+_{d=0}$ とし、
+$\mathcal S=i_*\mathcal O_E(-1)$ とおく。
+
+\begin{theorem}\label{w-node-spherical-lift}
+入力\ref{w-node-resolution-input}の下で、閉ファイバーの対象 $\mathcal S_k$ は球面的である。
+剰余体 $k$ を持つ局所 Artin $Q_0$ 代数 $L$ に対し、次は同値である。
+\begin{enumerate}
+\item $\mathcal S_k$ が $\mathcal Y^+_L$ 上の完全複体へ持ち上がる。
+\item $\mathcal O(E_k)$ が $\mathcal Y^+_L$ 上の直線束へ持ち上がる。
+\item $d=0$ in $L$。
+\end{enumerate}
+従って持上げの存在が定める閉部分は、原始判別形式 $\tau_{252}$ の
+零因子そのものである。この主張は非被約 Artin 基底を含む。
+\end{theorem}
+\begin{proof}
+$E_k\cong\mathbf P^1$、$N_{E_k/\mathcal Y^+_k}\cong\mathcal O(-2)$ より、
+自己 Ext は次数零と二で $k$、他で零となる。
+これは \cite{ST} における球面対象の基本例であり、同じ局所計算は全標数で成立する。
+
+完全複体の行列式を取れば、一から二が従う。
+実際、$\det(i_*\mathcal O_{E_k}(-1))=\mathcal O(E_k)$ である。
+この直線束のコホモロジーは $h^0=1$, $h^1=h^2=0$ である。
+負の自己交点から有効代表は一意であり、Riemann--Roch と Serre 双対性で
+残りの二つの次元が分かる。
+従って直線束が $L$ 上へ延びれば、生成切断も延び、
+閉ファイバーの正則性から平坦な有効 Cartier 因子 $\widetilde E$ を得る。
+
+式\eqref{w-node-resolution-charts}の二つのチャート上で、
+この因子は $X=X(t)\in L[t]$、$Y=Y(v)\in L[v]$ のグラフとなる。
+実際、$t$ または $v$ への射は閉ファイバーで同型であり、
+平坦性と冪零イデアルの逐次商を用いれば厚化上でも同型である。
+重なりでは
+\[
+ Y(t^{-1})=t^2X(t)+dt
+\]
+となる。左辺は非正次数のみ、右辺の第一項は二以上の次数のみを持つので、
+$t^1$ の係数を比較すると $d=0$ を得る。
+逆に $d=0$ なら、例外曲線の族上の $\mathcal S$ を基底変換すればよい。
+式\eqref{w-node-primitive-equality}により $(d)=(\tau_{252})$ である。
+\end{proof}
+
+この比較は、内部節点も解消した族の圏についてのものである。
+境界のみを解消した特異曲面の完全複体の圏とは区別する。
+また、持上げのイデアル $(\tau_{252})$ と、向き付けを忘れた底上の
+判別式 $(F_{504})$ は重複度が異なる。
+この差を標数二で扱う際には、系\ref{w-node-inseparable-branch}の
+純非分離な剰余体拡大を保持する必要がある。

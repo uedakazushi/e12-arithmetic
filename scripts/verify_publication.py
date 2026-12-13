@@ -2,7 +2,7 @@
 """Check the current TeX roots and their final latexmk outputs.
 
 Run from the repository root after building the selected documents. With no
-arguments, check all five roots and the ownership of all section files. Only
+arguments, check all six roots and the ownership of all section files. Only
 the standard library is needed. This checks editorial consistency, not proofs.
 """
 from collections import Counter
@@ -12,7 +12,7 @@ import sys
 
 PAPERS = Path("papers")
 ROOTS = ("e12-arithmetic", "e12-research-volume", "mirror-map-integrality",
-         "arithmetic-hms", "categorical-modular-forms")
+         "arithmetic-hms", "categorical-modular-forms", "integral-orthogonal-forms")
 INPUT = re.compile(r"\\input\{(sections/[^}]+)\}")
 VOLUME = re.compile(r"\\ifdefined\\ResearchVolume\n(.*?)\\fi\n", re.S)
 

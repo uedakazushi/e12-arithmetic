@@ -1,0 +1,404 @@
+% !TeX root = ../integral-orthogonal-forms.tex
+\section{向き付けの整数構造と不変式の持上げ障害}
+\label{w-or-section}
+
+この節では $S$ を一般 Weierstrass 係数環、$R=S^{\mathbf G}$ とし、
+定理\ref{w-int-primitive-determinant}の原始形式を
+\[
+ \tau=\tau_{252},\qquad F=F_{504}=\tau^2
+\]
+と書く。$R$ は正規な有限生成 $\mathbf Z$ 代数である
+\cite[主定理(1)]{E12CM}。
+上線は二による還元を表す。
+座標変換の coaction の値域は $\mathbf Z$ 上平坦なので
+\begin{equation}\label{w-or-saturation}
+ R\cap 2^mS=2^mR\quad(m\geq 1),\qquad
+ \overline R\lhook\joinrel\longrightarrow\overline S
+\end{equation}
+が成り立つ。実際、$2^m a$ の不変性を coaction の等式で割れば
+$a$ 自身の不変性を得る。特に $\overline R$ は整域である。
+
+\subsection{二次指標の分解と正規化}
+
+固定した連結成分の $SO^+(T)$ 整模型の Hodge 切断環を
+$B_{\mathrm{SO}}$ と書く。各素数で hyperspecial な部分を持つ
+neat level の正規トロイダル模型を用い、有限 level 群の等化子で降下する。
+全ての素数に共通する一つの neat level は要求しない。
+向き付けを忘れる反転を $r$ とすると、前節の二つの指標の整格子の比較は
+\begin{equation}\label{w-or-eigenlattices}
+ B_{\mathrm{SO}}^{r=1}=R,\qquad
+ B_{\mathrm{SO}}^{r=-1}=R\tau
+\end{equation}
+を与える。二つの固有部分を合わせた環を
+\[
+ C_{\mathrm{char}}=R\oplus R\tau
+                  =R[Z]/(Z^2-F)
+\]
+と置く。標数零では $B_{\mathrm{SO}}$ と同じ環になる。
+
+\begin{theorem}[二次正規化の合同式]\label{w-or-normalization}
+$B_{\mathrm{SO}}$ は $C_{\mathrm{char}}$ の分数体における正規化であり、
+有限 $R$ 加群である。さらに
+\[
+ 2B_{\mathrm{SO}}\subset C_{\mathrm{char}},\qquad
+ B_{\mathrm{SO}}[1/2]=C_{\mathrm{char}}[1/2]
+\]
+であり、全重みを通じて
+\begin{equation}\label{w-or-mod-four}
+ B_{\mathrm{SO}}
+ =\left\{\frac{a+b\tau}{2}: a,b\in R,\quad a^2-Fb^2\in4R\right\}.
+\end{equation}
+重み $k$ の元では $a\in R_k$、$b\in R_{k-252}$ とする。
+\end{theorem}
+
+\begin{proof}
+正規整スキーム上の直線束 $L$ の切断環
+$\bigoplus_{k\geq0}H^0(L^k)$ は、$L^\vee$ の全空間の大域関数環なので正規である。
+この議論を各正規 level 模型に適用する。不変部分を取り、
+共通の有理分数体内で全素数の整格子の交叉を取っても正規性は保たれる。
+従って $B_{\mathrm{SO}}$ は正規である。
+
+$z\in B_{\mathrm{SO}}$ に対して、式\eqref{w-or-eigenlattices}より
+$z+r(z)\in R$、$z-r(z)\in R\tau$ である。
+従って $2z\in C_{\mathrm{char}}$ となる。また $z\,r(z)\in R$ なので、
+$z$ は $R$ 上のモニック多項式
+\[
+ X^2-(z+r(z))X+z\,r(z)
+\]
+を満たす。両環の分数体は等しいから、正規化の主張が従う。
+$R$ は Noether であり、$B_{\mathrm{SO}}$ は有限 $R$ 加群
+$\frac12 C_{\mathrm{char}}$ の部分加群なので有限である。
+
+任意の元は一意に $z=(a+b\tau)/2$、$a,b\in R$ と書ける。
+その trace は $a$、norm は $(a^2-Fb^2)/4$ である。
+これが式\eqref{w-or-mod-four}の必要性を与える。
+逆に同式の右辺の元は
+$X^2-aX+(a^2-Fb^2)/4$ を満たすので正規化に属する。
+次数についての主張は trace と anti-trace が次数を保つことから従う。
+\end{proof}
+
+\subsection{不分岐 determinant による法四の平方合同}
+
+次の補題は Saito \cite[Lemma~4.1]{Saito}の二次拡大の判定である。
+分裂する場合も含めて、必要な形の証明を記す。
+
+\begin{lemma}\label{w-or-unramified-square}
+$\mathcal O$ を $2$ が一様化元である完備離散付値環、$K$ をその分数体とし、
+$v\in\mathcal O^\times$ とする。
+二次 $K$ 代数 $K[t]/(t^2-v)$ が不分岐または分裂すると仮定する。
+このとき $\overline v$ は剰余体の平方であり、
+任意の $h\in\mathcal O$ で $\overline h^{\,2}=\overline v$ を満たすものについて
+$h^2-v\in4\mathcal O$ が成り立つ。
+\end{lemma}
+
+\begin{proof}
+非分裂の場合、その整数環を $\mathcal E$ とする。
+剰余体の二次拡大は分離的なので trace は全射であり、
+trace が単元となる $z\in\mathcal E$ を取れる。
+その剰余は剰余体拡大を生成するので、$1,z$ は $\mathcal O$ 基底である。
+$z$ の最小多項式を $X^2-tX+n$ とすると $t$ は単元で、
+その判別式 $d=t^2-4n$ は $v$ と同じ平方類に属する。
+$v$ と $d$ は単元だから $v=q^2d$ となる $q\in\mathcal O^\times$ が存在する。
+従って $v\equiv(qt)^2\pmod4$ である。
+剰余体で平方根は一意なので $h-qt\in2\mathcal O$ となり、結論を得る。
+分裂する場合は $v=q^2$、$q\in\mathcal O^\times$ と書き、同じ議論を使う。
+\end{proof}
+
+\begin{theorem}[係数環上の平方根と法四合同]\label{w-or-geometric-mod-four}
+$\overline S$ には $g^2=\overline F$ を満たす一意な多項式 $g$ が存在する。
+これは重み $252$ の $\mathbf G_{\mathbf F_2}$ 不変式である。
+任意の斉次持上げ $h\in S_{252}$ に対して
+\begin{equation}\label{w-or-lift-mod-four}
+                    h^2-F\in4S
+\end{equation}
+が成り立つ。
+\end{theorem}
+
+\begin{proof}
+Gauss 離散付値環 $S_{(2)}$ の完備化を $\mathcal O$ とし、
+その分数体を $K$ とする。$F$ の原始性により $F\in\mathcal O^\times$ である。
+前節の共通平滑開集合は標数二の垂直一般点を含むので、
+この離散付値環上には滑らか固有な $M$ 標識付き K3 族がある。
+奇素数 $\ell$ を固定すると、滑らか固有基底変換により
+\[
+ \det\bigl(M_{\mathbf Q_\ell}^{\perp}
+                  \subset R^2\pi_{\mathrm{\acute et}*}\mathbf Q_\ell(1)\bigr)
+\]
+は不分岐な二次指標である。
+命題\ref{w-int-determinant-character}は、その一般ファイバーの平方類が
+\emph{算術的にも} $F$ に等しいことを与える。
+従って $K[t]/(t^2-F)$ は不分岐または分裂する。
+
+補題\ref{w-or-unramified-square}により、
+$\overline F$ は $\operatorname{Frac}(\overline S)$ の平方である。
+その平方根は $Z^2-\overline F$ を満たすので $\overline S$ 上整であり、
+多項式環 $\overline S$ の正規性によって $g\in\overline S$ となる。
+任意の持上げ $h$ に再び同補題を適用すると $h^2-F\in4\mathcal O$ を得る。
+$S_{(2)}\to\mathcal O$ は忠実平坦であり、Gauss 付値による可除性は
+多項式の各係数の可除性に等しいので、これは式\eqref{w-or-lift-mod-four}を与える。
+
+$\overline S$ は被約なので平方根は一意である。
+また coaction の値域
+$\overline S\otimes_{\mathbf F_2}\mathbf F_2[\mathbf G]$ は被約である。
+$F$ の不変性から $g$ の不変性が従う。
+重みも平方の単射性から $252$ と定まる。
+\end{proof}
+
+\begin{remark}\label{w-or-mod-four-scope}
+この証明に必要なのは、標数二の垂直一般点での滑らかな族と、
+実際の determinant 指標の平方類である。
+複素数上で反射因子を同定しただけでは、定数二次指標のねじれが残る。
+そのねじれを命題\ref{w-int-determinant-character}で固定してから、
+Saito の局所的な補題を適用している。
+通常の射影超曲面に対する同文献の判別式公式を、重み付き模型へ直接適用してはいない。
+\end{remark}
+
+\subsection{導手と Bockstein 障害}
+
+\begin{theorem}[指標分解の欠損]\label{w-or-conductor}
+\[
+ \mathfrak c=\{b\in\overline R: bg\in\overline R\}
+             \subset\overline R
+\]
+と置く。これは $\overline R\subset\overline R[g]$ の導手であり、
+次数付き $\overline R$ 加群の自然な同型
+\begin{equation}\label{w-or-defect-conductor}
+ B_{\mathrm{SO}}/C_{\mathrm{char}}\simeq\mathfrak c(-252)
+\end{equation}
+がある。具体的には $(a+b\tau)/2$ の剰余類を $\overline b$ へ送る。
+従って $k<252$ で欠損は零である。
+重み $252$ の欠損は $0$ または $\mathbf F_2$ であり、
+非零であるための必要十分条件は $g\in\overline R$ である。
+\end{theorem}
+
+\begin{proof}
+$g^2=\overline F\in\overline R$ なので
+$\overline R[g]=\overline R+\overline Rg$ であり、導手の表示を得る。
+式\eqref{w-or-mod-four}の必要条件を二で還元すると
+$\overline a^{\,2}=\overline b^{\,2}g^2$ となる。
+$\overline S$ が被約なので、これは $\overline a=\overline b g$ と同値である。
+
+逆に $\overline a=\overline b g$ とし、$h\in S$ を $g$ の持上げとする。
+$a-bh\in2S$ および定理\ref{w-or-geometric-mod-four}から
+\[
+ a^2-Fb^2=(a^2-b^2h^2)+b^2(h^2-F)\in4S
+\]
+を得る。左辺は不変なので、式\eqref{w-or-saturation}により $4R$ に属する。
+従って $\overline b\in\mathfrak c$ の任意の元から
+$(a+b\tau)/2\in B_{\mathrm{SO}}$ が得られる。
+持上げを変えた差は $C_{\mathrm{char}}$ に入り、
+その剰余類が零であることは $a,b\in2R$ と同値である。
+これが式\eqref{w-or-defect-conductor}を示す。
+最後の二主張は $R_j=0$ ($j<0$) と $R_0=\mathbf Z$ による。
+\end{proof}
+
+持上げ障害を群コホモロジーで表す。
+$H^i(\mathbf G,S)$ は $[\operatorname{Spec}S/\mathbf G]$ の
+構造層のコホモロジー、同値に有理 $\mathbf G$ 加群の導来不変部分を表す。
+$\mathbf G$ は平坦アフィン群スキームなので、通常の coaction の cobar 複体で計算できる。
+
+\begin{theorem}[欠損を支配する持上げ障害]\label{w-or-bockstein}
+$g$ の持上げ障害
+\[
+ \kappa(g)\in H^1(\mathbf G,S)[2]_{252}
+\]
+が自然に定まり、
+\begin{equation}\label{w-or-annihilator}
+ \mathfrak c=\operatorname{Ann}_{\overline R}\kappa(g),\qquad
+ B_{\mathrm{SO}}/C_{\mathrm{char}}
+   \simeq\bigl(\operatorname{Ann}_{\overline R}\kappa(g)\bigr)(-252)
+\end{equation}
+となる。$h\in S$ を $g$ の持上げ、$\rho$ を coaction とすると、
+この類の代表は
+\begin{equation}\label{w-or-cocycle}
+                  \frac{\rho(h)-h\otimes1}{2}
+\end{equation}
+である。
+\end{theorem}
+
+\begin{proof}
+$0\to S\xrightarrow{2}S\to\overline S\to0$ のコホモロジー完全列は
+\begin{equation}\label{w-or-boundary-exact}
+ 0\longrightarrow\overline R
+ \longrightarrow(\overline S)^{\mathbf G_{\mathbf F_2}}
+ \xrightarrow{\partial}H^1(\mathbf G,S)[2]
+ \longrightarrow0
+\end{equation}
+を与える。$\kappa(g)=\partial(g)$ と定める。
+式\eqref{w-or-cocycle}の分子が二で割れるのは $g$ の不変性による。
+coaction の結合性は cocycle 条件を与え、持上げを $2s$ だけ変えた差は
+$s$ の coboundary である。さらに二倍した cocycle は $h$ の coboundary なので
+その類は二で消える。
+
+$H^1(\mathbf G,S)[2]$ は $\overline R$ 加群であり、$\partial$ はその加群構造に関して線型である。
+従って $b\in\overline R$ について
+\[
+ b\kappa(g)=0
+ \quad\Longleftrightarrow\quad
+ \partial(bg)=0
+ \quad\Longleftrightarrow\quad bg\in\overline R.
+\]
+これと定理\ref{w-or-conductor}を合わせればよい。
+\end{proof}
+
+\begin{corollary}[持上げがある開集合]\label{w-or-monogenic}
+$v\in R$ を斉次元とし、$g$ が $\overline R[\overline v^{-1}]$ に属すると仮定する。
+$a\in R[v^{-1}]$ をその斉次持上げとすると
+\[
+ B_{\mathrm{SO}}[v^{-1}]
+ =R[v^{-1}][\theta]/\left(\theta^2-a\theta+\frac{a^2-F}{4}\right),
+ \qquad \theta=\frac{a+\tau}{2},\quad r(\theta)=a-\theta.
+\]
+これは自由階数二の代数で、判別式は $F$ である。
+その二による還元の非エタール軌跡の台は $g=0$ であり、
+$g\ne0$ 上では $z=\overline\theta/g$ が
+\[
+              z^2+z=\overline{(a^2-F)/4}/g^2
+\]
+を満たす。
+\end{corollary}
+
+\begin{proof}
+局所化した導手は単位イデアルである。
+定理\ref{w-or-conductor}の記述から、任意の元は一意に
+$x+y\theta$、$x,y\in R[v^{-1}]$ と書ける。
+表示された二次関係と判別式は直接計算で得られる。
+二で還元した方程式の微分は $g$ であり、最後の式も直接従う。
+\end{proof}
+
+\begin{remark}\label{w-or-obstruction-versus-defect}
+$\kappa(g)$ の消滅と指標分解の欠損の消滅は異なる。
+前者が零になる開集合では $\mathfrak c=\overline R$ となり、
+むしろ式\eqref{w-or-defect-conductor}の商は自由階数一の
+$\overline R(-252)$ となる。持上げがあることで半和 $(a+\tau)/2$ が
+整数切断となり、二つの固有格子の直和に新しい元が加わるためである。
+\end{remark}
+
+\subsection{Hasse 非零部分での持上げと欠損の非消滅}
+
+この族の標数二の Hasse 不変量は $u=[x]\overline A_1$ である。
+$U=[x^4]c_4\in R_4$ と置くと $\overline U=u^4$ である。
+
+\begin{theorem}\label{w-or-ordinary-lifting}
+$\overline U$ を可逆化すると
+\begin{equation}\label{w-or-even-invariants}
+ \overline R[\overline U^{-1}]
+ =\bigl((\overline S[u^{-1}])^{\mathbf G_{\mathbf F_2}}\bigr)_{\mathrm{even}}.
+\end{equation}
+従って $\kappa(g)$ はこの開集合で零となる。
+ある $n\geq0$ について $\overline U^n\in\mathfrak c$ であり、
+特に $B_{\mathrm{SO}}\ne C_{\mathrm{char}}$ である。
+\end{theorem}
+
+\begin{proof}
+まず標数二での係数商を直接正規化する。
+$u$ が単元なら $x$ の平行移動によって $A_1=ux$ とできる。
+$A_3$ を $ux$ で割り、$y$ の平行移動によって $A_3=v$ を定数にする。
+次に $z$ を $(s_0+s_1x)y$ だけ移すと、$A_2$ の変化は
+$ux(s_0+s_1x)+(s_0+s_1x)^2$ である。
+一次係数を消す $s_0$ は一意で、二次係数を消す $s_1$ は
+$s_1^2+us_1=\gamma$ というエタール二次方程式から得られる。
+最後に $z$ を三次以下の多項式だけ移して $A_4$ の非定数部分を消す。
+二つの $s_1$ の選択は楕円反転で異なり、得られる係数は一致する。
+実際、正規形を保つ残りの変換は恒等変換と
+$z\mapsto z+uxy+v$ だけである。この記述は非連結基底では冪等元ごとに成立する。
+従って不変式環は正規形
+\begin{equation}\label{w-or-normal-form}
+ A_1=ux,\quad A_2=b,\quad A_3=v,\quad A_4=d,\quad
+ A_6=x^7+\sum_{j=0}^6q_jx^j
+\end{equation}
+の係数環 $\mathbf F_2[u^{\pm1},b,v,d,q_0,\ldots,q_6]$ である。
+この操作は任意の基底上でエタール局所的に行え、同じ正規形を持つ係数は
+エタール局所的に同型なので、不変式はこの切片への制限で忠実に検出される。
+$u,v$ のみが奇重みであり、偶数重みの部分は
+\[
+             u^{\pm2},\ b,\ uv,\ d,\ q_0,\ldots,q_6
+\]
+で生成される。
+
+これらを整数不変式から持ち上げる。
+$V=[x^3]c_4$ とし、補題\ref{w-int-hasse-lifts}の $I_{10}\in R_{10}$ を用いる。
+$\overline U=u^4$、$\overline I_{10}=u^{10}$ だから $u^{\pm2}$ は
+$\overline R[\overline U^{-1}]$ に属する。
+
+$V$ は $S$ で四で割れる。これは $b_2=A_1^2+4A_2$ の一次係数が偶数であることから従う。
+$L=V/(4U)\in S[U^{-1}]$ とすると $x$ の平行移動で $L$ も同じだけ移る。
+従って
+\[
+ C_i=[x^i]c_4(x-L),\qquad D_i=[x^i]\Delta_W(x-L)
+\]
+は $R[U^{-1}]$ の元である。
+式\eqref{w-or-normal-form}と同じ族を整数係数で取ると $L=0$ であり、
+\[
+ c_4=u^4x^4+8bu^2x^2-24uvx+16(b^2-3d).
+\]
+この制限から $C_2/8,C_1/8,C_0/16\in R[U^{-1}]$ が従う。
+ここで可除性の検出を説明しておく。
+整数不変式の制限が偶数なら、その還元は標数二の全正規形上で零となる。
+正規化の忠実性から元の係数環上でも零となり、その不変式は二で割れる。
+割った後も不変式なので、この議論を必要な回数だけ反復できる。
+三つの商の還元は順に $u^2b,uv,b^2+d$ である。
+これで $b,uv,d$ が得られる。
+
+さらに正規形上では
+\[
+ \overline\Delta_W
+ =v^4+u^3v^3x^3+u^4(bv^2+d^2)x^4
+       +u^5vdx^5+u^6x^6A_6(x)
+\]
+なので、$\overline D_{j+6}=u^6q_j$ ($0\leq j\leq6$) である。
+これで全ての偶数重みの生成元が持ち上がった。
+逆の包含は $R$ の奇数重み部分が零であることによる。
+これは標数零での保型形式環の重みと $R$ の torsion-freeness から従う。
+
+$g$ の重みは偶数なので、式\eqref{w-or-even-invariants}により
+$g\in\overline R[\overline U^{-1}]$ となる。
+分母を払えば $\overline U^ng\in\overline R$ を得る。
+$\overline U$ は非零なので導手は非零であり、
+定理\ref{w-or-conductor}から $B_{\mathrm{SO}}\ne C_{\mathrm{char}}$ が従う。
+\end{proof}
+
+\begin{remark}\label{w-or-first-weight-open}
+上の証明は欠損の非消滅を計算証明書なしで示す。
+その最初の重みが $252$ であるか、同値に $\kappa(g)=0$ であるかは未決である。
+局所化後の持上げや、各幾何学的安定化群への制限だけから、大域的な消滅は従わない。
+この問題は式\eqref{w-or-annihilator}の具体的な障害類の消滅問題として残る。
+\end{remark}
+
+\subsection{係数環上の二次代数}
+
+\begin{proposition}\label{w-or-coefficient-order}
+$h\in S_{252}$ を $g$ の任意の持上げ、$c=(h^2-F)/4$ とし、
+\[
+ D=S[\theta]=S[Z]/(Z^2-hZ+c),\qquad \theta=(h+\tau)/2
+\]
+と置く。この代数は $S$ 上自由階数二であり、判別式は $F$ である。
+$S[\tau]=S+2S\theta$ の $D$ 内の導手は $2D$ である。
+$\mathbf G$ の作用は $\tau$ を固定して $D$ に延長し、
+\[
+                         D^{\mathbf G}=B_{\mathrm{SO}}
+\]
+を満たす。
+\end{proposition}
+
+\begin{proof}
+$c\in S$ は定理\ref{w-or-geometric-mod-four}による。
+$1,\theta$ は $S[1/2,\tau]$ 内で独立であり、表示された二次式を満たす。
+$S[\tau]=S+2S\theta$ なので、元 $s+2t\theta$ を $\theta$ と掛けたものが
+再びこの部分環に属する条件は $s\in2S$ である。
+これが導手 $2D$ を与える。
+
+$g$ が不変なので $\rho(h)-h\otimes1$ は二で割れ、
+$\rho(\theta)=\theta+(\rho(h)-h\otimes1)/2$ が整係数で定まる。
+この式の結合性は coaction の結合性から従う。
+$D$ の元を $(a+b\tau)/2$、$a,b\in S$ と書くと、
+それが $D$ に属する条件は $\overline a=\overline b g$ である。
+不変である条件は $a,b\in R$ である。
+定理\ref{w-or-normalization}と\ref{w-or-conductor}が不変部分の同定を与える。
+\end{proof}
+
+この命題は係数環上の二次代数と、その不変部分を区別している。
+$h$ が係数環 $S$ に持ち上がることは常に成立するが、$R$ に持ち上がるかどうかは
+$\kappa(g)$ が測る別の問題である。
+$F$ を可逆化した上では $D$ は有限エタールな向き付け被覆であり、
+標数二で $g$ を可逆化すると前の系と同じ Artin--Schreier 表示を持つ。

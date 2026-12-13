@@ -1,8 +1,8 @@
 # Cloud Codex で研究を再開する
 
-2026-12-13 / v0.65
+2026-12-14 / v0.66
 
-正本は [e12-arithmetic の main](https://github.com/uedakazushi/e12-arithmetic/tree/main)。最初に [AGENTS.md](AGENTS.md)、[研究方針](00_research_plan.md)、[研究ノート](01_research_notes.md) の「カテゴリー的保型形式と粗モジュライ」を読む。[主稿](papers/e12-arithmetic.tex) は圏の復元、[現在の独立稿](papers/categorical-modular-forms.tex) は全整数の粗モジュライと整 Fourier 環、[HMS 稿](papers/arithmetic-hms.tex) は相対 HMS を収める。各論文の依存と公表判断を分ける。
+正本は [e12-arithmetic の main](https://github.com/uedakazushi/e12-arithmetic/tree/main)。最初に [AGENTS.md](AGENTS.md)、[研究方針](00_research_plan.md)、[研究ノート](01_research_notes.md) の「直交保型形式と wild 還元」を読む。[主稿](papers/e12-arithmetic.tex) は圏の復元、[現在の独立稿](papers/integral-orthogonal-forms.tex) は整直交保型形式と wild 還元、[粗モジュライ稿](papers/categorical-modular-forms.tex) は全整数の粗空間と整 Fourier 環、[HMS 稿](papers/arithmetic-hms.tex) は相対 HMS を収める。各論文の依存と公表判断を分ける。
 
 ## Cloud 環境を作る
 
@@ -38,7 +38,17 @@ bash scripts/setup_codex.sh --check
 
 手元の変更と最新 main を確認してから作業する。ネットワークなしで Python だけを確認する場合は `bash scripts/setup_codex.sh --check --python-only` を使う。これは TeX 環境の確認ではない。
 
-現在の保型形式稿では次の三つの有限検算を使う。中心安定化群、原始 cusp の格子恒等式、重み20までの整係数格子を確認するものであり、粗商や全 Fourier 整性の構造証明を計算に置き換えるものではない。
+wild 還元稿の有限検算と単独組版は次で再現できる。integral_z は低重みの格子と2・3の規格化例、hermite_defect は整 Hermite 行列・norm 乗法と有限次数、low_f の限定モードは分極の分裂と実際の三代表を検査する。全次数の主張は本文の証明による。
+
+```bash
+.venv/bin/python -B scripts/verify_e12_integral_z.py
+.venv/bin/python -B scripts/verify_e12_hermite_defect.py
+.venv/bin/python -B scripts/verify_e12_low_f_defect.py --linear-only
+latexmk -norc -r .latexmkrc papers/integral-orthogonal-forms.tex
+.venv/bin/python scripts/verify_publication.py integral-orthogonal-forms
+```
+
+先行する粗モジュライ稿では次の三つの有限検算を使う。中心安定化群、原始 cusp の格子恒等式、重み20までの整係数格子を確認するものであり、粗商や全 Fourier 整性の構造証明を計算に置き換えるものではない。
 
 ```bash
 .venv/bin/python -B scripts/verify_e12_central_stabilizers.py
@@ -59,7 +69,7 @@ latexmk -norc -r .latexmkrc papers/arithmetic-hms.tex
 .venv/bin/python scripts/verify_publication.py arithmetic-hms
 ```
 
-モジュライ主稿では順に、整数 Hochschild 複体の初期値と証明書、中央の行列因子分解の Hom、作用とトレース、境界の巡回商、標識の交点・座標・Tate の有限 jet を検査する。共通節を変えた場合は、それを読む原稿を組版する。全五稿の組版を済ませた場合、引数なしの照合スクリプトで一括確認できる。
+モジュライ主稿では順に、整数 Hochschild 複体の初期値と証明書、中央の行列因子分解の Hom、作用とトレース、境界の巡回商、標識の交点・座標・Tate の有限 jet を検査する。共通節を変えた場合は、それを読む原稿を組版する。全六稿の組版を済ませた場合、引数なしの照合スクリプトで一括確認できる。
 
 ```bash
 .venv/bin/python scripts/verify_e12_hh_sectors.py --check certificates/ams_hh_sectors.json

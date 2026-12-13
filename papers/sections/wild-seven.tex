@@ -1,0 +1,636 @@
+% !TeX root = ../integral-orthogonal-forms.tex
+\section{標数七の全重みの Hodge 切断欠損}
+\label{w-seven-section}
+
+本節では、特殊ファイバーで切断を取る操作と、整数上の切断を還元する操作の差を、
+全ての重みで決定する。証明の中心は四次の整 Hermite 相互法則である。
+外冪の次数を四に固定することで、対称冪の次数に制限を付けずに、
+三つの低次数の計算へ帰着できる。
+
+\subsection{係数環と主定理}
+
+$V=\mathbf Z_{(7)}$、$k=\mathbf F_7$ とし、
+\[
+ f(x)=\sum_{i=0}^4a_ix^i,\qquad
+ q(x)=x^7+\sum_{j=0}^6b_jx^j,\qquad
+ S_7=V[a_0,\ldots,a_4,b_0,\ldots,b_6]
+\]
+と置く。平行移動群は $(f(x),q(x))\mapsto(f(x+s),q(x+s))$ により作用する。
+重みは
+\[
+ \deg a_i=28-6i,\qquad \deg b_j=42-6j,\qquad \deg s=6
+\]
+とする。別に、$a_i$ の次数を一、$b_j$ の次数を零とする $f$ 次数を用い、
+その次数 $m$ の部分を上付き $[m]$ で表す。
+$2,3$ が可逆な基礎上では平方完成と立方完成が整係数で行えるため、
+この環は短 Weierstrass 方程式による係数環である。
+本節の三つの環を
+\[
+ R_7=S_7^{\mathbf G_a},\qquad
+ A_7=R_7/7R_7,\qquad C_7=(S_7/7S_7)^{\mathbf G_a}
+\]
+と定める。導入部の記法では
+$S_7=S_0\otimes_{\mathbf Z[1/6]}V$、
+$R_7=R_0\otimes_{\mathbf Z[1/6]}V$ であり、
+$A_7,C_7$ は導入部と同じ環である。
+$A_7$ と $C_7$ を区別することが本節の要点である。
+自然な単射 $A_7\hookrightarrow C_7$ の余核を
+$\mathcal M_7=C_7/A_7$ と書く。
+
+整不変式 $P=\operatorname{Res}_x(f,q)$、
+$D=\operatorname{Disc}_x(q)$ の重みはそれぞれ $196,252$ である。
+還元後も同じ記号を用い、
+\[
+ T_0=k[P,D]\subset A_7,\qquad
+ c=\bar b_6,\quad a=\bar a_4,\quad H=[x^6](\bar f\bar q)
+\]
+と置く。$T_0$ は二変数多項式環である。実際、$f=u$、
+$q=x^7+\beta x$ 上では $P=u^7$、$D=-\beta^7$ となる。
+$c,H,aH$ の $(f\text{ 次数},\text{重み})$ は
+$(0,6),(1,34),(2,38)$ である。
+$c$ と $H$ は $C_7$ の元であり、$a$ は $A_7$ の元である。
+$H$ の不変性は
+$\binom n6\equiv0\pmod7$ ($7\le n\le11$) から従う。
+
+\begin{theorem}\label{w-seven-main}
+次が成り立つ。
+\begin{enumerate}
+\item $A_7$ は整域であり、$C_7$ はその有限正規化である。
+全ての $h\in C_7$ について $h^7\in A_7$ であり、
+$\operatorname{Spec}C_7\to\operatorname{Spec}A_7$ は普遍的同相である。
+\item 実際の三つの切断の類が、二重次数を保つ自由基底を与える：
+\begin{equation}\label{w-seven-free-defect}
+ \mathcal M_7
+   =T_0[c]\oplus T_0[H]\oplus T_0[aH].
+\end{equation}
+従って
+\[
+ \operatorname{Hilb}_{\mathcal M_7}(x,t)
+ =\frac{t^6+xt^{34}+x^2t^{38}}
+ {(1-x^7t^{196})(1-t^{252})}.
+\]
+\item 重み四の変数 $z$ が $a$ 倍として作用するとき、
+\begin{equation}\label{w-seven-transverse-thickness}
+ \mathcal M_7\simeq
+ T_0[z](-6)/(z)\ \oplus\ T_0[z](-34)/(z^2).
+\end{equation}
+特に $a[H]\ne0$、$a^2[H]=0$ である。
+\end{enumerate}
+\end{theorem}
+
+式 \eqref{w-seven-free-defect} は加群の全次数の決定であり、
+$C_7$ の全ての乗法関係の表示ではない。
+式 \eqref{w-seven-transverse-thickness} は $a$ 方向の厚みも記録している。
+後述する被約支持 $Z$ の決定だけから、この厚みを読み取ることはできない。
+
+\subsection{全根の表示と有限群コホモロジー}
+
+$q$ の順序付きの根を $X_0,\ldots,X_6$ とし、
+$d_i=X_i-X_0$、$d_0=0$ と置く。
+$f(x+X_0)$ の係数を改めて $a_i$ と書けば、全根を標識した係数環は
+$\mathcal D[X_0]$、ただし
+\[
+ Q=V[d_1,\ldots,d_6],\qquad
+ \mathcal D=Q[a_0,\ldots,a_4]
+\]
+である。対称群 $\mathfrak S_7$ は
+\[
+ d_i\longmapsto d_{\gamma(i)}-d_{\gamma(0)},\qquad
+ f(x)\longmapsto f(x+d_{\gamma(0)})
+\]
+により $\mathcal D$ に作用する。
+根の置換と平行移動の不変部分を取る順序を交換すると
+\begin{equation}\label{w-seven-root-invariants}
+ R_7=\mathcal D^{\mathfrak S_7},\qquad
+ C_7=(\mathcal D/7\mathcal D)^{\mathfrak S_7}
+\end{equation}
+を得る。この等式に判別式の可逆化は不要である。
+
+\begin{proof}[定理 \ref{w-seven-main} (1) の証明]
+有限群の不変式環の基本性質から $R_7$ は Noether 正規整域であり、
+$\mathcal D$ は $R_7$ 上有限である。
+$R_7\cap7\mathcal D=7R_7$ なので $A_7$ は $\mathcal D/7\mathcal D$ に埋め込まれ、
+整域となる。$C_7$ は正規で、$A_7$ 上有限である。
+$a_4$ を可逆化すると $a_3/(4a_4)$ が平行移動座標となり、
+不変式と還元が可換になる。従って $A_7$ と $C_7$ は同じ分数体を持ち、
+$C_7$ は正規化である。
+
+$K=\langle(0\,1\,\cdots\,6)\rangle$ とし、$h\in C_7$ の持上げ
+$\widetilde h\in\mathcal D$ を取る。
+$\prod_{\sigma\in K}\sigma\widetilde h$ の $K$ から $\mathfrak S_7$ への
+transfer を六倍したものは、還元すると
+$6\cdot720h^7=h^7$ となる。従って $h^7\in A_7$ である。
+有限整拡大の lying over とこの純非分離性から、正規化射は普遍的同相となる。
+\end{proof}
+
+$0\to\mathcal D\xrightarrow{7}\mathcal D\to\mathcal D/7\mathcal D\to0$
+のコホモロジー完全列から
+\begin{equation}\label{w-seven-cohomology}
+ \mathcal M_7\simeq H^1(\mathfrak S_7,\mathcal D)[7]
+                  =H^1(\mathfrak S_7,\mathcal D)
+\end{equation}
+を得る。最後の等号には $|\mathfrak S_7|=7\cdot720$ と
+$720\in V^\times$ を用いた。
+以下では巡回群 $K$ の Tate コホモロジーを計算する。
+指数 $720$ が可逆なので restriction は単射である。
+Mackey の公式において、$K$ の正規化群の外からの項は
+$K\cap\gamma K\gamma^{-1}=\{1\}$ により正の次数で零になる。
+従って restriction の像は
+$N_{\mathfrak S_7}(K)/K\simeq\mathbf F_7^\times$ の不変部分に等しい。
+逆包含には transfer と $|\mathbf F_7^\times|=6\in V^\times$ を用いる。
+
+\begin{lemma}\label{w-seven-root-tate}
+$e_i=X_{i+1}-X_i$（添字は七を法とする）、
+$N=\prod_{i=0}^6e_i$ とし、
+\[
+ E_r=Q\langle1,z,\ldots,z^r\rangle,\qquad
+ \gamma z=z+d_{\gamma(0)},\qquad \deg z=6
+\]
+と置く。$0\le r\le5$ に対し
+\[
+ \widehat H^{\mathrm{even}}(K,E_r)=k[N],\qquad
+ \widehat H^{\mathrm{odd}}(K,E_r)=k[N]\xi_r,\qquad
+ \deg\xi_r=6(r+1).
+\]
+偶数次の生成元は $1$ である。一方
+\[
+ \widehat H^{\mathrm{even}}(K,E_6)=k,\qquad
+ \widehat H^{\mathrm{odd}}(K,E_6)=0,
+\]
+であり、前者に $N$ は零として作用する。
+\end{lemma}
+\begin{proof}
+置換環 $V[e_0,\ldots,e_6]$ の単項式軌道は長さ一または七である。
+長さ七の軌道は誘導加群を与え、Tate コホモロジーに寄与しない。
+長さ一の単項式は $N$ の冪なので、偶数次は $k[N]$、奇数次は零である。
+$\sum e_i$ による商が $Q$ であり、この元の偶数 Tate 作用は零であるから、
+完全列により
+\[
+ \widehat H^*(K,Q)
+ =k[N][\eta,\eta^{-1}]\otimes\Lambda(\chi),\qquad
+ |\eta|=2,\quad|\chi|=1,\quad \deg\chi=6.
+\]
+ここで $\chi$ は $d_{\gamma(0)}$ の cocycle の類である。
+
+$x_i=z+d_i$ と置けば $Q[z]=V[x_0,\ldots,x_6]$ は置換環である。
+$N_z=\prod_i(z+d_i)$ は $z$ に関する七次の monic 不変式であり、
+除法により $Q[z]=\bigoplus_{j\ge0}N_z^jE_6$ となる。
+置換単項式による計算は、$Q[z]$ の偶数 Tate を $k[N_z]$、
+奇数 Tate を零とする。従って $E_6$ の主張を得る。
+$x_i=x$ への対角制限で $N=0$ となるので、その Tate 作用も零である。
+
+$1\le r\le5$ について
+$0\to E_{r-1}\to E_r\to Qz^r\to0$ を用いて帰納する。
+偶数次から奇数次への接続写像は、最上係数への射影後に
+$r\chi z^{r-1}$ であり、$r\in V^\times$ により同型である。
+逆向きの接続写像は重みから零となる。
+実際、その生成元の重み $6(r+1)$ は $12,18,24,30,36$ のいずれかであり、
+偶数次の $k[N]$ の重みは $42$ の非負倍数である。
+これで帰納が閉じる。
+\end{proof}
+
+以下で使う消滅を記録する。
+平行移動作用を持つ有限自由 $V$ 加群 $L'$ が、
+随伴商の作用が自明な有限の安定旗を持つなら、
+\[
+ \widehat H^{\mathrm{odd}}(K,E_6\otimes_V L')=0.
+\]
+各随伴商が $E_6$ の直和であることと Tate 完全列から従う。
+対称冪の単項式基底を次数順に並べた旗、およびそれらの tensor 積の旗は、
+この条件を満たす。この消滅は同変直和因子にも継承される。
+
+\subsection{三つの低次数とその非零性}
+
+\begin{lemma}\label{w-seven-low-degrees}
+\[
+ \mathcal M_7^{[0]}=k[D][c],\qquad
+ \mathcal M_7^{[1]}=k[D][H],\qquad
+ \mathcal M_7^{[2]}=k[D][aH].
+\]
+さらに $I_{32}=12a_0a_4-3a_1a_3+a_2^2\in R_7$ に対して
+$\overline I_{32}[c]=2[aH]$ である。
+\end{lemma}
+\begin{proof}
+まず三つの類が非零であることを直接示す。
+$L_0=k[v,v^{-1}]$ 上で $q=x^7-v^6x$ とし、$s=v$ の平行移動を取る。
+$z_i=v^ia_i$ と置けば、その生成元は
+\[
+ \sigma z_i=\sum_{j=i}^4\binom ji z_j
+\]
+により作用する。$h\in C_7$ の整持上げ $\widetilde h$ に対し、
+$(\rho_s\widetilde h-\widetilde h)/7$ を還元してこの軌跡へ制限すると、
+$\mathcal M_7\to H^1(\langle\sigma\rangle,L_0[z_0,\ldots,z_4])$
+が得られる。持上げの変更は coboundary を加えるだけである。
+$c,H,aH$ の像はそれぞれ
+\[
+ v[q_0],\quad v[q_1],\quad v^{-3}[q_2],\qquad
+ q_0=1,\quad q_1=\sum_{i=0}^4\frac{z_i}{i+1},\quad q_2=z_4q_1
+\]
+である。$H$ の持上げには単に $[x^6](fq)$ を使える。
+実際 $\binom{7+i}{6}/7\equiv1/(i+1)\pmod7$ である。
+次数零、一、二の多項式上の汎関数
+\[
+ \ell_0=\operatorname{id},\qquad \ell_1=[z_0],\qquad
+ \ell_2=-[z_2^2]+3[z_1z_3]+[z_0z_4]
+\]
+は二項展開により
+$\ell_i((\sigma-1)F)=0$、$\ell_i(q_i)=1$ を満たす。
+従って三つの類はいずれも非零である。
+
+$f$ 次数一の係数加群は
+$a_i\mapsto\binom4i z^{4-i}$ により、重みを四だけずらした $E_4$ と同型である。
+補題 \ref{w-seven-root-tate} より、次数零、一の巡回群の $H^1$ は、
+重み六、三十四に生成元を持つ自由階数一の $k[N]$ 加群となる。
+上で示した非零性により、生成元として $[c],[H]$ を取れる。
+
+次数二には小さな整同変分解を用いる。
+$L$ を基底 $X,Y$ の自由加群とし、$v_i=X^{4-i}Y^i$ と置く。
+次の三つの写像を取る：
+\[
+\begin{split}
+ \phi:\operatorname{Sym}^2(\operatorname{Sym}^4L)
+      &\longrightarrow\operatorname{Sym}^6L\otimes\operatorname{Sym}^2L,\\
+ \phi(FG)&=F_XG_X\otimes X^2
+ +(F_XG_Y+F_YG_X)\otimes XY+F_YG_Y\otimes Y^2,\\
+ \psi(A\otimes B)&=A_XB_Y-A_YB_X,\\
+ \iota(T)&=-YT_X\otimes X^2
+ +(XT_X-YT_Y)\otimes XY+XT_Y\otimes Y^2 .
+\end{split}
+\]
+determinant の捻りを補えば全て $GL_2$ 同変であり、
+特に平行移動作用と可換する。微分により
+$\psi\phi=0$、$\psi\iota=48\operatorname{id}$ である。
+従って $\ker\psi$ は $E_6\otimes E_2$ の同変直和因子となる。
+また
+\[
+ \ker\phi=VJ,\qquad J=v_0v_4-4v_1v_3+3v_2^2,\qquad
+ \operatorname{im}\phi=\ker\psi
+\]
+が $V$ 上で成り立つ。整性を確認するには、全 $Y$ 次数 $0,\ldots,8$ ごとに
+$\phi$ を分ければよい。列 $(i,j)$ の三つの係数は
+$(4-i)(4-j),(4-i)j+i(4-j),ij$ であり、
+各ブロックの階数は $1,1,2,2,2,2,2,1,1$、
+対応する最大階数の小行列式を七進単元に取れる。
+さらに
+\[
+ \lambda(v_iv_j)=0\ (i+j\ne4),\qquad
+ \lambda(v_iv_{4-i})=\frac{(-1)^i}{\binom4i}
+\]
+は同変で、$\lambda(J)=5/2\in V^\times$ である。
+従って $\operatorname{Sym}^2E_4=QJ\oplus\ker\psi$ となる。
+前小節の旗による消滅から $\ker\psi$ の奇数 Tate は零であり、
+次数二の $H^1$ は $J$ と $H^1(K,Q)$ の積だけである。
+$I_{32}$ はこの同一視で $12J$ に対応する。
+その生成元の重みは $32+6=38$ である。
+
+三つの生成元は $\mathfrak S_7$ の類から来るので、正規化群により固定される。
+これらの階数一の $k[N]$ 加群上で、正規化群の $r\in\mathbf F_7^\times$ は
+$N\mapsto rN$ と作用し、$D$ 倍は $N^6$ 倍に等しい。
+この係数は $d_i=iv$ への制限で決まる。
+実際、$N=v^7$、$D=v^{42}$ であり、
+添字の $r$ 倍は $N$ を $(rv)^7=rv^7$ へ送る。
+上の非零 cocycle の検出は $k[N]$ 全体で単射なので、
+この制限によって係数を失わない。
+従って正規化群不変部分は $k[N^6]=k[D]$ である。
+最後に
+\[
+ \ell_2(12z_0z_4-3z_1z_3+z_2^2)=2,\qquad \ell_2(q_2)=1
+\]
+を比較すると、同じ一次元の重み部分に属する二つの類について
+$\overline I_{32}[c]=2[aH]$ が従う。
+\end{proof}
+
+\subsection{整 Hermite 相互法則による全次数の証明}
+
+\begin{lemma}\label{w-seven-hermite}
+$L=V^2$ とし、$D^4L$ を四次の divided power とする。
+全ての $m\ge0$ に対し、任意の基底変換と可換な整同型
+\[
+ \operatorname{Sym}^m(D^4L)\otimes\det(L)^6
+       \simeq \bigwedge^4\operatorname{Sym}^{m+3}L
+\]
+がある。$4!\in V^\times$ なので $D^4L$ を $\operatorname{Sym}^4L$ に置き換えてよい。
+\end{lemma}
+\begin{proof}
+これは標数に依存しない Hermite 相互法則
+\cite[Theorem 2.1, (2.1a); Proposition 2.4]{RS21} の四次の場合である。
+必要な整性を直接示す。
+四つの tensor 因子のうち $j$ 個が $Y$ である相異なる tensor の和を
+$h_j\in D^4L$ とし、四変数 $z_1,\ldots,z_4$ の基本対称式を $e_j$、$e_0=1$ とする。
+$h_j\mapsto e_j$ は $m$ 次対称冪を、各変数の次数が $m$ 以下の対称多項式へ写す。
+$\prod_{j=1}^4e_j^{b_j}$、$\sum b_j\le m$ の辞書式最高単項式は、係数一で指数
+\[
+ (b_1+b_2+b_3+b_4,\ b_2+b_3+b_4,\ b_3+b_4,\ b_4)
+\]
+を持つ。これは最大部分 $m$ 以下、長さ四以下の分割を一度ずつ与える。
+従って対称単項式基底への変換は整単三角である。
+Vandermonde $\prod_{i<j}(z_j-z_i)$ を掛けると、
+各変数の次数が $m+3$ 以下の交代多項式の空間へ同型に写る。
+その行列式基底は右辺の外冪基底である。
+斉次座標では六個の括弧 $X_iY_j-X_jY_i$ を掛ける写像なので、
+$GL_2$ 同変性と $\det^6$ の捻りも得られる。
+$h_j\mapsto\binom4jX^{4-j}Y^j$ の係数は全て $V$ の単元である。
+これらの構成は整係数であり、基底変換と可換する。
+\end{proof}
+
+\begin{lemma}\label{w-seven-norm-blocks}
+$n=7\ell+s$、$0\le s\le6$ とすれば、半線形 $\mathfrak S_7$ 加群として
+\[
+ E_n=\bigoplus_{j=0}^{\ell-1}N_z^jE_6\ \oplus\ N_z^\ell E_s,\qquad
+ N_z=\prod_{i=0}^6(z+d_i)
+\]
+である。この分解の四次外冪を展開したとき、
+$E_6$ を少なくとも一つ含む項の奇数 Tate コホモロジーは零である。
+\end{lemma}
+\begin{proof}
+第一の主張は monic 不変式 $N_z$ による除法である。
+外冪を展開した項は、不変な norm の冪を除けば
+\[
+ \bigotimes_{j=0}^{\ell-1}\bigwedge^{b_j}E_6
+       \otimes_Q\bigwedge^cE_s,\qquad \sum b_j+c=4
+\]
+の形をしている。
+ある $b_j>0$ なら、反対称化と $b_j!\in V^\times$ により、
+この項は $E_6\otimes_V L'$ の同変直和因子となる。
+ここで $L'$ は対称冪表現の tensor 積であり、
+単項式基底の旗に対して前小節の消滅を適用できる。
+$s=6$ の場合の最後の項 $\bigwedge^4E_6$ にも同じ議論を適用できる。
+\end{proof}
+
+\begin{proof}[定理 \ref{w-seven-main} (2), (3) の証明]
+Hermite 同型を $\Phi_m$ と書く。
+係数規約 $a_i\mapsto\binom4i z^{4-i}$ では、
+$\Phi_m$ は $a_i\mapsto e_{4-i}$ を代入して Vandermonde を掛ける写像である。
+従って
+\[
+ f(t)\longmapsto\prod_{j=1}^4(t+z_j),\qquad
+ P=\prod_{i=0}^6f(d_i)
+\]
+から、整係数の恒等式
+\begin{equation}\label{w-seven-resultant-compatible}
+ \Phi_{m+7}(Pv)=\left(\prod_{j=1}^4N_{z_j}\right)\Phi_m(v)
+\end{equation}
+を得る。
+
+$f$ 次数 $m$ の係数加群を
+$\det^{-6}\bigwedge_Q^4E_{m+3}$ へ置き換え、$m+3=7\ell+s$ と書く。
+補題 \ref{w-seven-norm-blocks} より、奇数 Tate に寄与し得る項は
+$\bigwedge^4(N_z^\ell E_s)$ だけである。
+$s<3$ ではこの外冪は零、$s=6$ ではその奇数 Tate が零である。
+$s=3,4,5$ では再度 Hermite 同型を使うと、$f$ 次数 $0,1,2$ の加群に戻る。
+従って $m=7\ell+r$、$0\le r\le6$ と書いたとき
+\[
+ \mathcal M_7^{[7\ell+r]}
+ =\begin{cases}
+    P^\ell k[D][c],&r=0,\\
+    P^\ell k[D][H],&r=1,\\
+    P^\ell k[D][aH],&r=2,\\
+    0,&3\le r\le6.
+   \end{cases}
+\]
+ここで残る直和因子への同型は、式 \eqref{w-seven-resultant-compatible} により
+実際の $P^\ell$ 倍そのものである。
+重みの移動も確認できる。
+四つの norm 因子は根次数を $28\ell$ 増やし、
+$f$ 次数の基礎重み四による増加は $4\cdot7\ell=28\ell$ なので、
+全重みの増加は $6\cdot28\ell+28\ell=196\ell$ である。
+低次数の補題により、表示された三元は $T_0$ 上自由基底となる。
+これで (2) が従う。
+
+さらに $a[c]$ は $f$ 次数一、重み十なので零であり、
+$a^2[H]$ は $f$ 次数三なので零である。
+一方 $a[H]=[aH]$ は基底元である。
+従って (3) も従う。
+\end{proof}
+
+\begin{corollary}\label{w-seven-veronese}
+第四 Veronese 環とその射影化は一致する：
+\[
+ A_7^{(4)}=C_7^{(4)},\qquad
+ \operatorname{Proj}A_7\simeq\operatorname{Proj}C_7.
+\]
+特に $\operatorname{Proj}A_7$ は正規である。
+\end{corollary}
+\begin{proof}
+$P,D$ の重みは四の倍数であり、
+欠損の三つの生成元の重みはいずれも四を法として二である。
+従って四の倍数の重みには欠損がない。
+正規次数環の Veronese 環は正規であり、
+Veronese を取る操作は $\operatorname{Proj}$ を変えない。
+\end{proof}
+
+この帰結は、アフィン錐の非正規性を射影粗空間の非正規性と混同できないことを示す。
+実際、$c\notin A_7$ である一方、整不変式
+\[
+ J_{12}=7b_5-3b_6^2,\qquad
+ I_{18}=49b_4-35b_6b_5+10b_6^3
+\]
+の還元から $c^2,c^3\in A_7$ である。
+従ってアフィン環 $A_7$ は seminormal ですらないが、
+その $\operatorname{Proj}$ は正規である。
+
+\subsection{wild locus の像、厚み、深さ}
+
+一つの根 $r$ を標識すると
+\[
+ S_7[r]/(q(r))=E[r],\qquad
+ E=V[u_0,\ldots,u_4,v_1,\ldots,v_6],
+\]
+ただし $f(x+r)=\sum u_ix^i$、
+$q(x+r)=x^7+\sum_{j=1}^6v_jx^j$ である。
+従って $\operatorname{Spec}E\to[\operatorname{Spec}S_7/\mathbf G_a]$ は
+次数七の有限平坦全射である。
+また $E=\mathcal D^{\mathfrak S_6}$ なので $E$ は $R_7$ 上有限である。
+
+\begin{theorem}\label{w-seven-support}
+一根表示における平面
+\[
+ F=V(u_1,\ldots,u_4,v_2,\ldots,v_6)
+    =\operatorname{Spec}k[u,\beta]
+\]
+の $\operatorname{Spec}A_7$ における被約像を $Z$ とする。このとき
+\[
+ \operatorname{Supp}_{A_7}\mathcal M_7
+   =\operatorname{Sing}(\operatorname{Spec}A_7)=Z,\qquad
+ Z\simeq\operatorname{Spec}T_0.
+\]
+写像 $F\to Z$ は $P=u^7$、$D=-\beta^7$ で与えられ、
+符号を除けば次数 $49$ の Frobenius 射である。
+$Z$ の生成点 $\eta$ において
+\[
+ \operatorname{length}_{(A_7)_\eta}(\mathcal M_7)_\eta=3,\qquad
+ \dim(A_7)_\eta=9,\qquad \operatorname{depth}(A_7)_\eta=1.
+\]
+対応する $\operatorname{Spec}R_7$ の点 $\xi$ では
+$\dim(R_7)_\xi=10$、$\operatorname{depth}(R_7)_\xi=2$ である。
+\end{theorem}
+\begin{proof}
+まず安定化群を決定する。
+標数七で非零の平行移動 $s_0$ が $(f,q)$ を固定するなら、
+$k[x]^{\langle s_0\rangle}=k[x^7-s_0^6x]$ である。
+次数の制約から $f=u$、$q=x^7+\beta x+\gamma$ となる。
+非自明な連結安定化群がある場合は $f'=q'=0$ となり、
+同じ形で $\beta=0$ である。
+逆にこの形の安定化群は
+\[
+ \ker(\mathbf G_a\xrightarrow{s\mapsto s^7+\beta s}\mathbf G_a)
+\]
+である。$\beta\ne0$ では幾何学的に定数群 $\mathbf Z/7$、
+$\beta=0$ では $\alpha_7$ となる。
+従って一根表示の非自由部分は正確に $F$ である。
+標数零では $b_6\mapsto b_6+7s$ により作用は自由である。
+
+$Z$ を避ける主開集合上で、一根表示の有限平坦群oidは同値関係となる。
+アフィンな有限平坦同値関係の有効性
+\cite[Proposition 39.23.9, Tag 03BM]{Stacks}
+により、その商は不変式環のスペクトルであり、この表示は任意の基底変換と可換する。
+従ってその開集合では $A_7=C_7$ である。
+また係数空間からの射は $\mathbf G_a$ torsor となるので、
+滑らかさの降下により $A_7$ は $Z$ の外で $k$ 上滑らかである。
+
+逆包含は重み六の cocycle で見える。
+もし $h[c]=0$ なら、$h$ の整不変な持上げ $\widetilde h$ を用いて
+$\widetilde h b_6+7T\in R_7$ と書ける。
+その不変性から $\rho_sT-T=-\widetilde h s$ を得る。
+$F$ の $\beta\ne0$ の点とその非零安定化元 $s_0$ に代入すれば
+$h=0$ である。従って $[c]$ はそれらの像で消えず、
+像の稠密性と有限加群の支持の閉性から
+$\operatorname{Supp}\mathcal M_7=Z$ となる。
+有限正規化が一致しない点は非正規、従って非正則であり、
+特異部分の等式も従う。
+
+$Z$ の座標環を求める。
+$h\in C_7$ の $F$ への制限を $h_0(u,\beta)$ とする。
+$\beta$ を可逆化し、$v^6=-\beta$ を満たす単元を添加する。
+これは有限 \'etale 忠実平坦拡大である。
+$\epsilon^2=0$ として
+$f=u+\epsilon x$、$q=x^7+\beta x$ を $s=v$ だけ平行移動すると、
+不変性の一次項から $v\partial_u h_0=0$ を得る。
+次に
+\[
+ f=u,\qquad q=x^7+\beta x+\epsilon x^2,\qquad
+ s=v-\epsilon v^2/\beta
+\]
+と取ると $q(s)=0$ であり、
+$q(x+s)=x^7+(\beta+2\epsilon v)x+\epsilon x^2$ となる。
+従って $2v\partial_\beta h_0=0$ である。
+忠実平坦降下と整域性により、可逆化前から両偏微分は零である。
+その共通核は $k[u^7,\beta^7]$ である。
+$P=u^7$、$D=-\beta^7$ は既に $A_7$ の元だから
+\[
+ \operatorname{im}(A_7\to k[u,\beta])
+ =\operatorname{im}(C_7\to k[u,\beta])
+ =k[u^7,\beta^7].
+\]
+これで $Z$ と $F\to Z$ の主張を得る。
+
+$A_7$ は十一変数の多項式環 $E/7E$ に有限に埋め込まれ、
+$Z$ は二次元だから $\dim(A_7)_\eta=9$ である。
+$\mathcal M_7$ の $T_0$ 上の自由階数は三で、
+$Z=\operatorname{Spec}T_0$ なので、生成点での長さは三となる。
+普遍的同相な正規化の局所環 $(C_7)_\eta$ は九次元の正規局所環であり、
+$A_7$ 加群としても深さが少なくとも二である。
+短完全列 $0\to(A_7)_\eta\to(C_7)_\eta\to(\mathcal M_7)_\eta\to0$
+の局所コホモロジーから $\operatorname{depth}(A_7)_\eta=1$ を得る。
+$7$ は $(R_7)_\xi$ の非零因子なので、最後の主張も従う。
+\end{proof}
+
+\begin{remark}\label{w-seven-conductor}
+conductor は
+\[
+ \mathfrak f=(A_7:C_7)=\operatorname{Ann}_{A_7}\mathcal M_7,\qquad
+ \sqrt{\mathfrak f}=I(Z)
+\]
+である。$\mathfrak f$ 自体は被約ではない。
+実際、式 \eqref{w-seven-transverse-thickness} より
+$a^2\in\mathfrak f$、$a\notin\mathfrak f$ である。
+もう一つの一様な消去元は $\overline J_{12}=4c^2$ である。
+根 $r$ を原点としたときの $x^5$ 係数は
+$b_5+6b_6r+21r^2$ であり、七つの原点に関する和は $-5J_{12}$ となる。
+全根の表示で全対称群の trace を取ると $-3600J_{12}$ である。
+$h\in C_7$ の持上げを掛けて同じ trace を取れば、
+$-3600$ が七進単元なので $\overline J_{12}h\in A_7$ を得る。
+従って $c^2C_7\subset A_7$ である。
+これらは conductor の部分的な明示であり、全生成系の決定ではない。
+また $a[c]=0$ かつ $a[H]\ne0$ なので $C_7\ne A_7[c]$ である。
+\end{remark}
+
+\subsection{Weierstrass スタック上の Hodge コホモロジー}
+
+係数空間から非極小な方程式の閉集合を除いた開集合を $U$ とする。
+この閉集合は
+\[
+ f=A(x-r)^4,\qquad q=(x-r)^6(x-v)
+\]
+の像であり、各ファイバーで余次元九である。
+閉性は $q(r)=0$ による $r$ の整性から従い、
+残る二つのパラメータは係数と $r$ から復元される。
+重み作用と平行移動を合わせて
+\[
+ \mathscr W_7=[U/(\mathbf G_a\rtimes\mathbf G_m)]
+\]
+と置く。
+重み $(1,6,14,21)$、次数 $42$ の普遍重み付き超曲面の
+coarse scheme を $\pi:\mathscr Y_U\to U$ とし、
+$\lambda=(R^2\pi_*\mathcal O_{\mathscr Y_U})^\vee$ を同変降下させた直線束とする。
+
+ここで $\lambda$ は任意の基底変換と可換な Hodge 直線である。
+実際、方程式は $z$ について monic であるため、斉次座標環は
+$S_7[w,x,y]$ 上で基底 $1,z$ の自由加群となる。
+重み付き斉次 \v{C}ech 複体により
+\[
+ \pi_*\mathcal O=\mathcal O_U,\qquad R^1\pi_*\mathcal O=0,\qquad
+ R^2\pi_*\mathcal O=\mathcal O_U\cdot\frac1{wxyz}
+\]
+を得る。この計算は coarse scheme の計算であり、
+重み付き射影スタックのコホモロジーへの置換を用いない。
+residue $dt\wedge dy/(2z)$ の引戻しはスケール $\mu$ に対し $\mu^{-1}$ 倍となるので、
+$\lambda$ の同変 character は重み一である。
+
+\begin{theorem}\label{w-seven-hodge-cohomology}
+自然な次数環同型
+\[
+ \bigoplus_{j\ge0}H^0(\mathscr W_7,\lambda^j)=R_7,\qquad
+ \bigoplus_{j\ge0}H^0(\mathscr W_7\otimes k,\lambda^j)=C_7
+\]
+がある。任意の整数 $j$ と $1\le i\le7$ について
+$7H^i(\mathscr W_7,\lambda^j)=0$ であり、従って
+\[
+ \bigoplus_{j\ge0}H^1(\mathscr W_7,\lambda^j)
+ \simeq\mathcal M_7
+ \simeq T_0(-6)\oplus T_0(-34)\oplus T_0(-38).
+\]
+最後の同型は Hodge 重みを保ち、三つの生成元は
+$c,H,aH$ の基底変換に関する接続像である。
+\end{theorem}
+\begin{proof}
+余次元九の閉集合を除いても係数環の大域関数は変わらない。
+従って重み $j$ の同変関数を取れば二つの $H^0$ の等式を得る。
+$\mathscr W_7$ は $V$ 上平坦なので、$7$ 倍の完全列から
+\[
+ 0\longrightarrow(A_7)_j\longrightarrow(C_7)_j
+   \longrightarrow H^1(\mathscr W_7,\lambda^j)[7]\longrightarrow0
+\]
+を得る。
+
+一根表示における $U$ の逆像を $U_E\subset\operatorname{Spec}E$ とする。
+$[U_E/\mathbf G_m]\to\mathscr W_7$ は表現可能な次数七の有限平坦全射である。
+除いた集合は $E$ でも余次元九である。
+正則環の局所コホモロジーの消滅から
+$H^i(U_E,\mathcal O)=0$ ($1\le i\le7$) となる。
+$\mathbf G_m$ の不変部分を取る操作は完全であるから、
+引戻した $\lambda^j$ についても $[U_E/\mathbf G_m]$ 上の同じ高次コホモロジーが消える。
+有限平坦射の単位と trace の合成は七倍である。
+従って $H^i(\mathscr W_7,\lambda^j)$ への七倍写像は、
+この零群を経由し、零となる。
+特に $H^1[7]=H^1$ であり、先の完全列と
+定理 \ref{w-seven-main} から結論を得る。
+\end{proof}
+
+重み六だけなら、この現象は正規化された平行移動の cobar 複体
+$Vb_6\xrightarrow{\,7\,}Vs$ で既に見える。
+定理 \ref{w-seven-hodge-cohomology} は、この例を全重みで決定したものである。
+ここで得た $C_7$ と $H^1$ は明示的な Weierstrass スタックのものであり、
+整 Shimura モデルの特殊ファイバー上の全 Hodge 切断環との同一視は主張していない。
+また、自由な $T_0$ 加群としての決定は、
+正規化環の最小乗法表示や conductor の最小生成系までを含むものではない。

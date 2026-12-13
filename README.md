@@ -1,12 +1,28 @@
 # E12の標識付き圏・K3モジュライと算術的鏡映対称性
 
-2026-12-13 / v0.65
+2026-12-14 / v0.66
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
+## 直交保型形式と wild 還元の公表用論文
+
+現在の指定稿は [全整数上の直交保型形式と K3 モジュライの wild 還元](papers/integral-orthogonal-forms.tex)（v0.1）。全整数上の三つの保型格子と原始 determinant 形式を定義し、標数2の向き付け、標数7の基底変換、一節点の原始判別因子を扱う。公開研究草稿・未投稿。
+
+- **標数2：** `B_SO/C_char ≅ Ann(κ(g))(-252)`。K3 の determinant 被覆の不分岐性から法4平方合同を導き、ordinary 開集合の偶数重み不変式を持ち上げる。欠損非零に巨大な計算証明書は不要。最初の欠損重みが252かどうかは未決。
+- **標数7：** `C7/A7 ≅ F7[P,Disc(q)](-6) ⊕ F7[P,Disc(q)](-34) ⊕ F7[P,Disc(q)](-38)`。整 Hermite 相互法則で全次数を証明する。欠損は重み2 mod 4に限られ、**`A7^(4)=C7^(4)`、`Proj A7 ≅ Proj C7` は正規**。アフィン錐は非 seminormal である。
+- **一節点：** 係数上の二次環の導手と分岐を計算する。滑らか固有な同時解消を入力として、球面対象の Artin 持上げ条件を原始因子 `τ252=0` と同定する。粗商の任意基底変換との可換性は主張しない。
+
+[依存・次の一手](00_research_plan.md#直交保型形式と-wild-還元) と [証明の射程](01_research_notes.md#直交保型形式と-wild-還元) を参照する。全整数比較の幾何入力は既存の粗モジュライ稿・総合研究稿による。HU、DKW、HMP、Kim–Madapusi Pera と2020訂正、Saito、Raicu–Sam、Dolgachev–Keum、Shepherd-Barron の一次資料を確認し、既知結果と本稿の精密化を分けた。全特殊ファイバーの Shimura 切断環、網羅的新規性、形式証明、外部査読は未完である。
+
+### wild 還元稿の確認状態
+
+2026-12-14（日本時間）に本稿29頁を LuaLaTeX・latexmk で組版した。最終ログは警告、未解決参照、overfull/underfull、欠字なし。全29頁の画像で配置を確認し、主定理・全次数証明・一節点入力の頁を拡大確認した。照合スクリプトは本稿83ラベル・15文献と、全343節の root 指定を確認して通過した。既存五稿の再組版は今回の確認に含めない。
+
+`verify_e12_integral_z.py`、`verify_e12_hermite_defect.py`、`verify_e12_low_f_defect.py --linear-only` の三検算が通過。法4合同・ordinary 持上げ・整 Hermite と norm の両立・一節点の Artin 持上げを重点点検した。有限検算を全次数の証明とは扱わず、本文の証明と入力の所在を分けた。外部査読・形式証明・全 companion 証明の独立再証明は未実施。PDF は Git で追跡せず、ソースと再現手順を main に保持する。
+
 ## カテゴリー的保型形式の公表用論文
 
-現在の指定課題は [整数上の標識付き Calabi–Yau 圏のモジュライと保型形式](papers/categorical-modular-forms.tex)（v0.1）。全整数上で、十二 B 標識付き圏の CY 切断環を原始 cusp の Fourier 係数が整数である保型形式環と同定し、**半安定な直線版の粗モジュライがその Proj** になることを証明した。公開研究草稿・未投稿。
+先行する独立稿は [整数上の標識付き Calabi–Yau 圏のモジュライと保型形式](papers/categorical-modular-forms.tex)（v0.1）。全整数上で、十二 B 標識付き圏の CY 切断環を原始 cusp の Fourier 係数が整数である保型形式環と同定し、**半安定な直線版の粗モジュライがその Proj** になることを証明した。公開研究草稿・未投稿。
 
 新しい商の証明は、[中心安定化群と有限作用射、収縮によるアフィン性、射影商](papers/sections/modular-quotient.tex) から成る。標構版の粗空間は `Spec R`、有限生成性もこの代数的証明から従う。[整周期・Fourier 比較](papers/sections/modular-fourier.tex) は全素数の垂直一般点を検出する companion の幾何入力を明示し、CY/Hodge frame と Fourier frame を固定する。
 
@@ -28,7 +44,7 @@
 
 * [依存表](00_research_plan.md#公表主定理からの依存表) と [証明・先行研究の監査](01_research_notes.md#公表主稿の証明と先行研究) に主張の条件、既知の比較、未実施の確認を記した。Lekili–Ueda の標数零での大域的同定と Hashimoto–Ueda の複素数上の実現・同型の記述を踏まえ、全整数上の対象の分類、全ての標識付き同値の復元と降下を扱う。
 * [総合研究稿](papers/e12-research-volume.tex) は整数 HMS、算術、保型形式、不変式を含む既存の有効な成果と証明を保持する。共通の証明は同一の節ファイルから読み込む。本 README の以下の研究記録は特記しない限り総合研究稿の番号を使う。主稿の定理9.3 は総合研究稿の定理3.428 に対応する。
-* [五稿の再現手順](CODEX.md#再開時の確認と短い検算) と [照合スクリプト](scripts/verify_publication.py) を参照。LuaLaTeX・latexmk で各稿を単独で組版できる。独立した外部査読と形式証明は未実施である。
+* [六稿の再現手順](CODEX.md#再開時の確認と短い検算) と [照合スクリプト](scripts/verify_publication.py) を参照。LuaLaTeX・latexmk で各稿を単独で組版できる。独立した外部査読と形式証明は未実施である。
 
 ## Arithmetic HMS の公表用別稿
 
@@ -43,7 +59,7 @@
 
 数学的な重点監査と主要四検算を行った範囲は [研究ノート](01_research_notes.md) に記す。通常の Floer 理論の全解析を独立に再証明したものではない。[先行研究との比較](papers/sections/arithmetic-hms-literature.tex) は LP、SS、GHHPS、Hacking–Keating、Sheridan、Ganatra–Sheridan の適用範囲を区別する。標数7の体上 HMS は GHHPS の既知の範囲に入る。
 
-**HMS 稿の位置付け。** 著者による公表判断の対象として保持する。現在の作業対象は上記の保型形式稿であり、HMS の追加探索を自動再開しない。
+**HMS 稿の位置付け。** 著者による公表判断の対象として保持する。現在の作業対象は wild 還元稿であり、HMS の追加探索を自動再開しない。
 
 ## 独立短稿と先行性
 

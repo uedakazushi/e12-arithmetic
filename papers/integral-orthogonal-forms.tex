@@ -1,0 +1,264 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,mathrsfs}
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127}
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6>rsfs5<6-8>rsfs7<8->rsfs10}{}
+\usepackage[margin=25mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+ linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{入力}
+\newtheorem{example}[theorem]{例}
+\newtheorem{question}[theorem]{問題}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ga}{\mathbb G_{\mathrm a}}
+\newcommand{\Gm}{\mathbb G_{\mathrm m}}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Fitt}{Fitt}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Sym}{Sym}
+\title{全整数上の直交保型形式と\\K3 モジュライの wild 還元}
+\author{}
+\date{2026年12月14日\quad v0.1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+符号 $(2,10)$ の偶単模格子に対する整数保型形式と、
+$U\perp E_8(-1)$ 標識付き K3 曲面の Weierstrass モジュライを調べる。
+原始 cusp の Fourier 格子、幾何的 Hodge 格子、一般 Weierstrass 不変式環の
+全整数上の比較を出発点とし、向き付けを保つ群の全切断環を
+二つの指標格子の直和の正規化として記述する。
+標数二での差は、判別形式の平方根の整数不変式への持上げ障害の
+零化イデアルに等しい。determinant 被覆の不分岐性により、
+法四の平方合同を幾何的に証明する。
+標数七では、Hodge 切断の基底変換の差を二変数多項式環上の
+三つの次数付き自由加群として計算し、その台と wild な慣性を同定する。
+この差は四次 Veronese で消えるため、非正規なアフィン錐とその正規化は
+同じ正規な粗射影模型を定める。
+さらに一節点の局所模型で、向き付け被覆、原始判別因子、
+例外曲線上の球面対象の持上げ条件を比較する。
+\end{abstract}
+
+\tableofcontents
+\section{序論}
+\label{w-introduction}
+
+複素保型形式環を幾何的に記述しても、その整数格子と特殊ファイバーの
+切断環は別に決定する必要がある。本稿の対象は
+\[
+ M=U\perp E_8(-1),\qquad T=M^\perp=2U\perp E_8(-1),
+ \qquad\Gamma=O^+(T)
+\]
+である。直交補は K3 格子内で取り、$M$ の階数は十、$T$ の階数は十二である。
+複素数上の自明指標の保型形式環は十一変数の多項式環で、
+determinant 指標を加えると重み $252$ の一元と重み $504$ の一関係を得る。
+整数上では、$2,3,7$ における幾何がこの単純な表示を変える。
+
+\subsection{三つの整数構造}
+
+一般 Weierstrass 方程式の二十一係数の多項式環を $S$、
+Hodge 標構を保つ三角座標変換群を $\mathbf G$ とし、
+$R=S^{\mathbf G}$ とおく。方程式、作用、次数は次節で定義する。
+各素数で hyperspecial level を用いる幾何的整模型と、
+原始 cusp の代数的 Hodge 標構を固定する。
+この規約の下で、伴論文の全整数比較は
+\begin{equation}\label{w-main-lattices}
+ R\simeq M_\bullet^{\mathrm{geom}}(\Gamma;\Z)
+   =M_\bullet^{\mathrm{Fourier}}(\Gamma;\Z)
+\end{equation}
+を与える。自明指標についての同定であり、$R$ は正規な有限型整数環である。
+保型形式 $v$ の Fourier 係数を $c_\alpha(v)$、
+Weierstrass 側への引戻しを $f$ とすると、全ての素数で
+\begin{equation}\label{w-main-valuations}
+ \min_\alpha v_p(c_\alpha(v))
+   =\min_\beta v_p([a^\beta]f)
+\end{equation}
+が成立する。第\ref{w-int-section}節では、用いる小標数の幾何入力を明示し、
+正規性と垂直付値からこの結論へ至る議論を記す。
+
+本稿では \eqref{w-main-lattices} をさらに二つの方向で調べる。
+第一は $SO^+(T)$ の切断を二つの指標に分ける操作であり、
+第二は $R$ の還元と特殊ファイバー上の切断形成の比較である。
+
+\subsection{向き付け被覆の降下障害}
+
+原始 determinant 形式を $\tau=\tau_{252}$、その平方を $F=F_{504}$ と書く。
+二つの指標の整数格子の直和を
+\[
+ C_{\mathrm{char}}=R\oplus R\tau\cong R[t]/(t^2-F)
+\]
+とし、向き付けを保つ群の全整数切断環を $B_{\mathrm{SO}}$ とする。
+$\bar S=S/2S$、$\bar R=R/2R\subset\bar S$ とおく。
+判別形式の平方根 $g=g_{252}\in\bar S^{\mathbf G}$ は $g^2=\bar F$ を満たす。
+不変式の長完全列の接続準同型によって
+\[
+ \kappa(g)\in H^1(\mathbf G,S)[2]
+\]
+を定める。右辺は加群 $S$ の代数群コホモロジー、すなわち
+商スタック $[\Spec S/\mathbf G]$ の構造層の一次コホモロジーである。
+
+\begin{theorem}[向き付けと持上げ障害]\label{w-main-orientation}
+$B_{\mathrm{SO}}$ は $C_{\mathrm{char}}$ の分数体内の有限正規化であり、
+\begin{align}
+ 2B_{\mathrm{SO}}&\subset C_{\mathrm{char}},\label{w-main-exponent}\\
+ B_{\mathrm{SO}}&=
+ \left\{\frac{a+b\tau}{2}:a,b\in R,\ a^2-Fb^2\in4R\right\}.
+ \label{w-main-mod-four}
+\end{align}
+さらに次数付き $\bar R$ 加群として
+\begin{equation}\label{w-main-annihilator}
+ B_{\mathrm{SO}}/C_{\mathrm{char}}
+ \simeq\mathfrak c(-252),\qquad
+ \mathfrak c=\{\bar b\in\bar R:\bar b g\in\bar R\}
+             =\Ann_{\bar R}\kappa(g)
+\end{equation}
+である。
+\end{theorem}
+
+法四の条件は、係数環 $S$ 上では新しい障害を与えない。
+実際、$g$ の任意の持上げ $h\in S$ に対して $h^2-F\in4S$ を示す。
+証明は、標数二の垂直一般点での determinant 被覆の不分岐性と
+Saito の平方合同の補題を用いる。
+従って残る問題は、平方根を \emph{不変式として} 持ち上げられるかである。
+この点を \eqref{w-main-annihilator} が測る。
+
+障害 $\kappa(g)$ と指標直和の欠損は異なる対象である。
+ある開集合で $\kappa(g)=0$ なら、そこで $\mathfrak c=\bar R$ となり、
+欠損は $\bar R(-252)$ になる。持上げ障害が消えることで
+半和 $(a+\tau)/2$ が存在するようになり、指標直和の差が現れる。
+
+\subsection{標数七の切断環}
+
+$\Z[1/6]$ 上で平方・立方を完成させ、短 Weierstrass 式を
+\[
+ z^2=y^3+f(x)y+q(x),\qquad
+ \deg f\leq4,\quad q=x^7+b_6x^6+\cdots+b_0
+\]
+と書く。係数環を $S_0$、平行移動 $x\mapsto x+t$ の不変式環を
+$R_0=S_0^{\Ga}=R[1/6]$ とする。
+\[
+ A_7=R_0/7R_0,\qquad C_7=(S_0/7S_0)^{\Ga}
+\]
+とおく。二つの切断環の差の全次数での形は次である。
+
+\begin{theorem}[標数七の基底変換欠損]\label{w-main-seven}
+$C_7$ は $A_7$ の有限正規化である。
+$P=\Res(f,q)$、$D=\Disc(q)$ とし、
+$T_0=\F_7[P,D]$ とおく。重みはそれぞれ $196,252$ である。
+次数付き $T_0$ 加群の同型
+\begin{equation}\label{w-main-seven-module}
+ C_7/A_7\simeq
+ T_0(-6)\oplus T_0(-34)\oplus T_0(-38)
+\end{equation}
+があり、三つの基底には $b_6$、$[x^6](fq)$、$a_4[x^6](fq)$ の類を取れる。
+ここで $a_4=[x^4]f$ である。
+その台は、平行移動で
+$f=u$, $q=x^7+\beta x+\gamma$ と書ける wild な安定化群の存在部分の像に等しい。
+さらに四次 Veronese 環と射影スキームについて
+\[
+ A_7^{(4)}=C_7^{(4)},\qquad
+ \Proj A_7\simeq\Proj C_7
+\]
+が成立し、右辺は正規である。
+\end{theorem}
+
+第\ref{w-seven-section}節では一つの根を選ぶ被覆と群コホモロジーを用い、
+上の基底変換欠損を計算する。
+欠損の全重みが $2\bmod4$ であるため、アフィン錐での非正規性は
+粗射影模型では消える。Hodge 切断の全次数の情報を保持することが必要である。
+これらは Weierstrass スタックの切断についての主張であり、
+整 Shimura コンパクト化の特殊ファイバー上の全切断との同一視は
+\eqref{w-main-lattices} だけからは従わない。
+
+\subsection{先行研究と本稿の位置}
+
+複素保型形式環と重み付き射影空間の記述は Brieskorn と Looijenga に遡り、
+指標を含む環について Hashimoto--Ueda \cite{HU} を用いる。
+Dieckmann--Krieg--Woitalla \cite[Corollary~5.3, Remark~5.4]{DKW} は
+重み $252$ の形式の Borcherds 積による構成を与えた。
+その存在と重みを本稿の新しい結果とはしない。
+Howard--Madapusi Pera \cite{HMP} は整直交 Shimura 模型、
+整 $q$ 展開と Borcherds 因子の一般理論を与える。
+標数二の周期入力には Kim--Madapusi Pera \cite{KM2} と
+Madapusi Pera の訂正 \cite{KM2Erratum} を併せて用いる。
+
+全整数の切断環と半安定粗空間の比較は伴論文 \cite{E12CM} の結果である。
+本稿はこの比較の算術的規格化を明示した上で、
+指標直和の正規化、持上げ障害の零化イデアル、標数七の全次数の欠損を中心にする。
+一般の不変式の長完全列や二次整拡大の trace--norm 判定は標準的な道具であり、
+本稿固有の内容はこの族における障害の同定と、それを幾何的還元に結ぶ計算にある。
+
+標数 $p$ における位数 $p$ の K3 自己同型の固定点と商曲面は、
+Dolgachev--Keum \cite{DK} が体系的に調べている。
+本稿の標数七の結果は、固定した Weierstrass 標識と Hodge 次数を保ち、
+wild な慣性の存在部分で生じる全次数の切断欠損を計算するものである。
+滑らかな K3 曲面の有限自己同型群の分類を新たに主張するものではない。
+
+Saito \cite[Lemma~4.1, Theorem~4.2]{Saito} は偶数次元超曲面について
+判別式と determinant character の関係、および法四平方合同を証明した。
+本稿ではその局所補題を、原始判別形式が与える二次被覆に適用する。
+重み付き Weierstrass 式へ通常射影超曲面の公式を直接代入することはしない。
+
+第\ref{w-nodal-section}節では二根の順序を付けた一節点模型を扱う。
+複素数上の同時解消、Weyl 作用と導来圏の組紐群作用には
+Szendr\H{o}i \cite{Szendroi}、球面ツイストには Seidel--Thomas \cite{ST} の
+先行研究がある。本稿で比較するのは、小標数を含む整数正規化と
+原始判別因子の尺度、および Artin 基底上の持上げイデアルである。
+
+\input{sections/wild-integral}
+\input{sections/wild-orientation}
+\input{sections/wild-seven}
+\input{sections/wild-nodal}
+
+\section{残る問題}
+\label{w-questions}
+
+\paragraph{最初の指標欠損.}
+重み $252$ における $B_{\mathrm{SO}}/C_{\mathrm{char}}$ は、
+$\kappa(g_{252})$ 自身の消滅により決まる。
+本稿の零化イデアルの定理は任意の重みにおける問題を一つの障害類へまとめるが、
+その最小非零重みを自動的に決めない。
+幾何学的安定化群ごとの値だけで、群スキーム全体のコホモロジー類の
+消滅を結論することもできない。
+
+\paragraph{特殊ファイバーの保型切断.}
+整数上の Fourier--Hodge 格子と、還元後に直接定義した保型切断環の間には、
+整模型の特殊ファイバーでの大域切断の比較が残る。
+標数七の計算をそのまま全 Shimura 特殊ファイバーへ移すには、
+開集合の補集合と高次コホモロジーを含む追加の幾何入力が必要である。
+
+\paragraph{複数の根と判別因子.}
+一節点では原始判別形式が球面対象の持上げ条件を重複度一で測る。
+複数の特異点で各根を標識したときの交叉と、標識を忘れた大域的降下を比較することは、
+反射因子を圏の変形から理解するための次の問題である。
+局所の二次被覆の計算から、大域的な圏の降下や全 Borcherds 指数の
+列挙的意味までは結論しない。
+
+\clearpage
+\input{sections/wild-bibliography}
+\end{document}

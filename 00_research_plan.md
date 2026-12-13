@@ -1,14 +1,14 @@
 # 現行研究方針
 
-2026-12-13 / v0.65
+2026-12-14 / v0.66
 
 ## 入口・正本・選択した目標
 
-最初に本方針と [AGENTS.md](AGENTS.md) を読む。正本は [uedakazushi/e12-arithmetic](https://github.com/uedakazushi/e12-arithmetic) の main。主原稿 `papers/e12-arithmetic.tex` は十二標識のモジュライ比較として保持する。現在の指定課題は独立した [保型形式稿](papers/categorical-modular-forms.tex) であり、[HMS 別稿](papers/arithmetic-hms.tex) も保持する。各稿は公表判断用の研究草稿・未投稿である。
+最初に本方針と [AGENTS.md](AGENTS.md) を読む。正本は [uedakazushi/e12-arithmetic](https://github.com/uedakazushi/e12-arithmetic) の main。主原稿 `papers/e12-arithmetic.tex` は十二標識のモジュライ比較である。現在の指定課題は独立稿 [全整数上の直交保型形式と K3 モジュライの wild 還元](papers/integral-orthogonal-forms.tex)。[粗モジュライ稿](papers/categorical-modular-forms.tex) と [HMS 稿](papers/arithmetic-hms.tex) も保持する。各稿は公表判断用の研究草稿・未投稿である。
 
-**現在の到達目標は、全整数上で半安定な圏モジュライの粗空間を整保型形式環の Proj と同定することである。** 新稿に作用射の有限性と収縮によるアフィン粗商の証明を与えた。これにより環の同定から粗商を推論する不足を埋め、有限生成性も保型形式論と独立に得る。既存の圏の復元定理と整周期の垂直検出を明示した入力とし、CY 次数、Fourier frame、小標数の降下条件を揃える。
+**現在の到達目標は、全整数の保型形式格子から標数2・7の切断と向き付けの差を説明する一編を仕上げることである。** 全整数の粗空間と Proj の比較を既存到達点とし、原始 determinant 形式、持上げ障害の零化イデアル、標数7の三生成方向と射影化を中心に据える。構造的証明で大きな計算証明書への依存を減らし、全次数の主張と有限検算を分ける。
 
-全 proper スタック、半安定直線版、平滑部分を区別する。半安定部分の粗空間が Proj、平滑部分は判別式の基本開集合である。整環の特殊化と特殊ファイバーの全切断環は一般に異なる。A–G の追加探索、全境界の周期射、全特殊ファイバーの環、巨大な最小表示は今回の公表条件にしない。
+重み252の持上げ、全特殊ファイバーの Shimura 切断環、全境界周期射、最小生成表示、A–G の追加探索は今回の完成条件にしない。全 proper スタック、半安定直線版、平滑部分、アフィン錐と粗 Proj を区別する。
 
 十二生成対象・次数零の矩形道代数 $B$・次数0,2の有限射影 Hom・非退化な proper/right CY 類で内在的に定義した圏を、全21係数族の商スタックで分類した。CY 標構版は $[S/G]$、直線版は $[S/(G\rtimes\mathbf G_m)]$ と同値であり、圏が smooth である条件はちょうど $F_{504}$ の可逆性である。さらに任意の $H_{30}$ 豊富な原始 $M$ 標識付き K3 を全標数でこの係数族から復元した。主稿では臨界代数から平滑開を直接定義し、保型判別式との同定を使わない。従って [主稿定理9.3](papers/sections/ams-marked-arbitrary.tex) により全スキームの fppf site 上で
 \[
@@ -19,6 +19,19 @@
 
 元の整 Hodge 環、wild 基底変換、A6 不変式の有効な成果・証明・計算資産は現行原稿とノートに保持する。全混合環の最小表示、全特殊ファイバー切断環、原始整数 Hodge 実現も残る。今回の同値は $H_{30}$ が豊富な固定標識についてのものであり、任意の chamber、nef にとどまる追加 RDP 解消を含めない。
 
+## 直交保型形式と wild 還元
+
+[独立稿](papers/integral-orthogonal-forms.tex) v0.1 は main `f010613` を起点として、以下をまとめる。
+
+| 内容 | 証明・入力 | 現在の状態 |
+| --- | --- | --- |
+| 整格子と原始形式 | [wild-integral.tex](papers/sections/wild-integral.tex)：全垂直成分、Gauss 付値、算術 determinant 平方類、2・3の resultant | 幾何入力を伴論文に依存。付値比較・原始化は本文で証明 |
+| SO と二指標の差 | [wild-orientation.tex](papers/sections/wild-orientation.tex)：法4合同、trace–norm、Bockstein、ordinary 正規形 | `B_SO/C_char=Ann(κ(g))(-252)`。ordinary で持上げ、欠損非零。κ の大域消滅は未決 |
+| 標数7の全重み | [wild-seven.tex](papers/sections/wild-seven.tex)：全根表示、Tate、整 Hermite | `C7/A7=T0(-6)⊕T0(-34)⊕T0(-38)`。第四 Veronese と Proj は一致し、Proj は正規 |
+| 一節点の原始因子 | [wild-nodal.tex](papers/sections/wild-nodal.tex)：二次環、混標数2、Artin 基底 | 同時解消の存在・代数化を入力として球面対象の持上げイデアル `(τ252)` を得る |
+
+**公表の中心と停止点。** 既知の複素保型形式環や重み252の Borcherds 積の存在を新規成果とせず、整格子と wild な降下の精密化を主題にする。非 seminormal な標数7のアフィン錐が同じ正規な Proj を持つ点、標数2で持上げ障害の消滅と指標欠損の出現が対応する点を強調する。序論の二定理、全成分の周期入力、Hermite の全次数証明、同時解消入力を著者・専門家の点検に供する。第一欠損重み252や巨大な最小表示の新探索を公表の前提にしない。有限検算・組版・保存は README を正本とする。
+
 ## カテゴリー的保型形式と粗モジュライ
 
 [新稿](papers/categorical-modular-forms.tex) v0.1 の主定理は、`R=Λ^G=⊕H⁰(λ_CY^k)=M_geom(Z)=M_Fourier(Z)` と、標構版の粗空間 `Spec R`、半安定直線版の粗空間 `Proj R` である。`R` は正規・平坦・有限表示、`Proj R` は正規・平坦・射影的。平滑な圏の粗空間は `D_+(F504)`。2・3・7を逆転すれば既知の十一重みの射影空間になる。
@@ -26,7 +39,7 @@
 | 内容 | 証明と依存 | 射程 |
 | --- | --- | --- |
 | 全整数の粗商 | [modular-quotient.tex](papers/sections/modular-quotient.tex)：中心の有限安定化群、次数付き有限生成、Keel–Mori、収縮のアフィン性、μd 局所商 | 全整数。群の簡約性・有限平坦慣性を仮定しない |
-| 圏の切断環 | 新稿第2節と主稿 Theorem 1.1 / `9 | 十二 B 標識・right CY・古典的 fppf スタック |
+| 圏の切断環 | 新稿第2節と主稿 Theorem 1.1 / Theorem 9.3 | 十二 B 標識・right CY・古典的 fppf スタック |
 | 原始 Fourier 整格子 | [modular-fourier.tex](papers/sections/modular-fourier.tex)：全垂直成分、Gauss 付値、原始 cusp frame、全 cusp lift | 2・3を含む。全境界の period map ではない |
 | 基底変換の差 | 新稿の重み六の cobar 計算 | 平坦基底変換は可換。標数7で新切断が生じる |
 
