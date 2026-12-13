@@ -1,0 +1,91 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{三叉点を検出する二つの三入力の差}
+\label{subsec:ams-cox-triple}
+
+前の反例と幾何的な十二直線束は既に三入力で区別できる。
+$A=N_0$、$X=N_C$、$Y=N_{B_*}$、$T=N_{D_*}$、
+$Z_n=N_{B_{n,1}}$ $(n=2,3)$ と書く。
+以下の次数零の射に標準切断を使い、
+$a\alpha=\beta b$ とする。
+\[
+ \begin{matrix}
+  A&\xrightarrow{\ b\ }&Y\\
+  {\scriptstyle\alpha}\downarrow&&\downarrow{\scriptstyle\beta}\\
+  X&\xrightarrow{\ a\ }&T
+ \end{matrix}
+ \qquad
+ \gamma_n:A\to Z_n .
+\]
+積の記法は通常の合成とする。
+$c\in\operatorname{Hom}^1(X,Y)$、
+$p_n\in\operatorname{Hom}^1(T,Z_n)$ に基底を取る。
+命題\ref{prop:ams-cox-binary}により $p_na$ も基底である。
+元の十二対象での狭義単位的最小模型を一つ取り、
+三入力は右から左に合成する記法で
+\[
+        \mu^3(p_n,\beta,c)=\lambda_n\,p_n a
+\]
+と書く。
+
+\begin{proposition}\label{prop:ams-cox-triple}
+全ての係数模型で、任意の標数について $\lambda_2-\lambda_3\ne0$ である。
+この差は二項代数の同定と上の基底を固定すれば最小模型によらない。
+特に十二直線束の三入力は、十二冪等元に相対的な
+Hochschild 複体で非零の類を与える。
+\end{proposition}
+\begin{proof}
+まず最小模型の変更で恒等を一次成分とするとき、三入力の変化は
+次数 $-1$ の二入力 $g$ の Hochschild 余境界である。
+$\beta c=0,\ p_n\beta=0$ であり、
+$g(p_n,\beta)$ は $\operatorname{Hom}^0(Y,Z_n)=0$ に入る。
+従って残るのは全体の符号を除き $p_ng(\beta,c)$ だけである。
+$g(\beta,c)$ は $a$ の定数倍だから、二つの係数の変化は同じである。
+これは任意の余境界について成り立つ。最小模型で三入力は
+四入力の恒等式により閉じているので、差の非消滅を示せばよい。
+
+三つの錐
+\[
+ U=\operatorname{cofib}(\alpha),\qquad
+ V=\operatorname{cofib}(\beta),\qquad
+ W_n=\operatorname{cofib}(\gamma_n)
+\]
+の間の積を計算する。例えば $U$ の二つの項は $A[1],X$ である。
+$U\to V$ の次数零の行列の成分は
+\[
+         X\to T:\ s a,\qquad A[1]\to Y[1]:\ t b,\qquad
+         X\to Y[1]:\ r c
+\]
+だけである。負次数には項がない。閉条件は $A[1]\to T$ の成分での
+一式だけであり、$s,t$ の係数は $a\alpha,\beta b$ による単元、
+$r$ の係数は $\mu^3(\beta,c,\alpha)$ から来る。
+従って $(s,r)$ は $\operatorname{Hom}^0(U,V)$ の座標となる。
+ここでは各成分の移動の符号を一度固定すればよい。
+
+$V\to W_n[1]$ を $T\to Z_n$ の成分 $p_n$ だけで表すと閉じている。
+実際、挿入できる微分は手前の $\beta$ だけで $p_n\beta=0$ である。
+同様に $U\to W_n[1]$ は $X\to Z_n$ の成分 $p_na$ だけで閉じている。
+これらの成分に入る境界はない。
+実際、入力側は錐の最後の項であり、出力側の微分が寄与するには
+$T$ または $X$ から $A$ への次数一の射が必要だが、いずれも零である。
+補題\ref{lem:ams-cox-node}より二つの次数一の射の空間は直線なので、
+この成分だけで積の値を読める。
+
+そこで $p_n$ との合成の $X\to Z_n$ 成分は
+\[
+               (\epsilon_1 s+\epsilon_2 r\lambda_n)p_na,
+                   \qquad\epsilon_1,\epsilon_2\in\{1,-1\}
+\]
+となる。入力側と出力側での挿入はなく、
+中間の錐では $Y[1]\to T$ を一度挿入する場合だけが加わる。
+従って上の符号は移動と積の規約だけで決まり $n$ によらない。
+一方、$U,V,W_n$ は順に
+$S_C(-2),S_C(-1),S_{B_{n,1}}(-2)$ である。
+補題\ref{lem:ams-cox-node}により合成の核は
+$P_n=C\cap B_{n,1}$ で消える一次式の直線である。
+二つの交点は異なるので核は異なる。従って $\lambda_2\ne\lambda_3$ を得る。
+\end{proof}
+
+この差は基底 $c$ の倍率に応じて変化する。
+非消滅の判定には $c$ の規格化も、二による除算も要らない。
+一つの三入力だけでは $g(\beta,c)$ の曖昧さが残るため、
+同じ二射を共有する二つの三入力を使った。

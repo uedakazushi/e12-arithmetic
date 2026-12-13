@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.52}
+\author{}\date{2026年12月13日\quad v0.53}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -44,7 +44,7 @@ $\mathcal R_{\Z}^{W}[\tau_{252}]/(\tau_{252}^2-F_{504})$となる。
 $\tau_{252}$は先頭係数一に規格化した既知のBorcherds積に符号を除いて一致する。
 SOの全整数切断環は上の二character環の有限正規化であり、両者の商は二で消える。
 整 Fourier 展開を用いて、法四の合同式を法二における導手の条件に帰着する。
-二つの環は重み二百五十二未満では一致し、重み三百では異なる。
+二つの環は重み二百五十二未満では一致し、重み二百八十八では異なる。
 $B=\Z[1/6]$へ移ると短いWeierstrassの平行移動不変式環$\mathcal R$を回収する。
 
 $\mathcal R$は有限生成・正規・平坦で、七を可逆化すれば十一変数多項式環である。
@@ -345,11 +345,25 @@ $P^0$ の計算に対し、ここでは三重対角の四段目から
 基底の三形式まで残すと、全入力の比較に必要十分な条件は、
 法二の直線にある四入力障害の消滅である
 （系\ref{cor:ams-higgs-cyclic-four-corrected}）。
+三入力の類を固定し代表を変えてよければ、この障害を整数上の操作で
+消せる（定理\ref{thm:ams-higgs-four-model}）。
+代表を固定した場合には、五方向での検出とより低い入力の比較を固定する効果を調べる
+（定理\ref{thm:ams-higgs-four-directions}、\ref{thm:ams-higgs-four-fixed}）。
+正規化した障害は基底の選択と持上げによらず、
+普遍係数上で法二の Hasse 不変量の二乗の定数倍である
+（定理\ref{thm:ams-higgs-four-basis}、\ref{thm:ams-higgs-four-scalar}）。
+定数の値は未決定である。
+定理\ref{thm:ams-higgs-all-forms}では、四入力以降に基底四形式以上の
+補正を許すと、同じ条件で全形式への移送が可能であることを示す。
+積は十二入力で打ち切れる。この移送にも $u=0$ を仮定する。
 また定理\ref{thm:ams-hasse-eight}では、法二で最初の Hasse 係数が零のとき、
 高さ三以上を切り出す次の係数を六球面の八入力までの積から計算する。
 さらにその零点上では、Euler 導分と巡回作用を使って
 高さ四以上を判定する。十六入力で足り、それが最小である
 （定理\ref{thm:ams-hasse-sixteen}）。
+法三では \cite[Theorem~3.2]{GuccioneSquareZero} の二列の模型を使い、
+高さ三以上の判定に必要な入力の最小上界を十八と定める
+（定理\ref{thm:ams-hasse-eighteen}）。
 
 混合積については\cite[(3.12)--(3.13)]{AbouzaidKraghSimple}の
 埋め込みの場合の比較を使う範囲を補題\ref{lem:ams-mixed-local}で指定する。
@@ -358,6 +372,10 @@ $P^0$ の計算に対し、ここでは三重対角の四段目から
 命題\ref{prop:ams-mixed-five-geometric}と補題\ref{lem:ams-mixed-actions}では
 \cite{SheridanPants}の通常端の仮定を明示し、
 実節での貼合せと必要な交互語を調べる。
+命題\ref{prop:ams-mixed-closure}では
+\cite[Proposition~4.2.6]{WWMixed}の端の分離を用いて二つの符号変化を追跡し、
+命題\ref{prop:ams-mixed-downstairs}と補題\ref{lem:ams-mixed-one-boundary}では
+必要な摂動と境界関係の範囲を狭める。
 定理\ref{thm:ams-cox-morphisms}と定理\ref{thm:ams-cox-translated}は、
 十二標識から多重切断環の積を圏内の射の合成で実現する。
 \cite{IshiiUeharaCox,CanonacoCox}に現れるツイストの積を
@@ -365,6 +383,11 @@ $P^0$ の計算に対し、ここでは三重対角の四段目から
 原始射影を計算する（定理\ref{thm:ams-cox-projector}）。
 定理\ref{thm:ams-cox-fibres}は、各幾何点で指定の十二直線束に対応する
 順序のない生成系を持つ族を対象とする別の標識の比較である。
+\cite[Theorem~A, Remark~2.3.4, \S4.7]{PolishchukModuliCurves} は
+標識付き曲線の高次積と有限切断を扱う。本稿では十二直線束の二入力代数の限界と
+全標数での三入力の非自明性を示し、有限個の錐と射の検査により
+幾何的表示の仮定を外す（命題\ref{prop:ams-cox-binary}、
+\ref{prop:ams-cox-triple}、定理\ref{thm:ams-cox-recognition}）。
 
 \paragraph{多重切断環の先行結果との関係。}
 複素数体上で $\operatorname{NS}(Y)=M$ のとき、
@@ -831,6 +854,9 @@ determinant形式の全整数での原始正規化は
 （定理\ref{thm:so-four-zero}）。
 系\ref{cor:so-mixed-closed}は混合切断を Fukaya 側の閉変数で表す。
 命題\ref{prop:so-conductor-300}では重み三百に非零の欠損を与える。
+命題\ref{prop:so-conductor-288}は相殺を用いてこの上界を二百八十八に下げる。
+別に、定理\ref{thm:so-normalization}、\ref{thm:so-normalization-restriction}では
+法二の臨界像の正規化を求め、制限と正規化の順序を比較する。
 最初に可能な重み二百五十二での非零性は未決定である。
 豊富類$H_n=nO+(2n+1)F-\rho$のうち、奇素数では
 $H_{30}^2=1240$と$H_{32}^2=1492$を使い分け、二では
@@ -4007,6 +4033,20 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-hasse-sixteen}
 \input{sections/ams-cox-lines}
 \input{sections/ams-cox-fibres}
+\input{sections/ams-higgs-four-model}
+\input{sections/ams-higgs-four-directions}
+\input{sections/ams-higgs-four-fixed}
+\input{sections/ams-higgs-four-basis}
+\input{sections/ams-higgs-lift}
+\input{sections/ams-higgs-four-scalar}
+\input{sections/ams-mixed-closure}
+\input{sections/ams-mixed-downstairs}
+\input{sections/ams-mixed-relations}
+\input{sections/ams-hasse-eighteen}
+\input{sections/ams-cox-binary}
+\input{sections/ams-cox-triple}
+\input{sections/ams-cox-recognition}
+\input{sections/ams-higgs-all-forms}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -17155,8 +17195,16 @@ $B_{\mathrm{SO}}/C_{\mathrm{char}}$の非零性を推定したりはしない。
 \input{sections/ams-so-ordinary}
 \input{sections/ams-so-localized}
 \input{sections/ams-so-critical-two}
+\input{sections/ams-so-288}
+\input{sections/ams-so-normalization}
 
 \begin{thebibliography}{GHHPS}
+\bibitem[WW]{WWMixed}
+Katrin Wehrheim and Chris Woodward,
+\emph{Orientations for pseudoholomorphic quilts}.
+\url{https://arxiv.org/abs/1503.07803v7}.
+確認箇所は Proposition~2.4.3、Theorem~2.5.2、
+Proposition~4.2.6 の端ごとの分離、Theorem~4.3.1(d) の別成分の貼合せ。
 \bibitem[IU]{IshiiUeharaCox}
 Akira Ishii and Hokuto Uehara,
 \emph{Autoequivalences of derived categories on the minimal resolutions of
@@ -17598,6 +17646,9 @@ arXiv:2004.07227v3.
 \url{https://arxiv.org/abs/2004.07227}.
 確認箇所：Corollary 1.1.
 \bibitem[Stacks]{Stacks}
+空間のコホモロジーと深さには
+\url{https://stacks.math.columbia.edu/tag/0CTM}、
+\url{https://stacks.math.columbia.edu/tag/090V}を使う。
 正則局所環の一意分解性は
 \url{https://stacks.math.columbia.edu/tag/0AG0}。
 The Stacks Project Authors,
