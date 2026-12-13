@@ -1,0 +1,152 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{一つの接続から各高さ係数とその零点の余法線を読む}
+\label{subsec:ams-curvature-height}
+
+先に用いた各入力数での計算とは別に、接続を使うと、
+素数を固定して一度計算した行列を全ての高さで反復使用できる。
+高さを Witt ベクトル上の Frobenius で測ること、下の係数が
+消えたところで次の係数を de Rham 類の射影として得ること、
+この類と高さの微分との関係は
+\cite[Theorems~5.1, 5.7, Proposition~8.1, \S\S13--14]{vdGK}
+にある。以下では切断した単元群により、式\eqref{eq:ams-brauer-coordinate}と
+同じ規約で係数そのものを $p$ 曲率に結び付ける。
+偏極次数と $p$ の互いに素という仮定を置かない。
+
+$D/p$ の上で定理\ref{thm:ams-frobenius-jet}と
+系\ref{cor:ams-frobenius-curvature}の記号を使う。
+$\kappa:P\to W$ は二十一方向から十方向への全射、
+$P=\operatorname{Der}_{\mathbf F_p}(D/p)$ である。
+任意の $D/p$ 代数 $A$ に移すとき、
+$\psi$ は先に計算した $F_{\mathrm{abs}}^*P\to\operatorname{End}(V_0)$ を移す。
+特に $P\otimes A$ のベクトルは $A$ の導分でなくてよい。
+$A$ 上の形式 Brauer 群で、接ベクトルが $e$ に双対な座標を $T$ とする。
+$a_i=[T^{p^i}][p](T)$ は $a_1,\ldots,a_{i-1}$ が零のときに使う。
+
+\begin{theorem}\label{thm:ams-curvature-height}
+$w=\Phi(1\otimes f)$、$q(w,b)=1$ とし、$v_1=w$ で始める。
+各段で次の式が成り立つ。
+\begin{equation}\label{eq:ams-curvature-height}
+ \boxed{\displaystyle
+ a_i=q(e,v_i),\qquad
+ v_{i+1}=-\psi_{X_i}b,\quad
+ \kappa_{X_i}=v_i\bmod F^2\quad\text{if }a_i=0 .}
+\end{equation}
+右の二式は直前までの全係数が零となった環で用いる。
+$X_i$ と $b$ の選択はどの $a_j$ も変えない。
+各段で係数の生成するイデアルで割ってよく、被約化を要しない。
+この式とその選択の独立性は任意の係数変更で保たれる。
+さらにその段の基底での微分として
+\begin{equation}\label{eq:ams-curvature-conormal}
+                   d a_i=q(\nabla e,v_i)
+\end{equation}
+である。特に $a_i$ 自身も零にした点で、
+左辺を直前の段における余接空間で読むと、右辺は
+$\kappa$ と $v_i\bmod F^2$ の対である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{単元の障害.}
+先行係数が零なら次数 $p^i$ 未満で $[p](T)$ は零である。
+実際、残る最初の項は加法的であり、次数が $p$ の冪でなければ
+ある中間二項係数が単元となる。接ベクトルを保つ座標変更でも
+次数 $p^i$ の係数は変わらない。
+定理\ref{thm:ams-brauer-period}の証明、定理\ref{thm:ams-height-jets}の
+冒頭で用いたアフィン被覆で、パラメータ $T$ の点を表す乗法的
+二次コサイクル $\alpha(T)$ を必要な次数まで取る。
+一次項は $f\in H^2(\mathcal O)$ を表す。係数だけを $p$ 乗したものを
+$F_c\alpha$ と書く。$[p]$ は $(F_c\alpha)(T^p)$ で表されるから、
+$F_c\alpha$ の表す点は $T^m$ 未満で零、次数 $m=p^{i-1}$ の値は
+$a_i f$ である。これは形式群座標への $T\mapsto T^p$ の代入が
+対応する切断で単射であることによる。$F_c$ を $A$ 線型とはしない。
+
+定数項一の一次コチェイン $\gamma$ を
+$\delta\gamma=F_c\alpha\bmod T^m$ となるように取り、
+次数 $m$ まで任意に延ばす。単元の層は構造層で濾過され、
+全ての交叉で正次数のコホモロジーが消える。
+以下 $d_Y$ は相対微分、$\delta$ は単元については乗法的な
+\v{C}ech 微分とする。
+\[
+ h_i=[T^m]\big((F_c\alpha)/\delta\gamma\big),\qquad
+ r_i=[T^m]d_Y\log\gamma .
+\]
+$\delta h_i=0,\ d_Yh_i=-\delta r_i,\ d_Y r_i=0$ なので、
+$(h_i,r_i,0)$ は全微分 $\delta+(-1)^b d_Y$ の二次コサイクルである。
+ここで $b$ は \v{C}ech 次数である。
+$\gamma$ を $1+cT^m$ 倍すると変化は $(-\delta c,d_Yc,0)$ である。
+特に $a_i=0$ なら $h_i=0$ として、次の段へ同じ $\gamma$ を延ばせる。
+
+\paragraph{Cartier での連結.}
+この類の原始射影を $u_i$ と書く。
+$C_1$ は相対 de Rham 複体を一次で標準切断したものの像であり、
+$r_i$ が閉じているので $u_i\in C_1$ である。
+原始射影は両濾過と逆 Cartier を保ち、
+$H^2(\mathcal O)$ への像を変えない。
+従って $q(e,u_i)=a_i$ であり、最初は $\gamma=1$ として $u_1=w$ である。
+相対 Cartier を $C$ とすると、前の段を保って延長した場合、
+\[
+                 C(r_{i+1})=r_i^{(p)}
+\]
+がコチェインで成り立つ。上付き $(p)$ は Frobenius で捻った族への
+引戻しを表す。実際、有限次数まで $\gamma$ の各成分を
+$1-cT^n$ の積に分解する。これの対数微分の次数 $nj$ の項は
+$-c^{j-1}d_Yc$ で、$p\nmid j$ なら完全微分である。
+$j=pl$ なら Cartier 像は $-(c^{(p)})^{l-1}d c^{(p)}$ となる。
+この証明では係数の $p$ 乗根を取らない。
+原始射影前の $u_i$ は $h_i=0$ として $r_i$ で表されたから、
+\[
+            u_{i+1}\bmod C_0
+       =\mathsf C_1\big(1\otimes (u_i\bmod F^2)\big).
+\]
+実際、標準切断の商への射は閉一形式を完全一形式で割る射であり、
+Hodge 側でも同じ \v{C}ech 一次成分を使う。
+これは境界直線束の $d\log$ の符号とも一致する。
+両スペクトル系列の局所自由な商と Cartier の比較は
+系\ref{cor:ams-frobenius-curvature}のものを引き戻せる。
+相対 Cartier 自体は滑らかな射に対する局所座標での公式なので、
+非平坦な係数変更後でも上の計算が成り立つ。
+
+\paragraph{選択と微分.}
+同系によると $-\psi_X b$ は $\mathsf C_1(1\otimes\kappa_X)$ の持上げである。
+従って $v_i-u_i$ は $u_1,\ldots,u_{i-1}$ の張る部分に入る。
+実際、前段での差の係数を $p$ 乗して添字を一つ進め、
+さらに $C_0$ の差を許せばよい。
+これら全てと $e$ の対は零である。これで帰納的に
+式\eqref{eq:ams-curvature-height}を得る。
+全ての計算を普遍的な逐次商で行ってから $A$ に移してもよい。
+
+$w$ は水平である。$\mathsf C_1$ で移した Frobenius 引戻しの切断
+$1\otimes x$ も $C_1/C_0$ で水平である
+（\cite[\S3.1]{KatzSolutions}）。
+あるいは、座標偏導分について $\psi_X=\nabla_X^p$ は他の
+座標偏導分の接続と可換し、一般の $X$ の係数は $p$ 乗で現れる。
+$q(w,b)=1$ より $\nabla b$ は $C_1$ に値を取り、
+$\psi_X$ はこれを $C_0$ に送る。
+従って $i>1$ なら $\nabla v_i$ は $C_0$ に値を取る。
+その段で $q(e,w)=0$ だから、対を微分して
+式\eqref{eq:ams-curvature-conormal}を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:ams-curvature-height-artin}
+標識付き最小模型から定理\ref{thm:ams-frobenius-jet}の入力で $w$ を得て、
+全係数上の接続から一度だけ $p$ 曲率を計算する。
+このとき十方向の $p$ 曲率の行列、$\kappa$ の切断と対を用いれば、
+幾何点で高さと、超特異の場合には Artin 不変量を求められる。
+\end{corollary}
+\begin{proof}
+$\kappa$ の切断により局所基底の十方向だけを使い、
+線型結合の係数を $p$ 乗すればよい。
+定理\ref{thm:ams-height-jets}により最初の六係数までで高さが決まる。
+超特異なら、$v_1,\ldots,v_4$ の $W$ での像の階数に一を加える。
+実際、前段の商における余接空間は先行する微分の張る空間で割ったものであり、
+式\eqref{eq:ams-curvature-conormal}と $\kappa$ の全射性から
+定理\ref{thm:ams-height-rank}の四本の微分の階数を得る。
+\end{proof}
+
+接続行列が局所基底で既知なら、座標方向の $p$ 曲率にはその
+$p-1$ 階までの微分で足りる。
+周期的な実現では定理\ref{thm:ams-horizontal}の比較で
+Getzler 接続の行列にこの計算を適用できる。
+高い $p$ 冪ごとに接続を計算し直す必要はない。
+一方、この接続そのものを有限個の入力で与えたとは主張しない。
+また、固定した鏡の Novikov 開集合では $a_1$ が単元なので、
+後続の係数は全係数の標識付き族で計算する。

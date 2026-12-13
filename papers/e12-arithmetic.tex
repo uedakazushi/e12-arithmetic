@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.55}
+\author{}\date{2026年12月13日\quad v0.56}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -356,6 +356,9 @@ $P^0$ の計算に対し、ここでは三重対角の四段目から
 （定理\ref{thm:ams-higgs-four-basis}、\ref{thm:ams-higgs-four-scalar}）。
 この定数は零である。従って元の三入力の代表のまま、三形式まで全入力の比較ができる
 （定理\ref{thm:ams-sphere-epsilon}）。
+四形式では原始五文字の補正の類は四で消えるが、
+指定した二、三入力を保って四入力の積を省けない例がある
+（定理\ref{thm:ams-higgs-five-cyclic}、\ref{thm:ams-sphere-four-residual}）。
 定理\ref{thm:ams-higgs-all-forms}では、四入力以降に基底四形式以上の
 補正を許すと、同じ条件で全形式への移送が可能であることを示す。
 積は十二入力で打ち切れる。この移送にも $u=0$ を仮定する。
@@ -375,6 +378,14 @@ $u$ を戻すと法 $u$ で消える積の差も法 $u^2$ で位数二を持ち�
 さらに定理\ref{thm:ams-rees-two-directions}では、
 標数二の Hasse 零点で接方向を二つ選び、比較自体を法二に移しても
 $u$ の一次の項が積の対称な代表の存在を妨げることを示す。
+定理\ref{thm:ams-rees-surface-criterion}では二方向の対が単元のとき、
+法 $u^2$ で導来圏において二入力の積を保つ厳密可換模型の存在を
+$p$ 曲率で判定する。比較の濾過についての条件は不要である。
+定理\ref{thm:ams-curvature-height}では
+\cite[Theorems~5.1, 5.7, \S\S8,13]{vdGK}の Witt ベクトルによる
+高さの測定と de Rham 類への射影を踏まえ、全素数で切断単元群の式を使い、
+先行する係数が消えた環上で、次の高さ係数そのものを
+十個の $p$ 曲率行列から反復計算する。
 定理\ref{thm:ams-rees-transfer}では積自体の補正を許して
 幾何側から Rees 複体へ比較を移送する。
 また定理\ref{thm:ams-hasse-eight}では、法二で最初の Hasse 係数が零のとき、
@@ -390,6 +401,8 @@ $u$ の一次の項が積の対称な代表の存在を妨げることを示す�
 法三の第三係数には四十六入力が必要十分で、
 最小の配置は十一頂点である（定理\ref{thm:ams-hasse-fortysix}）。
 この計算から Artin 不変量三の部分を求める（系\ref{cor:ams-fortysix-artin}）。
+定理\ref{thm:ams-hasse-split}で正方形の積を調整して四定数を決め、
+定理\ref{thm:ams-hasse-second}で各素数の第二係数を十二標識で八十六入力以内に求める。
 
 混合積については\cite[(3.12)--(3.13)]{AbouzaidKraghSimple}の
 埋め込みの場合の比較を使う範囲を補題\ref{lem:ams-mixed-local}で指定する。
@@ -408,6 +421,11 @@ $u$ の一次の項が積の対称な代表の存在を妨げることを示す�
 命題\ref{prop:ams-strip-collar}で解の襟を作る。
 命題\ref{prop:ams-mixed-weighted}では二項積の符号比を決める前に
 四次和を移し、反復文字を使う五入力の式を通常の球面だけで用いる。
+さらに被覆の一意性と異なる選択での球面の比較を調べ、
+初期の一枚の違いを内部 twist で表す
+（定理\ref{thm:ams-pants-unique-cover}、\ref{thm:ams-pants-reindex}）。
+二重被覆の関手の先例\cite{KuzPantsRotation,KuzPerryPantsRotation}に対し、
+ここでは標数二を含む二次代数で反転との関係を示す。
 定理\ref{thm:ams-cox-morphisms}と定理\ref{thm:ams-cox-translated}は、
 十二標識から多重切断環の積を圏内の射の合成で実現する。
 \cite{IshiiUeharaCox,CanonacoCox}に現れるツイストの積を
@@ -430,6 +448,10 @@ $u$ の一次の項が積の対称な代表の存在を妨げることを示す�
 原始 Borcherds 形式の零点を同定する。対応の核と整単周を
 定理\ref{thm:ams-node-object}、\ref{thm:ams-node-kernel}、
 \ref{thm:ams-node-reflection}で扱う。
+A 型の同時解消には \cite{ShepherdBarronWeyl} がある。
+定理\ref{thm:ams-root-lift}、\ref{thm:ams-root-partitions}では
+\cite{LieblichOlssonTraces}の障害の trace を使い、
+直交する球面対象の同時持上げと判別因子の交叉を計算する。
 
 \paragraph{多重切断環の先行結果との関係。}
 複素数体上で $\operatorname{NS}(Y)=M$ のとき、
@@ -906,6 +928,10 @@ determinant形式の全整数での原始正規化は
 別に、定理\ref{thm:so-normalization}、\ref{thm:so-normalization-restriction}では
 法二の臨界像の正規化を求め、制限と正規化の順序を比較する。
 最初に可能な重み二百五十二での非零性は未決定である。
+一方、定理\ref{thm:so-norm-support}では判別式を逆転すると
+整数上で向き付けが二次有限エタールになることを示す。
+標数二、三の特殊不変式環の正規化と非正規部分も決める
+（定理\ref{thm:so-wild-support}、\ref{thm:so-three-slice}）。
 豊富類$H_n=nO+(2n+1)F-\rho$のうち、奇素数では
 $H_{30}^2=1240$と$H_{32}^2=1492$を使い分け、二では
 $(H_{31}+F)^2=1426=2\cdot713$を用いる。
@@ -4115,6 +4141,18 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-mixed-weighted-sign}
 \input{sections/ams-hasse-fortysix}
 \input{sections/ams-node-kernel}
+\input{sections/ams-curvature-height}
+\input{sections/ams-rees-surface-criterion}
+\input{sections/ams-higgs-five-cyclic}
+\input{sections/ams-sphere-four-residual}
+\input{sections/ams-pants-unique-cover}
+\input{sections/ams-pants-isotopy}
+\input{sections/ams-pants-reindex}
+\input{sections/ams-pants-twist}
+\input{sections/ams-pants-twist-order}
+\input{sections/ams-hasse-split}
+\input{sections/ams-hasse-second}
+\input{sections/ams-root-arrangement}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -14057,7 +14095,7 @@ $U=\alpha^2,D=-\alpha^3,I_{10}=-\alpha^5$となる。
 \end{proof}
 
 この命題は、重み二の大域的非持上げと、標数三のHasse非零領域における持上げを区別する。
-標数三のordinary部分で全不変式の基底変換が同型になることまでは主張しない。
+標数三のordinary部分での全不変式の基底変換の同型は後の定理\ref{thm:so-three-slice}で示す。
 
 \subsection{小標数のHasse非零係数領域の商}
 \label{subsec:small-ordinary-slices}
@@ -17269,8 +17307,41 @@ $B_{\mathrm{SO}}/C_{\mathrm{char}}$の非零性を推定したりはしない。
 \input{sections/ams-so-orientation}
 \input{sections/ams-so-orientation-conductors}
 \input{sections/ams-so-stabilizers}
+\input{sections/ams-so-finite-slice}
+\input{sections/ams-so-norm-support}
+\input{sections/ams-so-three-slice}
 
 \begin{thebibliography}{GHHPS}
+\bibitem[LM95]{LadaMarkl}
+T.~Lada and M.~Markl,
+\emph{Strongly homotopy Lie algebras},
+Comm. Algebra \textbf{23} (1995), 2147--2161,
+\href{https://arxiv.org/abs/hep-th/9406095}{arXiv:hep-th/9406095}.
+
+\bibitem[Kuz]{KuzPantsRotation}
+A. Kuznetsov, \emph{Calabi--Yau and fractional Calabi--Yau categories},
+\url{https://arxiv.org/abs/1509.07657v2}.
+確認箇所は Example~3.2 と Corollary~3.18。
+
+\bibitem[KP]{KuzPerryPantsRotation}
+A. Kuznetsov and A. Perry,
+\emph{Derived categories of cyclic covers and their branch divisors},
+\url{https://arxiv.org/abs/1411.1799v3}.
+確認箇所は Conventions、\S7.2 と Theorem~7.7、式 (7.3)。
+
+\bibitem[SB]{ShepherdBarronWeyl}
+N. I. Shepherd-Barron,
+\emph{Weyl group covers for Brieskorn's resolutions in all characteristics
+and the integral cohomology of $G/P$},
+\url{https://arxiv.org/abs/1711.10439v5}.
+確認箇所：Theorem~2.10.
+
+\bibitem[LO22]{LieblichOlssonTraces}
+M. Lieblich and M. Olsson,
+\emph{Deformation theory of perfect complexes and traces},
+\url{https://arxiv.org/abs/2104.12736v2}.
+確認箇所：\S1.3, Theorem~1.6(i).
+
 \bibitem[Sz02a]{SzendroiArtin}
 B. Szendr\H{o}i, \emph{Artin group actions on derived categories of threefolds},
 \url{https://arxiv.org/abs/math/0210121v2}.
@@ -17720,7 +17791,7 @@ G. van der Geer and T. Katsura,
 J. Eur. Math. Soc. 2 (2000), 259--290.
 DOI: 10.1007/s100970000021.
 \url{https://ems.press/content/serial-article-files/31479}.
-確認箇所：Theorem 5.1, Corollary 5.2, \S6 (4), Lemma 6.1, Theorem 6.2,
+確認箇所：Theorem 5.1, Corollary 5.2, \S6 (4), Lemma 6.1, Theorem 6.2, Theorem 5.7, Proposition 8.1, Proposition 13.1,
 Proposition 9.1 の証明, Corollary 9.2, Lemma 9.3(i), Corollary 11.12, \S14（偏極次数の仮定を含む）。
 \bibitem[MP]{MP}
 K. Madapusi Pera,

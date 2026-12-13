@@ -1,0 +1,127 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{標数三の特殊不変式環と非正規部分の決定}
+\label{subsec:so-three-slice}
+
+標数三では同じ方法が一般 Weierstrass 係数環の基底変換の
+例外集合を一つの既約閉集合に絞る。
+$L=\mathbf Z_{(3)},\ k=\mathbf F_3$ と置く。
+二が単元なので平方完成を行い
+\[
+        z^2=y^3+B y^2+D y+C,\qquad
+        \deg B\le2,\quad \deg D\le4,\quad C=x^7+\cdots
+\]
+とする。残る群 $\mathbf H$ は
+$x\mapsto x+r,\ y\mapsto y+p(x)$、$\deg p\le2$ である。
+十五係数の多項式環を $P$ と書けば
+$R\otimes L=P^{\mathbf H}$ で、平方完成による簡約は
+任意の $L$ 代数上で成立する。
+
+\begin{theorem}\label{thm:so-three-slice}
+$R/3R$ の正規化は $C_3=(P/3P)^{\mathbf H_k}$ であり、
+任意の元の $81$ 乗は $R/3R$ に入る。
+非正規部分は
+\[
+       B=0,\qquad D=-s^2\quad(\deg s\le2)
+\]
+で表される幾何点の像である。
+これは幾何的に既約な六次元閉集合 $Z_3$ で、
+特に標数三の Hasse 非零部分では全不変式の基底変換が成立する。
+\end{theorem}
+\begin{proof}
+$[x^i]C=0$ を $i=0,3,4,6$ について課した線型部分空間を
+$\Sigma_3'$ とする。$\mathbf H\times\Sigma_3'\to\operatorname{Spec}P$
+の標数三の原点のファイバーを、逆変換のパラメータで書く。
+$p=p_0+p_1x+p_2x^2$ とすると $(x+r)^7+p^3$ の四係数から
+\[
+             r=-p_2^3,\qquad p_0^3=p_1^3=p_2^9=0
+\]
+を得る。これは命題\ref{prop:ams-central-wild-stabilizers}の
+標数三の座標環である。作用射の Hilbert 級数の比は
+\[
+       \frac{(1-z^{42})(1-z^{24})(1-z^{18})}
+            {(1-z^{14})(1-z^8)(1-z^2)}
+\]
+だから、定理\ref{thm:so-finite-slice}と同じ帰納法で
+階数 $81$ の有限自由性を得る。
+ノルムから正規環 $C_3$ の有限性と $81$ 乗の主張も従う。
+
+幾何点の上で固定条件を調べる。$B^+=B(x+r)$ などと書くと
+\[
+        B^+=B,\qquad D^+-D=Bp,\qquad
+        C^+-C=-p^3-Bp^2-D^+p .
+\]
+$r=0,\ p\ne0$ なら $B=0,\ D=-p^2$ である。
+$r\ne0$ なら $B$ は定数である。
+$B\ne0$ とすると第二式の三次係数から $\deg D\le3$、
+さらに $(x+r)^3-x^3=r^3$ だから $\deg p\le1$ となる。
+これは第三式の六次項に反する。
+$B=0$ のときも第二式より $\deg D\le3$ であり、
+第三式の六次項から $p_2^3=-r$ となる。
+従って変換の三乗は $x$ を固定し $y$ に
+$\sum_{i=0}^2p(x+ir)=-p_2r^2\ne0$ を加える。
+よってこの場合も $D$ は多項式の平方の負である。
+
+Lie 代数の固定条件は
+$rB'=0,\ rD'=Bp,\ rC'=-Dp$ である。
+$r\ne0$ なら $B$ は定数で $\deg D\le3$ となり、
+最後の式の六次項に反する。
+$r=0,\ p\ne0$ なら $B=D=0$ であり、
+逆にこの点では非自明な微小固定元が存在する。
+従って幾何的慣性が群スキームとして自明でない条件は
+正確に定理の表示である。
+表示の像は閉である。実際、$s$ の平方を取る写像は有限である。
+これは正の次数付き環で原点のファイバーが零次元であることから従う。
+またこの不変閉集合は $\Sigma_3'$ との交わりから
+不変式スペクトルへ有限に写り、各幾何的軌道はこの表示に現れる。
+$\deg s\le2$ の三変数と $C$ の七変数から既約性と次元十を得て、
+軌道の次元四を引けば像の次元は六である。
+
+$Z_3$ の外では、標数零の慣性も自明なことと
+\cite[命題39.23.9, Tag 03BM]{Stacks}から
+定理\ref{thm:so-wild-support}と同様に基底変換が成立する。
+従って分数体は一致し、正規化の主張を得る。
+一方、$p_2$ は加法的コサイクルで、$[x^2]B$ の整数上の変化は $3p_2$ である。
+従って基底変換が成立する点では、$[x^2]B$ の還元の不変な持上げを
+局所的に引いて三で割ると $p_2$ が関数の差となる。
+これは $Z_3$ の稠密な部分で $p=s$ により $p_2\ne0$ の
+安定化群元が得られることに反する。
+よって $\operatorname{Supp}(C_3/(R/3R))=Z_3$ である。
+最後に標数三の Hasse 係数は $[x^2]B$ なので $Z_3$ 上で零である。
+\end{proof}
+
+\begin{corollary}\label{cor:so-wild-depth}
+$p=2,3$ について、それぞれ $Z_x,Z_3$ の生成点を $\xi$ とし、
+$R$ の対応する素点を $\tilde\xi$ とする。このとき
+\[
+ \dim(R/pR)_\xi=5,\quad \operatorname{depth}(R/pR)_\xi=1,\qquad
+ \dim R_{\tilde\xi}=6,\quad \operatorname{depth}R_{\tilde\xi}=2 .
+\]
+\end{corollary}
+\begin{proof}
+$R/pR$ は十一変数多項式環が有限となる部分環なので次元十一である。
+両場合とも正規化との差は $\xi$ で零でない有限長加群である。
+正規化は有限かつ普遍的同相なので、$\xi$ の上の局所環の深さは
+$(R/pR)_\xi$ 上の深さに等しく、正規性より二以上である。
+従って正規化への包含の完全列と深さの補題で深さ一を得る。
+$p$ が非零因子なので残る等式が従う。
+\end{proof}
+
+\begin{corollary}\label{cor:so-two-three-singular-locus}
+$p=2,3$ のとき、次の三集合は $\operatorname{Spec}(R/pR)$ の部分集合として一致する。
+\begin{enumerate}
+\item $\operatorname{Spec}(R/pR)$ の非正規部分。
+\item $\operatorname{Spec}(R/pR)$ の特異部分。
+\item $\operatorname{Spec}R$ の特異部分と $V(p)$ の交わり。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+非正規部分の外では定理\ref{thm:so-wild-support}および
+定理\ref{thm:so-three-slice}の証明で、慣性を取り除いた
+有限平坦同値関係の商を得た。
+従って整数上で、多項式環の開集合による有限平坦な全射が存在し、
+法 $p$ でも同様である。正則性の忠実平坦降下により両方とも正則である。
+非正規部分では当然特殊環は特異である。
+さらに各既約成分の生成点に系\ref{cor:so-wild-depth}の証明を適用すれば、
+成分の次元が五の場合も整数環の深さは二であり次元より小さい。
+従って整数環もこれらの生成点で特異であり、正則部分の開性から結論を得る。
+\end{proof}

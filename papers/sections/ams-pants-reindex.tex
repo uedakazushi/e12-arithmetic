@@ -1,0 +1,166 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{被覆の番号の移動と整数の積分trace}
+\label{subsec:ams-pants-reindex}
+
+次数付き行列因子分解の内部twist $(1)$を$\mathsf D$と書く。
+これは$\mathsf D K_j=K_{j+1}$を満たし、$\mathsf D^{42}=[2]$である。
+十二標識の完全包絡はこの自己同値で保たれる。
+実際、補題\ref{lem:ams-all-residue-twists}で全ての$K_j$が入り、
+逆に定理\ref{thm:ams-relative-perfect-window}の証明の
+$Q_{ij}$の単項式濾過により全ての$S_{ij}$がこれらから作られる。
+幾何側で使うときも相対windowと境界解消の同値を介した
+この自己同値を指す。
+
+\begin{lemma}[内部twistの符号]\label{lem:ams-pants-twist-trace}
+定理\ref{thm:ams-framed-integral-hms}の平滑開集合上で
+$\mathsf D$は$\theta_W$と$\eta_W$をともに保つ。
+\end{lemma}
+\begin{proof}
+平滑開集合上の最高形式の直線とその一意な持ち上げ
+（定理\ref{thm:boundary-smooth-left-cy}）を使うと、
+$\mathsf D$による積分traceの変化は一つの単元$u$で測れる。
+同じことは全二十一係数の普遍平滑開集合上で成り立つ。
+まずこの普遍係数で計算する。
+
+重み四十二の式を$F=z^2-Cz+B$と書く。
+$C$は重み二十一で$w,x,y$だけの式だから通常次数一の項を持たない。
+命題\ref{prop:ams-sign-window-equivalence}の分解と同様に、
+$-Cz$の二因子を$w,x,y$から取り、$c_{zz}=1$とする。
+補題\ref{lem:ams-tate-cech-sign}の周期作用素$T$と$l_i$について
+\[
+    l_z^2=-T,\qquad l_z l_i=-l_i l_z\quad(i=w,x,y),
+     \qquad h_j=T^{-1}l_zl_yl_xl_w\in H^2\operatorname{End}(K_j)
+\]
+が成り立つ。$h_j$は原始元であり、$\mathsf D h_j=h_{j+1}$である。
+ここでは通常のdgの向きで
+$b=l_z:K_{j+21}\to K_j$は次数一で、
+逆は$-T^{-1}l_z$である。
+従って$b h_{j+21} b^{-1}=-h_j$である。
+一方、二つの射$b$と$h_{j+21} b^{-1}$はいずれも奇数次であり、
+traceの巡回性から
+\[
+      -\operatorname{tr}_{K_j}(h_j)
+       =\operatorname{tr}_{K_j}(b h_{j+21} b^{-1})
+       =-\operatorname{tr}_{K_{j+21}}(h_{j+21}).
+\]
+次数零の単位とのSerre対によりこの値は単元である。
+従って$u^{21}=1$となる。
+普遍環は整数上の多項式環の局所化であり、
+その分数体は順序付けられるので$u=1$である。
+両原始類の両立性から主張を得る。
+これを正規化した係数へ引き戻す。
+この論証では三頂点を可逆化する前のGP式に対して
+$l_z$の可逆性を使っていない。
+また、特殊化した環の二十一乗根が自明であることも仮定しない。
+\end{proof}
+
+\paragraph{比較の設定.}
+定理\ref{thm:ams-monoid-hms}の比較を二回構成し、同じ複素対、
+同じ錐、同じ四直線の順序と同じ体積形式による次数を使う。
+継続$C_{21}$は\S\ref{subsec:ams-geometric-transport}のものとする。
+各回の被覆は定理\ref{thm:ams-pants-unique-cover}の
+小周回の位数を持ち、球面は命題\ref{prop:ams-pants-isotopy}の形とする。
+両端で球面の向きは同じ$S$から取り、枝の対応は定義域の点による。
+第一の一枚は別々に選んでよい。
+各回でそれを$S_0$と呼び、他の番号の相対的な次数には
+\eqref{eq:ams-pants-shift}を使う。
+最初の一枚の絶対次数は上の向きと両立させ、奇数のずれを許さない。
+ここで仮定するのは各端で比較が構成されていることであり、
+同位の途中で新たな相対部分圏の比較を構成する必要はない。
+
+\begin{theorem}[独立な初期シートと継続]\label{thm:ams-pants-reindex}
+以上の設定で、整数$r$が一意に定まり、正規化十係数は一致して、
+平滑開集合上で
+\begin{equation}\label{eq:ams-pants-reindex}
+     \Phi_2 C_{21}\simeq\mathsf D^r\Phi_1,\qquad
+     (C_{21})_*\theta_1=\theta_2,\qquad
+     \widehat\Phi_2 C_{21}\simeq\mathsf D^r\widehat\Phi_1
+\end{equation}
+となる。二つの関手の式はそれぞれ左辺に
+$\mathsf D^{-r}$を施した後、十二標識を保つ一意な二同型である。
+ここで$r$は、中央で第一の構成の最初の球面が第二の構成の
+$K_{1+r}$に対応するように取る。
+\eqref{eq:ams-pants-sheet}での初期の番号が順に$b_1,b_2$なら
+$r\equiv b_1-b_2\bmod42$である。
+最初の一枚もその次数の規格化も一致すれば$r=0$となる。
+
+積分open--closedには両端で定理\ref{thm:ams-mixed-absolute}と
+同じ規約と長さ零の座標を使う。
+二つの補正前の符号は一致し、一方を同定理の構成に取れば
+ともに$-1$となる。
+\end{theorem}
+
+\begin{proof}
+\paragraph{整数への持ち上げ.}
+中央で$K_{1+j}$に対応する対象を、整数$j$を添字として考える。
+$j$を四十二だけ動かすことは形式的な二重シフトである。
+二つの被覆は定理\ref{thm:ams-pants-unique-cover}により同じである。
+命題\ref{prop:ams-pants-isotopy}とその後の移送で、
+第一の構成の番号$j$の像は、第二の構成の番号
+$j+b_1-b_2\bmod42$の球面と、次数を除いて一致する。
+向きが同じなので残る次数の差は偶数であり、
+整数添字を四十二ずつ動かすことで吸収できる。
+特に$j=0$では一つの$r$が定まる。
+剰余類の一意性には補題\ref{lem:ams-pants-offset}を使い、
+同じ剰余類内では自己射が次数零と二だけにあるので
+非自明なシフトと同型にならないことを使う。
+
+この対応は全ての$j$で$j\mapsto j+r$となる。
+実際、連続する整数添字間の入力順の射のコホモロジーは、
+$w$の一文字の次数一に一つだけある。
+これは命題\ref{prop:ams-sign-window-equivalence}の証明の
+$d=1$に対する式から、整数添字が四十二の倍数をまたぐときも成り立つ。
+終点の添字だけをさらに四十二の非零倍だけ動かせば、
+この唯一の次数が変わる。
+従って継続による次数の保存から順に同じ$r$を得る。
+共通の最初の一枚での規格化を使えば、
+命題\ref{prop:ams-pants-isotopy}直後の一点での比較により$r=0$である。
+
+\paragraph{相対比較への適用.}
+第二の構成のBからAへの部分圏比較において、
+始域の全内部twistの添字をあらかじめ$r$だけ動かす。
+これは局所化前の$A^+$上でも定義された次数付き行列因子分解の
+厳密な自己同値であり、正のbounding cochainの取り方を変えない。
+特に中央の$P_j$から$P_{j+r}$への置換では
+行列の成分、演算、周期作用素はそのままである。
+この付け替えで四十二の中央の条件が満たされた。
+
+そこで定理\ref{thm:ams-independent-comparisons}と
+定理\ref{thm:ams-full-lift-continuation}の証明を適用する。
+実際、補題\ref{lem:ams-lift-bc-rigidity}の持ち上げは
+付け替えた番号で行え、座標と多項式の倍率の変更は全て内部twistと可換である。
+従って平滑開集合で比較する関手は
+$\mathsf D^{-r}\Phi_2 C_{21}\Phi_1^{-1}$となる。
+中央の四次積による反転の排除には、付け替えた後の
+$P_1,\ldots,P_{43}$を用いればよい。
+以上で十係数の一致と\eqref{eq:ams-pants-reindex}の第一式を得る。
+$\mathsf D$自体が十二標識を保つことは使っていない。
+
+\paragraph{traceと補正.}
+第二の比較を$\mathsf D^{-r}\Phi_2$と読み替えると、
+補題\ref{lem:ams-pants-twist-trace}により$\theta_W$への倍率は変わらない。
+従って系\ref{cor:ams-trace-cocycle}の二つの符号の可能性と
+系\ref{cor:ams-central-trace-test}の検査が、対応する二つの
+第一対象に対して適用できる。
+後者で用いる次数二の自由階数一の加群も、
+内部twistで添字を動かした同じ加群である。
+中央での移送は、同位による次数零の同型、二重化、領域拡大、
+局所Moser埋込みからなる。
+補題\ref{lem:ams-central-cap}により各段階で積分traceは保たれる。
+従って二つの可能性のうち正の符号を得る。
+
+十係数と周期の一致、第一式及び第二式から
+式\eqref{eq:ams-central-absolute-test}の$s=\nu\tau$は共通となる。
+楕円反転は次数付き座標変換だから内部twistと可換であり、
+第三式と最後の主張が従う。
+ここでも中央への還元は局所化前の自由加群上でだけ行った。
+\end{proof}
+
+同じ規約で三回構成すれば、対応する整数は
+$r_{31}=r_{32}+r_{21}$となる。これは中央の対応と一意性による。
+従って内部twistを戻した後の三重交叉での整合性も
+定理\ref{thm:ams-full-lift-continuation}と同じである。
+この結果は標識を変え得る最初の一枚の選択と
+積分traceの符号を区別する。
+正次数でのopen--closed鎖写像そのものの自然性や、
+任意のfiltered自己同値による符号の保存を主張していない。

@@ -1,0 +1,71 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{内部twistを与える十二の正のツイストの順序}
+\label{subsec:ams-pants-twist-order}
+
+前節の実現上の等式には、関手のレベルでの理由がある。
+\cite[Theorem~4.2]{CanonacoCox}の例外列による分解に対応するが、
+ここでは境界の特異圏全体の生成性を用いず、必要な充満部分だけで証明する。
+
+\begin{theorem}[逆の順序での正のツイスト]\label{thm:ams-pants-twist-order}
+全二十一係数の族で、十二標識の完全包絡上に自然な同型
+\[
+ \mathsf D\simeq T_{S_{62}}\circ\cdots\circ T_{S_{12}}\circ
+                    T_{S_{61}}\circ\cdots\circ T_{S_{11}}
+\]
+がある。各因子は評価の余ファイバーであり、逆ツイストではない。
+恒等からの射の合成は内部twistへの$w$倍に対応する。
+従って命題\ref{prop:ams-pants-cox}の混合複体での等式と
+原始射影の公式は内部の特異点を許す全係数に延びる。
+\end{theorem}
+\begin{proof}
+まず普遍環上で補題\ref{lem:marked-twelve-hom-all-bases}の
+$R_0=R/(w)$に対する随伴$i_*\dashv i^!$を使う。
+$E_a$を境界の三因子の対象、$A_a=i_*E_a$を$S_{ij}$とし、
+$a=1,\ldots,12$の順は上式で左から右に取る。
+$\mathcal E$を$E_a$の生成する完全包絡とする。
+この列は$\mathcal E$で例外列であり、$b<a$に対して
+\[
+ \mathrm R\operatorname{Hom}(E_b,E_a)\longrightarrow
+ \mathrm R\operatorname{Hom}(A_b,A_a)
+\]
+は同型である。実際、同補題で次数零は矩形の道であり、
+右辺の次数二は逆向きの道の双対なので消える。
+
+十二標識の完全包絡の$X$に対し$V=i^!X$は$\mathcal E$に入る。
+生成元で確認すればよく、同補題のPostnikov三角の両端は
+$E_a$と$E_a(1)[-1]$である。
+後者も補題\ref{lem:ams-all-residue-twists}の三因子の計算と
+$Q_{ij}(1)$の単項式濾過で$\mathcal E$に入る。
+余単位$f:i_*V\to X$には自然な三角
+\[
+                    i_*V\xrightarrow{f}X\xrightarrow{w}X(1)
+\]
+が付く。これは$R(-1)\xrightarrow{w}R\to R_0$に
+$\mathrm R\operatorname{Hom}_R(-,X)$を施したものである。
+
+$a=12,11,\ldots,1$の順に次の操作を行う。
+現在の$f:i_*V\to X$について、$b\le a$で
+\[
+ \mathrm R\operatorname{Hom}(E_b,V)\longrightarrow
+ \mathrm R\operatorname{Hom}(A_b,X)
+\]
+が同型であるとする。最初は随伴による。
+$b=a$での共通のperfect加群を$H$とする。
+$V$を$E_a\otimes H\to V$の余ファイバーに、
+$X$を$A_a\otimes H\to X$の余ファイバーに取り替える。
+両評価の比較は左端で恒等だから、誘導される新しい$f$の余ファイバーは
+元のものと自然に同型である。
+$b<a$では、上の二対象の射の同型を$H$とテンソルし、
+評価三角を比較すれば帰納仮定が保たれる。
+また新しい$V$への$E_a$からの射は例外性で消え、
+既に消した$E_b$、$b>a$からの射も半直交性で零のままである。
+
+最後の$V$は$\mathcal E$に属し全生成元からの射が零だから零である。
+従って最後の$X$自身が最初の$f$の余ファイバーであり、
+途中の$X$の間の射の合成が最初の三角の第二射になる。
+以上は増強で評価と余ファイバーの自然変換を用いる構成で、
+関手の双加群の同型として基底変更できる。
+混合複体では各評価の余ファイバーが
+命題\ref{prop:ams-cox-cyclotomic}の自乗一の反射を与えるので、
+順序を逆にした積は$\mathsf W_*^{-1}$である。
+\end{proof}

@@ -1,0 +1,112 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{向きのノルムと SO の欠損次元}
+\label{subsec:so-norm-support}
+
+非正規部分の最大成分でも、重み $252$ の平方根が持ち上がる開集合がある。
+ここでは特殊不変式全体の持上げとは異なる、向き付け被覆の性質を使う。
+
+\begin{theorem}\label{thm:so-norm-support}
+定理\ref{thm:so-four-zero}の SO の導手 $\mathfrak c$ に対し
+\[
+ \bar F\in\sqrt{\mathfrak c},\qquad
+ V(\mathfrak c)\subset (Z_0\cup Z_x\cup Z_y)\cap V(\bar F),\qquad
+ \dim V(\mathfrak c)\le5
+\]
+である。特に整数上で
+\[
+          B_{\mathrm{SO}}[1/F]\ \text{は}\ R[1/F]\ \text{上の
+          二次有限エタール代数}
+\]
+であり、反転はこれを定数群 $\mathbf Z/2$ の torsor とする。
+さらに係数空間の平滑判定開集合への引戻しは
+定理\ref{thm:so-orientation-normalization}の $D$ の制限である。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:so-orientation-normalization}の $D$ を使い
+$\Sigma_D=\Sigma\times_X\operatorname{Spec}(D\otimes L)$ を取る。
+$\mathbf G_L$ が $D\otimes L$ に作用するので、
+この空間でも始点を基底変更して階数 $512$ の群oidを得る。
+その不変式環は忠実平坦降下と同定理から
+$B_{\mathrm{SO}}\otimes L$ である。
+実際、作用射を基底変更したときに向きの座標も逆変換で戻すと
+$\mathbf G_L\times\Sigma_D$ が得られる。
+
+$\Sigma$ の自由な十一座標を $z_1,\ldots,z_{11}$ とする。
+新しい変数 $T_0,\ldots,T_{11}$ を固定し、上の群oidについて
+\[
+       P(T)=\operatorname{Norm}_{s}
+       \left(t^*\left(\theta+T_0+\sum_{i=1}^{11}T_i z_i\right)\right)
+       \in(B_{\mathrm{SO}}\otimes L)[T]
+\]
+を考える。ノルムの不変性は定理\ref{thm:so-finite-slice}と同じである。
+反転を $\iota$ と書く。$P$ の各係数は
+$(a+b\tau)/2$ の形であり、$\bar b\in\mathfrak c$、
+$P+\iota P$ の対応する係数は $a$、$\bar a=\bar b g$ である。
+
+$\bar F\ne0$ の幾何点を $\Sigma_D$ 上に持ち上げ、始点に固定する。
+終点を $\Sigma$ に射影した点を $y$ とすると、
+その上の $\theta$ の値 $\theta_y$ は $y$ だけで決まる。
+実際、同じ $y$ に至る二射の差は幾何的安定化群元であり、
+定理\ref{thm:so-stabilizer-vanishing}より向きを変えない。
+ノルムをこの点に制限すると、法二で
+\[
+        P(T)=\prod_y
+            \left(\theta_y+T_0+\sum_i T_i z_i(y)\right)^{m_y}
+\]
+である。正整数 $m_y$ はその終点に至る射の局所環の長さの和である。
+これは有限次元局所代数上の掛け算の行列式を剰余体で計算した式で、
+射の被約性は不要である。
+$\iota P$ では各 $\theta_y$ が $\theta_y+g$ に変わる。
+異なる $y$ は十一座標で区別でき、$g$ は非零なので、
+この二つのモニック多項式は共通の一次因子を持たない。
+従って $\bar b$ の少なくとも一つはその点で非零である。
+これで $\bar F\in\sqrt{\mathfrak c}$ が従う。
+この議論では $P$ の係数から取った有限個の $\bar b$ だけで
+$D(\bar F)$ を覆っている。
+$T_0,T_i$ にそれぞれ重み $252,252-\deg z_i$ を与えると
+ノルムは重み $512\cdot252$ なので、非零な $\bar b$ の重みは
+$511\cdot252$ 以下である。
+
+$g\in C_2^{\mathrm{ev}}$ なので定理\ref{thm:so-wild-support}より
+$V(\mathfrak c)$ は三つの閉集合の和に含まれる。
+最大次元の $Z_x$ は既約で、定理\ref{thm:so-stabilizer-vanishing}の
+平行移動の例は $g=1$ を与えるから $Z_x$ は $V(\bar F)$ に含まれない。
+従って次元は五以下である。
+
+二の逆転後の主張は $\tau^2=F$ から従う。
+二の上で $F$ が可逆な点の近くでは上の $b$ を一つ可逆として
+$\xi=(a/b+\tau)/2$ を取れる。
+このとき $1,\xi$ は $B_{\mathrm{SO}}$ の局所基底である。
+実際、任意の $(a'+b'\tau)/2$ から $b'\xi$ を引けば
+反転不変である。$\xi$ の二次関係の判別式は $F$ で、
+$\xi-\iota\xi=\tau$ が単元なので torsor の主張が従う。
+$A[1/F]$ 上では $D[1/F]$ も $\theta-\iota\theta=\tau$ により
+同じ群の torsor である。
+$B_{\mathrm{SO}}=D^{\mathbf G}$ から得られる二つの torsor 間の射は
+同変なので同型である。
+\end{proof}
+
+\begin{corollary}\label{cor:so-asymptotic-defect}
+重みを $n$ として
+$d_n=\dim_{\mathbf F_2}((B_{\mathrm{SO}})_n/(C_{\mathrm{char}})_n)$ と置く。
+このとき
+\[
+ 0\le \operatorname{rank}_{\mathbf Z}R_{n-252}-d_n
+       =\dim_{\mathbf F_2}(\bar R/\mathfrak c)_{n-252}
+       =O(n^4).
+\]
+特に偶数重みで上界に対する相対誤差は $O(n^{-6})$ である。
+\end{corollary}
+\begin{proof}
+等号は定理\ref{thm:so-four-zero}による。
+$\bar R/\mathfrak c$ は有限生成の正次数付き環で次元は五以下である。
+従って斉次 Noether 正規化で五変数以下の多項式環上の有限加群となり、
+その斉次部分の次元は $O(n^4)$ である。
+一方 $R$ の十一個の有理生成元の重みを二で割った値の最大公約数は一である。
+従って重みを半分にした Hilbert 級数の位数十一の極は一にしかなく、
+偶数重みの上界は正の定数倍の $n^{10}$ に漸近する。
+\end{proof}
+
+以上は各重みでの欠損の上界との差を評価するものである。
+$\mathfrak c$ が単位イデアルであるか、すなわち
+$g$ 自身が重み $252$ で持ち上がるかは、この評価からは決まらない。

@@ -1,0 +1,226 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{二方向での厳密可換化の必要十分条件と高さ二の判定}
+\label{subsec:ams-rees-surface-criterion}
+
+標数二で $a=0$ とし、\S\ref{subsec:ams-rees-two-directions}の
+二変数の基底を用いる。すなわち完全体 $k$ 上の
+アフィン平面の主開集合又は $k[s,t]/(s^2,t^2)$ のスペクトルから
+$\operatorname{Spec}(D'/2)$ へ写す。基底環を $A$ とし、
+$X=\partial_s,\ Y=\partial_t$ に対し
+\[
+ x=\kappa_X,\qquad y=\kappa_Y,\qquad g=q(x,y)\in A^\times
+\]
+とする。微分形式も実際に引き戻す。
+$e\in C_1=w^\perp$ なので
+\[
+     \psi_X e=\lambda_X w,\qquad
+     \psi_Y e=\lambda_Y w,\qquad
+     \mathfrak l=(\lambda_X,\lambda_Y)\subset A .
+\]
+ここでは $\lambda_X,\lambda_Y$ の消滅を仮定しない。
+
+$N\ge1$ に対して
+$\mathcal R_N=(\Omega^\bullet_{A/k}[u]/u^N,u\,d)$ とする。
+$\mathcal R_\infty$ は冪級数を使う場合を表す。
+基底一形式の次数は $-1$、$u$ の次数は $2$ である。
+$\mathcal A_N$ は同じ基底での定理\ref{thm:ams-absolute-rees}の
+絶対形式の \v{C}ech 代数とする。
+平方零の二方向でも相対余接列は局所分裂する。
+実際、平滑族のエタール座標で基底の微分形式に相対座標の微分を加えればよい。
+従って同定理の比較 $I$ はこのときも基底形式の随伴次数で擬同型である。
+相対化した複体は各有限商で有界平坦、コホモロジーは基底上射影的であり、
+完備の場合も次数を固定すれば $u$ の指数は有界である。
+
+\begin{theorem}\label{thm:ams-rees-surface-criterion}
+次の二条件は同値である。
+\begin{enumerate}
+\item $\mathcal A_2$ と単位及び積を保って
+$\mathrm D(\mathcal R_2)$ で同型な、厳密に結合的かつ次数付き可換な
+微分次数付き代数が Zariski 局所で存在する。
+\item $\mathfrak l=A$ である。
+\end{enumerate}
+ここで積は定理\ref{thm:ams-higgs-commutativity}と同じく
+導来テンソル積からの射とする。$\mathfrak l$ が真のイデアルなら、
+その零点の近傍では全ての $2\le N\le\infty$ で
+$\mathrm D(\mathcal R_N)$ における同様の可換化は不可能である。
+比較に基底形式の随伴次数での擬同型性は課さない。
+\end{theorem}
+
+\begin{lemma}\label{lem:ams-rees-semifree}
+上の基底で共通模型 $H_N$ とその有限テンソル冪、通常の対称冪は
+局所的に $\mathcal R_N$ 上有限半自由である。
+\end{lemma}
+\begin{proof}
+$V_0$ で
+\[
+ \xi=\nabla_X e,\quad \zeta=\nabla_Y e,\quad
+ v=\nabla_X\nabla_Y e=\nabla_Y\nabla_X e
+\]
+と置く。$q(e,v)=g$ であり、$w_1=w\bmod F^2$ は
+$x,y$ と直交して直和因子を張る。後者は
+式\eqref{eq:ams-rees-normal}による。
+従って $w,v,\xi,\zeta,e$ はこの順に並べて階数五の直和因子 $U$ を張る。
+五つの Hodge 段数は $1,0,1,1,2$ であり、
+各段に像を取ったものも基底の一部になる。
+$w$ は水平で、$e,\xi,\zeta,v$ は全て $C_1$ に入る。
+可換な接続作用素と $X^2=Y^2=0$ により
+\[
+ \nabla_X v=\psi_X\zeta\in C_0,\qquad
+ \nabla_Y v=\psi_Y\xi\in C_0,\qquad
+ \nabla_X\xi=\lambda_X w,\qquad
+ \nabla_Y\zeta=\lambda_Y w .
+\]
+従って $U$ の各文字の微分は前の文字だけを使う。
+
+$C_1/U$ には局所的な水平基底がある。
+実際、$C_1/C_0$ には逆 Cartier による水平基底があり、
+その像の中から基底を取れる。$V_0/C_1$ でも同じである。
+まず前者、次に後者の基底を持ち上げ、どちらも $v$ の倍数を引いて
+$F^1$ に置く。これで新しい七文字は全て段数一となる。
+ここでも微分には前の文字しか現れない。
+相対次数零と四、及び $M$ にはもともと水平な基底がある。
+段数 $i$ の生成元から段数 $j$ への接続係数に
+$u^{1+j-i}$ を付けると Rees 微分になる。
+横断性から負冪は現れず、上記の順序は保たれるので有限半自由である。
+有限テンソル冪と対称冪の生成元には、文字の番号の和を使う。
+微分はこの和を真に下げる。基底環の微分を零とみなす必要はない。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:ams-rees-surface-criterion}の証明]
+\paragraph{必要性.}
+$\mathfrak l$ の零点で局所化する。
+この操作は閉じた元である平方を逆転して行えるので、擬同型を保つ。
+前補題の半自由模型を使い、定理\ref{thm:ams-higgs-commutativity}の
+対称三乗の論法を適用する。すなわち、可換模型 $C$ があれば
+$H_N\to C$ を鎖写像で表し、三つの入力の像を掛け、
+$\operatorname{Sym}^3 H_N$ から $H_N$ への射として鎖上に戻せる。
+$H_N^{\otimes 3}$ へ引き戻した結果は、二回の積の合成を表す鎖写像に
+鎖ホモトピックである。実際、随伴次数に関して構成した積と
+幾何側の積の比較ホモトピーは、今は半自由な入力上での導来射の等式にもなる。
+ここで $C$ のテンソル冪について平坦性を要求しない。
+こうして得た代表とホモトピーだけを法 $u^2$ に移し、
+原始入力と最高次出力の重み零の部分を取れば、
+系\ref{cor:ams-rees-no-commutative}の末尾と同じく
+定理\ref{thm:ams-rees-two-directions}に反する。
+局所環での評価にも同定理の計算はそのまま通用する。
+$C$ 自体の通常の還元を導来還元と同定する操作はない。
+
+\paragraph{交代三乗での表示.}
+以下 $N=2$ とし、$K$ は補題\ref{lem:ams-rees-anti}の
+第二の複体をこの基底に移したものとする。
+$\operatorname{Alt}$ をその交代三重テンソル部分とする。
+標数二であっても、外積を全置換和によってテンソルに埋め込む。
+$\tau$ は最初の二文字の交換である。
+各次数で
+\[
+                   (1+\tau)K^r=\operatorname{Alt}^r
+\]
+である。実際、異なる三文字の二つの巡回和のうち片方に
+$1+\tau$ を作用させればよい。
+同じ文字を含む巡回和は交換で固定される。
+この議論は段数による商でも成り立つ。
+従って巡回代表 $E$ を対称に変える条件は
+$(1+\tau)E$ が $\operatorname{Alt}$ で境界であることである。
+
+定理\ref{thm:ams-rees-two-directions}の証明の最初で取った
+$E,z,y'$ を使う。法二で $E_0=z_0=y'_0=0$、
+$y'=[e,e,w]$ である。添字は $u$ 次数で、角括弧は三巡回和を表す。
+前補題の $\xi,\zeta$ を使い $z^*(i)=[e,\nabla_i e,w]$ と置くと、
+\[
+ (1+\tau)z^*=\nabla y',\qquad
+ (\nabla z^*)(X,Y)=\xi\wedge\zeta\wedge w .
+\]
+後式は $w$ が水平で接続が平坦なことから従う。
+次の計算で、$\operatorname{Alt}$ の二次コホモロジーにおいて
+\begin{equation}\label{eq:ams-alt-surface}
+             [(1+\tau)E]=[(\xi\wedge\zeta\wedge w)\,ds\,dt]
+\end{equation}
+を得る。
+
+実際、$z-z^*$ は対称で、残る段数四の成分は
+$[e,H_i]+c_i[e,e,f]$ と書ける。
+ここで $H_i$ は $W$ 上の対称二重テンソルである。
+その微分は交代的である。
+$W$ の文字を二回繰り返し、残りの一文字も $W$ として評価すると
+\[
+              x\,H_Y(r,r)+y\,H_X(r,r)=0\qquad (r\in W)
+\]
+となる。よって $H_X,H_Y$ は交代的で、最初の項は既に
+$\operatorname{Alt}^1$ に属する。
+$c_i[e,e,f]$ の微分については、段数を一下げる $N_x,N_y$ しか効かない。
+$N_x[e,e,f]=e\wedge x\wedge f$ は
+$N_x(e\wedge x\wedge y/g)$ に等しく、$y$ についても同じである。
+従ってこの寄与も交代的な原像を持ち、
+式\eqref{eq:ams-alt-surface}を得た。
+
+\paragraph{十分性.}
+$q(w,n)=1$ となる $n\in F^1$ を取り、$B=e\wedge w\wedge n$ とする。
+$B$ は段数四以上なので $\nabla_X B$ は段数三以上である。
+一次の交代テンソル $(\nabla_X B)\,dt$ の微分の係数は
+\[
+ \nabla_X^2 B=e\wedge w\wedge\psi_X n
+        \equiv \lambda_X e\wedge w\wedge f\pmod {F^4}.
+\]
+ここで $\psi_X$ は外積上に導分として作用し、
+$q(e,\psi_X n)=q(\psi_X e,n)=\lambda_X$ を使った。
+左辺で $B$ を任意の $cB$ に置き換えても右辺は $c$ 倍になる。
+これは $cB$ に二度微分を施し、$X^2 c=0$ を用いた結論である。
+同じ計算は $Y$ と $ds$ でも成り立つ。
+他方、段数四の $e\wedge\zeta\wedge w$ を $X$ で微分すると、
+法 $F^4$ で
+\[
+        \xi\wedge\zeta\wedge w +g\,e\wedge f\wedge w
+\]
+となる。この境界にも任意の係数を付けられる。
+二形式で法 $F^4$ は法 $u^2$ である。
+従って $\mathfrak l=A$ なら
+式\eqref{eq:ams-alt-surface}の右辺は消える。
+これはコホモロジーが $A$ 加群だと仮定した議論ではない。
+
+以上で $E$ と同じ類の対称な三重テンソル $S$ が得られる。
+これを対で二入力の積に戻し、原始部分以外を零とし、通常の積に加える。
+$S$ は二形式係数なので閉じており、二度の挿入は零である。
+結合律の一次項は原始三文字では巡回性、ほかでは単位と直交性から従う。
+従って厳密に可換かつ結合的な模型になっている。
+定理\ref{thm:ams-absolute-cup}と上のホモトピー、前補題により
+$I$ は導来圏で単位と積を保つ。これで十分性も従う。
+\end{proof}
+
+\begin{corollary}\label{cor:ams-rees-surface-height}
+$\operatorname{Spec}(D'/2)$ の全ての幾何的点で、
+相互対が非零の二方向に対し、法 $u^2$ で厳密可換化ができる例と
+できない例の両方がある。
+正確には、接空間に一つの真の超平面があり、
+その中の二平面が可換化できないものである。
+この超平面が $W$ における接像の根基方向の逆像を含むことと、
+高さが三以上であることは同値である。
+\end{corollary}
+\begin{proof}
+$\psi_X e=\lambda_X w$ をこの点の Hasse 零因子の全接方向に拡張する。
+絶対 Frobenius に関する半線型性から、その核は高々一つの線型条件である。
+$\kappa$ による接像は式\eqref{eq:ams-rees-normal}と全係数での全射性により
+$w_1^\perp\subset W$ である。
+$\lambda_X=q(e,-\psi_X b)$ は $\kappa_X$ のみで決まる。
+特に $\kappa_X=w_1$ のとき、定理\ref{thm:ams-curvature-height}で
+\[
+                              \lambda_X=a_2 .
+\]
+対は交代的なので $w_1$ はこの接像の根基を張る。
+
+仮にこの接像全体で $\lambda$ が零とする。
+すると $C_1/C_0$ の完全対において $e\bmod C_0$ は、
+逆 Cartier で移した $F_{\mathrm{abs}}^*(w_1^\perp)$ の全てと直交する。
+よって $\mathsf C_1(1\otimes w_1)$ の倍数である。
+$w_1\ne0$ だから $e\bmod C_0$ も零でない。
+従って式\eqref{eq:ams-curvature-height}で $v_2$ は $w,e$ の張る空間に入り、
+以後の全ての $v_i$ もそこに入る。全係数 $a_i$ が零となり、
+定理\ref{thm:ams-height-two}に反する。
+よって核は真の超平面である。
+その像では対の階数は六以上であり、超平面の外にも根基に属さない元がある。
+各々で相互対が非零の二方向を選び、系\ref{cor:ams-rees-surface}と同様に
+平面の近傍又は二方向の平方零変形を取れば結論を得る。
+\end{proof}
+
+この判定が扱うのは二入力の射を保つ導来同型である。
+可換化可能な側で元の積のまま比較できること、
+あるいは $N\ge3$ で高次の整合性まで保つ可換化ができることは結論に含めない。

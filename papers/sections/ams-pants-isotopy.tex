@@ -1,0 +1,133 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{正の横断性を持つ球面の完全同位と最初の一枚}
+\label{subsec:ams-pants-isotopy}
+
+$B$と$U$を前節のものとし、四直線は分岐指数で順序付ける。
+\cite[\S2.2, Lemmas~2.4, 2.5, Definition~2.5]{SheridanPants}
+では実射影平面のWeinstein近傍で、二重被覆の上の
+$\epsilon\,df$のグラフを使う。ここでは同変な近傍も
+特定のMorse関数も固定しない。
+\[
+ S=\{x\in\mathbb R^4:\textstyle\sum_i x_i=0,\ \sum_i x_i^2=1\},
+ \qquad R_i=\{x\in S:x_i=0\}
+\]
+とし、$S$には丸い計量を入れる。
+Weinstein近傍$\kappa$は零切断で与えられた実射影平面の包含であり、
+余接方向の符号は同文献の$J\nabla f$とする。
+$f:S\to\mathbb R$には
+\begin{equation}\label{eq:ams-pants-positive}
+                     (\nabla f)_i>0\quad\text{on }R_i
+\end{equation}
+だけを課す。
+対応するはめ込みを$Y_{\kappa,f,\epsilon}$と書く。
+$\epsilon>0$は各データについて十分小さく取る。
+
+\begin{proposition}[臨界点の分岐を許す持ち上げ]\label{prop:ams-pants-isotopy}
+上の全てのはめ込みには、
+\eqref{eq:ams-pants-root}を用いた一枚の指定がある。
+その四十二個の持ち上げはそれぞれ埋め込まれ、
+この指定で同じ番号のものは、$\kappa,f,\epsilon$を変えても
+完全Lagrangian同位で移る。
+同位には$\phi^*d(-d^cH_B)$とその正の定数倍を用いる。
+中間のはめ込みの自己交点の横断性は不要である。
+\end{proposition}
+\begin{proof}
+$x\in S$における像の斉次代表$Z(x)$を
+$\sum_i x_i Z_i(x)=1$で規格化する。
+$Z(x)=x+O(\epsilon)$であり、
+\[
+          \operatorname{Im}Z(x)
+                 =c\epsilon\,\nabla f(x)+O(\epsilon^2),\qquad c>0 .
+\]
+実際、零切断で余接方向の像を実接平面で割った類は、
+水平方向とのシンプレクティック対で決まる。
+従って正則な微分を持つ標準の近傍で求めればよく、
+計量の共通の倍率だけが残る。零切断上の実のずれは一次の虚部を変えない。
+\eqref{eq:ams-pants-positive}により、$|x_i|$が十分小さい範囲では
+$\operatorname{Im}Z_i>0$であり、残りでは実部に$x_i$の符号がある。
+従って全ての座標が零と負の虚半軸を避ける。
+これらの評価はデータのコンパクトな滑らかな族について一様である。
+
+偏角を$(-\pi/2,3\pi/2)$に取る対数を使い、
+\begin{equation}\label{eq:ams-pants-sheet}
+ T(x)=\exp\left(\frac1{42}\sum_i Q_i\log Z_i(x)\right),
+ \qquad t_j(x)=\exp(2\pi\mathrm i j/42)\,T(x)/Z_w(x)
+\end{equation}
+で持ち上げを指定する。被覆の座標$t$は\eqref{eq:ams-pants-root}である。
+はめ込みの異なる二点の像が等しければ、余接射影によりそれらは$x,-x$である。
+そのとき規格化から$Z(-x)=-Z(x)$となる。
+各座標の偏角差は$\pi$又は$-\pi$である。
+後者の添字集合を$K$とすると
+\[
+            \frac{t_j(-x)}{t_j(x)}
+                 =\exp\left(-\frac{2\pi\mathrm i}{42}
+                                      \sum_{i\in K}Q_i\right).
+\]
+各$x$は一様に零から離れた正座標と負座標を少なくとも一つずつ持つ。
+これは最大座標と最小座標がコンパクトな$S$上で
+順に正と負であることによる。
+これらの座標の偏角差は順に$\pi,-\pi$だから、
+$K$は非空真部分集合である。
+ゆえに$0<\sum_{i\in K}Q_i<42$であり、上の比は一ではない。
+各持ち上げは単射なはめ込みで、定義域のコンパクト性から埋め込みである。
+この証明では\cite[Lemma~3.7]{SSgp}の標準の横断的な自己交点の計算を
+非横断な場合にも使える形にした。
+
+二つの関数は線型補間できる。
+二つのWeinstein近傍の座標変換を$\psi$、
+余接膨張を$r_a(q,p)=(q,ap)$とすれば、
+$r_a^{-1}\psi r_a$は$a>0$でシンプレクティックであり、
+$a=0$で恒等に滑らかに延びる。
+実際、$\psi$が零切断を各点で固定するので
+余接成分は$p+O(|p|^2)$である。
+近傍を一様に小さくすれば同じ領域にこの族を取れる。
+そこでまず両端の$\epsilon$を必要なだけ縮め、
+共通の小さい値で両補間を行う。各端での縮小には
+そのデータだけに関する上の評価で十分である。
+グラフはLagrangianであり、被覆上では
+$H^1(S;\mathbb R)=0$だから各時刻で完全である。
+従って\eqref{eq:ams-pants-sheet}が求める同位を与える。
+\end{proof}
+
+\paragraph{標準領域と次数.}
+補題\ref{lem:ams-pants-domain}で上記のコンパクトな族全体を
+一つの標準領域に入れる。そこでの同位は
+補題\ref{lem:ams-central-geometric-transport}により
+各球面ごとのHamiltonian同位であり、中央では同型を与える。
+端点でその球面を既にLagrangianにしている別の許容ポテンシャルがあれば、
+標準領域のポテンシャルと線型補間する間は球面を固定できる。
+同補題の道の独立性から、同じ錐内の任意の
+\S\ref{subsec:ams-geometric-transport}の継続で同じ対応が得られる。
+
+向きは$S$の一つの向きを使い、スピン構造はその一意なものとする。
+第一の球面の次数の基準値は、全座標が非零の一点$x_*$で
+$\epsilon\to0$とした接平面を使って固定できる。
+実際、\eqref{eq:ams-pants-sheet}の極限はそこで
+$\kappa,f$によらず、接平面も実射影平面の持ち上げに収束する。
+正則体積形式の偏角の持ち上げをこの極限で一つ定めると、
+小さい$\epsilon$に対して近い持ち上げが一意に取れ、
+$S$の単連結性により球面全体に延びる。
+同位中もこの一点で同じ判定ができる。
+従ってこの規格化でループによる次数のずれはない。
+他の番号には\eqref{eq:ams-pants-shift}を用いる。
+
+\begin{lemma}[初期の一枚を取り替える障害]\label{lem:ams-pants-offset}
+$\Z/42$の異なる二つの番号の球面は、任意の次数の移動を許しても
+中央の圏で同型ではない。とくに同じ標準領域で
+これらを移す完全Lagrangian同位はない。
+\end{lemma}
+\begin{proof}
+前命題で\cite[Definition~2.5]{SheridanPants}の標準の球面に戻す。
+命題\ref{prop:ams-pants-lift}により、異なる二枚の間の全ての次数の射は
+下で非空真部分集合の重みを持つ。
+この二枚の間を往復した積には単位の成分がない。
+実際、重みが零に戻るには二つの部分集合は相補的であり、
+そのとき下での分数次数は二なので最高次しか出ない。
+この議論は重みの移動量が二十一で、
+両方向に一文字と三文字の二つの可能性がある場合も含む。
+従ってシフトにより次数を変えても逆射を持たない。
+完全同位があれば、向きと次数を移送して
+補題\ref{lem:ams-central-geometric-transport}の同型を得てしまう。
+終点のスピン構造は一意であり、移した次数と既指定の次数の差は
+整数のシフトである。これで矛盾を得る。
+\end{proof}

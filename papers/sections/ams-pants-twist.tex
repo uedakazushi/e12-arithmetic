@@ -1,0 +1,149 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{二十一回の移動と十二反射}
+\label{subsec:ams-pants-twist}
+
+二重被覆の回転関手の冪が被覆対合と奇シフトの合成になる現象は、
+\cite[Example~3.2, Corollary~3.18]{KuzPantsRotation}、
+\cite[Theorem~7.7, (7.3)]{KuzPerryPantsRotation}で既知である。
+後者では被覆次数に素な標数の代数閉体と
+矩形のLefschetz分解を用いる。
+ここでは次数付きの内部twistに対し、
+二次代数の双加群で標数二を含む整族の式を示す。
+
+\begin{proposition}[二次拡大による関手の同定]\label{prop:ams-pants-half-turn}
+正規化した式$F=z^2-Cz+B$の全二十一係数の普遍族で、
+行列因子分解側の内部twistと次数付き座標反転
+$\iota:z\mapsto C-z$は
+\[
+                        \mathsf D^{21}\simeq[1]\iota^*
+\]
+を満たす。従って定理\ref{thm:ams-mixed-absolute}の条件で
+補正は$\widehat\Phi\simeq[-1]\mathsf D^{21}\Phi$とも書ける。
+\end{proposition}
+\begin{proof}
+普遍係数環を$D$とし、
+$P=D[w,x,y]$、$R=P[z]/(F)$と置く。
+各有限生成次数付き$R$加群$M$に対し、自然な完全列
+\[
+ 0\longrightarrow(\iota^*M)(-21)
+   \xrightarrow{\,j\,}R\otimes_P M\xrightarrow{\,m\,}M
+   \longrightarrow0,\qquad
+ j(v)=z\otimes v-1\otimes zv
+\]
+がある。$m$は作用である。$1,z$が$P$基底だから完全性が従い、
+$zj(v)=j((C-z)v)$は二次式から従う。
+$P$は正則で$M$は$P$上有限なので、中央項は$R$上perfectである。
+この完全列は次数付き双加群の完全列を右から$M$とテンソルしたもので、
+右加群として各項が自由である。
+従って有界複体に施した自然な三角は、
+特異圏の増強でも恒等関手から$[1]\mathsf D^{-21}\iota^*$への同型を与える。
+実際、二つの端の関手はperfectを保ち、
+中央の関手は全ての対象をperfectに送るため、
+連結射が商で各対象上の同型となる。
+次数付き行列因子分解からの移送には
+定理\ref{thm:ams-relative-perfect-window}の証明で用いた
+周期的分解の十分遠い尾部による完全忠実な比較を使う。
+これは内部twistと次数付き変数の取り替えと可換であり、
+全特異圏との同値は必要ない。
+この同型は普遍族の双加群の同型として導来引き戻しができる。
+基底変更後に任意の有限生成加群の$P$上の完全性を仮定しない。
+\end{proof}
+
+この式は補題\ref{lem:ams-pants-twist-trace}の別の検査にもなる。
+平滑開集合上で楕円反転と奇シフトがともに最高形式の直線で
+負号を与え、二十一回の作用が恒等になる。
+複素数上の関手の同定だけでなく、上の完全列は二で割らずに書ける。
+
+\begin{proposition}[一枚の移動と十二反射の積]\label{prop:ams-pants-cox}
+$\mathsf W$を命題\ref{prop:ams-cox-cyclotomic}の順の十二の球面ツイストの積とする。
+全二十一係数の族の標識格子で、さらに普遍平滑開集合の混合複体の導来圏で、
+\[
+                   \mathsf D_*=\mathsf W_*^{-1}
+\]
+となる。
+従って平滑開集合では$\Psi_{42}(\mathsf D_*)=\pi_{\mathrm{prim}}$である。
+混合複体でのこれらの等式は同じ普遍平滑開集合からの導来引き戻しで保たれる。
+\end{proposition}
+\begin{proof}
+\paragraph{標識格子.}
+式\eqref{eq:ams-twelve-k-window}の二行目は
+剰余加群の単項式濾過と内部周期だけを使うので特異な係数を含めて使える。
+同式の$d_0=[K_0]$に対して
+$P_6=\mathsf D_*^{-6}$、$P_{14}=\mathsf D_*^{-14}$と書く。
+\[
+ (1+P_6+\cdots+P_6^6)d_0=0,\qquad
+ (1+P_{14}+P_{14}^2)d_0=0 .
+\]
+実際、$R/(w,y,z)$と$R/(w,x,z)$の単項式濾過が左辺を与える。
+各加群は$R$上perfectである。
+三変数を消した後に残る式は単元倍の$x^7$又は$y^3$であり、
+三変数のKoszul複体を$R$へ移しても正のホモロジーがない。
+また命題\ref{prop:ams-pants-half-turn}により
+$\mathsf D_*^{21}d_j=-d_j$である。
+$\iota$が剰余加群を保つことを使った。
+
+式\eqref{eq:ams-twelve-k-window}で$i=1,\dots,6$に沿う列に
+$P_6$を作用させると、
+\[
+ P_6[S_{ij}]=[S_{i+1,j}]-[S_{1j}],\qquad [S_{7,j}]=0 .
+\]
+$P_{14}$は$j=1,2$に沿い同じ式で$[S_{i,3}]=0$とする。
+それぞれの行列は最上行が全て$-1$、直下対角が$1$で残りは零である。
+これは対角以上が一の行列$U_n$を用いて
+$(-U_n^{-1}U_n^t)^{-1}$と書ける。
+したがって命題\ref{prop:ams-cox-cyclotomic}の十二反射の行列は
+\[
+ \mathsf W_*=-P_{14}^{-1}P_6^{-1}
+             =-\mathsf D_*^{20}=\mathsf D_*^{-1}.
+\]
+右辺の計算自体が$\mathsf D_*^{\pm1}$の標識格子の保存を与える。
+
+\paragraph{原始部分.}
+普遍平滑開集合での$\mathsf D$の作用を調べる。
+負巡回ホモロジー上で、十二標識の像に対しては
+対象のChern類の加法性により既に上の等式を得ている。
+複素数上の周期的ホモロジーで見ると、
+$\mathsf D_*$はGetzler接続と対を保つ。
+この自然性には命題\ref{prop:ams-oc-block}の冒頭と同じく
+分数体で\cite[Theorem~3.32, Corollary~4.13, Proposition~5.34]{SheridanFormulae}
+を使えばよい。両辺は正則な束の射なので、
+分数体での水平性と対の保存は平滑開集合全体で成り立つ。
+従って十二類の直交補は保たれ、
+式\eqref{eq:ams-cox-solution}での作用は全単周と可換である。
+系\ref{cor:ams-cox-betti-integral}によりこの単周の差が
+生成する代数は全行列環だから、作用はスカラーである。
+補題\ref{lem:ams-pants-twist-trace}で原始の最高形式が保たれるため、
+スカラーは一である。
+他方$\mathsf W_*$も原始側で恒等である。
+
+最後に定理\ref{thm:ams-horizontal}の周期的比較と
+補題\ref{lem:ams-mixed-detection}を用いる。
+負巡回側には$u$捩れがなく、法$u$で有限射影、
+偶数次数だけが残るので、複素分数体上の周期次数零への作用により
+整数上の負巡回側への作用が決まる。
+実際、$u$を逆転して各偶数次数を次数零に移せる。
+係数の分数体への単射は、有限の$u$商で平坦基底変更してから
+逆極限を取ればよい。同補題により混合複体の射も一致する。
+円分多項式の式は命題\ref{prop:ams-cox-cyclotomic}の
+標識部分と原始部分での作用から従う。
+\end{proof}
+
+\begin{corollary}\label{cor:ams-pants-no-reindex}
+定理\ref{thm:ams-pants-reindex}の設定で、二つの比較が
+内部twistを戻さずに十二標識付きで一致するのは$r=0$のときに限る。
+一方、同じ二つの比較が混合複体上で一致するのは
+$42\mid r$のときに限る。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:ams-cox-cyclotomic}で標識格子上の固有値は
+原始四十二乗根であり、標識の負巡回類は直和因子を張る。
+従って整数を保った本定理の基底では、$42\nmid r$なら
+混合複体上でも十二の類を全ては固定しない。
+$r=42a$なら混合複体での作用は恒等だが、関手は$[2a]$である。
+$S_{11}$は次数零と二にだけ自己射のコホモロジーを持つので、
+この対象を保つには$a=0$が必要である。
+\end{proof}
+
+ここで$\mathsf D$と$\mathsf W^{-1}$を同定したのは指定した実現である。
+二つの関手そのものの同型や正標数への特殊化後の最小位数を
+この議論から主張していない。
