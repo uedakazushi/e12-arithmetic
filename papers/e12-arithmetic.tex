@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.50}
+\author{}\date{2026年12月13日\quad v0.51}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -326,6 +326,22 @@ smallなHodge平坦座標との比較に必要な基礎論は
 定理\ref{thm:ams-cup-restriction}により、標数二の通常点で
 方向を制限して補正前の比較が乗法的になる条件は、
 その像が全等方であることと同値である。
+定理\ref{thm:ams-cup-minor-derivative}では非被約な基底での判定を
+二次小行列式の微分に帰着させる。
+補正後は基底の二形式までを残すと整数上で全入力の比較を得る
+（定理\ref{thm:ams-higgs-four}）。
+十の変形方向で全形式を残すと、三を逆転して三入力までの比較があり、
+整数上では指定した持上げに対する三入力の障害を法三の直線で測れる
+（定理\ref{thm:ams-higgs-shuffle}、\ref{thm:ams-higgs-third-line}）。
+また定理\ref{thm:ams-hasse-eight}では、法二で最初の Hasse 係数が零のとき、
+高さ三以上を切り出す次の係数を六球面の八入力までの積から計算する。
+
+混合積については\cite[(3.12)--(3.13)]{AbouzaidKraghSimple}の
+埋め込みの場合の比較を使う範囲を補題\ref{lem:ams-mixed-local}で指定する。
+命題\ref{prop:ams-mixed-five}で四次和の移送に必要な五入力の関係を取り出す。
+この関係を幾何的に実現する仮定と、補正済みの整族同値の依存関係を区別する。
+定理\ref{thm:ams-cox-morphisms}と定理\ref{thm:ams-cox-translated}は、
+十二標識から多重切断環の積を圏内の射の合成で実現する。
 
 \paragraph{多重切断環の先行結果との関係。}
 複素数体上で $\operatorname{NS}(Y)=M$ のとき、
@@ -581,6 +597,14 @@ Hochschild作用から標構と閉変数を同時に決める。
 一変数の分解と有限 Fourier 和を使って最小整冪を判定する。
 定理\ref{thm:ams-line-blocks}では直線上で連続する列を持つ
 複数文字のブロックにも傾きの二分法を延ばす。
+定理\ref{thm:ams-true-blocks}は各ブロック一文字まで比を導入し、
+負成分を含む補正の積にも最小冪判定を与える。
+系\ref{cor:ams-true-radial}では同一半直線上の二文字から全素数での障害を得る。
+固定した素数冪を法とする自動性の状態数については
+\cite[Theorems~1, 2, 56]{RowlandYassawiComplexity}、
+多変数の有理式の対角に対する上界については
+プレプリント\cite[Theorem~1.2]{ShvetsAutomatic}がある。
+本稿では精度を固定する前に対数の分母の有界性を判定する。
 
 補題\ref{lem:ams-gp-weierstrass-bridge}と
 系\ref{cor:ams-integral-modular-evaluation}は、閉変形座標の具体化を通じて
@@ -3933,6 +3957,15 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-higgs-triangular}
 \input{sections/ams-higgs-commutativity}
 \input{sections/ams-cup-restriction}
+\input{sections/ams-cup-minor-derivative}
+\input{sections/ams-cup-short-directions}
+\input{sections/ams-cup-nonsaturated}
+\input{sections/ams-higgs-four}
+\input{sections/ams-higgs-shuffle}
+\input{sections/ams-hasse-eight}
+\input{sections/ams-mixed-finite}
+\input{sections/ams-categorical-cox}
+\input{sections/ams-true-blocks}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -18081,5 +18114,28 @@ arXiv:2611.24570v1 (2026).
 \url{https://arxiv.org/abs/2611.24570v1}.
 確認箇所：\S1 の仮定、Theorems~1.5--1.6、Proposition~2.9、Theorems~3.1, 3.5。
 半安定、$\chi\ge3$ の場合の切断とファイバーの次数の部分環、型 $I_2$ の表示。
+\bibitem[RY26]{RowlandYassawiComplexity}
+Eric Rowland and Reem Yassawi,
+\emph{Algebraic power series and their automatic complexity modulo prime powers},
+arXiv:2408.00750v4 (2026).
+\url{https://arxiv.org/abs/2408.00750v4}.
+確認箇所は Theorems~1, 2, 56。
+一変数の Furstenberg 級数と二変数の有理式の対角に対する、
+素数冪を法とした状態数の上界を扱う。
+
+\bibitem[Shv26]{ShvetsAutomatic}
+Alex Shvets,
+\emph{Linear-exponent bounds for the automatic complexity of rational diagonals modulo prime powers},
+arXiv:2611.01481v2 (2026).
+\url{https://arxiv.org/abs/2611.01481v2}.
+確認箇所は Theorem~1.2 と \S5.5。
+有理式の対角の $\ell$ 核の大きさについて、
+法 $\ell^a$ の $a$ に関し指数が一次の上界を与える。
+
+\bibitem[AK]{AbouzaidKraghSimple}
+M. Abouzaid and T. Kragh,
+\emph{Simple homotopy equivalence of nearby Lagrangians},
+\url{https://arxiv.org/abs/1603.05431v1}.
+確認箇所：\S\S3.1--3.2, (3.4)--(3.5), (3.12)--(3.13), Remark~3.5.
 \end{thebibliography}
 \end{document}

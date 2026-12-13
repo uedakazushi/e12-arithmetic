@@ -112,6 +112,14 @@ Cartier 作用素の反復で定数項零の成分に付値を一つずつ得る
 一変数の分解と有限 Fourier 和を使って最小整冪を判定する。
 定理\ref{thm:ams-line-blocks}では直線上で連続する列を持つ
 複数文字のブロックにも傾きの二分法を延ばす。
+定理\ref{thm:ams-true-blocks}は各ブロック一文字まで比を導入し、
+負成分を含む補正の積にも最小冪判定を与える。
+系\ref{cor:ams-true-radial}では同一半直線上の二文字から全素数での障害を得る。
+固定した素数冪を法とする自動性の状態数については
+\cite[Theorems~1, 2, 56]{RowlandYassawiComplexity}、
+多変数の有理式の対角に対する上界については
+プレプリント\cite[Theorem~1.2]{ShvetsAutomatic}がある。
+本稿では精度を固定する前に対数の分母の有界性を判定する。
 
 対数の非負性について、\cite[Theorem~1.14]{BleauSheridan}は
 関係格子の階数一を扱う。
@@ -137,6 +145,7 @@ Cartier 作用素の反復で定数項零の成分に付値を一つずつ得る
 \input{sections/ams-singleton-walls}
 \input{sections/ams-singleton-fibres}
 \input{sections/ams-line-blocks}
+\input{sections/ams-true-blocks}
 
 \section{一つの辺での補正}
 $E_{12}$ の一ブロックの例は $(j-1,-1,-1)$ ($0\le j\le7$)、
@@ -200,5 +209,22 @@ Michiel Hazewinkel,
 arXiv:0804.3888 (2008).
 \url{https://arxiv.org/abs/0804.3888}.
 確認箇所：\S17, (17.1)。整数係数の一変数の単元と necklace 座標。
+\bibitem[RY26]{RowlandYassawiComplexity}
+Eric Rowland and Reem Yassawi,
+\emph{Algebraic power series and their automatic complexity modulo prime powers},
+arXiv:2408.00750v4 (2026).
+\url{https://arxiv.org/abs/2408.00750v4}.
+確認箇所は Theorems~1, 2, 56。
+一変数の Furstenberg 級数と二変数の有理式の対角に対する、
+素数冪を法とした状態数の上界を扱う。
+
+\bibitem[Shv26]{ShvetsAutomatic}
+Alex Shvets,
+\emph{Linear-exponent bounds for the automatic complexity of rational diagonals modulo prime powers},
+arXiv:2611.01481v2 (2026).
+\url{https://arxiv.org/abs/2611.01481v2}.
+確認箇所は Theorem~1.2 と \S5.5。
+有理式の対角の $\ell$ 核の大きさについて、
+法 $\ell^a$ の $a$ に関し指数が一次の上界を与える。
 \end{thebibliography}
 \end{document}

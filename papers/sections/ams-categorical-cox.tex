@@ -1,0 +1,390 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{十二標識付き圏内での多重次数付き切断環の構成}
+\label{subsec:ams-categorical-cox}
+
+ここでは曲面や圏上のテンソル積を与えずに、
+標識格子の Cox 環を射の合成から構成する。
+二段階を区別する。まず通常の射の一部を指定された合成の像として切り出し、
+生成元と関係式を決める。次にこの像を、もとの圏の中の新しい対象への
+\emph{全ての次数零の射}として実現する。
+後の定理\ref{thm:ams-cox-translated}では有限個の多重次数を同時に実現し、
+対象の対ごとに追加の部分加群を指定せずに済むようにする。
+
+$D$ は任意の可換環とする。
+入力は補題\ref{lem:marked-intrinsic-minimal-model}の型の
+$D$ 線型の圏 $\mathcal P$ で、定理\ref{thm:ams-arbitrary-marked}のように
+十二 $B$ 標識と二項積について完全な次数二の巡回トレースを与える。
+同値な入力として、指定された $\mathcal A_D=B_D\oplus B_D^\vee[-2]$
+を二項代数とする狭義単位的な相対最小 $A_\infty$ 構造と
+その完全包絡を使える。トレースの同時単元倍では以下の構成は変わらない。
+
+\begin{lemma}[正の列の平行移動]\label{lem:ams-cox-shift}
+定理\ref{thm:marked-twelve-flag-reconstruction}の列を
+$(L_i,w_i:L_i\to L_{i+1})_{i\ge1}$ と書き、
+$E=L_1,\ R_m=\operatorname{Hom}^0(E,L_{1+m})$ と置く。
+$m<0$ では $R_m=0$ とする。
+$a\in R_m$、$m\ge0$ に対し、$a_1=a$ および
+\[
+          a_{i+1} w_i=w_{i+m}a_i
+\]
+を満たす $a_i\in\operatorname{Hom}^0(L_i,L_{i+m})$ が一意に存在する。
+$R=\bigoplus_m R_m$ は、$a\in R_m,b\in R_l$ に対し
+$ab=b_{1+m}a$ とする積を持つ可換次数付き環であり、$w=w_1$ とする。
+また $T=\operatorname{Hom}^2(E,E)$ は直線であり、合成が同型
+\[
+ \operatorname{Hom}^2(L_{1+m},E)
+                  \xrightarrow{\ \sim\ }\operatorname{Hom}_D(R_m,T)
+\]
+を与える。各 $L_i,L_j$ 間の Hom は次数零・二にのみあり、
+任意の基底変更と可換する。
+\end{lemma}
+\begin{proof}
+列の入力は整数上固定した $B$ 加群、導来 Hom、評価と有限個のファイバーである。
+以下の確認には幾何的な窓の同値を使う必要がない。
+定理\ref{thm:marked-global-minimal-normal-form}で十二対象の最小模型を
+標識を保って係数模型に移し、
+補題\ref{lem:marked-degreewise-polynomial-transfer}を使う。
+この段階では係数の一意性も、全ての Morita 射の分類も必要ない。
+
+普遍係数上で補題\ref{lem:marked-boundary-module-image}の
+切断加群の短完全列と補題\ref{lem:ams-rigid-truncations}の
+次数付き特異圏の Hom 計算を用いると、
+$L_i$ は $M_i$ に対応し、次数零の射は斉次元による乗法となる。
+ここで用いる \cite[Theorem~3.4]{BerghJorgensenMF} の
+完全忠実性は元来次数を忘れた形である。
+次数付き版には、二周期を延ばす際に両方の複体で
+二段ごとの内部捻りを戻しておき、得られた比較写像と
+ホモトピーの各項で内部次数零の成分を取ればよい。
+微分は捻り込みで次数零であり、周期的な写像のこの成分も周期的である。
+従って次数付き鎖写像への全射性も零ホモトピーの検出も保たれる。
+また \cite[Theorem~2.1]{ChenRelativeSingularity}には
+次数付き射影加群の自己直交性と完全分解を用いる。
+この二つの適用は Noether な普遍係数上に限っている。
+
+普遍環上の Hom のコホモロジーは有限自由なので、
+指定された列とこれらの計算は任意の $D$ に導来基底変更できる。
+従って列の各位置で合成は同じ斉次環の乗法であり、
+$w$ の単射性から平行移動の存在と一意性を得る。
+次数二の対についても、同じ Hom 計算で
+$\operatorname{Hom}^2(M_{1+m},M_1)$ は
+$(T_{1+m})_{-1}=R_m$ の双対である。
+ここで $T_i=R(i)/M_i$ は同補題での有限加群である。
+$a\in R_m$ の乗法は $M_1\to M_{1+m}$ と同時に
+$R(1)\to R(1+m)$ と $T_1\to T_{1+m}$ を定める。
+最後の写像の次数 $-1$ の部分は $1\mapsto a$ だから、
+双対計算の自然性により前合成はまさに $a$ での評価である。
+\end{proof}
+
+以下、十個の基底元 $B=C,C_{n,k}$ と
+$D_m$ は式\eqref{eq:ams-boundary-D}の整数ベクトルとして使う。
+不等号はこの基底での成分ごとの比較である。
+$A=\sum A_B B$、$m=A_C$ に対し
+\begin{equation}\label{eq:ams-cox-hom-image}
+ V_A=
+ \sum_{\substack{a,b,c\ge0\\ aD_6+bD_{14}+cD_{21}\le A}}
+   w^{m-6a-14b-21c} R_6^{\,a}R_{14}^{\,b}R_{21}^{\,c}
+           \ \subset R_m
+\end{equation}
+と置く。冪と積は前補題の射の合成の像であり、
+空の和は零、零乗は $D$ とする。
+主成分での不等式により、和は有限で $w$ の指数は非負である。
+$V_A V_{A'}\subset V_{A+A'}$ により
+$\mathcal V=\bigoplus_{A\in M}V_A$ は多重次数付き代数となる。
+同じ $R_m$ に含まれる部分でも多重次数を区別する。
+指定切断は $s_C=w\in V_C$、$s_B=1\in V_B$ $(B\ne C)$ とする。
+
+\begin{theorem}[合成の像と一つの関係式]\label{thm:ams-cox-morphisms}
+$\mathcal V$ は任意の基底変更と標識付き同値に自然である。
+各 $V_A$ は $R_{A_C}$ の直和因子である。
+局所的に、最初の四十三個の $L_i$ の通常の Hom とその積だけから
+十個の指定切断、三個の追加生成元とただ一つの関係式を得る。
+係数を選んだときの表示は定理\ref{thm:ams-boundary-cox}の
+$D[(s_B)_B,X_7,X_3,X_2]/(W_M)$ である。
+従って幾何的比較の下で $\mathcal V$ は標識格子に制限した
+相対 Cox 環である。
+\end{theorem}
+\begin{proof}
+\emph{有限個の射による手順.}
+$d_n=42/n$ $(n=7,3,2)$ とする。本小節の $d_n$ は変数の重みを表す。
+各 $R_{d_n}/wR_{d_n-1}$ は階数一である。
+その基底の持上げ $u_7=x,u_3=y,u_2=z$ を選ぶ。
+重み四十二の四変数単項式から $R_{42}$ への合成の核は
+一つの関係 $W$ で生成される。
+実際、前補題の係数模型で各持上げは元の変数の単元倍と
+低い重みの変数を使った $w$ の倍数の和であり、
+この変更は三角で可逆である。
+従って $z^2$ の係数を一にした関係が一意である。
+$w=0$ 上の関係が $z^2=A_0 x^7+B_0 y^3$ なら、
+$x,y,z$ を順に $A_0 B_0^2,A_0^2B_0^5,A_0^3 B_0^7$ 倍して
+先頭係数を規格化できる。
+ここまでの各部分積は重み四十二以下だから、四十三項で足りる。
+関係を式\eqref{eq:ams-boundary-D}の $D_{42}$ へ斉次化する操作は
+整数ベクトルの加減だけである。
+
+\emph{全多重次数の表示.}
+$X_n$ を $u_n\in V_{D_{d_n}}$ に送る。
+式\eqref{eq:ams-cox-hom-image}で $R_{d_n}$ の任意の元を
+$w,x,y,z$ の斉次単項式に展開すると、現れる各積の
+多重次数は $D_{d_n}$ 以下である。
+これは $D_i+D_j\le D_{i+j}$ による。
+不足分に指定切断を掛ければ、ただいま与えた十三個の元の積として書ける。
+従って十三変数の多項式環から $\mathcal V$ への射は全射であり、
+関係式 $W_M$ は零になる。
+
+ここで、曲面上の切断を経由せずに単射性も確かめる。
+$\mathcal V$ は、$v\in V_A$ を
+$v\prod_{B\ne C} t_B^{A_B}$ に送ることで
+$R[(t_B^{\pm1})_{B\ne C}]$ に入る。
+$R$ の通常次数が主成分の係数を記録するので単射である。
+腕の九変数 $s_B$ を逆転すると、これは同型となる。
+実際、各 $t_B$ とその逆数および $w$ に加えて
+$X_n$ の腕の次数を打ち消すことで全ての $u_n$ が得られる。
+同じ変数を逆転すれば、多項式環の側でも $W_M$ は
+Laurent 単項式倍を除いて元の $W$ となる。
+
+最後に $W_M$ の重み四十二の三項の変数の台は互いに交わらない。
+符号を除いて各項は
+\begin{equation}\label{eq:ams-cox-coprime}
+             X_n^n\prod_{1\le k<n}s_{C_{n,k}}^{k},
+                             \qquad n=7,3,2
+\end{equation}
+である。従って十三変数から異なるものを高々二つ零にしても、
+残る式は $X_n$ の重みを先に比べる単項式順序で
+先頭係数が $\pm1$ の非零因子である。
+これから $\mathcal S=D[(s_B)_B,X_7,X_3,X_2]/(W_M)$ において、
+任意の一変数は非零因子であり、それを法として
+他の任意の一変数も非零因子である。
+実際、一変数を $q$ として $q f=W_M g$ を $q$ で還元すると、
+$g$ 自身が $q$ で割り切れる。二変数目については
+初めから一変数目を零とした多項式環で同じ議論を使う。
+よって局所化前にも $\mathcal S\simeq\mathcal V$ である。
+
+$W_M$ の先頭単項式を $X_2^2s_{C_{2,1}}$ と選べば、
+これで割り切れない単項式が商の基底になる。
+各多重次数では有限個であり、任意の基底変更後にも同じ基底になる。
+しかも上の単射性の議論は各剰余体で再び成立する。
+従って有限自由加群間の $V_A\to R_{A_C}$ は各点で
+列数と等しい大きさの小行列式が単元となり、
+余核は有限射影である。これで直和因子の主張と任意の基底変更を得る。
+構成の式\eqref{eq:ams-cox-hom-image}自体に基底の選択はない。
+最後に定理\ref{thm:ams-boundary-cox}の表示と照合すれば、
+この $\mathcal V$ と相対 Cox 環の同定を得る。
+それは各次数で、$w=1$ での同じ関数として両者を読む同定である。
+\end{proof}
+
+\begin{corollary}[通常の射だけによる最小長]\label{cor:ams-cox-length}
+正の列の連続する対象の通常の Hom、合成と $w_i$ だけを入力とし、
+多重次数と指定切断を保つ同型まで $\mathcal V$ を決める一様な最小長は
+四十三である。
+\end{corollary}
+\begin{proof}
+上界は始点を替えても前定理と同じである。
+長さ四十二以下では、全ての射の重みが四十二未満なので
+係数の異なる模型でも入力は同型である。
+他方 $\mathcal V$ の腕の指定切断を全て一と置けば
+前定理の表示から $R$ と $w$ が戻る。
+例えば $\Q$ 上で $z^2-y^3-x^7$ と $z^2-y^3-x^7+w^{42}$
+を取れば、$w=1$ の環は一方が特異で他方は平滑である。
+これは全係数を許す下界であり、十二標識の高次積を保持する場合の
+必要対象数についての下界ではない。
+\end{proof}
+
+\subsection{圏内のファイバーと全 Hom による Cox 乗法}
+\label{subsec:ams-cox-objects}
+
+$A_C=m\ge0$ として、有限射影加群
+$Q_A=R_m/V_A$ と商写像 $q_A:R_m\to Q_A$ を取る。
+補題\ref{lem:ams-cox-shift}の合成の同型を用いると、
+$q_A$ は次数零の射
+\begin{equation}\label{eq:ams-cox-objects}
+  e_A:L_{1+m}\longrightarrow P_A:=E[2]\otimes_D T^\vee\otimes_D Q_A
+\end{equation}
+を定める。ここでテンソルは基底の有限射影加群によるものである。
+$Z_A=\operatorname{fib}(e_A)$ と置き、
+$i_A:Z_A\to L_{1+m}$ をその射とする。
+$A_C<0$ なら $Z_A=0$ と約束する。特に $Z_0=E$ である。
+
+\begin{lemma}[商の双対と乗法子]\label{lem:ams-cox-multiplier}
+自然な同型
+\[
+ \operatorname{Hom}^0(E,Z_A)=V_A
+\]
+がある。さらに $m=A_C\ge0,\ m'=A'_C\ge0$ なら
+\begin{equation}\label{eq:ams-cox-multiplier}
+ \operatorname{Hom}^0(Z_A,Z_{A'})
+     \simeq
+ \{\,h\in R_{m'-m}\mid h V_A\subset V_{A'}\,\}
+\end{equation}
+であり、合成は $R$ の積となる。
+従って $b\in V_B$ の乗法は、$A,B$ が成分ごとに非負のとき
+射 $Z_A\to Z_{A+B}$ により実現される。
+この指定された乗法射と、$E$ からの全ての次数零の射の同定は
+任意の基底変更と両立する。
+\end{lemma}
+\begin{proof}
+$L=L_{1+m},\ L'=L_{1+m'}$ と略記する。
+$\operatorname{Hom}^{-1}(E,P_A)=0$、
+$\operatorname{Hom}^{0}(E,P_A)=Q_A$ であり、
+$e_A$ による作用は定義から $q_A$ そのものである。
+ファイバーの長完全列から第一の同型を得る。
+
+$\operatorname{Hom}^j(P_A,L')=0$ $(j=0,1)$ なので、
+$i_A$ による制限は
+$\operatorname{Hom}^0(L,L')\simeq\operatorname{Hom}^0(Z_A,L')$
+を与える。次に同じ三角から
+\[
+ \begin{split}
+ \operatorname{Hom}^{-1}(Z_A,P_{A'})&=0,\\
+ \operatorname{Hom}^0(Z_A,P_{A'})&=
+               \operatorname{Hom}_D(V_A,Q_{A'})
+ \end{split}
+\]
+を得る。実際、$\operatorname{Hom}^{-1}(L,P_{A'})$ と
+$\operatorname{Hom}^1(P_A,P_{A'})$ は零で、中間の写像は
+\[
+  \operatorname{Hom}_D(Q_A,Q_{A'})
+           \xrightarrow{\ q_A^*\ }
+  \operatorname{Hom}_D(R_m,Q_{A'})
+\]
+という単射である。$e_{A'}$ との合成は、$h$ に対し
+$v\mapsto q_{A'}(hv)$ を対応させる。
+その核を取れば式\eqref{eq:ams-cox-multiplier}となる。
+すなわち、$h$ が右辺に属すれば $i_{A'}\widetilde h=h_{1+m}i_A$
+を満たす $\widetilde h:Z_A\to Z_{A'}$ が一意に存在する。
+この一意性が合成と指定された射の基底変更との両立性を与える。
+
+$q_A$、その合成双対とファイバーの形成は導来基底変更と可換する。
+射の代表やファイバーの選択を替えたときの比較は、
+$h=1$ に対する上の一意性により次数零で一意に定まる。
+一般の二対象の乗法子加群の核を、何の条件もなく
+非平坦なテンソル積と交換しているのではない。
+\end{proof}
+
+同じ多重次数差でも、任意の始点では
+式\eqref{eq:ams-cox-multiplier}の右辺が $V_{A'-A}$ より大きくなり得る。
+例えば腕の基底元 $B$ に対して $V_B=R_0=D$ なので
+$Z_B=Z_0$ であるが $V_{-B}=0$ である。
+これを有限個の始点に対して同時に解消する。
+
+\begin{theorem}[有限個の次数を同時に実現する平行移動]
+\label{thm:ams-cox-translated}
+$H=H_{30}$ は式\eqref{eq:ams-singular-H}の整数ベクトルとする。
+任意の有限集合 $\mathcal J\subset M$ に対し、その集合だけから計算できる
+$r_0$ が存在し、$r\ge r_0$ なら全ての $A,A'\in\mathcal J$ について
+指定した乗法射が同型
+\[
+        V_{A'-A}\xrightarrow{\ \sim\ }
+   \operatorname{Hom}^0(Z_{3rH+A},Z_{3rH+A'})
+\]
+を与える。この同型は合成と任意の基底変更に両立する。
+すなわち、対象を $\mathcal J$、射を $\mathcal V$ の差の次数の成分、
+合成を積とする通常の $D$ 線型圏は、$\mathrm H^0\mathcal P$ に
+完全忠実に入る。特に十三生成元と関係式の全ての部分積は
+一つの有限な充満部分圏の射と合成として読める。
+\end{theorem}
+\begin{proof}
+\emph{各変数を避ける切断.}
+$B$ を十曲線のいずれかとし、
+$\lambda_B=((D_6)_B,(D_{14})_B,(D_{21})_B)$ と置く。
+次表の右欄の正整数ベクトルを $v_B$ とする。
+\[
+\begin{array}{c|r|c|c}
+ B&H_B&\lambda_B&v_B\\ \hline
+ C&231&(6,14,21)&(70,12,5)\\
+ C_{7,1}&195&(5,12,18)&(51,8,13)\\
+ C_{7,2}&160&(4,10,15)&(35,4,20)\\
+ C_{7,3}&126&(3,8,12)&(22,3,24)\\
+ C_{7,4}&93&(2,6,9)&(12,2,27)\\
+ C_{7,5}&61&(1,4,6)&(5,1,29)\\
+ C_{7,6}&30&(0,2,3)&(1,3,28)\\
+ C_{3,1}&153&(4,9,14)&(58,5,13)\\
+ C_{3,2}&76&(2,4,7)&(42,1,20)\\
+ C_{2,1}&115&(3,7,10)&(58,23,1)
+\end{array}
+\]
+各 $\lambda_B$ の成分の最大公約数は一であり、
+\[
+   \lambda_B v_B=3H_B,\qquad
+   \lambda_{B'}v_B<3H_{B'}\quad(B'\ne B)
+\]
+である。ここでは内積を行列積で表した。
+$A\in\mathcal J$ に対し $\lambda_B z=A_B$ となる
+$z\in\Z^3$ を選ぶ。$r$ が十分大きければ
+$v=r v_B+z$ は成分ごとに非負であり、
+\[
+   \lambda_B v=(3rH+A)_B,\qquad
+   \lambda_{B'}v\le (3rH+A)_{B'}\quad(B'\ne B).
+\]
+これらは全て $r$ の一次不等式である。
+有限個の組でこれらと $3rH+A\ge0$ を同時に満たす下界を取って
+$r_0$ とする。
+$v$ を三変数 $X_7,X_3,X_2$ の指数とし、
+不足する各成分に $s_{B'}$ を掛けることで、
+$\mathcal S_{3rH+A}$ に $s_B$ を含まない単項式 $g_B$ が得られる。
+式\eqref{eq:ams-cox-coprime}の後で確認した二変数の性質により、
+$g_B$ は $\mathcal S/(s_B)$ 上で非零因子である。
+
+\emph{分母の除去.}
+$P=3rH+A,\ P'=3rH+A'$ とする。
+$P'_C<P_C$ なら主張の両辺は零である。
+それ以外では式\eqref{eq:ams-cox-multiplier}右辺の $h$ を取り、
+腕の九変数を逆転した環の元
+\[
+                   \widehat h=h\prod_{B\ne C}t_B^{P'_B-P_B}
+\]
+として読む。これは多重次数 $P'-P$ を持ち、
+$\widehat h\,\mathcal S_P\subset\mathcal S_{P'}$ を満たす。
+$\widehat h=f/\prod_{B\ne C}s_B^{a_B}$、$a_B\ge0$ と書く。
+$a_B>0$ なら $\widehat h g_B\in\mathcal S$ より
+$f g_B\in(s_B)$、従って $f\in(s_B)$ となる。
+分子と分母から $s_B$ を一つずつ消し、全指数の和に関して帰納すれば
+$\widehat h\in\mathcal S_{P'-P}$ である。
+よって全ての乗法子は $V_{A'-A}$ から来る。逆の包含は積の定義による。
+これで前補題により同型、合成および基底変更の主張が従う。
+最後の主張には、例えば $0\le A\le D_{42}$ という有限な区間を使える。
+\end{proof}
+
+\begin{corollary}[有限な合成図式の持上げ]\label{cor:ams-cox-lift}
+前定理の通常の圏を $\mathcal J_{\mathcal V}$ と書く。
+$r_0$ を必要なら増して $3rH_C+A_C>0$ とすると、
+前定理の埋込みは、導来基底変更に両立する
+$\Perf(\mathcal J_{\mathcal V})\to\mathcal P$ という
+Morita 関手に延長される。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:ams-cox-multiplier}の証明の記号を使い、$m,m'>0$ とする。
+$\operatorname{Hom}^{<0}(Z_A,L')=0$ は同じ長完全列による。
+また $m>0$ なので $\operatorname{Hom}^0(L,E)=0$、
+従って $\operatorname{Hom}^{<0}(L,P_{A'})=0$ である。
+$\operatorname{Hom}^{<0}(P_A,P_{A'})=0$ と
+同補題の $q_A^*$ の単射性を合わせると
+$\operatorname{Hom}^{<0}(Z_A,P_{A'})=0$、従って
+$\operatorname{Hom}^{<0}(Z_A,Z_{A'})=0$ である。
+
+平行移動後の対象を dg 模型に取り、それらの充満部分圏を
+$\mathcal T$ とする。射複体を次数零で閉元に制限し正次数を除くと
+\[
+ \mathcal J_{\mathcal V}\simeq H^0\mathcal T
+ \xleftarrow{\ \sim\ }\tau_{\le0}\mathcal T
+ \longrightarrow\mathcal T
+\]
+を得る。左向きの射は負次数消滅から準同値である。
+この図式を完全包絡に延長すれば所期の関手を得る。
+通常の圏の射加群は有限射影で自己射は $D$ である。
+任意の基底変更後に、もとの関手を導来基底変更したものと
+再構成したものは各対象と通常の射の上で前定理の比較を持つ。
+その比較は負次数消滅と補題\ref{lem:marked-negative-hom-coherence}
+の bar 分解により可縮な選択の範囲で持ち上がる。
+ここで切断関手自体と非平坦基底変更との交換は使っていない。
+\end{proof}
+
+\begin{remark}[構成で与えるもの]
+この方法での $Z_A$ は切断を読むためのファイバーである。
+例えば腕の $B$ では $Z_B=E$ だから、
+全ての $Z_A$ が幾何側の $\mathcal O_Y(A)$ に対応するという主張はしない。
+上の完全忠実性は通常の次数零の圏に対するものであり、
+全導来 Hom やテンソル圏の同定を含まない。
+定理\ref{thm:ams-framed-integral-hms}の福谷側に
+同じ十二標識を与えたときも、構成には指定された射、
+有限個の錐と直和因子、Hom の計算だけを使える。
+\end{remark}

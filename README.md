@@ -1,6 +1,6 @@
 # E12の標識付き圏・K3モジュライと算術的鏡映対称性
 
-2026-12-13 / v0.50
+2026-12-13 / v0.51
 
 入口は [研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md)。現行ソース・再現資産の正本は本リポジトリのmain。
 
@@ -30,7 +30,11 @@
 
 第三目標は全素数における算術的Hodge鏡映対称性、第四目標は整保型形式論の圏論的・シンプレクティックな構成。ユーザー指定の課題 A–G は [研究方針](00_research_plan.md) を正本とする。A: 既存定理の監査・公表、B: 整数cyclic homologyとGauss–Manin接続、C: 原始階数12のHodge実現、D: 全素数のHasse不変量・形式Brauer群、E: TC^-・TPとFrobenius、F: Fukaya側の整数周期と保型Fourier展開、G: Borcherds積・special cyclesの圏論的説明。A・B優先、C・D・Fの独立部分を並行。公表前の研究草稿。個々の到達点と未証明箇所は以下の通り。
 
-- **Higgs 模型の積**。$u=0$ で基底形式を残す。[定理3.513](papers/sections/ams-higgs-family.tex) は任意の係数環への変更で障害を決定し、双対数環上の例では四入力から $\epsilon$ を検出する。[定理3.514・命題3.515](papers/sections/ams-higgs-triangular.tex) は局所的に厳密に結合的な補正積を与える。[定理3.516](papers/sections/ams-higgs-commutativity.tex) は導来圏内の積を保つ厳密可換模型の存在を法二の Hasse 係数の消滅で特徴付ける。[定理3.517](papers/sections/ams-cup-restriction.tex) は部分方向の判定。全高次の比較は未了。
+- **絶対形式への高次比較**。$u=0$。局所的な補正積について [定理3.523](papers/sections/ams-higgs-four.tex) は基底二形式までを残し整数上で全入力を比較する。[定理3.524・3.526](papers/sections/ams-higgs-shuffle.tex) は十変形方向で全形式を残すとき、三を逆転して三入力まで比較。三の倍数の持上げでは整数上の障害を法三の直線で測れる。実際の値は未決。[定理3.518](papers/sections/ams-cup-minor-derivative.tex) は補正前の非被約な判定、[定理3.520](papers/sections/ams-cup-short-directions.tex) は対称な代表、[例3.522](papers/sections/ams-cup-nonsaturated.tex) は検出精度の下界。
+- **標数二の高さ**。[定理3.527](papers/sections/ams-hasse-eight.tex) は Hasse 零の閉部分で形式 Brauer 群の第二係数を球面の四・六・八入力から読む。八入力までなら六球面が最小。[実装](scripts/verify_e12_hasse_eight.py) は1331配置で係数方程式を復元せず計算する。
+- **混合符号と標識の乗法**。[§3.182](papers/sections/ams-mixed-finite.tex) で四次和の移送を五入力の境界関係の一係数に帰着。幾何的実現は未了。[§§3.183–184](papers/sections/ams-categorical-cox.tex) は Cox 環の積を平行移動後の対象の全通常 Hom によって実現する。
+- **真の補正と差分の訂正**。[§3.185](papers/sections/ams-true-blocks.tex) は直線上の連続列で一ブロック一文字までの比を扱い、同一半直線上の二文字から全素数の障害を得る。[差分の証明](papers/sections/ams-singleton-limits.tex) では共通次数を $\eta=\sum_u V(u^+)$ に訂正した。閾値に使う定数が変わり、結論は維持される。
+- **Higgs 模型の積**。$u=0$ で基底形式を残す。[定理3.513](papers/sections/ams-higgs-family.tex) は任意の係数環への変更で障害を決定し、双対数環上の例では四入力から $\epsilon$ を検出する。[定理3.514・命題3.515](papers/sections/ams-higgs-triangular.tex) は局所的に厳密に結合的な補正積を与える。[定理3.516](papers/sections/ams-higgs-commutativity.tex) は導来圏内の積を保つ厳密可換模型の存在を法二の Hasse 係数の消滅で特徴付ける。[定理3.517](papers/sections/ams-cup-restriction.tex) は部分方向の判定。全基底形式を残した全高次の比較は未了。
 - **全境界因子の切断環**。[定理3.509・系3.510–511](papers/sections/ams-boundary-cox.tex) は標識格子に制限した相対 Cox 環の十三生成元一関係式と、全標識次数のコホモロジーの非平坦基底変更を証明。標数零の特異中心は Hausen–Süß の公式とも一致する。
 - **通常点での絶対杯積の障害**。[定理3.482](papers/sections/ams-higgs-torsion.tex) と [定理3.483・系3.484–486](papers/sections/ams-cup-hasse.tex) で、普遍平滑開集合での二入力の差の位数がちょうど二と分かった。標数二で $u=0$ とし全変形方向を残すと、消滅は Hasse 係数の消滅と同値。通常点では適切な二方向と球面の四入力で検出でき、比較を変えても消せない。固定曲面の相対比較にはこの障害はない。[高次乗法性](papers/sections/ams-absolute-koszul.tex) は滑らかなアフィン基底の相対次元一以下なら整数上、二以下なら二を逆転して得られる。
 - **全係数の幾何的標的**。[定理3.466](papers/sections/ams-arbitrary-perf.tex) は任意可換環で実際の二つの幾何的 Perf と比較。[定理3.473・系3.475](papers/sections/ams-boundary-ring.tex) は内部特異点を残した [豊富標識付き Gorenstein 曲面](papers/sections/ams-singular-marked.tex) と proper 圏全体の同値、K 群の十二類の分裂。[系3.481](papers/sections/ams-sign-stabilization.tex) は中央の補正前の符号 $s=-1$ を、整数混合模型と向きの貼合せを条件に与える。
@@ -210,7 +214,19 @@ Kは代数閉包後に長さ5の単一Jordan blockの線形α7商となる。ter
 .venv/bin/python -B scripts/verify_e12_rational_slopes.py
 ```
 
-v0.50 で Python 67本と C++ 2本の有限検算が通過した。境界の856類で三通りの次元計算、対の32行列で補正と四形式の相殺、双対数環上で四入力の十二項、法二の1096行列と混標数63例で部分方向の消滅を検査した。以下を含む。
+v0.51 で Python 74本と C++ 2本の有限検算が通過した。追加した検算は、方向制限の非飽和63例と冪零例、巡回符号と分割平方、十方向の40行列ブロックと三捩れの置換、4096頂点集合と55極大不十分集合、混合120語の1800項、Cox 乗法の二変数78対、差分のずれ70項と円分体の先頭144例などである。幾何的計数そのものと一般の最小冪判定の全実装は含まない。
+
+~~~bash
+.venv/bin/python -B scripts/verify_e12_cup_directions.py
+.venv/bin/python -B scripts/verify_e12_higgs_four.py
+.venv/bin/python -B scripts/verify_e12_higgs_shuffle.py
+.venv/bin/python -B scripts/verify_e12_hasse_eight.py
+.venv/bin/python -B scripts/verify_e12_mixed_finite.py
+.venv/bin/python -B scripts/verify_e12_categorical_cox.py
+.venv/bin/python -B scripts/verify_e12_true_blocks.py
+~~~
+
+境界の856類で三通りの次元計算、対の32行列で補正と四形式の相殺、双対数環上で四入力の十二項、法二の1096行列と混標数63例で部分方向の消滅を検査した。以下を含む。
 
 ~~~bash
 .venv/bin/python -B scripts/verify_e12_boundary_cox.py
@@ -362,7 +378,7 @@ Fourier比較ではHMP4.6.3・8.2.1・8.2.3・8.2.4の証明と9.1.3を一次本
 
 `python scripts/verify_e12_integral_mckay.py` には既存の実行PASSがある。n=2,3,7のtoric chart・単項式Hom、1772個の有限単項式Čech複体と30個の符号配置、全12 chartのcluster syzygy 24本、臨界代数の中心関係を整数演算で検算した。さらに独立21係数の方程式から偏微分を生成し、a61,a40,a30,a60のpivot −1,−1,+1,−1による三角消去と元の全四式への再代入を確認した。これは生成性・大域Morita同値・原始CY類保存・判別因子の全域同定の形式証明ではない。全次数の単項式計算、大域化、cyclic一意性は本文の構造証明による。旧大規模計算は今回は再実行していない。
 
-v0.50 は LuaLaTeX・latexmk で主稿677頁、短稿51頁と SyncTeX を生成。最終ログで警告・参照切れ・overfull/underfull・欠字なし。両稿の TeX ソース計155個、主稿の label 1195個、書誌キー151件を確認。主稿1–8、181–184、473–486、668–677頁と短稿全頁を縮小表示で点検した。PDF の SHA-256 は主稿 `9ac5ce54bb79966f5a1b3d43f9c631d6f0e7cc4efdda3c40e1f50327696f1ec0`、短稿 `499a321ca40a84de788952aacd1f10e0caf4a18099747432962fc073b0e6622d`。作業用ディレクトリの日本語 TeX 環境で `bash scripts/setup_codex.sh --check` と VS Code 設定の確認、レシピ相当の `latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex` を実行した。VS Code UI と形式証明器は未使用。生成物は Git で追跡しない。
+v0.51 は LuaLaTeX・latexmk で主稿708頁、短稿56頁と SyncTeX を生成。最終ログで警告・参照切れ・overfull/underfull・欠字なし。両稿の TeX ソース計164個、主稿の label 1246個、書誌キー154件を確認。主稿1–8、458–460、484–516、697–708頁と短稿全頁を縮小表示で点検した。PDF の SHA-256 は主稿 `cee1b412d2e6916a525254348a7e49abc440f6e463609db47fbe321ff536bf58`、短稿 `23df413371734e44011b55cceec5b70e40ec5260b8e59bc6b53a85f5f665ea84`。作業用ディレクトリの日本語 TeX 環境で `bash scripts/setup_codex.sh --check` と VS Code 設定の確認、レシピ相当の `latexmk -norc -r .latexmkrc papers/mirror-map-integrality.tex papers/e12-arithmetic.tex` を実行した。VS Code UI と形式証明器は未使用。生成物は Git で追跡しない。
 
 
 ## 再現
