@@ -25,7 +25,22 @@ GS (32) の $k-1$ は (31) に戻すと $u$ を生む。Definition 7.1 と §2.5
 
 [Bleau–Sheridan v3](https://arxiv.org/abs/2409.07601v3) pp.3–5 の二つの級数は、$B=r_px^{v_p}$ として $h=(1-f_b+B)^{-1}$ と $h=f_b/B$ を選ぶことで得る。後者では成分ごとに異なるモノイドを使う。一般に全ての負成分を同時に完備化できるとは仮定しない。対数の非負性は、異なるブロックをまとめた互いに素な二群の列の錐に共通の非零ベクトルがなければ、切断の成分ごとの最小値を取る方法で示せる。反射的な和ならこの条件が成り立つ。命題3.236 の非反射的反例は $[XY](\tau_p/\tau)=6-4-4=-2$。負なのは対数の係数である。
 
-先行性調査では [Beukers–Vlasenko I](https://arxiv.org/abs/1903.11155v4) §§3–4 の階乗付き展開と [III](https://arxiv.org/abs/2105.14841v3) §§7,9、Delaygue と Schug の適用条件を区別した。[Adolphson–Sperber](https://arxiv.org/abs/2410.04293v1) は基本解一の場合を扱う。主稿の短稿部分は基本解が非定数の場合を含む。arXiv の題名・要旨による追加探索を行ったが、優先権の確定には至らない。
+先行性調査では [Beukers–Vlasenko I](https://arxiv.org/abs/1903.11155v4) §§3–4 の階乗付き展開と [III](https://arxiv.org/abs/2105.14841v3) §§7,9、Delaygue と Schug の適用条件を区別する。[Adolphson–Sperber](https://arxiv.org/abs/2410.04293v1) は基本解一の場合を扱う。主稿の短稿部分は基本解が非定数の場合を含む。正規化 Cartier の核心と鏡写像への適用には、次項の Tang 草稿との重複がある。網羅的な先行性確認は未完である。
+
+### 鏡写像短稿の先行性と独立な貢献候補
+
+一次資料確認：2026-12-13。Qiyue Tang, *Integrality of mirror maps and failure of positivity*, [aiXiv:2611.00016v2](https://aixiv.online/abs/2611.00016)、[本文](https://aixiv.online/pdf/2611.00016)。v1 は2026-11-01、v2 は2026-11-17。arXivとは異なる aiXiv 上の公開研究草稿であり、査読済みとは扱わない。著者は優先権を主張しないと記しているが、公開された結果・方法として引用し、本稿との差分を明示する必要がある。
+
+| 現行原稿の主張 | Tang 草稿の対応箇所 |
+| --- | --- |
+| `thm:ams-ct-log` の正規化した対数定数項の指数の整性 | Theorem 3.4。有限 Laurent 入力に対する同じ中心命題と、正規化 Cartier の反復 |
+| `thm:ams-bs-b`、`cor:ams-bs-a1` | Theorem 1.1(ii), (i) |
+| naive/true の対数の定数項表示 | Lemma 4.1 |
+| `prop:ams-bs-negative`、`prop:ams-bs-a2` | §5 の別の反例および一ブロックの非負性。Tangの例は対数・指数化後とも係数−4、本稿の反例の−2は対数の係数 |
+
+本稿の `thm:ams-bs-nef`（反射的な Minkowski 和での非負性）、`thm:ams-moment`（内部格子点ごとの整性判定）、有限判定・分母・最小整冪の増大は、確認した Tang 草稿にはない追加の貢献候補である。ただし他の文献も含む新規性は未確定。Adolphson–Sperber 6.3への適用だけを独立した新機構とせず、中心の定数項定理からの帰結として比較する。
+
+今回の重点点検では、中心定理の変数イデアルによる打切り、標数2を含む Cartier 反復、対数の分母の相殺、指数化の帰納を追い、明白な誤りは発見しなかった。全拡張定理の検証・形式証明・査読ではない。`verify_e12_mirror_integrality.py` の `test_two_blocks()`（次数16、六素数の合同）と `test_cusp()` を再実行し、反例の係数−2も有理演算で確認した。`test_discriminant_walls()` と全既存検算はこの評価では再実行していない。数学的な確度と、新規性の評価を区別する。
 
 [§3.63](papers/sections/ams-simple-walls.tex) の $K_+$ は十本の単純根の自由モノイド。$K_{\ge0}$ の自由基底とは異なる。各単純根で $t=x/\phi_i^2,\ \phi_i=(1+\sqrt{1-4x})/2$。正規化した判別式の $1-4x$ と重み252の $1-t$ を混同しない。標数2の判別式から積の係数は復元できない。単純根壁は係数の形式的な制限で、K3 の滑らかな全単項式局所化に零を代入していない。
 
