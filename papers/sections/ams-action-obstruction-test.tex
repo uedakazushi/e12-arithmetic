@@ -1,0 +1,149 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{一標点のホモトピーを別に指定した場合の判定}
+\label{subsec:ams-action-obstruction-test}
+
+定理\ref{thm:ams-action-integral}は二つの障害の原像を与えた。
+しかし、同じ二つの鎖写像をつなぐ任意のホモトピーを
+指定したときに、それを変えずに二つの式を埋められるかは別の問題である。
+その差をK3の交叉形式を用いて記述する。
+
+係数を$S$とし、$H$にも同じ係数拡大を施す。
+$D^*=H^*(D)$、$M^*=H^*(C^\vee)$と略記する。
+$M^*$は鎖の双対のコホモロジーであり、
+鎖のコホモロジーの双対への置換はしない。
+$X(a)\in D^{|a|}$、$Y(b)\in M^{|b|-2}$を
+前節までの共通の$\mathrm{CO}$の類と、
+$\ell_b$を合成した$\mathrm{OC}$の類とする。
+右作用$\psi\cdot x$には$x\cap-$への前合成を使う。
+以下では二つの引数が少なくとも一方は偶数である場合だけに
+この記号を使い、$D^*$のカップ積は並置する。
+このとき
+\[
+            X(ab)=X(a)X(b),\qquad
+            Y(ab)=Y(b)\cdot X(a).
+\]
+ここでは$m(a,b)=ab$と書いた。
+
+右作用の結合性は写像のホモトピーから従う。
+実際、\cite[(7), (9)]{SheridanBig25}の$\cap$は
+対角の両側加群射$L^1$による係数変更の鎖写像である。
+入力の末尾を先頭の前に置き、そこにコチェインを一つ入れると
+(9)になる。二つの係数変更の合成は、
+外側と内側で消費した語の切断により
+両側加群射の合成の係数変更に等しい。
+定理\ref{thm:ams-action-hh-unit}の証明で
+左に順序付きの二つの別々のコチェインを入れれば、
+同じ$A_\infty$式から、閉じた$x,x'$について
+$L^1(x)L^1(x')$と$L^1(x\cup x')$の間のホモトピーを得る
+\cite[Lemma~4.4]{SheridanFormulae}。
+この議論は同じコチェインを二度入れる式の偏極ではなく、
+二つの隙間を区別するので二で割る必要がない。
+よって$(\psi\cdot x)\cdot x'=\psi\cdot(xx')$を使える。
+
+\begin{proposition}[二つの比較を固定するための有限個の条件]
+\label{prop:ams-action-obstruction-test}
+境界写像が同じ別の一標点の比較を指定する。
+定理\ref{thm:ams-action-integral}の一標点の比較からの差の類を
+\[
+           z(a)\in D^{|a|-1},\qquad q(b)\in M^{|b|-3}
+\]
+とする。積と作用には同じ$\mathrm{CO}$の比較を使って
+四辺を式\eqref{eq:ams-action-obstruction}の規則で作る。
+$H^2(X,\Z)$の基底を$e_j$、
+$e_j e_k=G_{jk}\,\mathrm{pt}$とする。
+二つの$R$が同時に境界となる必要十分条件は次である。
+\begin{align}
+    z(1)&=0,\label{eq:ams-action-test-one}\\
+    G_{jk} z(\mathrm{pt})
+       &= z(e_j) X(e_k)+X(e_j)z(e_k)
+                    &&(1\le j,k\le22),\label{eq:ams-action-test-two}\\
+    q(a)&=Y(1)\cdot z(a)+q(1)\cdot X(a)
+                    &&(a\text{ は }H\text{ の基底元}).\label{eq:ams-action-test-three}
+\end{align}
+特に比較の任意の変更が許されると仮定する必要はなく、
+各系の奇数次のHochschild群全体を求める必要もない。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:ams-action-pair-R}で閉じた差を加えて
+コホモロジーに移す。$H$は有限自由で微分が零なので、
+基底ごとの障害の消滅が写像複体での消滅と同値である。
+二つの式は
+\begin{align*}
+       z(ab)&=z(a)X(b)+X(a)z(b),\\
+       q(ab)&=Y(b)\cdot z(a)+q(b)\cdot X(a)
+\end{align*}
+となる。第一式で$a=b=1$とすると
+$z(1)=2z(1)$なので$z(1)=0$である。
+ここで$X(1)$が$D^*$で単位として作用することは、
+非曲率で通常の単位を持つ場合だけでなく
+定理\ref{thm:ams-action-hh-unit}の設定でも使える。
+実際、$L^1(U(1))\simeq1$を任意の閉コチェインの値に適用し、
+その前後の入力列を順に配分すると左からのカップ積が恒等となる。
+これは両側加群射のホモトピーにコチェインを代入したもので、
+加群微分の中でコチェインの値に当たる項は
+そのHochschild微分にまとまる。
+右からについてもカップ積の交換ホモトピー、
+すなわち一方を他方に一つ入れるbraceの微分を用いればよい。
+零入力の積を含む項はこの微分で同じ全ての隙間を走る。
+他の二条件の必要性は順に第一式で次数二の二元を、
+第二式で$b=1$を用いればよい。
+
+逆に初めの二条件から第一式を全体で示す。
+$G$が整数で単模なので$e^k$を交叉形式についての双対基底に取れる。
+各$j$について$k\ne j$を一つ選ぶと
+\[
+  e_j e^k=0,\qquad e^k e_k=\mathrm{pt}.
+\]
+従って$z(e_j)X(\mathrm{pt})+X(e_j)z(\mathrm{pt})$は
+\[
+ \bigl(z(e_j)X(e^k)+X(e_j)z(e^k)\bigr)X(e_k)
+             +X(e_j)X(e^k)z(e_k)=0
+\]
+となる。逆順も$\mathrm{pt}=e_k e^k$で同様である。
+さらに$\mathrm{pt}$をこの二項積で置き換えると
+$\mathrm{pt}$同士の式も従う。全て整数の双対基底で行ったため、
+二で交叉形式が交代形式になる場合にも通用する。
+最後の条件から
+\[
+ \begin{split}
+ Y(b)\cdot z(a)+q(b)\cdot X(a)
+  &=Y(1)\cdot\bigl(X(b)z(a)+z(b)X(a)\bigr)
+             +q(1)\cdot\bigl(X(b)X(a)\bigr)\\
+  &=q(ba)=q(ab).
+ \end{split}
+\]
+従って作用の式も十分である。
+\end{proof}
+
+例えば他の値を変えず、$\mathrm{CO}$の最高次入力でだけ
+比較に次数三の閉コチェインを足すとする。
+$e_j,e^j$の組に対する積の障害の変化はその類そのものである。
+従って仮にこの群が零でなければ、任意の比較を無条件に
+固定する主張は成り立たない。
+この観察は使用中の相対圏でその群の非零性を仮定して
+比較の証明を行うものではない。
+
+\paragraph{標数二での判定の差を示す代数例.}
+この条件式のみを調べるために、任意の可換環$S$上で
+$D^*=H\oplus H\varepsilon$、$\varepsilon^2=0$、
+$|\varepsilon|=-1$、$M^*=D^*[2]$という正則加群を取り、
+$X,Y$には包含を用いる。これは相対圏のHochschild群を
+計算した例ではない。$z(e_j)=\sum_i e_i A_{ij}\varepsilon$、
+$z(\mathrm{pt})=\lambda\,\mathrm{pt}\,\varepsilon$と書く。
+式\eqref{eq:ams-action-test-two}は
+\[
+        L^t+L=\lambda G,\qquad L=GA
+\]
+である。従って上三角の非対角成分を自由に選べば、
+下三角の非対角成分が一意に決まる。
+対角成分の一般解は$L_{ii}=\lambda(G_{ii}/2)+\xi_i$、
+$2\xi_i=0$である。割り算は偶格子の整数の成分だけに施した。
+$\lambda$と$q(1)$の各一係数も自由なので、
+二つの式に許される変更の組は
+\[
+        S^{233}\oplus S[2]_{\mathrm{tor}}^{22},
+           \qquad S[2]_{\mathrm{tor}}=\{s\in S\mid 2s=0\}
+\]
+となる。体上の次元は標数二で$255$、それ以外では$233$である。
+特にこの判定の解を整数で求めてから還元する方法では、
+一般の標数二の変更を尽くせない。

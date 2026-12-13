@@ -1,0 +1,176 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{Morse系の変更での二つの障害の整係数での消去}
+\label{subsec:ams-action-integral}
+
+\begin{theorem}[局所化前の同時比較]\label{thm:ams-action-integral}
+定理\ref{thm:ams-action-obstruction}の設定で、
+Morse--Smale対と半直線の摂動が異なってよい。
+通常の語の二つの式の比較に対し、一つの$\mathrm{CO}$の
+比較ホモトピーと一つの$\mathrm{OC}$の比較ホモトピーを、
+式\eqref{eq:ams-action-obstruction}の両方の$R$が
+局所化前から境界となるように取れる。
+具体的には、共通の$\Sigma_a$と直接評価の円板を用いた
+命題\ref{prop:ams-action-morse-input}と
+系\ref{cor:ams-oc-doubling-morse}の通常の語の有限区間を使う。
+中央の積の係数だけに落とす必要はない。
+初めのMorse系から$H$への整数の収縮は各々独立に指定できる。
+
+これは正の係数で完備化した曲率を許す計数で成立し、
+正の有界コチェインの挿入後の通常の語長の直和でも成立する。
+特に指定球面の部分圏の生成性、あるいは局所化したK3の
+Hochschild群の偶数性を仮定しない。
+\end{theorem}
+\begin{proof}
+\paragraph{共通な直接計数.}
+まず積$\mu$と$J_*$を固定し、$j_i,p_i$は
+\S\ref{subsec:ams-action-incidence}のものとする。
+$Z=Z_{ab}$、$W=W_{ab}$と略記し、各行で第二の種類の
+一標点の計数を$T_Y$、$k_{Y,i}$で表す。
+$W$は系$i$によらず選んである。
+\[
+                 P_{\mathrm d}(a,b)
+                    =P^2_{\mathrm{dir}}(a,b)+T_Y(W)
+\]
+と置く。$P^2_{\mathrm{dir}}$の境界は
+$B(T_X(a),T_Y(b))-T_Y(Z)$であるから、
+式\eqref{eq:ams-action-W}により
+\[
+           \partial P_{\mathrm d}(a,b)
+            =B(T_X(a),T_Y(b))-T_Y(m(a,b)).
+\]
+両辺で$m(a,b)$には基底で展開した線形結合を使う。
+この式はMorse複体を経由せず、直接評価の二つの演算の間で成り立つ。
+
+\paragraph{奇数次を使う場所.}
+命題\ref{prop:ams-action-exterior}の記号で
+\[
+           \xi_i=l_1+l_2-J_i(W)+r_i(a,b)
+                           \in N_i^{d-\epsilon-1}
+\]
+と置く。このとき
+\[
+ \partial\xi_i=
+   \bigl(J_i(Z)-z_0\bigr)
+   -\bigl(J_i(Z)-n_i m(a,b)\bigr)
+   +\bigl(z_0-n_i m(a,b)\bigr)=0 .
+\]
+$\xi_i$は円板を数える前の有限なMorse複体又はその双対の元である。
+$\epsilon$は偶数であり、K3の奇数次の整数コホモロジーが零なので
+$\partial\tau_i=\xi_i$と解ける。
+実際、積では$\tau_i=h_i\xi_i$、
+作用では$\tau_i=-\xi_i h_i$でよい。
+後者で使う双対の収縮は
+$\psi\mapsto(-1)^{|\psi|}\psi h_i$である。
+これは整数の式であり、係数を替えた後にも同じ原像を用いる。
+
+\paragraph{原像の公式.}
+次の元を取る。
+\[
+            W_i^*= w_1+w_2-L_i(W)-A_i\tau_i .
+\]
+ここで$w_r$は第$i$系の外部区間を動かす長方形の計数である。
+式\eqref{eq:ams-action-outer-first},
+\eqref{eq:ams-action-outer-second}から
+式\eqref{eq:ams-action-WK}と$A_i\partial\tau_i$を引くと、
+\begin{align}
+ \partial W_i^*={}&P_{\mathrm d}-\widetilde P_i
+        -B(k_{X,i}(a),Y_i(b))-B(T_X(a),k_{Y,i}(b))
+              +k_{Y,i}(m(a,b)).
+                   \label{eq:ams-action-through-direct}
+\end{align}
+実際、$P_2$に含まれる$k_{Y,i}(Z)$が
+$L_i(W)$の端の同じ項と消え、
+$A_i(l_1+l_2-J_i(W))$を引き直すと$-A_i r_i$が残る。
+この計算で$T_Y(W)$を各系で別々に選べば、
+二つの系の差を取るときに消す理由がなくなる。
+
+各系から直接評価へのホモトピーの差を
+\[
+              k_X=k_{X,0}-k_{X,1},\qquad
+              k_Y=k_{Y,0}-k_{Y,1}
+\]
+とする。これらの微分は$X_1-X_0,\ Y_1-Y_0$である。
+二つの式\eqref{eq:ams-action-through-direct}を引けば、
+式\eqref{eq:ams-action-pair-R}への原像は
+\begin{equation}\label{eq:ams-action-primitive}
+         W_0^*-W_1^*+B(k_{X,1}(a),k_Y(b))
+\end{equation}
+となる。実際、最後の項の微分は
+\[
+ B(T_X(a)-X_1(a),k_Y(b))
+                 -B(k_{X,1}(a),Y_1(b)-Y_0(b))
+\]
+であり、直接評価を経由した順序と、先に第一の枝を変える
+順序との差を補う。
+作用を式\eqref{eq:ams-action-obstruction}の順序で書くときには、
+さらに$B(k_X(a),k_Y(b))$を足す。
+従って$b$に関し整数の双対基底で戻して二行の原像を得る。
+特に$K_V=\Delta P^1+K_cg_0+c_1K_g$とすれば、
+定理\ref{thm:ams-action-obstruction}の証明の通り、
+共有面も含めた二つのホモトピーの比較が得られる。
+
+\paragraph{収縮を指定した場合.}
+同じMorse系で$j,p,h$だけを替える場合を考える。
+閉じた側の$ja,nb$を$x,y$と略記し、
+変更を$x_1-x_0=\partial s,\ y_1-y_0=\partial t$と書く。
+$y$に対応する$n$の変更の原像は$H$で線形に選び、
+$t=t(b)$、$t_m=t(m(a,b))$とする。
+積の行では両方に同じ$j$の変更の原像を取る。
+整数の同定を誘導することからこの指定は可能である。
+ここで$A,Z,P,U$は同じMorse系のものである。
+\[
+ L=Z(s,y_0)+Z(x_1,t),\qquad
+ M=P(s,y_0)+P(x_1,t)
+\]
+と置く。$Z$は鎖写像なので$\partial L=\Delta Z(x,y)$であり、
+式\eqref{eq:ams-action-pair-P}をこの二組に適用すると
+\[
+ \begin{split}
+ \Delta\widetilde P
+       -B(Us,Ay_0)-B(Ux_1,At)+A t_m
+        &=-\partial M+A(\Delta r-L+t_m),\\
+             \partial(\Delta r-L+t_m)&=0 .
+ \end{split}
+\]
+ここでも括弧の中は閉じた側の奇数次であり、
+整数の収縮により境界である。
+特に$h$の選択だけを替えた場合もこの議論が適用できる。
+従って最初と最後にこの変更を加えられる。
+
+\paragraph{残る選択と係数.}
+同じMorse系で$J_*$を共通のものへ変更するには
+定理\ref{thm:ams-action-edge}を使う。
+その四段階の端の計数は、上の二行を$H$へ移したときにも
+一致することを確認しておく。
+二標点の二つのホモトピーの和を、固定した$x=j a,\ y=n b$で
+評価する。段階一、二では$X,Y$の変更だけがあり、
+段階三では$A$の変更$k_A$が$Z(x,y)$に合成される。
+このときの補正は
+\[
+       (\partial k_A)r=\partial(k_A r)+k_A\partial r .
+\]
+従って$-k_A Z(x,y)$と合わせて、
+境界を除き$-k_A n m(a,b)$が残る。
+段階四では$Z$の変更$K_Z$があり、
+$\Delta r-K_Z(x,y)$は閉じた側の奇数次のサイクルなので境界である。
+このため$H$へ移した後も同じ一標点の変更を
+枝と中央とに用いた式になる。
+これらの比較は式\eqref{eq:ams-action-block-one},
+\eqref{eq:ams-action-block-two}の三角行列の積で合成できる。
+積$\mu$も異なる場合には、一方ずつ同じMorse系に替えてから
+命題\ref{prop:ams-action-copies}を使う。
+そのとき共通の収縮を使えば、$H$に移す補正も制限に関し
+厳密に一致する。包含の逆を取る場合には
+系\ref{cor:ams-action-restriction}の同型条件を用いる。
+
+全ての構成は有限個の基底元、整数の有限自由なMorse複体と、
+各相対類ごとの円板計数による。
+通常の境界分裂では積の零入力も含め、対称な安定化標点は
+各色の軌道ごとに一度数えた。
+正の有界コチェインを挿入する際には、
+定理\ref{thm:ams-action-ordinary}の切断での隙間の分配が
+長方形の計数にもそのまま適用される。
+濾過を切った後に各固定語で有限和を取ってから極限を取る。
+従って初めから曲率を含めた場合も、
+挿入後に通常の語だけを用いる場合も結論が従う。
+\end{proof}

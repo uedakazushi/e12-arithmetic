@@ -1,0 +1,121 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{三本の冪の四項積と共役な二つの射による周期}
+\label{subsec:ams-koszul-moments}
+
+定理\ref{thm:ams-suspension-period}の周期係数を、
+標識から作った twisted complex 上の演算に書き直す。
+以下では切断環の関係式の核を求める手順を必要としない。
+補題\ref{lem:ams-arbitrary-localization}の正の捻り $L_i$ を使い、
+命題\ref{prop:ams-hasse-products}のように局所的に
+$w,x,y,z$ とその平行移動を選ぶ。係数表示と比べるときはその表示の
+四文字を選ぶ。$s=wxy$ とし、
+\[
+          E_d=\operatorname{Hom}^0(L_1,L_{1+d})
+\]
+と書く。積は後の射をずらして合成する。各 $d$ で文字の積で張られ、
+隣接する $w$ と可換という条件が平行移動を一意にするので、
+一般の射にもこの積が定義される。比較により可換である。
+原始 CY 類の $L_1$ 上の trace を $\operatorname{tr}$ とする。
+
+\begin{lemma}\label{lem:ams-koszul-moment}
+正整数の組 $I=(a,b,c)$、$d=a+6b+14c$ に対し、
+$w^a,x^b,y^c$ の Koszul 複体を、空集合の項が $L_1$、
+三元集合の項が $L_{1+d}$ となる向きで $K^0,\ldots,K^3$ と書く。
+その微分を $\partial_j:K^j\to K^{j+1}$ とする。これらの対象の
+最小模型で、次の二条件は一意な
+$\eta_I\in\operatorname{Hom}^2(K^3,K^0)$ を指定する。
+\begin{enumerate}
+\item $\partial_0\eta_I=0$。
+\item $\eta_I$ の後に $\partial_0,\partial_1,\partial_2$ を置いた
+四項積が恒等射となる。符号は全ての組で同じく、
+$\operatorname{Hom}(K^3,K^\bullet)$ の列濾過の $d_3$ の符号を取る。
+\end{enumerate}
+$\mathbf 1=(1,1,1)$ として $\operatorname{tr}(\eta_{\mathbf 1}z)$ は単元である。
+$a,b,c$ を全て一以上とすると、$P\in E_d$ について
+\begin{equation}\label{eq:ams-koszul-moment}
+ \lambda_I(P)=
+ \frac{\operatorname{tr}(\eta_I P)}{\operatorname{tr}(\eta_{\mathbf 1}z)}
+   =[w^{a-1}x^{b-1}y^{c-1}z]P
+\end{equation}
+となる。右辺は $z$ の次数一以下の表示で読む。
+\end{lemma}
+
+\begin{proof}
+複体の全化は零である。普遍係数で重み付きスタックに移すと
+三文字に共通零点はない。実際 $z$ はモニック二次の関係を満たす。
+この完全性を基底変更してもよい。また選んだ文字の変更は三角変換であり、
+三文字の冪の生成するイデアルの根基は変わらない。
+任意の基底で直接確かめるには、これら有限個の変換係数と逆変換も
+Noether 部分環に降ろして同じ議論を適用する。
+
+全化でホモトピーの選択が影響しないことを説明する。
+有限個の捻り上で各 Hom は射影的コホモロジーを持ち、
+最小模型を取れる。例えば平坦な dg 模型を射影的な Hom の
+半自由模型で置換し、射影的コホモロジーからの擬同型を分裂させる。
+その補複体は非輪状で $K$-射影的だから可縮である。
+最小模型では負次数の Hom がなく、複体を twisted complex にするとき
+二列以上進む補正は零である。奇数次の Hom もないので三項積は零である。
+
+列濾過で行は $0,2$ のみである。次数零の行は最後の列の
+$\operatorname{End}^0(K^3)$ 以外零、次数二の行の左端の核が
+第一条件である。よって全化の消滅からこの核と最後の恒等射の直線を
+$d_3$ が同型にする。twisted complex の射の微分で三列進む項は
+第二条件の四項積だけであり、二列進む項はない。
+全ての項の次数は同じ規約で固定される。
+
+第一条件を CY 双対で読めば、核は
+$(E/(w^a,x^b,y^c))_d$ の双対である。
+この商の当該次数は右辺の単項式を基底とする自由直線である。
+$I$ を一方向に一つ増やす二つの複体の間で、
+その文字を含む部分集合には当該文字を掛け、他では恒等とする。
+この鎖写像は最小模型でも閉じている。追加項は負次数だからである。
+大きい組の $\eta$ をその最終項の射と合成すると小さい組の $\eta$ になる。
+実際、始域の前合成と複体の後合成を取った二つの $d_3$ の自然性の正方形で、
+右端の恒等射は共に最終項の同じ射に移り、
+比較先でも左端に入る微分はなく $d_3$ は単射である。
+従って基底単項式での trace は一定であり、完全対より単元である。
+これで式\eqref{eq:ams-koszul-moment}を得た。
+\end{proof}
+
+\begin{theorem}\label{thm:ams-koszul-period}
+$w,x,y$ の重み二十一の単項式 $M=w^i x^j y^k$ 六個について
+$I(M)=(i+1,j+1,k+1)$ とし、次の二射を作る。
+\[
+     S=\sum_M\lambda_{I(M)}(z^2)M,\qquad z^*=S-z .
+\]
+$\lambda_{n\mathbf 1}$ を $\lambda_n$ と略す。
+$N=2h+l$ について、定理\ref{thm:ams-suspension-period}の二種の係数は
+\begin{align}
+ J_{h,l}&=(-1)^h\binom{N}{l}
+               \lambda_{N+1}\bigl(z(zz^*)^h S^l\bigr),\label{eq:ams-koszul-j}\\
+ D_N&=\sum_{j=0}^N\binom Nj^2
+               \lambda_{N+1}\bigl(z^{j+1}(z^*)^{N-j}\bigr).
+               \label{eq:ams-koszul-d}
+\end{align}
+特に標数 $p$ の Hasse 係数は $\lambda_p(z^p)$ である。
+これらは非被約な基底にも成立する。
+\end{theorem}
+
+\begin{proof}
+斉次化した $P_0,P_1$ も同じ記号で書く。補題より
+$S=-P_1,\ zz^*=P_0$ となる。よって第一式は
+式\eqref{eq:ams-suspension-integral}である。
+第二式の和の内側の二項係数を含む積を足す操作は、
+\[
+ z\operatorname{CT}_u\bigl((1+u)z+(1+u^{-1})z^*\bigr)^N
+   = z\sum_{2h+l=N}\binom Nl\binom{2h}h(zz^*)^h S^l
+\]
+そのものである。式\eqref{eq:ams-suspension-log}と合わせればよい。
+$N=p-1$ で各二項係数の二乗は法 $p$ で一である。
+一方 $z^p$ の $z$ の係数は
+$\sum_{j=0}^{p-1} z^j(z^*)^{p-1-j}$ である。
+これは二文字の対称多項式の恒等式なので $z-z^*$ を逆転しない。
+\end{proof}
+
+$L_{1+21\max(2,N+1)}$ までで足りる。$L_i$ 自体の構成には
+定理\ref{thm:marked-twelve-flag-reconstruction}のファイバーと
+直和因子を使う。すなわち四項積とは捻りの最小模型での積であり、
+元の球面上の四入力への制限ではない。
+加法的な射だけで計算したければ補題の第一条件の解を
+基底単項式での値一に規格化してもよい。四項積による規格化の利点は
+全ての $I$ に同じ CY trace 一つを使えることである。

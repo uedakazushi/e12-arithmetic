@@ -1,0 +1,77 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{直接評価を替えたときの一標点の比較の類}
+\label{subsec:ams-action-incidence-choices}
+
+\begin{proposition}[有限区間の選択差]\label{prop:ams-action-incidence-choices}
+積、帯、$J_*$と各系の一標点の演算を固定する。
+定理\ref{thm:ams-action-integral}の一標点のホモトピーの差を
+各系の与えられた$j,p$に合わせて取る。
+このとき$\Sigma_a$の選択、共通の直接評価と有限区間の選択を替えても、
+$k_X,k_Y$は写像複体の境界を除いて変わらない。
+次数二の代表は同じ整数類を持つ複素直線束の
+横断切断の零集合の範囲で替える。
+\end{proposition}
+\begin{proof}
+二つの選択を上付き$0,1$で表す。前節の一標点の式を使うには、
+同じ基底元に対し$\Sigma^1-\Sigma^0$を
+境界に持つ試験条件があればよい。
+点は道でつなぎ、次数零では$X$を固定する。
+次数二では第一Chern類による位相的な複素直線束の分類から、
+二つの切断を同じ滑らかな直線束の切断として表せる。
+切断の道を両端で一定に取り、
+$[0,1]\times X$上で零切断に横断的にする。
+その零集合$\mathcal W$は向き付きコンパクト三次元多様体で、
+射影$\chi:\mathcal W\to X$は両端で所与の代表を与える。
+さらに各因子の層と両Morse系の上昇、降下多様体にも、
+射影が横断的になるように取れる。
+実際、各層に制限した道の切断の零切断との横断性を
+同時に取ればよく、内部の点では切断の局所変分で値を自由に変えられる。
+
+この場合も補題\ref{lem:ams-action-incidence-interval}の
+式\eqref{eq:ams-action-W}, \eqref{eq:ams-action-WK}が使えることを
+確かめる。$\mathcal W$の各時刻の切片が滑らかとは仮定しない。
+内部点又は区間の終点の値を$\chi(z)$に等しくし、
+$z\in\mathcal W$そのものを変数にする。
+条件の余次元は$d-1$になり、外部の境界は
+$\partial\mathcal W$から来る。
+$\chi$の微分と因子の法の条件の検査は同補題と全く同じである。
+長さ無限ではこの変数を遠い交点問題にだけ残す。
+そのため長さの襟でも時刻への射影の全射性は必要ない。
+各端でのデータを保ち、$\mathcal W$の内部と有限長の内部で選ぶ。
+必要なら$z$に依存させてよい。
+境界節点で切るときに$z$を置くのは一標点のある側だけであり、
+もう一方は所与の$\mu$である。
+向きは$\mathcal W$の境界向きで取る。
+次数零の条件$X$を固定して他のデータだけを変えるときも、
+$[0,1]\times X$からの射影を同様に使える。
+
+$J_i^\alpha=J_i(\Sigma^\alpha)$とし、与えられたMorseの代表を
+$n_i$とする。$\partial t_i^\alpha=J_i^\alpha-n_i$と取れば、
+$\widetilde k_i^\alpha=k_i(\Sigma^\alpha)+A_i t_i^\alpha$の
+微分は$T^\alpha-A_i n_i$である。
+式\eqref{eq:ams-action-WK}より
+\[
+  \widetilde k_i^1-\widetilde k_i^0
+    =T(\mathcal W)+
+       A_i(t_i^1-t_i^0-J_i(\mathcal W))+\partial L_i(\mathcal W).
+\]
+括弧は閉じた側の奇数次のサイクルであり境界である。
+二系で差を取れば$T(\mathcal W)$が消える。
+基底ごとの原像を線形に延長すればよい。
+\end{proof}
+
+\begin{corollary}[直接評価を経る継続の合成]\label{cor:ams-action-incidence-edges}
+同じ$\mu$と$J_*$のままMorse系と一標点の摂動を有限回替える。
+上の有限区間で作った一標点の比較は、
+始端と終端の直接の比較に、境界を除いて足し合わされる。
+\end{corollary}
+\begin{proof}
+全系に共通の代表と直接評価を用いれば、
+$k_{ij}=\widetilde k_i-\widetilde k_j$なので
+$k_{ij}+k_{jk}=k_{ik}$である。
+各辺で独立に選んだものも前命題でこれらに替えられる。
+\end{proof}
+
+これは一標点の比較の類の主張である。
+式\eqref{eq:ams-action-primitive}の原像の差の
+次数$-2$の類の消滅を同じ計算から推論することはできない。

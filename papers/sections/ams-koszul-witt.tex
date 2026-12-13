@@ -1,0 +1,140 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{捻り上の Witt 加法と全ての高さ係数の直接計算}
+\label{subsec:ams-koszul-witt}
+
+K3 上で $H^2(W_m\mathcal O)$ の Frobenius の消滅が高さを測ることは
+\cite[Theorem~5.1, Corollary~5.2, Theorem~5.7]{vdGK}による。
+ここでは標識の捻りの Hom の有限個の積でその群と作用を作り、
+標数 $p$ の環上で各段の係数そのものを求める。
+$W_m$ は成分を $0,\ldots,m-1$ とする $p$ 典型 Witt ベクトルである。
+加法、$V$ と標数 $p$ の $F$ は
+\cite[\S\S5.25, 5.27, 5.40, (7.4)--(7.5)]{HazewinkelWitt}の規約を用いる。
+
+整数 $k,m\ge1$ と前小節の $D,E,B_{\nu,n}$ に対して
+\[
+ \mathcal H_m(k)=
+  \left(\prod_{i=0}^{m-1} E_{21kp^i}\right)
+   \bigg/\sum_{\nu=w,x,y}
+      \left(\prod_{i=0}^{m-1}B_{\nu,kp^i}\right)
+\]
+と置く。ここでは分母も含めて \emph{Witt 加法}を使う。
+成分 $i$ を重み $p^i$ としたとき第 $j$ 加法多項式は重み $p^j$ なので
+各群は閉じている。$W_m(D)$ 倍も同様である。
+$[a]$ は第一成分が $a$ で他が零のベクトルとする。
+
+\begin{theorem}\label{thm:ams-koszul-witt}
+成分 $i$ を $s^{kp^i}$ で割ると自然な同型
+\[
+    \mathcal H_m(k)\simeq H^2(Z,W_m\mathcal O_Z)
+\]
+が得られる。$k$ を $k'\ge k$ に替える同型は第 $i$ 成分に
+$s^{(k'-k)p^i}$ を掛ける。切断は末尾の消去であり、
+$V:\mathcal H_{m-1}(pk)\to\mathcal H_m(k)$ は先頭に零を付ける写像である。
+$D$ が標数 $p$ なら
+\[
+     F:\mathcal H_m(k)\longrightarrow\mathcal H_m(pk),\qquad
+                (A_i)_i\longmapsto (A_i^p)_i
+\]
+が構造層の絶対 Frobenius による作用である。
+
+$\mathcal H_m(1)$ での $[z]$ の像を $\epsilon$ とし、$k$ の違いは
+上の同型で同一視する。標数 $p$ で一意な $c_j\in D$ により
+\begin{equation}\label{eq:ams-koszul-witt}
+       F\epsilon=\sum_{j=0}^{m-1}V^j([c_j]\epsilon)
+                   \quad\text{in }\mathcal H_m(p)
+\end{equation}
+と書ける。右辺の $\epsilon$ は各項で長さ $m-j$ に切る。
+この族は $m$ に関して両立し、
+$c_0,\ldots,c_{i-2}$ が零なら $c_{i-1}$ は
+式\eqref{eq:ams-koszul-units}の $[p]$ の $p^i$ 次係数そのものである。
+従って先行イデアルを法として命題\ref{prop:ams-period-typical}の
+$v_i$ に等しく、平滑開では定理\ref{thm:ams-curvature-height}の
+$q(e,v_i)$ にも等しい。二つの参照先の $v_i$ は別の記号である。
+\end{theorem}
+
+\begin{proof}
+アフィン交叉での高次コホモロジーの消滅は
+$W_m\mathcal O$ の逐次商 $\mathcal O$ から従う。
+同じ濾過で一次は消滅し、二次は切断ごとに全射で核が
+$H^2(\mathcal O)$ となる。$Z$ の代わりに境界解消を用いても、
+構造層の比較からこの比較を得る。分数を取る写像は重みから加法的である。
+左辺では最終成分への挿入によって、長さを一つ短くする写像の核に
+$E_{21kp^{m-1}}/\sum B_{\nu,kp^{m-1}}$ が全射する。
+実際、短い表示で分母に属する各項を末尾零で持ち上げて引けばよい。
+この全射と右辺の核への写像の合成は $\lambda_{kp^{m-1}}$ による同型である。
+よって帰納法で全体の同型を得る。作用の式は分数の上で直ちに従う。
+
+\paragraph{繰り上がりの計算.}
+最初に $(z^p,0,\ldots,0)$ を置く。第 $j$ 段では
+それ以前の成分を全て零にしてあるとする。$n=p^{j+1}$ と置き、
+残った成分 $A_j$ を
+\[
+   c_j=\lambda_n(A_j),\qquad A_j=c_j e_n+\sum_\nu A_{j,\nu},
+                 \qquad A_{j,\nu}\in B_{\nu,n}
+\]
+と分ける。$V^j[c_j e_n]$ と三つの $V^j[A_{j,\nu}]$ を
+Witt 加法で引く。後の成分は変わり得る。これで次の段へ進める。
+上の核の同定により $c_j$ は順に一意で、分け方には依存しない。
+同じ操作は任意の入力にも使える。よってこの一列で $F$ 全体が決まる。
+実際、標数 $p$ では $FV=VF$ であり $F([b]\epsilon)=[b^p]F\epsilon$
+だからである。例えば $c_0=0$ で $z^p=A+B+C$ と三つの面に分けたとき
+\begin{equation}\label{eq:ams-koszul-carry}
+       c_1=\lambda_{p^2}\left(
+          \frac{(A+B+C)^p-A^p-B^p-C^p}{p}\right).
+\end{equation}
+括弧は第二 ghost 成分で得る整数多項式を評価する記法であり、
+標数二では $AB+BC+CA$ である。
+
+\paragraph{形式群での係数.}
+$\mathscr E_p(T)=\exp(\sum_{r\ge0}T^{p^r}/p^r)$ を取る。
+その $p$ 整性は
+$\prod_{(d,p)=1}(1-T^d)^{-\mu(d)/d}$ との有理対数の一致、
+および $\mathbf Z_p$ での非負整数の稠密性から従う。
+$\mu$ は数論の Möbius 関数である。
+$(a_j)\mapsto\prod_{j<m}\mathscr E_p(a_j T^{p^j})^{-1}$
+は $T^{p^m}$ 未満で加法を乗法に移す。
+実際、普遍環の有理対数で $T^{p^r}$ の係数は
+第 $r$ ghost 成分の $-1/p^r$ 倍である。従って整な等式として特殊化できる。
+
+三重交叉で $\epsilon$ をこの写像に通すと
+$\gamma(T)=[\mathscr E_p(XT)^{-1}]$ となる。
+一次項は $-X$ であり、定理\ref{thm:ams-koszul-units}と同じ接基底を持つ座標である。
+標数 $p$ で $\gamma(T)^p$ は $F\epsilon$ に対応する級数に
+$T^p$ を代入したものだから、全ての長さを合わせて
+\[
+             \gamma(T)^p=\prod_{j\ge0}\gamma(c_j T^{p^{j+1}})
+\]
+を得る。これは冪零な各切断での恒等式である。
+先行項の消滅後に最初に調べる係数は接基底を保つ座標変更で変わらない。
+これで主張が従う。
+\end{proof}
+
+全ての $c_j$ は有限個の Hom で計算される。具体的には $c_{m-1}$ までに
+$L_{1+21p^m}$ までで足り、二つの直和分解の選択も基底変更して使える。
+$\mathcal H_m(k)$ 自体については標準形の座標と演算を係数変更する。
+$W_m(D)$ 加群の通常の tensor が任意の係数変更で同型を与えるとの主張はしない。
+また長さの逆極限を取る場合にも各段の比較を先に行う。
+この $F$ は絶対 Frobenius の存在する標数 $p$ での作用であり、
+$p$ 完備基底上の $TC^-$ から $TP$ への写像とは区別する。
+
+\paragraph{有限検算.}
+\texttt{verify\_e12\_koszul\_witt.py} では
+式\eqref{eq:ams-koszul-d}、補正した単元の対数微分、四文字の冪を
+一つの例で $N=11$ まで照合する。
+$s=7$ の数値検算では四重交叉の因子分解と $g(b)$ の斉次化も八次まで調べる。
+さらに面に分ける順序を二通りにし、第二成分では混合項、
+その後も含めては整数への持上げで ghost 成分を用いて検算する。
+標数二で定理\ref{thm:ams-suspension-two}の各段が初めて非零となる例を取り、
+奇素数で $S=0,\ P=-x^7-y^3+x^a y^b+x^c y^d$ とした次の例も得る。
+\[
+\begin{array}{c|cc|c}
+ p &(a,b)&(c,d)& (c_0,c_1,\ldots)\text{ の先頭}\\ \hline
+ 3&(2,0)&(1,2)&(0,2)\\
+ 3&(2,1)&(3,1)&(0,0,1)\\
+ 5&(1,2)&(3,0)&(0,3)\\
+ 7&(4,1)&(0,2)&(0,6)
+\end{array}
+\]
+各行では $w=1$ とした。いずれも式\eqref{eq:ams-period-hazewinkel}に
+整数値の持上げと $\sigma=\mathrm{id}$ を使った結果と比較した。
+これは全係数模型での検算であり、各例の平滑性は必要としない。

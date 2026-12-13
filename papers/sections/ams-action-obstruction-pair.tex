@@ -1,0 +1,118 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{局所化前の比較を二つの閉じた条件の問題に移す}
+\label{subsec:ams-action-obstruction-pair}
+
+定理\ref{thm:ams-action-obstruction}で残った式
+\eqref{eq:ams-action-obstruction}を、比較の四辺を実際に
+有限のMorse区間で作って調べる。
+目標は障害を入れる群の消滅ではなく、
+同じ一標点の継続を積と作用に用いたときの
+二つの障害の代表に、同時に原像を与えることである。
+
+$H=H^*(X,\Z)$とし、必要な係数拡大を省略する。
+$H$は有限自由で偶数次だけであり、積を$m$とする。
+$Q_i$は第$i$のMorse複体、$S_i$はその三本の流線による積、
+$U_i=\mathrm{CO}_i:Q_i\to D$、
+$O_i=\mathrm{OC}_i:C\to Q_i[2]$と書く。
+まず通常の積$\mu$を固定し、$C,D$を二つの系で共通にする。
+鎖の双対には、鎖を係数濾過で完備化した場合は連続双対を使う。
+作用の出力は$b\in H$を掛けて積分して調べる。
+すなわち
+\[
+      \ell_b(z)=\int_X b z
+\]
+を使う。このとき$(a,b)$の第一引数はどちらの問題でも
+$\mathrm{CO}$への入力であり、第二引数は積では入力、
+作用では出力に掛ける類である。整数のPoincar\'e対が完全なので、
+全ての$b$での式はもとの式に戻せる。
+
+閉じた側の複体$N_i$、円板を数えた後の複体$E$、
+鎖写像$A_i:N_i\to E$と次数の補正$\epsilon$を
+\[
+\begin{array}{c|cccc}
+        & N_i&E&A_i&\epsilon\\ \hline
+   \text{積}& Q_i&D&U_i&0\\
+   \text{作用}&(Q_i[2])^\vee&C^\vee& y\mapsto y O_i&2
+\end{array}
+\]
+で定める。$j_i,p_i,h_i$は定理\ref{thm:ams-action-obstruction}の
+整数の収縮とする。$n_i(b)$を積では$j_i b$、
+作用では$\ell_b p_i$と置く。後者では標的の次数のシフトを含める。
+$\epsilon$の分だけずらせば$n_i$は$H$からのコホモロジー同型である。
+第一の入力には両方で$j_i a$を使う。
+
+以下の二項演算は、次数零の鎖写像として使う。
+$x\in Q_i,\ y\in N_i,\ X'\in D,\ Y'\in E$として
+\[
+\begin{array}{c|cc}
+   & Z_i(x,y)\in N_i & B(X',Y')\in E \\ \hline
+ \text{積}& S_i(x,y)& X'\cup Y'\\
+ \text{作用}&
+  (-1)^{|x||y|}y S_i(x,-)&
+  (-1)^{|X'||Y'|}Y'(X'\cap -).
+\end{array}
+\]
+作用の行は閉じた側でも円板側でも、第一引数の次に
+評価の汎関数を置くための符号である。
+$P_i$を定理\ref{thm:ams-action-ordinary}の
+$P^1+P^2$とし、積ではそのまま、作用では
+\[
+      P_i(x,y)=(-1)^{(|x|+1)|y|}\,y H_{\mathrm{act},i}(x,-)
+\]
+と書く。この式で$H_{\mathrm{act},i}$は標的を$Q_i[2]$とした
+次数$-1$の写像である。従って
+\begin{equation}\label{eq:ams-action-pair-P}
+       \partial P_i=B(U_i\otimes A_i)-A_iZ_i .
+\end{equation}
+実際、汎関数を次数$-1$の演算とその第一引数を跨いで
+移動してから評価する。微分が演算に作用するときの
+$(-1)^{|y|}$と合わせると上の$B,Z_i$の置換になる。
+この符号は後で二つの奇次数のホモトピーを組み合わせる際にも必要である。
+
+\begin{lemma}[閉じた側で吸収できる選択]\label{lem:ams-action-pair-transfer}
+同次な$a,b$に対し、$d=|a|+|b|$と置く。
+$Z_i(j_i a,n_i b)-n_i m(a,b)$の原像$r_i(a,b)$を
+$N_i^{d-\epsilon-1}$で取る。すなわち
+\[
+       \partial r_i(a,b)=Z_i(j_i a,n_i b)-n_i m(a,b).
+\]
+このとき
+\[
+          \widetilde P_i(a,b)=P_i(j_i a,n_i b)+A_i r_i(a,b)
+\]
+は定理\ref{thm:ams-action-obstruction}で$H$に移した
+二つのホモトピーの和に、境界を除いて一致する。
+\end{lemma}
+\begin{proof}
+補題\ref{lem:ams-action-morse}と
+$\ell_b(m(a,z))=\ell_{m(a,b)}(z)$より、原像が存在する。
+積では$h_i S_i(j_i a,j_i b)$、作用では
+$(\ell_b p_i)S_i(j_i a,h_i -)$がその一つである。
+これらを使うと定理の補正そのものになる。
+別の選択との差は$N_i$の奇数次のサイクルであり、整数上で境界である。
+この議論に$C$又は$D$の奇数次の消滅は要らない。
+\end{proof}
+
+終端から始端を引く差を$\Delta$とし、添字$0,1$でそれらを表す。
+$X_i(a)=U_i j_i a,\ Y_i(b)=A_i n_i b$と書く。
+$\partial k_X=X_1-X_0,\ \partial k_Y=Y_1-Y_0$を満たす
+一標点の比較を用い、積では$Y_i=X_i,\ k_Y=k_X$とする。
+作用の$k_Y(b)$は入力$b$で出力を評価したホモトピーである。
+式\eqref{eq:ams-action-obstruction}のこの座標での代表は
+\begin{equation}\label{eq:ams-action-pair-R}
+ \begin{split}
+   R(a,b)={}&\Delta\widetilde P(a,b)
+        -B(k_X(a),Y_0(b))-B(X_1(a),k_Y(b))\\
+        &\quad +k_Y(m(a,b)).
+ \end{split}
+\end{equation}
+作用では先に$\lambda$、次に$O$を替えた式である。
+実際、式\eqref{eq:ams-action-obstruction}の
+$K_b f_0+b_1K_f$はこの行では逆順の変更を表す。
+この点を明示すると、上の二つの$B$の和から
+$B(X_0(a),k_Y(b))+B(k_X(a),Y_1(b))$を引いた差は
+$\partial B(k_X(a),k_Y(b))$である。
+従って式\eqref{eq:ams-action-pair-R}の原像には、
+作用の場合、$B(k_X(a),k_Y(b))$を足せば
+式\eqref{eq:ams-action-obstruction}の順での原像が得られる。
+同じ理由で、次に使う二項の積の変更順の違いも追跡できる。

@@ -21,7 +21,7 @@
 \newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \title{\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.61}
+\author{}\date{2026年12月13日\quad v0.62}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -315,6 +315,10 @@ smallなHodge平坦座標との比較に必要な基礎論は
 共有端と二つのホモトピーを比較する。
 定理\ref{thm:ams-action-obstruction}では Morse 複体そのものを替えたときの
 比較障害を与え、局所化後の指定部分圏でその消滅を示す。
+定理\ref{thm:ams-action-integral}では局所化前に戻り、
+二つの直接の交点条件の間の道と、外部の辺を順に動かす長方形により、
+両方の障害が同時に消える一標点の継続を構成する。
+ここで消滅を使うのは閉じた K3 の奇数次の整数コホモロジーである。
 はめ込み模型からの向きの比較は別の入力である。
 命題\ref{prop:ams-flip-conic}では補助直線で安定化して二節の行列式を計算し、
 系\ref{cor:ams-flip-sign}では符号付きの混合比較の下で補正前の符号も決める。
@@ -406,6 +410,16 @@ $P^0$ の計算に対し、ここでは三重対角の四段目から
 定理\ref{thm:ams-higgs-five-vanish}は Hasse 零上で上記の商への像を消し、
 定理\ref{thm:ams-higgs-six-determinant}は Hasse の仮定なしに
 六文字に残る四形式を階数四十五の部分加群に属する四十個まで減らす。
+定理\ref{thm:ams-higgs-five-edges}は Hasse 零上で三双曲対の制限を
+法二で消し、高さ三以上では五文字全体を消す。
+六文字では順序付き基底の変更に伴う項を残して二形式が
+交代形式の倍数であることも示し、
+定理\ref{thm:ams-higgs-six-coordinates}で残る座標の独立性を確かめる。
+巡回語に対する交換子関係の処理には
+\cite[Theorem~1.1.4, \S1.2, Appendix~A]{SchedlerCyclic}の先例がある。
+ここでの射影は長さ六で内部微分を保つ。
+定理\ref{thm:ams-higgs-six-equal}で二通りの順の係数が一致し、
+消滅の判定には法二の九百一個の値が残る。
 定理\ref{thm:ams-higgs-all-forms}では、四入力以降に基底四形式以上の
 補正を許すと、同じ条件で全形式への移送が可能であることを示す。
 積は十二入力で打ち切れる。この移送にも $u=0$ を仮定する。
@@ -468,7 +482,8 @@ $p$ 曲率で判定する。比較の濾過についての条件は不要であ�
 第三係数の計算と高さ四以上の判定の下限を、
 四十三以下と $p\equiv2\bmod3$ で定理\ref{thm:ams-third-septic}に示す。
 定理\ref{thm:ams-third-axis}は位数七の自己同型を持つ二点の同時変形を使い、
-未決の素数を $p\equiv1\bmod42,\ p\ge127$ に絞る。
+残りの $p\equiv1\bmod42,\ p\ge127$ では
+定理\ref{thm:ams-third-four}が位数四の作用を使って下限を与える。
 
 混合積については\cite[(3.12)--(3.13)]{AbouzaidKraghSimple}の
 埋め込みの場合の比較を使う範囲を補題\ref{lem:ams-mixed-local}で指定する。
@@ -606,6 +621,14 @@ Hasse--Witt 行列と周期の合同には
 命題\ref{prop:ams-period-typical}では
 \cite[Theorem~1]{VlasenkoCongruences}の関数等式による再帰を、
 先行する高さ条件で割った非被約基底でも使える形にする。
+定理\ref{thm:ams-koszul-period}では、十二標識から作る捻り上の
+四項積と CY trace により同じ周期係数を直接計算する。
+さらに三本の射の冪を通る部分群を使い、
+定理\ref{thm:ams-koszul-units}で四開集合の整数座標を、
+定理\ref{thm:ams-koszul-witt}で有限長の Witt コホモロジーと作用を得る。
+\cite[Theorems~5.1, 5.7]{vdGK}の高さ判定に対して、
+ここでは標数 $p$ の環の中で Witt 加法を使い、
+先行する高さ係数を消した後の次の係数を計算できる。
 この部分はFukaya側の接続定理の監査から独立である。
 さらに命題\ref{prop:ams-mixed-comparison}は指定した負巡回比較を誘導する
 混合複体の導来圏での同型が一意であることを示す。
@@ -936,6 +959,11 @@ $[D(F_{504})/(\mathbf G\rtimes\mathbf G_m)]\to\mathscr P_{M,H_{30}}$
 定理\ref{thm:ams-ten-square}は
 \cite[Propositions~2.7, 2.9]{HTProjectiveTwists}の曲線上の構成に関連して、
 混標数の完備局所環上で枝の一次項が消えても二乗を延長する双加群を与える。
+定理\ref{thm:ams-ten-space}は \cite[Theorem~4.2.1]{LieblichComplexes}を用い、
+この枝を自己同値空間上の因子として与える。
+定理\ref{thm:ams-ten-words}では \cite[Theorem~2.7(4)]{VolkovTwoTwists}の
+自由群に対して、全変形に延びる部分群を決定する。
+定理\ref{thm:ams-ten-powers}ではその因子の重複度と形式 Brauer 群の高さを結び付ける。
 Cartier随伴、Koszul完全性、導来Morita理論という一般手法は既知であり、
 本稿ではこれらを本例の整数標識と固定した有限加群へ具体化する。
 補題\ref{lem:marked-degreewise-polynomial-transfer}は、中央MF複体の各次数の
@@ -1065,6 +1093,10 @@ determinant形式の全整数での原始正規化は
 では指定した横断直線ごとに持上げを構成する。
 定理\ref{thm:so-hyperplane}は一般の五変数の超平面で共通の持上げを与える。
 定理\ref{thm:so-transfer-obstruction}では六変数での特定の移送法の障害を示す。
+定理\ref{thm:so-arc-algebra}は同じ族で重み九十六までの生成部分の像を計算し、
+整数不変式への持上げが存在するために必要な生成元の重みを制限する。
+系\ref{cor:so-arc-indecomposable}は持上げの成否によらず、
+整数不変式環が重み百十九以下の元では生成されないことを示す。
 豊富類$H_n=nO+(2n+1)F-\rho$のうち、奇素数では
 $H_{30}^2=1240$と$H_{32}^2=1492$を使い分け、二では
 $(H_{31}+F)^2=1426=2\cdot713$を用いる。
@@ -4348,6 +4380,20 @@ classicalまたは切断した変形問題の比較と、
 \input{sections/ams-higgs-six-determinant}
 \input{sections/ams-third-axis}
 \input{sections/ams-ten-square}
+\input{sections/ams-action-obstruction-pair}
+\input{sections/ams-action-incidence}
+\input{sections/ams-action-incidence-interval}
+\input{sections/ams-action-exterior}
+\input{sections/ams-action-integral}
+\input{sections/ams-action-incidence-choices}
+\input{sections/ams-action-obstruction-test}
+\input{sections/ams-higgs-five-edges}
+\input{sections/ams-higgs-six-coordinates}
+\input{sections/ams-koszul-moments}
+\input{sections/ams-koszul-units}
+\input{sections/ams-koszul-witt}
+\input{sections/ams-third-four}
+\input{sections/ams-ten-global}
 
 \section{整保型形式環の定義と比較問題}
 群とlevelを固定した正規な整直交Shimura模型の
@@ -17517,8 +17563,13 @@ $B_{\mathrm{SO}}/C_{\mathrm{char}}$の非零性を推定したりはしない。
 \input{sections/ams-so-transverse-line}
 \input{sections/ams-so-hyperplane}
 \input{sections/ams-so-transfer-obstruction}
+\input{sections/ams-so-arc-algebra}
 
 \begin{thebibliography}{GHHPS}
+\bibitem[Sch16]{SchedlerCyclic}
+T. Schedler, \emph{Zeroth Hochschild homology of preprojective algebras over the integers},
+\url{https://arxiv.org/abs/0704.3278v3}.
+確認箇所：Theorem~1.1.4, \S1.2, Appendix~A.
 \bibitem[Gan23]{GanCircle}
 Sheel Ganatra,
 \emph{Cyclic homology, $S^1$-equivariant Floer cohomology, and Calabi--Yau structures},
@@ -17586,7 +17637,7 @@ and the integral cohomology of $G/P$},
 M. Lieblich and M. Olsson,
 \emph{Deformation theory of perfect complexes and traces},
 \url{https://arxiv.org/abs/2104.12736v2}.
-確認箇所：\S1.3, Theorem~1.6(i).
+確認箇所：\S1.3, Theorem~1.6(i), (9.11.1), Propositions~9.12, 9.14.
 
 \bibitem[Sz02a]{SzendroiArtin}
 B. Szendr\H{o}i, \emph{Artin group actions on derived categories of threefolds},
@@ -17965,6 +18016,16 @@ Daniel Huybrechts and Richard Thomas,
 Math. Res. Lett. \textbf{13} (2006), 87--98.
 \url{https://arxiv.org/abs/math/0507040v2}.
 確認箇所：Propositions~2.7, 2.9, Remark~2.8.
+\bibitem[Lie06]{LieblichComplexes}
+Max Lieblich,
+\emph{Moduli of complexes on a proper morphism},
+\url{https://arxiv.org/abs/math/0502198v2}.
+確認箇所：Theorem~4.2.1, Lemma~4.3.2, Corollary~4.3.3.
+\bibitem[Vol19]{VolkovTwoTwists}
+Y. Volkov,
+\emph{Groups generated by two twists along spherical sequences},
+\url{https://arxiv.org/abs/1901.10904v2}.
+確認箇所：Theorem~2.7(4), Corollary~3.4.
 \bibitem[Vla15]{VlasenkoHW}
 M. Vlasenko,
 \emph{Explicit $p$-adic unit-root formulas for hypersurfaces},
@@ -18642,7 +18703,8 @@ Michiel Hazewinkel,
 \emph{Witt vectors. Part~1},
 arXiv:0804.3888 (2008).
 \url{https://arxiv.org/abs/0804.3888}.
-確認箇所：\S17, (17.1)。整数係数の一変数の単元と necklace 座標。
+確認箇所：\S\S5.25, 5.27, 5.40, (7.4)--(7.5) の Witt 演算、
+\S17, (17.1) の整数係数の一変数の単元と necklace 座標。
 \bibitem[FC25]{FlynnConnolly}
 Ois\'in Flynn-Connolly,
 \emph{An obstruction theory for strictly commutative algebras in positive characteristic},
