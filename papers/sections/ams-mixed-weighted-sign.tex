@@ -1,0 +1,160 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{符号比を未定にしたまま四次和を移す}
+\label{subsec:ams-mixed-weighted-sign}
+
+補題\ref{lem:ams-mixed-repeat}は同じ文字を二度使う五入力の式を
+反転側に課した。これを通常の側だけで使う方法を示す。
+反転側では互いに素な文字の語だけでよい。
+以下で$\eta$は補題\ref{lem:ams-mixed-pure}の共通の符号比とし、
+$\xi=-\eta$と置く。各$x_i$の像$T(x_i)$を表す弦の基底を$y_i$とする。
+四文字の順序を$w,x,y,z$に固定し、$Z=X,Y$に対してそれぞれ
+$z_i=x_i,y_i$とし、
+\[
+ Q_Z^\xi=\sum_{\pi\in\mathfrak S_4}
+   \xi^{\operatorname{inv}(\pi)}
+   \mu^4(z_{\pi(w)},z_{\pi(x)},z_{\pi(y)},z_{\pi(z)})
+\]
+を鎖上で定める。
+出力は重み零の次数零である。
+
+\begin{proposition}[反転入力に重複のない四次和の移送]\label{prop:ams-mixed-weighted}
+上記の計数で$Q_Z^\xi$は閉じており、
+$[Q_Z^\xi]=r_Z^\xi u_Z$とすると
+\[
+                         r_Y^\xi=r_X^\xi\in\{1,-1\}.
+\]
+\end{proposition}
+\begin{proof}
+$X$では補題\ref{lem:ams-mixed-pure}により和の一項だけが
+符号付きの一点だから、主張のうち閉性と原始性が従う。
+$Y$の通常の複体で、相異なる単集合の積を入れ替えたときの比も
+命題\ref{prop:ams-mixed-triples}により$\eta$である。
+これは鎖上で成り立つ。実際、この二文字の重みの鎖群は
+一つの弦だけであり、境界がない。
+従って内側に二項積を置いた項を隣接交換で対にすると
+$1+\xi\eta=0$により消える。単集合は全て懸垂後偶数である。
+三つの相異なる単集合への三項積は、重みの行先が
+分数次数$3/2$しか持たず、必要な$1/2$がないので零となる。
+従って通常の四入力の式から$\partial Q_Y^\xi=0$である。
+
+各順列の四つの単集合の間又は両端の五箇所に$A$を入れ、
+左を$x_i$、右を$y_i$とした五入力の語を取る。
+出力は重み零の次数零に限る。
+命題\ref{prop:ams-mixed-five-geometric}の各語の境界の証明を、
+順列の和を取る直前まで使う。
+実際、通常の端の仮定には
+補題\ref{lem:ams-linear-chords}、
+命題\ref{prop:ams-strip-breaking}と\ref{prop:ams-strip-collar}、
+向きには命題\ref{prop:ams-mixed-closure}を使う。
+指数は命題\ref{prop:ams-mixed-five-geometric}直後の端の変形で与えられる。
+この証明での正則性と泡の排除は順列の係数によらず、
+全ての$X$の枝で入力に重複がない。
+微分を含む面は閉じた入力と出力の境界を法として除ける。
+
+残る式を$\xi^{\operatorname{inv}(\pi)}$倍して足す。
+純粋な二項積を先に施す項は、$A$の位置を変えずに隣接交換で消える。
+$A$を含む二項積を先に施す項は、同じ順列で
+$A$を一つ隣に移した語との間で消える。
+実際、$L(x_i)=R(y_i)$は鎖上でも等しく、
+$\mu^2(x_i,A)+\mu^2(A,y_i)=0$である。
+内側に三項積を持つ項と、内側に$A$を含む四項積を持つ項は零である。
+前者が純粋な場合は上と同じであり、
+混合の場合は$m=2,3$個の単集合と$A$からなる出力に
+分数次数$1-m/2$が必要だが、対応する重みには$m/2$しかない。
+残る純粋な四項積の前には$A$があるときだけ負号が付き、
+\[
+             [\mu^2(Q_X^\xi,A)]-[\mu^2(A,Q_Y^\xi)]=0
+\]
+となる。重み零の次数零の閉じた代表は両側とも一意である。
+命題\ref{prop:ams-mixed-triples}により
+$(r_X^\xi-r_Y^\xi)[A]=0$となり、結論が従う。
+\end{proof}
+
+\begin{lemma}[反復文字を通常の球面に置く]\label{lem:ams-mixed-repeat-ordinary}
+$\eta=-1$であり、通常の$Y$のコホモロジー代数は
+四文字の整数の外積代数である。
+\end{lemma}
+\begin{proof}
+一文字$i$を固定し、四つの文字に$i$をもう一つ加えた
+多重集合の異なる語$V$を取る。
+通常の$Y$の五入力の式を$\xi^{\operatorname{inv}(V)}$倍して足す。
+ここで転倒数は同じ文字の対を数えない。
+入力の微分は零であり、五項積は分数次数$-1/2$の行先がなく零である。
+二項積を内側に持つ項で異なる文字を掛けるものは前命題と同じく相殺する。
+同じ文字の積と、重複のある三文字の三項積は重みの成分差が
+二以上になり零である。相異なる文字の三項積も零である。
+
+従って四項積を内側とする項だけが残る。
+重複のある四文字でも行先の重みがない。
+$W$を相異なる四文字の語とすれば、$Wi$では四項積が先頭にあり、
+$iW$ではその前に懸垂後偶数の一文字がある。
+この二種類は同じ語から両方の項が出る場合も
+それぞれの挿入として数える。
+$g_i,l_i$を$i$より大きい文字、小さい文字の個数とすると、
+転倒数は順に$\operatorname{inv}(W)+g_i,\operatorname{inv}(W)+l_i$である。
+従って通常のコホモロジーに移すと
+\[
+  0=r_Y^\xi
+    \bigl(\xi^{g_i}\mu^2(u_Y,y_i)+\xi^{l_i}\mu^2(y_i,u_Y)\bigr)
+   = r_Y^\xi(\xi^{g_i}-\xi^{l_i})y_i .
+\]
+$g_i+l_i=3$は奇数であり、$r_Y^\xi=\pm1$、
+$y_i$は無限位数である。従って$\xi=1$、$\eta=-1$となる。
+各文字の平方は重みから零である。
+互いに素な二つの真部分集合の積は
+補題\ref{lem:ams-mixed-pure}と命題\ref{prop:ams-mixed-triples}
+により、対応する原始元になる。
+よって通常の結合的な積で相異なる単集合を掛けたものは
+各成分の基底となり、単位と合わせて外積代数を与える。
+\end{proof}
+
+\begin{theorem}[同じ球面と次数原点での補正前の符号]\label{thm:ams-mixed-absolute}
+定理\ref{thm:ams-framed-integral-hms}の補正前の比較で、
+命題\ref{prop:ams-pants-lift}と同じ被覆、球面、枝の対応、
+及び第一の持ち上げの次数原点を取る。
+長さ零の挿入には式\eqref{eq:ams-cap-coordinate}を使う。
+通常の埋め込みの整数Floer理論と
+\cite[(14), (28)--(30), Appendix~C.2]{SheridanBig25}の規約の下で
+\[
+                      s=-1,\qquad \widehat\Phi=\iota^*\Phi
+\]
+となる。
+\end{theorem}
+\begin{proof}
+$\xi=1$だから、命題\ref{prop:ams-mixed-weighted}は
+通常の四次和の等式$r_Y=r_X$を与える。
+反転側の二つの係数を
+\[
+       \mu^2(\mu^2(x_w,x_x),\mu^2(x_y,x_z))=\gamma m,
+       \qquad Q_X^1=q e
+\]
+と書く。
+補題\ref{lem:ams-mixed-pure}が与える円錐曲線、二つの直線、
+定数三角形が、命題\ref{prop:ams-flip-conic}の四つの解である。
+同命題の固定領域の向きと
+\S\ref{subsec:ams-sign-pearl}の領域及び標点の線の置換により
+$q=-\gamma$である。四文字の順序の反転は四次和を変えず、
+二項積による最高外積でも転倒数が六である。
+補題\ref{lem:ams-flip-constants}の符号で
+$u_X=\tau_0 e$、$p_{\mathrm{mix}}=\tau_2 m$、
+$\tau_0\tau_2=1$となる。
+
+命題\ref{prop:ams-mixed-triples}から
+$r_Y=\tau_0 q$、$g_Y=\gamma\tau_2 x_P$である。
+命題\ref{prop:ams-pants-lift}により$t_0(x_P)=-1$だから、
+系\ref{cor:ams-pants-central}で
+\[
+               s=-r_Y t_0(g_Y)
+                =\tau_0\tau_2 q\gamma=-1 .
+\]
+定理\ref{thm:ams-framed-integral-hms}で指定した補正を代入する。
+\end{proof}
+
+この判定は同じ次数付き球面を使う継続では
+補題\ref{lem:ams-central-cap}と定理\ref{thm:ams-common-spheres}
+により変わらない。
+別の長さ零の座標、任意の番号の取り替えや追加の奇数shiftについての
+符号を主張していない。
+また、用いた混合領域はここに列挙した入力とその切断であり、
+はめ込みを含む全入力の整数$A_\infty$圏を構成してはいない。
+整数で符号を決めた後の基底変更では標数二でも同じ補正を使う。

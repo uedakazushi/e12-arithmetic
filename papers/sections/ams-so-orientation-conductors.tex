@@ -1,0 +1,166 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{臨界点の退化と二点の出現を分ける三つの導手}
+\label{subsec:so-orientation-conductors}
+
+標数二で $B\subset T=\ker\partial\subset Q_0$ と
+$B^\sharp=B[\lambda]\subset T[\lambda]\subset Q_0$ を比較する。
+有限双有理な包含 $P\subset N$ について
+$(P:N)=\{a\in N:aN\subset P\}$ と書く。
+ここでの導手は係数空間上のもので、SO 切断環の導手 $\mathfrak c$ とは異なる。
+
+\begin{theorem}\label{thm:so-orientation-conductors}
+式\eqref{eq:so-root-differential}の $\rho$ について
+\[
+ \delta=\rho/\eta\in Q_0,\qquad
+ \partial\delta=u\delta,\qquad
+ \partial\lambda=\eta^2\delta,\qquad
+ d_Ag=\delta\bigl((\partial\eta)d_A f+\eta\,t^{\mathrm t}d_A\nabla f\bigr).
+\]
+$\eta,\delta$ はそれぞれ重み $44,165$ の相異なる絶対既約多項式である。
+$\eta=0$ は指定した臨界点で二次接錐が滑らかな平面二次曲線を与えない条件で、
+$\delta=0$ はその点のほかにもう一つ臨界点を持つ部分の閉包である。
+$E=\{q\in Q_0:\partial q=uq\}$ と置けば、導手は
+\[
+ \boxed{\quad
+     (B^\sharp:Q_0)=\eta^2\delta^2Q_0,\qquad
+     (T[\lambda]:Q_0)=\eta^2\delta Q_0,\qquad
+     (B:T)=\delta E .
+       \quad}
+\]
+\end{theorem}
+
+\begin{proof}
+まず $\eta$ は $[x^2]A_6$ に関する原始一次式である。
+実際、その一次係数 $t_1^2$ の素因子 $t_1$ を零とすると、
+残る式は $(y+A_2)t_2^2+t_3^2$ で零ではない。
+二次接錐の極形式は $\bar H$ である。
+$t\ne0$ なら核は $t$ で張られ、そのベクトルでの二次式の値が $\eta$ である。
+$t=0$ なら二次式は幾何的に平方であるから、接錐の主張を得る。
+
+$\eta$ は $\partial\eta$ を割らない。実際
+\[
+ A_1=A_2=A_4=0,\qquad A_3=x,\qquad A_6=x^7
+\]
+の原点では $t=(0,1,0)^{\mathrm t}$、$\eta=0,\ \partial\eta=1$ である。
+$\partial\alpha=u\alpha$ と $\alpha=\rho\eta$ より $\eta\mid\rho$ が従う。
+$\alpha=\eta^2\delta$ なので $\partial\delta=u\delta$ も従う。
+$L=t^{\mathrm t}d_A\nabla f$ と書くと
+$\partial(d_A f)=L$ かつ $\partial L=uL$ である。
+後者では各係数の二階微分の行列が交代行列であることを使った。
+式\eqref{eq:so-root-differential}の係数に $\partial$ を施し
+$L$ の係数を比較すると $\omega=\partial\rho+u\rho=\delta\partial\eta$ である。
+重みは $L$ が $43$、$\rho$ が $209$、$\eta$ が $44$ から分かる。
+
+次に代数閉体上で $\delta$ の零点を調べる。
+$\eta\ne0$ では $\delta=0$ と $d_A g=0$ は同値である。
+この開集合で幾何的臨界点が一つだけなら、臨界点スキームの長さは二である。
+実際、偏微分二本で二変数を消去すると残る接方向は $t$ で、
+$f$ の制限の二次係数は非零、残る偏微分も一次項を持たない。
+定理\ref{thm:so-normalization}よりこの近傍で $Q_0$ は $T$ 上階数二の自由加群であり、
+$T$ は正則である。よって $B\to T$ のファイバーは長さ一となり、
+中山の補題によりここで $B=T$ である。特に $d_A g\ne0$ である。
+逆に二点以上あれば、$Q_0$ の全ての平方は $T$ に入るので
+$T$ のファイバーにも二点以上あり、$B$ はそこで正規でない。
+
+相異なる二点では $x$ 座標が異なる。
+実際 $A_1(x)\ne0$ なら $f_z,f_y$ から $y,z$ は順に一意で、
+$A_1(x)=0$ でも $f_y,f$ から各々の平方が一意である。
+二点を順序付きで動かすと、八条件の階数は常に八である。
+$A_3,A_4$ の二点の値を使って $f_z,f_y$ を、
+次に $A_6$ の値と一次微分を使って $f,f_x$ を指定できるからである。
+従って二点の入射空間は六次元の開集合上の相対次元十三の
+アフィン空間束であり、二点目を忘れる射は準有限である。
+その像の閉包は $Q_0$ の既約な余次元一の部分となる。
+
+先ほどの $A_3=x$ の例では定理\ref{thm:so-critical-two}の
+終結式を用いると、$g$ の $[x^0]A_6$ に関する偏微分が一である。
+従って $\eta$ は $\delta$ の因子ではない。さらに
+\[
+ A_1=A_4=0,\quad A_2=1,\quad A_3=x^2+x,\quad A_6=x^7+s x^2
+\]
+とし、原点を臨界点として指定する。
+ここでは $\eta=\partial\eta=1$ で、$s=0$ のとき
+$(1,0,1)$ も臨界点である。
+終結式の第二引数の $0,1$ での値はそれぞれ $0,s$ なので、
+$[x^0]A_6$ に関する $g$ の偏微分は $s$ である。
+従って $\delta$ はこの直線上で $s$ に等しく、
+上の既約因子の重複度は一である。
+
+導手を計算する。まず $C=T[\lambda]=T+T\lambda$ と置く。
+$q\in Q_0$ が $C$ に入る条件は $\partial q\in\alpha T$ である。
+実際、$\partial q/\alpha$ が多項式なら
+$\partial^2=u\partial$ からこれは $T$ に入るので、
+$\lambda$ のその倍を引けばよい。
+特に $\alpha Q_0\subset C$ である。
+逆に $bQ_0\subset C$ なら $b,bx_i$ にこの判定を適用して
+$\alpha\mid b t_i$ を得る。従って $\alpha\mid b$ であり、
+$(C:Q_0)=\alpha Q_0$ となる。
+
+$(B^\sharp:Q_0)$ には完全交叉の different を用いる。
+体上の $n$ 次元完全交叉整域 $P=k[Y_1,\ldots,Y_{n+m}]/(p_1,\ldots,p_m)$ と、
+その有限双有理拡大である多項式環 $N=k[z_1,\ldots,z_n]$ について
+\begin{equation}\label{eq:so-jacobian-conductor}
+      (P:N)=
+        \frac{\det(\partial p/\partial Y_{I^c})}
+             {\det(\partial Y_I/\partial z)}N
+\end{equation}
+である。ここで $|I|=n$ で分母が非零とする。
+確認のため、無限体まで拡大して一般の一次射影
+$Y\mapsto (Y_1',\ldots,Y_n')$ を取り、
+両環を多項式環 $P_0=k[Y_1',\ldots,Y_n']$ 上有限かつ一般にエタールにする。
+有限性は射影閉包の無限遠部分を避けて射影すればよく、
+一般点での微分の独立性は開条件である。
+両環の $P_0$ 上のトレース双対は
+\cite[補題49.12.4, Tag 0BWH]{Stacks} により、それぞれ
+$J_P^{-1}P,J_N^{-1}N$ となる。ここで $J_P$ は残る $m$ 変数に関する
+$p$ の Jacobian、$J_N$ は射影の $z$ に関する Jacobian である。
+したがって
+$\operatorname{Hom}_P(N,J_P^{-1}P)=J_N^{-1}N$
+から導手は $(J_P/J_N)N$ である。
+微分の完全列における行列式を取れば、一般の射影の代わりに
+分母が非零の任意の $I$ を使える。
+実際、一般点で $dp_j$ は $\langle dY_i\rangle$ から
+$\langle dz_i\rangle$ への写像の核の基底であり、両側の相補小行列式は
+同じ比例定数を持つ。定数体の拡大は忠実平坦で導手と可換である。
+
+いま $P=B^\sharp$ は $g,Z^2+\bar c$ による完全交叉である。
+$Q_0$ 上で
+\[
+                    d_A\bar c+\lambda\,d_A g=\gamma\,d_A f
+\]
+と書ける。実際、整数上の $Q$ の分数体では $H$ が可逆なので、
+$d_A F$ は $d_A f$ の倍数である。
+$F=h^2-4c$ と $h|_Q\in2Q$ から
+$d_A F/4=(h|_Q/2)d_Ah-d_Ac$ は整数上で定義され、
+$d_A f$ の一成分が単元なのでその比例係数も整数上にある。
+法二にして上の式を得る。$\partial$ を施して $L$ の係数を比べれば
+$\gamma=\alpha\rho$ となる。
+
+式\eqref{eq:so-jacobian-conductor}で、自由な十七係数と
+$[x^0]A_4,[x^0]A_3,Z$ を $Y_I$ に取る。
+残る二係数 $[x^0]A_6,[x]A_6$ についての分子は
+$\gamma\rho t_1$ である。分母では、十七係数を固定すると
+$[x^0]A_4,[x^0]A_3$ の微分は $\bar H$ の第二、第三行である。
+その外積は $t_1t$ であり、$Z=\lambda$ の微分と合わせて
+$t_1\alpha$ を得る。よって導手は $\rho^2 Q_0$ である。
+
+最後に $b\in(B:T)$ なら $bC\subset B^\sharp$ なので
+$b\alpha Q_0\subset \rho^2 Q_0$、従って
+$b\in\delta Q_0\cap T=\delta E$ である。
+逆に $\rho^2 q\in B^\sharp$ の $\lambda$ の係数を取ると
+$\rho^2\partial q/\alpha=\delta\partial q\in B$ であり、
+$\delta\partial Q_0$ は $T$ 加群なので導手に入る。
+$t_i^2$ を逆転すれば $E=\partial Q_0$ である。
+実際、$e\in E$ に対し $e/t_i\in T$ なので
+$e=\partial(x_i e/t_i)$ である。
+$t_1=t_2=t_3=0$ の像は有限射で余次元三だから、
+高さ一で $\delta E$ は全て導手に入る。
+$B$ は超曲面で深さ条件 $(S_2)$ を満たし、
+高さ一の局所化の交叉である。従って $\delta E\subset B$ となり、
+これも $T$ 加群なので最後の導手等式を得る。
+\end{proof}
+
+特に、二次接錐が退化する因子は被約判別因子の正規化の導手には現れず、
+向き付け被覆の固定部分の正規化では重複度二で現れる。
+導手の三式は $\lambda$ の選び方に依存しない。
+実際、$h$ を替えると $\lambda$ の差は $B$ に入る。

@@ -1,0 +1,116 @@
+% !TeX root = ../e12-arithmetic.tex
+\subsection{全係数上の向き付け被覆と標数二の分岐}
+\label{subsec:so-orientation}
+
+全係数環 $A$ 上では、重み $252$ の不変式への持上げを仮定せずに
+向き付けの二次代数を正規化できる。
+この正規化によって、標数二の判別因子上に現れる
+臨界点の純非分離二次拡大を読む。
+
+\begin{theorem}\label{thm:so-orientation-normalization}
+$g$ の任意の斉次持上げ $h\in A_{252}$ に対し
+\[
+ c=(h^2-F)/4\in A,\qquad
+ \theta=(h+\tau)/2,\qquad
+ D=A[\theta]=A[Z]/(Z^2-hZ+c)
+\]
+と置ける。$D$ は $A[\tau]$ の正規化で、導手は $2D$、
+$\mathbf G$ の作用は $D$ に延長し $D^{\mathbf G}=B_{\mathrm{SO}}$ である。
+$\bar D=D/2D$ も幾何的に正規な整域である。
+\[
+      B=\bar A/(g),\qquad B^\sharp=\bar D/g\bar D
+\]
+とすると、$B^\sharp$ は整域で、その正規化は
+命題\ref{prop:ams-critical-discriminant-normalization}の臨界点環の
+還元 $Q_0=\bar Q$ である。具体的には
+\[
+        B^\sharp=B[\lambda]\subset Q_0,\qquad
+        \lambda=\overline{(h|_Q)/2},\qquad \lambda^2=\bar c|_{Q_0}.
+\]
+特に $B^\sharp/B$ の分数体の拡大は次数二の純非分離拡大である。
+\end{theorem}
+
+\begin{proof}
+命題\ref{prop:so-conductor-284}と定理\ref{thm:so-four-zero}より、
+$\bar U^8g$ の不変式への持上げ $a$ について $a^2-U^{16}F\in4R$ である。
+$a-U^8h\in2A$ なので $U^{16}(h^2-F)\in4A$ であり、
+$\bar U$ は非零因子なので $c\in A$ を得る。
+持上げを変えても $\theta$ が $A$ の元だけ変わる。
+$F$ は $A$ で素元なので $D$ は整域である。
+$A[\tau]=A+2A\theta$ の元に $\theta$ を掛けて再びこの環に入る条件は
+定数係数が偶数であることだから導手は $2D$ である。
+$\mathbf G$ は $\tau$ を固定し、$\theta$ の差は $h$ の差を二で割った
+多項式となる。これは $g$ が不変であることによる。
+よって $D$ の不変元は $(a'+b'\tau)/2$ の形で $a',b'\in R$、
+$\bar a'=\bar b'g$ を満たすもの全体である。
+定理\ref{thm:so-character-normalization-mod-four}と
+定理\ref{thm:so-four-zero}から主張の不変式環を得る。
+
+$F|_Q=0$ なので、$Q_0$ の被約性より $h|_Q\in2Q$ であり、
+上の $\lambda$ が定義できる。$\lambda$ が $\operatorname{Frac}(B)$ に
+属さないことを示す。以下、$d_A$ は係数だけに関する微分とし、
+その後で臨界点に制限する。$x_1=x,x_2=y,x_3=z$ とし、
+$H$ を $f$ の三変数の Hessian、$t=(f_{yz},f_{xz},f_{xy})^{\mathrm t}$ を
+法二で取った列とする。$t_i=\partial x_i$ は
+定理\ref{thm:so-normalization}の三元である。
+\[
+    \eta=\overline{\det(H)/2}
+       =t_1t_2t_3+\sum_{i=1}^3\overline{(f_{ii}/2)}\,t_i^2\in Q_0 .
+\]
+対角成分が偶数なのでこの定義は可能である。
+$\eta$ は自由係数 $[x^2]A_6$ の一次式で、その係数は $t_1^2$ であり非零である。
+
+$Q_0$ の分数体で次の等式がある。
+\begin{equation}\label{eq:so-root-differential}
+       d_A g=\omega\, d_A f+\rho\, t^{\mathrm t}d_A\nabla f,
+       \qquad \omega,\rho\in Q_0,\quad \rho\ne0 .
+\end{equation}
+実際、$g$ は $Q_0$ で零なので、その微分は
+$f,\nabla f$ の全微分の一次結合である。
+三変数方向を見ると後の三本の係数は $\ker\bar H$ にあり、
+一般点で $t$ の倍数である。
+消去する四係数 $[x^0]A_6,[x]A_6,[x^0]A_4,[x^0]A_3$ に関して
+$d_A f,d_A\nabla f$ の小行列は可逆である。
+従って $\omega,\rho t_i$ は多項式であり、$t_i$ に共通因子がないので
+$\rho$ も多項式である。
+$g$ は絶対既約なので $d_A g$ は一般点で零ではない。
+$\rho=0$ なら $[x]A_6,[x^0]A_6$ に関する微係数の比から
+$x\in\operatorname{Frac}(B)$ となるが、$\partial x=t_1\ne0$ に反する。
+
+ここで
+\begin{equation}\label{eq:so-root-alpha}
+                         \alpha:=\partial\lambda=\rho\eta\ne0
+\end{equation}
+を示す。多項式環 $Q$ の自由な十七係数を固定し、
+$x_i$ をそれぞれ $t_i$ の持上げ $\tilde t_i$ に送る導分を取る。
+消去した係数を含む全係数の変化を $v$ と書く。
+$f=\nabla f=0$ から
+\[
+          d_A f(v)=0,\qquad d_A\nabla f(v)=-H\tilde t .
+\]
+従って前記の可逆小行列により $v$ は偶数である。
+$\partial\lambda$ は $d_Ag(\overline{v/2})$ に等しく、
+式\eqref{eq:so-root-differential}より
+$\rho\,\overline{\tilde t^{\mathrm t}H\tilde t/2}$ である。
+この最後の二次式は、非対角から $3t_1t_2t_3$ を得るので $\eta$ に等しい。
+
+これで $B^\sharp$ の分数体は定理\ref{thm:so-critical-two}により
+$\operatorname{Frac}(Q_0)$ そのものであり、
+$B^\sharp$ は $B$ 上自由なので $Q_0$ に埋め込まれる。
+$Q_0$ は有限かつ正規なので正規化の主張を得る。
+また $\bar D$ の二次式が $\bar A$ の分数体に根を持てば、
+正規性から $\bar A$ に根を持ち、法 $g$ で矛盾する。
+$\bar D$ は $g$ の外でエタールで、$(g)$ での局所環は
+極大イデアルが単項の一次元局所整域である。
+従って超曲面の正規性判定から $\bar D$ は正規であり、
+以上は代数閉包上でも成り立つ。
+$D$ 自身も $(2)$ で同じ判定が使え、二の逆転後は
+素元 $F$ の平方根を添加する二次環なので余次元一で正則である。
+これで正規性の証明が終わる。
+\end{proof}
+
+従って $\bar D$ 上で反転 $\theta\mapsto g+\theta$ の固定部分は
+ちょうど $\operatorname{Spec}B^\sharp$ である。
+判別因子を被約化してから被覆に引き戻した時点で、
+一般点には既に臨界点の座標が現れる。
+この構成は $h\in R$ を仮定しない。
