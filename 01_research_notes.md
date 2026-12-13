@@ -634,6 +634,8 @@ $n\le 2j$ なので $j<r$ なら還元できる。
 
 [定理3.809–系3.813](papers/sections/ams-ten-square.tex) では十項に直交する仮想階数二の球面対象 $Q$ を取り、完備局所環 $R$ で枝の方程式を $f$ とする。$T_Q$ の奇数冪は $f=0$ 上でのみ持ち上がる。二乗は全変形に延び、枝外で恒等になる。曲線上で一次障害が非零のときの現象は [Huybrechts–Thomas, Propositions 2.7, 2.9, Remark 2.8](https://arxiv.org/abs/math/0507040v2) にある。ここでは bar 余微分の平方と評価の誤差を $f$ で割って二乗の核 $K$ を構成する。$f\bmod p$ の非消滅に通常点の Cartier 降下と $p^2\nmid6$ を使う。[Katz, Theorem 5.1, Proposition 5.2](https://www.numdam.org/item/PMIHES_1970__39__175_0/) と [Lieblich–Olsson, §1.3](https://arxiv.org/abs/2104.12736v2) を参照。
 
+[Toda, §4, Proposition 4.3, Theorem 4.5](https://arxiv.org/abs/math/0603050v1) は複素数上の曲線族で一次障害が零の場合を扱う。同節の仮定 $(\star)$ は対象とその押出しを含むモジュライの連結成分の同型、および対象の相対変形成分の零次元性であり、非被約 Artin 変形から $R$ 球面対象と $\mathbf P$ ツイストの変形を作る。従って「一次障害が零でも二乗を変形できる」だけでは本稿の独自性を示せない。多変数・混標数の完備局所族、非平坦基底変更と以下の合成イデアルを差分候補として比較する。網羅的な先行性確認は未完了。
+
 任意の $R$ 代数 $D$ で恒等と $K^n$ の間の両向きの自然変換の合成イデアルは $n=1$ で $(f)$、$n\ge2$ で $f((f):_D2)$。後者は元の環では $(f^2)$、標数二で通常射を取り直すと $(f)$ になる。[検算](scripts/verify_e12_ten_square.py) で $(\mathbf Z/4)[t]/(t^3)$、$f=t$ のときは8元。十項を保ち一つの比較で規格化した自己同値の層には、枝外で整数枚を貼った非分離なエタール群が開部分群として入る。十二標識のモジュライ同値は保たれる。
 
 [定理3.806](papers/sections/ams-third-axis.tex) は位数七の軸上の二点を同時に変形する。$p\bmod7$ が3、5のときは四次、三次までの差を使い、6のときは Artin 不変量一の二点で初項を比較する。[Ogus, Lemma 5, Proposition 11, Theorem 17](https://math.berkeley.edu/~ogus/preprints/k3strat.pdf) の高さ層の二次項と本稿の完備局所形の役割を区別する。[検算](scripts/verify_e12_third_axis.py) で $p=61,73$ の補正後の値は $(60,39),(7,3)$。第三係数と高さ四以上の判定の最小入力数は、平滑幾何点で高さ三以上のとき $p\equiv1\bmod42,\ p\ge127$ に残る。
