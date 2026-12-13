@@ -1,14 +1,18 @@
 # 研究リポジトリの作業指示
 
-2026-12-13 / v0.64
+2026-12-13 / v0.65
 
 ## ユーザー指定の優先順位
 
-**現在の指定課題は arithmetic HMS の独立した公表用論文である。** `papers/arithmetic-hms.tex` を、固定した相対対・錐・鏡写像上の全素数の HMS、有限 bar 生成、周期による CY 規格化と形式 Brauer 群を中心に整える。最初のモジュライ論文 `papers/e12-arithmetic.tex` は主原稿として保持し、その公表判断と別稿で使用する境界・window 比較を区別する。本文の証明、今回の重点監査、有限検算、形式証明を別々に記載する。
+**現在の指定課題は、圏のモジュライと整保型形式環の Proj の比較定理の公表準備である。** [独立稿](papers/categorical-modular-forms.tex) を正本とし、全整数上のアフィン粗商、半安定粗商、CY 切断環と原始 Fourier 格子を一編にまとめる。既存の主稿 `papers/e12-arithmetic.tex` と HMS 別稿 `papers/arithmetic-hms.tex` は保持し、それぞれの公表判断を区別する。
 
-A–G の他の拡張と計算ノルマは停止したままとする。新稿の中心結果を改善する必要な研究は行うが、任意の継続、絶対 Fukaya 圏、全整数 Hodge 比較、混標数 cyclotomic Frobenius を完成条件に加えない。通常の OC・Cardy からの生成性と、GS Theorem 7.10 を外部入力とする周期倍率決定を分ける。単項式開集合の直接平滑性に保型判別式との同定は不要である。具体的な欠落が見つかれば範囲と依存を訂正し、公表判断に足る段階で追加探索を止める。
+定理の対象は十二 B 標識付き proper 圏の古典的 fppf スタックである。Proj は半安定直線版の粗モジュライであり、全 proper スタックでも平滑部分全体でもない。平滑部分の粗モジュライは `D_+(F504)`。不安定集合は `V(R_+Λ)` で、係数原点だけを除いてはならない。整数上の環比較、任意基底上の圏比較、平坦基底変換の粗商、還元後の全切断環を区別する。
 
-環境設定は [CODEX.md](CODEX.md)。入口は [研究方針](00_research_plan.md) と [研究ノート](01_research_notes.md) の arithmetic HMS の項目である。[主稿](papers/e12-arithmetic.tex) はモジュライ比較、[別稿](papers/arithmetic-hms.tex) は整数 HMS と算術的帰結を収める。[総合研究稿](papers/e12-research-volume.tex) は他の有効な成果と証明を保持する。本ファイルで特記しない番号は総合研究稿のもの。共通節の変更時は、その節を読む原稿を組版し [検査](scripts/verify_publication.py) を行う。引数なしでは四稿、根ファイル名を渡すと指定稿の組版結果と全ソースの参照先を検査する。
+新しい商の証明は、中心安定化群の有限性、正の次数による作用射の有限性、Keel–Mori、Mayeux–Romagny の収縮のアフィン性、Gm の射影商から成る。有限生成性を保型形式論から仮定しない。整 Fourier 比較は companion の全素数の垂直成分検出を入力とし、標数2の SO 埋込みには KM Appendix A.6 を用いる。A.5 は自己双対な格子に限って用いる。
+
+A–G の他の拡張と計算ノルマは停止したままとする。主張を確実にする必要な局所補修を行い、全境界の周期射、全特殊ファイバー環、最小生成表示を今回の完成条件に追加しない。本文の証明、今回の重点点検、有限検算、形式証明、外部査読を区別する。
+
+環境設定は [CODEX.md](CODEX.md)。入口は [研究方針](00_research_plan.md) と [研究ノート](01_research_notes.md) の「カテゴリー的保型形式と粗モジュライ」。[主稿](papers/e12-arithmetic.tex)、[HMS 稿](papers/arithmetic-hms.tex)、[保型形式稿](papers/categorical-modular-forms.tex)、[鏡写像短稿](papers/mirror-map-integrality.tex)、[総合研究稿](papers/e12-research-volume.tex) を単独組版する。共通節の変更時は、その節を読む原稿と [照合](scripts/verify_publication.py) を確認する。引数なしでは五稿、根ファイル名を渡すと指定稿の組版結果と全ソースの参照先を検査する。
 
 ## 入口と正本
 

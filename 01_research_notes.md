@@ -1,11 +1,38 @@
 # 現行研究ノート
 
-2026-12-13 / v0.64
+2026-12-13 / v0.65
 
+
+## カテゴリー的保型形式と粗モジュライ
+
+[公表用論文](papers/categorical-modular-forms.tex) v0.1 は、既存の全整数の圏の復元と Hodge/Fourier 比較を入力として、半安定圏モジュライの粗空間を `Proj R` と同定する。全 proper、半安定、smooth proper を別々に扱う。標構付き粗空間は `Spec R`、半安定直線版は `Proj R`、smooth proper の粗空間は `D_+(F504)` である。
+
+### 新しい商の論証
+
+1. `G×S→S×S` は有限。中心 `z²−y³−x⁷` の安定化群の全幾何ファイバーが恒等元を台とし、群座標は整数上の安定化群環でも冪零になる。従って中心安定化群は有限。正の次数を持つ作用射の座標環について、原点のファイバーが有限なら次数の帰納法から全体も有限加群になる。
+2. `[S/G]` は有限対角射を持ち、Keel–Mori の分離的有限型粗空間 `Q` が存在する。係数と群座標の収縮は A1×粗射の平坦基底変換性を通じて Q へ降下する。零では Z の切断へ収縮する。
+3. 任意の非被約試験基底でも Gm は A1 にスキーム論的に稠密なので、固定関手は Z、attractor は Q そのもの。Mayeux, Algebraic Magnetism, Theorems 6.8, 8.3 と Romagny の Appendix A が Q→Z のアフィン性を与える。従って `Q=Spec R`。R の有限生成性はこの商の証明だけから従う。
+4. `Sss=S−V(R_+Λ)` と置く。`[D(h)/Gm]≃[Spec(R/(h−1))/μ_deg(h)]` の有限対角化可能群商を貼り合わせると Proj R を得る。二段階の粗商の普遍性と幾何点を確認する。全 G が幾何学的簡約であるとは仮定しない。
+
+証明は [modular-quotient.tex](papers/sections/modular-quotient.tex) を参照。粗空間を得る前に不変式環の有限生成性を仮定していない。零錐の各幾何ファイバーの台は中心の G 軌道で次元10であるため、半安定部分への制限でも Hartogs により切断環は変わらない。
+
+### 整算術入力と規格化
+
+[modular-fourier.tex](papers/sections/modular-fourier.tex) は原始 cusp、指数格子 `L0=U⊥E8(−1)`、代数的 Hodge frame `(2πi)v(z)` を固定する。全素数の ordinary/nodal 開集合が全垂直成分を検出することを companion 補題11.21–11.22から用い、係数 Gauss 付値＝垂直付値＝Fourier 係数の最小付値を証明する。素数2・3では全係数境界の period map を構成したとはしない。全 cusp lift と最大レベルを照合してから一つの原始 cusp にまとめる。
+
+KM Appendix A.5 は自己双対格子を仮定する。`L713` はほぼ自己双対にとどまるため、SO 模型の有限射 `S(T)→S(Ld)` は A.6 から得る。自己双対な共通拡大 `Ld→Ldiamond` を使い、T と Ldiamond 上でのみ A.5 と HMP Proposition 6.6.1 を適用して Hodge 直線を比較する。この仮定の修正は総合研究稿の該当段落にも反映した。
+
+### 小標数の差と公表範囲
+
+`Z[1/6]` 上の短い Weierstrass 模型で七次式の六次係数 c は重み6、`c→c+7r` である。正規化 cobar 複体の重み6は `Bc→Br`、微分7で、`H⁰=0`、`H¹=B/7`。標数7では新しい切断 c が生じる。従って整数環の還元と還元後の全切断環を同一視しない。次数付き環の差だけから Proj の差も結論しない。
+
+標数零のカテゴリー的変形空間は Lekili–Ueda Theorem 1.6、複素 Proj は Brieskorn/Looijenga の既知結果（HU Introduction と第3–4節）。HU Theorem 1.1 の root-stack 比較は双有理・余次元1同型で、全スタックの同型ではない。新稿の中心は全整数の粗商と整格子の比較である。網羅的新規性の確認、外部査読、形式証明は未実施。
+
+**今回の確認状態。** 商の新しい証明、収縮定理の仮定、基底変換の範囲、原始 Fourier frame と KM 引用条件を点検した。`verify_e12_central_stabilizers.py`、`verify_e12_fourier_cusp.py`、`verify_e12_integral_z.py` を実行して通過した。中心群は標数2・3・7で長さ512・81・7、integral_z は重み20までの整格子と規格化例を確認する。有限検算は全粗商・全 q 展開原理の証明ではない。組版と保存の最終状態は README を参照。
 
 ## 算術HMS稿の証明と確認範囲
 
-現在の執筆対象は [arithmetic-hms.tex](papers/arithmetic-hms.tex)（独立公表稿 v0.1）。[モジュライ稿](papers/e12-arithmetic.tex) v0.63 の公表判断を保持し、その境界解消・相対 window・十二対象・dualizing 類の比較を新稿の代数的入力として引用する。公表稿の全圏 HMS は一つの相対幾何データと鏡写像を固定した主張であり、総合研究稿の全ての継続・Hodge・Frobenius の主張を同時に公表するものではない。
+HMS の公表用別稿は [arithmetic-hms.tex](papers/arithmetic-hms.tex)（独立公表稿 v0.1）。[モジュライ稿](papers/e12-arithmetic.tex) v0.63 の公表判断を保持し、その境界解消・相対 window・十二対象・dualizing 類の比較を新稿の代数的入力として引用する。公表稿の全圏 HMS は一つの相対幾何データと鏡写像を固定した主張であり、総合研究稿の全ての継続・Hodge・Frobenius の主張を同時に公表するものではない。
 
 ### 主張と直接の依存
 

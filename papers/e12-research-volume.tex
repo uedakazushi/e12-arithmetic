@@ -27,7 +27,7 @@
 \newcommand{\Ga}{\mathbb G_{\mathrm a}}
 \def\ResearchVolume{1}
 \title{総合研究稿\\\texorpdfstring{$U\perp E_8(-1)$}{U+E8}偏極K3の標識付きモジュライ、整族HMSと整Hodge環}
-\author{}\date{2026年12月13日\quad v0.64}
+\author{}\date{2026年12月13日\quad v0.65}
 \begin{document}
 \maketitle
 \noindent 本稿は関連する証明と算術的な研究成果を収める総合研究稿である。
@@ -14437,14 +14437,20 @@ $\mu_2$によって代用しない。
 $H\in M$なので、整格子として$L_d=N\perp T$である。
 $N$が二で自己双対であるとは主張しない。
 両格子は$p$でmaximalであり、compatibleなlevelを選べる。
-\cite[Proposition~6.6.1]{HMP}の有限射とHodge直線の引戻し同型を用いて
+SO模型については\cite[Appendix~A.6]{KimMP2}を直接用い、有限射
 \[
- j:\mathscr S_K(T)\longrightarrow\mathscr S_{K_d}(L_d),\qquad
- j^*\omega_{L_d}\simeq\omega_T
+ j:\mathscr S_K(T)\longrightarrow\mathscr S_{K_d}(L_d)
 \]
-を得る。必要なGSpinからSOへの降下は、hyperspecial canonical模型の
-\cite[Appendix~A.5]{KimMP2}のcompatibleな有限\'etale被覆と標準二次表現の中心自明性による。
-$p=2$ではほぼ自己双対な$L_{713}$を選んでいるため、この範囲にある。
+を得る。この有限射の構成は、標的格子の$p$での自己双対性を仮定しない。
+Hodge直線を比較するため、$L_d$を$p$で自己双対な格子$L^\diamond$へ
+原始的に埋め込む。$\omega_{L_d}$は、この拡大模型のHodge直線の引戻しとして構成する。
+$T$と$L^\diamond$はともに$p$で自己双対なので、
+\cite[Appendix~A.5]{KimMP2}のcompatibleな有限\'etale GSpin被覆が適用できる。
+この被覆上で\cite[Proposition~6.6.1]{HMP}を合成$T\hookrightarrow L^\diamond$へ適用し、
+標準二次表現の中心自明性と標数零での比較の一意性によって降下すれば
+$j^*\omega_{L_d}\simeq\omega_T$を得る。
+ここでAppendix~A.5は自己双対な二つの端点だけに適用している。
+二でほぼ自己双対にとどまる$L_{713}$への有限射にはAppendix~A.6を用いる。
 
 MPまたは修正済みKMの周期写像との合成を$g$とする。
 標数零で定まる$T$-周期写像のグラフを、$j$を$g$で引き戻した有限空間の中で閉じる。

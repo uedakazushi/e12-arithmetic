@@ -1,8 +1,8 @@
 # Cloud Codex で研究を再開する
 
-2026-12-13 / v0.64
+2026-12-13 / v0.65
 
-正本は [e12-arithmetic の main](https://github.com/uedakazushi/e12-arithmetic/tree/main)。最初に [AGENTS.md](AGENTS.md) と [研究方針](00_research_plan.md)、[研究ノート](01_research_notes.md) の arithmetic HMS の項目を確認する。[主稿](papers/e12-arithmetic.tex) はモジュライ比較、現在の指定課題である [別稿](papers/arithmetic-hms.tex) は全素数の相対 HMS と算術的帰結を収める。[総合研究稿](papers/e12-research-volume.tex) は他の成果と証明の参照先、[鏡写像短稿](papers/mirror-map-integrality.tex) は独立候補として保持する。
+正本は [e12-arithmetic の main](https://github.com/uedakazushi/e12-arithmetic/tree/main)。最初に [AGENTS.md](AGENTS.md)、[研究方針](00_research_plan.md)、[研究ノート](01_research_notes.md) の「カテゴリー的保型形式と粗モジュライ」を読む。[主稿](papers/e12-arithmetic.tex) は圏の復元、[現在の独立稿](papers/categorical-modular-forms.tex) は全整数の粗モジュライと整 Fourier 環、[HMS 稿](papers/arithmetic-hms.tex) は相対 HMS を収める。各論文の依存と公表判断を分ける。
 
 ## Cloud 環境を作る
 
@@ -38,6 +38,16 @@ bash scripts/setup_codex.sh --check
 
 手元の変更と最新 main を確認してから作業する。ネットワークなしで Python だけを確認する場合は `bash scripts/setup_codex.sh --check --python-only` を使う。これは TeX 環境の確認ではない。
 
+現在の保型形式稿では次の三つの有限検算を使う。中心安定化群、原始 cusp の格子恒等式、重み20までの整係数格子を確認するものであり、粗商や全 Fourier 整性の構造証明を計算に置き換えるものではない。
+
+```bash
+.venv/bin/python -B scripts/verify_e12_central_stabilizers.py
+.venv/bin/python -B scripts/verify_e12_fourier_cusp.py
+.venv/bin/python -B scripts/verify_e12_integral_z.py
+latexmk -norc -r .latexmkrc papers/categorical-modular-forms.tex
+.venv/bin/python scripts/verify_publication.py categorical-modular-forms
+```
+
 検算は変更箇所に合わせて選ぶ。arithmetic HMS の基本的な有限計算と単独組版は次で再現できる。これは本文の一般環上の生成証明や解析的入力の検証とは別である。
 
 ```bash
@@ -49,7 +59,7 @@ latexmk -norc -r .latexmkrc papers/arithmetic-hms.tex
 .venv/bin/python scripts/verify_publication.py arithmetic-hms
 ```
 
-モジュライ主稿では順に、整数 Hochschild 複体の初期値と証明書、中央の行列因子分解の Hom、作用とトレース、境界の巡回商、標識の交点・座標・Tate の有限 jet を検査する。共通節を変えた場合は、それを読む原稿を組版する。全四稿の組版を済ませた場合、引数なしの照合スクリプトで一括確認できる。
+モジュライ主稿では順に、整数 Hochschild 複体の初期値と証明書、中央の行列因子分解の Hom、作用とトレース、境界の巡回商、標識の交点・座標・Tate の有限 jet を検査する。共通節を変えた場合は、それを読む原稿を組版する。全五稿の組版を済ませた場合、引数なしの照合スクリプトで一括確認できる。
 
 ```bash
 .venv/bin/python scripts/verify_e12_hh_sectors.py --check certificates/ams_hh_sectors.json
@@ -59,7 +69,7 @@ latexmk -norc -r .latexmkrc papers/arithmetic-hms.tex
 .venv/bin/python scripts/verify_e12_marked_reconstruction.py
 latexmk -norc -r .latexmkrc papers/e12-arithmetic.tex
 latexmk -norc -r .latexmkrc papers/e12-research-volume.tex papers/mirror-map-integrality.tex
-latexmk -norc -r .latexmkrc papers/arithmetic-hms.tex
+latexmk -norc -r .latexmkrc papers/arithmetic-hms.tex papers/categorical-modular-forms.tex
 .venv/bin/python scripts/verify_publication.py
 ```
 
@@ -67,9 +77,9 @@ latexmk -norc -r .latexmkrc papers/arithmetic-hms.tex
 
 ## 公表準備の再開手順
 
-**ユーザーが選択した arithmetic HMS の独立稿を仕上げる。** 最初のモジュライ主稿は保持する。新稿の主定理から、GHHPS の整数部分圏比較、一般環上の有限 bar 生成、直接平滑性、原始 trace、周期倍率、形式 Brauer 群と基底変更へ遡る。境界・window 比較は固定した v0.63 の companion への明示的な依存であり、全解析の独立再証明を完了したとはしない。
+**現在の指定課題である保型形式稿を公表判断に供する。** 主定理の全整数の粗商、CY 切断環、原始 Fourier 整格子を中心とする。新しい有限作用射と収縮の証明は新稿にあり、圏の復元と小標数の局所解消は companion の明示的な入力である。適用範囲を広げる場合には全境界の周期射や任意非平坦基底変換を自動的に含めない。
 
-A–G の他の拡張は保留する。周期規格化は GS Theorem 7.10 の接続比較に依存し、通常の全圏生成性とは依存を分ける。本文の中心結果を強める局所的な研究は行うが、絶対圏・任意の継続・全 Hodge 比較・混標数 Frobenius を公表の前提に加えない。主張に具体的な欠落が見つかれば依存先も訂正し、著者が公表判断できる範囲で止める。
+HMS の原稿と公表判断、長期計画 A–G は保持する。新稿の証明の局所修復、先行研究との違い、整模型の仮定を優先し、他枝の追加探索を再開しない。
 
 最新の main、research-hub の該当項目、AGENTS、研究方針の依存表と研究ノートの公表監査を確認する。全原稿の通読や全計算の再実行を開始条件にしない。主定理に必要な証明の局所修復、一次文献の仮定照合、原稿の編集を行う。検算はどの主張の何を判定するかを先に特定する。LuaLaTeX と latexmk、参照・書誌・根ファイル・再現手順の検査を分けて記録する。A–G の詳細と保留課題の再開先は研究方針とノートを参照する。
 

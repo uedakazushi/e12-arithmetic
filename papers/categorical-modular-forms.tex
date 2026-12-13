@@ -1,0 +1,564 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,mathrsfs}
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127}
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6>rsfs5<6-8>rsfs7<8->rsfs10}{}
+\usepackage[margin=25mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{入力}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\newtheorem{example}[theorem]{例}
+\renewcommand{\proofname}{証明}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ga}{\mathbb G_{\mathrm a}}
+\newcommand{\Gm}{\mathbb G_{\mathrm m}}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\HH}{HH}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Stab}{Stab}
+\title{整数上の標識付き Calabi--Yau 圏の\\モジュライと保型形式}
+\author{}
+\date{2026年12月13日\quad v0.1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+$E_{12}$ 型の十二標識付き proper Calabi--Yau 圏について、
+CY 直線束の切断環と、その正次数切断が定める半安定モジュライを調べる。
+既存の全整数上のカテゴリー的復元と周期比較を入力として、
+切断環を自明指標の整保型形式環および原始 cusp での
+Fourier 係数が整数である保型形式環と同定する。
+さらに座標変換群の作用射が有限であることと、粗モジュライ空間の
+正の重みによる収縮から、標構付き粗モジュライがこの環の spectrum、
+半安定な直線版の粗モジュライがその Proj であることを全整数上で証明する。
+この商の証明は保型形式環の有限生成性を仮定せず、その別証も与える。
+平滑な圏は重み $504$ の判別式の補集合に対応する。
+標数七における重み六の新しい切断を用いて、整数上の比較と
+特殊ファイバーの全切断環との違いを具体的に示す。
+\end{abstract}
+
+\tableofcontents
+\section{序論}
+\label{cm:introduction}
+
+格子 $M=U\perp E_8(-1)$ によって標識された K3 曲面には、
+楕円束の Weierstrass 方程式と、十二個の生成対象を持つ
+Calabi--Yau 圏による記述がある。
+整数上でモジュライと保型形式環の Proj を比較するには、
+整切断環を決める問題に加え、座標表示の商が粗モジュライになることを
+別に証明する必要がある。座標変換群は unipotent 部分を含み、
+標数 $2,3,7$ では非自明な非簡約的安定化群が現れるためである。
+
+本稿ではこの商の問題を全整数上で解く。
+まず標構付きモジュライの有限対角性を、中心の安定化群と正の次数から示す。
+Keel--Mori の粗モジュライを正の重みで中心へ収縮させ、
+attractor のアフィン性からその粗モジュライ自体がアフィンであると分かる。
+この結果を残りの $\Gm$ 作用で射影化する。
+
+\subsection{主結果}
+
+圏のモジュライ問題と CY 直線束 $\lambda_{\mathrm{CY}}$ の定義は
+第\ref{cm:categories}節に置く。
+$\mathscr D_B^{\mathrm{fr}}$ は十二標識と right CY 標構を持つ
+proper 圏の古典的 fppf スタック、
+$\mathscr D_B^{\mathrm{line}}$ は標構の単元倍を忘れたスタックである。
+ここで proper は Hom が基底上完全であることを意味し、
+モジュライスタック自身の固有性とは区別する。
+正次数切断の少なくとも一つが非零になる部分を
+$\mathscr D_B^{\mathrm{ss}}$ と書く。
+これは線束 $\lambda_{\mathrm{CY}}$ から内在的に定まる。
+
+整保型形式の環には $T=2U\perp E_8(-1)$ と $\Gamma=O^+(T)$、
+自明指標を用いる。Fourier 係数の規格化は第\ref{cm:arithmetic}節で固定する。
+原始 cusp の代数的 Hodge 標構を用い、複素定数倍の自由は残さない。
+
+\begin{theorem}[圏のモジュライと整保型形式]
+\label{cm:main}
+次の主張が全ての素数を逆転せずに成立する。
+\begin{enumerate}
+\item 次数付き環の自然な同型
+\begin{equation}\label{cm:main-ring}
+ R:=\bigoplus_{k\geq0}
+ H^0(\mathscr D_B^{\mathrm{line}},\lambda_{\mathrm{CY}}^{\otimes k})
+ \simeq M_\bullet^{\mathrm{geom}}(\Z)
+ \simeq M_\bullet^{\mathrm{Fourier}}(\Z)
+\end{equation}
+がある。$R$ は正規、$\Z$ 上平坦かつ有限表示で、$R_0=\Z$ である。
+\item 標構付きモジュライの粗モジュライ空間は $\Spec R$ である。
+半安定な直線版には粗モジュライ射
+\begin{equation}\label{cm:main-coarse}
+ \pi:\mathscr D_B^{\mathrm{ss}}\longrightarrow
+ \Proj_{\Z}R
+ \simeq\Proj_{\Z}M_\bullet^{\mathrm{Fourier}}(\Z)
+\end{equation}
+がある。右辺は正規、平坦かつ射影的な $\Z$ スキームである。
+十分に可除な正整数 $d$ に対して
+$\pi^*\mathcal O(d)\simeq\lambda_{\mathrm{CY}}^{\otimes d}$ が成立する。
+\item 平滑かつ proper な圏の部分 $\mathscr C_B^{\mathrm{line}}$ は
+$\mathscr D_B^{\mathrm{ss}}$ に含まれ、その粗モジュライは
+$D_+(F_{504})\subset\Proj_{\Z}R$ である。
+ここで $F_{504}\in R_{504}$ は原始な整判別式である。
+\item $\Z[1/42]$ 上では
+\begin{align*}
+ R[1/42]&\simeq
+ \Z[1/42][u_4,u_{10},u_{12},u_{16},u_{18},u_{22},
+                  u_{24},u_{28},u_{30},u_{36},u_{42}],\\
+ (\Proj R)_{\Z[1/42]}&\simeq
+ \mathbf P_{\Z[1/42]}(4,10,12,16,18,22,24,28,30,36,42).
+\end{align*}
+複素ファイバーは $\Gamma\backslash\mathcal D$ の
+Satake--Baily--Borel compactification と同型である。
+\item 切断環と粗モジュライの構成は平坦な基底変換と可換である。
+任意の非平坦基底変換との可換性は主張に含めない。
+実際、標数七の全切断環には、$R$ から持ち上がらない重み六の切断がある。
+\end{enumerate}
+\end{theorem}
+
+$\Proj R$ と同定されるのは、半安定スタックの\emph{粗モジュライ空間}である。
+全 proper スタックには、全ての正次数切断が消える不安定な中心がある。
+平滑な圏だけを扱う場合には $D_+(F_{504})$ を取る。
+これら三つの対象を区別することは、標数零でも必要である。
+
+\subsection{先行研究と証明の依存}
+
+Lekili--Ueda \cite[Theorem~1.6, \S1.6, Example~2.2]{LU} は
+標数零の代数閉体上で、$E_{12}$ の正重み変形空間を
+固定した次数付き代数上の最小 $A_\infty$ 構造のアフィンなモジュライと
+$\Gm$ 同変に同定した。同論文は、K3 型の例に対して
+保型形式環の spectrum のカテゴリー的解釈も明記している。
+従ってこの標数零の解釈自体を本稿の新しい結果とはしない。
+
+自明指標の複素保型形式環が上記十一重みの多項式環になることと、
+その重み付き射影空間による Satake--Baily--Borel compactification の記述は、
+Looijenga と Brieskorn の結果である。
+Hashimoto--Ueda \cite[Introduction, \S\S3--4]{HU} の記述を用いる。
+同論文の Theorem~1.1 にある root stack と周期 orbifold の比較は
+双有理かつ余次元一での同型であり、スタック全体の同型ではない。
+
+整数上の圏の定義と全対象・全射の復元には
+\cite[Theorem~1.1, \S9]{E12Moduli} を使う。
+小標数を含む周期の垂直成分の検出と原始判別式には
+\cite[\S\S10--11]{E12Volume} の具体的な Weierstrass 計算を使う。
+これらは本稿とは独立に証明された companion の結果であり、
+第\ref{cm:categories}節と第\ref{cm:arithmetic}節で必要な射程を明示する。
+Fourier 比較の外部入力は Howard--Madapusi Pera \cite{HMP}、
+小標数の周期比較は Kim--Madapusi Pera \cite{KM2,KM2Erratum} である。
+Fourier の整性は正規性と垂直付値を介して証明し、
+複素 Torelli だけからは導かない。
+
+本稿で加える主要な商の論証は第\ref{cm:quotient-section}節にある。
+Keel--Mori \cite{KM} と、Mayeux および Romagny による
+attractor の定理 \cite[Theorems~6.8, 8.3]{Mayeux} を用いて、
+全整数上のアフィン粗モジュライと半安定粗モジュライを構成する。
+有限生成性もこの代数的な証明から従うため、
+周期比較や Kuga--Satake の有限生成性に依存しない。
+
+\section{標識付き圏、係数表示、CY 直線束}
+\label{cm:categories}
+
+\subsection{内在的なモジュライ問題}
+
+$B$ を十二頂点 $(i,j)$、$1\leq i\leq6$, $1\leq j\leq2$ と
+矢 $(i+1,j)\to(i,j)$, $(i,j+1)\to(i,j)$ の整数道代数を、
+全ての小矩形の可換関係で割ったものとする。
+可換環 $D$ 上の対象は次のデータである。
+\begin{enumerate}
+\item 小さい、前三角的かつ冪等完備な $D$ 線型 dg 圏 $\mathcal P$。
+全ての導来 Hom は $D$ 上完全とする。
+\item $\mathcal P$ を厚く生成する十二対象 $S_{ij}$ と、
+単位と頂点冪等元を保つ
+$H^0\End(\bigoplus S_{ij})\simeq B\otimes D$。
+これらの対象間の Hom のコホモロジーは次数零と二に集中し、各次数で有限射影とする。
+\item 非退化な right Calabi--Yau 標構
+\[
+ \vartheta:\HH_D(\mathcal P)_{hS^1}\longrightarrow D[-2]
+ \quad\text{in }\mathrm D(D).
+\]
+その Hochschild 汎関数と合成による二対象間の対は完全とする。
+\end{enumerate}
+射は十二対象の指定同型、$B$ の標識および CY 類を保つ Morita 同値であり、
+これらと両立する自然同型で割る。
+CY 類を保つための追加の homotopy をデータに含めない。
+全スキームの fppf 位相でスタック化したものを
+$\mathscr D_B^{\mathrm{fr}}$ とする。
+標構の単元倍による商を $\mathscr D_B^{\mathrm{line}}$ とし、
+標構が生成する直線束を $\lambda_{\mathrm{CY}}$ と書く。
+対角双加群も完全である部分を $\mathscr C_B^{\mathrm{line}}$ とする。
+
+この問題は古典的なスタックである。
+非切断の導来モジュライ、標識を忘れた全ての K3 圏、
+任意の安定性条件を持つ圏のモジュライは対象に含めない。
+
+\subsection{整数上の係数と座標変換}
+
+次の二十一変数の環を用いる。
+\begin{gather}
+ \Lambda=\Z[a_{i,j}:i=1,2,3,4,\ 0\leq j\leq i;\quad i=6,\ 0\leq j\leq6],
+ \qquad S=\Spec\Lambda,\label{cm:coefficient-ring}\\
+ f=z^2+A_1yz+A_3z-y^3-A_2y^2-A_4y-A_6,\label{cm:weierstrass}\\
+ A_i=\sum_{j=0}^i a_{i,j}x^j\quad(i=1,2,3,4),\qquad
+ A_6=x^7+\sum_{j=0}^6a_{6,j}x^j.\nonumber
+\end{gather}
+重み $(1,6,14,21)$ の $(w,x,y,z)$ による次数 $42$ の斉次化を用いる。
+係数の重みは $\deg a_{i,j}=7i-6j>0$ である。
+十次元の滑らかな座標変換群 $G$ を
+\begin{equation}\label{cm:coordinate-group}
+ x\mapsto x+r,\qquad y\mapsto y+\rho(x),\qquad
+ z\mapsto z+\sigma(x)y+\tau(x),
+ \qquad(\deg\rho,\deg\sigma,\deg\tau)\leq(2,1,3)
+\end{equation}
+で定める。式の引戻しで係数空間に作用させる。
+係数を $s^{7i-6j}a_{i,j}$ に送る $\Gm$ 作用を加えた群を
+$H=G\rtimes\Gm$ とする。
+群座標 $r,\rho_0,\rho_1,\rho_2,\sigma_0,\sigma_1,\tau_0,\tau_1,\tau_2,\tau_3$
+の重みはそれぞれ
+\begin{equation}\label{cm:group-weights}
+ 6,\quad14,8,2,\quad7,1,\quad21,15,9,3.
+\end{equation}
+全て正で、作用と群法はこれらの重みについて斉次である。
+
+\begin{theorem}[使用するカテゴリー的復元]
+\label{cm:categorical-input}
+全スキームの fppf スタックとして
+\[
+ \mathscr D_B^{\mathrm{fr}}\simeq[S/G],\qquad
+ \mathscr D_B^{\mathrm{line}}\simeq[S/H]
+\]
+が成立する。係数の正のスカラー $s$ に対し、CY 直線束の順方向の作用は
+$s$ である。平滑部分では、同じ作用を持つ K3 の Hodge 直線束と一致する。
+圏が平滑であることは原始判別式 $F_{504}$ の可逆性と同値である。
+\end{theorem}
+\begin{proof}[出典と規約]
+スタックの同値と全基底への降下は
+\cite[Theorem~1.1, Theorem~9.3]{E12Moduli} である。
+そこでは十二標識から全ての正切断加群を復元し、
+全 twist に延長した Morita 同値から座標同型を回収する。
+各 cohomological degree ごとの有限な移送と arity 帰納が非冪零係数を扱う。
+従って形式近傍での $A_\infty$ 同値をそのまま大域化した主張ではない。
+幾何の座標スカラーを $(w,x,y,z)\mapsto(w,t^6x,t^{14}y,t^{21}z)$ とすると
+$s=t^{-1}$ であり、原始 residue と right CY 標構の順方向の倍率がともに
+$t^{-1}$ となる。これが本稿の直線束の規約である。
+平滑性は同論文の臨界代数による判定と
+\cite[\texttt{cor:critical-discriminant-504}]{E12Volume} による。
+ここでは companion の復元定理自体を再証明しない。
+\end{proof}
+
+\begin{proposition}[切断環のカテゴリー的記述]
+\label{cm:sections}
+$R=\Lambda^G$ とすると、次数付き環として
+\[
+ R\simeq\bigoplus_{k\geq0}
+ H^0(\mathscr D_B^{\mathrm{line}},\lambda_{\mathrm{CY}}^{\otimes k}).
+\]
+この同型は平坦な基底変換と可換である。
+\end{proposition}
+\begin{proof}
+$S$ 上では直線束は原始標構で自明化される。
+商スタック上への降下条件は
+\[
+ h(g\cdot a)=h(a),\qquad h(s\cdot a)=s^kh(a)
+\]
+である。従って切断はちょうど $G$ 不変な重み $k$ の多項式である。
+標構 $\vartheta$ 自体を $u\vartheta$ に替える操作は、
+標準標構を持つ係数表示では $a\mapsto u^{-1}\cdot a$ となる。
+従って標構上の評価関数は $u^{-k}$ 倍され、上の正の次数と矛盾しない。
+最後に不変式は二つの coaction 写像の equalizer であり、
+平坦なテンソル積はその核を保つ。
+\end{proof}
+
+\section{有限な作用射と粗モジュライ}
+\label{cm:quotient-section}
+\input{sections/modular-quotient}
+
+\section{環の整数格子と射影模型}
+\label{cm:lattices}
+
+\begin{proposition}[通常の十一重みと整数格子]
+\label{cm:weightwise}
+$R$ は正規な $\Z$ 平坦整域であり、各 $R_k$ は有限自由である。
+その階数の母関数は
+\[
+ \sum_{k\geq0}\operatorname{rank}_{\Z}R_k\,t^k
+ =\prod_{w\in\{4,10,12,16,18,22,24,28,30,36,42\}}(1-t^w)^{-1}.
+\]
+$\Z[1/42]$ 上の環は定理\ref{cm:main}(4) の多項式環である。
+\end{proposition}
+\begin{proof}
+二を逆転すると $z$ の平方完成が一意にでき、
+三を逆転すると $y^3$ の二次項を一意に消せる。
+残る式を $z^2=y^3+F(x)y+G_7(x)$ と書くと、
+$\deg F\leq4$、$G_7$ は monic な七次式である。
+七を逆転すれば $x$ の平行移動で六次係数を一意に消せる。
+この順序で十個の群座標を一意に決めるため、
+作用の slice は十一係数のアフィン空間となる。
+その重みは $28-6i$ ($0\leq i\leq4$) と
+$42-6j$ ($0\leq j\leq5$) で、表示した十一個に一致する。
+
+$\Lambda\otimes\Z[G]$ は整数上 torsion-free であるから、
+有理係数の不変式が $\Lambda$ に属すれば整数上でも不変である。
+従って
+\begin{equation}\label{cm:rational-intersection}
+ R=\Lambda\cap R_{\Q}\quad\text{inside }\Lambda_{\Q}.
+\end{equation}
+各重みの $\Lambda_k$ は有限自由で、$R_k$ はその部分加群だから有限自由である。
+有理化した slice が階数の式を与える。
+$R$ は torsion-free なので $\Z$ 上平坦である。
+また $\operatorname{Frac}R$ の元で $R$ 上整なものは
+正規環 $\Lambda$ に属し、有理係数では $R_{\Q}$ に属す。
+\eqref{cm:rational-intersection} によりその元は $R$ に属す。
+\end{proof}
+
+有限生成性は第\ref{cm:quotient-section}節で得た。
+$\Z$ は Noether 環なので $R$ は有限表示である。
+十分に可除な Veronese 環は次数一で生成され、$\Proj R$ は射影的となる。
+各基本開集合は正規環 $R[h^{-1}]$ の次数零部分の spectrum なので正規である。
+その座標環は整数上 torsion-free であるため平坦でもある。
+
+\begin{proposition}[半安定部分の切断と直線束の降下]
+\label{cm:semistable-sections}
+全ての $k\geq0$ について
+\[
+ H^0(\mathscr D_B^{\mathrm{ss}},\lambda_{\mathrm{CY}}^{\otimes k})=R_k.
+\]
+十分に可除な $d>0$ に対し、粗モジュライ射の下で
+$\lambda_{\mathrm{CY}}^{\otimes d}=\pi^*\mathcal O(d)$ となる。
+\end{proposition}
+\begin{proof}
+第\ref{cm:quotient-section}節のアフィン粗モジュライを用いる。
+$\Spec R$ の頂点の各幾何学的ファイバーにおいて、
+その $S$ への逆像の台は中心 $0$ の一つの $G$ 軌道である。
+$G$ は十次元で、安定化群は有限であるから、この台の次元は十である。
+従って不安定部分の全体の次元は高々十一であり、
+$\dim S=22$ だからその余次元は少なくとも十一である。
+$S$ は正規なので Hartogs の延長により
+$H^0(S^{\mathrm{ss}},\mathcal O)=\Lambda$ となる。
+延長は一意であるため $G$ 不変性と重みも保たれ、切断の等式を得る。
+
+有限個の斉次生成元 $h_i$ の次数を割り切る十分大きな $d$ を取る。
+$D_+(h_i)$ では $h_i^{d/\deg h_i}$ が $\mathcal O(d)$ を自明化し、
+その引戻しが $\lambda_{\mathrm{CY}}^{\otimes d}$ を自明化する。
+遷移関数はいずれも同じ次数零の比なので同型が貼り合わさる。
+\end{proof}
+
+\section{整 Hodge 環と Fourier 係数}
+\label{cm:arithmetic}
+\input{sections/modular-fourier}
+
+\section{平滑部分、境界、および標数七}
+\label{cm:boundary}
+
+\subsection{判別式の開集合}
+
+二と三を逆転した短い Weierstrass 式
+$z^2=y^3+F(x)y+G_7(x)$ に対して
+\[
+ \delta=4F^3+27G_7^2,\qquad
+ \Delta_{504}=\frac{\Disc_x(\delta)}{\Res_x(F,G_7)^3}
+\]
+と置く。通常の多項式判別式の符号を用いる。
+分子の重みは $1092$、分母の重みは $588$ であり、商の重みは $504$ である。
+一般 Weierstrass 係数への引戻しの原始な整数規格化は
+\begin{equation}\label{cm:discriminant}
+ F_{504}=-\frac{\Delta_{504}}{16\cdot3^{39}}\in\Lambda^G.
+\end{equation}
+その全素数での整性・原始性と、有限臨界代数の台が
+$V(F_{504})$ になることは
+\cite[\texttt{thm:all-integer-determinant-generator},
+\texttt{cor:critical-discriminant-504}]{E12Volume} の結果である。
+この判別式は係数環上の多項式として固定されている。
+
+\begin{corollary}[平滑な圏の粗モジュライ]
+\label{cm:smooth-coarse}
+$\mathscr C_B^{\mathrm{line}}=\pi^{-1}D_+(F_{504})$ であり、
+その粗モジュライは $D_+(F_{504})$ である。また
+\[
+ H^0(\mathscr C_B^{\mathrm{line}},\lambda_{\mathrm{CY}}^{\otimes k})
+ =\bigl(R[F_{504}^{-1}]\bigr)_k.
+\]
+\end{corollary}
+\begin{proof}
+カテゴリー的復元の平滑性判定と、
+$F_{504}$ が正次数切断であることから第一の等式を得る。
+粗モジュライは基底の開集合への制限と可換である。
+最後の式は不変多項式による局所化と coaction の equalizer を交換して得る。
+\end{proof}
+
+複素ファイバー上の $\Proj R$ は既知の Satake--Baily--Borel compactification
+であるが、$V_+(F_{504})$ 全体がその cusp 境界なのではない。
+一般の反射超平面は、内部に追加の有理二重点を持つ Weierstrass 模型に対応する。
+その最小解消はなお K3 曲面である。
+一方、本稿の proper 圏は内部特異点を残す模型に対応しているため、
+その点では平滑でない。
+この区別は \cite[Corollaries~3.2--3.3, Proposition~3.5]{HU} の
+擬豊富な K3 locus と compactification の区別に対応する。
+
+\subsection{非平坦な基底変換の障害}
+
+\begin{proposition}[特殊ファイバーの新しい切断]
+\label{cm:basechange-defect}
+$\mathscr X=\mathscr D_B^{\mathrm{line}}$ とする。
+任意の素数 $p$ と整数 $k\geq0$ に対し、自然な完全列
+\begin{equation}\label{cm:cohomology-exact}
+ 0\longrightarrow R_k/pR_k\longrightarrow
+ H^0(\mathscr X_{\F_p},\lambda_{\mathrm{CY}}^{\otimes k})
+ \longrightarrow H^1(\mathscr X,\lambda_{\mathrm{CY}}^{\otimes k})[p]
+ \longrightarrow0
+\end{equation}
+がある。
+$B_0=\Z[1/6]$ とすると
+\[
+ R_6\otimes B_0=0,\qquad
+ H^1(\mathscr X_{B_0},\lambda_{\mathrm{CY}}^{\otimes6})=B_0/7B_0,
+\]
+かつ $H^0(\mathscr X_{\F_7},\lambda_{\mathrm{CY}}^{\otimes6})$
+は一次元である。
+\end{proposition}
+\begin{proof}
+$\mathscr X$ は整数上平坦なので
+$0\to\lambda^k\xrightarrow{p}\lambda^k\to i_*\lambda_p^k\to0$
+は完全である。長完全コホモロジー列から
+\eqref{cm:cohomology-exact} を得る。
+
+$B_0$ 上で平方完成と三次式の二次項の消去を行うと、
+$\mathscr X_{B_0}$ は $F=\sum_{i=0}^4f_ix^i$,
+$G_7=x^7+\sum_{j=0}^6b_jx^j$ の十二係数を
+$\Ga\rtimes\Gm$ で割ったスタックになる。
+$c=b_6$ の重みは六で、平行移動のパラメータを $r$ とすれば
+\[
+ c\longmapsto c+7r.
+\]
+他の係数の重みは $4,10,12,16,18,22,24,28,30,36,42$ である。
+従って重み六の正規化 cobar 複体は
+\[
+ B_0c\xrightarrow{\ 7\ }B_0r\longrightarrow0
+\]
+となる。二次以降の正規化共鎖には二つ以上の群変数が必要で、
+その重みは少なくとも十二である。
+$\Gm$ の不変部分を取る操作は整数上でも完全なので、
+これが商スタックの該当するコホモロジーを計算する。
+主張が従い、標数七の新しい切断は $\bar c$ で与えられる。
+\end{proof}
+
+整数上の切断環とその還元、および還元後に全ての対象から得る切断環は
+異なる構成である。粗モジュライの平坦基底変換定理を
+$\Spec\F_p\to\Spec\Z$ に適用することもできない。
+また次数付き環の差だけから、その Proj も必ず異なるとは結論できない。
+Veronese 環や射影化で差が消える可能性は別に判定する必要がある。
+
+\subsection{粗モジュライとスタックを区別する例}
+
+中心 $z^2-y^3-x^7$ では $\Gm$ 全体が安定化群に入る。
+全ての正次数不変式はそこで零なので、この対象は半安定でない。
+従って定理\ref{cm:main}の粗モジュライ射を全 proper スタックに
+同じ線束の切断から延長することはできない。
+
+さらに標数七では、$z^2=y^3+y+x^7+x$ は平滑部分の点である。
+平行移動 $x\mapsto x+r$ で $r^7+r=0$ を満たすものは
+代数閉体上で位数七の定数 étale 群をなし、この点の安定化群に含まれる。
+この群は標数七で linearly reductive でない。
+従って \cite[Proposition~12.14]{AlperGood} により、
+この閉点を含むスタックの粗モジュライ射は good moduli space 射ではない。
+有限慣性から存在する粗モジュライとの矛盾はなく、
+本稿の商の証明に群の線型簡約性は用いていない。
+
+\begin{proof}[主定理の証明の結び]
+命題\ref{cm:sections}が CY 切断環を不変式環と同定する。
+第\ref{cm:quotient-section}節がアフィン粗モジュライ、有限生成性、
+半安定粗モジュライの Proj 表示を与える。
+命題\ref{cm:weightwise}と\ref{cm:semistable-sections}が
+正規性、平坦性と直線束の降下を与える。
+第\ref{cm:arithmetic}節の整付値比較が
+\eqref{cm:main-ring}の残りの二つの同型を与える。
+系\ref{cm:smooth-coarse}と命題\ref{cm:basechange-defect}を合わせれば全ての主張が従う。
+\end{proof}
+
+\begin{thebibliography}{E12M}
+\bibitem[AG]{AlperGood}
+Jarod Alper,
+\emph{Good moduli spaces for Artin stacks},
+Ann. Inst. Fourier \textbf{63} (2013), 2349--2402.
+\url{https://doi.org/10.5802/aif.2833}.
+
+\bibitem[AA]{AlperAdequate}
+Jarod Alper,
+\emph{Adequate moduli spaces and geometrically reductive group schemes},
+Algebraic Geometry \textbf{1} (2014), 489--531.
+\url{https://doi.org/10.14231/AG-2014-022}.
+
+\bibitem[E12M]{E12Moduli}
+\emph{整数上の十二対象標識付き圏と
+$U\perp E_8(-1)$ 標識付き K3 曲面のモジュライ},
+研究草稿, v0.63 (2026年12月13日).
+\url{https://github.com/uedakazushi/e12-arithmetic/blob/main/papers/e12-arithmetic.tex}.
+使用箇所は Theorem~1.1, \S9 と原始標構の比較。
+
+\bibitem[E12V]{E12Volume}
+\emph{$U\perp E_8(-1)$ 偏極 K3 の標識付きモジュライ、整族 HMS と整 Hodge 環},
+総合研究稿, v0.65 (2026年12月13日).
+\url{https://github.com/uedakazushi/e12-arithmetic/blob/main/papers/e12-research-volume.tex}.
+使用箇所は \S\S10--11 の整 Hodge/Fourier 比較、
+小標数の垂直成分検出および原始判別式。
+本文中のソース label を参照識別子として併記する。
+
+\bibitem[HMP]{HMP}
+Benjamin Howard and Keerthi Madapusi Pera,
+\emph{Arithmetic of Borcherds products},
+Ast\'erisque \textbf{421} (2020), 187--297.
+\url{https://doi.org/10.24033/ast.1128}.
+\url{https://arxiv.org/abs/1710.00347}.
+
+\bibitem[HU]{HU}
+Kenji Hashimoto and Kazushi Ueda,
+\emph{The ring of modular forms for the even unimodular lattice of signature $(2,10)$},
+Proc. Amer. Math. Soc. \textbf{150} (2022), 547--558.
+\url{https://arxiv.org/abs/1406.0332}.
+
+\bibitem[KM]{KM}
+Sean Keel and Shigefumi Mori,
+\emph{Quotients by groupoids},
+Ann. of Math. (2) \textbf{145} (1997), 193--213.
+\url{https://doi.org/10.2307/2951828}.
+
+\bibitem[KM2]{KM2}
+Wansu Kim and Keerthi Madapusi Pera,
+\emph{2-adic integral canonical models},
+Forum Math. Sigma \textbf{4} (2016), e28, 34 pp.
+\url{https://doi.org/10.1017/fms.2016.23}.
+
+\bibitem[MPe]{KM2Erratum}
+Keerthi Madapusi Pera,
+\emph{Erratum to: Appendix to 2-adic integral canonical models},
+Forum Math. Sigma \textbf{8} (2020), e14.
+\url{https://doi.org/10.1017/fms.2020.2}.
+
+\bibitem[LU]{LU}
+Yanki Lekili and Kazushi Ueda,
+\emph{Homological mirror symmetry for Milnor fibers via moduli of $A_\infty$-structures},
+J. Topol. \textbf{15} (2022), 1058--1106.
+\url{https://doi.org/10.1112/topo.12248}.
+
+\bibitem[May]{Mayeux}
+Arnaud Mayeux, with an appendix by Matthieu Romagny,
+\emph{Algebraic Magnetism},
+Semigroup Forum \textbf{113} (2026), 126--201.
+\url{https://doi.org/10.1007/s00233-026-10645-3}.
+使用箇所は Theorems~6.8, 8.3 および Appendix~A。
+\end{thebibliography}
+\end{document}
